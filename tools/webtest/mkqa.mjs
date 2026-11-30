@@ -12,7 +12,7 @@ const want = process.argv[3] || 'all';
 for (const course of ['html', 'css', 'bootstrap'].filter((c) => wantCourse === 'all' || wantCourse === c)) {
   const dir = join(here, course);
   if (!existsSync(dir)) continue;
-  const byPart = course === 'html';   // HTML: тесты по частям урока, pNN.jsx (см. build.mjs)
+  const byPart = course === 'html' || course === 'css' || course === 'bootstrap';   // HTML и CSS: тесты по частям урока, pNN.jsx (см. build.mjs)
   const files = readdirSync(dir).filter((f) => (byPart ? /^p\d\d\.jsx$/ : /^l\d\d\.jsx$/).test(f)).filter((f) => want === 'all' || f === (byPart ? 'p' : 'l') + want.padStart(2, '0') + '.jsx');
   for (const f of files) {
     const seqNo = +f.slice(1, 3);

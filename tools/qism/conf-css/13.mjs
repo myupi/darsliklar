@@ -36,7 +36,7 @@ export default {
   ],
   // Крючок части 1 без загадки: про указатель-руку (cursor) — «в следующем уроке».
   s1Riddle: {
-    uz: "Bugun siz ham tugmalarni shunday jonlantirishni o'rganasiz: oldin sichqoncha ustida ishlaydigan qoidani yozamiz, keyin tugmani kattalashtirish, burish va surishni ko'ramiz. Ko'rsatkichni qo'lga aylantirishni esa keyingi darsda o'rganamiz.",
+    uz: "Bugun shu «O'ynash» tugmasini jonlantiramiz. Oldin sichqoncha ustida ishlaydigan qoidani yozamiz, keyin tugmani kattalashtirishni, burishni va surishni o'rganamiz. Ko'rsatkichni qo'lga aylantirish esa keyingi darsga qoladi.",
     ru: 'Сегодня ты тоже научишься оживлять кнопки. Сначала напишем правило, которое работает под мышкой, потом посмотрим, как увеличить, повернуть и сдвинуть кнопку. А как превратить указатель в руку, узнаем на следующем уроке.',
     en: 'Today you’ll learn to bring buttons to life like this too. First we’ll write a rule that works under the mouse, then see how to make a button bigger, turn it and move it. How to turn the pointer into a hand, we’ll learn in the next lesson.'
   },
@@ -47,17 +47,17 @@ export default {
     roles: true,
     say: [
       { k: 'hover', text: {
-        uz: "Mana, sichqoncha tugma ustida turibdi, qarang, tugma unga qanday javob qaytaryapti! Fon oltin rangga kirdi, Inspektor esa hover belgisini ko'rsatib turibdi. Qoida doim ishlamaydi: faqat sichqoncha kelganda, telefonda esa barmoq tekkanda.",
-        ru: 'Смотри, мышка над кнопкой, и как она откликается! Фон стал золотым, а Инспектор помечает это меткой hover. Правило работает не всегда: только когда мышка над кнопкой, а на телефоне — при касании.',
-        en: 'Look, the mouse is over the button, and see how it responds! The background turned gold, and the Inspector marks it with a hover tag. The rule doesn’t work all the time: only while the mouse is over the button, and on a phone, on a tap.' } },
+        uz: "Endi hover bilan transformni bitta sahifada ko'ramiz. Mana, sichqoncha tugma ustida turibdi: fon oltin rangga kirdi, Inspektor esa hover belgisini ko'rsatib turibdi. «O'ynash» tugmasi endi devordagi rasm emas, u sichqonchaga javob beryapti! Sichqoncha ketsa, u yana oddiy tugma bo'lib qoladi.",
+        ru: 'Теперь посмотрим на всё на одной странице. Мышка над кнопкой: фон стал золотым, а Инспектор помечает это меткой hover. Кнопка «Играть» больше не картинка на стене, она откликается на мышку! Мышка уйдёт, и кнопка снова станет обычной.',
+        en: 'Now let’s see it all on one page. The mouse is over the button: the background turned gold, and the Inspector marks it with a hover tag. The Play button is no longer a picture on the wall, it reacts to the mouse! When the mouse leaves, it becomes an ordinary button again.' } },
       { k: 'tf', text: {
-        uz: "Ikkinchi qoidada hover yo'q, shuning uchun u doim ishlaydi. Bu transform: scale bir yarim tugmani bir yarim barobar kattalashtirdi, ostidagi abzas esa joyidan jilmadi. rotate tugmani buradi, translate esa suradi.",
-        ru: 'У второго правила нет hover, поэтому оно работает всегда. Это transform: scale полтора увеличил кнопку в полтора раза, а абзац под ней остался на месте. rotate поворачивает кнопку, translate сдвигает.',
-        en: 'The second rule has no hover, so it works all the time. That’s transform: scale one and a half made the button one and a half times bigger, while the paragraph below stayed put. rotate turns the button, translate moves it.' } },
+        uz: "Kodda endi ikkinchi qoida ham turibdi: unda hover yo'q, shuning uchun u doim ishlaydi. Bu transform: scale bir yarim tugmani bir yarim barobar kattalashtirdi, ostidagi abzas esa joyidan jilmadi. rotate ham, translate ham shunday: faqat tugmaning o'zini o'zgartiradi, qo'shnilarga tegmaydi.",
+        ru: 'У второго правила нет hover, поэтому оно работает всегда. Это transform: scale полтора увеличил кнопку в полтора раза, а абзац под ней остался на месте. rotate и translate работают так же: меняют только саму кнопку, соседей не трогают.',
+        en: 'The second rule has no hover, so it works all the time. That’s transform: scale one and a half made the button one and a half times bigger, while the paragraph below stayed put. rotate and translate work the same way: they change only the button itself and leave its neighbors alone.' } },
       { k: null, text: {
-        uz: "Hozircha ular alohida ishladi: hover rangni, transform esa shaklni o'zgartirdi. Sizningcha, ikkalasini birlashtirsak nima bo'ladi? Masalan, tugma faqat sichqoncha ustiga kelganda burilib qolsa-chi?",
-        ru: 'Пока они работали по отдельности: hover менял цвет, а transform — форму. Как думаешь, что будет, если объединить их? Например, пусть кнопка поворачивается только под мышкой.',
-        en: 'So far they worked separately: hover changed the color, transform changed the shape. What do you think happens if we combine them? Say, the button turns only under the mouse.' } }
+        uz: "Hozircha ular alohida ishladi: hover rangni, transform esa shaklni o'zgartirdi. Ikkalasini birlashtirsak nima bo'larkin? Masalan, tugma faqat sichqoncha ustiga kelganda o'ngga sakrab qolsa-chi?",
+        ru: 'Пока они работали по отдельности: hover менял цвет, а transform — форму. Что будет, если объединить их? Например, пусть кнопка прыгает вправо только под мышкой.',
+        en: 'So far they worked separately: hover changed the color, transform changed the shape. What happens if we combine them? Say, the button jumps to the right only under the mouse.' } }
     ]
   },
   h2: {
@@ -66,17 +66,17 @@ export default {
     roles: true,
     say: [
       { k: 'tf', text: {
-        uz: "Ana, tugmaga qarang: u o'zi o'ngga sakrab ketibdi! Men sichqonchani yaqinlashtirmadim ham, hech narsani bosmadim. Gap shundaki, transform oddiy qoidaga yozilsa, doim ishlaydi: sichqoncha bormi, yo'qmi, baribir.",
-        ru: 'Смотри, кнопка сама ускакала вправо! Я даже мышку не подводил и ничего не нажимал. Дело в том, что transform в обычном правиле работает всегда: есть мышка или нет.',
-        en: 'Look, the button jumped to the right all by itself! I didn’t bring the mouse near it or press anything. The thing is, transform in a plain rule works all the time, mouse or no mouse.' } },
+        uz: "O'tgan darsning oxirida bir savol bergandim: tugma faqat sichqoncha kelganda o'ngga sakrasa-chi? Mana, birinchi urinishim. Tugmaga qarang: u o'zi o'ngga sakrab ketibdi! Men sichqonchani yaqinlashtirmadim ham, hech narsani bosmadim. Gap shundaki, transform oddiy qoidaga yozilsa, doim ishlaydi: sichqoncha bormi, yo'qmi, baribir.",
+        ru: 'В конце прошлого урока я спросил: а что, если кнопка будет прыгать вправо только под мышкой? Вот моя первая попытка. Смотри, кнопка сама ускакала вправо! Я даже мышку не подводил и ничего не нажимал. Дело в том, что transform в обычном правиле работает всегда: есть мышка или нет.',
+        en: 'At the end of the last lesson I asked a question: what if the button jumps to the right only under the mouse? Here’s my first try. Look, the button jumped to the right all by itself! I didn’t bring the mouse near it or press anything. The thing is, transform in a plain rule works all the time, mouse or no mouse.' } },
       { k: 'hover', text: {
-        uz: "Men esa tugma faqat sichqoncha kelganda sakrasin, deb xohlagandim. Buning uchun transform bilan hover bitta qoidada birga ishlashi kerak. Buni hozir o'rganamiz. Lekin oldin eski bir kodni ko'rsatay.",
-        ru: 'А я хотел, чтобы кнопка прыгала только когда подводишь мышку. Для этого transform и hover должны работать в одном правиле. Этому мы сейчас и научимся. Но сначала покажу один старый код.',
-        en: 'And I wanted the button to jump only when the mouse arrives. For that, transform and hover have to work in one rule. We’ll learn that right now. But first let me show you some old code.' } },
+        uz: "Men esa tugma faqat sichqoncha kelganda sakrasin, deb xohlagandim. Buning uchun transform bilan hover bitta qoidada birga ishlashi kerak, buni hozir o'rganamiz. Sevimli o'yin saytimdagi tugma esa aynan shunday ishlaydi-ku! Uning qoidasini o'z kodimga ko'chirib oldim.",
+        ru: 'А я хотел, чтобы кнопка прыгала только когда подводишь мышку. Для этого transform и hover должны работать в одном правиле. Этому мы сейчас и научимся. На моём любимом игровом сайте кнопка отзывается именно так! Это правило я переписал к себе.',
+        en: 'And I wanted the button to jump only when the mouse arrives. For that, transform and hover have to work in one rule. We’ll learn that right now. On my favorite game site, the button reacts exactly like that! I copied that rule into my own code.' } },
       { k: 'riddle', text: {
-        uz: "Eski papkamdan bir kod topib oldim: unda tugma bilan hover o'rtasida bitta bo'sh joy turibdi. Menimcha, bo'sh joy hech narsani buzmaydi, aksincha, kod chiroyliroq ko'rinadi. Siz nima deysiz, shu kod bilan tugma jonlanadimi? Dars oxirida o'sha kodni ishga tushirib ko'ramiz.",
-        ru: 'В старой папке я нашёл код: между кнопкой и hover там стоит пробел. По-моему, пробел ничего не ломает, даже наоборот: так код красивее. Как думаешь, оживёт ли кнопка с этим кодом? Ответ найдём вместе в конце урока.',
-        en: 'In my old folder I found some code: there’s a space between the button and hover. I think a space breaks nothing, it even makes the code look nicer. What do you think, will the button come alive with this code? We’ll find the answer together at the end of the lesson.' } }
+        uz: "Faqat chiroyli bo'lsin deb, tugma bilan hover o'rtasiga bitta bo'sh joy qo'ydim. Menimcha, bitta bo'sh joy hech narsani o'zgartirmaydi. Sizningcha, tugmam rostdan jonlanadimi? Javobni dars oxirida qoidaning o'zi aytib beradi.",
+        ru: 'Только ради красоты я поставил между кнопкой и hover пробел. По-моему, один пробел ничего не меняет. Как думаешь, оживёт ли моя кнопка? Ответ даст само правило в конце урока.',
+        en: 'Only to make it look nicer, I put a space between the button and hover. I think one space changes nothing. What do you think, will my button come alive? The rule itself will give the answer at the end of the lesson.' } }
     ]
   },
   e1Edits: [noOwn,

@@ -199,7 +199,7 @@ const C = {
     say: L3("Salom! Bu to'garakning ko'rgazma sahifasi. Suratlar karuselda turibdi. Karusel, ya'ni aylanadigan rasmlar degani: tugma yoki nuqtani bosing, keyingi surat chiqadi. Saytda beshta sahifa bor. Hozir saytni yangilayman, «Yangilash» tugmasini bosing.",
       'Привет! Это страница выставки нашего кружка. Фото стоят в карусели, то есть в листающихся картинках: нажми кнопку или точку, появится следующее фото. На сайте пять страниц. Сейчас я обновлю сайт, нажми «Обновить».',
       'Hi! This is our club’s show page. The photos sit in a carousel, a set of sliding pictures: tap a button or a dot and the next photo appears. The site has five pages. I’m about to update it, tap “Refresh”.'),
-    broke: L3("Voy! Yangilashda karusel so'zlari o'chib ketdi. Uchala surat ustma-ust tizilib qoldi, tugmalar bo'shab qoldi, varaqlar o'chdi.",
+    broke: L3("Voy! Yangilashda karusel so'zlari o'chib ketdi. Uchala surat bir-birining ostiga tizilib qoldi, tugmalar bo'shab qoldi, varaqlar o'chdi.",
       'Ой! При обновлении стёрлись слова карусели. Все три фото встали друг под другом, кнопки опустели, вкладки погасли.',
       'Oh no! The update erased the carousel words. All three photos lined up one under another, the buttons went empty, and the tabs went dark.'),
     done: L3("Kodga qarang: teglar joyida, lekin karusel so'zlari yo'q. Darsdagi topishmoq esingizdami? Karusel uchun uzun JavaScript yozish shart emas: class so'zlari, data-bs atributlari va script qatori yetadi. Beshta sahifani birma-bir tuzatamiz, oxirgisi sizniki bo'ladi.",
@@ -226,7 +226,7 @@ const C = {
   },
   t2: {
     eyebrow: L3("Slaydlar", 'Слайды', 'Slides'),
-    say: L3("Ikkinchi sahifa: slaydlar. Uchala surat yana ustma-ust turibdi. Suratlarni o'rab turgan quti class qiymati bo'sh. Darsda qaysi so'z ularni bir qatorga terib, faqat bittasini ko'rsatgan edi?",
+    say: L3("Ikkinchi sahifa: slaydlar. Uchala surat yana bir-birining ostida turibdi. Suratlarni o'rab turgan qutining class qiymati bo'sh. Darsda qaysi so'z ularni bir qatorga terib, faqat bittasini ko'rsatgan edi?",
       'Вторая страница: слайды. Все три фото снова стоят друг под другом. У коробки, которая обнимает фото, пустой class. Какое слово на уроке ставило их в один ряд и показывало только одно?',
       'The second page is the slides. All three photos stand one under another again. The box around the photos has an empty class. Which word in the lesson put them in one row and showed just one?'),
     ask: L3("Suratlar bir qatorga tizilsin", 'Пусть фото встанут в один ряд', 'Put the photos in one row'),
@@ -248,9 +248,9 @@ const C = {
       'Третья страница: дни выставки. Здесь карусели совсем нет. Скопируй пример Bottom controls с сайта Bootstrap и вставь. В примере вместо имени картинки стоят три точки: напиши вместо них имена своих файлов.',
       'The third page is the show days. There’s no carousel here at all. Copy the Bottom controls example from the Bootstrap site and paste it. In the example, three dots stand in place of the picture names: write your own file names instead.'),
     ask: L3("Saytdan karusel oling", 'Возьми карусель с сайта', 'Take a carousel from the site'),
-    ok: L3("Qoyil! Saytdagi karusel endi sizning suratlaringiz bilan!", 'Вот это да! Карусель с сайта теперь с твоими фото!', 'Wow! The site’s carousel now has your photos!'),
+    ok: L3("Qoyil! Saytdagi karusel endi sizning suratlaringiz bilan aylanyapti!", 'Вот это да! Карусель с сайта теперь с твоими фото!', 'Wow! The site’s carousel now has your photos!'),
     hints: [
-      L3("Saytdagi Bottom controls kodi yonida nusxalash belgisi bor. Uni bosing, keyin Qo'yish tugmasini.", 'Рядом с кодом Bottom controls на сайте есть значок копирования. Нажми его, потом «Вставить».', 'Next to the Bottom controls code on the site there’s a copy icon. Tap it, then Paste.'),
+      L3("Saytdagi Bottom controls kodi yonida nusxalash belgisi bor. Uni bosing, keyin «Qo'yish»ni bosing.", 'Рядом с кодом Bottom controls на сайте есть значок копирования. Нажми его, потом «Вставить».', 'Next to the Bottom controls code on the site there’s a copy icon. Tap it, then Paste.'),
       L3("Qo'yilgan kodda uchta img tegi bor, src ichida uch nuqta. Ularning o'rniga slayd1.jpg, slayd2.jpg va slayd3.jpg deb yozing.", 'Во вставленном коде три тега img, в src — три точки. Напиши вместо них slayd1.jpg, slayd2.jpg и slayd3.jpg.', 'The pasted code has three img tags with three dots in src. Write slayd1.jpg, slayd2.jpg and slayd3.jpg instead.'),
       L3("Namuna kod ostida. Xuddi shunday uchala rasmga fayl nomini yozing va Tekshirishni bosing.", 'Образец под кодом. Так же напиши имя файла всем трём картинкам и нажми «Проверить».', 'The example is under the code. Write a file name for all three pictures the same way and tap Check.')
     ],
@@ -269,13 +269,13 @@ const C = {
     ok: L3("Zo'r ish! Karusel o'zi aylanyapti, tugmalar ham ishlayapti!", 'Отличная работа! Карусель листается сама, и кнопки работают!', 'Nice work! The carousel slides by itself, and the buttons work too!'),
     hints: [
       L3("Karuselning birinchi qatoriga va tugmalardagi data-bs-target qiymatiga qarang.", 'Посмотри на первую строку карусели и на значение data-bs-target у кнопок.', 'Look at the carousel’s first line and at the buttons’ data-bs-target value.'),
-      L3("data-bs-ride eski nom: o'rniga data-bs-autoplay yozing, qiymati true, ya'ni yoqiq degani. Tugmalarda esa id oldiga panjara qo'ying.", 'data-bs-ride — старое имя: вместо него data-bs-autoplay со значением true. А кнопкам поставь решётку перед id.', 'data-bs-ride is an old name: use data-bs-autoplay with the value true instead. And put a hash before the id on the buttons.'),
+      L3("data-bs-ride eski misollarda uchraydi. Uning o'rniga data-bs-autoplay yozing va qiymatiga true qo'ying, ya'ni «yoqiq» degani. Tugmalarda esa id oldiga panjara qo'ying.", 'data-bs-ride — старое имя: вместо него data-bs-autoplay со значением true. А кнопкам поставь решётку перед id.', 'data-bs-ride is an old name: use data-bs-autoplay with the value true instead. And put a hash before the id on the buttons.'),
       L3("Namuna kod ostida. Xuddi shunday ikkala xatoni tuzating va Tekshirishni bosing.", 'Образец под кодом. Так же исправь обе ошибки и нажми «Проверить».', 'The example is under the code. Fix both mistakes the same way and tap Check.')
     ],
-    auto: L3("Karusel hali o'zi aylanmayapti. Bootstrap 6 da buni data-bs-autoplay qiladi, qiymati true.", 'Карусель пока не листается сама. В Bootstrap 6 это делает data-bs-autoplay со значением true.', 'The carousel doesn’t slide by itself yet. In Bootstrap 6 that’s data-bs-autoplay with the value true.'),
-    tgt: L3("Tugmalar karuselni topmayapti. data-bs-target da panjara va karusel id si turishi kerak.", 'Кнопки не находят карусель. В data-bs-target должны стоять решётка и id карусели.', 'The buttons can’t find the carousel. data-bs-target needs a hash and the carousel’s id.'),
+    auto: L3("Karusel hali o'zi aylanmayapti. Oltinchi versiyada buni data-bs-autoplay qiladi, uning qiymati true bo'ladi.", 'Карусель пока не листается сама. В Bootstrap 6 это делает data-bs-autoplay со значением true.', 'The carousel doesn’t slide by itself yet. In Bootstrap 6 that’s data-bs-autoplay with the value true.'),
+    tgt: L3("Tugmalar karuselni topmayapti. data-bs-target ichida panjara va karuselning id atributidagi nom turishi kerak.", 'Кнопки не находят карусель. В data-bs-target должны стоять решётка и id карусели.', 'The buttons can’t find the carousel. data-bs-target needs a hash and the carousel’s id.'),
     drill: L3("endi tugmalarning eski so'zini ham tuzating", 'теперь почини и старое слово у кнопок', 'now fix the buttons’ old word too'),
-    drillNo: L3("carousel-control-prev va carousel-control-next eski nomlar. Tugmalarga btn-icon va btn-sm yozing.", 'carousel-control-prev и carousel-control-next — старые имена. Напиши кнопкам btn-icon и btn-sm.', 'carousel-control-prev and carousel-control-next are old names. Give the buttons btn-icon and btn-sm.')
+    drillNo: L3("carousel-control-prev va carousel-control-next eski misollarda uchraydi, oltinchi versiyada ular ishlamaydi. Tugmalarga btn-icon va btn-sm yozing.", 'carousel-control-prev и carousel-control-next — старые имена. Напиши кнопкам btn-icon и btn-sm.', 'carousel-control-prev and carousel-control-next are old names. Give the buttons btn-icon and btn-sm.')
   },
   t5: {
     eyebrow: L3("Mening albomim", 'Мой альбом', 'My album'),
@@ -286,14 +286,14 @@ const C = {
     ok: L3("Vau, haqiqiy karusel! Endi istalgan suratlarni Bootstrap bilan aylantira olasiz!", 'Вау, настоящая карусель! Теперь любые фото ты пролистаешь на Bootstrap!', 'Wow, a real carousel! Now you can slide any photos with Bootstrap!'),
     hints: [
       L3("Ro'yxatga qarang: to'rtta shart. Oldin tashqi qutiga carousel slide, ichki qutiga carousel-inner yozing.", 'Посмотри на список: четыре условия. Сначала напиши внешней коробке carousel slide, а внутренней — carousel-inner.', 'Look at the list: four conditions. First write carousel slide on the outer box and carousel-inner on the inner one.'),
-      L3("Keyin bitta suratga active qo'shing. Tugmalarga data-bs-target: panjara va albom. Oxirida saytdan script qatorini nusxalab, bo'sh qatorga qo'ying.", 'Потом добавь active одному фото. Кнопкам — data-bs-target: решётка и albom. В конце скопируй с сайта строку script и вставь в пустую строку.', 'Then add active to one photo. Give the buttons data-bs-target: a hash and albom. Finally, copy the script line from the site and paste it into the empty line.'),
+      L3("Keyin bitta suratga active qo'shing. Tugmalarning data-bs-target qiymatiga panjara va albom deb yozing. Oxirida saytdan script qatorini nusxalab, bo'sh qatorga qo'ying.", 'Потом добавь active одному фото. Кнопкам — data-bs-target: решётка и albom. В конце скопируй с сайта строку script и вставь в пустую строку.', 'Then add active to one photo. Give the buttons data-bs-target: a hash and albom. Finally, copy the script line from the site and paste it into the empty line.'),
       L3("Namuna kod ostida. Xuddi shunday tartibda o'z karuselingizni yig'ing va Tekshirishni bosing.", 'Образец под кодом. Собери свою карусель в таком же порядке и нажми «Проверить».', 'The example is under the code. Build your carousel in the same order and tap Check.')
     ],
     car: L3("Tashqi qutiga carousel so'zi kerak.", 'Внешней коробке нужно слово carousel.', 'The outer box needs the word carousel.'),
     inner: L3("Suratlar hali qatorda emas. Ichki qutiga carousel-inner kerak.", 'Фото ещё не в ряд. Внутренней коробке нужно carousel-inner.', 'The photos aren’t in a row yet. The inner box needs carousel-inner.'),
     active: L3("Albom qaysi suratdan boshlanadi? Bitta slaydga active qo'shing.", 'С какого фото начнётся альбом? Добавь active одному слайду.', 'Which photo does the album start with? Add active to one slide.'),
     active2: L3("active bir nechta slaydda turibdi. Boshlanadigan surat bitta bo'ladi.", 'active стоит у нескольких слайдов. Начальное фото одно.', 'active is on several slides. There’s only one starting photo.'),
-    tgt: L3("Tugmalar karuselni topmayapti. data-bs-target ga panjara va albom deb yozing.", 'Кнопки не находят карусель. Напиши в data-bs-target решётку и albom.', 'The buttons can’t find the carousel. Write a hash and albom in data-bs-target.')
+    tgt: L3("Tugmalar karuselni topmayapti. data-bs-target ichiga panjara va albom deb yozing.", 'Кнопки не находят карусель. Напиши в data-bs-target решётку и albom.', 'The buttons can’t find the carousel. Write a hash and albom in data-bs-target.')
   },
   fin: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
@@ -301,8 +301,8 @@ const C = {
       { k: null, text: L3("Hamma karusellar yana aylanyapti! Qarang, bu sizning albomingiz.", 'Все карусели снова листаются! Смотри, это твой альбом.', 'All the carousels slide again! Look, this is your album.') },
       { k: 'a', text: L3("Karusel uchta qutidan iborat: carousel, ichida carousel-inner, unda har bir surat carousel-item.", 'Карусель — это три коробки: carousel, внутри carousel-inner, а в ней каждое фото — carousel-item.', 'A carousel is three boxes: carousel, inside it carousel-inner, and in that each photo is a carousel-item.') },
       { k: 'b', text: L3("active boshlanadigan suratni ko'rsatadi, u bitta bo'ladi.", 'active показывает начальное фото, оно одно.', 'active marks the starting photo, and there’s only one.') },
-      { k: 'c', text: L3("Tugmaga data-bs-slide va data-bs-target kerak, data-bs-target da esa panjara va karusel id si turadi.", 'Кнопке нужны data-bs-slide и data-bs-target, а в data-bs-target стоят решётка и id карусели.', 'A button needs data-bs-slide and data-bs-target, and data-bs-target holds a hash and the carousel’s id.') },
-      { k: 'd', text: L3("Tugmalarni script qatori ishlatadi. data-bs-ride esa eski nom, o'zi aylanishi uchun data-bs-autoplay.", 'Кнопки оживляет строка script. А data-bs-ride — старое имя, чтобы листалась сама, нужно data-bs-autoplay.', 'The script line brings the buttons to life. And data-bs-ride is an old name: for autoplay use data-bs-autoplay.') },
+      { k: 'c', text: L3("Tugmaga data-bs-slide va data-bs-target kerak, data-bs-target ichida esa panjara va karuselning id atributidagi nom turadi.", 'Кнопке нужны data-bs-slide и data-bs-target, а в data-bs-target стоят решётка и id карусели.', 'A button needs data-bs-slide and data-bs-target, and data-bs-target holds a hash and the carousel’s id.') },
+      { k: 'd', text: L3("Tugmalarni script qatori ishlatadi. data-bs-ride esa eski misollarda uchraydi, o'zi aylanishi uchun data-bs-autoplay kerak.", 'Кнопки оживляет строка script. А data-bs-ride — старое имя, чтобы листалась сама, нужно data-bs-autoplay.', 'The script line brings the buttons to life. And data-bs-ride is an old name: for autoplay use data-bs-autoplay.') },
       { k: null, text: L3("Tabriklayman! Keyingi darsda menyu va oyna yasaymiz: ular ham tugma bosilganda ochiladi. Ko'rishguncha!", 'Поздравляю! На следующем уроке сделаем меню и окно: они тоже открываются по нажатию кнопки. До встречи!', 'Congratulations! Next lesson we’ll build a menu and a dialog: they also open when you tap a button. See you!') }
     ],
     roles: {

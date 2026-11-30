@@ -52,9 +52,12 @@ export default {
   ],
   // Часть 1 учит радиус и тень; полоса слева, которую ученик видел на s1, — тема следующего урока.
   s1Done: {
-    uz: [["Ana shunday kartochkalarni bugun o'zingiz yasaysiz.", "Bu darsda burchaklarni yumaloqlashni va soya berishni o'rganasiz, chap tomondagi chiziqni esa keyingi darsda chizamiz."]],
-    ru: [['Сегодня ты научишься делать красивые карточки.', 'В этом уроке ты научишься скруглять углы и давать карточке тень, а полосу слева мы нарисуем на следующем.']],
-    en: [['Today you’ll learn to make beautiful cards.', 'In this lesson you’ll learn to round corners and add a shadow, and we’ll draw the stripe on the left next lesson.']]
+    uz: [["Ana shunday kartochkalarni bugun o'zingiz yasaysiz.", "Ana shunday kartochkalarni siz ham yasaysiz: bu darsda burchaklarni yumaloqlashni va soya berishni o'rganamiz."],
+      ["Rejamni oxirida sinab ko'ramiz.", "Rejamni oxirida sinab ko'ramiz. Chap tomondagi chiziqni esa keyingi darsda chizamiz."]],
+    ru: [['Сегодня ты научишься делать красивые карточки.', 'В этом уроке ты научишься скруглять углы и давать карточке тень.'],
+      ['Проверим мой план в конце урока.', 'Проверим мой план в конце урока. А полосу слева мы нарисуем на следующем уроке.']],
+    en: [['Today you’ll learn to make beautiful cards.', 'In this lesson you’ll learn to round corners and add a shadow.'],
+      ['We’ll test my plan at the end of the lesson.', 'We’ll test my plan at the end of the lesson. And we’ll draw the stripe on the left in the next lesson.']]
   },
   e1: {
     eyebrow: { uz: 'Xulosa', ru: 'Итог', en: 'Summary' },
@@ -63,23 +66,23 @@ export default {
     roles: true,
     say: [
       { k: 'riddle', text: {
-        uz: "Qoyil, burchaklaringiz juda yumshoq chiqdi! Endi o'z rejamni sinab ko'raman: border-radius yuz piksel. Voy, kartochka doira emas, tabletka bo'lib qoldi! Esingizdami, ellik pikselda ham shunday edi. Kartochka keng-ku, shuning uchun faqat chetlari yumaloqlanadi, son qancha katta bo'lmasin.",
-        ru: 'Отлично, мягкие углы у тебя получились! Теперь проверю свой план: border-radius сто пикселей. Ой, это не круг, а таблетка! Помнишь, при пятидесяти пикселях было так же? Карточка широкая, поэтому скруглились только края, как бы велико ни было число.',
-        en: 'Nice, your corners came out really soft! Now let me test my plan: border-radius one hundred pixels. Oops, it’s not a circle, it’s a pill! Remember, fifty pixels looked the same? The card is wide, so only the ends get round, however big the number.' } },
+        uz: "Endi ilovadagi doirani ham o'zim takrorlab ko'raman: border-radius yuz piksel. Eh, doira o'rniga tabletka bo'lib qoldi-ku! Esingizdami, ellik pikselda ham shunday edi. Kartochka keng, shuning uchun son qancha katta bo'lmasin, faqat chetlari yumaloqlanadi. Bir qator bilan doira chiqmas ekan.",
+        ru: 'Теперь сам повторю круглую карточку из приложения: border-radius сто пикселей. Ой, вместо круга получилась таблетка! Помнишь, при пятидесяти пикселях было так же? Карточка широкая, поэтому скруглились только края, как бы велико ни было число. Одной строчкой круг не получить.',
+        en: 'Now I’ll try the round card from the app myself: border-radius one hundred pixels. Oops, I got a pill instead of a circle! Remember, fifty pixels looked the same? The card is wide, so only the ends get round, however big the number. One line isn’t enough for a circle.' } },
       { k: 'riddle2', text: {
-        uz: "Xo'sh, doirani qanday yasaymiz? Buning uchun quti kvadrat bo'lishi kerak: eni bilan bo'yi bir xil, masalan, yuz piksel. Keyin border-radius qiymatini ellik foiz qilamiz. Mana, endi tangadek dumaloq!",
-        ru: 'Как же всё-таки получить круг? Коробка должна быть квадратной: ширина и высота одинаковые, например сто пикселей. А border-radius — пятьдесят процентов. Вот теперь круглая, как монета!',
-        en: 'So how do we get a circle? The box has to be square: the same width and height, say one hundred pixels. And border-radius is fifty percent. There, now it’s round like a coin!' } },
+        uz: "Xo'sh, doirani qanday yasaymiz? Oldin quti kvadrat bo'lishi kerak: eni bilan bo'yi bir xil, masalan, yuz piksel. Keyin burchakni pikselda emas, foizda beramiz: ellik foiz degani burchak qutining yarmicha yumaloqlanadi, shuning uchun to'rttala burchak to'liq aylanib, doira chiqadi. Mana, endi tangadek dumaloq!",
+        ru: 'Как же всё-таки получить круг? Сначала коробка должна быть квадратной: ширина и высота одинаковые, например сто пикселей. Потом задаём угол не в пикселях, а в процентах: пятьдесят процентов — это половина стороны, поэтому углы закругляются полностью и выходит круг. Вот теперь круглая, как монета!',
+        en: 'So how do we get a circle? First the box has to be square: the same width and height, say one hundred pixels. Then we set the corner not in pixels but in percent: fifty percent is half the side, so the corners curve all the way around and we get a circle. There, now it’s round like a coin!' } },
       { k: 'rad', text: {
-        uz: "Bu darsda ikkita bezakni o'rgandik. Birinchisi border-radius bo'ldi: u burchaklarni yumaloqlaydi, son qancha katta bo'lsa, burchak shuncha yumaloq bo'ladi.",
+        uz: "Bu darsda ikkita bezakni o'rgandik. Birinchisi border-radius edi: u burchaklarni yumaloqlaydi, son qancha katta bo'lsa, burchak shuncha yumaloq bo'ladi.",
         ru: 'В этом уроке мы освоили две вещи. Первая — border-radius: он скругляет углы, и чем больше число, тем круглее угол.',
         en: 'In this lesson we learned two decorations. The first is border-radius: it rounds the corners, and the bigger the number, the rounder the corner.' } },
       { k: 'shd', text: {
-        uz: "Ikkinchisi box-shadow bo'ldi. Uning qiymatida to'rtta bo'lak bor: o'ngga qancha, pastga qancha, xiraligi va rangi. Hammasi bo'sh joy bilan ajratiladi, vergul qo'yilmaydi.",
-        ru: 'Вторая — box-shadow. В её значении четыре части: вправо, вниз, размытие и цвет. Они разделяются пробелами, запятых нет.',
-        en: 'The second is box-shadow. Its value has four parts: right, down, blur and color. They’re separated by spaces, with no commas.' } },
+        uz: "Ikkinchisi box-shadow edi. Uning qiymatida to'rtta bo'lak bor: o'ngga qancha, pastga qancha, xiraligi va rangi. Ularni bo'sh joy bilan ajratib yozamiz.",
+        ru: 'Вторая — box-shadow. В её значении четыре части: вправо, вниз, размытие и цвет. Они разделяются пробелами.',
+        en: 'The second is box-shadow. Its value has four parts: right, down, blur and color. They’re separated by spaces.' } },
       { k: 'stripe', text: {
-        uz: "Lekin birinchi ekrandagi kartochka esingizdami? Uning chap tomonida to'q sariq chiziq ham bor edi-ku! Nima deb o'ylaysiz, shunday chiziqni faqat bitta tomonga chizish mumkinmi yoki u doim to'rttala tomonga birdan chiqaveradimi?",
+        uz: "Dars boshidagi kartochka esingizdami? Uning chap tomonida to'q sariq chiziq ham bor edi-ku! Sizningcha, chiziqni faqat bitta tomonga chizsa bo'ladimi, yoki u doim to'rttala tomonga birdan chiqaveradimi?",
         ru: 'А теперь вспомни карточку с первого экрана: слева у неё была оранжевая полоса! Как думаешь, можно ли дать линию только одной стороне, или она всегда появляется со всех четырёх сразу?',
         en: 'Now think back to the card on the first screen: it had an orange stripe on the left! What do you think, can a line go on just one side, or does it always show up on all four at once?' } }
     ]
@@ -90,7 +93,7 @@ export default {
     roles: true,
     say: [
       { k: 'sharp', text: {
-        uz: "Voy, bu kartochkani qo'lga olish uchun qo'lqop kerak bo'ladi! Burchaklari shunchalik o'tkirki, barmoqqa sanchilib ketishi hech gap emas.",
+        uz: "Voy, bu kartochkani qo'lga olish uchun qo'lqop kerak bo'ladi! Burchaklari shunchalik o'tkirki, barmoqqa sanchilib ketishi ham mumkin.",
         ru: 'Ой, чтобы взять эту карточку в руки, нужны перчатки! Углы такие острые, что можно уколоть палец.',
         en: 'Whoa, you’d need gloves to pick up this card! The corners are so sharp you could prick a finger.' } },
       { k: 'rad', text: {
@@ -102,11 +105,25 @@ export default {
         ru: 'А box-shadow приподнял карточку над страницей: снизу мягкая тень, и карточка будто парит.',
         en: 'And box-shadow lifted the card above the page: a soft shadow underneath, and the card seems to float.' } },
       { k: 'line', text: {
-        uz: "Lekin o'tgan darsning boshida kartochkamning chap tomonida to'q sariq chiziq ham bor edi. Bugun uni o'zimiz chizamiz, ustiga kartochkalar qanday buzilishini ham ko'ramiz.",
-        ru: 'Но в начале прошлого урока у карточки была ещё и оранжевая полоса слева. Сегодня мы нарисуем её сами, а заодно посмотрим, как карточки ломаются.',
-        en: 'But at the start of the last lesson the card also had an orange stripe on the left. Today we’ll draw it ourselves, and also see how cards break.' } }
+        uz: "O'tgan dars oxirida men bir savol berib qo'ygandim: chiziqni faqat bitta tomonga chizsa bo'ladimi? Bugun shuning javobini topamiz: kartochkaning chap tomoniga o'sha to'q sariq chiziqni o'zimiz chizamiz. Bezaklar qanday buzilishini ham ko'ramiz.",
+        ru: 'Помнишь, в конце прошлого урока я спрашивал: можно ли дать линию только одной стороне? Сегодня это выясним: оранжевую полосу слева нарисуем сами. А заодно посмотрим, как ломаются украшения карточек.',
+        en: 'Remember, at the end of the last lesson I asked: can a line go on just one side? Today we’ll find out: we’ll draw that orange stripe on the left ourselves. And we’ll also see how decorations break.' } }
     ]
   },
+  // Правки только для частей: итог части 2 вспоминает круг одной фразой (в целом уроке — просто вывод о круге).
+  textFixes: [
+    ["Doira kerak bo'lsa, kvadrat quti va ellik foizli border-radius yetadi.", "Esingizdami, o'tgan darsda doirani ham yasagandik: kvadrat quti bilan ellik foizli border-radius."],
+    ['Для круга хватит квадратной коробки и border-radius пятьдесят процентов.', 'Помнишь, на прошлом уроке мы делали и круг: квадратная коробка и border-radius пятьдесят процентов.'],
+    ['For a circle, a square box and border-radius fifty percent are enough.', 'Remember, last lesson we made a circle too: a square box with border-radius fifty percent.'],
+    // s8.say: вопрос из h2 получает явное «можно»
+    ["Esingizdami, border chegarani to'rttala tomonga birdan chizardi. Faqat bitta tomonga-chi? Buning ham yo'li bor:", "Savolimning javobi shu: bo'ladi! Oddiy border to'rttala tomonga birdan chizardi, bittasiga chizishning esa yo'li bor:"],
+    ['Рамку можно дать и только одной стороне.', 'Вот и ответ на мой вопрос: можно! Рамку можно дать и только одной стороне.'],
+    ['You can give a border to just one side.', 'There’s the answer to my question: it can! You can give a border to just one side.'],
+    // s15: итог возвращается к вопросу из h2
+    ["Chiziq faqat bitta tomonda kerak bo'lsa, border-left, border-top va ularning sheriklari uni faqat o'sha tomonga chizadi.", "Bitta tomonga chiziq chizish haqidagi savolimga ham javob topildi: border-left, border-top va ularning sheriklari chiziqni faqat bitta tomonga chizadi."],
+    ['Если линия нужна только с одной стороны, border-left, border-top и другие рисуют её именно там.', 'Вот и ответ на мой вопрос про одну сторону: border-left, border-top и другие дают линию одной стороне.'],
+    ['If you need a line on just one side, border-left, border-top and the others draw it right there.', 'And there’s the answer to my question about one side: border-left, border-top and the others give a line to one side.']
+  ],
   e1Edits: COMMON.concat([
     [ROWS_OLD, `  const rows = curK === 'riddle' ? ['p { border-radius: 100px; }'] : curK === 'riddle2' ? ['p { width: 100px; height: 100px; border-radius: 50%; }'] : curK === 'rad' ? ['${R16}'] : curK === 'shd' ? ['${R16}', '${SH}'] : ['${R16}', '${SH}', '${STRIPE}'];\n`]
   ]),

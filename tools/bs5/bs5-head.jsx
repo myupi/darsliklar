@@ -45,11 +45,11 @@ function CssCard({ pick, rules, on }) {
   return (
     <div className={'b4-css' + (on ? ' is-on' : '')}>
       <span className="b4-css-h">{pick(UI.inside)}</span>
-      {rules.map((r, j) => <div key={j} className="b4-css-r" translate="no"><b>.{r[0]}</b> {'{ '}<i>{r[1]}</i>{' }'}</div>)}
+      {rules.map((r, j) => <div key={j} className="b4-css-r" translate="no"><b>.{r[0]}</b> {'{ '}<i>{typeof r[1] === 'object' ? pick(r[1]) : r[1]}</i>{' }'}</div>)}
     </div>
   );
 }
-const CARD_RULES = { card: ['card', 'border; border-radius; display: flex; flex-direction: column'], 'card-img-top': ['card-img-top', 'width: 100%; border-top radius'], 'card-body': ['card-body', 'padding; display: flex; flex-direction: column; gap'], 'card-title': ['card-title', '— (Bootstrap 6 da qoida yo\'q)'] };
+const CARD_RULES = { card: ['card', 'border; border-radius; display: flex; flex-direction: column'], 'card-img-top': ['card-img-top', 'width: 100%; border-top radius'], 'card-body': ['card-body', 'padding; display: flex; flex-direction: column; gap'], 'card-title': ['card-title', L3("— (Bootstrap 6 versiyasida qoida yo'q)", '— (в Bootstrap 6 правила нет)', '— (no rule in Bootstrap 6)')] };
 // Полоса «Fayllar»: какие фото лежат рядом со страницей (как в уроке CSS 4).
 function FilesBar({ pick, lit, cls }) {
   return (

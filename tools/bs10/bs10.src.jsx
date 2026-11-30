@@ -9,7 +9,7 @@
 // ===== УРОК 10 · «Финальный проект» · модуль bootstrap-m1 =====
 //
 // ЗАМЫСЕЛ (20.11.2026). Повторение модуля одним сайтом: сайт кружка роботов «потерял» Bootstrap, ученик возвращает его за
-// 9 станций — по одной на урок 1–9 (CDN, цвет кнопки, img-fluid, justify-content-between, card, md:col-4, form-control,
+// 9 станций — по одной на тему 1–9 (CDN, цвет кнопки, img-fluid, justify-content-between, card, md:col-4, form-control,
 // carousel-item, data-bs-toggle menu); в середине — показ «как на видео», как найти забытое на сайте. Потом сборка документа
 // по порядку, «верно или нет», «почему не работает», свой цвет сайта и вывод. Загадка (без имён): Коди думает, что всё надо
 // знать наизусть; разгадка — главное умение модуля: найти на сайте, скопировать, настроить.
@@ -22,9 +22,9 @@ const META = {
   lessonId: 'bootstrap-11-final-proekt',
   module: 'bootstrap-m1',
   lessonTitle: {
-    uz: '11-dars. Yakuniy loyiha',
-    ru: 'Урок 11. Финальный проект',
-    en: 'Lesson 11. Final project'
+    uz: '21-dars. Yakuniy loyiha',
+    ru: 'Урок 21. Финальный проект',
+    en: 'Lesson 21. Final project'
   }
 };
 const L3 = (uz, ru, en) => ({ uz: uz, ru: ru, en: en });
@@ -115,23 +115,23 @@ const C = {
     say: L3("Salom! Bugun oxirgi dars. Qarang, to'garak sayti Bootstrapni yo'qotib qo'yibdi: hamma narsa bir uyum, rasmlar ostma-ost, menyu ochiq yotibdi. Uni qaytaramiz. Avval qanday bo'lishi kerakligini ko'ring: «Bootstrap bilan» tugmasini bosing.",
       'Привет! Сегодня последний урок. Смотри, сайт кружка потерял Bootstrap: всё кучей, фото друг под другом, меню лежит открытым. Вернём его. Сначала посмотри, каким он должен быть: нажми «С Bootstrap».',
       'Hi! Today is the last lesson. Look, the club site lost its Bootstrap: everything is in a pile, photos stacked, the menu lying open. Let’s bring it back. First see how it should look: tap “With Bootstrap”.'),
-    magic: L3("Mana! Sarlavha, e'lon, karusel, kartochkalar va forma, hammasi joyida. O'n dars, bitta sayt!",
-      'Вот! Шапка, объявление, карусель, карточки и форма — всё на месте. Десять уроков, один сайт!',
-      'There! Header, notice, carousel, cards and form, all in place. Ten lessons, one site!'),
-    done: L3("Bunday saytni qaytadan yasaymiz, bekatma-bekat. Lekin oldin topishmoq. Menimcha, buning uchun o'n darsning hamma so'zlarini yoddan bilish kerak. Juda ko'p! Siz nima deb o'ylaysiz? Javobni dars oxirida topamiz.",
-      'Мы соберём такой сайт заново, станция за станцией. Но сначала загадка. По-моему, для этого надо знать наизусть все слова из десяти уроков. Это очень много! Как думаешь? Ответ найдём в конце урока.',
-      'We’ll rebuild this site stop by stop. But first, a riddle. I think for that you need to know every word from ten lessons by heart. That’s a lot! What do you think? We’ll find out at the end of the lesson.'),
+    magic: L3("Mana! Sarlavha, e'lon, karusel, kartochkalar va forma, hammasi joyida. O'n mavzu, bitta sayt!",
+      'Вот! Шапка, объявление, карусель, карточки и форма — всё на месте. Десять тем, один сайт!',
+      'There! Header, notice, carousel, cards and form, all in place. Ten topics, one site!'),
+    done: L3("Bunday saytni qaytadan yasaymiz, bekatma-bekat. Lekin oldin topishmoq. Menimcha, buning uchun o'n mavzuning hamma so'zlarini yoddan bilish kerak. Juda ko'p! Siz nima deb o'ylaysiz? Javobni dars oxirida topamiz.",
+      'Мы соберём такой сайт заново, станция за станцией. Но сначала загадка. По-моему, для этого надо знать наизусть все слова из десяти тем. Это очень много! Как думаешь? Ответ найдём в конце урока.',
+      'We’ll rebuild this site stop by stop. But first, a riddle. I think for that you need to know every word from ten topics by heart. That’s a lot! What do you think? We’ll find out at the end of the lesson.'),
     ask: L3('«Bootstrap bilan» tugmasini bosing', 'Нажми «С Bootstrap»', 'Tap “With Bootstrap”'),
-    askDone: L3("O'n dars — bitta sayt", 'Десять уроков — один сайт', 'Ten lessons, one site')
+    askDone: L3("O'n mavzu — bitta sayt", 'Десять тем — один сайт', 'Ten topics, one site')
   },
   s2: {
     eyebrow: L3("Yo'l xaritasi", 'Карта пути', 'Route map'),
-    say: L3("Mana yo'limiz: o'nta bekat, har biri bitta darsdan. Har bekatda saytning bitta qismini qaytaramiz. Boshladik!", 'Вот наш путь: десять станций, каждая — один урок. На каждой станции возвращаем одну часть сайта. Поехали!', 'Here’s our route: ten stops, one per lesson. At each stop we bring back one part of the site. Let’s go!'),
+    say: L3("Mana yo'limiz: o'nta bekat, har biri bitta mavzudan. Har bekatda saytning bitta qismini qaytaramiz. Boshladik!", 'Вот наш путь: десять станций, каждая — одна тема. На каждой станции возвращаем одну часть сайта. Поехали!', 'Here’s our route: ten stops, one per topic. At each stop we bring back one part of the site. Let’s go!'),
     ask: L3("O'nta bekat", 'Десять станций', 'Ten stops')
   },
   st1: {
     eyebrow: L3('Ulash', 'Подключение', 'Connect'),
-    say: L3("Birinchi bekat, birinchi dars. Bootstrap ishlashi uchun head ichiga bitta qator kerak. Qaysi biri? Variantni tanlang, sahifa darrov ko'rsatadi.", 'Первая станция, первый урок. Чтобы Bootstrap работал, в head нужна одна строка. Какая? Выбери вариант — страница сразу покажет.', 'Stop one, lesson one. For Bootstrap to work, head needs one line. Which one? Pick an option, the page shows it right away.'),
+    say: L3("Birinchi bekat: ulash. Bootstrap ishlashi uchun head ichiga bitta qator kerak. Qaysi biri? Variantni tanlang, sahifa darrov ko'rsatadi.", 'Первая станция: подключение. Чтобы Bootstrap работал, в head нужна одна строка. Какая? Выбери вариант — страница сразу покажет.', 'Stop one: connecting. For Bootstrap to work, head needs one line. Which one? Pick an option, the page shows it right away.'),
     ask: L3("head ichiga qaysi qator?", 'Какую строку в head?', 'Which line goes in head?'),
     opts: {
       link: L3('link · bootstrap.min.css', 'link · bootstrap.min.css', 'link · bootstrap.min.css'),
@@ -167,7 +167,7 @@ const C = {
     ask: L3("Rasm telefonga sig'sin", 'Фото помещается в телефон', 'Make the photo fit the phone'),
     noThumb: L3("Rasm sig'di, lekin ramka ham qo'shildi. Faqat moslaydigan so'z kerak.", 'Фото поместилось, но добавилась рамка. Нужно слово, которое только подгоняет.', 'The photo fits, but a frame was added too. You need the word that only fits it.'),
     hints: [
-      L3("Uchinchi darsda rasmni ekranga moslaydigan so'z bor edi.", 'В третьем уроке было слово, которое подгоняет фото под экран.', 'Lesson three had a word that fits a photo to the screen.'),
+      L3("Rasmlar mavzusida rasmni ekranga moslaydigan so'z bor edi.", 'В теме про картинки было слово, которое подгоняет фото под экран.', 'In the images topic there was a word that fits a photo to the screen.'),
       L3("img va fluid, ya'ni egiluvchan degani.", 'img и fluid, то есть «гибкий».', 'img and fluid.'),
       L3("Yozing: img-fluid", 'Впиши: img-fluid', 'Type: img-fluid')
     ],

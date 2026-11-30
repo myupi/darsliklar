@@ -1,24 +1,28 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>To'garaklar</title>
+    <title>Krossovka do'koni</title>
     <style>
-      body { font-family: Arial, sans-serif; }
-      .kartalar { display: flex; gap: 5%; }
-      .karta { width: 30%; padding: 12px; border-radius: 10px; background-color: #E3F2FD; text-align: center; box-sizing: border-box; }
-      .belgi { font-size: 34px; }
-      @media (max-width: 600px) {
-        .kartalar { flex-direction: column; }
-        .karta { width: 100%; margin-bottom: 8px; }
+      body { background-color: #F4F6F8; font-family: Arial, sans-serif; }
+      .karta {
+        width: 240px;
+        padding: 16px;
+        background-color: white;
+        border-radius: 16px;
+        box-shadow: 0px 6px 14px silver;
+        border-top: 6px solid #FA4F28;
       }
+      .rasm { font-size: 70px; text-align: center; background-color: #FFF3E0; border-radius: 12px; }
+      h2 { font-size: 20px; }
+      .narx { padding: 4px 12px; border-radius: 12px; background-color: #FFD54F; font-weight: bold; }
     </style>
   </head>
   <body>
-    <h2>Bizning to'garaklar</h2>
-    <div class="kartalar">
-      <div class="karta"><div class="belgi">⚽</div><b>Futbol</b></div>
-      <div class="karta"><div class="belgi">🤖</div><b>Robototexnika</b></div>
-      <div class="karta"><div class="belgi">🎨</div><b>Rasm</b></div>
+    <div class="karta">
+      <div class="rasm">👟</div>
+      <h2>Tezkor Run 3</h2>
+      <p>Yugurish uchun yengil krossovka.</p>
+      <span class="narx">450 000 so'm</span>
     </div>
   </body>
 </html>

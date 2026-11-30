@@ -1,6 +1,7 @@
 // Полный замер уроков модуля Bootstrap в фоновом Chrome (20.11.2026, заказчик: «прогоним все уроки бутстрапа, на компе,
 // на телефоне, на планшете и на телефоне с открытой клавиатурой там, где это нужно»).
 //   node tools/bootstrap/sweep.mjs --lessons 01-vvedenie,02-cveta-i-knopki --sizes 360x640,768x1024,1280x720 --langs uz
+//        [--course css]   — другой курс (lessons/<курс>/), по умолчанию bootstrap
 //        [--kbd] [--screens 0-16 | 3,5,9] [--out папка] [--base URL] [--wait 3500]
 // Каждый экран открывается сразу (?start=N, голос «Быстро»). Замер:
 //   · нет .stage-content (урок упал), ошибки JavaScript (Runtime.exceptionThrown);
@@ -17,6 +18,7 @@ import { launchChrome, openPage } from '../qa/lesson-team/lib/chrome.mjs';
 const a = process.argv.slice(2);
 const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 const lessons = opt('--lessons', '').split(',').filter(Boolean);
+const course = opt('--course', 'bootstrap');   // курс уроков (lessons/<курс>/…): bootstrap по умолчанию, можно css, html (30.11.2026)
 const kbd = a.includes('--kbd');
 const sizes = (kbd ? '390x844' : opt('--sizes', '360x640,768x1024,1280x720')).split(',').map((s) => s.split('x').map(Number));
 const langs = opt('--langs', 'uz').split(',');
@@ -78,7 +80,7 @@ try {
         await page.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 720 });
         for (const n of screens) {
           errs = [];
-          await page.send('Page.navigate', { url: `${base}/player.html?file=bootstrap/${file}&lang=${lang}&voice=fast&start=${n}` });
+          await page.send('Page.navigate', { url: `${base}/player.html?file=${course}/${file}&lang=${lang}&voice=fast&start=${n}` });
           if (kbd) await sleep(600);
           if (kbd) await page.evaluate(KBD_JS).catch(() => null);
           await sleep(wait);

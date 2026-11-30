@@ -18,7 +18,7 @@
 
 // Рисунки-файлы для src и url(): простые цветные картинки.
 const wqSvg = (bg, em, w = 160, h = 120) => 'data:image/svg+xml;utf8,' + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${bg}"/><text x="50%" y="56%" font-size="${Math.round(h * 0.55)}" text-anchor="middle" dominant-baseline="middle">${em}</text></svg>`);
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><rect width="${w}" height="${h}" fill="${bg}"/><text x="50%" y="56%" font-size="${Math.round(h * 0.55)}" text-anchor="middle" dominant-baseline="middle">${em}</text></svg>`);
 const WQ_FILES = {
   'sher.png': wqSvg('#FDE68A', '🦁'), 'mushuk.png': wqSvg('#FBCFE8', '🐱'), 'it.png': wqSvg('#BFDBFE', '🐶'),
   'pingvin.png': wqSvg('#E0F2FE', '🐧'), 'robot.png': wqSvg('#DDD6FE', '🤖'), 'pitsa.png': wqSvg('#FED7AA', '🍕'),

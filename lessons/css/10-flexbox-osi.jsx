@@ -6925,16 +6925,16 @@ const C = {
   },
   s1: {
     eyebrow: L3("Javon", 'Полка', 'The shelf'),
-    say: L3("Salom! Sevimli sport turlarimga atab bitta javon yasadim. Kartochkalar do'kon vitrinasidagidek yonma-yon tursin degandim. Lekin qarang-chi: ular negadir bir-birining ostiga tushib olibdi. Qani, «Aylantirish» tugmasini bosing!",
+    say: L3("Sevimli sport turlarim uchun bitta javon yasadim. Kartochkalarni do'kon vitrinasidagidek yonma-yon qo'ymoqchi edim, ular esa negadir bir-birining ostiga tushib olibdi. Bu tartibni «Aylantirish» tugmasi o'zi tuzatib qo'yadi, bosib ko'ring.",
       'Привет! Я сделал полку для любимых видов спорта. Хотел, чтобы карточки стояли рядом, как на витрине магазина. Но смотри: они стоят друг под другом. Нажми «Превратить».',
       'Hi! I made a shelf for my favorite sports. I wanted the cards to stand side by side, like in a shop window. But look: they stand one under another. Tap “Transform”.'),
-    magic: L3("Voy, qarang! Kartochkalar bir qatorga tizilib oldi. Pastda to'q sariq strelka ham paydo bo'ldi: u kartochkalar qaysi tomonga qarab tizilganini ko'rsatib turibdi.", 'Вот! Карточки выстроились в ряд. Оранжевая стрелка снизу показывает, в какую сторону они выстроились.', 'There! The cards lined up in a row. The orange arrow below shows which way they lined up.'),
-    magicP: L3("Buni Flexbox usuli qildi. Kartochkalarni o'rab turgan ota qutiga display flex yozdik, flex esa inglizchada «moslashuvchan» degani.", 'Это сделал Flexbox. Мы написали display flex для коробки-родителя, в которой лежат карточки, то есть гибкая коробка.', 'Flexbox did it. We wrote display flex for the parent box that holds the cards, meaning a flexible box.'),
-    done: L3("Bugun Flexbox yordamida elementlarni qatorga ham, ustunga ham terishni o'rganasiz. Kecha eski fayllarimni titkilab, javonning eng birinchi kodini topib oldim. Unda display flex ota qutiga emas, har bir kartochkaning o'ziga yozilgan ekan. Menimcha, kartochkalar baribir qatorga tizilaveradi. Siz-chi, bu eski kod javonni qanday ko'rsatadi deb o'ylaysiz? Dars oxirida uni ishga tushirib ko'ramiz.",
-      'Сегодня ты научишься расставлять элементы в ряд и в столбик с помощью Flexbox. Но сначала загадка. В первый раз я написал display flex каждой карточке. По-моему, они всё равно должны выстроиться в ряд. Как думаешь, я прав? Ответ найдём вместе в конце урока.',
-      'Today you’ll learn to line elements up in a row and in a column with Flexbox. But first, a riddle. The first time, I wrote display flex on each card itself. I think they should still line up in a row. What do you think, am I right? We’ll find the answer together at the end of the lesson.'),
+    magic: L3("Kartochkalar bir qatorga tizilib oldi! Pastda to'q sariq strelka ham paydo bo'ldi: u kartochkalar qaysi tomonga qarab tizilganini ko'rsatib turibdi.", 'Вот! Карточки выстроились в ряд. Оранжевая стрелка снизу показывает, в какую сторону они выстроились.', 'There! The cards lined up in a row. The orange arrow below shows which way they lined up.'),
+    magicP: L3("Buni Flexbox qildi, flex esa inglizchada «moslashuvchan» degani. Kodga qarang: tugma yangi qoida yozib qo'yibdi.", 'Это сделал Flexbox, то есть «гибкая коробка». Смотри в код: кнопка записала там новое правило.', 'Flexbox did it, a “flexible box”. Look at the code: the button wrote a new rule there.'),
+    done: L3("Bugun Flexbox bilan kartochkalarni qatorga ham, ustunga ham terishni o'rganasiz. Men esa bir reja tuzib qo'ydim. Tugma faqat bitta qoida yozdi, u ham javonning o'ziga. Menimcha, bu ortiqcha mehnat: qatorga tizilayotganlari kartochkalar-ku, shuning uchun har birining o'ziga display flex yozsam, yetadi! A siz nima deysiz: kartochkalar shunda ham qatorga tizilib oladimi? Rejamni sal keyinroq sinayman, oldin javonni yaxshilab o'rganib olaylik.",
+      'Сегодня ты научишься расставлять карточки и в ряд, и в столбик с помощью Flexbox. А у меня есть план. Кнопка записала всего одно правило, и то самой полке. По-моему, это лишний труд: в ряд ведь встают карточки, так что хватит написать display flex каждой из них! А ты как думаешь, карточки и тогда выстроятся в ряд? Свой план проверю чуть позже, а пока давай получше узнаем полку.',
+      'Today you’ll learn to line cards up in a row and in a column with Flexbox. I have a plan, though. The button wrote just one rule, and it went on the shelf itself. I think that’s extra work: it’s the cards that line up, so writing display flex on each of them should be enough! What do you think, will the cards line up in a row that way too? I’ll test my plan a bit later, but first let’s get to know the shelf properly.'),
     ask: L3('«Aylantirish» tugmasini bosing', 'Нажми «Превратить»', 'Tap “Transform”'),
-    askDone: L3("display: flex — ota qutiga", 'display: flex — коробке-родителю', 'display: flex goes on the parent box')
+    askDone: L3("Kartochkalar qatorga tizildi", 'Карточки встали в ряд', 'The cards lined up in a row')
   },
   s2: {
     eyebrow: L3("Ota va bolalar", 'Родитель и дети', 'Parent and children'),
@@ -6943,10 +6943,10 @@ const C = {
       L3("Hammasi oddiy: display flex faqat ota qutiga yoziladi, uning ichidagi bolalar esa o'zlari qatorga tizilib oladi.", 'display flex пишут коробке-родителю, а дети внутри неё встают в ряд.', 'display flex goes on the parent box, and the children inside line up in a row.'),
       L3("Jismoniy tarbiya darsida o'qituvchi «Qatorga turinglar!» deydi-yu, butun sinf bir qatorga tiziladi. Buyruqni o'qituvchi beradi, bajaradigan esa o'quvchilar. display flex ham ota qutining xuddi shunday buyrug'i, bolalar esa uni bajaradi.", 'Учитель говорит «встаньте в ряд!» — и ученики встают. flex — такая же команда коробки-родителя.', 'A teacher says “line up!” and the students line up. flex is that kind of command from the parent box.')
     ],
-    say: L3("Sahifaga bir qarang-chi. Kartochkalar bitta katta div ichida turibdi, uning class nomi javon. Bu katta quti kartochkalarning otasi bo'ladi, kartochkalar esa uning bolalari. Hozircha ular oddiy div, shuning uchun biri ostida biri turibdi.",
+    say: L3("Tasavvur qiling: kartochkalar bitta katta div ichida turibdi, uning class nomi javon. Bu katta quti kartochkalarning otasi, kartochkalar esa uning bolalari. Hozircha ular oddiy div, shuning uchun biri ostida biri turibdi.",
       'Посмотри на страницу. Карточки, то есть дети, лежат внутри одного большого div с классом javon. Эта большая коробка — их родитель. Сейчас карточки — обычные div, поэтому стоят друг под другом.',
       'Look at the page. The cards, the children, sit inside one big div with the class javon. This big box is their parent. Right now the cards are plain divs, so they stack one under another.'),
-    sayFlex: L3("Endi ota qutiga display flex beramiz. Ko'rdingizmi? Bolalar shu zahoti bir qatorga tizilib oldi! flex ota qutiga yoziladi, bolalar esa uning gapiga kiradi.", 'Теперь дадим коробке-родителю display flex. Смотри: дети сразу встали в ряд. Flex пишут родителю, а дети его слушаются.', 'Now give the parent box display flex. Look: the children lined up in a row at once. Flex goes on the parent, and the children follow it.'),
+    sayFlex: L3("Endi ota qutiga display flex beramiz. Bolalar shu zahoti bir qatorga tizilib oldi! flex ota qutiga yoziladi, bolalar esa uning gapiga kiradi.", 'Теперь дадим коробке-родителю display flex. Смотри: дети сразу встали в ряд. Flex пишут родителю, а дети его слушаются.', 'Now give the parent box display flex. Look: the children lined up in a row at once. Flex goes on the parent, and the children follow it.'),
     done: L3("Demak, display flex ota qutiga yoziladi, uning bolalari esa o'zlari qatorga tiziladi.", 'Значит, display flex пишут коробке-родителю, и её дети встают в ряд.', 'So display flex is written on the parent box, and its children line up in a row.'),
     askStart: L3("Qarang: kartochkalar — bolalar", 'Смотри: карточки — это дети', 'Watch: the cards are the children'),
     askFlex: L3("Qarang: ota qutiga flex", 'Смотри: flex коробке-родителю', 'Watch: flex on the parent box'),
@@ -6954,23 +6954,23 @@ const C = {
   },
   s3: {
     eyebrow: L3("Qatorga tering", 'Поставь в ряд', 'Line them up'),
-    say: L3("Endi navbat sizga! Kartochkalar yana biri ostida biri turib qolibdi. Ular bir qatorga tizilsin: buning uchun ota qutiga display qiymatini yozing.",
+    say: L3("Endi javonni o'zingiz tartibga solasiz. Kartochkalar yana biri ostida biri turib qolibdi: ularni bir qatorga tizish uchun ota qutiga display qiymatini yozing.",
       'Теперь твоя очередь. Карточки стоят друг под другом. Пусть они выстроятся в ряд: впиши значение display для коробки-родителя.',
       'Now it’s your turn. The cards are stacked. Line them up in a row: type the display value for the parent box.'),
     msgs: {
-      empty: L3("Maydon hali bo'm-bo'sh. Bu yerga bitta qisqa so'z yetadi.", 'Впиши значение: одно короткое слово.', 'Type the value: one short word.'),
+      empty: L3("Maydonda hali hech narsa yo'q. Bitta qisqa so'z yetarli.", 'Впиши значение: одно короткое слово.', 'Type the value: one short word.'),
       flexbox: L3("Flexbox deb butun usulni aytishadi. display uchun esa qisqaroq qiymat kerak: flex so'zining o'zi.", 'Flexbox — это название способа. Значение для display короче: просто flex.', 'Flexbox is the name of the technique. The value for display is shorter: just flex.'),
-      bad: L3("Bunday so'zni brauzer bilmaydi, shuning uchun javon o'zgarmadi. display uchun yozgan so'zingizni bir tekshiring.", 'Браузер не узнал это слово. Проверь слово для display.', 'The browser didn’t recognize that word. Check the word for display.'),
+      bad: L3("Javon o'zgarmadi, chunki bu so'z brauzerga notanish. display uchun yozganingizni yana bir marta o'qib chiqing.", 'Браузер не узнал это слово. Проверь слово для display.', 'The browser didn’t recognize that word. Check the word for display.'),
       block: L3("block bilan kartochkalar hozirgidek biri ostida biri qolaveradi. Ularni qatorga boshqa so'z teradi.", 'С block карточки так и останутся друг под другом.', 'With block the cards stay stacked.'),
       none: L3("none bilan javonim butunlay ko'rinmay qoldi-ku! Kartochkalar ko'rinib tursin, faqat qatorda.", 'С none полка совсем пропала. Карточки должны быть видны в ряд.', 'With none the shelf disappeared. The cards should be visible in a row.'),
-      other: L3("Bu qiymat kartochkalarni qatorga termaydi. Oldingi ekranda ularni qatorga tizgan so'zni yozing.", "Это другое значение. Нужно то слово, от которого на прошлом экране карточки встали в ряд.", "That’s a different value. You need the word that put the cards in a row on the last screen.")
+      other: L3("Bu qiymat kartochkalarni qatorga termaydi. Javonni qatorga tizgan so'zni eslang-da, yozing.", "Это другое значение. Нужно то слово, от которого на прошлом экране карточки встали в ряд.", "That’s a different value. You need the word that put the cards in a row on the last screen.")
     },
     hints: [
-      L3("Oldingi ekran esingizdami? display xususiyatidan keyin qaysi so'z kartochkalarni qatorga qo'ygandi?", "Вспомни прошлый экран: какое слово после display поставило карточки в ряд?", "Remember the last screen: which word after display put the cards in a row?"),
+      L3("Javon qatorga tizilganini esingizdami? display xususiyatidan keyin qaysi so'z yozilgan edi?", "Вспомни прошлый экран: какое слово после display поставило карточки в ряд?", "Remember the last screen: which word after display put the cards in a row?"),
       L3("Javob Flexbox so'zining boshida turibdi: flex.", 'Начало слова Flexbox: flex.', 'The start of the word Flexbox: flex.'),
       L3("flex deb yozing-da, «Tekshirish»ni bosing.", 'Впиши flex и нажми «Проверить».', 'Type flex and tap Check.')
     ],
-    ok: L3("Zo'r! Kartochkalar xuddi do'kon vitrinasidagidek bir qatorga tizildi.", 'Огонь! Карточки в ряд, как на витрине.', 'Awesome! The cards are in a row, just like a shop window.'),
+    ok: L3("Kartochkalar do'kon vitrinasidagidek bir qatorga tizildi: ota qutiga flex yozish yetarli ekan!", 'Огонь! Карточки в ряд, как на витрине.', 'Awesome! The cards are in a row, just like a shop window.'),
     ask: L3("Kartochkalarni qatorga tering", 'Поставь карточки в ряд', 'Line the cards up in a row')
   },
   s4: {
@@ -6988,8 +6988,8 @@ const C = {
     hint1: L3("Qaysi teg qolgan teglarni o'rab turibdi?", 'Какой тег содержит внутри остальные?', 'Which tag holds the others inside?'),
     hint2: L3("Ota teg bolalardan tepada ochiladi, ulardan pastda esa yopiladi.", 'Тег-родитель открывается в самом верху и закрывается в самом низу.', 'The parent tag opens at the very top and closes at the very bottom.'),
     hint3: L3("Bolalarni to'g'ridan-to'g'ri o'rab turgan teg qaysi? Hamma bolalar aynan shu tegning ichida turadi. U ochiladigan qatorni bosing.", "Нажми строку, которая открывает тег прямо вокруг детей: карточки, пункты меню или списка лежат именно в нём.", "Tap the line that opens the tag right around the children: the cards, menu items or list items sit directly inside it."),
-    right: L3("To'ppa-to'g'ri! Bu ota teg, flex aynan unga yoziladi.", 'Верно! Это тег-родитель, flex пишут ему.', 'Right! That’s the parent tag; flex goes on it.'),
-    ok: L3("Uchala koddan ham ota tegni topdingiz, endi uni hech qayerda adashtirmaysiz.", 'Всё верно! Ты сразу находишь тег-родитель.', 'All correct! You find the parent tag right away.'),
+    right: L3("Ana, ota teg! flex aynan unga yoziladi.", 'Верно! Это тег-родитель, flex пишут ему.', 'Right! That’s the parent tag; flex goes on it.'),
+    ok: L3("Mana, ota teg topildi! Menyuda ham, ro'yxatda ham, kartochkalarda ham uning o'rnini aytib berdingiz!", 'Всё верно! Ты сразу находишь тег-родитель.', 'All correct! You find the parent tag right away.'),
     outer: L3("Shoshilmang! Bu tashqi quti-ku, bolalar uning ichidagi boshqa tegda turibdi. Ularni to'g'ridan-to'g'ri o'rab turgan tegni toping.", "Это внешняя коробка: дети лежат не прямо в ней, а в теге внутри. Найди тег, который обнимает их напрямую.", "That’s the outer box: the children aren’t right inside it but in a tag inside it. Find the tag that wraps them directly.")
   },
   s5: {
@@ -6997,13 +6997,13 @@ const C = {
     help: [
       L3("To'q sariq strelkaga ko'z tashlang: kartochkalar qaysi tomonga tizilsa, u ham o'sha tomonga qarab turadi.", 'Посмотри на оранжевую стрелку: она показывает, в какую сторону выстраиваются карточки.', 'Look at the orange arrow: it shows which way the cards line up.'),
       L3("Bu yo'nalishni flex-direction belgilaydi. row bilan kartochkalar chapdan o'ngga, column bilan tepadan pastga tiziladi, reverse qo'shilsa, teskari tomonga yuradi.", 'flex-direction задаёт направление: row — слева направо, column — сверху вниз, reverse — в обратную сторону.', 'flex-direction sets the direction: row left to right, column top to bottom, reverse goes the opposite way.'),
-      L3("Kassa oldidagi navbatni ko'z oldingizga keltiring: hamma bir tomonga qarab turadi va o'sha tomonga siljiydi. flex-direction ham kartochkalar navbati qaysi tomonga qarashini aytib turadi.", 'Люди в очереди стоят в одну сторону. flex-direction говорит, куда «смотрит» очередь из карточек.', 'People in a line all face one way. flex-direction says which way the line of cards faces.')
+      L3("Do'kon kassasi oldidagi navbatni o'ylab ko'ring: hamma bir tomonga qarab turadi va o'sha tomonga siljiydi. flex-direction ham kartochkalar navbati qaysi tomonga qarashini aytib turadi.", 'Люди в очереди стоят в одну сторону. flex-direction говорит, куда «смотрит» очередь из карточек.', 'People in a line all face one way. flex-direction says which way the line of cards faces.')
     ],
-    say: L3("Kartochkalar qaysi tomonga tizilishini flex-direction xususiyati hal qiladi. Undagi direction so'zi inglizchada «yo'nalish» degani. Odatda bu yerda row turadi, shuning uchun kartochkalar qator bo'lib, chapdan o'ngga tiziladi. Qarang-chi, to'q sariq strelka ham aynan shu tomonga qarab turibdi.",
+    say: L3("Kartochkalar qaysi tomonga tizilishini flex-direction xususiyati hal qiladi. direction so'zi yo'nalish degani. Odatda bu yerda row turadi, shuning uchun kartochkalar qator bo'lib, chapdan o'ngga tiziladi. Qarang-chi, to'q sariq strelka ham aynan shu tomonga qarab turibdi.",
       'В какую сторону выстраиваться, говорит свойство flex-direction, то есть направление. Обычно это row, то есть ряд: слева направо. Оранжевая стрелка — это и есть направление.',
       'Which way they line up is set by the flex-direction property, meaning the direction. By default it’s row: left to right. The orange arrow is that very direction.'),
-    sayCol: L3("Endi row o'rniga column yozamiz, bu so'z inglizchada «ustun» degani. Mana, kartochkalar tepadan pastga tizildi, strelka ham pastga burilib oldi.", 'column, то есть столбик: карточки выстроились сверху вниз. Стрелка тоже смотрит вниз.', 'column: the cards lined up top to bottom. The arrow points down too.'),
-    sayRR: L3("Endi row yoniga reverse so'zini qo'shamiz. Ko'rdingizmi? Hammasi teskari bo'ldi: kartochkalar o'ngdan chapga tizildi, birinchisi endi eng o'ngda turibdi.", 'row-reverse, то есть ряд наоборот: справа налево. Смотри, первая карточка теперь справа.', 'row-reverse, a reversed row: right to left. Look, the first card is now on the right.'),
+    sayCol: L3("Endi row o'rniga column yozamiz, bu so'z ustun degani. Mana, kartochkalar tepadan pastga tizildi, strelka ham pastga burilib oldi.", 'column, то есть столбик: карточки выстроились сверху вниз. Стрелка тоже смотрит вниз.', 'column: the cards lined up top to bottom. The arrow points down too.'),
+    sayRR: L3("Endi row yoniga reverse so'zini qo'shamiz, u inglizchada «teskari» degani. Ko'rdingizmi? Hammasi teskari bo'ldi: kartochkalar o'ngdan chapga tizildi, birinchisi endi eng o'ngda turibdi.", 'row-reverse, то есть ряд наоборот: справа налево. Смотри, первая карточка теперь справа.', 'row-reverse, a reversed row: right to left. Look, the first card is now on the right.'),
     sayCR: L3("column-reverse bo'lsa-chi? Endi ustun teskari bo'lib qoldi: kartochkalar pastdan tepaga tizildi, birinchisi esa eng pastga tushib oldi.", 'column-reverse, то есть столбик наоборот: снизу вверх. Первая карточка — в самом низу.', 'column-reverse, a reversed column: bottom to top. The first card is at the very bottom.'),
     done: L3("Shunday qilib, yo'nalishni flex-direction beradi: row qatorga, column ustunga teradi, reverse qo'shilsa esa ikkalasi ham teskari bo'ladi.", 'Значит, flex-direction задаёт направление: row, column и их обратные варианты.', 'So flex-direction sets the direction: row, column and their reverses.'),
     askStart: L3("Qarang: row — chapdan o'ngga", 'Смотри: row — слева направо', 'Watch: row is left to right'),
@@ -7018,8 +7018,8 @@ const C = {
       'Теперь ты. На телефоне полка узкая, пусть карточки стоят столбиком, но flex остаётся: впиши значение flex-direction.',
       'Your turn. On a phone the shelf is narrow, so let the cards stand in a column while keeping flex: type the flex-direction value.'),
     msgs: {
-      empty: L3("Qiymat hali yozilmabdi. Ustun uchun bitta so'z kerak.", 'Впиши значение: одно слово.', 'Type the value: one word.'),
-      bad: L3("Brauzer bu so'zni tanimadi-yu, qoidani o'tkazib yubordi. Harflarini bittalab tekshirib chiqing.", 'Браузер не узнал это слово. Проверь буквы.', 'The browser didn’t recognize that word. Check the letters.'),
+      empty: L3("Qiymat hali yozilmabdi. Ustunni bildiradigan bitta so'z yozing.", 'Впиши значение: одно слово.', 'Type the value: one word.'),
+      bad: L3("Brauzer bu so'zni o'qiy olmadi-yu, qoidani tashlab ketdi. Harflarini bittalab tekshirib chiqing.", 'Браузер не узнал это слово. Проверь буквы.', 'The browser didn’t recognize that word. Check the letters.'),
       row: L3("row bilan kartochkalar hali ham qatorda turibdi. Bizga esa ustun kerak.", 'С row карточки остаются в ряд. Нужен столбик.', 'With row the cards stay in a row. We need a column.'),
       'row-reverse': L3("row-reverse kartochkalarni faqat teskari qatorga teradi. Ular tepadan pastga ustun bo'lib tursin.", 'Это ряд наоборот. Нужен столбик сверху вниз.', 'That’s a reversed row. We need a column, top to bottom.'),
       'column-reverse': L3("Oz qoldi! Ustun bo'ldi-yu, lekin teskari: birinchi kartochka pastda qolib ketdi. Tartib tepadan pastga bo'lsin.", 'Столбик, но наоборот: первая карточка внизу. Нужно сверху вниз.', 'A column, but reversed: the first card is at the bottom. We need top to bottom.'),
@@ -7030,7 +7030,7 @@ const C = {
       L3("Inglizchada ustun column deyiladi.", 'Столбик называется column.', 'It’s called column.'),
       L3("column so'zini yozing-da, «Tekshirish»ni bosing.", 'Впиши column и нажми «Проверить».', 'Type column and tap Check.')
     ],
-    ok: L3("Barakalla! Endi kartochkalar telefonga mos, ustun bo'lib turibdi.", 'Молодец! Карточки стоят столбиком.', 'Well done! The cards stand in a column.'),
+    ok: L3("Javon telefonga moslashdi: kartochkalar ustun bo'lib turibdi!", 'Молодец! Карточки стоят столбиком.', 'Well done! The cards stand in a column.'),
     ask: L3("Kartochkalar ustun bo'lsin", 'Сделай карточки столбиком', 'Put the cards in a column')
   },
   s7: {
@@ -7049,8 +7049,8 @@ const C = {
       { want: 'column-reverse', opts: ['row-reverse', 'column', 'column-reverse'],
         why: L3("Bu yerda ham ustun, lekin birinchi kartochka pastda qolgan. Teskari ustun column-reverse bilan bo'ladi.", 'Столбик, первая внизу: column-reverse.', 'A column with the first one at the bottom: column-reverse.') }
     ],
-    right: L3("Topdingiz!", 'Точно!', 'Exactly!'),
-    ok: L3("Uchala javonda ham yo'nalishni raqamlardan o'qib oldingiz! Kartochkalar endi sizdan hech narsani yashira olmaydi.", 'Всё верно! Ты читаешь направление по номерам.', 'All correct! You read the direction from the numbers.')
+    right: L3("Ha, shunday!", 'Точно!', 'Exactly!'),
+    ok: L3("Raqamlarga qarab yo'nalishni topdingiz! Endi kartochkalar qayoqqa tizilganini raqamlardan bilib olasiz.", 'Всё верно! Ты читаешь направление по номерам.', 'All correct! You read the direction from the numbers.')
   },
   s8: {
     eyebrow: L3("Ikki o'q", 'Две оси', 'Two axes'),
@@ -7066,11 +7066,11 @@ const C = {
     askStart: L3("Qarang: asosiy va ko'ndalang o'q", 'Смотри: главная и поперечная ось', 'Watch: the main and cross axes'),
     askStretch: L3("Qarang: ko'ndalang o'q bo'ylab cho'zildi", 'Смотри: растянулись по поперечной оси', 'Watch: stretched along the cross axis'),
     askCol: L3("Qarang: column — o'qlar almashdi", 'Смотри: column — оси поменялись', 'Watch: column swaps the axes'),
-    askDone: L3("Asosiy o'q — yo'nalish, ko'ndalang — unga tik", 'Главная ось — направление, поперечная — поперёк', 'Main axis is the direction, cross axis goes across')
+    askDone: L3("Asosiy o'q — yo'nalish, ko'ndalang o'q esa unga tik", 'Главная ось — направление, поперечная — поперёк', 'Main axis is the direction, cross axis goes across')
   },
   s9: {
     eyebrow: L3("O'ngdan chapga", 'Справа налево', 'Right to left'),
-    say: L3("Endi asosiy o'qni teskari burib ko'ring: u o'ngdan chapga yursin, birinchi kartochka esa eng o'ngda tursin. Buning uchun flex-direction qiymatini yozing.",
+    say: L3("Asosiy o'qni teskari burishni allaqachon ko'rdingiz, endi o'zingiz yozing: u o'ngdan chapga yursin, birinchi kartochka esa eng o'ngda tursin. flex-direction qiymatini yozing.",
       'Теперь ты. Пусть главная ось идёт справа налево: первая карточка — справа. Впиши значение flex-direction.',
       'Your turn. Let the main axis run right to left: the first card on the far right. Type the flex-direction value.'),
     msgs: {
@@ -7086,7 +7086,7 @@ const C = {
       L3("Shu ikki so'zni ulaymiz: oldin row, keyin chiziqcha, keyin reverse.", 'Два слова: row и reverse, между ними чёрточка.', 'Two words: row and reverse, with a dash between them.'),
       L3("Maydonga row-reverse yozib, «Tekshirish»ni bosing.", 'Впиши row-reverse и нажми «Проверить».', 'Type row-reverse and tap Check.')
     ],
-    ok: L3("Ajoyib! Asosiy o'q endi o'ngdan chapga yuryapti, birinchi kartochka esa eng o'ngda turibdi.", 'Отлично! Главная ось справа налево, первая карточка справа.', 'Great! The main axis runs right to left, the first card on the right.'),
+    ok: L3("Asosiy o'q burilib, o'ngdan chapga yuryapti, birinchi kartochka esa eng o'ngda turibdi!", 'Отлично! Главная ось справа налево, первая карточка справа.', 'Great! The main axis runs right to left, the first card on the right.'),
     ask: L3("Asosiy o'q o'ngdan chapga bo'lsin", 'Пусть главная ось идёт справа налево', 'Make the main axis run right to left')
   },
   s10: {
@@ -7107,8 +7107,8 @@ const C = {
       { dir: 'row-reverse', right: 'l', why: L3("row-reverse qatorni teskari buradi, o'q o'ngdan chapga yuradi.", 'row-reverse: справа налево.', 'row-reverse: right to left.') },
       { dir: 'column-reverse', right: 'u', why: L3("column-reverse ustunni teskari qiladi, o'q pastdan tepaga ko'tariladi.", 'column-reverse: снизу вверх.', 'column-reverse: bottom to top.') }
     ],
-    right: L3("Xuddi shunday!", 'Точно!', 'Exactly!'),
-    ok: L3("To'rtta kodda ham o'q qayoqqa ketishini adashmay topdingiz! Endi strelkani kodning o'zidan ko'ra olasiz.", 'Всё верно! Ты видишь ось прямо в коде.', 'All correct! You can see the axis right in the code.')
+    right: L3("Aniq!", 'Точно!', 'Exactly!'),
+    ok: L3("Kodga qarab o'q qayoqqa ketishini aytib berdingiz! Endi strelkani kodning o'zidan ko'ra olasiz.", 'Всё верно! Ты видишь ось прямо в коде.', 'All correct! You can see the axis right in the code.')
   },
   s11: {
     eyebrow: L3("Qachon ishlamaydi", 'Когда не работает', 'When it doesn’t work'),
@@ -7117,13 +7117,13 @@ const C = {
       L3("Ikki narsa muhim: flex so'zlari harfma-harf aniq yozilishi kerak, flex-direction esa faqat display flex bor joyda ishlay oladi.", 'Слова flex пишутся точно, а flex-direction работает только вместе с display flex.', 'Flex words must be exact, and flex-direction only works together with display flex.'),
       L3("Mashinada rulni qancha burmang, motor o'chiq bo'lsa, mashina joyidan qimirlamaydi. flex-direction ham xuddi rulga o'xshaydi: display flex yoqilmaguncha, u hech narsani burmaydi.", 'Пульт без батареек не работает, сколько ни жми кнопки. flex-direction так же не работает без display flex.', 'A remote doesn’t work without batteries, however hard you press. flex-direction doesn’t work without display flex either.')
     ],
-    say: L3("Javonimni yasayotganimda men ham uch marta qoqildim. Qani, o'sha joylarni birga ko'rib chiqamiz. Hozir javon flex, kartochkalar esa chiroyli ustun bo'lib turibdi.",
+    say: L3("Flexbox bilan ishlayotganda men ham adashib qolganman, hozir uchta holatni ko'rsataman. Hozircha javon flex, kartochkalar esa chiroyli ustun bo'lib turibdi.",
       'И во Flexbox бывают ошибки. Давай посмотрим на три. Сейчас полка flex, карточки столбиком.',
       'Flexbox has mistakes too. Let’s look at three. Right now the shelf is flex, the cards are in a column.'),
-    sayTypo: L3("Birinchi gal shoshib, column so'zining oxirgi harfini tushirib qoldiribman. Brauzer bunday so'zni tushunmadi va qoidani o'tkazib yubordi, shuning uchun kartochkalar yana qatorga qaytdi.", 'Первая: в слове column пропала буква. Браузер выбросил правило, направление снова ряд.', 'The first: a letter is missing in column. The browser threw the rule away, the direction is a row again.'),
-    sayFlexbox: L3("Ikkinchi gal display uchun flexbox deb yozibman. Lekin display bunday qiymatni bilmaydi, shuning uchun javonim oddiy div bo'lib qoldi.", 'Вторая: для display написано flexbox. Такого значения нет, полка осталась обычным div.', 'The second: display says flexbox. There’s no such value, the shelf stayed a plain div.'),
+    sayTypo: L3("Birinchisida shoshib, column so'zining oxirgi harfini tushirib qoldiribman. Brauzer bunday so'zni o'qiy olmadi, butun qoidani chetga surib qo'ydi, shuning uchun kartochkalar yana qatorga qaytdi.", 'Первая: в слове column пропала буква. Браузер выбросил правило, направление снова ряд.', 'The first: a letter is missing in column. The browser threw the rule away, the direction is a row again.'),
+    sayFlexbox: L3("Ikkinchisida display uchun flexbox deb yozibman. display bunday qiymat bilan ishlamaydi, javonim shu sabab oddiy div bo'lib qoldi.", 'Вторая: для display написано flexbox. Такого значения нет, полка осталась обычным div.', 'The second: display says flexbox. There’s no such value, the shelf stayed a plain div.'),
     sayNoFlex: L3("Uchinchisi eng ayyori: flex-direction yozibman-u, display flex yozishni unutibman. Yo'nalish faqat flex qutida ishlaydi, shuning uchun sahifada hech narsa o'zgarmadi.", 'Третья: flex-direction есть, а display flex нет. Направление работает только во flex-коробке, поэтому ничего не изменилось.', 'The third: there’s flex-direction but no display flex. Direction only works in a flex box, so nothing changed.'),
-    done: L3("Xullas, Flexbox so'zlarini harfma-harf yozamiz, flex-direction esa doim display flex bilan birga keladi.", 'Значит, слова пишутся точно, а flex-direction работает только вместе с display flex.', 'So the words must be exact, and flex-direction only works together with display flex.'),
+    done: L3("Demak, ikkita narsani unutmaymiz: flex so'zlarini harfma-harf yozamiz, flex-direction esa doim display flex bilan birga keladi.", 'Значит, слова пишутся точно, а flex-direction работает только вместе с display flex.', 'So the words must be exact, and flex-direction only works together with display flex.'),
     askStart: L3("Qarang: flex va column", 'Смотри: flex и column', 'Watch: flex and column'),
     askTypo: L3("Qarang: colum — harf yo'q", 'Смотри: colum — нет буквы', 'Watch: colum is missing a letter'),
     askFlexbox: L3("Qarang: flexbox — bunday qiymat yo'q", 'Смотри: flexbox — такого значения нет', 'Watch: flexbox isn’t a value'),
@@ -7132,13 +7132,13 @@ const C = {
   },
   s12: {
     eyebrow: L3("Tuzating", 'Исправь', 'Fix it'),
-    say: L3("Ana xolos, javonimga flex yozdim-ku, kartochkalar esa hali ham ustma-ust turibdi! Maydondagi qiymatda nimadir chalkash shekilli. Qani, uni topib, tuzatib bering.",
+    say: L3("Javonimga flex yozib qo'ydim, kartochkalar esa hamon ustma-ust turibdi, tushunolmayapman! Maydondagi qiymatda nimadir chalkash bo'lsa kerak. Qani, uni topib, tuzatib bering.",
       'Ой, я написал полке flex, а карточки всё равно друг под другом! В поле — моё значение. Найди ошибку и исправь.',
       'Oops, I wrote flex for the shelf, but the cards are still stacked! My value is in the field. Find the mistake and fix it.'),
     msgs: {
       empty: L3("Qiymat o'chib ketibdi-ku. Bitta qisqa so'z yozing.", 'Впиши значение: одно короткое слово.', 'Type the value: one short word.'),
       flexbox: L3("flexbox degani usulning nomi, display uni qiymat sifatida bilmaydi. So'zni qisqartiring.", 'flexbox — название способа, а не значение display. Сократи.', 'flexbox is the technique’s name, not a display value. Shorten it.'),
-      bad: L3("Bu so'zni brauzer tanimadi. display uchun nima yozganingizga yana bir qarang.", 'Браузер не узнал это слово. Проверь слово для display.', 'The browser didn’t recognize that word. Check the word for display.'),
+      bad: L3("Brauzer bu so'zni qabul qilmadi. Maydonga nima yozganingizni yana bir tekshiring.", 'Браузер не узнал это слово. Проверь слово для display.', 'The browser didn’t recognize that word. Check the word for display.'),
       other: L3("Kartochkalar hali ham qatorga tizilmadi, javon flex bo'lishi kerak.", 'Это другое значение. Карточки должны стоять в ряд.', 'That’s a different value. The cards should stand in a row.')
     },
     hints: [
@@ -7146,20 +7146,20 @@ const C = {
       L3("Ortiqchasi oxiridagi box so'zi.", 'Слово box в конце лишнее.', 'The word box at the end is extra.'),
       L3("box so'zini o'chirib, faqat flex qoldiring. Keyin «Tekshirish»ni bosing.", 'Оставь только flex и нажми «Проверить».', 'Leave just flex and tap Check.')
     ],
-    ok: L3("Ura, javonim tuzaldi! Kartochkalar yana bir qatorda turibdi.", 'Ура, заработало! Карточки в ряд.', 'Hooray, it works! The cards are in a row.'),
+    ok: L3("Javonim tuzaldi: kartochkalar yana bir qatorda turibdi!", 'Ура, заработало! Карточки в ряд.', 'Hooray, it works! The cards are in a row.'),
     ask: L3("Qiymatni tuzating", 'Исправь значение', 'Fix the value')
   },
   s13: {
     eyebrow: L3('Xatoni toping', 'Найди ошибку', 'Find the bug'),
-    say: L3("Endi yashirin muammoni qidiramiz. Kodda uchta qoida turibdi, ammo bittasi o'z ishini qilmayapti. Qaysi biri ekan? Javonga qarab toping-da, o'sha qoidani bosing.",
+    say: L3("Endi yashirin muammoni qidiramiz. Javonning uchta qoidasi yozilgan, ammo ulardan birining ta'siri javonda sezilmayapti. Kod bilan javonni solishtiring-da, sezilmayotgan qoida ustiga bosing.",
       'Теперь проверь себя. В коде три правила, но одно не работает. Посмотри на страницу и нажми это правило.',
       'Now check yourself. There are three rules in the code, but one doesn’t work. Look at the page and tap that rule.'),
-    say2: L3("Bir muammo hal bo'ldi! Endi kartochkalar boshqacha qiliq chiqardi. Qaysi qoida ishlamay qoldi ekan?", 'Класс, первая найдена! Теперь сломалось другое. Какое правило не работает?', 'Great, the first one is found! Now something else broke. Which rule doesn’t work?'),
+    say2: L3("Bir muammo hal bo'ldi! Endi kartochkalar boshqacha qiliq chiqardi. Bu safar qaysi qoidaning ta'siri yo'qolibdi?", 'Класс, первая найдена! Теперь сломалось другое. Какое правило не работает?', 'Great, the first one is found! Now something else broke. Which rule doesn’t work?'),
     ask: L3('Ishlamayotgan qoidani bosing', 'Нажми правило, которое не работает', 'Tap the rule that doesn’t work'),
-    fine: L3("Yo'q, bu qoida ishlab turibdi, uning natijasini javonda ko'rsa bo'ladi. Kodda yozilgan qaysi narsa javonda ko'rinmayapti?", 'Это правило работает: на странице видно, что оно сделало. Что не так, как в коде?', 'This rule works: you can see what it did on the page. What doesn’t match the code?'),
+    fine: L3("Yo'q, bu qoidaning natijasi javonda ko'rinib turibdi. Kodda yozilgani bilan javonda ko'ringani o'rtasida farq bor joyni qidiring.", 'Это правило работает: на странице видно, что оно сделало. Что не так, как в коде?', 'This rule works: you can see what it did on the page. What doesn’t match the code?'),
     found: {
-      typo: L3("Topdingiz! column so'zining oxirgi harfi tushib qolgan ekan.", 'Есть! В слове column не хватало буквы.', 'Found it! A letter was missing in column.'),
-      noflex: L3("Yana topdingiz! display flex yo'q ekan, shuning uchun yo'nalish ishlamagan.", 'Есть! Не было display flex, поэтому направление не работало.', 'Found it! There was no display flex, so the direction didn’t work.')
+      typo: L3("Ana shu qator! column so'zi bitta harfga kam yozilgan ekan.", 'Есть! В слове column не хватало буквы.', 'Found it! A letter was missing in column.'),
+      noflex: L3("Ikkinchisi ham qo'lga tushdi! Bu qoidaga display flex yozilmagan, yo'nalish shundan ishlamayapti.", 'Есть! Не было display flex, поэтому направление не работало.', 'Found it! There was no display flex, so the direction didn’t work.')
     },
     hint1: L3("Javonga qarang-chi: kod bir narsani aytyapti, javon esa boshqasini ko'rsatyapti. Farq qayerda ekan?", 'Посмотри на страницу: что не так, как в коде?', 'Look at the page: what doesn’t match the code?'),
     hint2: {
@@ -7167,61 +7167,61 @@ const C = {
       noflex: L3("Kodda teskari qator so'ralgan, kartochkalar esa ustma-ust turibdi. Bu qoidaga nima yetishmayapti ekan?", 'В коде написан обратный ряд, а карточки друг под другом. Чего не хватает?', 'The code says reversed row, but the cards are stacked. What’s missing?')
     },
     hint3: {
-      typo: L3("Uchinchi qoidaga qarang: u yerda colum deb yozilgan. O'sha qatorni bosing.", 'Ошибка в третьем правиле: colum. Нажми эту строку.', 'The bug is in the third rule: colum. Tap that line.'),
-      noflex: L3("Ikkinchi qoida ishlamayapti, chunki unda display flex yo'q. Shu qatorni bosing.", 'Не работает второе правило: нет display flex. Нажми эту строку.', 'The second rule doesn’t work: no display flex. Tap that line.')
+      typo: L3("Uchinchi qoidada colum yozilgan, bitta harf kam. Ustiga bosing.", 'Ошибка в третьем правиле: colum. Нажми эту строку.', 'The bug is in the third rule: colum. Tap that line.'),
+      noflex: L3("Ikkinchi qoida ishlamayapti, chunki unda display flex yo'q. Shu qatorni tanlang.", 'Не работает второе правило: нет display flex. Нажми эту строку.', 'The second rule doesn’t work: no display flex. Tap that line.')
     },
-    ok: L3("Mana endi kod ham, javon ham bir xil gapiryapti! Kodni javon bilan solishtirib, ishlamayotgan qoidani tez topyapsiz.", 'Супер! Обе найдены. Ты проверяешь Flexbox как настоящий разработчик.', 'Super! Both found. You check Flexbox like a real developer.')
+    ok: L3("Endi kod bilan javon bir-biriga to'g'ri kelyapti! Ikkalasini solishtirib, qoidadagi kamchilikni topish sizga endi qiyin emas.", 'Супер! Обе найдены. Ты проверяешь Flexbox как настоящий разработчик.', 'Super! Both found. You check Flexbox like a real developer.')
   },
   w1: {
     eyebrow: L3("Qoidani o'zingiz yozing", 'Напиши правило целиком', 'Write the rule yourself'),
-    say: L3("Endi saytimning menyusiga o'tamiz, u nav tegi ichida turibdi. Havolalar tepadan pastga, ustun bo'lib tursin: buning uchun nav tegini flex qilamiz va yo'nalish beramiz. Bu safar qoidani to'liq o'zingiz yozasiz: unda ikkita xususiyat bo'ladi, har biridan keyin nuqtali vergul qo'yiladi.",
+    say: L3("Javon bilan tanishdik, endi haqiqiy saytimning menyusiga o'tamiz: u nav tegining ichida yashaydi. Havolalar tepadan pastga, ustun bo'lib tursin: buning uchun nav tegini flex qilamiz va yo'nalish beramiz. Bu safar qoidani to'liq o'zingiz yozasiz: unda ikkita xususiyat bo'ladi, har biridan keyin nuqtali vergul qo'yiladi.",
       'Теперь напиши правило целиком. Меню лежит в теге nav. Пусть он будет flex, а ссылки стоят столбиком. В правиле будет два свойства, после каждого — точка с запятой.',
       'Now write the whole rule yourself. The menu is inside the nav tag. Make it flex, with the links in a column. The rule will have two properties, each followed by a semicolon.'),
     msgs: {
-      empty: L3("Maydon hali bo'sh. Qoida selektordan boshlanadi, keyin jingalak qavslar ichida xususiyatlar keladi.", 'Напиши правило: сначала селектор, потом в фигурных скобках свойства.', 'Write the rule: first the selector, then the properties inside curly braces.'),
-      braces: L3("Jingalak qavslar tushib qolibdi: qoidaga ochuvchi ham, yopuvchi ham kerak.", 'Правилу нужны фигурные скобки: открывающая и закрывающая.', 'The rule needs curly braces: an opening one and a closing one.'),
-      colon: L3("Xususiyat bilan qiymat o'rtasida ikki nuqta yo'q ekan.", 'Между свойством и значением нет двоеточия.', 'There’s no colon between the property and the value.'),
-      sel: L3("Menyu nav tegi ichida turibdi, shuning uchun selektor nav bo'ladi.", 'Меню лежит в теге nav: селектор — nav.', 'The menu is in the nav tag: the selector is nav.'),
-      noFlex: L3("Oldin nav tegini flex qilish kerak, buni display flex qiladi.", 'Сначала nav должен быть flex: display flex.', 'First nav has to be flex: display flex.'),
-      noDir: L3("flex bor, lekin havolalar hali ham qatorda turibdi. Endi yo'nalishni ham qo'shing.", 'flex есть, а ссылки пока в ряд. Допиши и направление.', 'flex is there, but the links are still in a row. Add the direction too.'),
+      empty: L3("Hali hech narsa yozilmagan. Birinchi selektor turadi, uning ortidan jingalak qavslar ochilib, xususiyatlar sanaladi.", 'Напиши правило: сначала селектор, потом в фигурных скобках свойства.', 'Write the rule: first the selector, then the properties inside curly braces.'),
+      braces: L3("Qoidaning qavslari yetishmayapti: jingalak qavsning ochuvchisi ham, yopuvchisi ham kerak.", 'Правилу нужны фигурные скобки: открывающая и закрывающая.', 'The rule needs curly braces: an opening one and a closing one.'),
+      colon: L3("Xususiyat nomidan keyin ikki nuqta qo'yilmabdi.", 'Между свойством и значением нет двоеточия.', 'There’s no colon between the property and the value.'),
+      sel: L3("Menyuni nav tegi o'rab turibdi, shuning uchun selektor nav bo'ladi.", 'Меню лежит в теге nav: селектор — nav.', 'The menu is in the nav tag: the selector is nav.'),
+      noFlex: L3("Birinchi navbatda nav tegi flex bo'lishi kerak: buni display flex qiladi.", 'Сначала nav должен быть flex: display flex.', 'First nav has to be flex: display flex.'),
+      noDir: L3("flex yozilgan, havolalar esa hamon qatorda turibdi. Yo'nalishni ham qo'shing.", 'flex есть, а ссылки пока в ряд. Допиши и направление.', 'flex is there, but the links are still in a row. Add the direction too.'),
       dir: L3("Yo'nalish biz xohlagandek chiqmadi. Havolalar tepadan pastga ustun bo'lib tursin.", 'Направление другое. Ссылки должны стоять столбиком сверху вниз.', 'The direction is different. The links should stand in a column, top to bottom.'),
-      bad: L3("Qaysidir so'z brauzerga notanish chiqdi. So'zlarni bittalab tekshirib chiqing.", 'Браузер не узнал это слово. Проверь слова.', 'The browser didn’t recognize that word. Check the words.'),
+      bad: L3("Qaysidir so'zda harf adashgan ko'rinadi. Har bir so'zni bittalab tekshiring.", 'Браузер не узнал это слово. Проверь слова.', 'The browser didn’t recognize that word. Check the words.'),
       semi: L3("Ikki xususiyat o'rtasiga nuqtali vergul kerak. Uni flex so'zidan keyin qo'ying.", "Между двумя свойствами нужна точка с запятой: поставь её после flex.", "Two properties need a semicolon between them: put one after flex.")
     },
     hints: [
       L3("Qoidada ikkita xususiyat bo'ladi: biri nav tegini flex qiladi, ikkinchisi yo'nalishni beradi.", 'Нужны два свойства: одно делает flex, второе задаёт направление.', 'Two properties are needed: one makes it flex, the other sets the direction.'),
-      L3("Birinchisi display flex, ikkinchisi flex-direction column bo'ladi.", 'display flex и flex-direction column.', 'display flex and flex-direction column.'),
-      L3("Namunaga qarang, u kod ostida turibdi. Harfma-harf maydonga ko'chiring, keyin «Tekshirish»ni bosing.", "Образец появился под кодом. Перепиши его в поле и нажми «Проверить».", "An example appeared under the code. Copy it into the field and tap Check.")
+      L3("Oldin display flex yoziladi, undan keyin flex-direction column.", 'display flex и flex-direction column.', 'display flex and flex-direction column.'),
+      L3("Kod ostidagi namunaga qarang. Uni maydonga aynan o'sha tartibda yozing, so'ng «Tekshirish»ni bosing.", "Образец появился под кодом. Перепиши его в поле и нажми «Проверить».", "An example appeared under the code. Copy it into the field and tap Check.")
     ],
-    ok: L3("Qoyil! Menyu ustun bo'ldi, havolalar esa ko'ndalang o'q bo'ylab eniga cho'zildi. Bu qoidani boshidan oxirigacha o'zingiz yozdingiz!", 'Отлично! Меню стало столбиком, а ссылки растянулись по ширине. Правило написано тобой целиком.', 'Great! The menu became a column, and the links stretched across the width. You wrote the whole rule yourself.'),
+    ok: L3("Menyu ustunga aylandi, havolalar esa ko'ndalang o'q bo'ylab eniga cho'zildi, qoidani esa yolg'iz o'zingiz yozdingiz!", 'Отлично! Меню стало столбиком, а ссылки растянулись по ширине. Правило написано тобой целиком.', 'Great! The menu became a column, and the links stretched across the width. You wrote the whole rule yourself.'),
     ask: L3("nav: flex va ustun", 'nav: flex и столбик', 'nav: flex and a column')
   },
   s14: {
     eyebrow: L3("O'z javoningiz", 'Своя полка', 'Your own shelf'),
-    say: L3("Endi o'zingizning javoningizni yasang! Javon allaqachon flex bo'lib turibdi. Yo'nalishni, kartochkalar fonini va ichki bo'shliqni o'zingiz tanlab yozing, keyin «Tayyor»ni bosing.",
+    say: L3("Javon sizning ixtiyoringizda! U allaqachon flex bo'lib turibdi. Yo'nalishni, kartochkalar fonini va ichki bo'shliqni o'zingiz tanlab yozing, keyin «Tayyor»ni bosing.",
       'Теперь сделай свою полку. Полка уже flex. Впиши любые значения для направления, фона карточек и внутреннего отступа. Потом нажми «Готово».',
       'Now make your own shelf. The shelf is flex. Type any values for the direction, the cards’ background and the inner space. Then tap “Done”.'),
     msgs: {
       dir: L3("Bunday yo'nalish yo'q ekan: \u2063{w}\u2064. row, column, row-reverse yoki column-reverse so'zlaridan birini yozing.", 'Браузер не узнал такое направление: \u2063{w}\u2064. Впиши row, column, row-reverse или column-reverse.', 'The browser didn’t recognize this direction: \u2063{w}\u2064. Type row, column, row-reverse or column-reverse.'),
-      color: L3("Brauzer bu rangni tanimadi: \u2063{w}\u2064. Rangning nomini yoki kodini yozib ko'ring.", 'Браузер не узнал такой цвет: \u2063{w}\u2064. Напиши название или код цвета.', 'The browser didn’t recognize this color: \u2063{w}\u2064. Write a color name or code.'),
-      pad: L3("Ichki bo'shliq uchun bunday qiymat bo'lmaydi: \u2063{w}\u2064. Son yozing-da, yoniga bo'sh joysiz px qo'shing.", 'Браузер не узнал такое значение: \u2063{w}\u2064. Напиши число и px без пробела.', 'The browser didn’t recognize this value: \u2063{w}\u2064. Write a number and px with no space.')
+      color: L3("Brauzer bu rangni topa olmadi: \u2063{w}\u2064. Rangning nomini yoki hex kodini yozib ko'ring.", 'Браузер не узнал такой цвет: \u2063{w}\u2064. Напиши название или код цвета.', 'The browser didn’t recognize this color: \u2063{w}\u2064. Write a color name or code.'),
+      pad: L3("Ichki bo'shliqqa bunday qiymat yozib bo'lmaydi: \u2063{w}\u2064. Son yozing, px esa uning yoniga, bo'sh joysiz qo'shiladi.", 'Браузер не узнал такое значение: \u2063{w}\u2064. Напиши число и px без пробела.', 'The browser didn’t recognize this value: \u2063{w}\u2064. Write a number and px with no space.')
     },
     hints: [
       L3("Har bir maydonga bittadan qiymat yoziladi.", 'В каждое поле — одно значение.', 'One value in each field.'),
       L3("Yo'nalishga to'rtta so'zdan birini yozing. Fonga rang, ichki bo'shliqqa esa son bilan px kerak.", 'Для направления — одно из четырёх слов; для фона — цвет; для отступа — число и px.', 'For the direction, one of the four words; for the background, a color; for the inner space, a number and px.'),
       L3("Masalan, row, gold va o'n ikki piksel yozsangiz bo'ladi. Keyin «Tayyor»ni bosing.", 'Например: row, gold и двенадцать пикселей. Потом нажми «Готово».', 'For example: row, gold and twelve pixels. Then tap “Done”.')
     ],
-    ok: L3("Voy, qanday chiroyli javon chiqdi! U butunlay sizniki.", 'Ого, как красиво! Это твоя полка.', 'Wow, how pretty! This is your shelf.'),
+    ok: L3("Qanday chiroyli javon chiqdi! U butunlay sizniki.", 'Ого, как красиво! Это твоя полка.', 'Wow, how pretty! This is your shelf.'),
     ask: L3("Uchta qiymatni yozing, «Tayyor»ni bosing", 'Впиши три значения и нажми «Готово»', 'Type three values, tap “Done”')
   },
   q1: {
     eyebrow: L3("To'g'rimi?", 'Верно или нет?', 'True or false?'),
-    say: L3("Javonim haqida to'rtta gap tayyorlab qo'ydim. Qaysi biri rost, qaysi biri yolg'on, eshitib ko'ring-da, «To'g'ri» yoki «Noto'g'ri» tugmasini bosing.", 'Теперь быстрая проверка. Я говорю фразу, а ты выбери: верно или неверно.', 'Now a quick check. I say a sentence, and you choose: true or false.'),
+    say: L3("Javonim haqida to'rtta gap tayyorladim, lekin hammasiga ishonmang. Eshiting-da, rostini «To'g'ri», yolg'onini esa «Noto'g'ri» tugmasi bilan belgilang.", 'Теперь быстрая проверка. Я говорю фразу, а ты выбери: верно или неверно.', 'Now a quick check. I say a sentence, and you choose: true or false.'),
     ask: L3("To'g'rimi yoki noto'g'rimi?", 'Верно или неверно?', 'True or false?'),
     card: L3('Gap', 'Фраза', 'Statement'),
     yes: L3("To'g'ri", 'Верно', 'True'),
     no: L3("Noto'g'ri", 'Неверно', 'False'),
-    right: L3('Barakalla!', 'Точно!', 'Exactly!'),
+    right: L3("Rost!", 'Точно!', 'Exactly!'),
     hint1: L3("Bu gap nima haqida ekan: flex qayerga yozilishi haqidami, yo'nalish yoki o'qlar haqidami?", 'О чём фраза: куда пишут flex, о направлении или об осях?', 'What’s the sentence about: where flex goes, the direction or the axes?'),
     hint2: L3("Esingizdami: flex ota qutiga yoziladi. column ustun yasaydi, reverse teskari buradi, yo'nalish esa faqat flex bilan ishlaydi.", 'Вспомни: flex пишут родителю, column — столбик, reverse — наоборот, а направление работает только с flex.', 'Remember: flex goes on the parent, column is a column, reverse flips it, and the direction only works with flex.'),
     items: [
@@ -7232,23 +7232,23 @@ const C = {
       { t: L3("row-reverse bilan birinchi kartochka eng o'ngda turadi.", 'При row-reverse первая карточка стоит справа.', 'With row-reverse the first card stands on the far right.'), right: true,
         why: L3("row-reverse kartochkalarni o'ngdan chapga teradi, shuning uchun birinchisi o'ngda qoladi.", 'Верно: row-reverse ставит справа налево.', 'Right: row-reverse goes right to left.') },
       { t: L3("display flex bo'lmasa ham flex-direction ishlaydi.", 'flex-direction работает и без display flex.', 'flex-direction works even without display flex.'), right: false,
-        why: L3("Aslida flex-direction faqat flex qutida ishlaydi, display flex bo'lmasa, u hech narsani o'zgartirmaydi.", 'На самом деле направление работает только во flex-коробке.', 'Actually the direction only works in a flex box.') }
+        why: L3("flex-direction faqat flex qutida ishlaydi, display flex bo'lmasa, u hech narsani o'zgartirmaydi.", 'На самом деле направление работает только во flex-коробке.', 'Actually the direction only works in a flex box.') }
     ],
-    ok: L3("Javonim haqidagi to'rtta gapning birortasi ham sizni aldolmadi! flex qutidagi o'qlar bilan yo'nalishlarni endi yaxshi bilasiz.", 'Всё верно! Ты отлично разбираешься в осях Flexbox.', 'All correct! You know Flexbox axes really well.')
+    ok: L3("Hech bir gap sizni chalg'itolmadi: javondagi o'qlar bilan yo'nalishlarni endi o'zingiz tushuntirib bera olasiz!", 'Всё верно! Ты отлично разбираешься в осях Flexbox.', 'All correct! You know Flexbox axes really well.')
   },
   s15: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
     say: [
-      { text: L3("Endi o'sha eski kodni ishga tushiramiz, unda display flex har bir kartochkaning o'ziga yozilgan. Natijaga qarang: kartochkalar baribir ustma-ust turibdi! Kim o'ylabdi deysiz. Kartochkaga yozilgan flex faqat uning ichidagi matnni tizadi, kartochkalarning o'zini emas.",
-        'Вернёмся к загадке. Помнишь, я написал display flex каждой карточке? Смотри: они всё равно стоят друг под другом! Я ошибся. Flex расставляет то, что внутри карточки, а не сами карточки.',
-        'Back to our riddle. Remember, I wrote display flex on each card? Look: they still stand one under another! I was wrong. Flex arranges what’s inside a card, not the cards themselves.'), k: 'riddle' },
+      { text: L3("Endi rejamni sinab ko'ramiz: kartochkalarning har biriga display flex yozilgan kodni ishga tushiramiz. Natijaga qarang: kartochkalar baribir ustma-ust turibdi! Rejam ish bermadi: kartochkaga yozilgan flex faqat uning ichidagi narsalarni tizadi, kartochkalarning o'zini emas.",
+        'Проверим мой план. Помнишь, я хотел написать display flex каждой карточке? Смотри: они всё равно стоят друг под другом! План не сработал: flex, написанный карточке, расставляет только то, что внутри неё, а не сами карточки.',
+        'Let’s test my plan. Remember, I wanted to write display flex on every card? Look: they still stand one under another! My plan failed: flex written on a card arranges only what’s inside it, not the cards themselves.'), k: 'riddle' },
       { text: L3("Kartochkalarni qatorga terish uchun esa flex ularning otasiga yoziladi, bizda bu javonning o'zi. Ana, endi ular yonma-yon turibdi!", 'Чтобы поставить карточки в ряд, flex пишут их родителю, то есть полке. Вот!', 'To put the cards in a row, flex goes on their parent, the shelf. There!'), k: 'riddle2' },
       { text: L3("Bu esa sizning javoningiz, undagi hamma qiymatni o'zingiz tanlagansiz!", 'Смотри, это твоя полка с твоими собственными значениями!', 'Look, this is your shelf with the values you picked yourself!'), k: 'own' },
-      { text: L3("Esingizda bo'lsin: display flex doim ota qutiga yoziladi.", 'display flex пишут коробке-родителю.', 'display flex goes on the parent box.'), k: 'flex' },
+      { text: L3("Eng muhimi shu: display flex doim ota qutiga yoziladi.", 'display flex пишут коробке-родителю.', 'display flex goes on the parent box.'), k: 'flex' },
       { text: L3("Qaysi tomonga tizilishini flex-direction aytadi: row, column va ularning teskarisi.", 'flex-direction задаёт направление: row, column и обратные.', 'flex-direction sets the direction: row, column and the reverses.'), k: 'dir' },
       { text: L3("Asosiy o'q aynan shu yo'nalish bo'ylab ketadi.", 'Главная ось идёт по этому направлению.', 'The main axis follows that direction.'), k: 'main' },
       { text: L3("Ko'ndalang o'q esa uni tik kesib o'tadi, bolalar o'sha o'q bo'ylab cho'zilib oladi.", 'А поперечная ось — поперёк неё, по ней дети растягиваются.', 'And the cross axis goes across it; the children stretch along it.'), k: 'cross' },
-      { text: L3("Tabriklayman! Javonim endi tartibli, siz esa elementlarni qatorga ham, ustunga ham tera olasiz. Keyingi darsda ularni o'qlar bo'ylab tekislashni o'rganamiz: o'rtaga, chetlarga, oralarida bo'sh joy qoldirib. Ko'rishguncha!",
+      { text: L3("Javonim endi tartibli: kartochkalar xohlagan tomonga tizila oladi. Siz esa elementlarni qatorga ham, ustunga ham, hatto teskari tomonga ham terib qo'ya olasiz. Keyingi darsda kartochkalarni o'qlar bo'ylab tekislashni o'rganamiz: o'rtaga yig'amiz, chetlarga tarqatamiz, oralariga bo'sh joy qo'yamiz. Javonim shunga tayyor!",
         'Ура! Теперь ты умеешь ставить элементы в ряд и в столбик. На следующем уроке научимся выравнивать их по осям: по центру, по краям и с промежутками. До встречи!',
         'Hooray! Now you can line elements up in a row and a column. Next lesson we’ll learn to align them along the axes: to the center, to the edges and with gaps. See you!') }
     ],

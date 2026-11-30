@@ -33,9 +33,16 @@ const h2Edits = [
   ROLES
 ];
 
-// S15 части 2 после удаления разгадки открывается репликой «Bu esa…» — без опоры; начало переписано (uz).
+// Часть 2: после крючка H2 (небо не сплошное) S8 не повторяет «маленькая картинка повторяется — это уже было», а объясняет,
+// почему вдруг мяч (на каждый язык своя пара). В целом уроке S8 идёт сразу после S7 и остаётся прежней.
+// Первая реплика итога S15 («Bu esa…» без опоры) переписана в самом исходнике урока.
 const textFixes = [
-  ["Bu esa sizning sahifangiz: foni ham, sarlavhasining rangi ham o'zingizniki!", "Mana sizning sahifangiz: foni ham, sarlavhasining rangi ham o'zingizniki!".replace('sarlavhasining', 'sarlavhaning')]
+  ["Kichik rasm o'zi takrorlanishini ko'rdingiz, lekin bu har doim ham kerak bo'lavermaydi.",
+    "Osmonga birozdan keyin qaytamiz, avval to'p bilan mashq qilib olamiz."],
+  ['Маленькая картинка сама повторяется — это уже было. Но так нужно не всегда.',
+    'К небу вернёмся чуть позже, а сначала потренируемся на мяче.'],
+  ['You’ve seen that a small picture repeats by itself. But you don’t always want that.',
+    'We’ll come back to the sky in a moment; first, some practice with the ball.']
 ];
 
 export default {
@@ -74,13 +81,13 @@ export default {
     roles: true,
     say: [
       { k: null, text: {
-        uz: "Ayting-chi, bugun qaysi fon sizga ko'proq yoqdi: tekis rangmi yoki rasmmi? Menga ikkalasi ham yoqdi: sarlavhaning orqasida oppoq chiziq turibdi, sahifaning orqasida esa moviy osmon.",
-        ru: 'Скажи-ка, какой фон тебе понравился больше: цветной или с картинкой? Мне нравятся оба: за заголовком белая полоса, а за страницей голубое небо.',
-        en: 'Tell me, which background did you like more: a plain color or a picture? I like both: a white strip behind the heading and a blue sky behind the page.' } },
+        uz: "Bugun ikkita fon yasadik: sarlavhaning orqasida oppoq chiziq, sahifaning orqasida esa moviy osmon. Menga ikkalasi ham yoqdi, sizga-chi?",
+        ru: 'Сегодня мы сделали два фона: белую полосу за заголовком и голубое небо за страницей. Мне понравились оба, а тебе?',
+        en: 'Today we made two backgrounds: a white strip behind the heading and a blue sky behind the page. I liked both, how about you?' } },
       { k: 'riddle', text: {
-        uz: "Mana o'sha kodim! Maydon uchun qo'shtirnoq ichida faqat fayl nomini yozgan edim. Sahifaga qarang-chi: maydon yo'q, fon oppoq! Siz osmonni yig'ganda url so'zi bilan qavslarni qo'ygan edingiz-ku. Mening kodimda ular yo'q, shuning uchun brauzer yozuvni tushunmaydi va o'tkazib yuboradi. Demak, men adashgan ekanman.",
-        ru: 'Вот мой старый код! Для поля я записал в кавычках только имя файла. Посмотри на страницу: поля нет, фон белый! В твоём коде с небом были слово url и скобки, а в моём их нет. Поэтому браузер не понимает запись и выбрасывает её. Выходит, я ошибся.',
-        en: 'Here’s my old code! For the field I wrote only the file name in quotes. Look at the page: no field, and the background is white! Your sky code had the word url and brackets, and mine has neither. So the browser doesn’t understand the line and throws it away. Turns out I was wrong.' } },
+        uz: "Endi dars boshidagi savolga qaytamiz. Mana, shoshib yozgan kodim! Qo'shtirnoq ichida faqat fayl nomi turibdi. Sahifaga qarang-chi: maydon yo'q, fon oppoq! Siz osmonni yig'ganda url so'zi bilan qavslarni qo'ygan edingiz-ku, meniki esa ularsiz. Brauzer bunday yozuvni tushunolmaydi va qoidani tashlab ketadi. Yo'lni qisqartirmoqchi bo'lib, vaqtni yutmadim, yo'qotdim: kodni baribir to'ldirishga to'g'ri keldi.",
+        ru: 'Вернёмся к вопросу из начала урока. Вот мой торопливый код! В кавычках только имя файла. Смотри на страницу: поля нет, фон белый! В твоём коде с небом были слово url и скобки, а в моём их нет. Браузер не понимает такую запись и выбрасывает её. Я хотел сократить путь и выиграть время, а потерял: код всё равно пришлось доделывать.',
+        en: 'Back to the question from the start of the lesson. Here’s my hurried code! Only the file name is in the quotes. Look at the page: no field, and the background is white! Your sky code had the word url and brackets, and mine has neither. The browser doesn’t understand such a line and throws it away. I wanted a shortcut to save time, but I lost it: I had to finish the code anyway.' } },
       { k: 'color', text: {
         uz: "Bugun fonning ikki turi bilan tanishdik. Birinchisi rang: background-color qaysi selektorga yozilsa, o'sha elementning orqasini bo'yaydi. body bo'lsa butun sahifani, h1 bo'lsa sarlavhani.",
         ru: 'Сегодня мы познакомились с двумя видами фона. Первый — цвет: background-color красит фон того элемента, для которого он написан. Для body — всю страницу, для h1 — заголовок.',
@@ -97,9 +104,9 @@ export default {
     roles: true,
     say: [
       { k: 'image', text: {
-        uz: "G'alati-ku: osmon bir butun emas! Qarang-chi, bitta kichkina rasm qayta-qayta terilgan, quyosh ham, bulutlar ham har joyda takrorlanyapti.",
-        ru: 'Странно: небо какое-то не сплошное! Смотри, одна маленькая картинка повторяется снова и снова: и солнце, и облака.',
-        en: 'Strange: the sky isn’t one piece! Look, one small picture repeats again and again, the sun and the clouds too.' } },
+        uz: "Klubimning saytiga yana qaytdik. G'alati-ku: osmon bir butun emas! Qarang-chi, bitta kichkina rasm qayta-qayta terilgan, quyosh ham, bulutlar ham har joyda takrorlanyapti.",
+        ru: 'Опять наш клубный сайт. Странно: небо какое-то не сплошное! Смотри, одна маленькая картинка повторяется снова и снова: и солнце, и облака.',
+        en: 'Back at the club site. Strange: the sky isn’t one piece! Look, one small picture repeats again and again, the sun and the clouds too.' } },
       { k: null, text: {
         uz: "Yulduzchalar bilan ham shunday bo'lgan edi: kichkina rasm o'zi takrorlanib ketadi. Menga esa bitta katta osmon kerak, butun sahifaga yoyilgani. Sizningcha, buni qanday qilsa bo'ladi?",
         ru: 'Со звёздочками было так же: маленькая картинка повторяется сама. А мне нужно одно большое небо на всю страницу. Как думаешь, как этого добиться?',

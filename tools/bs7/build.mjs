@@ -39,4 +39,7 @@ naborRedaktor(gen);
 }
 
 mkdirSync(join(root, 'lessons/bootstrap'), { recursive: true });
-execFileSync('node', [join(root, '.claude/skills/novyy-urok/scripts/sobrat.mjs'), join(here, 'bs7.src.jsx'), join(root, 'lessons/bootstrap/08-formy.jsx'), 'bootstrap'], { stdio: 'inherit' });
+// --gen-only: только папка gen/ (для сборки уроков частями, tools/qism/build.mjs), без сборки самого урока.
+if (!process.argv.includes('--gen-only')) {
+  execFileSync('node', [join(root, '.claude/skills/novyy-urok/scripts/sobrat.mjs'), join(here, 'bs7.src.jsx'), join(root, 'lessons/bootstrap/08-formy.jsx'), 'bootstrap'], { stdio: 'inherit' });
+}

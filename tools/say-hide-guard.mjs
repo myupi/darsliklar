@@ -6,7 +6,7 @@
 // метках U+2063 … U+2064 — на экране видно, канон вырезает его перед озвучкой (sayHideCut, swapSayHide в
 // tools/build-canon.mjs; в коде — sayHide(x)).
 //
-// Что проверяет скрипт. В исходниках уроков и практик курса HTML он находит все озвучиваемые строки (L3(uz, ru, en) и
+// Что проверяет скрипт. В исходниках уроков и практик курсов HTML и CSS он находит все озвучиваемые строки (L3(uz, ru, en) и
 // свойства uz:/ru:/en:), вырезает размеченные куски и смотрит на плейсхолдеры {имя}, которые остались без меток.
 // Каждый такой плейсхолдер обязан быть записан в реестр безопасных — tools/say-hide-safe/*.json:
 //   { "tools/amaliyot8/a8.src.jsx": { "want": "правильный ответ из задания", "tag": "ожидаемый тег из условия" } }
@@ -18,15 +18,17 @@
 //   node tools/say-hide-guard.mjs <файл> [<файл>] — только указанные (ниже по шаблонам; прочие молча пропускаются)
 //   import { checkSources } from './say-hide-guard.mjs' — для сборщика (.claude/skills/novyy-urok/scripts/sobrat.mjs)
 //
-// Сейчас под защитой курс HTML (шаблон SCOPE). Другие курсы подключаются добавлением шаблона и записей в реестр.
+// Сейчас под защитой курсы HTML и CSS (шаблон SCOPE). Другие курсы («ИИ», Bootstrap, Tilda, JavaScript) подключаются
+// добавлением шаблона и записей в реестр после аудита.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, resolve, relative, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SAFE_DIR = join(ROOT, 'tools/say-hide-safe');
-// Файлы, на которые распространяется защита: уроки, практики и общие наборы курса HTML.
-const SCOPE = /^tools\/(amaliyot[1-9]|zagolovki2|royxat3|havola4|rasm5|forma6|forma7|sayt8|final9|redaktor28|bdizayn16|kollazh|l2-helpers|qism\/conf|qism\/pconf)\/[^/]+\.(jsx|mjs)$/;
+// Файлы, на которые распространяется защита: уроки, практики и общие наборы курсов HTML и CSS
+// (CSS подключён 29.11.2026: tools/css1…css17, tools/cssp, tools/cssp/parts, tools/qism/conf-css).
+const SCOPE = /^tools\/(amaliyot[1-9]|zagolovki2|royxat3|havola4|rasm5|forma6|forma7|sayt8|final9|redaktor28|bdizayn16|kollazh|l2-helpers|qism\/conf|qism\/pconf|qism\/conf-css|css([1-9]|1[0-7])|cssp|cssp\/parts)\/[^/]+\.(jsx|mjs)$/;
 const SKIP = /(^|\/)(build[^/]*\.mjs|nabor\.mjs)$/;
 
 // ── Разбор строк исходника ──────────────────────────────────────────────────

@@ -106,14 +106,14 @@ const C = {
   },
   s1: {
     eyebrow: L3('Zerikarli sayt', 'Скучный сайт', 'A boring site'),
-    say: L3("Hammaga salom! HTML kursida sayt yasashni birga o'rgangan edik, esingizdami? Mana, mening saytim: sarlavhasi ham bor, matni ham bor, hammasi ishlayapti. Lekin bir qarang-chi, u juda zerikarli ekan: hamma yoq faqat oq bilan qora. Xo'sh, uni qanday qilib chiroyli qilamiz? Qani, «Aylantirish» tugmasini bosing!",
+    say: L3("Yangi kursga xush kelibsiz! HTML kursida sayt yasashni o'rgangan edik, esingizdami? Mana, o'shanda yasagan saytim: sarlavhasi ham bor, matni ham bor, hammasi joyida. Faqat bitta kamchiligi bor: hamma yoq oq bilan qora, ko'zga hech narsa urilmaydi. Uni qanday qilib chiroyli qilamiz? Siz faqat «Aylantirish» tugmasini bosing, qolganini o'zi ko'rsatadi.",
       'Привет! В курсе HTML мы научились делать сайты. Вот мой сайт: есть заголовок, есть текст, всё работает. Но смотри, он очень скучный: всё белое и чёрное. Ну и как сделать его красивым? Нажми «Превратить».',
       'Hi! In the HTML course we learned to build sites. Here’s my site: it has a heading, it has text, everything works. But look, it’s really boring: everything is black and white. So how do we make it pretty? Tap “Transform”.'),
-    magic: L3("Voy-voy, qarang! Sarlavha to'q sariq bo'ldi, matn yashil rangga kirdi, fon esa och sariqqa bo'yaldi. Saytim jonlanib ketdi-ku!", 'Ого! Заголовок стал оранжевым, текст — зелёным, а фон — светло-жёлтым. Сайт ожил!', 'Whoa! The heading turned orange, the text green, and the background light yellow. The site came alive!'),
+    magic: L3("Ko'zingizga ishonyapsizmi? Sarlavha to'q sariq bo'ldi, matn yashil rangga kirdi, fon esa och sariqqa bo'yaldi. Sayt butunlay jonlanib ketdi-ku!", 'Ого! Заголовок стал оранжевым, текст — зелёным, а фон — светло-жёлтым. Сайт ожил!', 'Whoa! The heading turned orange, the text green, and the background light yellow. The site came alive!'),
     magicP: L3("Eng qizig'i nima, bilasizmi? HTML kodida birorta harf ham o'zgarmadi! Demak, saytga ranglarni boshqa bir til berdi. Bu tilning nomi CSS.", 'Самое интересное: в HTML-коде не изменилось ни одной буквы. Цвета дал другой язык. Его зовут CSS.', 'The coolest part: not a single letter changed in the HTML code. The colors came from another language. It’s called CSS.'),
-    done: L3("Bugun CSS nima ekanini bilib olasiz, o'z sahifangizni ham ranglarga bo'yaysiz. HTML kursida atributni tenglik belgisi bilan yozardik-ku. Men ham sarlavhaga xuddi shunday, color teng orange deb yozib qo'ydim. Keling, bahslashamiz: men sarlavha to'q sariq bo'ladi, deyman! Siz-chi, qaysi tomondasiz? Hozircha sir bo'lib tursin: dars oxirida o'sha qatorni birga ochib, kim yutganini ko'ramiz.",
-      'Сегодня ты узнаешь, что такое CSS, и раскрасишь свою страницу. Но сначала маленькая загадка. Я хотел покрасить заголовок сам. В HTML атрибут мы писали через знак «равно», правда? Поэтому я и для h1 написал color равно orange. По-моему, заголовок теперь станет оранжевым. Как думаешь, я прав? Ответ найдём вместе в конце урока.',
-      'Today you’ll find out what CSS is and color your own page. But first, a little riddle. I wanted to color the heading myself. In HTML we wrote attributes with an equals sign, right? So for h1 I wrote color equals orange. I think the heading will turn orange now. What do you think, am I right? We’ll find the answer together at the end of the lesson.'),
+    done: L3("Bugun CSS nima ekanini bilib olasiz, o'z sahifangizni ham ranglarga bo'yaysiz. Lekin shu darsdan oldin sarlavhani o'zim bo'yab ko'rgandim. HTML kursida atributni tenglik belgisi bilan yozardik-ku, shuning uchun color teng orange deb yozib qo'ydim. Brauzer nima demoqchi ekanimni o'zi tushunib oladi, deb o'yladim. Siz nima deysiz: sarlavha to'q sariq bo'ldimi? Javobini hozircha aytmayman, oxirida o'sha qatorni birga ochib ko'ramiz.",
+      'Сегодня ты узнаешь, что такое CSS, и раскрасишь свою страницу. Но сначала маленькая загадка. Я решил покрасить заголовок сам. В HTML атрибут мы писали через знак «равно», правда? Поэтому для h1 я написал color равно orange. Браузер ведь умный, подумал я, и сам поймёт, что я имел в виду. Как думаешь, заголовок стал оранжевым? Ответ найдём вместе в конце урока.',
+      'Today you’ll find out what CSS is and color your own page. But first, a little riddle. I decided to color the heading myself. In HTML we wrote attributes with an equals sign, right? So for h1 I wrote color equals orange. The browser is smart, I thought, it will figure out what I meant. What do you think, did the heading turn orange? We’ll find the answer together at the end of the lesson.'),
     ask: L3('«Aylantirish» tugmasini bosing', 'Нажми «Превратить»', 'Tap “Transform”'),
     askDone: L3("CSS saytga ko'rinish beradi", 'CSS даёт сайту внешний вид', 'CSS gives a site its look')
   },
@@ -122,9 +122,9 @@ const C = {
     help: [
       L3("Oldin kodga bir qarang-chi: HTML teglari o'sha-o'sha, faqat head ichida yangi style tegi paydo bo'ladi. Keyin brauzerga ko'z tashlang: style ichiga qoida yozilishi bilan sarlavha bo'yalib qoladi.", 'Посмотри на код: есть теги HTML, а потом внутри head появляется тег style. Посмотри в браузер: когда в style появляется правило, заголовок окрашивается.', 'Look at the code: there are HTML tags, then a style tag appears inside head. Look at the browser: when a rule appears in style, the heading gets colored.'),
       L3("Bu yerda ikkita til birga ishlayapti. HTML sahifada nima borligini aytadi: sarlavha, matn, rasm. CSS esa ular qanday ko'rinishini aytadi va head ichidagi style tegida yashaydi.", 'HTML говорит, что есть на странице: заголовок, текст, картинка. А CSS — как они выглядят. CSS живёт в теге style внутри head.', 'HTML says what’s on the page: a heading, text, a picture. CSS says how they look. CSS lives in the style tag inside head.'),
-      L3("Uy qurishni tasavvur qiling: oldin devorlar tiklanadi, keyin ular bo'yaladi. HTML xuddi shu devorlarga o'xshaydi, CSS esa ularni bo'yaydigan bo'yoqqa.", 'Когда строят дом, сначала ставят стены, потом их красят. HTML — это стены, а CSS — краска.', 'When a house is built, the walls go up first, then they get painted. HTML is the walls, CSS is the paint.')
+      L3("Uy qurishni tasavvur qiling: oldin devorlar quriladi, keyin ularni bo'yashadi. Saytda ham shunday: HTML devorlarni quradi, CSS esa bo'yoq bo'ladi, devorlarga rang beradi.", 'Когда строят дом, сначала ставят стены, потом их красят. HTML — это стены, а CSS — краска.', 'When a house is built, the walls go up first, then they get painted. HTML is the walls, CSS is the paint.')
     ],
-    say: L3("Keling, endi saytimni nima bo'yaganini birga ko'ramiz! HTML sahifada nima borligini aytadi: sarlavha bormi, matn bormi, rasm bormi. CSS esa ularning qanday ko'rinishini aytadi: rangini, o'lchamini, qayerda turishini. Qani, CSS qayerga yozilishini kuzatib turing.",
+    say: L3("Endi aniqlaymiz: saytimni aslida nima bo'yadi? Oldin ikkita narsani ajratib olaylik. HTML sahifada nimalar borligini aytadi: sarlavha bormi, matn bormi, rasm bormi. CSS esa ularning qanday ko'rinishini aytadi: rangini, o'lchamini, qayerda turishini. Hozir CSS qayerga yozilishini ko'rasiz.",
       'Давай раскроем секрет. HTML говорит, что есть на странице: заголовок, текст, картинка. А CSS говорит, как они выглядят, то есть их цвет, размер и место. Смотри, куда пишется CSS.',
       'Let’s reveal the secret. HTML says what’s on the page: a heading, text, a picture. CSS says how they look: their color, size and place. Watch where CSS is written.'),
     sayStyle: L3("Mana, head ichida yangi teg paydo bo'ldi: style tegi. CSS kodi aynan shuning ichiga yoziladi. Sezdingizmi, style ham title kabi head ichida yashaydi. Sahifada esa hali hech narsa o'zgarmadi, chunki style ichi hozircha bo'm-bo'sh.",
@@ -148,7 +148,7 @@ const C = {
       'Now it’s your turn. Let’s make the heading blue. The spot for the color in the rule is empty. Find blue among the colors below and type its English name. The browser changes as soon as you type.'),
     msgs: {
       empty: L3("Hali hech narsa yozilmabdi-ku. Ikki nuqtadan keyin rangning nomini yozing.", 'Впиши название цвета после двоеточия.', 'Type the color name after the colon.'),
-      notColor: L3("Brauzer bunday rangni tanimadi. Rangning nomini inglizcha, xuddi pastdagi ro'yxatdagidek yozib ko'ring.", 'Браузер не знает такого цвета. Напиши название по-английски, как внизу.', 'The browser doesn’t know that color. Type the name in English, as shown below.'),
+      notColor: L3("Bunday rang nomini brauzer bilmas ekan. Pastdagi ro'yxatdagidek, inglizcha yozib ko'ring.", 'Браузер не знает такого цвета. Напиши название по-английски, как внизу.', 'The browser doesn’t know that color. Type the name in English, as shown below.'),
       other: L3("Sarlavha boshqa rangga bo'yalib qoldi-ku. Bizga esa ko'k kerak, uning inglizchasi blue bo'ladi.", 'Это другой цвет. Нам нужен синий, по-английски blue.', 'That’s a different color. We need blue.')
     },
     hints: [
@@ -156,7 +156,7 @@ const C = {
       L3("CSS ranglarni inglizcha nomidan taniydi. Pastdagi ro'yxatdan ko'k rangni toping-chi.", 'Название цвета пишут по-английски. Посмотри на список цветов внизу.', 'Color names are written in English. Look at the list of colors below.'),
       L3("Ko'k inglizcha blue bo'ladi. Shu so'zni ikki nuqtadan keyin yozing.", 'Синий по-английски — blue. Впиши его после двоеточия.', 'Blue is blue. Type it after the colon.')
     ],
-    ok: L3("Zo'r, sarlavham ko'k bo'ldi! Siz CSS kodiga birinchi so'zingizni yozdingiz.", 'Огонь! Заголовок стал синим. Ты написал свою первую строку CSS!', 'Awesome! The heading is blue. You wrote your first CSS!'),
+    ok: L3("Sarlavham ko'kka bo'yaldi! Siz CSS kodiga birinchi so'zingizni yozdingiz, brauzer esa uni o'qib, darrov ishga tushirdi.", 'Огонь! Заголовок стал синим. Ты написал свою первую строку CSS!', 'Awesome! The heading is blue. You wrote your first CSS!'),
     ask: L3("color uchun ko'k rangning nomini yozing", 'Впиши в color название синего цвета', 'Type the name of blue in color')
   },
   s4: {
@@ -178,7 +178,7 @@ const C = {
       { k: 'color', right: 'css',
         why: L3("So'zlar o'sha-o'sha qolibdi-yu, faqat rangi o'zgaribdi. Rangni esa CSS beradi.", 'Слова те же, изменился только цвет. Цвет даёт CSS.', 'The words are the same, only the color changed. CSS gives the color.') },
       { k: 'para', right: 'html',
-        why: L3("Sahifada yangi abzas paydo bo'libdi. Unga yangi p tegi kerak bo'ladi, teglar esa HTML kodida yoziladi.", 'На странице появился новый абзац. Для него нужен новый тег p — это HTML.', 'A new paragraph appeared. It needs a new p tag, and that’s HTML.') },
+        why: L3("Sahifada yangi abzas paydo bo'libdi. Yangi abzas uchun yangi p tegi yoziladi, teglar esa HTML kodida turadi, demak, HTML o'zgargan.", 'На странице появился новый абзац. Для него нужен новый тег p — это HTML.', 'A new paragraph appeared. It needs a new p tag, and that’s HTML.') },
       { k: 'bg', right: 'css',
         why: L3("Matn joyida turibdi, faqat sahifaning foni bo'yalib qolibdi. Fonni ham CSS beradi-ku.", 'Текст не изменился, покрасился фон страницы. Фон тоже даёт CSS.', 'The text didn’t change; the page background got colored. CSS gives the background too.') }
     ],
@@ -188,14 +188,14 @@ const C = {
     eyebrow: L3("Qoida nimadan tuzilgan", 'Из чего правило', 'What a rule is made of'),
     help: [
       L3("Qoidani chapdan o'ngga bittalab o'qib chiqing-chi: oldin selektor turibdi, keyin jingalak qavslar ochiladi, ularning ichida esa xususiyat, ikki nuqta va qiymat keladi.", 'Посмотри на части правила по очереди: сначала селектор, потом фигурные скобки, внутри свойство, двоеточие и значение.', 'Look at the rule’s parts in order: first the selector, then the curly braces, inside them the property, a colon and the value.'),
-      L3("Har bir bo'lakning o'z ishi bor. Selektor qaysi tegni bezashimizni aytadi, xususiyat nimani o'zgartirishimizni, qiymat esa qanday o'zgartirishimizni. Jingalak qavslar bo'lsa qoida qayerda boshlanib, qayerda tugashini ko'rsatadi.", 'Селектор говорит, какой тег оформляем. Свойство — что меняем, значение — как меняем. Фигурные скобки — начало и конец правила.', 'The selector says which tag to style. The property says what to change, the value says how. The curly braces are the start and end of the rule.'),
-      L3("Jamoangizga «Darvozabonning futbolkasi qizil bo'lsin», deb aytdingiz, deylik. Kimning futbolkasi? Darvozabonniki, demak, darvozabon selektor bo'ladi. Futbolka xususiyat bo'ladi, qizil esa qiymat. CSS qoidasi ham xuddi shunday tuziladi.", 'Скажи другу: «Али, сделай футболку красной». Али — это селектор, футболка — свойство, красная — значение.', 'Tell a friend: “Ali, make your T-shirt red.” Ali is the selector, the T-shirt is the property, red is the value.')
+      L3("Har bir bo'lakning o'z ishi bor: selektor qaysi tegni bezashni tanlaydi, xususiyat nimani o'zgartirishni aytadi, qiymat esa uni qanday o'zgartirishni. Jingalak qavslar qoida qayerda boshlanib, qayerda tugashini ko'rsatadi.", 'Селектор говорит, какой тег оформляем. Свойство — что меняем, значение — как меняем. Фигурные скобки — начало и конец правила.', 'The selector says which tag to style. The property says what to change, the value says how. The curly braces are the start and end of the rule.'),
+      L3("Jamoangizga «Darvozabonning futbolkasi qizil bo'lsin», deb aytdingiz, deylik. Kimga aytdingiz? Darvozabonga, bu selektor. Nimani o'zgartirdingiz? Futbolkani, bu xususiyat. Qanday qilib? Qizil qilib, bu qiymat. CSS qoidasi ham xuddi shunday tuziladi.", 'Скажи команде: «Вратарь, сделай футболку красной». Вратарь — это селектор, футболка — свойство, красная — значение.', 'Tell your team: “Goalkeeper, make your T-shirt red.” The goalkeeper is the selector, the T-shirt is the property, red is the value.')
     ],
     say: L3("Keling, endi bitta qoidani bo'laklarga bo'lib ko'ramiz. Qarang, u bor-yo'g'i bitta qator, lekin undagi har bir belgining o'z ishi bor.", 'Давай разберём одно правило по частям. Оно маленькое, но у каждого знака своя работа.', 'Let’s take one rule apart. It’s small, but every sign has its job.'),
-    sayTag: L3("Eng boshida selektor turadi. Bu so'z inglizchada «tanlovchi» degani: u qaysi tegni bezashimizni tanlab beradi. Biz bu yerga p yozganmiz, demak, abzaslar bo'yaladi.", 'В начале стоит селектор, то есть слово, которое говорит, какой тег мы оформляем. Здесь это p, значит, покрасятся абзацы.', 'First comes the selector: the word that says which tag we style. Here it’s p, so the paragraphs get colored.'),
+    sayTag: L3("Eng boshida selektor turadi. Bu so'z inglizchada «tanlovchi» degani: u qaysi tegni bezashimizni tanlaydi. Biz bu yerga p yozganmiz, demak, abzaslar bo'yaladi.", 'В начале стоит селектор, то есть слово, которое говорит, какой тег мы оформляем. Здесь это p, значит, покрасятся абзацы.', 'First comes the selector: the word that says which tag we style. Here it’s p, so the paragraphs get colored.'),
     sayBrace: L3("Undan keyin jingalak qavslar keladi. HTML kodidagi ochuvchi va yopuvchi teglar yodingizdami? Bu qavslar ham xuddi shunday ishlaydi: qoida qayerda boshlanib, qayerda tugashini ko'rsatadi.", 'Дальше идут фигурные скобки. Они показывают начало и конец правила, как открывающий и закрывающий тег.', 'Next come the curly braces. They show where the rule starts and ends, like an opening and a closing tag.'),
     sayProp: L3("Qavslarning ichida esa xususiyat turibdi: u nimani o'zgartirishimizni aytadi. Bizda xususiyat o'rnida color turibdi, demak, matnning rangi o'zgaradi.", 'Внутри скобок — свойство, то есть что мы меняем. color меняет цвет текста.', 'Inside the braces is the property: what we change. color changes the text color.'),
-    sayVal: L3("Xususiyatdan keyin ikki nuqta turadi, undan keyin qiymat keladi. Qiymat esa rang qanday o'zgarishini aytadi: green yashil degani.", 'После свойства — двоеточие, а потом значение, то есть как именно мы меняем. Здесь это green, зелёный.', 'After the property comes a colon, then the value: how exactly we change it. Here it’s green.'),
+    sayVal: L3("Xususiyatdan keyin ikki nuqta turadi, undan keyin esa qiymat keladi. Qiymat rang qanday bo'lishini aytadi: masalan, green inglizchada yashil degani.", 'После свойства — двоеточие, а потом значение, то есть как именно мы меняем. Здесь это green, зелёный.', 'After the property comes a colon, then the value: how exactly we change it. Here it’s green.'),
     saySemi: L3("Eng oxirida nuqtali vergul turibdi. U brauzerga «Shu xususiyat tugadi», deb aytadi.", 'В конце стоит точка с запятой. Она говорит, что свойство закончилось.', 'At the end there’s a semicolon. It says the property is finished.'),
     done: L3("Demak, har bir qoida shu tartibda yoziladi: selektor, jingalak qavs, xususiyat, ikki nuqta, qiymat va oxirida nuqtali vergul.", 'Значит, правило устроено так: селектор, фигурная скобка, свойство, двоеточие, значение и точка с запятой.', 'So a rule goes like this: selector, curly brace, property, colon, value and semicolon.'),
     askStart: L3("Qarang: qoidaning bo'laklari", 'Смотри: части правила', 'Watch: the parts of a rule'),
@@ -217,21 +217,21 @@ const C = {
   },
   s6: {
     eyebrow: L3("Qoidani yig'ing", 'Собери правило', 'Build the rule'),
-    say: L3("Qarang-chi, bu qoidaning jingalak qavslari bo'm-bo'sh qolibdi! Uni o'zingiz yig'ib bering. Bo'laklarni tartib bilan bosing yoki ushlab, joyiga olib boring: oldin xususiyat, keyin ikki nuqta, undan keyin qiymat va nuqtali vergul.",
+    say: L3("Qarang-chi, bu qoidaning jingalak qavslari bo'm-bo'sh qolibdi! Ichini o'zingiz to'ldirib bering. Qaysi bo'lak qayerda turishi esingizdami? Bo'laklarni tartib bilan bosing yoki ushlab, joyiga olib boring.",
       'Теперь собери правило сам. Внутри скобок пусто. Нажимай или перетаскивай куски по порядку: сначала свойство, потом двоеточие, потом значение и точка с запятой.',
       'Now build the rule yourself. The braces are empty. Tap or drag the pieces in order: first the property, then the colon, then the value and the semicolon.'),
     why: {
       prop: L3("Shoshilmang! Qavslar ichida eng oldin xususiyat keladi: u nimani o'zgartirishimizni aytadi. Bu yerda u color bo'ladi.", 'Внутри скобок сначала стоит свойство: что меняем. Это color.', 'Inside the braces the property comes first: what we change. That’s color.'),
       colon: L3("Oz qoldi! Xususiyatdan keyin darrov ikki nuqta turadi, qiymat esa undan keyin keladi.", 'После свойства ставится двоеточие.', 'After the property comes a colon.'),
       val: L3("Hechqisi yo'q! Ikki nuqtadan keyin qiymat keladi, bizda u rangning nomi bo'ladi.", 'После двоеточия идёт значение, то есть название цвета.', 'After the colon comes the value: the color name.'),
-      semi: L3("Endi faqat oxirgi bo'lak qoldi: xususiyatni nuqtali vergul tugatadi.", 'В конце ставится точка с запятой.', 'At the end comes a semicolon.')
+      semi: L3("Qarang-chi, bitta bo'lak qoldi: xususiyat tugaganini nuqtali vergul bildiradi.", 'В конце ставится точка с запятой.', 'At the end comes a semicolon.')
     },
     hints: [
       L3("Qoidada qaysi bo'lak nima ish qilardi, bir eslab ko'ring-chi. Oldin nimani o'zgartirishni aytamiz, keyin qanday o'zgartirishni, oxirida esa xususiyat tugaganini bildiramiz.", 'Вспомни части правила: что меняем, как и где кончается.', 'Remember the parts of a rule: what we change, how, and where it ends.'),
       L3("Tartibi mana bunday: xususiyat, ikki nuqta, qiymat, keyin nuqtali vergul.", 'Порядок такой: свойство, двоеточие, значение, точка с запятой.', 'The order is: property, colon, value, semicolon.'),
       L3("Yonib turgan bo'lakni bosing, navbat aynan unga keldi.", 'Нажми горящий кусок: он следующий.', 'Tap the glowing piece: it’s the next one.')
     ],
-    ok: L3("Ajoyib! Qoida yig'ildi-yu, abzaslar shu zahoti yashilga bo'yaldi.", 'Отлично! Правило собрано, и абзацы стали зелёными.', 'Great! The rule is built and the paragraphs turned green.'),
+    ok: L3("Bo'laklar o'z joyini topdi, abzaslar esa shu zahoti yashil bo'ldi!", 'Отлично! Правило собрано, и абзацы стали зелёными.', 'Great! The rule is built and the paragraphs turned green.'),
     ask: L3("Bo'laklarni tartib bilan qo'ying", 'Поставь куски по порядку', 'Put the pieces in order')
   },
   s7: {
@@ -243,14 +243,14 @@ const C = {
       val: L3("qiymat: qanday qilib o'zgartiramiz", 'значение: как меняем', 'value: how we change it')
     },
     why: {
-      sel: L3("Unday emas: p tegning nomi-ku. U qaysi tegni bezashimizni aytadi, demak, p selektor bo'ladi.", 'p — имя тега. Оно говорит, какой тег оформляем, значит, это селектор.', 'p is a tag name. It says which tag we style, so it’s the selector.'),
-      prop: L3("O'ylab ko'ring-chi: color nimani o'zgartiradi? Matnning rangini! Demak, color xususiyat bo'ladi.", 'color говорит, что меняем: цвет текста. Значит, это свойство.', 'color says what we change: the text color. So it’s the property.'),
-      val: L3("Hechqisi yo'q! green rang qanaqa bo'lishini aytadi: «Yashil bo'lsin», deydi. Shuning uchun green qiymat bo'ladi.", 'green говорит, как меняем: делаем зелёным. Значит, это значение.', 'green says how we change it: make it green. So it’s the value.')
+      sel: L3("Unday emas: p degani tegning nomi-ku. Qoida aynan shu tegni bezaydi, demak, p selektor bo'ladi.", 'p — имя тега. Оно говорит, какой тег оформляем, значит, это селектор.', 'p is a tag name. It says which tag we style, so it’s the selector.'),
+      prop: L3("O'ylab ko'ring-chi: color nimani o'zgartiradi? Matnning rangini! Demak, color xususiyat ekan.", 'color говорит, что меняем: цвет текста. Значит, это свойство.', 'color says what we change: the text color. So it’s the property.'),
+      val: L3("Hechqisi yo'q! green rang qanaqa bo'lishini aytadi: «Yashil bo'lsin», deydi. Shuning uchun green qiymat deyiladi.", 'green говорит, как меняем: делаем зелёным. Значит, это значение.', 'green says how we change it: make it green. So it’s the value.')
     },
     pairOk: {
-      sel: L3("Ana! p selektor bo'ladi, u qaysi tegni bezashni tanlaydi.", 'Верно, p — селектор.', 'Right, p is the selector.'),
-      prop: L3("To'ppa-to'g'ri! color xususiyat bo'ladi.", 'Верно, color — свойство.', 'Right, color is the property.'),
-      val: L3("Xuddi shunday! green qiymat bo'ladi.", 'Верно, green — значение.', 'Right, green is the value.')
+      sel: L3("Aynan shu! p qaysi tegni bezashni ko'rsatib turibdi, shuning uchun u selektor.", 'Верно, p — селектор.', 'Right, p is the selector.'),
+      prop: L3("To'ppa-to'g'ri! color matnning rangini o'zgartiradi, demak, u xususiyat.", 'Верно, color — свойство.', 'Right, color is the property.'),
+      val: L3("Xuddi shunday! green rang qanday bo'lishini aytadi, shuning uchun u qiymat.", 'Верно, green — значение.', 'Right, green is the value.')
     },
     pickFirst: L3("Oldin chapdan bo'lakni tanlang.", 'Сначала выбери часть слева.', 'First pick a part on the left.'),
     hints: [
@@ -258,7 +258,7 @@ const C = {
       L3("Qavsdan oldin selektor turadi, ikki nuqtadan oldin xususiyat, ikki nuqtadan keyin esa qiymat.", 'Перед скобкой — селектор, перед двоеточием — свойство, после двоеточия — значение.', 'Before the brace is the selector, before the colon the property, after the colon the value.'),
       L3("Yonib turgan juftlikni bosing: oldin chapdagisini, keyin o'ngdagisini.", 'Нажми горящую пару.', 'Tap the glowing pair.')
     ],
-    ok: L3("Qoyil! Endi qoidaning har bir bo'lagi nima ish qilishini bilasiz.", 'Класс! Теперь ты знаешь каждую часть правила.', 'Great! Now you know every part of a rule.'),
+    ok: L3("Qoidaning har bir bo'lagini tanidingiz: endi qaysi belgi nima ish qilishini bilasiz!", 'Класс! Теперь ты знаешь каждую часть правила.', 'Great! Now you know every part of a rule.'),
     ask: L3("Bo'lakni, keyin uning vazifasini bosing", 'Нажми часть, потом её работу', 'Tap a part, then its job'),
     askPlace: L3("Endi uning vazifasini bosing", 'Теперь нажми её работу', 'Now tap its job')
   },
@@ -266,13 +266,13 @@ const C = {
     eyebrow: L3("Qoida nimani bo'yaydi", 'Что красит правило', 'What a rule colors'),
     help: [
       L3("Selektorga bir qarang, keyin sahifaga ham. Sezdingizmi, selektor o'zgarishi bilan sahifaning boshqa qismi bo'yalyapti.", 'Посмотри на селектор и на страницу: меняется селектор — красится другая часть страницы.', 'Look at the selector and the page: when the selector changes, a different part of the page gets colored.'),
-      L3("Nega shunday? Chunki qoida faqat selektorda yozilgan tegni bezaydi. body esa butun sahifani o'rab turadi, shuning uchun uning qoidasi hamma joyga yetadi. Ikkita qoidani ketma-ket yozsak ham, ular bir-biriga xalaqit bermaydi: har biri o'z tegini bezaydi.", 'Какой тег в селекторе, тот правило и оформляет. body — это вся страница. Несколько правил пишут одно за другим.', 'Whichever tag is in the selector, that’s what the rule styles. body is the whole page. Several rules are written one after another.'),
-      L3("Sinfda o'qituvchi «Qizlar, o'rningizdan turing», desa, faqat qizlar turadi, o'g'il bolalar esa o'tiraveradi. Selektor ham xuddi shunday: faqat nomi aytilgan teglar o'zgaradi.", 'Если в классе сказать «девочки, встаньте», встанут только девочки. Селектор так же: меняются только названные теги.', 'Say “girls, stand up” in class and only the girls stand. A selector works the same way: only the named tags change.')
+      L3("Qoida faqat selektorda nomi aytilgan tegni bo'yaydi. body esa butun sahifani o'rab turadi, shuning uchun uning qoidasi hamma joyga yetib boradi. Ikkita qoida ketma-ket tursa ham, ular bir-biriga halal bermaydi: har biri o'z tegi bilan ovora.", 'Какой тег в селекторе, тот правило и оформляет. body — это вся страница. Несколько правил пишут одно за другим.', 'Whichever tag is in the selector, that’s what the rule styles. body is the whole page. Several rules are written one after another.'),
+      L3("Uyingizni bo'yayotgan ustaga «Faqat eshikni bo'yang» desangiz, u devorlarga tegmaydi. Selektor ham ustaga aytilgan shu ko'rsatmaga o'xshaydi: nomi aytilgan teglargina bo'yaladi.", 'Если в классе сказать «девочки, встаньте», встанут только девочки. Селектор так же: меняются только названные теги.', 'Say “girls, stand up” in class and only the girls stand. A selector works the same way: only the named tags change.')
     ],
-    say: L3("Endi selektorni yaqindan ko'rib chiqamiz, chunki qoida qaysi tegni bezashini aynan u hal qiladi. Qarang, hozir selektor h1 bo'lgani uchun faqat sarlavha to'q sariq bo'lib turibdi.", 'Селектор очень важен: он говорит, к какому тегу относится правило. Смотри, сейчас селектор h1, поэтому оранжевый только заголовок.', 'The selector matters a lot: it says which tag the rule works on. Look, the selector is h1 now, so only the heading is orange.'),
-    sayP: L3("Endi h1 o'rniga p deb yozdik. Ko'rdingizmi? Sarlavha yana qop-qora bo'lib qoldi, ikkala abzas esa to'q sariqqa bo'yaldi.", 'Теперь заменим селектор на p. Заголовок снова чёрный, а оба абзаца стали оранжевыми.', 'Now we switch the selector to p. The heading is black again, and both paragraphs turned orange.'),
+    say: L3("Selektorni yaqindan ko'raylik: qoidaning eng boshida turgan bo'lak qaysi tegni bezashni hal qiladi. Hozir u h1, shuning uchun faqat sarlavha to'q sariq bo'lib turibdi.", 'Селектор очень важен: он говорит, к какому тегу относится правило. Смотри, сейчас селектор h1, поэтому оранжевый только заголовок.', 'The selector matters a lot: it says which tag the rule works on. Look, the selector is h1 now, so only the heading is orange.'),
+    sayP: L3("Endi h1 o'rniga p deb yozdik. Sarlavha yana qop-qora bo'lib qoldi, ikkala abzas esa to'q sariqqa bo'yaldi. Ko'rdingizmi, p qoidasi sarlavhaga tegmadi.", 'Теперь заменим селектор на p. Заголовок снова чёрный, а оба абзаца стали оранжевыми. Правило для p заголовок не тронуло.', 'Now we switch the selector to p. The heading is black again, and both paragraphs turned orange. The p rule didn’t touch the heading.'),
     sayBody: L3("Pastiga yana bitta qoida qo'shdik: body uchun background-color, ya'ni fon rangi degani. body butun sahifani o'rab turadi, shuning uchun hamma yoq och ko'k bo'lib ketdi.", 'Добавим ещё одно правило: цвет фона для body. body — это вся страница, поэтому всё стало голубым.', 'Let’s add one more rule: a background color for body. body is the whole page, so everything turned light blue.'),
-    done: L3("Ko'rdingizmi? Selektorda qaysi teg tursa, qoida o'shani bezaydi. Qoida bir nechta bo'lsa, ular bir-birining ostidan ketma-ket yoziladi.", 'Значит, какой тег в селекторе — тот правило и оформляет. А несколько правил пишутся одно за другим.', 'So whatever tag is in the selector, that’s what the rule styles. And several rules are written one after another.'),
+    done: L3("Demak, selektorda qaysi teg tursa, qoida o'shani bezaydi. Qoidalar bir nechta bo'lsa, ularni bir-birining tagiga, ketma-ket yozamiz.", 'Значит, какой тег в селекторе — тот правило и оформляет. А несколько правил пишутся одно за другим.', 'So whatever tag is in the selector, that’s what the rule styles. And several rules are written one after another.'),
     askStart: L3('Qarang: selektor h1', 'Смотри: селектор h1', 'Watch: the selector h1'),
     askP: L3('Qarang: selektor p', 'Смотри: селектор p', 'Watch: the selector p'),
     askBody: L3('Qarang: body uchun qoida', 'Смотри: правило для body', 'Watch: a rule for body'),
@@ -282,10 +282,10 @@ const C = {
     eyebrow: L3('Selektorni yozing', 'Впиши селектор', 'Type the selector'),
     say: L3("Abzaslarimni binafsha rangga bo'yamoqchiman. Qarang, qoidada rang yozilgan, lekin selektor tushib qolibdi. Qavsdan oldin abzas tegining nomini yozib bering.", 'Теперь покрасим абзацы в фиолетовый. Цвет в правиле есть, а селектора нет. Впиши перед скобкой имя тега абзаца.', 'Now let’s color the paragraphs purple. The rule has a color but no selector. Type the paragraph’s tag name before the brace.'),
     msgs: {
-      empty: L3("Hali bo'sh-ku. Qavsdan oldin tegning nomini yozing.", 'Впиши имя тега перед скобкой.', 'Type the tag name before the brace.'),
+      empty: L3("Qavsdan oldin hech narsa yozilmagan-ku. Tegning nomini yozing.", 'Впиши имя тега перед скобкой.', 'Type the tag name before the brace.'),
       h1: L3("Ana, h1 bilan faqat sarlavha bo'yaldi. Bizga esa abzaslar kerak edi.", 'h1 покрасил только заголовок. Нам нужны абзацы.', 'h1 colored only the heading. We need the paragraphs.'),
       body: L3("Qarang: body butun sahifani bo'yab yubordi, sarlavhani ham qo'shib. Bizga esa faqat abzaslar kerak.", 'body покрасил всю страницу, и заголовок тоже. Нам нужны только абзацы.', 'body colored the whole page, the heading too. We need only the paragraphs.'),
-      brackets: L3("Selektorda burchakli qavs kerak emas: tegning faqat nomini yozing.", 'В селекторе угловые скобки не нужны, пишут только имя тега.', 'No angle brackets in a selector, just the tag name.'),
+      brackets: L3("Selektorga burchakli qavs yozmaymiz-ku: faqat tegning nomi kerak.", 'В селекторе угловые скобки не нужны, пишут только имя тега.', 'No angle brackets in a selector, just the tag name.'),
       other: L3("Sahifada bunday teg yo'q ekan, shuning uchun hech narsa bo'yalmadi.", 'На странице нет такого тега, поэтому ничего не покрасилось.', 'There’s no such tag on the page, so nothing got colored.')
     },
     hints: [
@@ -293,7 +293,7 @@ const C = {
       L3("HTML kursida abzasni qaysi teg bilan yozardik, esingizdami?", 'Помнишь, каким тегом пишут абзац?', 'Remember which tag makes a paragraph?'),
       L3("Abzasning tegi p bo'ladi. Shuning uchun qavsdan oldin p deb yozing.", 'Абзац — это тег p. Впиши p перед скобкой.', 'A paragraph is the p tag. Type p before the brace.')
     ],
-    ok: L3("Juda zo'r! Ikkala abzas ham binafsha bo'ldi, sarlavha esa o'z rangida qoldi.", 'Огонь! Оба абзаца стали фиолетовыми, а заголовок не изменился.', 'Awesome! Both paragraphs turned purple, and the heading didn’t change.'),
+    ok: L3("Ikkala abzas ham binafsha tusga kirdi, sarlavha esa o'z rangida qoldi: selektor o'z ishini qildi!", 'Огонь! Оба абзаца стали фиолетовыми, а заголовок не изменился.', 'Awesome! Both paragraphs turned purple, and the heading didn’t change.'),
     ask: L3('Qavsdan oldin abzas tegining nomini yozing', 'Впиши перед скобкой имя тега абзаца', 'Type the paragraph tag’s name before the brace')
   },
   s10: {
@@ -302,8 +302,8 @@ const C = {
     ask: L3("Yonib turgan qoida nimani bo'yadi? Bosing", 'Что покрасило горящее правило? Нажми', 'What did the glowing rule color? Tap it'),
     hint1: L3("Yonib turgan qoidaning selektoriga qarang, u qavsdan oldin turadi.", 'Посмотри на селектор горящего правила: слово перед скобкой.', 'Look at the glowing rule’s selector: the word before the brace.'),
     hint2: {
-      h1: L3("h1 tegida sahifaning katta sarlavhasi yoziladi.", 'h1 — это большой заголовок на странице.', 'h1 is the big heading on the page.'),
-      p: L3("p tegida sahifaning abzaslari yoziladi.", 'p — это абзацы на странице.', 'p is the paragraphs on the page.'),
+      h1: L3("Esingizdami, h1 tegida sahifaning asosiy sarlavhasi turadi. U sahifaning qayerida ekan?", 'h1 — это большой заголовок на странице.', 'h1 is the big heading on the page.'),
+      p: L3("p tegida esa abzaslar turadi. Ularni sahifaning qayerida ko'ryapsiz?", 'p — это абзацы на странице.', 'p is the paragraphs on the page.'),
       body: L3("body butun sahifani o'rab turadi, uning foni esa matnning orqasida ko'rinadi.", 'body — вся страница: её фон лежит позади текста.', 'body is the whole page: its background sits behind the text.')
     },
     hint3: {
@@ -327,12 +327,12 @@ const C = {
     eyebrow: L3('Qoida buzilsa', 'Когда правило ломается', 'When a rule breaks'),
     help: [
       L3("Har bir buzilishda oldin kodga qarang-chi: ikki nuqta joyidami, nuqtali vergul bormi, qoida style ichida turibdimi? Keyin sahifaga ko'z tashlang: nima bo'yalmay qoldi?", 'Каждый раз смотри на код: есть ли двоеточие, точка с запятой, стоит ли правило внутри style? Потом на страницу.', 'Each time, look at the code: is there a colon, a semicolon, is the rule inside style? Then look at the page.'),
-      L3("Nega bu belgilar bunchalik muhim? Chunki brauzer qoidani belgilarga qarab o'qiydi: xususiyat bilan qiymat o'rtasida ikki nuqta, ikki xususiyat o'rtasida nuqtali vergul turishi kerak. CSS kodi esa faqat style tegi ichida ishlaydi.", 'Между свойством и значением — двоеточие, между свойствами — точка с запятой. А CSS работает только внутри тега style.', 'A colon goes between the property and the value, a semicolon between properties. And CSS only works inside the style tag.'),
-      L3("Do'stingizning telefon raqamini terayotganda bitta raqamni adashtirsangiz, qo'ng'iroq unga bormaydi-ku. CSS qoidasi ham shunday: bitta belgi joyida bo'lmasa, qoida ishlamay qoladi.", 'Если в номере телефона ошибиться на одну цифру, звонок не пройдёт. В CSS так же: ошибка в одном знаке — правило не работает.', 'One wrong digit in a phone number and the call won’t go through. In CSS too: one wrong symbol and the rule won’t work.')
+      L3("Brauzer qoidani belgilarga qarab o'qiydi: xususiyat bilan qiymat o'rtasida ikki nuqta, ikki xususiyat o'rtasida nuqtali vergul turishi kerak. CSS kodi esa faqat style tegi ichida ishlaydi, tashqarida u oddiy matn bo'lib qoladi.", 'Между свойством и значением — двоеточие, между свойствами — точка с запятой. А CSS работает только внутри тега style.', 'A colon goes between the property and the value, a semicolon between properties. And CSS only works inside the style tag.'),
+      L3("Eshik qulfiga kalitni boshqacha solsangiz, kalit o'sha-o'sha, lekin qulf ochilmaydi. CSS qoidasi ham shunday: belgilari joyida bo'lmasa, brauzer uni «ochib» o'qiy olmaydi.", 'Если в номере телефона ошибиться на одну цифру, звонок не пройдёт. В CSS так же: ошибка в одном знаке — правило не работает.', 'One wrong digit in a phone number and the call won’t go through. In CSS too: one wrong symbol and the rule won’t work.')
     ],
     say: L3("CSS juda injiq til: bitta belgini adashtirsangiz, brauzer qoidani tushunmaydi va indamay o'tkazib yuboradi. Qani, saytimdagi qoidani uch xil usulda buzib, nima bo'lishini ko'ramiz.", 'CSS любит точность. Ошибся в одном знаке — и браузер просто пропускает правило. Посмотрим на три ошибки.', 'CSS loves precision. Get one sign wrong and the browser just skips the rule. Let’s look at three mistakes.'),
-    sayEq: L3("Birinchi buzilish: ikki nuqta o'rniga tenglik belgisi qo'ydik. Voy, bu xuddi dars boshidagi mening qatorim-ku! Qarang, sarlavha bo'yalmay qoldi. Chunki CSS kodida xususiyat bilan qiymat o'rtasida faqat ikki nuqta turadi.", 'Первая: знак «равно» вместо двоеточия. Смотри, заголовок не покрасился. В CSS между свойством и значением стоит только двоеточие.', 'The first: an equals sign instead of a colon. Look, the heading didn’t get colored. In CSS only a colon goes between the property and the value.'),
-    saySemi: L3("Endi ikkinchisi: ikki xususiyatning o'rtasida nuqtali vergulni unutdik. Natijada brauzer ikkalasini ham tushunmay qoldi: na rang bor, na fon!", 'Вторая: между двумя свойствами забыли точку с запятой. Теперь браузер не понял ни одно: нет ни цвета, ни фона.', 'The second: the semicolon between two properties was forgotten. Now the browser understood neither: no color, no background.'),
+    sayEq: L3("Birinchi buzilish: ikki nuqta o'rniga tenglik belgisi qo'ydik. Voy, bu xuddi dars boshida yozgan qatorim-ku! Qarang, sarlavha bo'yalmay qoldi: CSS tenglik belgisini tanimaydi.", 'Первая: знак «равно» вместо двоеточия. Смотри, заголовок не покрасился. В CSS между свойством и значением стоит только двоеточие.', 'The first: an equals sign instead of a colon. Look, the heading didn’t get colored. In CSS only a colon goes between the property and the value.'),
+    saySemi: L3("Endi ikkinchisi: ikki xususiyatning o'rtasidagi nuqtali vergulni unutdik. Brauzer ikkalasini ham tushunmay qoldi: na rang bor, na fon!", 'Вторая: между двумя свойствами забыли точку с запятой. Теперь браузер не понял ни одно: нет ни цвета, ни фона.', 'The second: the semicolon between two properties was forgotten. Now the browser understood neither: no color, no background.'),
     sayNoStyle: L3("Uchinchisi eng qizig'i: qoidani style tegisiz, to'g'ridan-to'g'ri body ichiga yozdik. Brauzer uni CSS deb tanimadi-yu, oddiy matn qilib sahifaga chiqarib qo'ydi!", 'Третья: правило написали без тега style, прямо в body. Браузер не считает его CSS и просто вывел на страницу как текст.', 'The third: the rule was written without the style tag, right inside body. The browser doesn’t treat it as CSS and just shows it on the page as text.'),
     done: L3("Shunday qilib, qoida ishlamay qolsa, uchta narsani tekshiring: ikki nuqtani, nuqtali vergulni va style tegini.", 'Значит, всегда проверяй двоеточие, точку с запятой и тег style.', 'So always check the colon, the semicolon and the style tag.'),
     askEq: L3("Qarang: tenglik belgisi o'rniga ikki nuqta kerak", 'Смотри: нужно двоеточие, а не «равно»', 'Watch: it needs a colon, not an equals sign'),
@@ -342,30 +342,30 @@ const C = {
   },
   s12: {
     eyebrow: L3('Belgini tuzating', 'Исправь знак', 'Fix the sign'),
-    say: L3("Voy, men yana tenglik belgisini yozib qo'yibman! Shuning uchun sarlavham bo'yalmayapti. Shu belgini o'chirib, o'rniga kerakli belgini qo'yib bering.", 'Ой, я опять написал знак «равно»! Заголовок не красится. Сотри «равно» и напиши вместо него правильный знак.', 'Oops, I wrote the equals sign again! The heading won’t color. Erase the equals sign and type the right sign instead.'),
+    say: L3("Sarlavhamni qayta bo'yamoqchi edim-u, yana tenglik belgisini qo'yib yuboribman: sarlavha qop-qora turibdi. Shu belgini o'chirib, o'rniga kerakli belgini qo'yib bering.", 'Ой, я опять написал знак «равно»! Заголовок не красится. Сотри «равно» и напиши вместо него правильный знак.', 'Oops, I wrote the equals sign again! The heading won’t color. Erase the equals sign and type the right sign instead.'),
     msgs: {
       eq: L3("Bu hali ham o'sha tenglik belgisi-ku. Uni strelkali tugma bilan o'chiring-da, ikki nuqta qo'ying.", 'Это всё ещё знак «равно». Сотри его кнопкой со стрелкой и поставь двоеточие.', 'That’s still the equals sign. Erase it with the arrow button and put a colon instead.'),
       semi: L3("Oz qoldi! Bu nuqtali vergul, u xususiyatni tugatadi. Xususiyat bilan qiymat o'rtasida esa ikki nuqta turadi.", 'Это точка с запятой, она заканчивает свойство. А между свойством и значением стоит двоеточие.', 'That’s a semicolon; it ends a property. Between the property and the value goes a colon.'),
       empty: L3("Bo'sh joy qolibdi. Unga bitta belgi qo'ying.", 'Впиши в пустое место один знак.', 'Type one sign in the empty spot.'),
-      other: L3("Bu belgi bu yerga mos kelmaydi. Xususiyat bilan qiymat o'rtasida ikki nuqta turadi.", 'Этот знак не подходит. Между свойством и значением стоит двоеточие.', 'That sign doesn’t fit. A colon goes between the property and the value.')
+      other: L3("Bunday belgi bilan brauzer qoidani o'qiy olmaydi. Xususiyat bilan qiymatni faqat ikki nuqta ajratadi: ikkita nuqta, biri ustida, biri ostida.", 'Этот знак не подходит. Между свойством и значением стоит двоеточие.', 'That sign doesn’t fit. A colon goes between the property and the value.')
     },
     hints: [
       L3("Yashil abzaslar qoidasini yig'ganingiz yodingizdami? Unda color bilan rangning o'rtasida qaysi belgi turardi?", 'Вспомни правильное правило из урока: какой знак стоял между color и цветом?', 'Remember the correct rule: which sign sat between color and the color?'),
       L3("Bu belgida ikkita nuqta bir-birining ustida turadi.", 'Это знак из двух точек одна над другой.', 'It’s the sign with two dots, one above the other.'),
       L3("Oldin strelkali tugma bilan tenglik belgisini o'chiring. Keyin ikki nuqta tugmasini, so'ng «Tekshirish»ni bosing.", 'Сначала сотри «равно» кнопкой со стрелкой. Потом нажми кнопку с двоеточием и «Проверить».', 'First erase the equals sign with the arrow button. Then tap the colon button and Check.')
     ],
-    ok: L3("Mana, tuzaldi! Sarlavham yana to'q sariq bo'ldi, chunki endi qoidada ikki nuqta turibdi.", 'Отлично! Заголовок стал оранжевым. Теперь правило написано верно.', 'Great! The heading turned orange. Now the rule is written correctly.'),
+    ok: L3("Tuzaldi! Sarlavham yana to'q sariq bo'ldi, chunki endi qoidada ikki nuqta turibdi.", 'Отлично! Заголовок стал оранжевым. Теперь правило написано верно.', 'Great! The heading turned orange. Now the rule is written correctly.'),
     ask: L3("Tenglik belgisi o'rniga to'g'ri belgini yozing", 'Напиши вместо «равно» правильный знак', 'Type the right sign instead of the equals sign')
   },
   s13: {
     eyebrow: L3('Xatoni toping', 'Найди ошибку', 'Find the bug'),
-    say: L3("Saytimda yana nimadir buzilibdi! Kodda uchta qoida bor, lekin bittasi ishlamayapti. Oldin sahifaga qarang: nima bo'yalmay qolgan? Keyin o'sha buzilgan qoidani bosing.", 'Теперь проверь себя. В коде три правила, но одно не работает. Посмотри на страницу и нажми сломанное правило.', 'Now check yourself. There are three rules in the code, but one doesn’t work. Look at the page and tap the broken rule.'),
-    say2: L3("Buzilgani bitta emas ekan-ku! Abzaslar yana yashil bo'ldi, lekin endi sarlavham qorayib qolibdi. Bu safar qaysi qoida ishlamayapti?", 'Класс, первая ошибка найдена! Теперь сломалось другое правило. Какое?', 'Great, the first bug is found! Now another rule broke. Which one?'),
+    say: L3("Rang-barang saytim yana oqarib qolibdi! Qoidalardan bittasi ishlamay qo'yibdi, lekin qaysi biri ekanini o'zim topolmadim. Oldin sahifaga qarang: nima bo'yalmay qolibdi? Keyin kodda o'sha qoidani bosing.", 'Теперь проверь себя. В коде три правила, но одно не работает. Посмотри на страницу и нажми сломанное правило.', 'Now check yourself. There are three rules in the code, but one doesn’t work. Look at the page and tap the broken rule.'),
+    say2: L3("Birinchisini tuzatdingiz, lekin sayt hali ham yarim-yorti! Abzaslar yana yashil bo'ldi, endi sarlavhamdan rang ketibdi. Qaysi qoidada gap bor ekan?", 'Класс, первая ошибка найдена! Теперь сломалось другое правило. Какое?', 'Great, the first bug is found! Now another rule broke. Which one?'),
     ask: L3('Ishlamayotgan qoidani bosing', 'Нажми правило, которое не работает', 'Tap the rule that doesn’t work'),
-    fine: L3("Yo'q, bu qoida ishlayapti-ku: uning rangi sahifada ko'rinib turibdi. Sahifadagi qaysi narsa bo'yalmay qoldi?", 'Это правило работает: его цвет виден на странице. Что не покрасилось?', 'This rule works: its color shows on the page. What didn’t get colored?'),
+    fine: L3("Bu qoida o'z ishini qilyapti: uning rangi sahifada ko'rinib turibdi. Sahifada nima rangsiz qolganiga qarang-chi.", 'Это правило работает: его цвет виден на странице. Что не покрасилось?', 'This rule works: its color shows on the page. What didn’t get colored?'),
     found: {
       typo: L3("Ushladingiz! Xususiyat nomidan bitta harf tushib qolibdi: color o'rniga colr yozilgan. Brauzer bunday xususiyatni bilmaydi, shuning uchun abzaslar bo'yalmadi.", 'Нашёл! В имени свойства не хватает буквы: colr вместо color. Браузер не знает такого свойства.', 'Found it! The property name is missing a letter: colr instead of color. The browser doesn’t know that property.'),
-      colon: L3("Topdingiz! h1 qoidasida xususiyat bilan qiymatning o'rtasida ikki nuqta yo'q ekan.", 'Нашёл! Между свойством и значением не было двоеточия.', 'Found it! There was no colon between the property and the value.')
+      colon: L3("Topdingiz! h1 qoidasida ikki nuqta yo'q ekan, shuning uchun brauzer bu qoidani o'tkazib yubordi, sarlavha esa qora bo'lib qoldi.", 'Нашёл! Между свойством и значением не было двоеточия.', 'Found it! There was no colon between the property and the value.')
     },
     hint1: L3("Sahifaga bir qarang-chi: qaysi narsa bo'yalmay qoldi?", 'Посмотри на страницу: что осталось не покрашенным?', 'Look at the page: what stayed uncolored?'),
     hint2: {
@@ -376,12 +376,12 @@ const C = {
       typo: L3("Buzilish p qoidasida: unda colr deb yozilgan. O'sha qatorni bosing.", 'Ошибка в правиле p: colr. Нажми эту строку.', 'The bug is in the p rule: colr. Tap that line.'),
       colon: L3("Buzilish h1 qoidasida: unda ikki nuqta yo'q. O'sha qatorni bosing.", 'Ошибка в правиле h1: нет двоеточия. Нажми эту строку.', 'The bug is in the h1 rule: no colon. Tap that line.')
     },
-    ok: L3("Saytimning ranglari qaytdi! Siz oldin sahifada nima bo'yalmaganini ko'rdingiz, keyin kodning o'sha qatorini topdingiz. Shunday tekshirsangiz, hech bir buzilish sizdan qochib qutulolmaydi.", 'Супер! Обе ошибки найдены. Ты проверяешь CSS как настоящий программист.', 'Super! Both bugs are found. You check CSS like a real programmer.')
+    ok: L3("Saytimning ranglari qaytdi! Siz oldin sahifaga qarab, nima rangsiz qolganini ko'rdingiz, keyin kodda aynan shu qatorni topdingiz. Dasturchilar buzilishni xuddi shunday qidirib topadi.", 'Супер! Обе ошибки найдены. Ты проверяешь CSS как настоящий программист.', 'Super! Both bugs are found. You check CSS like a real programmer.')
   },
   // Перенос: правило целиком своими руками (заказчик, 05.11.2026: в уроке минимум 17 экранов).
   w1: {
     eyebrow: L3("Qoidani o'zingiz yozing", 'Напиши правило сам', 'Write the rule yourself'),
-    say: L3("Eng qiziq joyiga keldik: bu safar qoidani boshidan oxirigacha o'zingiz yozasiz! Saytimdagi hamma abzaslar qizil bo'lsin. Qoida qanday tuzilishi esingizdami? Selektordan boshlang-da, keyin jingalak qavslar ichiga xususiyat bilan qiymatni yozing. Har bir belgini yozishingiz bilan sahifa shu zahoti o'zgaradi.",
+    say: L3("Bu safar bo'sh joylar yo'q: qoidani boshidan oxirigacha o'zingiz yozasiz. Saytimdagi hamma abzaslar qizil bo'lsin. Qoida qanday tuzilishi esingizdami? Selektordan boshlang-da, keyin jingalak qavslar ichiga xususiyat bilan qiymatni yozing. Har bir belgini yozishingiz bilan sahifa shu zahoti o'zgaradi.",
       'А теперь самое интересное: правило целиком пишешь ты сам. Сделай все абзацы красными. Понадобятся селектор, фигурные скобки, свойство, двоеточие, значение и точка с запятой. Браузер меняется сразу, как пишешь.',
       'Now the most interesting part: you write the whole rule yourself. Make all the paragraphs red. You’ll need a selector, curly braces, a property, a colon, a value and a semicolon. The browser changes as you type.'),
     msgs: {
@@ -391,7 +391,7 @@ const C = {
       colon: L3("Xususiyat bilan qiymatning o'rtasida ikki nuqta yo'q ekan. Ularning o'rtasiga ikki nuqta qo'ying.", 'Между свойством и значением нет двоеточия.', 'There’s no colon between the property and the value.'),
       noSel: L3("Qavsdan oldin selektor yo'q-ku, brauzer nimani bo'yashni bilmayapti. Abzaslar uchun selektor p bo'ladi.", 'Перед скобкой нет селектора. Напиши, что красим: тег абзаца — p.', 'There’s no selector before the brace. Write what we color: the paragraph tag, p.'),
       sel: L3("Bu selektor boshqa narsani bo'yayapti. Bizga esa abzaslar kerak, ularning tegi p bo'ladi.", 'Это правило красит другое. Нам нужны абзацы, их тег — p.', 'This rule colors something else. We need the paragraphs; their tag is p.'),
-      prop: L3("Bu xususiyat matnning rangini o'zgartirmaydi. Matn rangi uchun color xususiyati kerak.", 'Цвет текста меняет свойство color.', 'The color property changes the text color.'),
+      prop: L3("Bu xususiyat matnning rangini o'zgartirmaydi-ku. Matn rangi uchun color xususiyati kerak.", 'Цвет текста меняет свойство color.', 'The color property changes the text color.'),
       notColor: L3("Bunday rang brauzerga notanish ekan. Qizil rang inglizcha red bo'ladi.", 'Браузер не знает такого цвета. Красный по-английски — red.', 'The browser doesn’t know that color. Red is red in English.'),
       other: L3("Abzaslar boshqa rangga bo'yaldi. Bizga esa qizil kerak, uning inglizchasi red.", 'Это другой цвет. Нам нужен красный, по-английски red.', 'That’s a different color. We need red.')
     },
@@ -400,12 +400,12 @@ const C = {
       L3("Abzaslarning tegi p bo'ladi, matn rangini color o'zgartiradi, qizil esa inglizcha red.", 'Тег абзаца — p, цвет текста — color, красный — red.', 'The paragraph tag is p, the text color is color, and red is red.'),
       L3("Kod ostida qizil abzaslar qoidasining namunasi chiqdi. Uni harfma-harf maydonga ko'chirib yozing-da, «Tekshirish»ni bosing.", "Образец появился под кодом. Перепиши его в поле и нажми «Проверить».", "An example appeared under the code. Copy it into the field and tap Check.")
     ],
-    ok: L3("Ofarin! Hamma abzaslar qizil bo'ldi, qoidani esa boshidan oxirigacha o'zingiz yozdingiz!", 'Отлично! Ты написал правило CSS целиком сам. Все абзацы красные.', 'Great! You wrote a whole CSS rule yourself. All the paragraphs are red.'),
+    ok: L3("Qoyil! Hamma abzaslar qizil bo'ldi, qoidaning bitta belgisi ham yo'qolmagan: selektor ham, qavslar ham, xususiyat bilan qiymat ham joyida.", 'Отлично! Ты написал правило CSS целиком сам. Все абзацы красные.', 'Great! You wrote a whole CSS rule yourself. All the paragraphs are red.'),
     ask: L3("Hamma abzaslarni qizil qiladigan qoidani yozing", 'Напиши правило, которое сделает все абзацы красными', 'Write a rule that makes all the paragraphs red')
   },
   s14: {
     eyebrow: L3("O'z ranglaringiz", 'Свои цвета', 'Your own colors'),
-    say: L3("Endi navbat sizga: o'z sahifangizni o'zingiz yoqtirgan ranglarga bo'yang! Ikkita qoida tayyor turibdi, faqat ranglari bo'sh. Sarlavha uchun bitta rang, sahifaning foni uchun boshqa rang yozing. Pastdagi ranglardan tanlasangiz ham bo'ladi. Keyin «Tayyor»ni bosing.",
+    say: L3("Saytimni ranglarga bo'yadik, endi o'z sahifangizning ranglarini o'zingiz tanlang! Ikkita qoida tayyor turibdi, faqat ranglari bo'sh. Sarlavha uchun bitta rang, sahifaning foni uchun boshqa rang yozing. Pastdagi ranglardan tanlasangiz ham bo'ladi. Keyin «Tayyor»ni bosing.",
       'Теперь раскрась свою страницу. Два правила готовы, пусты только цвета. Впиши один цвет для заголовка и другой — для фона страницы. Можно выбрать из цветов внизу. Потом нажми «Готово».',
       'Now color your own page. Two rules are ready; only the colors are empty. Type one color for the heading and another for the page background. You can pick from the colors below. Then tap “Done”.'),
     msgs: {
@@ -419,20 +419,20 @@ const C = {
       L3("Rang nomlarini inglizcha yozamiz. Esdan chiqqan bo'lsa, pastdagi ro'yxatga bir qarab oling.", 'Названия цветов пишут по-английски. Посмотри на список цветов внизу.', 'Color names are written in English. Look at the list of colors below.'),
       L3("Masalan, sarlavhaga purple, fonga esa lavender yozib ko'ring. Keyin «Tayyor»ni bosing.", 'Например, впиши purple для заголовка и lavender для фона. Потом нажми «Готово».', 'For example, type purple for the heading and lavender for the background. Then tap “Done”.')
     ],
-    ok: L3("Qanday chiroyli chiqdi-ya! Mana, siz o'zingiz bezagan birinchi sahifa.", 'Ого, как красиво! Это твоя первая оформленная страница.', 'Wow, how pretty! This is your first styled page.'),
+    ok: L3("Qanday chiroyli chiqdi-ya! Bu sizning o'zingiz bezagan birinchi sahifangiz.", 'Ого, как красиво! Это твоя первая оформленная страница.', 'Wow, how pretty! This is your first styled page.'),
     ask: L3('Ikkita rangni yozing va «Tayyor»ni bosing', 'Впиши два цвета и нажми «Готово»', 'Type two colors and tap “Done”')
   },
   // ИТОГОВАЯ ПРОВЕРКА: новые случаи без образца; до первой попытки ответ не подсвечен.
   q1: {
     eyebrow: L3("To'g'rimi?", 'Верно или нет?', 'True or false?'),
-    say: L3("Saytim deyarli tayyor, endi CSS haqidagi to'rtta gapimni tekshirib bering. Ba'zilarida ataylab chalg'itaman! Har birini eshiting-da, rost bo'lsa «To'g'ri»ni, rost bo'lmasa «Noto'g'ri»ni bosing.", 'Последнее испытание. Я скажу фразу, а ты выбери: верно это или нет.', 'The last test. I’ll say something, and you choose: true or false.'),
+    say: L3("Sayt endi rang-barang, hozir sizning bilimingizni sinab ko'raman. CSS haqida to'rtta gap aytaman, ba'zilarida ataylab adashaman. Har birini eshiting-da, rost bo'lsa «To'g'ri»ni, rost bo'lmasa «Noto'g'ri»ni bosing.", 'Последнее испытание. Я скажу фразу, а ты выбери: верно это или нет.', 'The last test. I’ll say something, and you choose: true or false.'),
     ask: L3("To'g'ri yoki noto'g'ri?", 'Верно или нет?', 'True or false?'),
     card: L3('Kodi aytadi', 'Коди говорит', 'Kodi says'),
     yes: L3("To'g'ri", 'Верно', 'True'),
     no: L3("Noto'g'ri", 'Неверно', 'False'),
     right: L3('Barakalla!', 'Точно!', 'Exactly!'),
-    hint1: L3("Gapni sekin, bo'laklab o'qing: u nima haqida? style tegimi, selektormi yoki qoidadagi belgilarmi?", 'Прочитай фразу по частям: о какой части CSS она?', 'Read the sentence piece by piece: which part of CSS is it about?'),
-    hint2: L3("Darsda nimalarni bilib oldik? CSS faqat ko'rinish beradi, style tegi head ichida yashaydi, qoidada esa selektor, xususiyat, ikki nuqta va qiymat bo'ladi. Gap shularga to'g'ri keladimi?",
+    hint1: L3("Men qaysi narsa haqida gapiryapman: style tegimi, selektormi yoki belgilarmi? Oldin shuni aniqlab oling.", 'Прочитай фразу по частям: о какой части CSS она?', 'Read the sentence piece by piece: which part of CSS is it about?'),
+    hint2: L3("Esingizdami: CSS faqat ko'rinish beradi, style tegi head ichida turadi, qoidada esa selektor, xususiyat, ikki nuqta va qiymat bor. Gap shularga mos keladimi?",
       'Вспомни урок: CSS даёт внешний вид, тег style стоит в head, в правиле есть селектор, свойство, двоеточие и значение. Фраза с этим совпадает?',
       'Remember the lesson: CSS gives the look, the style tag sits in head, a rule has a selector, a property, a colon and a value. Does the sentence match that?'),
     items: [
@@ -445,19 +445,19 @@ const C = {
       { t: L3("p uchun yozilgan qoida sarlavhani ham bo'yaydi.", 'Правило для p красит и заголовок.', 'A rule for p colors the heading too.'), right: false, code: 'p',
         why: L3("p qoidasi faqat abzaslarni bo'yaydi. Sarlavhani bo'yash uchun h1 selektori kerak bo'ladi.", 'На самом деле правило p красит только абзацы. Для заголовка нужен селектор h1.', 'Actually the p rule colors only paragraphs. The heading needs the h1 selector.') }
     ],
-    ok: L3("Birorta gapimda ham chalg'imadingiz! CSS asoslarini endi mustahkam bilasiz.", 'Всё верно! Ты отлично знаешь основы CSS.', 'All correct! You know the basics of CSS really well.')
+    ok: L3("Rost gapni ham, adashgan gapimni ham to'g'ri ajratdingiz! CSS asoslari endi sizning qo'lingizda.", 'Всё верно! Ты отлично знаешь основы CSS.', 'All correct! You know the basics of CSS really well.')
   },
   s15: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
     say: [
-      { text: L3("Xo'sh, bahsda kim yutdi? Mana o'sha qator: sarlavhaga color teng orange deb yozganman, sarlavha esa haliyam qop-qora! Buning sababini endi o'zingiz ham bilasiz: tenglik belgisi faqat HTML atributlarida ishlaydi-ku. CSS kodida esa xususiyat bilan qiymat o'rtasida ikki nuqta turadi, shuning uchun brauzer qoidamni tushunmadi va o'tkazib yubordi. Bahsda men yutqazdim!",
-        'Вернёмся к загадке. Помнишь, я написал для h1 color равно orange? Увы, я ошибся. В CSS между свойством и значением стоит не «равно», а двоеточие. «Равно» было для атрибутов в HTML. Поэтому заголовок и не покрасился.',
-        'Back to our riddle. Remember, I wrote color equals orange for h1? Sadly, I was wrong. In CSS a colon, not an equals sign, goes between the property and the value. The equals sign was for HTML attributes. That’s why the heading didn’t get colored.'), k: 'riddle' },
-      { text: L3("Endi bu yoqqa qarang: mana sizning sahifangiz, o'zingiz tanlagan ranglarda!", 'Смотри, это твоя страница в цветах, которые ты выбрал сам!', 'Look, this is your page in the colors you picked yourself!'), k: null },
+      { text: L3("Endi brauzerning o'zidan so'raymiz: u meni tushundimi? Qatorimga qarang: sarlavhaga color teng orange yozgandim, sarlavha esa hamon qop-qora. Demak, tushunmabdi. Brauzer fikr o'qiy olmas ekan, u faqat yozilganini o'qiydi. CSS kodida xususiyat bilan qiymat o'rtasida ikki nuqta turadi, tenglik belgisi esa faqat HTML atributlariga to'g'ri keladi. Brauzer odam emas ekan, shuni unutibman!",
+        'Вернёмся к загадке: понял ли меня браузер? Посмотри на мою строку: для h1 я написал color равно orange, а заголовок всё равно чёрный. Браузер не умеет читать мысли, он читает только написанное. В CSS между свойством и значением стоит не «равно», а двоеточие. «Равно» было для атрибутов в HTML. Я забыл, что браузер не человек!',
+        'Back to our riddle: did the browser understand me? Look at my line: I wrote color equals orange for h1, and the heading is still black. The browser can’t read minds, it reads only what’s written. In CSS a colon, not an equals sign, goes between the property and the value. The equals sign was for HTML attributes. I forgot that a browser isn’t a person!'), k: 'riddle' },
+      { text: L3("Bir qarang, sarlavhani ham, fonni ham o'zingiz tanlagan rangga bo'yadingiz!", 'Смотри, это твоя страница в цветах, которые ты выбрал сам!', 'Look, this is your page in the colors you picked yourself!'), k: null },
       { text: L3("CSS saytga chiroyli ko'rinish beradi, uning kodi esa style tegi ichida yashaydi.", 'CSS даёт сайту внешний вид и пишется в теге style.', 'CSS gives a site its look and is written in the style tag.'), k: 'style' },
-      { text: L3("Selektor qoida qaysi tegni bezashini aytadi.", 'Селектор говорит, какой тег оформить.', 'The selector says which tag to style.'), k: 'sel' },
+      { text: L3("Selektor qoida qaysi tegni bezashini hal qiladi: h1 sarlavhani, p esa abzaslarni bo'yaydi.", 'Селектор решает, какой тег оформить: h1 — заголовок, p — абзацы.', 'The selector decides which tag to style: h1 is the heading, p is the paragraphs.'), k: 'sel' },
       { text: L3("Xususiyat nimani o'zgartirishni aytadi, qiymat esa uni qanday o'zgartirishni.", 'Свойство говорит, что менять, а значение — как.', 'The property says what to change, and the value says how.'), k: 'prop' },
-      { text: L3("Tabriklayman, birinchi CSS darsi ortda qoldi! Saytimiz endi oq-qora emas, rang-barang. Keyingi darsda esa sahifadagi kerakli narsani aniq tanlab bezashni o'rganamiz. Ko'rishguncha!", 'Ура! Ты прошёл первый урок CSS. На следующем уроке научимся точно выбирать элемент для оформления. До встречи!', 'Hooray! You finished your first CSS lesson. Next time we’ll learn to pick exactly the element we want to style. See you!'), k: null }
+      { text: L3("Sayt endi oq-qora emas, rang-barang! Qoida ishlamay qolsa, nimani tekshirishni ham bilasiz: ikki nuqtani, nuqtali vergulni va style tegini. Keyingi darsda bitta abzasni boshqalardan ajratib bo'yashni o'rganamiz. Bo'yoqlarni tayyorlab qo'ying!", 'Ура! Сайт теперь не чёрно-белый, а разноцветный, и покрасил его ты. Если правило не работает, ты знаешь, что проверять: двоеточие, точку с запятой и тег style. На следующем уроке научимся точно выбирать элемент для оформления. До встречи!', 'Hooray! The site is no longer black and white but colorful, and you colored it yourself. If a rule doesn’t work, you know what to check: the colon, the semicolon and the style tag. Next time we’ll learn to pick exactly the element we want to style. See you!'), k: null }
     ],
     roles: {
       style: L3("style — CSS uyi", 'style — дом для CSS', 'style — home of CSS'),

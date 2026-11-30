@@ -26,7 +26,7 @@ const h2Edits = common.concat([
   // Загадка про «=» теперь разгадана в выводе части 1: в s11 «в начале урока» → «в прошлом уроке» (только узбекский текст).
   // Крючок начинается без приветствия — с промаха Коди: смущённая поза вместо «привет».
   ["i === 0 ? 'hello' : i === c.say.length - 1", "i === 0 ? 'embarrassed' : i === c.say.length - 1"],
-  ['function H2(', "{ const f = 'dars boshidagi mening qatorim'; if (!C.s11.sayEq.uz.includes(f)) throw new Error('qism: нет фрагмента в s11.sayEq'); C.s11.sayEq.uz = C.s11.sayEq.uz.replace(f, \"o'tgan darsdagi mening qatorim\"); }\nfunction H2("]
+  ['function H2(', "{ const f = 'dars boshida yozgan qatorim'; if (!C.s11.sayEq.uz.includes(f)) throw new Error('qism: нет фрагмента в s11.sayEq'); C.s11.sayEq.uz = C.s11.sayEq.uz.replace(f, \"o'tgan darsda yozgan qatorim\"); }\nfunction H2("]
 ]);
 
 export default {
@@ -67,25 +67,25 @@ export default {
     roles: true,
     say: [
       { k: 'riddle', text: {
-        uz: "Ura, birinchi haqiqiy CSS qoidangiz tayyor! Bahsimiz esingizdami? Mana mening qatorim: sarlavhaga color teng orange deb yozgan edim, sarlavha esa haliyam qop-qora. Sababini endi o'zingiz ham bilasiz: xususiyat bilan qiymat o'rtasida ikki nuqta turadi, tenglik belgisi esa HTML atributlari uchun. Brauzer qoidamni tushunmadi va o'tkazib yubordi. Bahsda men yutqazdim!",
-        ru: 'Ура, твоё первое настоящее правило CSS готово! Помнишь наш спор? Вот моя строка: для h1 я написал color равно orange, а заголовок всё равно чёрный. Причину ты уже знаешь: между свойством и значением стоит двоеточие, а «равно» — для атрибутов HTML. Браузер не понял моё правило и пропустил его. В споре я проиграл!',
-        en: 'Hooray, your first real CSS rule is done! Remember our argument? Here’s my line: I wrote color equals orange for h1, and the heading is still black. You already know why: a colon goes between the property and the value, and the equals sign is for HTML attributes. The browser didn’t understand my rule and skipped it. I lost the bet!' } },
+        uz: "Endi har bir belgi nima ish qilishini bilasiz, demak, mening qatorimni ham o'qiy olasiz. Dars boshidagi sirga qaytaylik: brauzer meni o'zi tushundimi? Mana, mening qatorim: sarlavhaga color teng orange yozgandim, sarlavha esa hamon qop-qora. Brauzer fikr o'qiy olmas ekan, u faqat yozilganini o'qiydi. CSS kodida xususiyat bilan qiymat o'rtasida ikki nuqta turadi, tenglik belgisi esa faqat HTML atributlariga to'g'ri keladi. Brauzer odam emas ekan, shuni unutibman!",
+        ru: 'Теперь ты знаешь, что делает каждый знак, а значит, и мою строку прочтёшь. Вернёмся к загадке: понял ли меня браузер? Вот моя строка: для h1 я написал color равно orange, а заголовок всё равно чёрный. Браузер не умеет читать мысли, он читает только написанное. В CSS между свойством и значением стоит двоеточие, а «равно» — только для атрибутов HTML. Я забыл, что браузер не человек!',
+        en: 'Now you know what every sign does, so you can read my line too. Let’s go back to the riddle: did the browser understand me? Here’s my line: I wrote color equals orange for h1, and the heading is still black. The browser can’t read minds, it reads only what’s written. In CSS a colon goes between the property and the value, and the equals sign is only for HTML attributes. I forgot that a browser isn’t a person!' } },
       { k: 'style', text: {
-        uz: "Sahifada nima borligini HTML aytadi, uning qanday ko'rinishini esa CSS. Bu ikkisini aralashtirib yubormaymiz: CSS kodi head ichidagi style tegida yashaydi, xuddi title kabi.",
-        ru: 'Что есть на странице, говорит HTML, а как это выглядит — CSS. Мы их не путаем: код CSS живёт в теге style внутри head, как и title.',
-        en: 'HTML says what’s on the page, and CSS says how it looks. We don’t mix them up: CSS code lives in the style tag inside head, just like title.' } },
+        uz: "Sahifada nima borligini HTML aytadi, uning qanday ko'rinishini esa CSS. Shuning uchun CSS kodi alohida joyda, head ichidagi style tegida yashaydi, xuddi title kabi.",
+        ru: 'Что есть на странице, говорит HTML, а как это выглядит — CSS. Поэтому код CSS живёт отдельно, в теге style внутри head, как и title.',
+        en: 'HTML says what’s on the page, and CSS says how it looks. That’s why CSS code lives apart, in the style tag inside head, just like title.' } },
       { k: 'sel', text: {
-        uz: "Qoidaning boshida selektor turadi: u qaysi tegni bezashni tanlaydi. Biz h1 tegini ham, p tegini ham tanladik, shuning uchun sarlavha ham, abzaslar ham rangga kirdi.",
-        ru: 'В начале правила стоит селектор: он выбирает, какой тег оформить. Мы выбрали и h1, и p, поэтому раскрасились и заголовок, и абзацы.',
-        en: 'A rule starts with the selector: it picks which tag to style. We picked both h1 and p, so the heading and the paragraphs got colored.' } },
+        uz: "Esingizdami, qoidaning boshida selektor turardi? U qaysi tegni bezashni tanlaydi. Biz h1 tegini ham, p tegini ham tanladik, shuning uchun sarlavha ham, abzaslar ham rangga kirdi.",
+        ru: 'Помнишь, в начале правила стоит селектор? Он выбирает, какой тег оформить. Мы выбрали и h1, и p, поэтому раскрасились и заголовок, и абзацы.',
+        en: 'Remember, a rule starts with the selector? It picks which tag to style. We picked both h1 and p, so the heading and the paragraphs got colored.' } },
       { k: 'prop', text: {
-        uz: "Jingalak qavs ichida xususiyat bilan qiymat turadi. Ular o'rtasida ikki nuqta bo'ladi, oxirida esa nuqtali vergul. Brauzer qoidani aynan shu belgilarga qarab o'qiydi.",
-        ru: 'Внутри фигурных скобок — свойство и значение. Между ними двоеточие, а в конце точка с запятой. Браузер читает правило именно по этим знакам.',
-        en: 'Inside the curly braces sit the property and the value. A colon goes between them, and a semicolon at the end. The browser reads the rule by exactly these signs.' } },
+        uz: "Jingalak qavs ichida-chi? U yerda xususiyat bilan qiymat turadi. Ular o'rtasida ikki nuqta bo'ladi, oxirida esa nuqtali vergul. Brauzer qoidani aynan shu belgilarga qarab o'qiydi.",
+        ru: 'А внутри фигурных скобок? Там свойство и значение. Между ними двоеточие, а в конце точка с запятой. Браузер читает правило именно по этим знакам.',
+        en: 'And inside the curly braces? That’s where the property and the value sit. A colon goes between them, and a semicolon at the end. The browser reads the rule by exactly these signs.' } },
       { k: null, text: {
-        uz: "Sizga bitta savolim bor: hozir p qoidasi abzaslarni bo'yadi. Javobini keyingi darsda birga topamiz, hozircha o'ylab ko'ring-chi: o'sha qoida sarlavhani ham bo'yaydimi?",
-        ru: 'У меня к тебе вопрос: сейчас правило для p покрасило абзацы. Ответ найдём вместе на следующем уроке, а пока подумай: покрасит ли оно и заголовок?',
-        en: 'I have a question for you: the rule for p just colored the paragraphs. We’ll find the answer together next lesson, but for now think: will it color the heading too?' } }
+        uz: "Endi sizga bitta savol: hozir p qoidasi abzaslarni bo'yadi. O'ylab ko'ring, u sarlavhani ham bo'yaydimi? Javobi keyingi darsda ochiladi.",
+        ru: 'Теперь вопрос к тебе: сейчас правило для p покрасило абзацы. Подумай, покрасит ли оно и заголовок? Ответ откроется на следующем уроке.',
+        en: 'Now a question for you: the rule for p just colored the paragraphs. Think about it: will it color the heading too? The answer comes next lesson.' } }
     ]
   },
   h2: {
@@ -94,19 +94,34 @@ export default {
     roles: true,
     say: [
       { k: null, text: {
-        uz: "Voy, mana, yana adashibman! Abzaslarimni yashil qilmoqchi edim-u, qoidaga h1 deb yozib qo'yibman. Qarang, sarlavha yashil bo'lib ketdi, abzaslar esa hamon qop-qora.",
-        ru: 'Ой, вот я и промазал! Хотел покрасить абзацы в зелёный, а в правиле написал h1. Смотри: заголовок позеленел, а абзацы как были чёрными, так и остались.',
-        en: 'Oops, I missed again! I wanted to color the paragraphs green, but I wrote h1 in the rule. Look: the heading turned green, and the paragraphs are still black.' } },
+        uz: "Oxirgi savolim yodingizdami: p qoidasi sarlavhani ham bo'yaydimi? Javobini topish uchun bir sinov o'ylab topdim. Abzaslarimni yashil qilmoqchi bo'ldim va bitta qoida yozdim. Qarang-chi, sarlavha yashil bo'lib ketdi, abzaslar esa hamon qop-qora!",
+        ru: 'Помнишь мой последний вопрос: покрасит ли правило для p и заголовок? Чтобы найти ответ, я придумал пробу. Хотел покрасить абзацы в зелёный и написал одно правило. Смотри: заголовок позеленел, а абзацы как были чёрными, так и остались!',
+        en: 'Remember my last question: will the rule for p color the heading too? To find the answer I came up with a test. I wanted to color the paragraphs green and wrote one rule. Look: the heading turned green, and the paragraphs are still black!' } },
       { k: 'prop', text: {
         uz: "Qoidani qayta-qayta o'qib chiqdim, lekin qayerda adashganimni topolmadim: xususiyat ham, qiymat ham, ikki nuqta ham, nuqtali vergul ham joyida turibdi. Adashgan joyim qayerda yashiringan ekan?",
         ru: 'Я перечитал правило несколько раз и ошибки не нашёл: свойство, значение, двоеточие и точка с запятой на месте. Где же она прячется?',
         en: 'I read the rule again and again and found no mistake: the property, the value, the colon and the semicolon are all in place. So where is the mistake hiding?' } },
       { k: 'sel', text: {
-        uz: "Qoidaning eng boshida qaysi bo'lak turardi, esingizdami? U qaysi tegni bezashni tanlardi-ku! Menga yordam bering-chi, sababini birga topamiz.",
-        ru: 'Помнишь, какая часть стоит в самом начале правила? Она ведь выбирает, какой тег оформить! Помоги мне, пожалуйста, вместе найдём причину.',
-        en: 'Remember which part sits at the very start of a rule? It picks which tag to style! Please help me, let’s find the reason together.' } }
+        uz: "Qoidaning eng boshida qaysi bo'lak turardi, esingizdami? Uning nomi inglizchada «tanlovchi» degani edi-ku! Balki aybi shu bo'lakdadir? Keling, birga qarab chiqamiz.",
+        ru: 'Помнишь, какая часть стоит в самом начале правила? Её название по-английски значит «выбирающий»! Может, дело в ней? Давай посмотрим вместе.',
+        en: 'Remember which part sits at the very start of a rule? Its name means “the one that picks” in English! Maybe the trouble is in it? Let’s take a look together.' } }
     ]
   },
+  // Правки текстов только для частей (uz, ru, en — своя пара на каждый язык):
+  // — ответ части 1 на вопрос e1 звучит в s8.sayP части 2, там же Коди признаёт, что в h2 написал h1 вместо p;
+  // — в s12.hints.0 сборка правила была в прошлом уроке (части 1).
+  textFixes: [
+    ["Ko'rdingizmi, p qoidasi sarlavhaga tegmadi.", "Mana, adashgan joyim shu ekan: abzaslar uchun menga h1 emas, p kerak edi! Savolimga ham javob chiqdi: p qoidasi sarlavhaga tegmaydi."],
+    ['Правило для p заголовок не тронуло.', 'Вот где я промахнулся: для абзацев мне нужен был p, а не h1! Так что и на мой вопрос есть ответ: правило для p заголовок не трогает.'],
+    ['The p rule didn’t touch the heading.', 'That’s where I slipped: for paragraphs I needed p, not h1! So my question has an answer too: the p rule doesn’t touch the heading.'],
+    ["Yashil abzaslar qoidasini yig'ganingiz yodingizdami?", "O'tgan darsda yashil abzaslar qoidasini yig'gan edingiz, yodingizdami?"],
+    ['Вспомни правильное правило из урока:', 'Вспомни правильное правило из прошлого урока:'],
+    ['Remember the correct rule:', 'Remember the correct rule from the last lesson:'],
+    // Итог части 2: возврат к промаху из крючка (в целом уроке этой строки нет).
+    ["h1 sarlavhani, p esa abzaslarni bo'yaydi.", "h1 sarlavhani, p esa abzaslarni bo'yaydi. Abzaslarga h1 yozib yuborgan ham men edim, endi adashmayman!"],
+    ['h1 — заголовок, p — абзацы.', 'h1 — заголовок, p — абзацы. Для абзацев h1 написал я сам, больше не ошибусь!'],
+    ['h1 is the heading, p is the paragraphs.', 'h1 is the heading, p is the paragraphs. I was the one who wrote h1 for the paragraphs, I won’t slip again!']
+  ],
   e1Edits,
   h2Edits
 };

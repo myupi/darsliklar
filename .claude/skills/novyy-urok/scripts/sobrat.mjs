@@ -74,10 +74,10 @@ if (src.indexOf('/*@L2_HELPERS@*/') >= 0 || src.indexOf('/*@L2_CSS@*/') >= 0) {
   put('/*@L2_HELPERS@*/', helpers);
   put('/*@L2_CSS@*/', css);
 }
-// Защита (26.11.2026, заказчик: «впредь не хочу, чтобы ввод ученика уходил в озвучку»): в исходниках курса HTML каждый
+// Защита (26.11.2026, заказчик: «впредь не хочу, чтобы ввод ученика уходил в озвучку»): в исходниках курсов HTML и CSS (CSS — с 29.11.2026) каждый
 // плейсхолдер {имя} озвучиваемой строки либо в метках U+2063…U+2064 (слово ученика), либо записан в реестр безопасных
 // tools/say-hide-safe/*.json (правильный ответ, выбор из набора). Иначе сборка падает. См. tools/say-hide-guard.mjs.
-if (course === 'html') {
+if (course === 'html' || course === 'css') {
   const incl = [...src.matchAll(/\/\*@FILE:([^@]+)@\*\//g)].map((m) => resolve(srcDir, m[1].trim()));
   const { checkSources } = await import(new URL('../../../../tools/say-hide-guard.mjs', import.meta.url).href);
   const bad = checkSources([resolve(srcArg), ...incl, join(root, 'tools/l2-helpers/urok2-robofutbol.jsx'), join(root, 'tools/redaktor28/r28-skin.jsx')]);

@@ -16,7 +16,12 @@ const COMMON = [
 
 // Зачин первой реплики итога части 2 после удаления разгадки (uz).
 const textFixes = [
-  ["Endi transition qatorini tugmaning o'z qoidasiga ko'chiramiz.", "Esingizdami, transition qatorini hover qoidasining ichiga yozgan edim? Endi uni tugmaning o'z qoidasiga ko'chiramiz."]
+  ["Endi transition qatorini tugmaning o'z qoidasiga ko'chiramiz. Bu qoida sichqoncha kelsa ham, ketsa ham doim ishlab turadi. Mana, tugma endi ikki tomonga ham silliq!",
+    "Mana, o'yin menyusidagi tugma: u sekin ham, tez ham, tekis ham yura oladi, sakrab esa ketmaydi! O'tgan darsda transition qatorini tugmaning o'z qoidasiga yozishni o'rgandik, bugun esa unga vaqt bilan tezlikni qo'shdik."],
+  ['Перенесём transition в правило самой кнопки — оно действует всегда. Теперь плавно в обе стороны. Вот!',
+    'Вот кнопка из игрового меню: она умеет двигаться и медленно, и быстро, и ровно, но не прыгает! На прошлом уроке мы научились писать transition в правило самой кнопки, а сегодня добавили к нему время и скорость.'],
+  ['Move transition into the button’s own rule, and it’s always there. Now it’s smooth both ways. There!',
+    'Here’s the button from the game menu: it can move slowly, fast or evenly, and it never jumps! Last lesson we learned to put transition into the button’s own rule, and today we added time and speed to it.']
 ];
 
 export default {
@@ -54,23 +59,23 @@ export default {
     roles: true,
     say: [
       { k: 'riddle', text: {
-        uz: "Mana, tugma silliq o'syapti! Garovimiz esingizdami? Men transition qatorini hover qoidasining ichiga yozgan edim. Qarang: tugma kattalashganda silliq, lekin sichqoncha ketishi bilan birdaniga sakrab qaytyapti! Garovni men yutqazdim. Sababi shuki, sichqoncha ketishi bilan hover qoidasi o'chib qoladi, transition ham u bilan birga ketadi.",
-        ru: 'Смотри, кнопка плавно растёт! Помнишь мою загадку? Я написал transition внутри правила с hover и думал, что плавно будет в обе стороны. Смотри: растёт плавно, а когда мышка уходит, кнопка прыгает обратно сразу! Я ошибся. Как только мышка уходит, правило с hover выключается, и transition уходит вместе с ним.',
-        en: 'Look, the button grows smoothly! Remember my riddle? I put transition inside the hover rule and thought it would be smooth both ways. Look: it grows smoothly, but when the mouse leaves, the button jumps back at once! I was wrong. As soon as the mouse leaves, the hover rule switches off, and transition goes with it.' } },
+        uz: "Esingizdami, transition qatorini qayerga yozishni sizdan so'ragan edim? Mana, hover ichiga yozdik: tugma kattalashganda silliq, lekin sichqoncha ketishi bilan birdaniga sakrab qaytyapti! Sichqoncha ketsa, hover qoidasi o'chib qoladi-da, transition ham u bilan birga ketadi. Sizdan so'rab yaxshi qilibman: bu tuzoqqa o'zim ham tushib qolayozgan edim.",
+        ru: 'Помнишь, я спрашивал, куда писать transition? Вот, написали внутрь hover: кнопка растёт плавно, а когда мышка уходит, прыгает обратно сразу! Мышка ушла, правило с hover выключилось, и transition ушёл вместе с ним. Хорошо, что я спросил: в эту ловушку я чуть сам не попал.',
+        en: 'Remember, I asked where to write transition? Look, we put it inside hover: the button grows smoothly, but when the mouse leaves, it jumps back at once! When the mouse leaves, the hover rule switches off, and transition goes with it. Good thing I asked: I almost fell into this trap myself.' } },
       { k: 'place', text: {
-        uz: "Sizning transition qatoringiz esa tugmaning o'z qoidasida turibdi. U sichqoncha kelsa ham, ketsa ham ishlab turadi, shuning uchun sizning tugmangiz ikki tomonga ham silliq.",
-        ru: 'А в твоей кнопке transition стоит в её собственном правиле. Оно действует всегда: мышка приходит или уходит — кнопка плавная в обе стороны.',
-        en: 'But in your button, transition sits in its own rule. That rule is always on, so the button is smooth both when the mouse comes and when it leaves.' } },
+        uz: "Sizning tugmangizda esa transition boshqa joyda turibdi: har bir topshiriqda uni tugmaning o'z qoidasiga yozdingiz. Bu qoida sichqoncha kelsa ham, ketsa ham ishlab turadi, shuning uchun sizning tugmangiz ikki tomonga ham silliq.",
+        ru: 'А в твоей кнопке transition стоит в другом месте: в каждом задании ты писал его в собственное правило кнопки. Оно действует всегда: мышка приходит или уходит — кнопка плавная в обе стороны.',
+        en: 'But in your button, transition sits somewhere else: in every task you wrote it into the button’s own rule. That rule is always on, so the button is smooth both when the mouse comes and when it leaves.' } },
       { k: 'tr', text: {
         uz: "transition qatorida ikkita narsa bor: qaysi xususiyat silliq o'zgaradi va bu qancha davom etadi. Ikkalasini ham yozishni endi bilasiz-ku!",
         ru: 'В строке transition две вещи: какое свойство меняется плавно и сколько это длится. Обе ты уже умеешь писать.',
         en: 'A transition line holds two things: which property changes smoothly and how long it takes. You already know how to write both.' } },
       { k: 'prop', text: {
-        uz: "Xususiyatning nomi aniq yozilishi kerak: transform tugmaning o'lchamini silliq qiladi, background-color esa fonini. Nomi yozilmagan narsa sakrayveradi. Hammasi silliq bo'lsin desak, all deb yozamiz.",
+        uz: "Xususiyatning nomi aniq yozilishi kerak: transform tugmaning o'lchamini silliq qiladi, background-color esa fonini. Nomi yozilmagan narsa sakrayveradi, hammasi uchun esa all yetadi.",
         ru: 'Свойство называют по имени: transform делает плавным размер кнопки, background-color — фон. То, что не названо, по-прежнему прыгает. А если нужно всё, пишут all.',
         en: 'A property is named exactly: transform makes the button’s size smooth, background-color makes the background smooth. Whatever isn’t named still jumps. And if you want everything smooth, you write all.' } },
       { k: 'time', text: {
-        uz: "Vaqtni soniyada yozdik: qancha qisqa bo'lsa, tugma shuncha tez o'zgaradi. Endi bitta savol: shu vaqt ichida tugma qanday yuradi, boshidan oxirigacha bir tekisdami yoki oldin sekin, keyin tez? Sizningcha-chi?",
+        uz: "Vaqtni soniyada yozdik: qancha qisqa bo'lsa, tugma shuncha tez o'zgaradi. Endi bitta savol: shu vaqt ichida tugma qanday yuradi, boshidan oxirigacha bir tekisdami yoki oldin sekin, keyin tez? Taxmin qilib ko'ring, hozir tekshiramiz.",
         ru: 'Время мы писали в секундах: чем меньше, тем быстрее меняется кнопка. А теперь вопрос: пока идёт это время, кнопка двигается ровно или сначала медленно, потом быстро? Как думаешь?',
         en: 'We wrote the time in seconds: the shorter it is, the faster the button changes. Now a question: during that time, does the button move evenly, or slowly at first and then fast? What do you think?' } }
     ]
@@ -81,9 +86,9 @@ export default {
     roles: true,
     say: [
       { k: 'time', text: {
-        uz: "Keling, sekin tugmani tez tugma bilan solishtiramiz. Oldin sekini: u butun bir soniyada o'syapti. Qarang, qanchalik shoshilmayapti: sichqoncha allaqachon kelib bo'ldi, tugma esa endi-endi kattalasha boshladi.",
-        ru: 'Давай сравним медленную кнопку и быструю. Сначала медленная: она растёт целую секунду. Смотри, как неторопливо: мышка давно наехала, а кнопка только-только начинает расти.',
-        en: 'Let’s compare a slow button and a fast one. First the slow one: it takes a whole second to grow. See how unhurried it is: the mouse is long there, and the button is only just starting to grow.' } },
+        uz: "Oxirgi savolni esingizdami: tugma qanday yuradi? Buni bilish uchun tugmaga ikki xil vaqt beramiz, sekinini ham, tezini ham. Oldin sekinini ko'ramiz: u butun bir soniyada o'syapti. Qarang, qanchalik shoshilmayapti: sichqoncha allaqachon kelib bo'ldi, tugma esa endi-endi kattalasha boshladi.",
+        ru: 'Помнишь последний вопрос: как движется кнопка? Чтобы разобраться, дадим кнопке два разных времени: и медленное, и быстрое. Сначала медленное: она растёт целую секунду. Смотри, как неторопливо: мышка давно наехала, а кнопка только-только начинает расти.',
+        en: 'Remember the last question: how does the button move? To find out, we’ll give it two different times, a slow one and a fast one. First the slow one: it takes a whole second to grow. See how unhurried it is: the mouse is long there, and the button is only just starting to grow.' } },
       { k: 'time', text: {
         uz: "Endi tezi: nol butun o'ndan uch soniya. Bu tugma chaqqon, lekin baribir sakramayapti, silliq o'syapti. O'yin tugmasiga mana shunisi mos, chunki o'yinchi kutib o'tirmaydi. Sekini esa tantanali menyuda chiroyli turardi.",
         ru: 'А теперь быстрая: ноль целых три десятых секунды. Она проворная, но всё равно без прыжка. Для игры подходит именно такая: игрок не станет ждать. А медленная смотрелась бы в торжественном меню.',

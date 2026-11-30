@@ -576,3 +576,12 @@
   .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .r28 .c2-sheet .kz-br.c2-br, .r28 .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .c2-sheet .kz-br.c2-br,
   .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok.r28 .c2-sheet .kz-br.c2-br { --brh: 21dvh !important; }
 }
+
+/* Планшет (768×1024, 1024×768; прогон 30.11.2026): длинный код в паре «код + браузер» растягивал ряд выше сцены, и сцена
+   наезжала на строку задания. Ряд — в высоту сцены, длинный код листается в своём окне, строки кода не сжимаются. */
+@media (min-width: 700px) {
+  .r28 .c2-sheet .c2-pair { grid-template-rows: minmax(0, 1fr); }
+  .r28 .c2-sheet .c2-pair > .kz-col { min-height: 0; }
+  .r28 .c2-sheet .c2-pair > .kz-col > .kz-code { max-height: 100%; overflow: auto; }
+  .r28 .c2-sheet .c2-pair > .kz-col > .kz-code > .kz-line { flex-shrink: 0; }
+}

@@ -69,25 +69,25 @@ export default {
     roles: true,
     say: [
       { k: null, text: {
-        uz: "Qarang, eslatma haqiqiy qutiga o'xshab qoldi! O'rtada matn turibdi, uni yashil ichki bo'shliq o'rab olgan, eng tashqarida esa chegara devor bo'lib turibdi.",
-        ru: 'Смотри, заметка стала настоящей коробкой! В середине текст, вокруг него зелёный внутренний отступ, а снаружи рамка, как стенка.',
-        en: 'Look, the note turned into a real box! The text is in the middle, a green inner space wraps around it, and the frame stands outside like a wall.' } },
+        uz: "Mana, hammasini bir joyga yig'ib ko'raylik! Eslatma haqiqiy qutiga o'xshab qoldi: o'rtada matn turibdi, uni yashil ichki bo'shliq o'rab olgan, eng tashqarida esa chegara devor bo'lib turibdi.",
+        ru: 'Соберём всё вместе! Заметка стала настоящей коробкой: в середине текст, вокруг него зелёный внутренний отступ, а снаружи рамка, как стенка.',
+        en: 'Let’s put it all together! The note turned into a real box: the text is in the middle, a green inner space wraps around it, and the frame stands outside like a wall.' } },
       { k: 'pad', text: {
-        uz: "Ichki bo'shliqni padding beradi. U matnni qutining chetidan uzoqlashtiradi, fon esa bu joyga ham yoyiladi, shuning uchun eslatma semirib qoladi. Qiymatda sonning yonida px turishini ham unutmang.",
-        ru: 'Внутренний отступ даёт padding. Он отодвигает текст от края коробки, а фон заходит и на это место, поэтому заметка становится толще. И не забывай про px рядом с числом.',
-        en: 'The inner space comes from padding. It moves the text away from the edge of the box, and the background covers that room too, so the note gets thicker. And don’t forget px next to the number.' } },
+        uz: "Matnni telefon desak, padding g'ilofdagi bo'sh joy: u matnni qutining chetidan uzoqlashtiradi. Fon bu joyga ham yoyiladi, shuning uchun eslatma semirib qoladi. Qiymatda sonning yonida px turishini ham unutmang.",
+        ru: 'Если текст — телефон, то padding — свободное место в чехле: он отодвигает текст от края коробки. Фон заходит и на это место, поэтому заметка становится толще. И не забывай про px рядом с числом.',
+        en: 'If the text is a phone, padding is the free room inside the case: it moves the text away from the edge of the box. The background covers that room too, so the note gets thicker. And don’t forget px next to the number.' } },
       { k: 'brd', text: {
-        uz: "Chegarani border chizadi. Unga uchta narsa kerak: qalinlik, chiziq turi va rang. Chiziq turini yozmasak, brauzer chegarani umuman chizmaydi.",
-        ru: 'Рамку рисует border. Ей нужны три вещи: толщина, вид линии и цвет. Если не написать вид линии, браузер рамку вообще не нарисует.',
-        en: 'The frame is drawn by border. It needs three things: thickness, line type and color. Without a line type the browser won’t draw the frame at all.' } },
+        uz: "G'ilofning devori esa chegara: uni border chizadi. Unga uchta narsa kerak: qalinlik, chiziq turi va rang. Chiziq turini yozmasak, brauzer chegarani umuman chizmaydi.",
+        ru: 'А стенка чехла — рамка: её рисует border. Ей нужны три вещи: толщина, вид линии и цвет. Если не написать вид линии, браузер рамку вообще не нарисует.',
+        en: 'And the wall of the case is the frame: border draws it. It needs three things: thickness, line type and color. Without a line type the browser won’t draw the frame at all.' } },
       { k: 'riddle', text: {
-        uz: "Mana, garovimizning javobi: padding o'ttiz piksel yozdim. Qarang-chi, eslatmalar semirdi, oralaridagi masofa esa o'sha-o'sha qoldi. Yutqazdim! Chunki padding joyni qutining ichida ochadi, qo'shnilarni nariga surmaydi.",
-        ru: 'Вот и ответ на загадку: я написал padding тридцать пикселей. Смотри, заметки стали толще, а расстояние между ними осталось прежним. Я ошибся! Ведь padding даёт место внутри коробки и соседей не отодвигает.',
-        en: 'Here’s the answer to our riddle: I wrote padding thirty pixels. Look, the notes got thicker, but the gap between them stayed the same. I was wrong! Because padding makes room inside the box and doesn’t push the neighbors away.' } },
+        uz: "Ukam eslatmalarini qanday ajratishni so'ragan edi, yodingizdami? Men padding o'ttiz piksel degandim, mana, sinab ko'rdim. Qarang, eslatmalar semirdi-yu, oralaridagi masofa o'sha-o'sha qoldi. Maslahatim ish bermadi: joyni padding faqat qutining ichida ochadi, qo'shnilarni nariga surmaydi.",
+        ru: 'Помнишь, брат спрашивал, как раздвинуть заметки? Я посоветовал padding тридцать пикселей, вот проверил. Смотри, заметки стали толще, а расстояние между ними не изменилось. Мой совет не сработал: padding даёт место только внутри коробки и соседей не отодвигает.',
+        en: 'Remember, my brother asked how to push his notes apart? I told him padding thirty pixels, so I tested it. Look, the notes got thicker, but the gap between them didn’t change. My advice didn’t work: padding makes room only inside the box and doesn’t push the neighbors away.' } },
       { k: null, text: {
-        uz: "Eslatmalarni bir-biridan uzoqlashtiradigan narsa esa chegaradan tashqarida yashaydi. Uning nomi margin, uni darsning boshida bir ko'rgan edik. U qanday ishlashini keyingi darsda bilib olamiz.",
-        ru: 'А то, что раздвигает заметки, живёт снаружи, за рамкой. Это margin, он мелькнул в самом начале. Как он работает, узнаем на следующем уроке.',
-        en: 'But what pushes the notes apart lives outside, beyond the frame. It’s margin, which flashed by at the very start. We’ll see how it works in the next lesson.' } }
+        uz: "Xo'sh, eslatmalarni bir-biridan nima ajratadi? Esingizdami, dars boshida uchinchi qoida ham bor edi: margin. Uning qanday ishlashini keyingi darsda ko'ramiz, ukamga ham o'shanda to'g'ri javob beraman.",
+        ru: 'Так что же раздвигает заметки? Помнишь, в начале урока было и третье правило: margin. Как оно работает, посмотрим на следующем уроке, и тогда я дам брату верный ответ.',
+        en: 'So what does move the notes apart? Remember, at the start there was a third rule too: margin. We’ll see how it works next lesson, and then I’ll give my brother the right answer.' } }
     ]
   },
   h2: {
@@ -96,19 +96,35 @@ export default {
     roles: true,
     say: [
       { k: null, text: {
-        uz: "Voy, men bir narsani o'lchab ko'rdim-u, hayron qoldim! Eslatmaning enini tekshirdim: kodda width ikki yuz piksel deb yozilgan, Inspektor esa ikki yuz ellikni ko'rsatyapti. Kim adashibdi ekan, men-mi yoki brauzer?",
-        ru: 'Ой, я тут кое-что измерил и растерялся! Проверил ширину заметки: в коде написано width двести пикселей, а Инспектор показывает двести пятьдесят. Кто ошибся: я или браузер?',
-        en: 'Oh, I measured something and got confused! I checked the width of the note: the code says width two hundred pixels, but the Inspector shows two hundred fifty. Who got it wrong, me or the browser?' } },
+        uz: "Bilasizmi, o'tgan darsdan keyin eslatmaning enini o'lchab ko'rdim-u, hayron qoldim! Kodda width ikki yuz piksel deb yozilgan, Inspektor esa ikki yuz ellikni ko'rsatyapti. Kim adashibdi ekan, men-mi yoki brauzer?",
+        ru: 'Знаешь, после прошлого урока я измерил ширину заметки и растерялся! В коде написано width двести пикселей, а Инспектор показывает двести пятьдесят. Кто ошибся: я или браузер?',
+        en: 'You know, after the last lesson I measured the width of the note and got confused! The code says width two hundred pixels, but the Inspector shows two hundred fifty. Who got it wrong, me or the browser?' } },
       { k: null, text: {
-        uz: "Balki bunga o'tgan darsdagi padding bilan border aloqasi bordir? Hozircha ishonchim yo'q, shuning uchun bu sirni shu darsda tekshiramiz.",
+        uz: "Balki sababi o'tgan darsdagi padding bilan chegaradir? Hozircha bilmayman, shuning uchun bu sirni shu darsda birga tekshiramiz.",
         ru: 'Может, тут как-то замешаны padding и border с прошлого урока? Пока не уверен, так что проверим это на этом уроке.',
         en: 'Maybe padding and border from the last lesson have something to do with it? I’m not sure yet, so we’ll check it in this lesson.' } },
       { k: null, text: {
-        uz: "Yana bitta ish bor: eslatmalar hamon bir-biriga yopishib turibdi. Ularni ajratadigan narsani ham shu darsda o'rganamiz. Reja shunday: oldin eslatmalarni ajratamiz, keyin o'lchov sirini hal qilamiz.",
-        ru: 'Есть и ещё одно дело: заметки по-прежнему прилипли друг к другу. Что их разделит, мы тоже узнаем на этом уроке. План такой: сначала разделим заметки, потом разберёмся с загадкой измерений.',
-        en: 'There’s one more job: the notes are still stuck to each other. We’ll find out what separates them in this lesson too. The plan is: first we separate the notes, then we sort out the measuring puzzle.' } }
+        uz: "Yana bir ish bor: eslatmalar hali ham bir-biriga yopishib turibdi-ku! Ukam o'tgan darsda ularni qanday ajratishni so'ragan edi, javobi esa hali yo'q. Oldin eslatmalarni ajratamiz, keyin o'lchov sirining tagiga yetamiz.",
+        ru: 'Есть и ещё одно дело: заметки по-прежнему прилипли друг к другу, а вопрос брата с прошлого урока, как их раздвинуть, остался без ответа. Сначала разделим заметки, потом разберёмся с загадкой измерений.',
+        en: 'There’s one more job: the notes are still stuck to each other, and my brother’s question from the last lesson, how to push them apart, is still unanswered. First we separate the notes, then we sort out the measuring puzzle.' } }
     ]
   },
+  // Правки только для частей. Целый урок их не видит: в нём нет загадки про ширину (h2), а разгадка про margin идёт сразу
+  // после разгадки про padding.
+  textFixes: [
+    // s11.say: в части 2 экран возвращает к вопросу из h2 (в целом уроке — «секрет»)
+    ["Endi quti kengligining sirini ochamiz.", "Esingizdami, eslatmaning eni nega ikki yuz ellik chiqqanini topolmay turgandim? Hozir shuning tagiga yetamiz."],
+    ['А теперь один секрет.', 'Помнишь, я не мог понять, почему ширина заметки получилась двести пятьдесят? Сейчас разберёмся.'],
+    ['Now a secret.', 'Remember how I couldn’t work out why the note came out two hundred fifty wide? Let’s find out.'],
+    // s11.done: ответ на «Kim adashibdi, men-mi yoki brauzer?»
+    ["Demak, odatda padding bilan chegara width qiymatiga qo'shiladi.", "Savolimning javobi topildi: brauzer to'g'ri sanagan ekan, men esa padding bilan chegarani unutibman. Odatda ular width qiymatiga qo'shiladi."],
+    ['Значит, обычно padding и рамка прибавляются к width.', 'Вот ответ на мой вопрос: браузер посчитал верно, а я забыл про padding и рамку. Обычно они прибавляются к width.'],
+    ['So normally padding and the frame are added to width.', 'There’s the answer to my question: the browser counted right, and I forgot the padding and the frame. Normally they’re added to width.'],
+    // s15 (первая реплика части 2): закрывает оба вопроса h2
+    ["Ukamga to'g'ri maslahat shu: eslatmalarni margin ajratadi.", "Endi ukamning savoliga javob bera olaman: eslatmalarni margin ajratadi."],
+    ['Брату нужно было сказать: заметки раздвигает margin.', 'Теперь я могу ответить на вопрос брата: заметки раздвигает margin.'],
+    ['I should have told my brother: margin moves the notes apart.', 'Now I can answer my brother’s question: margin moves the notes apart.']
+  ],
   e1Edits: E1_EDITS,
   h2Edits: H2_EDITS
 };

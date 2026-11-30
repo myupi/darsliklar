@@ -1,6 +1,27 @@
 // Урок 3 курса CSS «Цвета» двумя частями (tools/qism/build.mjs <NN> css): сквозные уроки 5 и 6.
 // Часть 1 «Цвет текста: названия и hex» — s1…s7 + вывод E1 (разгадка про большие и маленькие буквы в hex);
 // часть 2 «rgb, hsl и своя палитра» — крючок H2 + s8…s15.
+// Часть 2: после крючка H2 (там уже названы три луча и задан вопрос про красный и зелёный) s8 не начинает объяснение заново,
+// а sayYellow отвечает на вопрос из H2. В целом уроке тексты остаются прежними (на каждый язык своя пара).
+const textFixes = [
+  ["Hex kodni bildik, endi uchinchi usulga o'tamiz, uning nomi rgb. Ekran har bir rangni uchta nurdan yig'adi: qizil, yashil va ko'k nurdan.",
+    "Endi shu uchta nur bilan ishlaymiz: bu uchinchi usul, uning nomi rgb."],
+  ['Цвет можно записать ещё одним способом. Экран собирает каждый цвет из трёх лучей: красного, зелёного и синего.',
+    'Цвет можно записать ещё одним способом. Теперь возьмём те же три луча: он называется rgb.'],
+  ['There’s one more way to write a color. A screen builds every color from three lights: red, green and blue.',
+    'There’s one more way to write a color. Now we’ll use the same three lights: it’s called rgb.'],
+  ["Qarang-chi, ikkalasi qo'shilib, sariq rang berdi!", "Mana, savolimizning javobi: ikkalasi qo'shilib, sariq rang berdi!"],
+  ['Интересно: вместе они дали жёлтый!', 'Вот и ответ на мой вопрос: вместе они дали жёлтый!'],
+  ['Interesting: together they make yellow!', 'There’s the answer to my question: together they make yellow!'],
+  // Итог части 2: брат и логотип остались в части 1 (там же e1), здесь — про лучи.
+  ["Logotip ham, sarlavha ham endi bir xil rangda, ukamning savoliga ham javob topdik! Siz esa nomi yo'q rangni ham yoza olasiz.",
+    "Endi nurlarni o'zingiz yoqib, nomi yo'q rangni ham yig'a olasiz!"],
+  ['Ура! Логотип и заголовок теперь одного цвета, и на вопрос брата мы ответили. Ты можешь записать любой цвет, даже тот, у которого нет названия.',
+    'Теперь ты сам зажигаешь лучи и можешь собрать даже тот цвет, у которого нет названия!'],
+  ['Hooray! The logo and the heading are now the same color, and we answered my brother’s question. You can write any color, even one with no name.',
+    'Now you light the lights yourself and can build even a color that has no name!']
+];
+
 const pageEdits = [
   ["  const store = useStore();\n  const mc = store.get('myColor') || '#7C3AED', mb = store.get('myBg') || 'hsl(260, 100%, 95%)';\n", ''],
   ["const rows = riddle ? ['h1 { color: #fa4f28; }'] : ['h1 { color: ' + mc + '; }', 'body { background-color: ' + mb + '; }'];",
@@ -13,6 +34,7 @@ const pageEdits = [
 ];
 
 export default {
+  textFixes,
   course: 'css',
   dir: 'tools/css3',
   src: 'c3.src.jsx',
@@ -20,6 +42,8 @@ export default {
   lessonId: 'css-03-cveta',
   slug: 'cveta',
   riddleInE1: true,
+  // В итоге части 2 названия и hex уже были в выводе части 1 и в крючке — остаётся про rgb.
+  s15Drop: ['name', 'hex'],
   lessonTitleParts: [
     { uz: "5-dars. Matn rangi: nomlar va hex", ru: 'Урок 5. Цвет текста: названия и hex', en: 'Lesson 5. Text color: names and hex' },
     { uz: "6-dars. rgb, hsl va o'z ranglaringiz", ru: 'Урок 6. rgb, hsl и своя палитра', en: 'Lesson 6. rgb, hsl and your own palette' }
@@ -50,15 +74,15 @@ export default {
     roles: true,
     say: [
       { k: 'riddle', text: {
-        uz: "Keling, bahsimizni hal qilamiz. Esingizdami, logotip kodini kichik harflar bilan yozgan edim? Mana natija: logotip yonida «Bir xil!» degan yozuv turibdi. Demak, rang buzilmabdi: hex kodda harf katta bo'ladimi, kichikmi, baribir.",
-        ru: 'Давай решим наш спор. Помнишь, я записал код логотипа маленькими буквами и думал, что цвет сломается? Смотри: «Совпадает!». Выходит, цвет не изменился: в hex-коде большие и маленькие буквы значат одно и то же.',
-        en: 'Let’s settle our argument. Remember, I wrote the logo code in small letters and thought the color would break? Look: “A match!”. So the color didn’t change: in a hex code, big and small letters mean the same thing.' } },
+        uz: "Ukam kod haqida so'ragan edi-ku, endi unga nima deyishimni bilaman! Mana, kichik harflar bilan yozilgan o'sha kod, logotip yonida esa «Bir xil!» degan yozuv turibdi. Demak, «rang buziladi» deganim bekor ekan: hex kodda harf katta bo'ladimi, kichikmi, brauzer uchun baribir. Uyga borib, ukamdan uzr so'rayman.",
+        ru: 'Помнишь, брат спрашивал про код? Теперь я знаю, что ему сказать! Вот этот код маленькими буквами, а рядом с логотипом написано «Совпадает!». Выходит, зря я сказал, что цвет сломается: в hex-коде большие и маленькие буквы значат одно и то же. Приду домой и извинюсь перед братом.',
+        en: 'Remember, my brother asked about the code? Now I know what to tell him! Here’s that code in small letters, and next to the logo it says “A match!”. So I was wrong to say the color would break: in a hex code, big and small letters mean the same thing. I’ll go home and say sorry to him.' } },
       { k: 'name', text: {
-        uz: "Bugun rangni ikki usulda yozdik. Birinchisi: nomi bilan, masalan, red, blue, green. Oson, lekin nomlar unchalik ko'p emas.",
-        ru: 'Мы научились записывать цвет двумя способами. Первый — названием: red, blue, green. Просто, но названий не так много.',
-        en: 'We learned two ways to write a color. The first is by name: red, blue, green. Simple, but there aren’t that many names.' } },
+        uz: "Bugun rangni ikki usulda yozdik. Birinchisi: nomi bilan, masalan, red, blue, green. Bu oson, lekin hamma rangga ham nom topilavermaydi.",
+        ru: 'Мы научились записывать цвет двумя способами. Первый — названием: red, blue, green. Просто, но не у каждого цвета есть название.',
+        en: 'We learned two ways to write a color. The first is by name: red, blue, green. Simple, but not every color has a name.' } },
       { k: 'hex', text: {
-        uz: "Ikkinchisi hex kod bo'ldi: panjara belgisi va oltita belgi. Aynan shu bilan logotipdagi rangni aniq topdik.",
+        uz: "Ikkinchisi hex kod bo'ldi: panjara belgisi va oltita belgi. Aynan shu kod logotipdagi rangni bizga aniq berdi.",
         ru: 'Второй — hex-код: решётка и шесть знаков. Именно им мы точно попали в цвет логотипа.',
         en: 'The second is a hex code: a hash sign and six symbols. That’s how we hit the logo color exactly.' } },
       { k: 'rgb', text: {
@@ -73,17 +97,17 @@ export default {
     roles: true,
     say: [
       { k: null, text: {
-        uz: "Salom! O'tgan darsda rangni ikki usulda yozdik: nomi bilan va hex kod bilan. Logotipdagi rangni aynan hex kod berdi.",
-        ru: 'Привет! На прошлом уроке мы записали цвет двумя способами: названием и hex-кодом. Цвет логотипа получился именно hex-кодом.',
-        en: 'Hi! In the last lesson we wrote a color in two ways: by name and with a hex code. The logo color came out exactly with a hex code.' } },
+        uz: "Esingizdami, o'tgan darsda logotip rangini hex kod bilan topgan edik? Bugun o'sha kodning ichiga mo'ralaymiz!",
+        ru: 'Помнишь, на прошлом уроке мы попали в цвет логотипа с помощью hex-кода? Сегодня заглянем внутрь этого кода!',
+        en: 'Remember, in the last lesson we matched the logo color with a hex code? Today we’ll peek inside that code!' } },
       { k: 'hex', text: {
-        uz: "Hex kodning oltita belgisiga yaxshilab qarang-chi: ular uchta juft. Har bir juft bitta nur. Qaysi uchta nur ekanini bilasizmi?",
-        ru: 'Присмотрись к шести знакам hex-кода: это три пары. Каждая пара — один луч. Знаешь, какие это три луча?',
-        en: 'Look closely at the six symbols of a hex code: they are three pairs. Each pair is one light. Do you know which three lights?' } },
+        uz: "Hex kodning oltita belgisini ikkitadan ajratsak, uchta juft chiqadi: har bir juft bitta nurning kuchini aytadi. Qaysi uchta nur ekanini topdingizmi?",
+        ru: 'Шесть знаков hex-кода — это три пары, и каждая пара говорит о силе одного луча. Знаешь, какие это три луча?',
+        en: 'The six symbols of a hex code make three pairs, and each pair tells the strength of one light. Do you know which three lights?' } },
       { k: 'rgb', text: {
-        uz: "Qizil, yashil va ko'k. Ekran barcha ranglarni shu uch nurdan yig'adi. Nima deb o'ylaysiz, qizil bilan yashil nurni to'liq yoqsak, qanday rang chiqadi? Qani, sinab ko'ramiz!",
-        ru: 'Красный, зелёный и синий. Экран собирает все цвета из этих трёх лучей. Как думаешь, какой цвет получится, если красный и зелёный включить на полную? Давай проверим!',
-        en: 'Red, green and blue. A screen builds every color from these three lights. What do you think, which color will we get if we turn red and green on fully? Let’s check!' } }
+        uz: "Qizil, yashil va ko'k. Nima deb o'ylaysiz, qizil bilan yashil nurni to'liq yoqsak, qanday rang chiqadi? Keling, o'zimiz yoqib ko'ramiz!",
+        ru: 'Красный, зелёный и синий. Как думаешь, какой цвет получится, если красный и зелёный включить на полную? Давай проверим!',
+        en: 'Red, green and blue. What do you think, which color will we get if we turn red and green on fully? Let’s check!' } }
     ]
   },
   e1Edits: pageEdits,

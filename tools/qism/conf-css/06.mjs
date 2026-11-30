@@ -19,7 +19,28 @@ const pageEdits = [
   ["{['wh', 'unit', 'img'].map((k) => (", "{['unit', 'img'].map((k) => ("]
 ];
 
+// Мотив клиента (H2) подхватывают S8, S9 и итог только в части 2: в целом уроке клиента нет.
+const textFixes = [
+  ["Kenglikni bilib oldik, endi balandlikning navbati: uni height", "Mijoz balandlik haqida so'radi-ku. Balandlikni height"],
+  ['Кроме ширины есть и высота: height. Её тоже', 'Клиент спрашивал про высоту, а она задаётся через height. Её тоже'],
+  ['Besides width there’s also height: height. It’s written', 'The client asked about the height, and it’s the height property. It’s written'],
+  ["Sarlavhamni ham balandroq qilaylik:", "Mijoz so'ragandek, sarlavhamni balandroq qilaylik:"],
+  ['Сделай высоту заголовка восемьдесят пикселей: впиши', 'Клиент просил заголовок повыше. Сделай его высоту восемьдесят пикселей: впиши'],
+  ['Make the heading eighty pixels tall: type', 'The client asked for a taller heading. Make it eighty pixels tall: type'],
+  ["Endi sarlavhani hech kim payqamay qolmaydi: balandligi sakson piksel bo'ldi!", "Mijozning iltimosini bajardik: sarlavhaning balandligi sakson piksel bo'ldi!"],
+  ['Отлично! Заголовок высотой восемьдесят пикселей.', 'Отлично! Заголовок высотой восемьдесят пикселей: просьба клиента выполнена.'],
+  ['Great! The heading is eighty pixels tall.', 'Great! The heading is eighty pixels tall: the client’s request is done.'],
+  ["Endi elementlar siz xohlagan o'lchamda turibdi! Elementning", "Mijozga yozib qo'yaman: sarlavha balandroq, surat ham joyida! Elementning"],
+  ['Ура! Теперь элементы такого размера, как ты хочешь. На следующем', 'Ура! Напишу клиенту: заголовок стал выше, а фото на месте. На следующем'],
+  ['Hooray! Now elements are the size you want. Next', 'Hooray! I’ll tell the client: the heading is taller and the photo is in place. Next'],
+  // Часть 1 учит только ширину: в s1 высота названа, но отложена на следующий урок (в целом уроке — нет).
+  ["Nomlarining o'zi nima qilishini aytib turibdi-ku!", "Nomlarining o'zi nima qilishini aytib turibdi-ku! Bugun kenglikdan boshlaymiz, balandlikka esa keyingi darsda o'tamiz."],
+  ['и height, то есть высота.', 'и height, то есть высота. Сегодня начнём с ширины, а высота подождёт до следующего урока.'],
+  ['and height, meaning the height.', 'and height, meaning the height. Today we’ll start with the width, and the height will wait for the next lesson.']
+];
+
 export default {
+  textFixes,
   course: 'css',
   dir: 'tools/css6',
   src: 'c6.src.jsx',
@@ -47,7 +68,7 @@ export default {
   // Часть 1 не загадывает загадку в S1: ученик узнаёт, чему научится в этом уроке (ширина в px и в %); загадка — в конце E1.
   s1Done: null,
   s1Riddle: {
-    uz: "Bu darsda suratni ham, abzasni ham o'zimiz xohlagan kenglikka keltirishni o'rganasiz. Oldin pikselda yozamiz, keyin foizda. Ikkalasining farqini esa o'z ko'zingiz bilan ko'rasiz.",
+    uz: "Bu darsda tog' suratimni ham, abzasni ham kerakli kenglikka keltirishni o'rganasiz. Oldin pikselda yozamiz, keyin foizda, farqini esa o'z ko'zingiz bilan ko'rasiz.",
     ru: 'На этом уроке ты научишься делать и фото, и абзац такой ширины, какая нужна. Сначала запишем ширину в пикселях, потом в процентах. А разницу между ними увидишь своими глазами.',
     en: 'In this lesson you’ll learn to make both the photo and the paragraph exactly as wide as you want. First we’ll write the width in pixels, then in percent. And you’ll see the difference between them with your own eyes.'
   },
@@ -58,11 +79,11 @@ export default {
     roles: true,
     say: [
       { k: 'img', text: {
-        uz: "Xo'sh, qancha bo'ldi ekan? Inspektorga bir qarang-chi: tog' surati ikki yuz piksel keng, balandligi esa yuz yigirma besh. Balandlikni biz yozmadik-ku, uni brauzer o'zi hisoblab qo'ydi.",
+        uz: "Mana, tog' suratimiz yana oynada! Inspektorga bir qarang-chi: surat ikki yuz piksel keng, balandligi esa yuz yigirma besh. Balandlikni biz yozmadik-ku, uni brauzer o'zi hisoblab qo'ydi.",
         ru: 'Ну что, сколько получилось? Посмотри на Инспектор: фото в ширину двести пикселей, а в высоту сто двадцать пять. Высоту мы не писали, её сам посчитал браузер.',
         en: 'So, how big did it come out? Look at the Inspector: the photo is two hundred pixels wide and one hundred twenty-five tall. We never wrote the height; the browser worked it out.' } },
       { k: 'unit', text: {
-        uz: "Kenglikni ikki usulda yozdik. Piksel o'zgarmaydi: oyna torayganda ham ikki yuz piksel ikki yuzligicha qoladi. Foiz esa oyna bilan birga o'zgaradi: abzas oyna qanday bo'lmasin, uning yarmini oladi.",
+        uz: "Kenglikni ikki usulda yozdik. Piksel o'zgarmaydi: oyna torayganda ham ikki yuz piksel ikki yuzligicha qoladi. Foiz esa oyna bilan birga o'zgaradi: oyna qancha bo'lsa, abzas uning yarmini oladi.",
         ru: 'Ширину мы записали двумя способами. Пиксели не меняются: двести пикселей остаются двумястами, даже когда окно сужается. А проценты меняются вместе с окном: абзац занимает половину окна, какое бы оно ни было.',
         en: 'We wrote the width in two ways. Pixels don’t change: two hundred pixels stay two hundred even when the window narrows. Percent changes with the window: the paragraph takes half of the window, whatever size it is.' } },
       { k: null, text: {
@@ -70,7 +91,7 @@ export default {
         ru: 'Значит, и фото, и абзац мы можем сделать нужной ширины. Но у страницы есть и другой размер, кроме ширины: высота.',
         en: 'So we can make both the photo and the paragraph as wide as we need. But a page has another size besides width: height.' } },
       { k: null, text: {
-        uz: "Mana sizga topishmoq. Sayohat haqidagi uzun abzasimga height o'ttiz piksel berdim. Matn sig'masa, ikki xil bo'lishi mumkin: yashirinib qoladi yoki abzasdan tashqariga chiqib ketadi. Men birinchisiga ishonaman. Siz qaysi biriga ovoz berasiz? Matn qayerga ketganini keyingi darsning oxirida sahifaning o'zida ko'ramiz.",
+        uz: "Bitta tajriba o'tkazdim: sayohat haqidagi uzun abzasimga height o'ttiz piksel qo'ydim. Matn sig'masa, qayoqqa ketarkin? Yo yashirinib qoladi, yo abzasdan tashqariga chiqib ketadi. Menimcha, yashirinadi. Siz qaysi javobni tanlaysiz? Bir o'ylab ko'ring-da, javobingizni eslab turing: natijasini keyingi darsning oxirida sahifaning o'zida ko'ramiz.",
         ru: 'Вот тебе загадка. Я дал длинному абзацу про путешествие height тридцать пикселей. Если текст не влезет, возможны два варианта: он спрячется или вылезет за абзац. Я верю в первый. А ты за какой? Куда делся текст, увидим на самой странице в конце следующего урока.',
         en: 'Here’s a riddle for you. I gave my long paragraph about the trip height thirty pixels. If the text doesn’t fit, there are two options: it hides, or it spills out of the paragraph. I bet on the first. Which one do you vote for? We’ll see where the text went on the page itself at the end of the next lesson.' } }
     ]
@@ -81,17 +102,17 @@ export default {
     roles: true,
     say: [
       { k: null, text: {
-        uz: "Mijozdan xabar keldi! U shunday yozibdi: «Sayohat sahifangizdagi sarlavha juda past, deyarli ko'rinmayapti. Uni balandroq qilsa bo'ladimi?»",
-        ru: 'Пришло сообщение от клиента! Он пишет: «Заголовок на вашей странице про путешествие совсем низкий, его почти не видно. Можно сделать его выше?»',
-        en: 'A message from a client! They write: “The heading on your trip page is very low, you can barely see it. Could you make it taller?”' } },
+        uz: "Tog' sahifamni ko'rgan bir mijozim xabar yozibdi: «Sahifangizdagi sarlavhaning balandligi juda kichik, deyarli ko'rinmayapti. Uni balandroq qilib bo'ladimi?»",
+        ru: 'Клиент, который посмотрел мою страницу про горы, прислал сообщение: «Заголовок на вашей странице слишком маленький по высоте, его почти не видно. Можно сделать его выше?»',
+        en: 'A client who saw my mountain page sent a message: “The heading on your page is too short in height, you can barely see it. Could you make it taller?”' } },
       { k: 'unit', text: {
-        uz: "Kenglik bilan ish yurishib ketdi: suratni pikselda, abzasni foizda yozdik. Lekin balandlikni hali bir marta ham o'zgartirmadik.",
-        ru: 'С шириной у нас всё получается: фото записали в пикселях, абзац в процентах. А вот высоту мы пока ни разу не меняли.',
-        en: 'Width is going well: we set the photo in pixels and the paragraph in percent. But we haven’t changed the height even once yet.' } },
+        uz: "Rost-da, sarlavhamiz past ekan. Kenglik bilan ish yurishib ketdi: suratni pikselda, abzasni foizda yozdik, balandlikka esa bir marta ham tegmadik.",
+        ru: 'Правда, заголовок и вправду низкий. С шириной у нас всё получается: фото записали в пикселях, абзац в процентах, а до высоты мы пока ни разу не дотронулись.',
+        en: 'True, the heading really is low. Width is going well: we set the photo in pixels and the paragraph in percent, but we haven’t touched the height even once yet.' } },
       { k: null, text: {
-        uz: "Esingizdami, o'ttiz piksellik topishmoq ham javobini kutib turibdi. Shunday kelishamiz: oldin mijozning iltimosini bajarib, balandlikni o'rganamiz, topishmoqni esa dars oxirida hal qilamiz.",
-        ru: 'Помнишь, загадка про тридцать пикселей тоже ждёт ответа. Договоримся так: сначала выполним просьбу клиента и разберёмся с высотой, а загадку решим в конце урока.',
-        en: 'Remember, the riddle about thirty pixels is still waiting for an answer. Let’s agree like this: first we’ll do the client’s request and figure out height, and we’ll solve the riddle at the end of the lesson.' } }
+        uz: "Esingizdami, sayohat haqidagi abzasga o'ttiz piksel balandlik qo'yib, tajriba qilgandim? Matn yashirinadimi yoki tashqariga chiqib ketadimi, bu savol hali javobsiz turibdi. Kelishib olaylik: oldin mijozning iltimosini bajarib, balandlikni o'rganamiz, tajribaning natijasini esa dars oxirida ko'ramiz.",
+        ru: 'Помнишь, я дал абзацу про путешествие height тридцать пикселей? Спрячется ли лишний текст или вылезет наружу, пока неизвестно. Договоримся так: сначала выполним просьбу клиента и разберёмся с высотой, а загадку решим в конце урока.',
+        en: 'Remember, I gave the trip paragraph height thirty pixels? Will the extra text hide or spill out? We still don’t know. Let’s agree like this: first we’ll do the client’s request and figure out height, and we’ll solve the riddle at the end of the lesson.' } }
     ]
   },
   // E1: подсветка фото на словах про фото и абзаца на словах про px и % (Инспектор показывает размеры подсвеченного).

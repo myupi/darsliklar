@@ -77,13 +77,13 @@ export default {
     roles: true,
     say: [
       { k: 'tag', text: {
-        uz: "Dars boshida p qoidasi hamma abzasni birdan qizil qilib yuborgan edi, esingizdami? Endi sahifaga qarang: sarlavha o'z rangida, muhim yangilik qizil, qolgan abzaslar esa yashil. Buni selektorlar qildi: ular har bir elementni alohida tanlab berdi!",
-        ru: 'Помнишь, в начале урока правило для p сразу покрасило красным все абзацы? Теперь смотри на страницу: заголовок своего цвета, важная новость красная, а остальные абзацы зелёные. Это сделали селекторы: каждый выбрал свой элемент!',
-        en: 'Remember, at the start of the lesson the p rule turned every paragraph red at once? Now look at the page: the heading has its own color, the important news is red, and the other paragraphs are green. Selectors did that: each one picked its own element!' } },
+        uz: "Barakalla! Dars boshida p qoidasi hamma abzasni birdan qizil qilib yuborgan edi, esingizdami? Endi sahifaga qarang: sarlavha o'z rangida, muhim yangilik qizil, qolgan abzaslar esa yashil. Buni siz o'rgangan selektorlar qildi: ular har bir elementni alohida tanlab berdi!",
+        ru: 'Молодец! Помнишь, в начале урока правило для p сразу покрасило красным все абзацы? Теперь смотри на страницу: заголовок своего цвета, важная новость красная, а остальные абзацы зелёные. Это сделали селекторы, которые ты освоил: каждый выбрал свой элемент!',
+        en: 'Well done! Remember, at the start of the lesson the p rule turned every paragraph red at once? Now look at the page: the heading has its own color, the important news is red, and the other paragraphs are green. Selectors you’ve learned did that: each one picked its own element!' } },
       { k: 'riddle', text: {
-        uz: "Esingizdami, ichimda ikki ovoz bahslashgan edi? Mana o'sha qoida: unda muhim so'zining oldida nuqta yo'q, abzas esa bo'yalmay turibdi. Demak, «Nimadir yetishmayapti» degan ovoz haq chiqdi! Nuqtasiz brauzer muhim degan tegni qidiradi, bunday teg esa sahifada yo'q. Shuning uchun class nomining oldiga doim nuqta qo'yamiz.",
-        ru: 'Помнишь, внутри меня спорили два голоса? Вот то самое правило: перед словом muhim нет точки, и абзац не покрасился. Значит, прав был голос «чего-то не хватает»! Без точки браузер ищет тег muhim, а такого тега на странице нет. Поэтому перед именем класса всегда ставим точку.',
-        en: 'Remember, two voices argued inside me? Here’s that very rule: there’s no dot before muhim, and the paragraph stayed uncolored. So the voice saying “something’s missing” was right! Without the dot the browser looks for a tag called muhim, and there’s no such tag on the page. That’s why a class name always gets a dot.' } },
+        uz: "Esingizdami, sinfdoshim muhim yangilik qizil emas, deb yozgan edi? Qoidamga qarang: muhim so'zining oldida nuqta yo'q, abzas esa bo'yalmay turibdi. Sinfdoshimning ko'zi o'tkir ekan! Nuqtasiz brauzer muhim degan tegni qidiradi, bunday teg esa sahifada yo'q. Shuning uchun class nomining oldiga doim nuqta qo'yamiz.",
+        ru: 'Помнишь, одноклассник писал, что важная новость не красная? Вот моё правило: перед словом muhim нет точки, и абзац не покрасился. Значит, у него глаз зорче! Без точки браузер ищет тег muhim, а такого тега на странице нет. Поэтому перед именем класса всегда ставим точку.',
+        en: 'Remember, my classmate wrote that the important news wasn’t red? Here’s my rule: there’s no dot before muhim, and the paragraph stayed uncolored. So he had sharper eyes! Without the dot the browser looks for a tag called muhim, and there’s no such tag on the page. That’s why a class name always gets a dot.' } },
       { k: 'cls', text: {
         uz: "class bilan ikki joyga yozdik: HTML kodidagi class atributiga nom, CSS kodida esa o'sha nomning oldiga nuqta. Nom ikkala joyda bir xil bo'lsa, shu class berilgan hamma abzaslar bo'yaladi.",
         ru: 'С классом мы писали в двух местах: имя в атрибуте class в HTML и то же имя с точкой в CSS. Если имя совпадает, покрасятся все абзацы с этим классом.',
@@ -93,9 +93,9 @@ export default {
         ru: 'id работает похоже, только перед именем ставим не точку, а решётку. И даём его на странице лишь одному элементу, например заголовку.',
         en: 'An id works in a similar way, but the name gets a hash sign instead of a dot. And it goes on only one element of the page, for example the heading.' } },
       { k: null, text: {
-        uz: "Xo'sh, bitta savol: agar class nomida bitta harfni adashtirib qo'ysak-chi? Brauzer o'sha elementni baribir topadimi? Bunisini keyingi darsda tekshirib ko'ramiz.",
-        ru: 'Ну а что, если в имени класса ошибиться на одну букву? Найдёт ли браузер тот же элемент? Это проверим на следующем уроке.',
-        en: 'So what if we get one letter wrong in a class name? Will the browser still find the element? We’ll check that in the next lesson.' } }
+        uz: "Xo'sh, bitta savol: bir elementni class ham, id ham bo'yay oladi. Unda qaysi birini qachon tanlaymiz? Javobini keyingi darsda birga topamiz.",
+        ru: 'Ну а вот вопрос: один и тот же элемент могут покрасить и class, и id. Что и когда тогда выбирать? Ответ найдём вместе на следующем уроке.',
+        en: 'So here’s a question: the same element can be colored by a class or by an id. Which should we pick, and when? We’ll find the answer together next lesson.' } }
     ]
   },
   h2: {
@@ -108,13 +108,13 @@ export default {
         ru: 'Смотри, вот два абзаца: они одинаковые, ведь правило для p покрасило их красным сразу оба. А мне нужен синим только второй. Но если трогать правило p, изменятся оба!',
         en: 'Look, here are two paragraphs: they’re identical, because the p rule made both of them red at once. But I need only the second one blue. And if I touch the p rule, both will change!' } },
       { k: 'cls', text: {
-        uz: "O'tgan darsda bunday paytlarda abzasga class berib, uni nuqta bilan tanlagan edik. Mana, ikkinchi abzasga sport degan class berdim-u, qoidani nuqta bilan yozdim. Qarang, faqat shu abzas ko'k bo'ldi!",
+        uz: "O'tgan darsda bunday paytlarda abzasga class berib, uni nuqta bilan tanlagan edik. Ikkinchi abzasga sport degan class berdim-u, qoidani nuqta bilan yozdim. Qarang, faqat shu abzas ko'k bo'ldi!",
         ru: 'На прошлом уроке в таких случаях мы давали абзацу класс и выбирали его через точку. Вот я дал второму абзацу класс sport и написал правило с точкой. Смотри, посинел только он!',
         en: 'In the last lesson, in cases like this we gave a paragraph a class and picked it with a dot. Here I gave the second paragraph the class sport and wrote a rule with a dot. Look, only it turned blue!' } },
       { k: 'id', text: {
-        uz: "Yana bir yo'li ham bor: id. Uni ham bitta abzasga berib, panjara belgisi bilan tanlasa bo'ladi. Natija xuddi shunday: ikkinchi abzas ko'k. Ikkalasi ham ishlayapti-ku, xo'sh, qaysi birini qachon tanlaymiz? Birga o'ylab ko'raylik-chi.",
-        ru: 'Есть и второй путь: id. Его тоже можно дать одному абзацу и выбрать через решётку. Результат тот же: второй абзац синий. Работают оба, так что же и когда выбирать? Давай подумаем вместе.',
-        en: 'There’s a second way too: id. You can give it to one paragraph and pick it with a hash sign. The result is the same: the second paragraph is blue. Both work, so which should we pick, and when? Let’s think it over together.' } }
+        uz: "Yana bir yo'li ham bor: id. Uni ham bitta abzasga berib, panjara belgisi bilan tanlasa bo'ladi. Natija xuddi shunday: ikkinchi abzas ko'k. Ikkala yo'l ham ishlayapti-ku, o'tgan darsning oxirida so'ragan savolim esingizdami: qaysi birini qachon tanlaymiz? Birga o'ylab ko'raylik-chi.",
+        ru: 'Есть и второй путь: id. Его тоже можно дать одному абзацу и выбрать через решётку. Результат тот же: второй абзац синий. Работают оба пути. Помнишь мой вопрос в конце прошлого урока: что и когда выбирать? Давай подумаем вместе.',
+        en: 'There’s a second way too: id. You can give it to one paragraph and pick it with a hash sign. The result is the same: the second paragraph is blue. Both ways work. Remember my question at the end of the last lesson: which should we pick, and when? Let’s think it over together.' } }
     ]
   },
   e1Edits,

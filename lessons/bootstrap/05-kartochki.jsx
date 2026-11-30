@@ -6872,7 +6872,7 @@ const fillL = (node, vars) => {
 const UI = {
   check: L3('Tekshirish', 'Проверить', 'Check'),
   nextLesson: L3('Keyingi dars', 'Следующий урок', 'Next lesson'),
-  next: L3('Konteyner va setka', 'Контейнер и сетка', 'Container and grid'),
+  next: L3("Konteyner va to'r", 'Контейнер и сетка', 'Container and grid'),
   withBs: L3('Bootstrap bilan', 'С Bootstrap', 'With Bootstrap'),
   ready: L3('Tayyor', 'Готово', 'Done'),
   paste: L3("Shu yerga qo'ying", 'Вставь сюда', 'Paste here'),
@@ -6908,33 +6908,33 @@ const C = {
       dot: L3("Nuqta kerak emas. class ichida so'z nuqtasiz yoziladi.", 'Точка не нужна. В class слово пишется без точки.', 'No dot needed. Inside class the word goes without it.'),
       cyr: L3("Bu yerga lotin harflari kerak.", 'Здесь нужны латинские буквы.', 'Latin letters are needed here.'),
       one: L3("Bu joyga bitta so'z kerak, ichida bo'sh joy bo'lmasin.", 'Сюда нужно одно слово, без пробелов внутри.', 'One word goes here, with no spaces inside.'),
-      cssProp: L3("Bu CSS yozuvi. Bu yerga Bootstrap so'zi kerak: {w}.", 'Это запись CSS. Здесь нужно слово Bootstrap: {w}.', 'That’s CSS. This spot needs a Bootstrap word: {w}.'),
-      dots: L3("Bu saytdagi uchta nuqta, ya'ni to'ldirgich degani. Uning o'rniga rasm faylining nomini yozing.", 'Это три точки с сайта, то есть заглушка. Вместо них впиши имя файла с фото.', 'Those are the site’s three dots, a placeholder. Type the photo file name instead.'),
+      cssProp: L3("Siz CSS qoidasini yozdingiz. Bu yerga esa Bootstrap so'zi kerak: {w}.", 'Это запись CSS. Здесь нужно слово Bootstrap: {w}.', 'That’s CSS. This spot needs a Bootstrap word: {w}.'),
+      dots: L3("Bu saytdagi uchta nuqta-ku! Ular faqat vaqtinchalik belgi, rasm fayli emas. O'rniga rasm faylining nomini yozing.", 'Это три точки с сайта, то есть заглушка. Вместо них впиши имя файла с фото.', 'Those are the site’s three dots, a placeholder. Type the photo file name instead.'),
       otherFile: L3("Bu fayl bor, lekin rasm namunadagidek emas. Fayllar ro'yxatiga qarang.", 'Такой файл есть, но фото не как в образце. Посмотри на список файлов.', 'That file exists, but the photo doesn’t match the goal. Check the file list.'),
-      noExt: L3("Oz qoldi! Fayl nomi oxiri bilan yoziladi: {w}.", 'Почти! Имя файла пишется с окончанием: {w}.', 'Close! A file name needs its ending: {w}.'),
-      noFile: L3("Bunday fayl yo'q: \u2063{w}\u2064. Shuning uchun rasm chiqmadi. Fayllar ro'yxatidan oling.", 'Такого файла нет: \u2063{w}\u2064. Поэтому фото не появилось. Возьми имя из списка файлов.', 'There’s no such file: \u2063{w}\u2064. So no photo appeared. Take a name from the file list.'),
+      noExt: L3("Oz qoldi! Fayl nomining oxiri tushib qolibdi. To'liq nomi bunday: {w}.", 'Почти! Имя файла пишется с окончанием: {w}.', 'Close! A file name needs its ending: {w}.'),
+      noFile: L3("Bunday fayl yo'q: \u2063{w}\u2064. Shuning uchun rasm chiqmadi. Nomni Fayllar ro'yxatidan oling.", 'Такого файла нет: \u2063{w}\u2064. Поэтому фото не появилось. Возьми имя из списка файлов.', 'There’s no such file: \u2063{w}\u2064. So no photo appeared. Take a name from the file list.'),
       other: L3("Bootstrap bu so'zni biladi, lekin natija namunadagidek emas. Sahifani namuna bilan solishtiring.", 'Bootstrap это слово знает, но результат не как в образце. Сравни страницу с образцом.', 'Bootstrap knows that word, but the result isn’t like the goal. Compare the page with the goal.'),
       noPrefix: L3("Oz qoldi! Saytda bu so'z to'liq yozilgan: {w}.", 'Почти! На сайте это слово записано целиком: {w}.', 'Close! On the site the word is written in full: {w}.'),
       native: L3("Bootstrap o'z so'zlarini biladi, oddiy so'zni emas. Rang so'zini saytdan oling.", 'Bootstrap знает свои слова, а не обычные. Возьми слово цвета с сайта.', 'Bootstrap knows its own words, not everyday ones. Take the color word from the site.'),
       unknown: L3("Bootstrap bunday so'zni bilmaydi: \u2063{w}\u2064. Shuning uchun hech narsa o'zgarmadi.", 'Bootstrap не знает такого слова: \u2063{w}\u2064. Поэтому ничего не изменилось.', 'Bootstrap doesn’t know this word: \u2063{w}\u2064. So nothing changed.'),
-      old: L3("Bu boshqa narsa uchun yoki eski nom. Rang so'zi theme bilan boshlanadi.", 'Это для другого или старое имя. Слово цвета начинается с theme.', 'That’s for something else or an old name. The color word starts with theme.'),
-      cardTheme: L3("Bunday class yo'q. Kartochka rangi ham theme bilan: {w}.", 'Такого class нет. Цвет карточки тоже начинается с theme: {w}.', 'There’s no such class. A card’s color starts with theme too: {w}.'),
-      bgTheme: L3("Bu so'z faqat fon yoki matnni bo'yaydi: \u2063{w}\u2064. Kartochka va tugma rangi theme bilan.", 'Это слово красит только фон или текст: \u2063{w}\u2064. Цвет карточки и кнопки — через theme.', 'This word only colors the background or text: \u2063{w}\u2064. Cards and buttons take theme.'),
-      needFlex: L3("Siz yozgan so'z \u2063({w})\u2064 ishlashi uchun oldin bloklar qatorga tizilishi kerak. Qaysi so'z qatorga tizadi?", 'Чтобы слово \u2063«{w}»\u2064 заработало, блоки сначала надо выстроить в ряд. Какое слово строит ряд?', 'For the word \u2063“{w}”\u2064 to work, the blocks must be in a row first. Which word makes a row?'),
-      grid: L3("row va col bu setka, keyingi dars mavzusi. Bugun qatorni flex bilan qilamiz.", 'row и col — это сетка, тема следующего урока. Сегодня ряд делаем через flex.', 'row and col are the grid, next lesson’s topic. Today we make the row with flex.'),
-      noSize: L3("Bunday o'lcham yo'q: \u2063{w}\u2064. gap dan keyingi raqam jadvaldagi tartib raqami.", 'Такого размера нет: \u2063{w}\u2064. Число после gap — номер в таблице.', 'There’s no such size: \u2063{w}\u2064. The number after gap is the row number in the table.'),
+      old: L3("Bu so'z boshqa narsa uchun yoki eski nom. Rang so'zi theme bilan boshlanadi.", 'Это для другого или старое имя. Слово цвета начинается с theme.', 'That’s for something else or an old name. The color word starts with theme.'),
+      cardTheme: L3("Bunday class yo'q. Kartochka rangi ham theme bilan yoziladi: {w}.", 'Такого class нет. Цвет карточки тоже начинается с theme: {w}.', 'There’s no such class. A card’s color starts with theme too: {w}.'),
+      bgTheme: L3("Bu so'z faqat fon yoki matnni bo'yaydi: \u2063{w}\u2064. Kartochka va tugma rangi esa theme bilan yoziladi.", 'Это слово красит только фон или текст: \u2063{w}\u2064. Цвет карточки и кнопки — через theme.', 'This word only colors the background or text: \u2063{w}\u2064. Cards and buttons take theme.'),
+      needFlex: L3("Siz yozgan so'z \u2063{w}\u2064 ishlashi uchun oldin bloklar qatorga turishi kerak. Qaysi so'z ularni qatorga tizadi?", 'Чтобы слово \u2063«{w}»\u2064 заработало, блоки сначала надо выстроить в ряд. Какое слово строит ряд?', 'For the word \u2063“{w}”\u2064 to work, the blocks must be in a row first. Which word makes a row?'),
+      grid: L3("row va col to'r uchun kerak, bu keyingi darsning mavzusi. Bugun qatorni flex bilan yasaymiz.", 'row и col — это сетка, тема следующего урока. Сегодня ряд делаем через flex.', 'row and col are the grid, next lesson’s topic. Today we make the row with flex.'),
+      noSize: L3("Bunday o'lcham yo'q: \u2063{w}\u2064. gap so'zidan keyingi raqam jadvaldagi tartib raqami bo'ladi.", 'Такого размера нет: \u2063{w}\u2064. Число после gap — номер в таблице.', 'There’s no such size: \u2063{w}\u2064. The number after gap is the row number in the table.'),
       isFlex: L3("d-flex allaqachon yozilgan. Bu joyga oraliq so'zi kerak.", 'd-flex уже написан. Сюда нужно слово расстояния.', 'd-flex is already there. This spot needs a spacing word.')
     }
   },
   s1: {
     eyebrow: L3('Uyum', 'Куча', 'A pile'),
-    say: L3("Salom! Saytga robotlarimiz haqida sahifa qilyapman. Mana birinchisi: rasm, nomi, qisqa matn va tugma. Lekin hammasi uyulib yotibdi, chiroyli emas. Keling, Bootstrapdan yordam so'raymiz. «Bootstrap bilan» tugmasini bosing.",
+    say: L3("Salom! Saytimizga robotlar haqida sahifa yasayapman. Mana, birinchi robot: rasmi, nomi, qisqa matni va tugmasi bor. Lekin hammasi uyulib yotibdi, chiroyli emas-ku. Keling, Bootstrapdan yordam so'raymiz. «Bootstrap bilan» tugmasini bosing.",
       'Привет! Делаю на сайте страницу про наших роботов. Вот первый: фото, имя, короткий текст и кнопка. Но всё свалено в кучу, некрасиво. Давай попросим помощи у Bootstrap. Нажми «С Bootstrap».',
       'Hi! I’m making a page about our robots on the site. Here’s the first one: a photo, a name, a short text and a button. But it’s all piled up, not pretty. Let’s ask Bootstrap for help. Tap “With Bootstrap”.'),
-    magic: L3("Voy! Hammasi chiroyli kartochkaga aylandi: ramka, yumaloq burchaklar, rasm tepada, matn ichida joy bilan.",
+    magic: L3("Voy! Hammasi chiroyli kartochkaga aylandi: ramkasi va yumaloq burchaklari bor, rasm tepada turibdi, matn atrofida esa joy paydo bo'ldi.",
       'Ого! Всё превратилось в красивую карточку: рамка, скруглённые углы, фото сверху, текст с отступами внутри.',
       'Whoa! It all turned into a nice card: a border, rounded corners, the photo on top, the text with space inside.'),
-    done: L3("Bugun kartochkalar yasaymiz: saytdan olamiz, o'zimizga moslaymiz, bo'yaymiz va qatorga teramiz. Lekin oldin topishmoq. Menimcha, kartochka buzilmasligi uchun ichidagi har bir bo'lakka alohida class kerak: rasmga, sarlavhaga, matnga, tugmaga. Siz nima deb o'ylaysiz, men haqmanmi? Javobni dars oxirida topamiz.",
+    done: L3("Bugun kartochkalar yasaymiz: saytdan olamiz, o'zimizga moslaymiz, bo'yaymiz va qatorga teramiz. Lekin oldin bitta topishmoq bor. Menimcha, kartochka buzilmasligi uchun ichidagi har bir bo'lakka alohida class kerak: rasmga, sarlavhaga, matnga, tugmaga. Siz nima deb o'ylaysiz, men haqmanmi? Javobni dars oxirida topamiz.",
       'Сегодня делаем карточки: берём с сайта, настраиваем, красим и ставим в ряд. Но сначала загадка. По-моему, чтобы карточка не развалилась, каждому кусочку внутри нужен свой class: фото, заголовку, тексту, кнопке. Как думаешь, я прав? Ответ найдём в конце урока.',
       'Today we make cards: take them from the site, adjust them, color them and line them up. But first, a riddle. I think that for a card not to fall apart, every piece inside needs its own class: the photo, the title, the text, the button. What do you think, am I right? We’ll find the answer at the end of the lesson.'),
     ask: L3('«Bootstrap bilan» tugmasini bosing', 'Нажми «С Bootstrap»', 'Tap “With Bootstrap”'),
@@ -6943,17 +6943,17 @@ const C = {
   s2: {
     eyebrow: L3('Kartochka nimadan iborat', 'Из чего карточка', 'What a card is made of'),
     help: [
-      L3("Koddagi uchta class ga va pastdagi «Bootstrap ichida» kartochkasiga qarang.", 'Посмотри на три class в коде и на карточку «Внутри Bootstrap».', 'Look at the three classes in the code and the “Inside Bootstrap” card.'),
-      L3("card ramka beradi, card-img-top rasmni tepaga to'liq kenglikda qo'yadi, card-body ichki joy beradi va bolalarini ustun qilib teradi.", 'card даёт рамку, card-img-top ставит фото сверху во всю ширину, card-body даёт отступы и выстраивает детей колонкой.', 'card gives the border, card-img-top puts the photo on top at full width, card-body adds inner space and stacks its children in a column.'),
-      L3("Bu ramkadagi suratga o'xshaydi: ramka, surat va tagidagi yozuv.", 'Это как фото в рамке: рамка, снимок и подпись под ним.', 'It’s like a framed photo: the frame, the picture and the caption under it.')
+      L3("Koddagi uchta class nomiga va pastdagi «Bootstrap ichida» kartochkasiga qarang.", 'Посмотри на три class в коде и на карточку «Внутри Bootstrap».', 'Look at the three classes in the code and the “Inside Bootstrap” card.'),
+      L3("card ramka beradi, card-img-top rasmni tepaga to'liq kenglikda qo'yadi, card-body esa ichkarida joy qoldiradi va ichidagilarni ustun qilib teradi.", 'card даёт рамку, card-img-top ставит фото сверху во всю ширину, card-body даёт отступы и выстраивает детей колонкой.', 'card gives the border, card-img-top puts the photo on top at full width, card-body adds inner space and stacks its children in a column.'),
+      L3("Bu ramkadagi suratga o'xshaydi: unda ramka, surat va tagidagi yozuv bor.", 'Это как фото в рамке: рамка, снимок и подпись под ним.', 'It’s like a framed photo: the frame, the picture and the caption under it.')
     ],
-    say: L3("Keling, kartochkani bo'laklab ko'ramiz. Hozir class yo'q, hammasi uyulgan. Qarang.", 'Давай разберём карточку по частям. Сейчас class нет, всё кучей. Смотри.', 'Let’s take the card apart. Right now there’s no class, it’s all piled up. Watch.'),
-    sayCard: L3("card: tashqi qutiga ramka va yumaloq burchak berdi. Lekin ichidagilar hali chetga yopishib turibdi.", 'card: внешняя коробка получила рамку и скруглённые углы. Но внутри всё ещё прилипло к краю.', 'card: the outer box got a border and rounded corners. But the inside still sticks to the edge.'),
-    sayImg: L3("card-img-top: rasm kartochka tepasiga butun kenglikda joylashdi, tepa burchaklari ham yumaloq.", 'card-img-top: фото встало наверх карточки во всю ширину, верхние углы тоже скруглены.', 'card-img-top: the photo sits at the top across the full width, with rounded top corners too.'),
-    sayBody: L3("card-body: matn atrofida joy paydo bo'ldi, nom, matn va tugma ustun bo'lib, teng oraliq bilan turdi. Pastdagi kartochkaga qarang: ichida flex va gap, xuddi o'tgan darsdagidek!",
+    say: L3("Keling, kartochkani bo'lakma-bo'lak ko'rib chiqamiz. Hozir kodda class yo'q, shuning uchun hammasi uyulib yotibdi. Qarang.", 'Давай разберём карточку по частям. Сейчас class нет, всё кучей. Смотри.', 'Let’s take the card apart. Right now there’s no class, it’s all piled up. Watch.'),
+    sayCard: L3("Mana, card tashqi qutiga ramka va yumaloq burchak berdi. Lekin ichidagilar hali chetga yopishib turibdi.", 'card: внешняя коробка получила рамку и скруглённые углы. Но внутри всё ещё прилипло к краю.', 'card: the outer box got a border and rounded corners. But the inside still sticks to the edge.'),
+    sayImg: L3("Endi card-img-top: rasm kartochkaning tepasiga butun kenglikda chiqdi, tepa burchaklari ham yumaloq bo'ldi.", 'card-img-top: фото встало наверх карточки во всю ширину, верхние углы тоже скруглены.', 'card-img-top: the photo sits at the top across the full width, with rounded top corners too.'),
+    sayBody: L3("card-body qo'shilgach, matn atrofida joy paydo bo'ldi. Nom, matn va tugma ustun bo'lib, teng oraliq bilan tizildi. Pastdagi kartochkaga qarang: ichida flex va gap ishlayapti, xuddi o'tgan darsdagidek!",
       'card-body: вокруг текста появилось место, имя, текст и кнопка встали колонкой с одинаковым промежутком. Посмотри на карточку внизу: внутри flex и gap, как на прошлом уроке!',
       'card-body: space appeared around the text, and the name, text and button stacked in a column with equal gaps. Look at the card below: inside there’s flex and gap, just like last lesson!'),
-    done: L3("Eslab qoling: card — ramka, card-img-top — tepadagi rasm, card-body — ichki joy.", 'Запомни: card — рамка, card-img-top — фото сверху, card-body — место внутри.', 'Remember: card is the frame, card-img-top is the top photo, card-body is the inner space.'),
+    done: L3("Eslab qoling: card ramka beradi, card-img-top rasmni tepaga qo'yadi, card-body esa ichkarida joy qoldiradi.", 'Запомни: card — рамка, card-img-top — фото сверху, card-body — место внутри.', 'Remember: card is the frame, card-img-top is the top photo, card-body is the inner space.'),
     askStart: L3('Qarang: hammasi uyulgan', 'Смотри: всё кучей', 'Watch: everything piled up'),
     askCard: L3('Qarang: card', 'Смотри: card', 'Watch: card'),
     askImg: L3('Qarang: card-img-top', 'Смотри: card-img-top', 'Watch: card-img-top'),
@@ -6962,24 +6962,24 @@ const C = {
   },
   x1: {
     eyebrow: L3('Tajriba', 'Опыт', 'Experiment'),
-    say: L3("Endi o'zingiz tekshiring. Pastda to'rtta tugma bor. Har birini o'chirib-yoqib ko'ring va kartochka nima bo'lishini kuzating.",
-      'Теперь проверь сам. Внизу четыре переключателя. Выключай и включай каждый и смотри, что станет с карточкой.',
+    say: L3("Endi o'zingiz tekshirib ko'ring. Pastda to'rtta yoqib-o'chirish tugmasi bor. Har birini o'chirib, yana yoqib ko'ring-da, kartochkaga nima bo'lishini kuzating.",
+      'Теперь проверь сам. Внизу четыре кнопки-переключателя. Выключай и включай каждый и смотри, что станет с карточкой.',
       'Now check it yourself. Below are four switches. Turn each one off and on and watch what happens to the card.'),
     what: {
       card: L3("card o'chdi: ramka va burchaklar yo'qoldi.", 'card выключен: пропали рамка и углы.', 'card is off: the border and corners are gone.'),
-      'card-img-top': L3("card-img-top o'chdi: rasm o'z o'lchamiga qaytdi, tepa burchaklari to'g'ri.", 'card-img-top выключен: фото вернулось к своему размеру, верхние углы прямые.', 'card-img-top is off: the photo went back to its own size, with square top corners.'),
+      'card-img-top': L3("card-img-top o'chdi: rasm o'z o'lchamiga qaytdi, tepa burchaklari esa o'tkir bo'lib qoldi.", 'card-img-top выключен: фото вернулось к своему размеру, верхние углы прямые.', 'card-img-top is off: the photo went back to its own size, with square top corners.'),
       'card-body': L3("card-body o'chdi: matn ramkaga yopishib qoldi, oraliqlar yo'qoldi.", 'card-body выключен: текст прилип к рамке, промежутки пропали.', 'card-body is off: the text sticks to the border, the gaps are gone.'),
-      'card-title': L3("Qiziq! card-title va card-text o'chdi, lekin hech narsa o'zgarmadi. Bootstrap oltinchi versiyasida bu ikkisi shunchaki nom, ko'rinishni card-body beradi.",
+      'card-title': L3("Qiziq! card-title va card-text o'chdi, lekin hech narsa o'zgarmadi. Bootstrapning oltinchi versiyasida bu ikkisi shunchaki nom bo'lib qolgan, ko'rinishni esa card-body beradi.",
         'Интересно! card-title и card-text выключены, а ничего не изменилось. В шестой версии Bootstrap эти двое — просто имена, вид даёт card-body.',
         'Interesting! card-title and card-text are off, but nothing changed. In Bootstrap version six these two are just names; card-body gives the look.')
     },
-    back: L3("Qaytib yoqildi.", 'Снова включено.', 'Back on.'),
+    back: L3("Yana yoqildi.", 'Снова включено.', 'Back on.'),
     ok: L3("Ajoyib! Kartochkani ikkita class ushlab turadi: card va card-body.", 'Отлично! Карточку держат два class: card и card-body.', 'Great! Two classes hold the card together: card and card-body.'),
     done: L3("Endi kartochkani Bootstrap saytidan qanday olishni ko'ramiz.", 'Теперь посмотрим, как взять карточку с сайта Bootstrap.', 'Now let’s see how to take a card from the Bootstrap site.'),
     hints: [
-      L3("Pastdagi tugmalarni bosing.", 'Нажимай переключатели внизу.', 'Tap the switches below.'),
-      L3("To'rttala tugmani ham bir marta bosing.", 'Нажми все четыре переключателя хотя бы раз.', 'Tap all four switches at least once.'),
-      L3("Oxirgisi card-title: uni bosib, nima bo'lishini kuzating.", 'Последний — card-title: нажми и посмотри, что будет.', 'The last one is card-title: tap it and see what happens.')
+      L3("Pastdagi yoqib-o'chirish tugmalarini bosing.", 'Нажимай переключатели внизу.', 'Tap the switches below.'),
+      L3("To'rttala tugmani ham kamida bir marta bosing.", 'Нажми все четыре переключателя хотя бы раз.', 'Tap all four switches at least once.'),
+      L3("Oxirgisi card-title tugmasi: uni bosing-da, nima bo'lishini kuzating.", 'Последний — card-title: нажми и посмотри, что будет.', 'The last one is card-title: tap it and see what happens.')
     ],
     ask: L3("To'rttala tugmani sinang", 'Попробуй все четыре переключателя', 'Try all four switches'),
     askDone: L3("Asosiysi: card va card-body", 'Главное: card и card-body', 'The key ones: card and card-body')
@@ -6988,17 +6988,17 @@ const C = {
     eyebrow: L3('Card sahifasi', 'Страница Card', 'The Card page'),
     help: [
       L3("Menyudagi Card bandiga, misolga va nusxa olish belgisiga qarang.", 'Посмотри на пункт Card в меню, на пример и на значок копирования.', 'Look at Card in the menu, the example and the copy icon.'),
-      L3("Kartochka kodi uzun, shuning uchun uni nusxa olish belgisi bilan butunlay olamiz. Rasm o'rnida esa uchta nuqta turadi.", 'Код карточки длинный, поэтому берём его целиком значком копирования. А вместо фото там три точки.', 'The card code is long, so we take it whole with the copy icon. Where the photo should be, there are three dots.'),
+      L3("Kartochka kodi uzun, shuning uchun uni nusxa olish belgisi bilan butunligicha olamiz. Lekin rasm o'rnida uchta nuqta turibdi.", 'Код карточки длинный, поэтому берём его целиком значком копирования. А вместо фото там три точки.', 'The card code is long, so we take it whole with the copy icon. Where the photo should be, there are three dots.'),
       L3("Bu tayyor tabriknomaga o'xshaydi: ichida «ismingizni yozing» degan bo'sh joy bor.", 'Это как готовая открытка: внутри пустое место «впиши своё имя».', 'It’s like a ready-made card: inside there’s a blank “write your name here”.')
     ],
     say: L3("Kartochkani o'zimiz yozmaymiz, saytdan olamiz. Qarang.", 'Карточку сами не пишем, берём с сайта. Смотри.', 'We don’t write the card ourselves, we take it from the site. Watch.'),
-    sayPage: L3("Components bo'limida Card sahifasi. Birinchi misol tayyor kartochka: rasm, sarlavha, matn va tugma. Tagida uning kodi.",
+    sayPage: L3("Components bo'limida Card sahifasi bor. Birinchi misolda tayyor kartochka turibdi: rasm, sarlavha, matn va tugma. Uning kodi esa tagida.",
       'В разделе Components — страница Card. Первый пример — готовая карточка: фото, заголовок, текст и кнопка. Под ней её код.',
       'In Components there’s the Card page. The first example is a ready card: a photo, a title, text and a button. Its code is underneath.'),
-    sayPaste: L3("Nusxa olish belgisini bosdim va kodni body ichiga qo'ydim. Kartochka chiqdi! Lekin rasm o'rnida buzilgan belgi. Nega? Kodga qarang: src ichida uchta nuqta. Bu saytdagi to'ldirgich, rasm fayli emas.",
+    sayPaste: L3("Nusxa olish belgisini bosdim-da, kodni body ichiga qo'ydim. Kartochka chiqdi! Lekin rasm o'rnida buzilgan belgi turibdi. Nimaga? Kodga qarang: src ichida uchta nuqta qolgan. Bu nuqtalar saytda vaqtinchalik qo'yilgan, ular rasm fayli emas.",
       'Нажал значок копирования и вставил код в body. Карточка появилась! Но вместо фото сломанный значок. Почему? Посмотри в код: в src три точки. Это заглушка с сайта, а не файл фото.',
       'I tapped the copy icon and pasted the code into body. The card appeared! But instead of a photo there’s a broken icon. Why? Look at the code: src has three dots. That’s the site’s placeholder, not a photo file.'),
-    done: L3("Eslab qoling: saytdan olingan kodni o'zimizga moslaymiz. Birinchi navbatda src atributiga o'z rasmimizni yozamiz.", 'Запомни: код с сайта подгоняем под себя. Первым делом пишем в src своё фото.', 'Remember: we adapt code from the site. First of all, we put our own photo in src.'),
+    done: L3("Demak, saytdan olingan kodni o'zimizga moslaymiz. Eng oldin src atributiga o'z rasmimizni yozamiz.", 'Запомни: код с сайта подгоняем под себя. Первым делом пишем в src своё фото.', 'Remember: we adapt code from the site. First of all, we put our own photo in src.'),
     askStart: L3('Qarang: menyu', 'Смотри: меню', 'Watch: the menu'),
     askMenu: L3('Qarang: Components → Card', 'Смотри: Components → Card', 'Watch: Components → Card'),
     askPage: L3('Qarang: misol va kod', 'Смотри: пример и код', 'Watch: the example and code'),
@@ -7009,14 +7009,14 @@ const C = {
     eyebrow: L3("O'zimizga moslaymiz", 'Подгоняем под себя', 'Making it ours'),
     help: [
       L3("src qatoriga, Fayllar ro'yxatiga va sahifadagi rasmga qarang.", 'Посмотри на строку src, на список файлов и на фото на странице.', 'Look at the src line, the file list and the photo on the page.'),
-      L3("src atributiga rasm faylining nomi yoziladi. Sarlavha va matn o'zimizniki, tugma rangi theme so'zi bilan.", 'В src пишут имя файла фото. Заголовок и текст свои, цвет кнопки — словом theme.', 'src takes the photo file name. The title and text are ours, and the button color is a theme word.'),
-      L3("Bu tayyor libosni tikuvchiga moslatishga o'xshaydi: libos tayyor, faqat o'lchamni to'g'rilaysiz.", 'Это как подогнать готовую одежду у портного: вещь готова, только подправляешь по себе.', 'It’s like having ready clothes altered: the garment is done, you just adjust it to fit.')
+      L3("src atributiga rasm faylining nomi yoziladi. Sarlavha va matnni o'zimiz yozamiz, tugma rangini esa theme so'zi beradi.", 'В src пишут имя файла фото. Заголовок и текст свои, цвет кнопки — словом theme.', 'src takes the photo file name. The title and text are ours, and the button color is a theme word.'),
+      L3("Bu tayyor kiyimni tikuvchida o'zingizga moslatishga o'xshaydi: kiyim tayyor, faqat o'lchamini to'g'rilatasiz.", 'Это как подогнать готовую одежду у портного: вещь готова, только подправляешь по себе.', 'It’s like having ready clothes altered: the garment is done, you just adjust it to fit.')
     ],
     say: L3("Nusxalangan kartochkani o'zimizning robotga moslaymiz. Qarang.", 'Подгоним скопированную карточку под нашего робота. Смотри.', 'Let’s adapt the copied card to our robot. Watch.'),
-    saySrc: L3("src ichidagi uchta nuqtani robot1.jpg ga almashtirdim. Bu fayl saytimiz yonida turibdi, Fayllar ro'yxatiga qarang. Rasm chiqdi!", 'Заменил три точки в src на robot1.jpg. Этот файл лежит рядом с нашим сайтом, посмотри на список файлов. Фото появилось!', 'I replaced the three dots in src with robot1.jpg. That file sits next to our site, see the file list. The photo appeared!'),
+    saySrc: L3("src ichidagi uchta nuqta o'rniga robot1.jpg faylini yozdim. Bu fayl saytimiz yonida turibdi, Fayllar ro'yxatiga qarang. Mana, rasm chiqdi!", 'Заменил три точки в src на robot1.jpg. Этот файл лежит рядом с нашим сайтом, посмотри на список файлов. Фото появилось!', 'I replaced the three dots in src with robot1.jpg. That file sits next to our site, see the file list. The photo appeared!'),
     sayText: L3("Card title o'rniga robot nomini, inglizcha matn o'rniga uning ta'rifini yozdim.", 'Вместо Card title написал имя робота, вместо английского текста — его описание.', 'Instead of Card title I wrote the robot’s name, and instead of the English text, its description.'),
     sayBtn: L3("Tugmani yashil qildim: theme-primary o'rniga theme-success. Bu ikkinchi darsdan tanish!", 'Кнопку сделал зелёной: вместо theme-primary — theme-success. Это знакомо со второго урока!', 'I made the button green: theme-success instead of theme-primary. You know this from lesson two!'),
-    done: L3("Eslab qoling: src, matn va rang — saytdan olingan kartochkada shularni o'zgartiramiz.", 'Запомни: src, текст и цвет — вот что меняем в карточке с сайта.', 'Remember: src, text and color are what we change in a card from the site.'),
+    done: L3("Saytdan olingan kartochkada uch narsani o'zgartiramiz: src atributini, matnni va rangni.", 'Запомни: src, текст и цвет — вот что меняем в карточке с сайта.', 'Remember: src, text and color are what we change in a card from the site.'),
     askStart: L3("Qarang: src ichida uchta nuqta", 'Смотри: в src три точки', 'Watch: three dots in src'),
     askSrc: L3('Qarang: robot1.jpg', 'Смотри: robot1.jpg', 'Watch: robot1.jpg'),
     askText: L3("Qarang: o'z matnimiz", 'Смотри: свой текст', 'Watch: our own text'),
@@ -7025,21 +7025,21 @@ const C = {
   },
   t1: {
     eyebrow: L3('Kartochkani oling', 'Возьми карточку', 'Take a card'),
-    say: L3("Endi o'zingiz. Saytdan Card sahifasini toping, misol kodini nusxalang va body ichiga qo'ying.", 'Теперь сам. Найди на сайте страницу Card, скопируй код примера и вставь в body.', 'Now you. Find the Card page on the site, copy the example code and paste it into body.'),
+    say: L3("Endi navbat sizga! Saytdan Card sahifasini toping, misol kodini nusxalang-da, body ichiga qo'ying.", 'Теперь сам. Найди на сайте страницу Card, скопируй код примера и вставь в body.', 'Now you. Find the Card page on the site, copy the example code and paste it into body.'),
     ask: L3("Misolni nusxalab, body ichiga qo'ying", 'Скопируй пример и вставь в body', 'Copy the example and paste it into body'),
     askFind: L3("☰ tugmasini bosing va Components → Card sahifasini toping", 'Нажми ☰ и найди Components → Card', 'Tap ☰ and find Components → Card'),
     copied: L3("Nusxalandi! Endi body ichidagi bo'sh joyni bosing.", 'Скопировано! Теперь нажми пустое место в body.', 'Copied! Now tap the empty spot in body.'),
     msgs: {
-      wrongPage: L3("Bu {w} sahifasi. Kartochkalar Components bo'limida, Card sahifasida.", 'Это страница {w}. Карточки — в разделе Components, на странице Card.', 'This is the {w} page. Cards are in Components, on the Card page.'),
+      wrongPage: L3("Bu {w} sahifasi-ku. Kartochkalar Components bo'limidagi Card sahifasida turibdi.", 'Это страница {w}. Карточки — в разделе Components, на странице Card.', 'This is the {w} page. Cards are in Components, on the Card page.'),
       wrongBlock: L3("Bu boshqa misol. Bizga birinchi, to'liq kartochka kerak.", 'Это другой пример. Нам нужен первый, полная карточка.', 'That’s another example. We need the first one, the full card.'),
       noClip: L3("Oldin saytdagi misolning nusxa olish belgisini bosing.", 'Сначала нажми значок копирования у примера на сайте.', 'First tap the copy icon of the example on the site.')
     },
     hints: [
-      L3("Kartochka tayyor bo'lak. Tayyor bo'laklar qaysi bo'limda?", 'Карточка — готовая деталь. В каком разделе готовые детали?', 'A card is a ready-made piece. Which section has those?'),
-      L3("Components, keyin Card. Birinchi misolning kodi.", 'Components, потом Card. Код первого примера.', 'Components, then Card. The first example’s code.'),
+      L3("Kartochka tayyor bo'lak bo'ladi. Tayyor bo'laklar qaysi bo'limda turadi?", 'Карточка — готовая деталь. В каком разделе готовые детали?', 'A card is a ready-made piece. Which section has those?'),
+      L3("Oldin Components bo'limini, keyin Card sahifasini oching. Bizga birinchi misolning kodi kerak.", 'Components, потом Card. Код первого примера.', 'Components, then Card. The first example’s code.'),
       L3("Kod burchagidagi nusxa olish belgisini, keyin body ichidagi bo'sh joyni bosing.", 'Нажми значок копирования в углу кода, потом пустое место в body.', 'Tap the copy icon in the code’s corner, then the empty spot in body.')
     ],
-    ok: L3("Zo'r! Kartochka sahifada. Rasm hali buzilgan, uni keyingi qadamda tuzatamiz.", 'Огонь! Карточка на странице. Фото пока сломано, починим на следующем шаге.', 'Awesome! The card is on the page. The photo is still broken; we’ll fix it next.')
+    ok: L3("Zo'r! Kartochka sahifaga chiqdi. Rasm hali buzilgan, uni keyingi qadamda tuzatamiz.", 'Огонь! Карточка на странице. Фото пока сломано, починим на следующем шаге.', 'Awesome! The card is on the page. The photo is still broken; we’ll fix it next.')
   },
   t2: {
     eyebrow: L3('Moslang', 'Подгони', 'Adjust it'),
@@ -7048,15 +7048,15 @@ const C = {
     ask2: L3("Tugma yashil bo'lsin", 'Кнопка — зелёная', 'Make the button green'),
     hints1: [
       L3("src atributiga fayl nomi yoziladi. Fayllar ro'yxatiga qarang.", 'В src пишется имя файла. Посмотри на список файлов.', 'src takes a file name. Look at the file list.'),
-      L3("Namunada binafsha robot. Ro'yxatda u ikkinchi.", 'В образце фиолетовый робот. В списке он второй.', 'The goal shows the purple robot. It’s second in the list.'),
+      L3("Namunada binafsha robot turibdi. Ro'yxatda u ikkinchi o'rinda.", 'В образце фиолетовый робот. В списке он второй.', 'The goal shows the purple robot. It’s second in the list.'),
       L3("Yozing: robot2.jpg", 'Впиши: robot2.jpg', 'Type: robot2.jpg')
     ],
     hints2: [
-      L3("Tugma rangi theme so'zi bilan.", 'Цвет кнопки — словом theme.', 'A button’s color is a theme word.'),
-      L3("Yashil — muvaffaqiyat rangi, success.", 'Зелёный — цвет успеха, success.', 'Green is the success color.'),
+      L3("Tugma rangi theme so'zi bilan yoziladi.", 'Цвет кнопки — словом theme.', 'A button’s color is a theme word.'),
+      L3("Yashil rangning so'zi success, ya'ni muvaffaqiyat degani.", 'Зелёный — цвет успеха, success.', 'Green is the success color.'),
       L3("Yozing: theme-success", 'Впиши: theme-success', 'Type: theme-success')
     ],
-    why1: L3("robot2.jpg — binafsha robot rasmi.", 'robot2.jpg — фото фиолетового робота.', 'robot2.jpg is the purple robot photo.'),
+    why1: L3("robot2.jpg faylida binafsha robotning rasmi bor.", 'robot2.jpg — фото фиолетового робота.', 'robot2.jpg is the purple robot photo.'),
     why2: L3("theme-success tugmani yashil qildi.", 'theme-success сделал кнопку зелёной.', 'theme-success made the button green.'),
     done: L3("Qoyil! Saytdan olingan kartochka endi sizniki.", 'Класс! Карточка с сайта теперь твоя.', 'Nice! The card from the site is now yours.')
   },
@@ -7064,13 +7064,13 @@ const C = {
     eyebrow: L3('Kartochka rangi', 'Цвет карточки', 'Card color'),
     help: [
       L3("section tegining class qismiga va kartochka rangiga qarang.", 'Посмотри на class тега section и на цвет карточки.', 'Look at the section tag’s class and the card’s color.'),
-      L3("theme so'zi kartochka ramkasini va rasm ostidagi chiziqni bo'yaydi, foni esa oq qoladi. card-subtle bilan ramka och, yumshoq rangda.", 'Слово theme красит рамку карточки и линию под фото, а фон остаётся белым. С card-subtle рамка светлая, мягкого цвета.', 'A theme word colors the card’s frame and the line under the photo; the background stays white. With card-subtle the frame is a light, soft color.'),
-      L3("Bu rasm ramkasiga o'xshaydi: rasm o'sha, ramka esa yorqin yoki och rangli.", 'Это как рамка для фото: фото то же, а рамка яркая или пастельная.', 'It’s like a photo frame: the photo stays the same, the frame is bright or pastel.')
+      L3("theme so'zi kartochka ramkasini va rasm ostidagi chiziqni bo'yaydi, lekin fon oq qoladi. card-subtle qo'shsangiz, ramka och, yumshoq rangda bo'ladi.", 'Слово theme красит рамку карточки и линию под фото, а фон остаётся белым. С card-subtle рамка светлая, мягкого цвета.', 'A theme word colors the card’s frame and the line under the photo; the background stays white. With card-subtle the frame is a light, soft color.'),
+      L3("Bu rasm ramkasiga o'xshaydi: rasm o'zgarmaydi, ramka esa yorqin yoki och rangda bo'ladi.", 'Это как рамка для фото: фото то же, а рамка яркая или пастельная.', 'It’s like a photo frame: the photo stays the same, the frame is bright or pastel.')
     ],
-    say: L3("Kartochkani ham bo'yash mumkin. So'zlar tanish. Qarang.", 'Карточку тоже можно покрасить. Слова знакомые. Смотри.', 'Cards can be colored too. The words are familiar. Watch.'),
-    sayTheme: L3("theme-primary qo'shdim: kartochka ramkasi ko'k bo'ldi, rasm ostidagi chiziq ham. Foni esa oq qoldi. Tugmadagi so'z bilan bir xil!", 'Добавил theme-primary: рамка карточки стала синей, и линия под фото тоже. А фон остался белым. То же слово, что у кнопки!', 'I added theme-primary: the card’s frame turned blue, and so did the line under the photo. The background stayed white. The same word as for buttons!'),
-    saySubtle: L3("card-subtle va theme-success: ramka och yashil, yumshoq. Ko'zga yoqimli.", 'card-subtle и theme-success: рамка светло-зелёная, мягкая. Приятно глазу.', 'card-subtle and theme-success: a soft light green frame. Easy on the eyes.'),
-    done: L3("Eslab qoling: kartochka ramkasining rangi theme so'zi bilan, yumshoq rang uchun yana card-subtle.", 'Запомни: цвет рамки карточки — словом theme, для мягкого цвета ещё card-subtle.', 'Remember: a card’s frame color is a theme word; for a soft color add card-subtle.'),
+    say: L3("Kartochkani ham bo'yash mumkin, so'zlari esa sizga tanish. Qarang.", 'Карточку тоже можно покрасить. Слова знакомые. Смотри.', 'Cards can be colored too. The words are familiar. Watch.'),
+    sayTheme: L3("theme-primary qo'shdim: kartochka ramkasi ko'k bo'ldi, rasm ostidagi chiziq ham. Foni esa oq qoldi. Bu tugmadagi so'zning xuddi o'zi!", 'Добавил theme-primary: рамка карточки стала синей, и линия под фото тоже. А фон остался белым. То же слово, что у кнопки!', 'I added theme-primary: the card’s frame turned blue, and so did the line under the photo. The background stayed white. The same word as for buttons!'),
+    saySubtle: L3("Endi card-subtle va theme-success qo'shdim: ramka och yashil, yumshoq bo'ldi. Ko'zni charchatmaydi.", 'Теперь добавил card-subtle и theme-success: рамка стала светло-зелёной, мягкой. Глаза не устают.', 'Now I added card-subtle and theme-success: the frame turned soft light green. Easy on the eyes.'),
+    done: L3("Demak, ramka rangini theme so'zi beradi. Yumshoq rang kerak bo'lsa, yoniga card-subtle qo'shamiz.", 'Запомни: цвет рамки карточки — словом theme, для мягкого цвета ещё card-subtle.', 'Remember: a card’s frame color is a theme word; for a soft color add card-subtle.'),
     askStart: L3('Qarang: oddiy kartochka', 'Смотри: обычная карточка', 'Watch: a plain card'),
     askTheme: L3('Qarang: theme-primary', 'Смотри: theme-primary', 'Watch: theme-primary'),
     askSubtle: L3('Qarang: card-subtle', 'Смотри: card-subtle', 'Watch: card-subtle'),
@@ -7080,13 +7080,13 @@ const C = {
     eyebrow: L3('Theme variants', 'Theme variants', 'Theme variants'),
     help: [
       L3("Card sahifasidagi Theme variants qismiga va belgilangan so'zga qarang.", 'Посмотри на часть Theme variants на странице Card и на выделенное слово.', 'Look at the Theme variants part of the Card page and the selected word.'),
-      L3("Har bir rangli kartochkaning kodida bitta theme so'zi.", 'В коде каждой цветной карточки — одно слово theme.', 'Each colored card’s code has one theme word.'),
+      L3("Har bir rangli kartochkaning kodida bitta theme so'zi bor.", 'В коде каждой цветной карточки — одно слово theme.', 'Each colored card’s code has one theme word.'),
       L3("Bu rangli qalamlar qutisiga o'xshaydi: kerakli qalamni olasiz.", 'Это как коробка цветных карандашей: берёшь нужный.', 'It’s like a box of colored pencils: you take the one you need.')
     ],
     say: L3("Kartochka ranglari saytda ham bor. Qarang.", 'Цвета карточек есть и на сайте. Смотри.', 'Card colors are on the site too. Watch.'),
-    sayPage: L3("Card sahifasining Theme variants qismi: sakkizta rangli kartochka va ularning kodi.", 'Часть Theme variants на странице Card: восемь цветных карточек и их код.', 'The Theme variants part of the Card page: eight colored cards and their code.'),
-    sayApply: L3("theme-success so'zini belgiladim va card dan keyin qo'ydim. Kartochka ramkasi yashil bo'ldi!", 'Выделил theme-success и поставил после card. Рамка карточки стала зелёной!', 'I selected theme-success and put it after card. The card’s frame turned green!'),
-    done: L3("Rang so'zlari hamma joyda bir xil: tugmada ham, e'londa ham, kartochkada ham.", 'Слова цвета везде одинаковые: у кнопки, у объявления, у карточки.', 'Color words are the same everywhere: buttons, notices, cards.'),
+    sayPage: L3("Mana, Card sahifasidagi Theme variants qismi. Bu yerda sakkizta rangli kartochka va ularning kodi turibdi.", 'Часть Theme variants на странице Card: восемь цветных карточек и их код.', 'The Theme variants part of the Card page: eight colored cards and their code.'),
+    sayApply: L3("theme-success so'zini belgiladim-da, card so'zidan keyin qo'ydim. Kartochka ramkasi yashil bo'ldi!", 'Выделил theme-success и поставил после card. Рамка карточки стала зелёной!', 'I selected theme-success and put it after card. The card’s frame turned green!'),
+    done: L3("Rang so'zlari hamma joyda bir xil bo'ladi: tugmada ham, e'londa ham, kartochkada ham.", 'Слова цвета везде одинаковые: у кнопки, у объявления, у карточки.', 'Color words are the same everywhere: buttons, notices, cards.'),
     askStart: L3('Qarang: menyu', 'Смотри: меню', 'Watch: the menu'),
     askMenu: L3('Qarang: Components → Card', 'Смотри: Components → Card', 'Watch: Components → Card'),
     askPage: L3('Qarang: Theme variants', 'Смотри: Theme variants', 'Watch: Theme variants'),
@@ -7101,29 +7101,29 @@ const C = {
     ask2: L3("Ramka yumshoq sariq bo'lsin", 'Рамка — мягкая жёлтая', 'Make the frame soft yellow'),
     hints1: [
       L3("Rang so'zi theme bilan boshlanadi.", 'Слово цвета начинается с theme.', 'The color word starts with theme.'),
-      L3("Qizil — xavf rangi.", 'Красный — цвет опасности.', 'Red is the danger color.'),
+      L3("Qizil rang xavfni bildiradi.", 'Красный — цвет опасности.', 'Red is the danger color.'),
       L3("Yozing: theme-danger", 'Впиши: theme-danger', 'Type: theme-danger')
     ],
     hints2: [
       L3("card-subtle allaqachon yozilgan, rangni qo'shing.", 'card-subtle уже написан, добавь цвет.', 'card-subtle is already there; add the color.'),
-      L3("Sariq — ogohlantirish rangi.", 'Жёлтый — цвет предупреждения.', 'Yellow is the warning color.'),
+      L3("Sariq rang ogohlantirishni bildiradi.", 'Жёлтый — цвет предупреждения.', 'Yellow is the warning color.'),
       L3("Yozing: theme-warning", 'Впиши: theme-warning', 'Type: theme-warning')
     ],
     why1: L3("theme-danger kartochka ramkasini qizil qildi.", 'theme-danger сделал рамку карточки красной.', 'theme-danger made the card’s frame red.'),
-    why2: L3("card-subtle va theme-warning: ramka yumshoq sariq.", 'card-subtle и theme-warning: рамка мягкая жёлтая.', 'card-subtle and theme-warning: a soft yellow frame.'),
+    why2: L3("card-subtle va theme-warning ramkani yumshoq sariq qildi.", 'card-subtle и theme-warning: рамка мягкая жёлтая.', 'card-subtle and theme-warning: a soft yellow frame.'),
     done: L3("Ajoyib! Kartochka ramkasini istalgan rangga bo'yay olasiz.", 'Отлично! Рамку карточки покрасишь в любой цвет.', 'Great! You can color a card’s frame any color.')
   },
   s11: {
     eyebrow: L3('Qatorda', 'В ряд', 'In a row'),
     help: [
       L3("Uchta kartochkani o'rab turgan div tegining class qismiga qarang.", 'Посмотри на class тега div, который обнимает три карточки.', 'Look at the class of the div wrapping the three cards.'),
-      L3("Kartochkalarni qatorga d-flex teradi, oraliqni gap beradi: o'tgan dars!", 'Карточки в ряд ставит d-flex, расстояние даёт gap: прошлый урок!', 'd-flex lines the cards up, gap adds space: last lesson!'),
-      L3("Bu do'kon peshtaxtasiga o'xshaydi: mollar bir qatorda, o'rtasida joy bilan.", 'Это как витрина магазина: товары в ряд, с промежутками.', 'It’s like a shop window: items in a row, with space between.')
+      L3("Kartochkalarni qatorga d-flex teradi, oraliqni esa gap beradi. Bu so'zlarni o'tgan darsda o'rgangansiz!", 'Карточки в ряд ставит d-flex, расстояние даёт gap: прошлый урок!', 'd-flex lines the cards up, gap adds space: last lesson!'),
+      L3("Bu do'kon peshtaxtasiga o'xshaydi: mollar bir qatorda turadi, o'rtasida esa joy bor.", 'Это как витрина магазина: товары в ряд, с промежутками.', 'It’s like a shop window: items in a row, with space between.')
     ],
-    say: L3("Uchala robot kartochkasi tayyor, lekin ular bir-birining ostida. Ularni qatorga teramiz. Qarang.", 'Карточки всех трёх роботов готовы, но они друг под другом. Поставим их в ряд. Смотри.', 'All three robot cards are ready, but they’re stacked. Let’s line them up. Watch.'),
+    say: L3("Uchala robot kartochkasi tayyor, lekin ular bir-birining ostida turibdi. Ularni qatorga teramiz. Qarang.", 'Карточки всех трёх роботов готовы, но они друг под другом. Поставим их в ряд. Смотри.', 'All three robot cards are ready, but they’re stacked. Let’s line them up. Watch.'),
     sayFlex: L3("O'rab turgan div tegiga d-flex qo'shdim: kartochkalar qatorga tizildi. Lekin bir-biriga yopishib qoldi.", 'Добавил обёртке div d-flex: карточки встали в ряд. Но слиплись.', 'I gave the wrapping div d-flex: the cards lined up. But they’re stuck together.'),
-    sayGap: L3("gap-5 qo'shdim: o'rtasida 16 piksel joy. Mana, chiroyli qator! Hammasi o'tgan darsdan tanish.", 'Добавил gap-5: между ними 16 пикселей. Вот красивый ряд! Всё знакомо с прошлого урока.', 'I added gap-5: 16 pixels between them. There’s a nice row! All familiar from last lesson.'),
-    done: L3("Eslab qoling: kartochkalarni qatorga d-flex va gap teradi.", 'Запомни: карточки в ряд ставят d-flex и gap.', 'Remember: d-flex and gap line the cards up.'),
+    sayGap: L3("Endi gap-5 qo'shdim: kartochkalar o'rtasida 16 piksel joy paydo bo'ldi. Mana, chiroyli qator! Hammasi o'tgan darsdan tanish.", 'Добавил gap-5: между ними 16 пикселей. Вот красивый ряд! Всё знакомо с прошлого урока.', 'I added gap-5: 16 pixels between them. There’s a nice row! All familiar from last lesson.'),
+    done: L3("Shunday qilib, kartochkalarni qatorga d-flex va gap teradi.", 'Запомни: карточки в ряд ставят d-flex и gap.', 'Remember: d-flex and gap line the cards up.'),
     askStart: L3("Qarang: bir-birining ostida", 'Смотри: друг под другом', 'Watch: stacked'),
     askFlex: L3('Qarang: d-flex', 'Смотри: d-flex', 'Watch: d-flex'),
     askGap: L3('Qarang: gap-5', 'Смотри: gap-5', 'Watch: gap-5'),
@@ -7141,7 +7141,7 @@ const C = {
     ],
     hints2: [
       L3("Jadvalda 24 piksel qatorini toping.", 'Найди в таблице строку 24 пикселя.', 'Find the 24 pixel row in the table.'),
-      L3("24 piksel bu 1.5rem.", '24 пикселя — это 1.5rem.', '24 pixels is 1.5rem.'),
+      L3("24 piksel 1.5rem bo'ladi.", '24 пикселя — это 1.5rem.', '24 pixels is 1.5rem.'),
       L3("Yozing: gap-7", 'Впиши: gap-7', 'Type: gap-7')
     ],
     why1: L3("d-flex kartochkalarni qatorga tizdi.", 'd-flex поставил карточки в ряд.', 'd-flex lined the cards up.'),
@@ -7156,47 +7156,47 @@ const C = {
     ask: L3("Kartochkadagidek tepadan pastga bosing", 'Нажимай сверху вниз, как в карточке', 'Tap from top to bottom, like in the card'),
     msgs: {
       img: L3("Oldin rasm: u kartochkaning eng tepasida turadi.", 'Сначала фото: оно на самом верху карточки.', 'The photo first: it sits at the very top of the card.'),
-      body: L3("Rasmdan keyin card-body ochiladi: matnlar uning ichida.", 'После фото открывается card-body: тексты внутри него.', 'After the photo, card-body opens: the texts go inside it.'),
-      title: L3("card-body ichida birinchi sarlavha, ya'ni robot nomi degani.", 'Внутри card-body первым идёт заголовок, то есть имя робота.', 'Inside card-body the title comes first: the robot’s name.'),
-      text: L3("Sarlavhadan keyin matn.", 'После заголовка — текст.', 'After the title comes the text.'),
-      btn: L3("Matndan keyin tugma.", 'После текста — кнопка.', 'After the text comes the button.'),
+      body: L3("Rasmdan keyin card-body ochiladi: matnlar uning ichida turadi.", 'После фото открывается card-body: тексты внутри него.', 'After the photo, card-body opens: the texts go inside it.'),
+      title: L3("card-body ichida birinchi bo'lib sarlavha keladi: robotning nomi.", 'Внутри card-body первым идёт заголовок, то есть имя робота.', 'Inside card-body the title comes first: the robot’s name.'),
+      text: L3("Sarlavhadan keyin matn keladi.", 'После заголовка — текст.', 'After the title comes the text.'),
+      btn: L3("Matndan keyin tugma keladi.", 'После текста — кнопка.', 'After the text comes the button.'),
       close: L3("Oxirida card-body yopiladi.", 'В конце card-body закрывается.', 'At the end, card-body closes.')
     },
     hints: [
       L3("Kartochkaga qarang: tepada nima turadi?", 'Посмотри на карточку: что наверху?', 'Look at a card: what’s on top?'),
-      L3("Tartib: rasm, card-body, sarlavha, matn, tugma, yopish.", 'Порядок: фото, card-body, заголовок, текст, кнопка, закрытие.', 'The order: photo, card-body, title, text, button, closing.'),
+      L3("Tartib bunday: rasm, card-body, sarlavha, matn, tugma, oxirida yopish.", 'Порядок: фото, card-body, заголовок, текст, кнопка, закрытие.', 'The order: photo, card-body, title, text, button, closing.'),
       L3("Yonib turgan bo'lakni bosing.", 'Нажми кусочек, который светится.', 'Tap the glowing piece.')
     ],
     ok: L3("To'ppa-to'g'ri! Kartochka tartib bilan yig'ildi.", 'В точку! Карточка собрана по порядку.', 'Spot on! The card is built in order.')
   },
   q1: {
     eyebrow: L3('Qaysi class', 'Какой class', 'Which class'),
-    say: L3("Kichik sinov. Chapda namuna, o'ngda sizning tanlovingiz natijasi. Kerakli bo'lakka qaysi class kerak?", 'Маленькое испытание. Слева образец, справа результат твоего выбора. Какой class нужен части?', 'A little test. The goal is on the left, your choice’s result on the right. Which class does the part need?'),
-    asks: [L3('Rasmga qaysi class?', 'Какой class у фото?', 'Which class for the photo?'), L3('Tashqi qutiga qaysi class?', 'Какой class у внешней коробки?', 'Which class for the outer box?'), L3('Ichki div tegiga qaysi class?', 'Какой class у внутреннего div?', 'Which class for the inner div?'), L3('Yashil ramkali kartochkaga qaysi class?', 'Какой class у карточки с зелёной рамкой?', 'Which class for the green-framed card?')],
+    say: L3("Endi kichik sinov! Chapda namuna turibdi, o'ngda esa siz tanlagan variant chiqadi. Savolda aytilgan bo'lakka qaysi class mos keladi?", 'Маленькое испытание. Слева образец, справа результат твоего выбора. Какой class подходит части из вопроса?', 'A little test. The goal is on the left, your choice’s result on the right. Which class fits the part in the question?'),
+    asks: [L3('Rasmga qaysi class kerak?', 'Какой class у фото?', 'Which class for the photo?'), L3('Tashqi qutiga qaysi class kerak?', 'Какой class у внешней коробки?', 'Which class for the outer box?'), L3('Ichki div tegiga qaysi class kerak?', 'Какой class у внутреннего div?', 'Which class for the inner div?'), L3('Yashil ramkali kartochkaga qaysi class kerak?', 'Какой class у карточки с зелёной рамкой?', 'Which class for the green-framed card?')],
     ask: L3('Qaysi class?', 'Какой class?', 'Which class?'),
     empty: L3("Variantni tanlang, natija shu yerda chiqadi", 'Выбери вариант, результат появится здесь', 'Pick an option, the result shows here'),
     why: [
-      L3("Rasm tepada, butun kenglikda: card-img-top.", 'Фото сверху во всю ширину: card-img-top.', 'The photo on top, full width: card-img-top.'),
-      L3("Ramka va yumaloq burchak: card.", 'Рамка и скруглённые углы: card.', 'A border and rounded corners: card.'),
-      L3("Ichki joy va oraliqlar: card-body.", 'Отступы и промежутки: card-body.', 'Inner space and gaps: card-body.'),
-      L3("Yashil ramkali kartochka: card va theme-success.", 'Карточка с зелёной рамкой: card и theme-success.', 'A card with a green frame: card and theme-success.')
+      L3("Rasm tepada, butun kenglikda turibdi: bu card-img-top.", 'Фото сверху во всю ширину: card-img-top.', 'The photo on top, full width: card-img-top.'),
+      L3("Ramka va yumaloq burchakni card beradi.", 'Рамка и скруглённые углы: card.', 'A border and rounded corners: card.'),
+      L3("Ichkaridagi joy va oraliqlarni card-body beradi.", 'Отступы и промежутки: card-body.', 'Inner space and gaps: card-body.'),
+      L3("Yashil ramkali kartochkaga card va theme-success kerak.", 'Карточка с зелёной рамкой: card и theme-success.', 'A card with a green frame: card and theme-success.')
     ],
     no: {
-      'rounded-circle': L3("rounded-circle rasmni oval qilib qirqdi. Namunada rasm to'rtburchak, kartochkaning tepasida.", 'rounded-circle обрезал фото овалом. В образце фото прямоугольное, наверху карточки.', 'rounded-circle cut the photo into an oval. In the goal the photo is a rectangle at the top of the card.'),
+      'rounded-circle': L3("rounded-circle rasmni oval qilib qirqdi. Namunada esa rasm to'rtburchak, kartochkaning tepasida turibdi.", 'rounded-circle обрезал фото овалом. В образце фото прямоугольное, наверху карточки.', 'rounded-circle cut the photo into an oval. In the goal the photo is a rectangle at the top of the card.'),
       'card-body': L3("card-body ichki joy beradi: rasm atrofida oq hoshiya paydo bo'ldi. Namunada rasm kartochka chetlariga tegib turibdi.", 'card-body даёт отступы: вокруг фото появились белые поля. В образце фото вплотную к краям карточки.', 'card-body adds inner space: white margins appeared around the photo. In the goal the photo touches the card’s edges.'),
       'img-thumbnail': L3("img-thumbnail rasmga soyali ramka berdi. Namunada rasm atrofida ramka yo'q.", 'img-thumbnail дал фото рамку с тенью. В образце вокруг фото рамки нет.', 'img-thumbnail gave the photo a frame with a shadow. In the goal there’s no frame around the photo.'),
       'card-box': L3("Bunday class yo'q: ramka ham, burchak ham chiqmadi.", 'Такого class нет: ни рамки, ни углов.', 'There’s no such class: no border, no corners.'),
-      'cards': L3("Ko'plikda emas: class nomi birlikda.", 'Не во множественном числе: имя class в единственном.', 'Not plural: the class name is singular.'),
-      'border': L3("border faqat chiziq chizadi, yumaloq burchak va kartochka tartibi yo'q.", 'border рисует только линию, без скругления и порядка карточки.', 'border only draws a line, without the rounding and the card layout.'),
-      'card-text': L3("card-text bu nom, ko'rinish bermaydi: matn ramkaga yopishdi.", 'card-text — это имя, вида не даёт: текст прилип к рамке.', 'card-text is just a name, it gives no look: the text sticks to the border.'),
-      'card-content': L3("Bunday class yo'q, ichki joy chiqmadi.", 'Такого class нет, отступов нет.', 'There’s no such class, so no inner space.'),
-      'p-0': L3("p-0 ichki joyni olib tashlaydi, namunada esa joy bor.", 'p-0 убирает отступы, а в образце они есть.', 'p-0 removes inner space, but the goal has it.'),
-      'card bg-green': L3("bg-green degan so'z yo'q. Rang theme bilan.", 'Слова bg-green нет. Цвет — через theme.', 'There’s no bg-green word. Color goes through theme.'),
-      'card-success': L3("card-success degan class yo'q. Kartochka rangi theme bilan.", 'Такого class card-success нет. Цвет карточки — через theme.', 'There’s no card-success class. A card’s color goes through theme.'),
+      'cards': L3("Bunday class yo'q. Bootstrapda bu so'z card bo'ladi, oxirida s harfi yo'q.", 'Такого class нет. В Bootstrap это слово card, без буквы s на конце.', 'There’s no such class. In Bootstrap the word is card, with no s at the end.'),
+      'border': L3("border faqat chiziq chizadi. Na yumaloq burchak bor, na rasm bilan matn ustun bo'lib terilgan.", 'border рисует только линию. Нет ни скругления, ни колонки из фото и текста.', 'border only draws a line. There’s no rounding and no column of photo and text.'),
+      'card-text': L3("card-text shunchaki nom, u ko'rinish bermaydi: matn ramkaga yopishib qoldi.", 'card-text — это имя, вида не даёт: текст прилип к рамке.', 'card-text is just a name, it gives no look: the text sticks to the border.'),
+      'card-content': L3("Bunday class yo'q, shuning uchun ichkarida joy paydo bo'lmadi.", 'Такого class нет, отступов нет.', 'There’s no such class, so no inner space.'),
+      'p-0': L3("p-0 ichkaridagi joyni olib tashlaydi, lekin namunada joy bor.", 'p-0 убирает отступы, а в образце они есть.', 'p-0 removes inner space, but the goal has it.'),
+      'card bg-green': L3("bg-green degan so'z yo'q. Kartochka rangi theme bilan yoziladi.", 'Слова bg-green нет. Цвет — через theme.', 'There’s no bg-green word. Color goes through theme.'),
+      'card-success': L3("card-success degan class yo'q. Kartochka rangi theme bilan yoziladi.", 'Такого class card-success нет. Цвет карточки — через theme.', 'There’s no card-success class. A card’s color goes through theme.'),
       'card fg-success': L3("fg faqat matnni bo'yaydi, kartochka ramkasi o'zgarmadi.", 'fg красит только текст, рамка карточки не изменилась.', 'fg only colors the text; the card’s frame didn’t change.')
     },
     hint1: L3("Namunadagi bo'lakka qarang: u qanday ko'rinadi?", 'Посмотри на часть в образце: как она выглядит?', 'Look at the part in the goal: what does it look like?'),
-    hint2: L3("Saytdagi misol esingizdami? card, card-img-top, card-body.", 'Вспомни пример с сайта: card, card-img-top, card-body.', 'Remember the site example: card, card-img-top, card-body.'),
+    hint2: L3("Saytdagi misol esingizdami? Unda uchta so'z bor edi: card, card-img-top va card-body.", 'Вспомни пример с сайта: card, card-img-top, card-body.', 'Remember the site example: card, card-img-top, card-body.'),
     right: L3("Barakalla!", 'Точно!', 'Exactly!'),
     done: L3("Hammasi to'g'ri! Kartochkaning har bir bo'lagini bilasiz.", 'Всё верно! Ты знаешь каждую часть карточки.', 'All correct! You know every part of a card.')
   },
@@ -7214,8 +7214,8 @@ const C = {
     },
     rounds: [
       L3("card-body yo'q, shuning uchun matn ramkaga yopishib qoldi.", 'Нет card-body, поэтому текст прилип к рамке.', 'There’s no card-body, so the text sticks to the border.'),
-      L3("src ichida saytdagi uchta nuqta qolgan. Rasm fayli nomini yozish kerak.", 'В src остались три точки с сайта. Нужно вписать имя файла фото.', 'src still has the site’s three dots. It needs the photo file name.'),
-      L3("card-success degan class yo'q. Rang theme bilan: theme-success.", 'Такого class card-success нет. Цвет — через theme: theme-success.', 'There’s no card-success class. Color goes through theme: theme-success.')
+      L3("src ichida saytdagi uchta nuqta qolib ketibdi. U yerga rasm faylining nomini yozish kerak.", 'В src остались три точки с сайта. Нужно вписать имя файла фото.', 'src still has the site’s three dots. It needs the photo file name.'),
+      L3("card-success degan class yo'q. Rang theme bilan yoziladi: theme-success.", 'Такого class card-success нет. Цвет — через theme: theme-success.', 'There’s no card-success class. Color goes through theme: theme-success.')
     ],
     right: L3('Barakalla!', 'Точно!', 'Exactly!'),
     hint1: L3("Kodni saytdagi misol bilan solishtiring.", 'Сравни код с примером на сайте.', 'Compare the code with the site example.'),
@@ -7233,7 +7233,7 @@ const C = {
     },
     hints: [
       L3("Kodda uchta bo'sh joy bor: rang, rasm fayli va nom.", 'В коде три пустых места: цвет, файл фото и имя.', 'The code has three empty spots: the color, the photo file and the name.'),
-      L3("Rang theme bilan, rasm faylini Fayllar ro'yxatidan oling, nomni o'zingiz o'ylang.", 'Цвет — через theme, файл возьми из списка, имя придумай сам.', 'Color via theme, the file from the list, and make up the name yourself.'),
+      L3("Rangni theme bilan yozing, rasm faylini Fayllar ro'yxatidan oling, nomni esa o'zingiz o'ylab toping.", 'Цвет — через theme, файл возьми из списка, имя придумай сам.', 'Color via theme, the file from the list, and make up the name yourself.'),
       L3("Masalan: theme-info, robot3.jpg va nom: Tezkor. Keyin «Tayyor»ni bosing.", 'Например: theme-info, robot3.jpg и имя: Быстрый. Потом нажми «Готово».', 'For example: theme-info, robot3.jpg and the name: Rocket. Then tap “Done”.')
     ],
     ok: L3("Qoyil! Bu sizning robotingiz kartochkasi.", 'Класс! Это карточка твоего робота.', 'Nice! This is your robot’s card.')
@@ -7241,15 +7241,15 @@ const C = {
   s18: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
     say: [
-      { text: L3("Endi topishmoqqa qaytamiz. Esingizdami, men har bir bo'lakka alohida class kerak, aks holda kartochka buziladi deb o'ylagandim? Afsuski, adashibman. Kartochkani ikkita class ushlab turadi: card va card-body. card-title va card-text esa oltinchi versiyada shunchaki nom, tajribada ko'rdik.",
+      { text: L3("Endi topishmoqqa qaytamiz. Esingizdami, men har bir bo'lakka alohida class kerak, aks holda kartochka buziladi deb o'ylagandim? Afsuski, adashibman. Kartochkani ikkita class ushlab turadi: card va card-body. card-title va card-text esa oltinchi versiyada shunchaki nom bo'lib qolgan. Buni tajribada o'z ko'zimiz bilan ko'rdik.",
         'Вернёмся к загадке. Помнишь, я думал, что каждому кусочку нужен свой class, иначе карточка развалится? Увы, я ошибся. Карточку держат два class: card и card-body. А card-title и card-text в шестой версии — просто имена, мы видели это в опыте.',
         'Back to our riddle. Remember, I thought every piece needed its own class or the card would fall apart? Sadly, I was wrong. Two classes hold a card together: card and card-body. And in version six card-title and card-text are just names, as we saw in the experiment.'), k: 'riddle' },
       { text: L3("Qarang, birinchi kartochka sizniki!", 'Смотри, первая карточка — твоя!', 'Look, the first card is yours!'), k: null },
-      { text: L3("Kartochka: card ramka, card-img-top rasm, card-body ichki joy.", 'Карточка: card — рамка, card-img-top — фото, card-body — место внутри.', 'A card: card is the frame, card-img-top the photo, card-body the inner space.'), k: 'parts' },
+      { text: L3("Kartochkada card ramka beradi, card-img-top rasmni tepaga qo'yadi, card-body esa ichkarida joy qoldiradi.", 'Карточка: card — рамка, card-img-top — фото, card-body — место внутри.', 'A card: card is the frame, card-img-top the photo, card-body the inner space.'), k: 'parts' },
       { text: L3("Saytdan nusxalab, src, matn va rangni o'zimizga moslaymiz.", 'Копируем с сайта и подгоняем src, текст и цвет под себя.', 'We copy from the site and adapt src, text and color.'), k: 'copy' },
-      { text: L3("Ramka rangini theme beradi, yumshoq rangni card-subtle.", 'Цвет рамки даёт theme, мягкий цвет — card-subtle.', 'theme gives the frame color, card-subtle the soft version.'), k: 'color' },
+      { text: L3("Ramka rangini theme beradi, yumshoq rangni esa card-subtle beradi.", 'Цвет рамки даёт theme, мягкий цвет — card-subtle.', 'theme gives the frame color, card-subtle the soft version.'), k: 'color' },
       { text: L3("Kartochkalarni qatorga d-flex va gap teradi.", 'Карточки в ряд ставят d-flex и gap.', 'd-flex and gap line the cards up.'), k: 'row' },
-      { text: L3("Tabriklayman! Siz beshinchi darsni tugatdingiz. Keyingi darsda konteyner va setka bilan sahifani ustunlarga bo'lamiz. Ko'rishguncha!", 'Ура! Ты прошёл пятый урок. На следующем уроке разделим страницу на колонки с контейнером и сеткой. До встречи!', 'Hooray! You finished the fifth lesson. Next time we’ll split the page into columns with a container and a grid. See you!'), k: null }
+      { text: L3("Tabriklayman! Siz beshinchi darsni tugatdingiz. Keyingi darsda container va to'r yordamida sahifani ustunlarga bo'lamiz. Ko'rishguncha!", 'Ура! Ты прошёл пятый урок. На следующем уроке разделим страницу на колонки с контейнером и сеткой. До встречи!', 'Hooray! You finished the fifth lesson. Next time we’ll split the page into columns with a container and a grid. See you!'), k: null }
     ],
     roles: {
       parts: L3('card · card-img-top · card-body', 'card · card-img-top · card-body', 'card · card-img-top · card-body'),
@@ -10304,11 +10304,11 @@ function CssCard({ pick, rules, on }) {
   return (
     <div className={'b4-css' + (on ? ' is-on' : '')}>
       <span className="b4-css-h">{pick(UI.inside)}</span>
-      {rules.map((r, j) => <div key={j} className="b4-css-r" translate="no"><b>.{r[0]}</b> {'{ '}<i>{r[1]}</i>{' }'}</div>)}
+      {rules.map((r, j) => <div key={j} className="b4-css-r" translate="no"><b>.{r[0]}</b> {'{ '}<i>{typeof r[1] === 'object' ? pick(r[1]) : r[1]}</i>{' }'}</div>)}
     </div>
   );
 }
-const CARD_RULES = { card: ['card', 'border; border-radius; display: flex; flex-direction: column'], 'card-img-top': ['card-img-top', 'width: 100%; border-top radius'], 'card-body': ['card-body', 'padding; display: flex; flex-direction: column; gap'], 'card-title': ['card-title', '— (Bootstrap 6 da qoida yo\'q)'] };
+const CARD_RULES = { card: ['card', 'border; border-radius; display: flex; flex-direction: column'], 'card-img-top': ['card-img-top', 'width: 100%; border-top radius'], 'card-body': ['card-body', 'padding; display: flex; flex-direction: column; gap'], 'card-title': ['card-title', L3("— (Bootstrap 6 versiyasida qoida yo'q)", '— (в Bootstrap 6 правила нет)', '— (no rule in Bootstrap 6)')] };
 // Полоса «Fayllar»: какие фото лежат рядом со страницей (как в уроке CSS 4).
 function FilesBar({ pick, lit, cls }) {
   return (

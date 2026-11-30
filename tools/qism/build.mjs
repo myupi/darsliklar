@@ -86,6 +86,11 @@ const L3js = (o) => `L3(${q(o.uz)}, ${q(o.ru)}, ${q(o.en)})`;
 
 for (const NN of nums) {
   const conf = (await import(pathToFileURL(join(confDir, NN + '.mjs')).href)).default;
+  {   // Защита «ввод ученика не в озвучку» по конфигу частей (тексты E1 и H2) — до сборки.
+    const { checkSources } = await import(pathToFileURL(join(root, 'tools/say-hide-guard.mjs')).href);
+    const bad = checkSources([join(confDir, NN + '.mjs')]);
+    if (bad.length) { console.error(bad.join('\n')); throw new Error('qism/build.mjs: say-hide-guard — нарушений ' + bad.length); }
+  }
   const dir = join(root, conf.dir);
   const gen = join(dir, 'gen');
   // Свежий gen/ целого урока (без сборки самого урока).
@@ -111,7 +116,7 @@ ${o.say.map((x) => `      { text: ${L3js(x.text)}, k: ${x.k ? q(x.k) : 'null'} }
   conf.parts.forEach((P, idx) => {
     const k = idx + 1;
     const out = `lessons/${course}/${NN}q${k}-${conf.slug}.jsx`;
-    const lessonId = conf.lessonId.replace(/^((?:html|css)-\d\d)-/, `$1q${k}-`);
+    const lessonId = conf.lessonId.replace(/^((?:html|css|bootstrap)-\d\d)-/, `$1q${k}-`);
     const part1 = k === 1;
 
     // Тексты: новые экраны своей части + правки существующих.
@@ -143,7 +148,9 @@ ${o.say.map((x) => `      { text: ${L3js(x.text)}, k: ${x.k ? q(x.k) : 'null'} }
       f15 = f15.replace(/i === 0 \? '(?:embarrassed|wonder)' : 'point'/, "i === 0 ? 'wonder' : 'point'");
       scr = scr.slice(0, a15) + f15 + scr.slice(b15 + 3);
     }
-    const mark = '// =============================================================================\n// РЕЕСТР И КОРЕНЬ';
+    // Маркер реестра: «// ====…\n// РЕЕСТР И КОРЕНЬ» (HTML, CSS, Bootstrap 1–3) или просто «// РЕЕСТР И КОРЕНЬ» (Bootstrap 4+).
+    const markFull = '// =============================================================================\n// РЕЕСТР И КОРЕНЬ';
+    const mark = scr.includes(markFull) ? markFull : '// РЕЕСТР И КОРЕНЬ';
     scr = must(scr, mark, `${texts}\n// =============================================================================\n// ${part1 ? 'E1. ВЫВОД ЧАСТИ 1' : 'H2. КРЮЧОК ЧАСТИ 2'} (tools/qism/build.mjs; построен из S15 этого урока)\n// =============================================================================\n${part1 ? E1 : H2}\n${mark}`, 'реестр');
     // textFixes — замены в текстах урока для частей (ссылки на номера старых уроков: «девятого урока» и т. п.
     // после деления номера сквозные): [[from, to]] — применяются к экранам и исходнику; каждая должна найтись.

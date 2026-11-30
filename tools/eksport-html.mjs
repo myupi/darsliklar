@@ -1,23 +1,28 @@
 // Выгрузка курса HTML с понятными именами (заказчик, 28.11.2026: «без q, а сразу название тем… собери в архив»).
 // Файлы в проекте не переименовываются (по именам <NN>q<K>…, <NN>p<K>…, <NN>q<K>t<J>… их находят просмотрщик и сборщики);
 // здесь они копируются в папки по 17 темам с именами «05 Списки, ul, ol и li / 1 Урок — Списки, ul, ol и li.jsx» и упаковываются в zip.
-// Запуск: node tools/eksport-html.mjs → eksport/HTML — 17 тем/ и eksport/HTML — 17 тем.zip
+// Запуск: node tools/eksport-html.mjs [html|css] → eksport/HTML — 17 тем.zip, eksport/CSS — 33 темы.zip
+// (CSS — 30.11.2026, «точно так же css собрать»: уроки 1–16 по частям — темы 1–32, финальный урок 17 — тема 33).
+// Bootstrap — 30.11.2026: уроки 1–10 по частям — темы 1–20, финальный урок 11 — тема 21.
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = join(ROOT, 'lessons/html');
+const COURSE = process.argv[2] || 'html';
+const SRC = join(ROOT, 'lessons', COURSE);
 const OUT_DIR = join(ROOT, 'eksport');
-const NAME = 'HTML — 17 тем';
+const FINAL = { html: { n: 9, seq: 17, name: 'HTML — 17 тем' }, css: { n: 17, seq: 33, name: 'CSS — 33 темы' }, bootstrap: { n: 11, seq: 21, name: 'Bootstrap — 21 тема' } }[COURSE];
+if (!FINAL) throw new Error('курс: html, css или bootstrap');
+const NAME = FINAL.name;
 const OUT = join(OUT_DIR, NAME);
 
 const strAt = (s, i) => { const q = s[i]; let j = i + 1, out = ''; while (s[j] !== q) { if (s[j] === '\\') { out += s[j + 1]; j += 2; } else out += s[j++]; } return out; };
 const field = (s, key, from = 0) => { const re = new RegExp('\\b' + key + ':\\s*([\'"`])', 'g'); re.lastIndex = from; const m = re.exec(s); return m ? strAt(s, m.index + m[0].length - 1) : null; };
 const metaRu = (src) => { const i = src.indexOf('const META = {'); const j = src.indexOf('lessonTitle:', i); return field(src, 'ru', j); };
 // имя файла без знаков, которые ломаются в Finder / Windows
-const safe = (s) => s.replace(/[«»"]/g, '').replace(/\s*:\s*/g, ', ').replace(/[\\/?*<>|]/g, ' ').replace(/\s+/g, ' ').trim();
+const safe = (s) => s.replace(/[«»"]/g, '').replace(/(\S):(?=\S)/g, '$1∶').replace(/(^|\s):(?=[a-z])/g, '$1').replace(/\s*:\s*/g, ', ').replace(/[\\/?*<>|]/g, ' ').replace(/\s+/g, ' ').trim();
 const pad = (n) => String(n).padStart(2, '0');
 
 const all = readdirSync(SRC).filter((f) => f.endsWith('.jsx'));
@@ -27,8 +32,7 @@ for (const f of all) {
   if ((m = /^(\d\d)q(\d)-/.exec(f))) items.push({ f, seq: 2 * (+m[1] - 1) + +m[2], kind: 0 });
   else if ((m = /^(\d\d)p(\d)-/.exec(f))) items.push({ f, seq: 2 * (+m[1] - 1) + +m[2], kind: 1 });
   else if ((m = /^(\d\d)q(\d)t(\d)-/.exec(f))) items.push({ f, seq: 2 * (+m[1] - 1) + +m[2], kind: 2, t: +m[3] });
-  else if (f === '09-final-proekt.jsx') items.push({ f, seq: 17, kind: 0 });
-  else if (f === '09p-final-proekt.jsx') items.push({ f, seq: 17, kind: 1 });
+  else if ((m = /^(\d\d)(p?)-/.exec(f)) && +m[1] === FINAL.n) items.push({ f, seq: FINAL.seq, kind: m[2] ? 1 : 0 });   // финальный урок (и практика) — целиком
 }
 items.sort((a, b) => a.seq - b.seq || a.kind - b.kind || (a.t || 0) - (b.t || 0));
 
@@ -48,7 +52,7 @@ for (const it of items) {
   else if (it.kind === 1) name = `2 Практика — ${safe(metaRu(src).replace(/^Практика \d+\.\s*/, ''))}.jsx`;
   else name = `3 Тест ${it.t} из 5.jsx`;
   copyFileSync(join(SRC, it.f), join(dir, name));
-  list.push(`${pad(it.seq)} ${topic[it.seq]} / ${name}   ←   lessons/html/${it.f}`);
+  list.push(`${pad(it.seq)} ${topic[it.seq]} / ${name}   ←   lessons/${COURSE}/${it.f}`);
   const a = join(SRC, 'assets', it.f.replace(/\.jsx$/, ''));
   if (!fontsFrom && existsSync(a)) fontsFrom = a;
 }

@@ -23,7 +23,20 @@ const e1Edits = [
 ];
 const h2Edits = [STORE, ELS, BR, ROLES];
 
+// Крючок части 2 (H2) кончается «Yordam berasizmi?»: первая реплика S8 отвечает на просьбу (в целом уроке S8 идёт после игры про шрифты).
+const textFixes = [
+  ["Endi so'zlarni ajratib ko'rsatamiz: qalinlikni font-weight", "Rahmat, unda boshlaymiz! Qalinlikni font-weight"],
+  ['Есть ещё два полезных свойства. font-weight задаёт', 'Спасибо, тогда начинаем! font-weight задаёт'],
+  ['There are two more useful properties. font-weight sets', 'Thanks, let’s begin! font-weight sets'],
+  // Итог части 2: возвращается к просьбе «Yordam berasizmi?» из H2 и называет темы части (в целом уроке просьбы нет).
+  ["Blogim endi qoralamaga o'xshamaydi: harflari ham, joyi ham siz aytgandek! Matn tayyor,",
+    "Rahmat, siz bo'lmasangiz shuncha ishni uddalay olmasdim! Abzaslar qalin, havolaning tagida chiziq yo'q, sarlavha esa qoq o'rtada. Matn tayyor,"],
+  ['Ура! Теперь твой текст выглядит так, как ты хочешь.', 'Спасибо, без тебя я бы не справился! Абзацы жирные, под ссылкой нет черты, заголовок по центру.'],
+  ['Hooray! Now your text looks the way you want.', 'Thanks, I couldn’t have done it without you! The paragraphs are bold, the link has no line, and the heading is in the center.']
+];
+
 export default {
+  textFixes,
   course: 'css',
   dir: 'tools/css5',
   src: 'c5.src.jsx',
@@ -50,7 +63,7 @@ export default {
   ],
   // Часть 1 учит двум свойствам из пяти: S1.done («пять свойств») обещал бы лишнее.
   s1Done: {
-    uz: [["Bugun siz matnni bezaydigan beshta xususiyatni o'rganasiz.", "Bu darsda siz harflarning o'lchami bilan shriftini o'zgartirishni o'rganasiz. Chiziq va matnning joyi esa keyingi darsga qoladi."]],
+    uz: [["Bugun siz matnni bezaydigan beshta xususiyatni o'rganasiz.", "Bu darsda harflarning o'lchami bilan shriftini o'zgartirishni o'rganasiz, chiziq bilan matnning joyi esa keyingi darsga qoladi."]],
     ru: [['Сегодня ты узнаешь пять свойств для текста.', 'В этом уроке ты научишься менять размер букв и шрифт. Черту и положение текста оставим на следующий урок.']],
     en: [['Today you’ll learn five properties for text.', 'In this lesson you’ll learn to change the size of the letters and the font. The line and the position of the text will wait for the next lesson.']]
   },
@@ -61,15 +74,15 @@ export default {
     roles: true,
     say: [
       { k: null, text: {
-        uz: "Qarang-chi, Courier New shrifti blogimga qanday yarashibdi! Endi u haqiqiy kod muharririga o'xshab qoldi. Shrift qatorini o'zingiz tartib bilan yig'dingiz: nom, vergul, zaxira shrift. Qoyil!",
-        ru: 'Смотри, как Courier New подошёл моему блогу! Теперь он похож на настоящий редактор кода. Строка со шрифтом собрана тобой по порядку: имя, запятая, запасной шрифт. Круто!',
-        en: 'Look how well Courier New suits my blog! Now it looks like a real code editor. You put the font line together yourself, in order: the name, the comma, the backup font. Awesome!' } },
+        uz: "Mana, blogimga bir qarang-chi: sarlavhasi kattakon, harflari esa kod muharriridagidek. Buni siz qildingiz: o'lchamga px yozdingiz, shrift qatorini esa nom, vergul, zaxira tartibida yig'dingiz. Qoyil!",
+        ru: 'Смотри, какой у меня теперь блог: заголовок крупный, а буквы как в редакторе кода. Это сделал ты: написал размер с px и собрал строку со шрифтом по порядку: имя, запятая, запасной шрифт. Круто!',
+        en: 'Look at my blog now: the heading is big and the letters look like in a code editor. You did that: you wrote the size with px and put the font line together in order: the name, the comma, the backup font. Awesome!' } },
       { k: 'riddle', text: {
-        uz: "Sarlavhadagi o'sha qirq soni yodingizdami? Men font-size yoniga faqat son yozgan edim. Mana natijasi: sarlavha kichkinaligicha qolibdi! Siz esa sonning yoniga px qo'ygan edingiz-ku. Demak, o'lchamga birlik kerak: birlik bo'lmasa, brauzer qoidani tushunmaydi va o'tkazib yuboradi. Bahsni men yutqazdim.",
-        ru: 'Помнишь число сорок для заголовка? Я написал в font-size только число, и вот результат: заголовок остался маленьким! А у тебя рядом с числом стояло px, и заголовок вырос. Выходит, размеру нужна единица: без неё браузер не понимает правило и выбрасывает его. Спор я проиграл.',
-        en: 'Remember the number forty for the heading? I wrote only the number in font-size, and here’s the result: the heading stayed small! You had px next to the number, and the heading grew. So a size needs a unit: without it the browser doesn’t understand the rule and throws it away. I lost that argument.' } },
+        uz: "Hiylam o'tmadi-ku! Sarlavhaga qirq deb yozib, yoniga px qo'ymagan edim, sarlavha esa kichkinaligicha qolibdi. Siz sonning yoniga px yozdingiz, shuning uchun sizniki kattalashdi. Demak, o'lchamga birlik kerak: birlik bo'lmasa, brauzer qoidani o'tkazib yuboradi. Brauzer men uchun o'ylab bermas ekan.",
+        ru: 'Помнишь число сорок для заголовка? Я написал в font-size только число, думая, что браузер сам допишет px. Вот результат: заголовок остался маленьким! А у тебя рядом с числом стоял px, и заголовок вырос. Выходит, размеру нужна единица, и браузер сам её не добавляет: без неё он выбрасывает правило. Думать за меня он не стал.',
+        en: 'Remember the number forty for the heading? I wrote only the number in font-size, thinking the browser would add px itself. Here’s the result: the heading stayed small! You had px next to the number, and your heading grew. So a size needs a unit, and the browser doesn’t add it: without it, it throws the rule away. It didn’t think for me.' } },
       { k: 'size', text: {
-        uz: "Bugun harflar uchun ikkita narsani o'rgandik: o'lcham va shrift. O'lcham uchun son va px yoziladi, shrift uchun esa nom va zaxira shrift.",
+        uz: "Demak, harflar uchun ikkita asbobimiz bor: font-size o'lchamni o'zgartiradi, font-family esa shriftni. Birinchisiga son bilan px kerak, ikkinchisiga shrift nomi bilan zaxirasi.",
         ru: 'Мы научились двум вещам для букв: размеру и шрифту. Размер пишут числом и px, а шрифт задают именем и запасным шрифтом.',
         en: 'We learned two things for letters: the size and the font. A size is written as a number and px, and a font is given as a name and a backup font.' } },
       { k: null, text: {
@@ -84,17 +97,17 @@ export default {
     roles: true,
     say: [
       { k: 'size', text: {
-        uz: "Courier New shrifti bilan blogim kod muharririga o'xshab qolgan edi, sarlavhasi ham kattakon bo'lib turardi. Esingizdami?",
-        ru: 'Мой блог со шрифтом Courier New стал похож на редактор кода, а заголовок вырос до сорока пикселей. Помнишь?',
-        en: 'With the Courier New font my blog started to look like a code editor, and the heading grew to forty pixels. Remember?' } },
+        uz: "Blogim kod muharririga o'xshab qoldi-ku: Courier New shrifti, qirq piksellik sarlavha. Lekin u hali ham qoralamadek turibdi.",
+        ru: 'Мой блог стал похож на редактор кода: шрифт Courier New, заголовок в сорок пикселей. Но он всё ещё похож на черновик.',
+        en: 'My blog looks like a code editor now: the Courier New font, a forty-pixel heading. But it still looks like a draft.' } },
       { k: null, text: {
-        uz: "Lekin bitta narsa ko'zimga tashlandi: o'lcham ham joyida, shrift ham, matn esa baribir tartibsiz turibdi. Havola tagida chiziq bor, abzasdagi muhim so'zlar esa boshqalardan umuman ajralib turmaydi.",
-        ru: 'Но кое-что бросилось мне в глаза: размер и шрифт в порядке, а текст всё равно в беспорядке. Под ссылкой черта, а важные слова в абзаце ничем не выделены.',
-        en: 'But something caught my eye: the size and the font are fine, yet the text is still a mess. The link has a line under it, and the important words in the paragraph don’t stand out at all.' } },
+        uz: "Hali ishim ko'p: sarlavha hamon chap chetga yopishib turibdi, abzaslar oddiy, havolaning tagida esa chiziq bor.",
+        ru: 'Работы ещё много: заголовок всё ещё прижат к левому краю, абзацы обычные, а под ссылкой черта.',
+        en: 'There’s still a lot to do: the heading is still pressed to the left edge, the paragraphs are plain, and the link has a line under it.' } },
       { k: null, text: {
-        uz: "Men oldin so'zlarni qalin qilaman, keyin havola tagidagi chiziqni olib tashlayman, oxirida esa sarlavhani o'rtaga qo'yaman. Yordam berasizmi?",
-        ru: 'Я сначала сделаю слова жирными, потом уберу черту под ссылкой, а в конце поставлю заголовок по центру. Поможешь?',
-        en: 'First I’ll make the words bold, then I’ll remove the line under the link, and finally I’ll put the heading in the center. Will you help?' } }
+        uz: "Rejam shunday: oldin abzaslarni qalin qilaman, keyin havola tagidagi chiziqni olib tashlayman, oxirida esa sarlavhani qoq o'rtaga qo'yaman. Yordam berasizmi?",
+        ru: 'Я сначала сделаю абзацы жирными, потом уберу черту под ссылкой, а в конце поставлю заголовок по центру. Поможешь?',
+        en: 'First I’ll make the paragraphs bold, then I’ll remove the line under the link, and finally I’ll put the heading in the center. Will you help?' } }
     ]
   },
   e1Edits,

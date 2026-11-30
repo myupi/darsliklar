@@ -3,8 +3,7 @@
 // в ряду ставит по центру слева направо, сверху вниз — align-items; вопрос «а если карточек шесть» (шесть карточек покажет s8));
 // часть 2 «gap, flex-wrap и поломки» — крючок H2 (тесный ряд: карточки слиплись и просят места) + s8…s15.
 // Разгадка в E1 (riddleInE1): она целиком на материале части 1; в S15 части 2 убираются обе её реплики (riddle и riddle2) —
-// вторая правится в h2Edits (сборщик убирает только первую), первая оставшаяся реплика S15 («Bu esa sizning javoningiz…»)
-// получает зачин «Mana,».
+// вторая правится в h2Edits (сборщик убирает только первую). Итоговая реплика части 2 возвращается к крючку H2 через textFixes.
 const commonEdits = [
   ["  const store = useStore();\n  const own = [store.get('myJ') || 'space-between', store.get('myA') || 'center', store.get('myGap') || '12px'];\n", ''],
   ["<Br title={riddle ? pick(C.site.title) : pick(UI.mySite)} url={riddle ? 'index.html' : 'mening.html'}>", '<Br title={pick(C.site.title)} url="index.html">'],
@@ -12,10 +11,22 @@ const commonEdits = [
 ];
 const ROWS = "const rows = curK === 'riddle' ? [J('center')] : curK === 'riddle2' ? [A('center')] : OWN.map((o, i) => o.sel + ' { ' + o.prop + ': ' + own[i] + '; }');";
 
-// Разгадка загадки — в выводе части 1: из итога части 2 уходят обе её реплики (riddleInE1 убирает первую, s15Drop — вторую),
-// а следующая реплика получает зачин «Mana,» и больше не висит в начале экрана.
+// Разгадка загадки — в выводе части 1: из итога части 2 уходят обе её реплики (riddleInE1 убирает первую, s15Drop — вторую).
+// Итоговая реплика части 2 возвращается к крючку H2 («Bizga joy bering!»): в целом уроке такого крючка нет.
 const textFixes = [
-  ["Bu esa sizning javoningiz, o'zingiz tanlagan qiymatlar bilan tekislangan!", "Mana, bu esa sizning javoningiz, o'zingiz tanlagan qiymatlar bilan tekislangan!"]
+  ["Javonim endi chinakam vitrinaga o'xshadi, hamma kartochka o'z joyida!", "Boshida kartochkalar «Bizga joy bering!» deb yalinib turgan edi-ku. Endi oralari ochiq, sig'may qolganlari esa pastki qatorga o'tib oldi. Bitta harfdan buzilgan qoidani ham topdingiz. Javonim endi hech kimga tiqilib turmaydi!"],
+  ['Ура! Моя полка теперь настоящая витрина, все карточки на своих местах!', 'Помнишь, в начале шесть карточек просили: «Дайте нам место!»? Теперь между ними есть промежутки, а не поместившиеся перешли на новую строку. Ты ещё нашёл правило, сломанное одной буквой, и теперь полка никого не теснит!'],
+  // Итог части 2 открывается после игры q1: связка перед «твоей полкой».
+  ["Endi o'zingiz tekislagan javonga qarang:", "Sinovlar ortda qoldi, endi o'zingiz tekislagan javonga qarang:"],
+  // Часть 1: в уроке два свойства, а не три (третье — gap — в части 2); s1.done сразу называет «ikkitasi».
+  [" Hozir ularni bittalab tanib olamiz.", ""],
+  [' Сейчас разберём их по одному.', ''],
+  [' We’ll go through them one by one.', ''],
+  // H2 уже показал шесть тесных карточек: начало показа s8 в части 2 не пересказывает его.
+  ["Javonda oltita kartochka turibdi: yana uchta sport turini qo'shdim. Ular bir qatorga zo'rg'a sig'yapti. Oldin oralariga joy ochamiz, keyin sig'maganlarini ko'ramiz.", "Endi javonni ikki bosqichda tuzatamiz: oldin kartochkalar orasiga joy ochamiz, keyin esa qatorga sig'may qolgan kartochkalarni ko'ramiz."],
+  ['Теперь на полке шесть карточек. Они еле помещаются в ряд и слиплись.', 'Исправим полку в два шага: сначала дадим карточкам место между собой, потом посмотрим, что не поместилось.'],
+  ['Now there are six cards on the shelf. They barely fit in a row and are stuck together.', 'We’ll fix the shelf in two steps: first give the cards room between them, then see what doesn’t fit.'],
+  ['Hooray! My shelf is a real shop window now, every card in its place!', 'Remember, at the start six cards were asking: “Give us some room!”? Now there are gaps between them, and the ones that didn’t fit moved to a new line. You even found a rule broken by a single letter, and now nobody on the shelf is crowded!']
 ];
 
 export default {
@@ -58,21 +69,21 @@ export default {
     roles: true,
     say: [
       { k: 'riddle', text: {
-        uz: "Qoyil, javon endi juda tartibli turibdi! Dars boshidagi bahsimiz esingizdami? Men kartochkalarni tepadan pastga o'rtaga qo'ymoqchi bo'lib, justify-content center yozgan edim. Mana, natijasi: ular chapdan o'ngga o'rtaga keldi, tepadan pastga esa joyida qoldi. Adashgan ekanman!",
-        ru: 'Здорово, полка теперь в полном порядке! Помнишь наш спор? Чтобы поставить карточки посередине сверху вниз, я написал justify-content center. Смотри: они встали посередине слева направо, а сверху вниз остались на месте. Я ошибся!',
-        en: 'Great, the shelf is in perfect order now! Remember our argument? To center the cards top to bottom, I wrote justify-content center. Look: they centered left to right, but stayed in place top to bottom. I was wrong!' } },
+        uz: "Dars boshidagi muammom esingizdami? Ikki so'zni chalkashtirishimni aytgan edim. Mana, javon o'zi javob berdi: justify-content center yozganimda kartochkalar chapdan o'ngga o'rtaga keldi, tepadan pastga esa joyida qoldi.",
+        ru: 'Вот и полка в порядке! Помнишь, в начале урока я сказал, что вечно путаю два слова? Теперь полка сама ответила: когда я написал justify-content center, карточки встали посередине слева направо, а сверху вниз остались на месте.',
+        en: 'There, the shelf is in order! Remember, at the start of the lesson I said I always mix up two words? Now the shelf answered for itself: when I wrote justify-content center, the cards moved to the middle left to right, but stayed in place top to bottom.' } },
       { k: 'riddle2', text: {
-        uz: "Tepadan pastga o'rtaga qo'yish uchun esa align-items center kerak ekan. Mana, kartochkalar javon balandligining o'rtasidan joy oldi: tepasida ham, pastida ham bir xil joy qoldi.",
-        ru: 'А чтобы поставить посередине сверху вниз, нужен был align-items center. Вот: карточки встали посередине по высоте, сверху и снизу места поровну.',
-        en: 'To center them top to bottom, I needed align-items center. There: the cards sit in the middle of the shelf’s height, with equal room above and below.' } },
+        uz: "Tepadan pastga o'rtaga qo'yadigani esa align-items center ekan. Kartochkalar endi javon balandligining o'rtasida turibdi: tepasida ham, pastida ham bir xil joy qoldi. Siz ham align-items deb o'ylagan edingizmi?",
+        ru: 'А посередине между верхом и низом ставит align-items center. Смотри: карточки посередине по высоте полки, сверху и снизу места поровну. Ты тоже подумал про align-items?',
+        en: 'And what puts them in the middle between top and bottom is align-items center. Look: the cards sit in the middle of the shelf’s height, with equal room above and below. Did you think of align-items too?' } },
       { k: 'jc', text: {
-        uz: "Demak, justify-content kartochkalarni asosiy o'q bo'ylab suradi. Qatorda bu o'q chapdan o'ngga ketadi, shuning uchun kartochkalar chapga-o'ngga ko'chadi.",
-        ru: 'Значит, justify-content двигает карточки по главной оси. В ряду она идёт слева направо, поэтому карточки смещаются влево и вправо.',
-        en: 'So justify-content moves the cards along the main axis. In a row it runs left to right, so the cards shift left and right.' } },
+        uz: "Demak, justify-content kartochkalarni asosiy o'q bo'ylab suradi, to'q sariq strelka bo'ylab. Qatorda bu o'q chapdan o'ngga ketadi, shuning uchun kartochkalar chapga-o'ngga ko'chadi.",
+        ru: 'Значит, justify-content двигает карточки по главной оси, вдоль оранжевой стрелки. В ряду она идёт слева направо, поэтому карточки смещаются влево и вправо.',
+        en: 'So justify-content moves the cards along the main axis, along the orange arrow. In a row it runs left to right, so the cards shift left and right.' } },
       { k: 'ai', text: {
-        uz: "align-items esa kartochkalarni ko'ndalang o'q bo'ylab suradi. Qatorda bu o'q tepadan pastga ketadi, shuning uchun kartochkalar tepaga, o'rtaga yoki pastga ko'chadi.",
-        ru: 'А align-items двигает их по поперечной оси. В ряду она идёт сверху вниз, поэтому карточки смещаются вверх, в середину или вниз.',
-        en: 'And align-items moves them along the cross axis. In a row it runs top to bottom, so the cards shift up, to the middle or down.' } },
+        uz: "align-items esa ko'ndalang o'q bo'ylab, binafsha strelka bo'ylab suradi. Qatorda bu o'q tepadan pastga ketadi, shuning uchun kartochkalar tepaga, o'rtaga yoki pastga ko'chadi.",
+        ru: 'А align-items двигает их по поперечной оси, вдоль фиолетовой стрелки. В ряду она идёт сверху вниз, поэтому карточки смещаются вверх, в середину или вниз.',
+        en: 'And align-items moves them along the cross axis, along the purple arrow. In a row it runs top to bottom, so the cards shift up, to the middle or down.' } },
       { k: null, text: {
         uz: "Lekin javonga yana uchta kartochka qo'shsam-chi? Oltita kartochka bir qatorga qanday sig'arkin, sizningcha? Bir-biriga yopishib qolmaydimi?",
         ru: 'А что, если я добавлю на полку ещё три карточки? Как думаешь, как шесть карточек поместятся в один ряд? Не слипнутся ли?',
@@ -89,9 +100,9 @@ export default {
         ru: 'Смотри, этот ряд совсем тесный! Карточки прижались друг к другу, будто просят: «Дайте нам место!» Как думаешь, что им нужно?',
         en: 'Look, this row is really crowded! The cards are pressed against each other, as if asking: “Give us some room!” What do you think they need?' } },
       { k: null, text: {
-        uz: "justify-content bilan align-items kartochkalarni javonda surib qo'yadi, lekin oralariga bo'sh joy qo'ya olmaydi. Buning uchun boshqa xususiyat kerak. Uni topsak, qator yengil nafas oladi.",
-        ru: 'justify-content и align-items двигают карточки по полке, но не ставят промежутки между ними. Для этого нужно другое свойство. Найдём его, и ряду сразу станет легче дышать.',
-        en: 'justify-content and align-items move the cards around the shelf, but they don’t put gaps between them. That takes a different property. Once we find it, the row can breathe easier.' } }
+        uz: "Ha, ularga joy kerak! O'tgan darsda o'rgangan justify-content bilan align-items kartochkalarni javonda suradi, lekin orasiga o'zimiz aytgan masofani qo'ya olmaydi. Buning uchun boshqa xususiyat kerak: topsak, qator yengil nafas oladi.",
+        ru: 'Да, им нужно место! justify-content и align-items, которые мы учили в прошлый раз, двигают карточки по полке, но не могут поставить между ними промежуток, какой мы сами захотим. Для этого нужно другое свойство. Найдём его, и ряду сразу станет легче дышать.',
+        en: 'Yes, they need room! The justify-content and align-items we learned last time move the cards around the shelf, but they can’t put a gap of our own choosing between them. That takes a different property. Once we find it, the row can breathe easier.' } }
     ]
   },
   e1Edits: commonEdits.concat([

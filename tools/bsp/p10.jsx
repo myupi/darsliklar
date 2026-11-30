@@ -236,12 +236,12 @@ const C = {
     ask: L3("Saytdan oyna oling va moslang", 'Возьми окно с сайта и подгони', 'Take a dialog from the site and adapt it'),
     ok: L3("Qoyil! Saytdagi oyna endi sizning matningiz bilan ochiladi!", 'Вот это да! Окно с сайта теперь открывается с твоим текстом!', 'Wow! The site’s dialog now opens with your text!'),
     hints: [
-      L3("Saytdagi Dialog kodi yonida nusxalash belgisi bor. Uni bosing, keyin Qo'yish tugmasini.", 'Рядом с кодом Dialog на сайте есть значок копирования. Нажми его, потом «Вставить».', 'Next to the Dialog code on the site there’s a copy icon. Tap it, then Paste.'),
+      L3("Saytdagi Dialog kodi yonida nusxalash belgisi bor. Uni bosing, keyin «Qo'yish»ni bosing.", 'Рядом с кодом Dialog на сайте есть значок копирования. Нажми его, потом «Вставить».', 'Next to the Dialog code on the site there’s a copy icon. Tap it, then Paste.'),
       L3("Qo'yilgan kodda dialog-title ichida Dialog title, dialog-body ichida inglizcha matn bor. Ikkalasini o'zingizniki bilan almashtiring.", 'Во вставленном коде в dialog-title стоит Dialog title, а в dialog-body — английский текст. Замени оба на свои.', 'In the pasted code, dialog-title says Dialog title and dialog-body has English text. Replace both with your own.'),
       L3("Namuna kod ostida. Xuddi shunday o'z matningizni yozing va Tekshirishni bosing.", 'Образец под кодом. Так же напиши свой текст и нажми «Проверить».', 'The example is under the code. Write your own text the same way and tap Check.')
     ],
     noDlg: L3("Sahifada oyna hali yo'q. Saytdan Dialog namunasini nusxalang va qo'ying.", 'На странице пока нет окна. Скопируй пример Dialog с сайта и вставь.', 'There’s no dialog on the page yet. Copy the Dialog example from the site and paste it.'),
-    tgt: L3("Tugma oynani topmayapti. data-bs-target da panjara va oyna id si turishi kerak.", 'Кнопка не находит окно. В data-bs-target должны стоять решётка и id окна.', 'The button can’t find the dialog. data-bs-target needs a hash and the dialog’s id.'),
+    tgt: L3("Tugma oynani topmayapti. data-bs-target ichida panjara va oynaning id atributidagi nom turishi kerak.", 'Кнопка не находит окно. В data-bs-target должны стоять решётка и id окна.', 'The button can’t find the dialog. data-bs-target needs a hash and the dialog’s id.'),
     sample: L3("Oynada hali saytdagi inglizcha matn turibdi. Sarlavha va matnni o'zingizniki bilan almashtiring.", 'В окне ещё английский текст с сайта. Замени заголовок и текст на свои.', 'The dialog still has the site’s English text. Replace the heading and text with your own.'),
     noText: L3("Oynaning sarlavhasi yoki matni bo'sh. Ikkalasini yozing.", 'У окна пустой заголовок или текст. Напиши оба.', 'The dialog’s heading or text is empty. Write both.'),
     drill: L3("endi saytdan menyu oling va bo'limlarni yozing", 'теперь возьми с сайта меню и напиши разделы', 'now take a menu from the site and write the sections'),
@@ -249,20 +249,20 @@ const C = {
   },
   t4: {
     eyebrow: L3("Tuzatish", 'Починка', 'Fix'),
-    say: L3("To'rtinchi sahifani eski darslikdan ko'chiribman: menyu ham, oyna ham ochilmaydi. Kodda ikkita xato bor: bittasi beshinchi versiyaning nomi, ikkinchisi tushib qolgan belgi. Topib, tuzating.",
+    say: L3("To'rtinchi sahifani eski darslikdan ko'chiribman: menyu ham, oyna ham ochilmaydi. Kodda ikkita xato bor: bittasi eski misollardagi nom, ikkinchisi tushib qolgan belgi. Topib, tuzating.",
       'Четвёртую страницу я списал из старого учебника: не открывается ни меню, ни окно. В коде две ошибки: одна — имя пятой версии, другая — пропущенный знак. Найди и почини.',
       'I copied the fourth page from an old tutorial: neither the menu nor the dialog opens. There are two mistakes in the code: one is a version 5 name, the other is a missing symbol. Find and fix them.'),
     ask: L3("Menyu va oyna ochilsin", 'Пусть открываются меню и окно', 'Make the menu and dialog open'),
     ok: L3("Zo'r ish! Menyu ham, oyna ham ochilyapti!", 'Отличная работа! Открываются и меню, и окно!', 'Nice work! Both the menu and the dialog open!'),
     hints: [
       L3("Ikkala tugmaga qarang: data-bs-toggle va data-bs-target qiymatlariga.", 'Посмотри на обе кнопки: на значения data-bs-toggle и data-bs-target.', 'Look at both buttons: at the data-bs-toggle and data-bs-target values.'),
-      L3("dropdown eski nom, oltinchi versiyada menu. Oyna tugmasida esa id oldiga panjara qo'ying.", 'dropdown — старое имя, в шестой версии — menu. А кнопке окна поставь решётку перед id.', 'dropdown is an old name; in version 6 it’s menu. And put a hash before the id on the dialog button.'),
+      L3("dropdown eski misollarda uchraydi, oltinchi versiyada uning o'rniga menu yoziladi. Oyna tugmasida esa id oldiga panjara qo'ying.", 'dropdown — старое имя, в шестой версии — menu. А кнопке окна поставь решётку перед id.', 'dropdown is an old name; in version 6 it’s menu. And put a hash before the id on the dialog button.'),
       L3("Namuna kod ostida. Xuddi shunday ikkala xatoni tuzating va Tekshirishni bosing.", 'Образец под кодом. Так же исправь обе ошибки и нажми «Проверить».', 'The example is under the code. Fix both mistakes the same way and tap Check.')
     ],
-    menu: L3("Menyu hali ochilmaydi. Bootstrap 6 da menyu tugmasiga data-bs-toggle qiymati menu.", 'Меню пока не открывается. В Bootstrap 6 у кнопки меню data-bs-toggle — menu.', 'The menu doesn’t open yet. In Bootstrap 6 the menu button’s data-bs-toggle is menu.'),
-    tgt: L3("Oyna hali ochilmaydi. data-bs-target da panjara va oyna id si turishi kerak.", 'Окно пока не открывается. В data-bs-target должны стоять решётка и id окна.', 'The dialog doesn’t open yet. data-bs-target needs a hash and the dialog’s id.'),
+    menu: L3("Menyu hali ochilmaydi. Oltinchi versiyada menyu tugmasining data-bs-toggle qiymati menu bo'ladi.", 'Меню пока не открывается. В Bootstrap 6 у кнопки меню data-bs-toggle — menu.', 'The menu doesn’t open yet. In Bootstrap 6 the menu button’s data-bs-toggle is menu.'),
+    tgt: L3("Oyna hali ochilmaydi. Tugmaning data-bs-target qiymatiga qarang: id oldida panjara turishi kerak.", 'Окно пока не открывается. В data-bs-target должны стоять решётка и id окна.', 'The dialog doesn’t open yet. data-bs-target needs a hash and the dialog’s id.'),
     drill: L3("endi havolalarning eski so'zini tuzating", 'теперь почини старое слово у пунктов', 'now fix the items’ old word'),
-    drillNo: L3("dropdown-item eski nom. Har bir havolaga menu-item yozing.", 'dropdown-item — старое имя. Напиши каждому пункту menu-item.', 'dropdown-item is an old name. Write menu-item on each item.')
+    drillNo: L3("dropdown-item eski misollarda uchraydi. Har bir havolaga menu-item yozing.", 'dropdown-item — старое имя. Напиши каждому пункту menu-item.', 'dropdown-item is an old name. Write menu-item on each item.')
   },
   t5: {
     eyebrow: L3("Mening sahifam", 'Моя страница', 'My page'),
@@ -273,23 +273,23 @@ const C = {
     ok: L3("Vau, menyu ham, oyna ham sizniki! Endi istalgan saytga ularni qo'sha olasiz!", 'Вау, и меню, и окно твои! Теперь ты добавишь их на любой сайт!', 'Wow, the menu and the dialog are yours! Now you can add them to any site!'),
     hints: [
       L3("Ro'yxatga qarang: to'rtta shart. Oldin menyu tugmasiga data-bs-toggle qiymatini, qutisiga menu so'zini yozing.", 'Посмотри на список: четыре условия. Сначала напиши кнопке меню значение data-bs-toggle, а коробке — слово menu.', 'Look at the list: four conditions. First give the menu button its data-bs-toggle value and the box the word menu.'),
-      L3("Keyin oyna ichidagi bo'sh p tegiga o'z matningizni yozing, tugmaga data-bs-target: panjara va xabar. Oxirida saytdan script qatorini nusxalab, bo'sh qatorga qo'ying.", 'Потом напиши свой текст в пустом теге p в окне, кнопке — data-bs-target: решётка и xabar. В конце скопируй с сайта строку script и вставь в пустую строку.', 'Then write your own text in the empty p tag in the dialog, and give the button data-bs-target: a hash and xabar. Finally, copy the script line from the site and paste it into the empty line.'),
+      L3("Keyin oyna ichidagi bo'sh p tegiga o'z matningizni yozing, tugmaning data-bs-target qiymatiga esa panjara va xabar deb yozing. Oxirida saytdan script qatorini nusxalab, bo'sh qatorga qo'ying.", 'Потом напиши свой текст в пустом теге p в окне, кнопке — data-bs-target: решётка и xabar. В конце скопируй с сайта строку script и вставь в пустую строку.', 'Then write your own text in the empty p tag in the dialog, and give the button data-bs-target: a hash and xabar. Finally, copy the script line from the site and paste it into the empty line.'),
       L3("Namuna kod ostida. Xuddi shunday tartibda o'z sahifangizni yig'ing va Tekshirishni bosing.", 'Образец под кодом. Собери свою страницу в таком же порядке и нажми «Проверить».', 'The example is under the code. Build your page in the same order and tap Check.')
     ],
     toggle: L3("Menyu tugmasiga data-bs-toggle qiymati kerak: menu.", 'Кнопке меню нужно значение data-bs-toggle: menu.', 'The menu button needs a data-bs-toggle value: menu.'),
     menu: L3("Havolalarni o'rab turgan qutiga menu so'zi kerak.", 'Коробке вокруг ссылок нужно слово menu.', 'The box around the links needs the word menu.'),
     text: L3("Oynada matn yo'q. dialog-body ichidagi p tegiga o'z matningizni yozing.", 'В окне нет текста. Напиши свой текст в тег p внутри dialog-body.', 'The dialog has no text. Write your own text in the p tag inside dialog-body.'),
-    tgt: L3("Tugma oynani topmayapti. data-bs-target ga panjara va xabar deb yozing.", 'Кнопка не находит окно. Напиши в data-bs-target решётку и xabar.', 'The button can’t find the dialog. Write a hash and xabar in data-bs-target.')
+    tgt: L3("Tugma oynani topmayapti. data-bs-target ichiga panjara va xabar deb yozing.", 'Кнопка не находит окно. Напиши в data-bs-target решётку и xabar.', 'The button can’t find the dialog. Write a hash and xabar in data-bs-target.')
   },
   fin: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
       { k: null, text: L3("Hamma menyu va oynalar yana ochilyapti! Qarang, bu sizning sahifangiz.", 'Все меню и окна снова открываются! Смотри, это твоя страница.', 'All the menus and dialogs open again! Look, this is your page.') },
-      { k: 'a', text: L3("Menyu tugmasiga data-bs-toggle qiymati menu, yonidagi qutiga menu, havolalarga menu-item.", 'Кнопке меню — data-bs-toggle со значением menu, коробке рядом — menu, ссылкам — menu-item.', 'The menu button gets data-bs-toggle menu, the box next to it gets menu, and the links get menu-item.') },
+      { k: 'a', text: L3("Menyu tugmasining data-bs-toggle qiymati menu bo'ladi, yonidagi qutiga menu, havolalarga esa menu-item yoziladi.", 'Кнопке меню — data-bs-toggle со значением menu, коробке рядом — menu, ссылкам — menu-item.', 'The menu button gets data-bs-toggle menu, the box next to it gets menu, and the links get menu-item.') },
       { k: 'b', text: L3("Oyna, ya'ni dialog tegi degani, sahifaning o'zida yashirin turadi.", 'Окно, то есть тег dialog, спрятано на этой же странице.', 'The dialog, that is, the dialog tag, sits hidden on the same page.') },
-      { k: 'c', text: L3("Oynani tugma ochadi: data-bs-toggle qiymati dialog, data-bs-target da esa panjara va oyna id si.", 'Окно открывает кнопка: data-bs-toggle со значением dialog, а в data-bs-target — решётка и id окна.', 'A button opens the dialog: data-bs-toggle dialog, and data-bs-target holds a hash and the dialog’s id.') },
-      { k: 'd', text: L3("Ularni script qatori ishlatadi. dropdown va modal esa eski nomlar.", 'Оживляет их строка script. А dropdown и modal — старые имена.', 'The script line brings them to life. And dropdown and modal are old names.') },
-      { k: null, text: L3("Tabriklayman! Keyingi darsda yakuniy loyiha: butun Bootstrapni bitta saytda takrorlaymiz. Ko'rishguncha!", 'Поздравляю! На следующем уроке финальный проект: повторим весь Bootstrap на одном сайте. До встречи!', 'Congratulations! Next lesson is the final project: we’ll review all of Bootstrap on one site. See you!') }
+      { k: 'c', text: L3("Oynani tugma ochadi: uning data-bs-toggle qiymati dialog bo'ladi, data-bs-target ichida esa panjara va oynaning id atributidagi nom turadi.", 'Окно открывает кнопка: data-bs-toggle со значением dialog, а в data-bs-target — решётка и id окна.', 'A button opens the dialog: data-bs-toggle dialog, and data-bs-target holds a hash and the dialog’s id.') },
+      { k: 'd', text: L3("Ularni script qatori ishlatadi. dropdown va modal esa eski misollarda uchraydi.", 'Оживляет их строка script. А dropdown и modal — старые имена.', 'The script line brings them to life. And dropdown and modal are old names.') },
+      { k: null, text: L3("Tabriklayman! Keyingi darsda yakuniy loyiha bo'ladi: Bootstrap darslarida o'rganganlarimizni bitta saytda takrorlaymiz. Ko'rishguncha!", 'Поздравляю! На следующем уроке финальный проект: повторим весь Bootstrap на одном сайте. До встречи!', 'Congratulations! Next lesson is the final project: we’ll review all of Bootstrap on one site. See you!') }
     ],
     roles: {
       a: L3("menu · menu-item", 'menu · menu-item', 'menu · menu-item'),

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>News</title>
+    <style>
+      .page { display: flex; }
+      .main { width: 70%; }
+      .side { width: 30%; padding: 12px; background-color: #FFF8E1; }
+      h1 { font-size: 36px; }
+      
+      @media (max-width: 600px) {
+        .side { display: none; }
+        .main { width: 100%; }
+        h1 { font-size: 24px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="main">
+        <h1>A new library opened at our school</h1>
+        <p>The library has over 3 thousand books and 20 computers. Free for all students.</p>
+      </div>
+      <div class="side">
+        <h3>Weather</h3>
+        <p>Today +12°, sunny.</p>
+      </div>
+    </div>
+  </body>
+</html>

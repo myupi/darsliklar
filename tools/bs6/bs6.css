@@ -21,3 +21,9 @@
   .r28 .b1-sheet .kz-scene.l6-t3 .b6-widths .b2-chip { min-height: 28px; padding-top: 2px; padding-bottom: 2px; }
   .r28 .kz-sheet.b1-sheet .kz-scene.b1-tri.l6-t3:not(.is-done) > .kz-col > .kz-br.b1-docs.is-short { --brh: 11dvh; }
 }
+/* 30.11.2026, прогон 360×640: при задании в две строки (ru, uz) окно сайта сжималось до адресной строки и уходило под
+   задание. На маленьком телефоне окна сайта здесь нет (ответ виден по двум соседним строкам кода), окно страницы выше. */
+@media (max-width: 759px) and (max-height: 660px) {
+  .r28 .kz-sheet.b1-sheet .kz-scene.b1-tri.l6-t3:not(.is-done) > .kz-col > .kz-br.b1-docs { display: none; }
+  .r28 .kz-sheet.b1-sheet .kz-scene.b1-tri.l6-t3:not(.is-done) > .b1-tri-page > .kz-br { --brh: 15dvh; }
+}

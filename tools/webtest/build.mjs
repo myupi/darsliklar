@@ -19,9 +19,9 @@ const want = process.argv[3] || 'all';
 for (const course of ['html', 'css', 'bootstrap'].filter((c) => wantCourse === 'all' || wantCourse === c)) {
   const dir = join(here, course);
   if (!existsSync(dir)) continue;
-  // HTML (27.11.2026): уроки разделены на части — тесты по частям, вопросы части — tools/webtest/html/pNN.jsx
-  // (NN = сквозной номер урока 01…16: нечётный — часть 1, чётный — часть 2 урока ceil(NN/2)); файлы lessons/html/<n>q<K>t<J>-<slug>.jsx.
-  const byPart = course === 'html';
+  // HTML (27.11.2026) и CSS (29.11.2026): уроки разделены на части — тесты по частям, вопросы части — tools/webtest/<курс>/pNN.jsx
+  // (NN = сквозной номер части 01…16 у HTML и 01…32 у CSS: нечётный — часть 1, чётный — часть 2 урока ceil(NN/2)); файлы lessons/<курс>/<n>q<K>t<J>-<slug>.jsx.
+  const byPart = course === 'html' || course === 'css' || course === 'bootstrap';
   const files = readdirSync(dir).filter((f) => (byPart ? /^p\d\d\.jsx$/ : /^l\d\d\.jsx$/).test(f)).filter((f) => want === 'all' || f === (byPart ? 'p' : 'l') + want.padStart(2, '0') + '.jsx');
   for (const f of files) {
     const seqNo = +f.slice(1, 3);

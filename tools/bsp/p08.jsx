@@ -189,7 +189,7 @@ const C = {
     no: L3("Izoh maydoni hali oddiy. textarea tegiga form-control bering.", 'Поле комментария ещё обычное. Дай textarea слово form-control.', 'The comment field is still plain. Give the textarea form-control.'),
     label: L3("form-label yozuv uchun. Maydonning o'zi form-control bilan bo'yaladi.", 'form-label — для подписи. Само поле оформляет form-control.', 'form-label is for labels. The field itself uses form-control.'),
     drill: L3("endi guruh ro'yxatini ham chiroyli qiling", 'теперь сделай красивым и список групп', 'now make the group list nice too'),
-    drillNo: L3("Bootstrap 6 da select ham form-control bilan yoziladi.", 'В Bootstrap 6 и select оформляют словом form-control.', 'In Bootstrap 6 a select also uses form-control.')
+    drillNo: L3("Oltinchi versiyada select ham form-control bilan yoziladi.", 'В Bootstrap 6 и select оформляют словом form-control.', 'In Bootstrap 6 a select also uses form-control.')
   },
   t3: {
     eyebrow: L3("Yangiliklar", 'Новости', 'News'),
@@ -204,7 +204,7 @@ const C = {
       L3("Namuna kod ostida. Xuddi shunday tuzilish va o'z yozuvingiz bilan yozing va Tekshirishni bosing.", 'Образец под кодом. Сделай так же, со своей подписью, и нажми «Проверить».', 'The example is under the code. Do it the same way with your own label and tap Check.')
     ],
     noSw: L3("Sahifada yoqib-o'chirgich hali yo'q. Saytdan Switch namunasini nusxalang va qo'ying.", 'На странице пока нет переключателя. Скопируй пример Switch с сайта и вставь.', 'There’s no switch on the page yet. Copy the Switch example from the site and paste it.'),
-    check: L3("Bu galochka. Bu sahifaga yoqib-o'chirgich kerak: Switch namunasini oling.", 'Это галочка. А здесь нужен переключатель: возьми пример Switch.', 'That’s a checkbox. This page needs a switch: take the Switch example.'),
+    check: L3("Bu galochka-ku! Bu sahifaga esa yoqib-o'chirgich kerak: saytdan Switch namunasini oling.", 'Это галочка. А здесь нужен переключатель: возьми пример Switch.', 'That’s a checkbox. This page needs a switch: take the Switch example.'),
     field: L3("Yoqib-o'chirgich yozuvdan alohida turibdi. Saytdagidek form-field ichida qoldiring.", 'Переключатель стоит отдельно от подписи. Оставь его внутри form-field, как на сайте.', 'The switch stands apart from its label. Keep it inside form-field, as on the site.'),
     sample: L3("Yozuv hali saytdagidek inglizcha. Yangiliklarni olish deb yozing.", 'Подпись ещё английская, как на сайте. Напиши «Получать новости».', 'The label is still the site’s English text. Write “Get the news”.'),
     noText: L3("Yoqib-o'chirgichning yozuvi yo'q. label ichiga yozing.", 'У переключателя нет подписи. Напиши её внутри label.', 'The switch has no label. Write it inside label.'),
@@ -217,16 +217,16 @@ const C = {
       'Четвёртая страница: выбор группы. Её я списал из старого учебника: и список, и галочка стали обычными. В коде три имени пятой версии. Замени их на слова шестой версии.',
       'The fourth page is choosing a group. I copied it from an old tutorial: both the list and the checkbox turned plain. The code has three version 5 names. Replace them with version six words.'),
     ask: L3("Ro'yxat va galochka chiroyli bo'lsin", 'Сделай список и галочку красивыми', 'Make the list and the checkbox nice'),
-    ok: L3("Zo'r ish! Uchta eski nom ketdi, forma yana chiroyli!", 'Отличная работа! Три старых имени ушли, анкета снова красивая!', 'Nice work! Three old names gone, and the form looks great again!'),
+    ok: L3("Zo'r ish! Eski misollardagi uchta nom ketdi, forma yana chiroyli!", 'Отличная работа! Три старых имени ушли, анкета снова красивая!', 'Nice work! Three old names gone, and the form looks great again!'),
     hints: [
       L3("Uchta so'zga qarang: form-select, form-check va form-check-input. Ularning hammasi eski.", 'Посмотри на три слова: form-select, form-check и form-check-input. Все они старые.', 'Look at three words: form-select, form-check and form-check-input. They’re all old.'),
-      L3("select ham form-control oladi. Galochka o'ramiga form-field, galochkaning o'ziga esa check.", 'select тоже получает form-control. Обёртке галочки — form-field, а самой галочке — check.', 'A select gets form-control too. The checkbox wrapper gets form-field, and the checkbox itself gets check.'),
+      L3("select ham form-control oladi. Galochka o'ramiga form-field, galochkaning o'ziga esa check yoziladi.", 'select тоже получает form-control. Обёртке галочки — form-field, а самой галочке — check.', 'A select gets form-control too. The checkbox wrapper gets form-field, and the checkbox itself gets check.'),
       L3("Namuna kod ostida. Xuddi shunday uchala so'zni almashtiring va Tekshirishni bosing.", 'Образец под кодом. Так же замени все три слова и нажми «Проверить».', 'The example is under the code. Replace all three words the same way and tap Check.')
     ],
     sel: L3("Ro'yxat hali oddiy. select tegiga form-control bering.", 'Список ещё обычный. Дай select слово form-control.', 'The list is still plain. Give the select form-control.'),
-    chk: L3("Galochka hali oddiy. O'ramiga form-field, galochkaga check bering.", 'Галочка ещё обычная. Дай обёртке form-field, а галочке — check.', 'The checkbox is still plain. Give the wrapper form-field and the checkbox check.'),
+    chk: L3("Galochkaga ham qarang-chi: o'ramiga form-field, galochkaning o'ziga check bering.", 'Галочка ещё обычная. Дай обёртке form-field, а галочке — check.', 'The checkbox is still plain. Give the wrapper form-field and the checkbox check.'),
     drill: L3("endi bu dumaloq tanlovni ham tuzating", 'теперь почини и этот круглый выбор', 'now fix this round choice too'),
-    drillNo: L3("form-check-input eski nom. Dumaloq tanlov uchun radio yozing.", 'form-check-input — старое имя. Для круглого выбора напиши radio.', 'form-check-input is an old name. For a round choice, write radio.')
+    drillNo: L3("form-check-input eski misollardagi nom. Dumaloq tanlov uchun radio yozing.", 'form-check-input — старое имя. Для круглого выбора напиши radio.', 'form-check-input is an old name. For a round choice, write radio.')
   },
   t5: {
     eyebrow: L3("Mening formam", 'Моя анкета', 'My form'),
@@ -237,7 +237,7 @@ const C = {
     ok: L3("Vau, haqiqiy yozilish formasi! Endi har qanday formani Bootstrap bilan yasay olasiz!", 'Вау, настоящая анкета! Теперь любую форму ты соберёшь на Bootstrap!', 'Wow, a real sign-up form! Now you can build any form with Bootstrap!'),
     hints: [
       L3("Ro'yxatga qarang: to'rtta shart. Oldin label tegiga form-label, input tegiga form-control bering.", 'Посмотри на список: четыре условия. Сначала дай label слово form-label, а input — form-control.', 'Look at the list: four conditions. First give label form-label and input form-control.'),
-      L3("Keyin saytdan Checkbox yoki Switch namunasini nusxalab, bo'sh qatorga qo'ying va yozuvini almashtiring. Tugmaga btn-solid va rang so'zi.", 'Потом скопируй с сайта пример Checkbox или Switch, вставь в пустую строку и замени подпись. Кнопке — btn-solid и слово цвета.', 'Then copy a Checkbox or Switch example from the site, paste it into the empty line and change its label. The button gets btn-solid and a color word.'),
+      L3("Keyin saytdan Checkbox yoki Switch namunasini nusxalab, bo'sh qatorga qo'ying va yozuvini almashtiring. Tugmaga esa btn-solid va rang so'zini bering.", 'Потом скопируй с сайта пример Checkbox или Switch, вставь в пустую строку и замени подпись. Кнопке — btn-solid и слово цвета.', 'Then copy a Checkbox or Switch example from the site, paste it into the empty line and change its label. The button gets btn-solid and a color word.'),
       L3("Namuna kod ostida. Xuddi shunday tartibda o'z formangizni yozing va Tekshirishni bosing.", 'Образец под кодом. Собери свою анкету в таком же порядке и нажми «Проверить».', 'The example is under the code. Build your form in the same order and tap Check.')
     ],
     label: L3("Yozuvga form-label so'zi kerak.", 'Подписи нужно слово form-label.', 'The label needs the word form-label.'),
@@ -249,7 +249,7 @@ const C = {
   fin: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Hamma formalar yana chiroyli! Qarang, bu sizning formangiz.", 'Все анкеты снова красивые! Смотри, это твоя анкета.', 'All the forms look great again! Look, this is your form.') },
+      { k: null, text: L3("Hamma formalar yana chiroyli bo'ldi! Qarang, bu sizning formangiz.", 'Все анкеты снова красивые! Смотри, это твоя анкета.', 'All the forms look great again! Look, this is your form.') },
       { k: 'a', text: L3("Barcha maydonlarga bitta so'z: form-control, hatto select tegiga ham.", 'Одно слово для всех полей: form-control, даже для select.', 'One word for all fields: form-control, even for a select.') },
       { k: 'b', text: L3("Yozuvga esa form-label beriladi.", 'А подписи дают form-label.', 'And labels get form-label.') },
       { k: 'c', text: L3("Galochka check, dumaloq tanlov radio, yoqib-o'chirgich switch, ularni form-field o'raydi.", 'Галочка — check, круглый выбор — radio, переключатель — switch, а обнимает их form-field.', 'A checkbox is check, a round choice is radio, a switch is switch, and form-field wraps them.') },

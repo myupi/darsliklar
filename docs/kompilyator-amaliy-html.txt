@@ -1,7 +1,7 @@
 Курс: Dasturlash kursi
 Модуль: HTML
 Задания для компилятора (ученик пишет код сам, с пустого редактора). Составлено 14.11.2026: свои задания,
-по одному на каждый урок 1–9 нашего курса HTML; файл заказчика HTML_practice_prompts.txt — только образец
+по одному на каждый урок 1–9 нашего курса HTML; с 30.11.2026 — по одному на каждую из 17 тем (уроки 1–8 разделены на две части, урок 9 → тема 17), в каждом только пройденное к этой теме; файл заказчика HTML_practice_prompts.txt — только образец
 формата («НАЗВАНИЕ УРОКА · ЗАДАНИЕ · ПРОМПТ ДЛЯ ПРОВЕРКИ»).
 Облик — как прежние слайды «Amaliy vazifa» (заказчик, 14.11.2026): одна строка темы и 3–4 условия
 с тегами; справа — как должна выглядеть страница. Промпт — короткие строки «Use …» по условиям, без количества тегов
@@ -9,9 +9,28 @@
 
 ======================================================================
 
-1. НАЗВАНИЕ УРОКА: Amaliy ish. HTML hujjatining tuzilishi
-НАЗВАНИЕ (RU): Практика. Структура HTML-документа
-НАЗВАНИЕ (EN): Practice. HTML document structure
+1. НАЗВАНИЕ УРОКА: Amaliy ish. Teg, head va title
+НАЗВАНИЕ (RU): Практика. Теги, head и title
+НАЗВАНИЕ (EN): Practice. Tags, head and title
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Brauzer varag'ida o'yindagi nikingiz chiqsin.
+- <!DOCTYPE html> va <html> teglarini yozing
+- <html> ichida <head> tegini yozing
+- <head> ichidagi <title> tegiga nikingizni yozing
+(RU: Пусть на вкладке браузера появится твой игровой ник: напиши <!DOCTYPE html> и тег <html>; внутри <html> — тег <head>;
+в <title> внутри <head> — твой ник.)
+(EN: Make your gaming nickname appear on the browser tab: write <!DOCTYPE html> and the <html> tag; inside <html>, the <head> tag; in <title> inside <head>, your nickname.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use <!DOCTYPE html> at the start of the code.
+Use <html> and <head>.
+Use <title> inside <head>, with some text.
+Text content does not matter; <body> is not required.
+
+======================================================================
+
+2. НАЗВАНИЕ УРОКА: Amaliy ish. Sahifa tanasi: body
+НАЗВАНИЕ (RU): Практика. Тело страницы: body
+НАЗВАНИЕ (EN): Practice. The page body
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 O'yin profilingiz sahifasini yarating.
 - <!DOCTYPE html>, <html>, <head>, <body> teglarini yozing
@@ -29,47 +48,84 @@ Text content does not matter.
 
 ======================================================================
 
-2. НАЗВАНИЕ УРОКА: Amaliy ish. Sarlavhalar va matn
-НАЗВАНИЕ (RU): Практика. Заголовки и текст
-НАЗВАНИЕ (EN): Practice. Headings and text
+3. НАЗВАНИЕ УРОКА: Amaliy ish. Sarlavhalar va abzaslar
+НАЗВАНИЕ (RU): Практика. Заголовки и абзацы
+НАЗВАНИЕ (EN): Practice. Headings and paragraphs
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 Bugungi film afishasini yarating.
-- <h1> va <h2> sarlavha teglarini ishlating
-- Matnni <p> tegiga yozing
-- <b> va <i> formatlash teglarini ishlating
-(RU: Сделай афишу сегодняшнего фильма: используй заголовки <h1> и <h2>; текст напиши в <p>; используй теги форматирования <b> и <i>.)
-(EN: Make a poster for today's movie: use the headings <h1> and <h2>; write the text in <p>; use the formatting tags <b> and <i>.)
+- Film nomini <h1> tegiga yozing
+- Bo'limlar nomini <h2> tegiga yozing
+- Har bir bo'lim matnini <p> tegiga yozing
+(RU: Сделай афишу сегодняшнего фильма: название фильма — в <h1>; названия разделов — в <h2>; текст каждого раздела — в <p>.)
+(EN: Make a poster for today's movie: the movie title goes in <h1>; the section names go in <h2>; the text of each section goes in <p>.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
 Use <h1>.
 Use <h2>.
+Use <p> with some text.
+Text content and the number of tags do not matter.
+
+======================================================================
+
+4. НАЗВАНИЕ УРОКА: Amaliy ish. Qalin va qiya matn
+НАЗВАНИЕ (RU): Практика. Жирный и наклонный текст
+НАЗВАНИЕ (EN): Practice. Bold and italic text
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Maktab sport yangiligini yozing.
+- Yangilik nomini <h1> tegiga yozing
+- Matnni <p> tegiga yozing
+- Eng muhim so'zni <b> bilan qalin qiling
+- Kimningdir gapini <i> bilan qiya qiling
+(RU: Напиши школьную спортивную новость: заголовок новости — в <h1>; текст — в <p>; самое важное слово выдели жирным через <b>;
+чьи-то слова — наклонным через <i>.)
+(EN: Write a school sports news story: the headline goes in <h1>; the text goes in <p>; make the most important word bold with <b>; make someone's words italic with <i>.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use <h1>.
 Use <p>.
 Use <b> and <i> inside the text.
 Text content and the number of tags do not matter.
 
 ======================================================================
 
-3. НАЗВАНИЕ УРОКА: Amaliy ish. Ro'yxatlar
-НАЗВАНИЕ (RU): Практика. Списки
-НАЗВАНИЕ (EN): Practice. Lists
+5. НАЗВАНИЕ УРОКА: Amaliy ish. Ro'yxatlar: ul, ol va li
+НАЗВАНИЕ (RU): Практика. Списки: ul, ol и li
+НАЗВАНИЕ (EN): Practice. Lists: ul, ol and li
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Do'stingizga sendvich retseptini yozing.
-- <h1> dan <h6> gacha birortasini ishlating
-- Mahsulotlar uchun <ul>, qadamlar uchun <ol>
-- <li> ro'yxat tegi ichida bo'lsin
-(RU: Напиши другу рецепт сэндвича: используй один из заголовков <h1>–<h6>; продукты — в <ul>, шаги — в <ol>;
-<li> — внутри тега списка.)
-(EN: Write a sandwich recipe for a friend: use one of the headings <h1>–<h6>; put the ingredients in <ul> and the steps in <ol>; <li> goes inside the list tag.)
+Sevimli o'yinlaringiz reytingini yarating.
+- Sarlavhani <h1> tegiga yozing
+- Top-3 o'yinni <ol> ichidagi <li> teglariga yozing
+- O'ynash uchun kerakli narsalarni <ul> ro'yxatiga yozing
+(RU: Сделай рейтинг любимых игр: заголовок — в <h1>; топ-3 игры — в <li> внутри <ol>; что нужно для игры — в список <ul>.)
+(EN: Make a ranking of your favourite games: the heading goes in <h1>; your top 3 games go in <li> inside <ol>; what you need to play goes in a <ul> list.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
-Use one of the heading tags <h1> to <h6>.
-Use <ul> and <ol>.
+Use <h1>.
+Use <ol> and <ul>.
 Use <li> inside the lists; every <li> must be inside <ul> or <ol>.
 Text content and the number of tags do not matter.
 
 ======================================================================
 
-4. НАЗВАНИЕ УРОКА: Amaliy ish. Havolalar va atributlar
-НАЗВАНИЕ (RU): Практика. Ссылки и атрибуты
-НАЗВАНИЕ (EN): Practice. Links and attributes
+6. НАЗВАНИЕ УРОКА: Amaliy ish. ul yoki ol: o'z ro'yxatingiz
+НАЗВАНИЕ (RU): Практика. ul или ol: свой список
+НАЗВАНИЕ (EN): Practice. ul or ol: your own list
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Do'stingizga sendvich retseptini yozing.
+- Sarlavhani <h1> yoki <h2> tegiga yozing
+- Mahsulotlar tartibi muhim emas: ular uchun mos ro'yxatni tanlang
+- Qadamlar tartibi muhim: ular uchun mos ro'yxatni tanlang
+(RU: Напиши другу рецепт сэндвича: заголовок — в <h1> или <h2>; порядок продуктов не важен — выбери для них подходящий список;
+порядок шагов важен — выбери для них подходящий список.)
+(EN: Write a sandwich recipe for a friend: the heading goes in <h1> or <h2>; the order of the ingredients doesn't matter, so choose the right list for them; the order of the steps matters, so choose the right list for them.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use a heading tag (<h1> to <h6>).
+Use <ul> for the ingredients and <ol> for the steps.
+Use <li> inside the lists; every <li> must be inside <ul> or <ol>.
+Text content and the number of tags do not matter.
+
+======================================================================
+
+7. НАЗВАНИЕ УРОКА: Amaliy ish. Havolalar: a va href
+НАЗВАНИЕ (RU): Практика. Ссылки: a и href
+НАЗВАНИЕ (EN): Practice. Links: a and href
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 «Sirli qasr» o'yinini yarating.
 - Sarlavha (<h1> - <h6>) teglaridan ishlating
@@ -87,9 +143,29 @@ The addresses, texts and the number of tags do not matter; the pages do not have
 
 ======================================================================
 
-5. НАЗВАНИЕ УРОКА: Amaliy ish. Rasmlar
-НАЗВАНИЕ (RU): Практика. Изображения
-НАЗВАНИЕ (EN): Practice. Images
+8. НАЗВАНИЕ УРОКА: Amaliy ish. Boshqa saytlarga havolalar
+НАЗВАНИЕ (RU): Практика. Ссылки на другие сайты
+НАЗВАНИЕ (EN): Practice. Links to other websites
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Foydali saytlaringiz sahifasini yarating.
+- <ul> ro'yxatiga uchta sayt havolasini <a> bilan qo'ying
+- href="" ga to'liq manzil yozing: https:// bilan
+- Bitta havolani <p> matni ichiga qo'ying
+(RU: Сделай страницу своих полезных сайтов: в список <ul> поставь ссылки <a> на три сайта; в href="" — полный адрес, с https://;
+одну ссылку поставь внутрь текста <p>.)
+(EN: Make a page of your useful websites: put links <a> to three websites in a <ul> list; in href="", write the full address, with https://; put one link inside the text of a <p>.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use <ul> with <li>.
+Use <a> tags whose href is a full address starting with https://.
+Use at least one <a> inside a <p>.
+Every <a> must have text between <a> and </a>.
+The addresses, texts and the number of tags do not matter.
+
+======================================================================
+
+9. НАЗВАНИЕ УРОКА: Amaliy ish. Rasmlar: img, src va alt
+НАЗВАНИЕ (RU): Практика. Картинки: img, src и alt
+НАЗВАНИЕ (EN): Practice. Images: img, src and alt
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 «Kosmos zali» sahifasini yarating.
 - <img> tegini ikki marta ishlating
@@ -109,9 +185,51 @@ Text content and the number of tags do not matter.
 
 ======================================================================
 
-6. НАЗВАНИЕ УРОКА: Amaliy ish. Formalar, 1-qism: ma'lumot kiritish
-НАЗВАНИЕ (RU): Практика. Формы, часть 1: ввод данных
-НАЗВАНИЕ (EN): Practice. Forms, part 1: entering data
+10. НАЗВАНИЕ УРОКА: Amaliy ish. Internetdagi rasmlar
+НАЗВАНИЕ (RU): Практика. Картинки из интернета
+НАЗВАНИЕ (EN): Practice. Pictures from the web
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Hayvonot bog'i sahifasini yarating.
+- <img> tegini ikki marta ishlating
+- src="" ga internetdagi rasm manzilini yozing: https:// bilan
+- alt="" ga rasmda nima borligini yozing
+- Har bir rasm ostiga <p> yozing
+(RU: Сделай страницу зоопарка: используй <img> два раза; в src="" — адрес картинки из интернета, с https://; в alt="" — что на картинке;
+под каждой картинкой — <p>.)
+(EN: Make a zoo page: use <img> twice; in src="", write the address of a picture from the web, with https://; in alt="", write what is in the picture; under each picture — a <p>.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use the <img> tag.
+Every <img> must have a src that is a full address starting with https://.
+Every <img> must have a filled alt attribute.
+Use <p>.
+<img> has no closing tag; the images do not have to load.
+Text content and the number of tags do not matter.
+
+======================================================================
+
+11. НАЗВАНИЕ УРОКА: Amaliy ish. Kiritish maydonlari: input va type
+НАЗВАНИЕ (RU): Практика. Поля ввода: input и type
+НАЗВАНИЕ (EN): Practice. Input fields: input and type
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+O'yinda yangi hisob ochish sahifasini yarating.
+- Har bir maydon oldidan <p> tegiga nima yozish kerakligini yozing
+- Ism uchun <input type="text">
+- Yosh uchun <input type="number">
+- Parol uchun <input type="password">
+(RU: Сделай страницу регистрации в игре: перед каждым полем в <p> напиши, что в него вводить; для имени — <input type="text">;
+для возраста — <input type="number">; для пароля — <input type="password">.)
+(EN: Make a sign-up page for a game: before each field, write in a <p> what goes in it; for the name — <input type="text">; for the age — <input type="number">; for the password — <input type="password">.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use <input> with type text, number and password.
+Use <p> with some text.
+<input> has no closing tag.
+Text content and the number of tags do not matter.
+
+======================================================================
+
+12. НАЗВАНИЕ УРОКА: Amaliy ish. Ishora va yozuv: placeholder va label
+НАЗВАНИЕ (RU): Практика. Подсказки и подписи: placeholder и label
+НАЗВАНИЕ (EN): Practice. Hints and labels: placeholder and label
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 Marsga uchadigan ekipaj anketasini yarating.
 - <form> ichida <label> va <input> teglarini ishlating
@@ -130,9 +248,30 @@ Text content and the number of tags do not matter.
 
 ======================================================================
 
-7. НАЗВАНИЕ УРОКА: Amaliy ish. Formalar, 2-qism: tanlash va yuborish
-НАЗВАНИЕ (RU): Практика. Формы, часть 2: выбор и отправка
-НАЗВАНИЕ (EN): Practice. Forms, part 2: choosing and sending
+13. НАЗВАНИЕ УРОКА: Amaliy ish. Tanlash ro'yxati va katta maydon
+НАЗВАНИЕ (RU): Практика. Список выбора и большое поле
+НАЗВАНИЕ (EN): Practice. A choice list and a big field
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Kino kechasi uchun ovoz berish formasini yarating.
+- <form> ichida ishlang, har bir maydonga <label> yozing
+- <select> ichida kamida 3 ta <option>: filmlar nomi
+- Fikr yozish uchun <textarea>
+(RU: Сделай форму голосования за фильм на киновечер: работай внутри <form>, у каждого поля — <label>; в <select> не меньше 3 <option> — названия фильмов;
+для своего мнения — <textarea>.)
+(EN: Make a voting form for movie night: work inside <form>, with a <label> for each field; at least 3 <option> in <select> — movie titles; a <textarea> for your opinion.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use <form>.
+Use <select> with <option> tags inside it.
+Use <textarea>.
+Use <label>.
+<select> and <textarea> must be inside <form>.
+Text content and the number of tags do not matter.
+
+======================================================================
+
+14. НАЗВАНИЕ УРОКА: Amaliy ish. Tugma va o'z anketangiz
+НАЗВАНИЕ (RU): Практика. Кнопка и своя анкета
+НАЗВАНИЕ (EN): Practice. A button and your own form
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 Pitsa buyurtmasi formasini yarating.
 - <select> ichida kamida 3 ta <option>
@@ -151,9 +290,29 @@ Text content and the number of tags do not matter.
 
 ======================================================================
 
-8. НАЗВАНИЕ УРОКА: Amaliy ish. Haqiqiy sayt tuzilishi
-НАЗВАНИЕ (RU): Практика. Структура настоящего сайта
-НАЗВАНИЕ (EN): Practice. The structure of a real website
+15. НАЗВАНИЕ УРОКА: Amaliy ish. Sayt qismlari: header, nav, main, footer
+НАЗВАНИЕ (RU): Практика. Части сайта: header, nav, main, footer
+НАЗВАНИЕ (EN): Practice. Parts of a site: header, nav, main, footer
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Futbol klubi saytini yarating.
+- <header> ichida <h1> va <nav>
+- <nav> ichida uchta <a> havola
+- <main> ichida klub haqida <p>
+- Pastda <footer> tegini ishlating
+(RU: Сделай сайт футбольного клуба: в <header> — <h1> и <nav>; в <nav> — три ссылки <a>; в <main> — <p> о клубе; внизу — <footer>.)
+(EN: Make a website for a football club: <h1> and <nav> in <header>; three links <a> in <nav>; a <p> about the club in <main>; a <footer> at the bottom.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use <header>, <nav>, <main> and <footer>.
+Use a heading tag inside <header>.
+Use <a> tags with a filled href inside <nav>.
+Use <p> inside <main>.
+Text content and the number of tags do not matter; the pages do not have to exist.
+
+======================================================================
+
+16. НАЗВАНИЕ УРОКА: Amaliy ish. Sayt bo'limlari: section
+НАЗВАНИЕ (RU): Практика. Разделы сайта: section
+НАЗВАНИЕ (EN): Practice. Site sections: section
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 Kibersport jamoasi saytini yarating.
 - <header> ichida <h1>
@@ -172,7 +331,7 @@ Text content and the number of tags do not matter.
 
 ======================================================================
 
-9. НАЗВАНИЕ УРОКА: Yakuniy HTML loyiha
+17. НАЗВАНИЕ УРОКА: Yakuniy HTML loyiha
 НАЗВАНИЕ (RU): Финальный HTML-проект
 НАЗВАНИЕ (EN): Final HTML project
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:

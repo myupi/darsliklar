@@ -6911,18 +6911,18 @@ const FB = {
   scriptUrl: L3("script qatoridagi manzil saytdagidan farq qiladi. Qatorni saytdan qaytadan nusxalang.", 'Адрес в строке script отличается от сайта. Скопируй строку с сайта заново.', 'The address in the script line differs from the site. Copy the line from the site again.'),
   scriptSri: L3("script qatoridagi integrity saytdagidan farq qiladi. Qatorni saytdan qaytadan nusxalang.", 'integrity в строке script не совпадает с сайтом. Скопируй строку с сайта заново.', 'The integrity in the script line doesn’t match the site. Copy the line from the site again.'),
   clsDot: L3("So'zdan oldin nuqta turibdi: \u2063{w}\u2064. Nuqta CSS faylida turadi, class ichida esa so'z nuqtasiz yoziladi.", 'Перед словом \u2063{w}\u2064 стоит точка. Точка нужна в CSS-файле, а в class слово пишут без точки.', 'There’s a dot before the word \u2063{w}\u2064. Dots belong in a CSS file; inside class the word goes without a dot.'),
-  v5: L3("{w} eski nom, Bootstrapning oldingi versiyalaridan. Oltinchisida u ishlamaydi: so'zni saytdan oling.", '{w} — старое имя из прошлых версий Bootstrap. В шестой оно не работает: возьми слово с сайта.', '{w} is an old name from earlier Bootstrap versions. It doesn’t work in version 6: take the word from the site.'),
+  v5: L3("Bu eski nom, u Bootstrapning oldingi versiyalaridan qolgan: \u2063{w}\u2064. Oltinchisida u ishlamaydi: so'zni saytdan oling.", 'Это старое имя из прошлых версий Bootstrap: \u2063{w}\u2064. В шестой оно не работает: возьми слово с сайта.', 'That’s an old name from earlier Bootstrap versions: \u2063{w}\u2064. It doesn’t work in version 6: take the word from the site.'),
   cssInClass: L3("class ichiga CSS qoidasi yozilgan. Bootstrapda class ichiga qisqa so'z yoziladi, CSS esa Bootstrapning o'zida. So'zni saytdan oling.", 'В class написано CSS-правило. В Bootstrap в class пишут короткое слово, а сам CSS уже внутри Bootstrap. Возьми слово с сайта.', 'A CSS rule is written in class. In Bootstrap, class gets a short word; the CSS is already inside Bootstrap. Take the word from the site.'),
-  cssValue: L3("{w} so'zida CSS qiymati turibdi. Bootstrap so'zi qisqaroq: {n}.", 'В слове {w} стоит значение из CSS. Слово Bootstrap короче: {n}.', 'The word {w} contains a CSS value. The Bootstrap word is shorter: {n}.'),
-  gapNum: L3("Gap dagi son piksel emas: \u2063{w}\u2064. Bu jadvaldagi o'rin, noldan o'n ikkigacha. Saytdagi Gap jadvaliga qarang.", 'Число в gap — не пиксели: \u2063{w}\u2064. Это место в таблице, от нуля до двенадцати. Посмотри таблицу Gap на сайте.', 'The number in gap isn’t pixels: \u2063{w}\u2064. It’s a place in the table, from zero to twelve. Check the Gap table on the site.'),
-  bpColon: L3("Bu yerda ekran o'lchami chiziqcha bilan yozilgan: \u2063{w}\u2064. Bootstrap 6 da u so'z oldidan ikki nuqta bilan yoziladi: \u2063{n}\u2064.", 'Здесь размер экрана написан через дефис: \u2063{w}\u2064. В Bootstrap 6 его пишут перед словом через двоеточие: \u2063{n}\u2064.', 'Here the screen size is written with a dash: \u2063{w}\u2064. In Bootstrap 6 it goes before the word with a colon: \u2063{n}\u2064.'),
+  cssValue: L3("Bu so'zda CSS qiymati turibdi: \u2063{w}\u2064. Bootstrap so'zi qisqaroq: {n}.", 'В этом слове стоит значение из CSS: \u2063{w}\u2064. Слово Bootstrap короче: {n}.', 'This word contains a CSS value: \u2063{w}\u2064. The Bootstrap word is shorter: {n}.'),
+  gapNum: L3("gap so'zidagi son piksel emas: \u2063{w}\u2064. Bu jadvaldagi o'rin, noldan o'n ikkigacha. Saytdagi Gap jadvaliga qarang.", 'Число в gap — не пиксели: \u2063{w}\u2064. Это место в таблице, от нуля до двенадцати. Посмотри таблицу Gap на сайте.', 'The number in gap isn’t pixels: \u2063{w}\u2064. It’s a place in the table, from zero to twelve. Check the Gap table on the site.'),
+  bpColon: L3("Bu yerda ekran o'lchami chiziqcha bilan yozilgan: \u2063{w}\u2064. Oltinchi versiyada u so'z oldidan ikki nuqta bilan yoziladi: \u2063{n}\u2064.", 'Здесь размер экрана написан через дефис: \u2063{w}\u2064. В Bootstrap 6 его пишут перед словом через двоеточие: \u2063{n}\u2064.', 'Here the screen size is written with a dash: \u2063{w}\u2064. In Bootstrap 6 it goes before the word with a colon: \u2063{n}\u2064.'),
   col12: L3("Bunday ustun yo'q: \u2063{w}\u2064. Qator o'n ikki bo'lakka bo'linadi, ustun soni birdan o'n ikkigacha bo'ladi.", 'Такой колонки нет: \u2063{w}\u2064. Строка делится на двенадцать частей, у колонки число от одного до двенадцати.', 'There’s no such column: \u2063{w}\u2064. A row is split into twelve parts, so a column number goes from one to twelve.'),
-  colorName: L3("Bootstrap rangni oddiy nomi bilan emas, o'z so'zi bilan ataydi: {w} degan so'z yo'q. Rang so'zini saytdan oling.", 'Bootstrap называет цвета не обычными именами, а своими словами: слова {w} нет. Возьми слово цвета с сайта.', 'Bootstrap doesn’t use plain color names, it has its own words: there’s no {w}. Take the color word from the site.'),
+  colorName: L3("Bootstrap rangni oddiy nomi bilan emas, o'z so'zi bilan ataydi. Bunday so'z yo'q: \u2063{w}\u2064. Rang so'zini saytdan oling.", 'Bootstrap называет цвета не обычными именами, а своими словами. Такого слова нет: \u2063{w}\u2064. Возьми слово цвета с сайта.', 'Bootstrap doesn’t use plain color names, it has its own words. There’s no such word: \u2063{w}\u2064. Take the color word from the site.'),
   clsNear: L3("Bootstrap bunday so'zni bilmaydi: \u2063{w}\u2064. Balki {n} demoqchisiz? Harflarini solishtirib ko'ring.", 'Bootstrap не знает такого слова: \u2063{w}\u2064. Может быть, {n}? Сравни буквы.', 'Bootstrap doesn’t know this word: \u2063{w}\u2064. Did you mean {n}? Compare the letters.'),
   clsUnknown: L3("Bootstrap bunday so'zni bilmaydi: \u2063{w}\u2064. Shuning uchun hech narsa o'zgarmadi. So'zni saytdan oling.", 'Bootstrap не знает такого слова: \u2063{w}\u2064. Поэтому ничего не поменялось. Возьми слово с сайта.', 'Bootstrap doesn’t know this word: \u2063{w}\u2064. That’s why nothing changed. Take the word from the site.'),
   // атрибуты data-bs-* (урок 8: карусель, урок 9: меню и окно)
-  bsHash: L3("data-bs-target da panjara yo'q. id ga ishora qilganda oldiga panjara qo'yiladi: \u2063{w}\u2064. Busiz tugma o'z narsasini topmaydi.", 'В data-bs-target нет решётки. Когда указываешь на id, впереди ставится решётка: \u2063{w}\u2064. Без неё кнопка не найдёт свою вещь.', 'There’s no hash in data-bs-target. When you point to an id, a hash goes in front: \u2063{w}\u2064. Without it the button can’t find its target.'),
-  bsDot: L3("Nuqta class uchun. id ga panjara bilan ishora qilinadi: \u2063{w}\u2064.", 'Точка — для class. На id указывают решёткой: \u2063{w}\u2064.', 'A dot is for class. You point to an id with a hash: \u2063{w}\u2064.'),
+  bsHash: L3("data-bs-target atributida panjara yo'q. id nomiga ishora qilganda oldiga panjara qo'yiladi: \u2063{w}\u2064. Busiz tugma o'z narsasini topmaydi.", 'В data-bs-target нет решётки. Когда указываешь на id, впереди ставится решётка: \u2063{w}\u2064. Без неё кнопка не найдёт свою вещь.', 'There’s no hash in data-bs-target. When you point to an id, a hash goes in front: \u2063{w}\u2064. Without it the button can’t find its target.'),
+  bsDot: L3("Nuqta class uchun kerak. id nomiga esa panjara bilan ishora qilinadi: \u2063{w}\u2064.", 'Точка — для class. На id указывают решёткой: \u2063{w}\u2064.', 'A dot is for class. You point to an id with a hash: \u2063{w}\u2064.'),
   bsToggle: L3("data-bs-toggle nima ochilishini aytadi: menyu uchun menu, oyna uchun dialog, Navbar qutisi uchun drawer.", 'data-bs-toggle говорит, что открыть: для меню — menu, для окна — dialog, для ящика Navbar — drawer.', 'data-bs-toggle says what to open: menu for a menu, dialog for a dialog, drawer for the Navbar drawer.'),
   bsSlide: L3("data-bs-slide faqat ikki so'zni biladi: next, ya'ni keyingi, va prev, ya'ni oldingi.", 'data-bs-slide знает только два слова: next, то есть следующий, и prev, то есть предыдущий.', 'data-bs-slide knows just two words: next and prev.'),
   slotEmpty: L3("Hozircha bo'sh: kerakli so'zni ramka ichiga yozing.", 'Пока пусто: впиши нужное в рамку.', 'It’s empty so far: type what’s needed into the box.'),
@@ -6938,10 +6938,10 @@ const FB = {
 
 // Дополнительная задача после образца третьей ступени.
 const CP_DRILL = {
-  say: L3("Zo'r! Endi yana bir kichik vazifa: xuddi shu narsani boshqa e'lon uchun qiling.", 'Здорово! А теперь ещё маленькая задача: то же самое для другого случая.', 'Great! Now one more small task: the same thing for another case.'),
+  say: L3("Endi yana bitta kichik vazifa bor, uni ham bajarib ko'ring.", 'А теперь ещё одна маленькая задача, попробуй и её.', 'Now there’s one more small task, give it a try too.'),
   done: L3("Ajoyib, endi bu sizga tanish! Davom etamiz.", 'Отлично, теперь это точно твоё! Идём дальше.', 'Great, now you’ve really got it! Let’s move on.'),
-  hint1: L3("Bu ham xuddi hozir yechgan vazifadagi ish. Kodingizga qarang: faqat so'z yoki matn boshqa.", 'Это то же, что в задании, которое ты только что решил. Посмотри на свой код: другое только слово или текст.', 'This is the same as the task you just solved. Look at your code: only the word or text is different.'),
-  hint3: L3("Namuna kod ostida. Xuddi shunday kodni shu vazifa uchun yozing va Tekshirishni bosing.", 'Образец под кодом. Напиши такой же код для этой задачи и нажми «Проверить».', 'The example is under the code. Write the same code for this task and tap Check.')
+  hint1: L3("Qo'shimcha vazifa matnini yana bir o'qing-chi, keyin kodingizga qarang: qaysi joyni o'zgartirish kerak?", 'Перечитай задачу ещё раз и посмотри на свой код: какое место нужно поменять?', 'Read the task again, then look at your code: which spot needs to change?'),
+  hint3: L3("Kod ostida namuna paydo bo'ldi. Unga qarab, shu vazifa uchun kodni yozing-da, «Tekshirish»ni bosing.", 'Под кодом появился образец. По нему напиши код для этой задачи и нажми «Проверить».', 'An example appeared under the code. Use it to write the code for this task, then tap Check.'),
 };
 
 // Bootstrap v6.0.0-alpha.1 (MIT, getbootstrap.com) — bootstrap.min.css, встраивается сборкой tools/bsp/build.mjs.
@@ -7104,7 +7104,7 @@ const C = {
     say: L3("Salom! Bu to'garak saytining kompyuterdagi ko'rinishi. Uchta bo'lim yonma-yon, ustun bo'lib turibdi, butun sahifa esa o'rtada. Buni Bootstrapning to'ri qildi: container, row va col. Saytda beshta sahifa bor. Hozir saytni yangilayman, «Yangilash» tugmasini bosing.",
       'Привет! Так сайт кружка выглядит на компьютере. Три раздела стоят рядом колонками, а вся страница — посередине. Это сделала сетка Bootstrap: container, row и col. На сайте пять страниц. Сейчас я обновлю сайт, нажми «Обновить».',
       'Hi! This is how the club website looks on a computer. Three sections stand side by side as columns, and the whole page is centered. Bootstrap’s grid did that: container, row and col. The site has five pages. I’m about to update it, tap “Refresh”.'),
-    broke: L3("Voy! Yangilashda to'r so'zlari o'chib ketdi. Bo'limlar butun kenglikka cho'zilib, ustma-ust tushdi, varaqlar o'chdi.",
+    broke: L3("Voy! Yangilashda to'r so'zlari o'chib ketibdi. Bo'limlar butun kenglikka cho'zilib, ustma-ust tushib qoldi, varaqlar ham o'chib qoldi.",
       'Ой! При обновлении стёрлись слова сетки. Разделы растянулись на всю ширину и встали друг под другом, вкладки погасли.',
       'Oh no! The update erased the grid words. The sections stretched to the full width and stacked up, and the tabs went dark.'),
     done: L3("Kodga qarang: div teglarida class yo'q. To'rni uch so'z quradi: container sahifani o'rtaga yig'adi, row qator yasaydi, col esa ustunlar. Beshta sahifani birma-bir tuzatamiz, oxirgisi sizniki bo'ladi.",
@@ -7115,15 +7115,15 @@ const C = {
   },
   t1: {
     eyebrow: L3("Ustunlar", 'Колонки', 'Columns'),
-    say: L3("Birinchi sahifa: ustunlar. Qatorda ikkita ustun, ikkalasi col-4, ya'ni har biri qatorning uchdan biri degani. O'ngda esa bo'sh joy qolgan. Yangiliklar ustuni qolgan joyni egallasin. Qator o'n ikki bo'lak ekanini eslang.",
+    say: L3("Birinchi sahifa: ustunlar. Qatorda ikkita ustun bor, ikkalasi ham col-4, ya'ni har biri qatorning uchdan biri degani. O'ngda esa bo'sh joy qolibdi. Yangiliklar ustuni qolgan joyni egallasin. Qator o'n ikki bo'lakdan iborat, esingizdami?",
       'Первая страница: колонки. В ряду две колонки, обе col-4, то есть каждая — треть ряда. А справа осталось пустое место. Пусть колонка новостей займёт оставшееся место. Помни: ряд — это двенадцать частей.',
       'The first page is columns. The row has two columns, both col-4, meaning each is a third of the row. There’s empty space on the right. Let the news column take the remaining space. Remember: a row is twelve parts.'),
     ask: L3("Yangiliklar ustuni qolgan joyni egallasin", 'Пусть колонка новостей займёт оставшееся место', 'Let the news column take the remaining space'),
     ok: L3("Zo'r! To'rt va sakkiz, jami o'n ikki: qator to'ldi!", 'Здорово! Четыре и восемь — ровно двенадцать: ряд заполнен!', 'Great! Four plus eight makes twelve: the row is full!'),
     hints: [
       L3("Birinchi ustun to'rt bo'lak oladi. Qator o'n ikki bo'lak bo'lsa, ikkinchisiga nechta qoladi?", 'Первая колонка берёт четыре части. Если в ряду двенадцать частей, сколько остаётся второй?', 'The first column takes four parts. If a row has twelve parts, how many are left for the second?'),
-      L3("O'n ikkidan to'rt ayirsak, sakkiz qoladi. Ikkinchi ustundagi col-4 o'rniga col-8 yozing.", 'Двенадцать минус четыре — восемь. У второй колонки вместо col-4 напиши col-8.', 'Twelve minus four is eight. On the second column, write col-8 instead of col-4.'),
-      L3("Namuna kod ostida: col-6 qatorning yarmi. Xuddi shunday kerakli sonni yozing va Tekshirishni bosing.", 'Образец под кодом: col-6 — половина ряда. Так же напиши нужное число и нажми «Проверить».', 'The example under the code: col-6 is half a row. Write the right number the same way and tap Check.')
+      L3("O'n ikkidan to'rtni ayirsak, sakkiz qoladi. Ikkinchi ustundagi col-4 o'rniga col-8 yozing.", 'Двенадцать минус четыре — восемь. У второй колонки вместо col-4 напиши col-8.', 'Twelve minus four is eight. On the second column, write col-8 instead of col-4.'),
+      L3("Namuna kod ostida: col-6 qatorning yarmi. Xuddi shunday kerakli sonni yozing va «Tekshirish»ni bosing.", 'Образец под кодом: col-6 — половина ряда. Так же напиши нужное число и нажми «Проверить».', 'The example under the code: col-6 is half a row. Write the right number the same way and tap Check.')
     ],
     no: L3("Ustunlar hali qatorni to'ldirmadi. Ikkinchi ustunga qolgan sakkiz bo'lakni bering: col-8.", 'Колонки ещё не заполнили ряд. Дай второй колонке оставшиеся восемь частей: col-8.', 'The columns don’t fill the row yet. Give the second column the remaining eight parts: col-8.'),
     drill: L3("endi Aloqa ustuni torroq bo'lsin: qatorning to'rtdan biri", 'теперь пусть колонка контактов будет уже: четверть ряда', 'now make the contacts column narrower: a quarter of the row'),
@@ -7131,20 +7131,20 @@ const C = {
   },
   t2: {
     eyebrow: L3("Qator", 'Ряд', 'Row'),
-    say: L3("Ikkinchi sahifa: qator. Bu yerda ustunlar ustma-ust turibdi, chunki ularni o'rab turgan div tegining class qiymati bo'sh. Ustunlar faqat bitta so'zning ichida qatorga tiziladi. O'sha so'zni yozing.",
+    say: L3("Ikkinchi sahifa: qator. Bu yerda ustunlar ustma-ust turibdi, chunki ularni o'rab turgan div tegining class qiymati bo'sh. Ustunlar faqat bitta maxsus so'z yozilgan div ichida qatorga tiziladi. O'sha so'zni yozing.",
       'Вторая страница: ряд. Здесь колонки стоят друг под другом, потому что у div, который их обнимает, пустой class. Колонки встают в ряд только внутри одного слова. Напиши это слово.',
       'The second page is the row. Here the columns are stacked, because the div around them has an empty class. Columns line up only inside one particular word. Write that word.'),
     ask: L3("Ustunlar qatorga tizilsin", 'Поставь колонки в ряд', 'Line the columns up in a row'),
-    ok: L3("Ajoyib! Ustunlar qatorga turdi, har biri yarim kenglikda!", 'Отлично! Колонки встали в ряд, каждая на половину ширины!', 'Great! The columns lined up, each half the width!'),
+    ok: L3("Ajoyib! Ustunlar qatorga tizildi, har biri yarim kenglikda turibdi!", 'Отлично! Колонки встали в ряд, каждая на половину ширины!', 'Great! The columns lined up, each half the width!'),
     hints: [
       L3("Darsdagi tartib esingizdami? Container, uning ichida nima, ichida esa ustunlar?", 'Помнишь порядок из урока? Container, внутри него что, а внутри — колонки?', 'Remember the order from the lesson? Container, inside it what, and inside that the columns?'),
-      L3("Qator inglizcha row. Bo'sh class ichiga row deb yozing.", 'Ряд по-английски — row. Впиши row в пустой class.', 'A row is row. Write row in the empty class.'),
-      L3("Namuna kod ostida. Xuddi shunday so'zni ustunlarni o'rab turgan div tegiga yozing va Tekshirishni bosing.", 'Образец под кодом. Так же напиши слово тегу div, который обнимает колонки, и нажми «Проверить».', 'The example is under the code. Write the same word on the div around the columns and tap Check.')
+      L3("Qator inglizchada row bo'ladi. Bo'sh class ichiga row deb yozing.", 'Ряд по-английски — row. Впиши row в пустой class.', 'A row is row. Write row in the empty class.'),
+      L3("Namuna kod ostida. Xuddi shunday so'zni ustunlarni o'rab turgan div tegiga yozing va «Tekshirish»ni bosing.", 'Образец под кодом. Так же напиши слово тегу div, который обнимает колонки, и нажми «Проверить».', 'The example is under the code. Write the same word on the div around the columns and tap Check.')
     ],
-    no: L3("Ustunlar hali ustma-ust. Ularni o'rab turgan div tegiga row so'zi kerak.", 'Колонки ещё друг под другом. Тегу div вокруг них нужно слово row.', 'The columns are still stacked. The div around them needs the word row.'),
+    no: L3("Ustunlar hali ustma-ust turibdi. Ularni o'rab turgan div tegiga row so'zi kerak.", 'Колонки ещё друг под другом. Тегу div вокруг них нужно слово row.', 'The columns are still stacked. The div around them needs the word row.'),
     flex: L3("d-flex ham qator yasaydi, lekin to'r ustunlari o'n ikki bo'lakni faqat row ichida bo'lishadi.", 'd-flex тоже делает ряд, но колонки сетки делят двенадцать частей только внутри row.', 'd-flex makes a row too, but grid columns share the twelve parts only inside row.'),
     drill: L3("endi butun sahifa kompyuterda o'rtaga yig'ilsin", 'теперь пусть вся страница на компьютере соберётся посередине', 'now gather the whole page in the middle on a computer'),
-    drillNo: L3("Sahifani o'rtaga yig'ib, kengligini cheklaydigan so'z container. Tashqi div tegiga uni yozing.", 'Слово, которое собирает страницу посередине и ограничивает ширину, — container. Напиши его внешнему div.', 'The word that centers the page and limits its width is container. Write it on the outer div.'),
+    drillNo: L3("Sahifani o'rtaga yig'ib, kengligini cheklaydigan so'z container bo'ladi. Tashqi div tegiga uni yozing.", 'Слово, которое собирает страницу посередине и ограничивает ширину, — container. Напиши его внешнему div.', 'The word that centers the page and limits its width is container. Write it on the outer div.'),
     fluid: L3("container-fluid butun kenglikka cho'ziladi. O'rtaga yig'ish uchun oddiy container kerak.", 'container-fluid растягивается на всю ширину. Чтобы собрать посередине, нужен обычный container.', 'container-fluid stretches to the full width. To center the page you need a plain container.')
   },
   t3: {
@@ -7155,11 +7155,11 @@ const C = {
     ask: L3("Saytdan to'r oling: telefonda ustma-ust", 'Возьми сетку с сайта: на телефоне — столбиком', 'Take the grid from the site: stacked on a phone'),
     ok: L3("Qoyil! Bitta kod: telefonda ustma-ust, kompyuterda yonma-yon!", 'Вот это да! Один код: на телефоне столбиком, на компьютере в ряд!', 'Wow! One code: stacked on a phone, side by side on a computer!'),
     hints: [
-      L3("Oldin misolni nusxalab, Qo'yish tugmasi bilan qo'ying. Telefonda uchta ustun juda tor: ular faqat katta ekranda yonma-yon tursin.", 'Сначала скопируй пример и вставь кнопкой «Вставить». На телефоне три колонки слишком узкие: пусть они стоят рядом только на большом экране.', 'First copy the example and paste it with the Paste button. On a phone three columns are too narrow: let them sit side by side only on a big screen.'),
+      L3("Oldin misolni nusxalang-da, «Qo'yish»ni bosing. Telefonda uchta ustun juda tor: ular faqat katta ekranda yonma-yon tursin.", 'Сначала скопируй пример и вставь кнопкой «Вставить». На телефоне три колонки слишком узкие: пусть они стоят рядом только на большом экране.', 'First copy the example and paste it with the Paste button. On a phone three columns are too narrow: let them sit side by side only on a big screen.'),
       L3("Ekran o'lchami so'z oldidan ikki nuqta bilan yoziladi: col o'rniga md:col-4. Column yozuvlari o'rniga esa Robotlar, Jadval va Aloqa deb yozing.", 'Размер экрана пишут перед словом через двоеточие: вместо col — md:col-4. А вместо надписей Column напиши Роботы, Расписание и Контакты.', 'The screen size goes before the word with a colon: md:col-4 instead of col. And write Robots, Schedule and Contacts instead of Column.'),
-      L3("Namuna kod ostida. Xuddi shunday ustunlarga md bilan so'z bering va Tekshirishni bosing.", 'Образец под кодом. Так же дай колонкам слово с md и нажми «Проверить».', 'The example is under the code. Give the columns a word with md the same way and tap Check.')
+      L3("Namuna kod ostida. Xuddi shunday ustunlarga md bilan so'z bering va «Tekshirish»ni bosing.", 'Образец под кодом. Так же дай колонкам слово с md и нажми «Проверить».', 'The example is under the code. Give the columns a word with md the same way and tap Check.')
     ],
-    noGrid: L3("Sahifada to'r hali yo'q. Saytdan misolni nusxalang va Qo'yish tugmasini bosing.", 'На странице пока нет сетки. Скопируй пример с сайта и нажми «Вставить».', 'There’s no grid on the page yet. Copy the example from the site and tap Paste.'),
+    noGrid: L3("Sahifada to'r hali yo'q. Saytdan misolni nusxalang-da, «Qo'yish»ni bosing.", 'На странице пока нет сетки. Скопируй пример с сайта и нажми «Вставить».', 'There’s no grid on the page yet. Copy the example from the site and tap Paste.'),
     three: L3("Qatorda uchta ustun bo'lishi kerak: Robotlar, Jadval va Aloqa.", 'В ряду должно быть три колонки: Роботы, Расписание и Контакты.', 'The row needs three columns: Robots, Schedule and Contacts.'),
     sample: L3("Ustunlarda hali saytdagidek Column yozuvi turibdi. Bo'limlarimiz nomini yozing.", 'В колонках ещё Column, как на сайте. Напиши названия наших разделов.', 'The columns still say Column, as on the site. Write our section names.'),
     md: L3("Telefonda ustunlar hali yonma-yon va juda tor. Har biriga md:col-4 bering: shunda ular faqat kompyuterda yonma-yon turadi.", 'На телефоне колонки ещё рядом и слишком узкие. Дай каждой md:col-4: тогда рядом они встанут только на компьютере.', 'On a phone the columns are still side by side and too narrow. Give each md:col-4: then they sit side by side only on a computer.'),
@@ -7168,17 +7168,17 @@ const C = {
   },
   t4: {
     eyebrow: L3("Tuzatish", 'Починка', 'Fix'),
-    say: L3("To'rtinchi sahifa: bu yerni men shoshib yozibman. Planshetda ikki bo'lim yonma-yon turishi kerak edi, lekin ular ustma-ust. Kodda ikki xil xato bor: biri qator so'zida, ikkinchisi ustun so'zida.",
+    say: L3("To'rtinchi sahifa: bu yerni men shoshib yozibman. Planshetda ikki bo'lim yonma-yon turishi kerak edi, lekin ular ustma-ust tushib qolibdi. Kodda ikki xil xato bor: biri qator so'zida, ikkinchisi ustun so'zida.",
       'Четвёртая страница: здесь я писал в спешке. На планшете два раздела должны стоять рядом, а они друг под другом. В коде два вида ошибок: одна в слове ряда, другая в слове колонок.',
       'The fourth page: I wrote it in a hurry. On a tablet two sections should sit side by side, but they’re stacked. The code has two kinds of mistakes: one in the row word, the other in the column word.'),
     ask: L3("Planshetda ikki bo'lim yonma-yon tursin", 'На планшете два раздела должны стоять рядом', 'On a tablet, put the two sections side by side'),
     ok: L3("Zo'r ish! Endi eski nomlarni darrov taniysiz!", 'Отличная работа! Теперь старые имена ты узнаёшь сразу!', 'Nice work! Now you spot old names right away!'),
     hints: [
       L3("Ikki joyga qarang: qatorning class qiymati va ustunlarning class qiymati.", 'Посмотри в два места: class ряда и class колонок.', 'Look at two places: the row’s class and the columns’ class.'),
-      L3("rows so'zida ortiqcha harf bor: row. col-md-6 esa beshinchi versiya nomi, oltinchisida md:col-6.", 'В слове rows лишняя буква: row. А col-md-6 — имя пятой версии, в шестой — md:col-6.', 'rows has an extra letter: row. And col-md-6 is a version 5 name; in version 6 it’s md:col-6.'),
-      L3("Namuna kod ostida. Xuddi shunday qator va ustun so'zlarini tuzating va Tekshirishni bosing.", 'Образец под кодом. Так же почини слова ряда и колонок и нажми «Проверить».', 'The example is under the code. Fix the row and column words the same way and tap Check.')
+      L3("rows so'zida ortiqcha harf bor: row. col-md-6 esa eski misollardagi nom, oltinchi versiyada u md:col-6 bo'ladi.", 'В слове rows лишняя буква: row. А col-md-6 — имя пятой версии, в шестой — md:col-6.', 'rows has an extra letter: row. And col-md-6 is a version 5 name; in version 6 it’s md:col-6.'),
+      L3("Namuna kod ostida. Xuddi shunday qator va ustun so'zlarini tuzating va «Tekshirish»ni bosing.", 'Образец под кодом. Так же почини слова ряда и колонок и нажми «Проверить».', 'The example is under the code. Fix the row and column words the same way and tap Check.')
     ],
-    row: L3("Ustunlarni o'rab turgan div tegiga row so'zi kerak.", 'Тегу div вокруг колонок нужно слово row.', 'The div around the columns needs the word row.'),
+    row: L3("Qator hali yo'q: ustunlarni o'rab turgan div tegida row so'zi turishi kerak, oxirida s harfisiz.", 'Ряда ещё нет: тегу div вокруг колонок нужно слово row, без s на конце.', 'There’s no row yet: the div around the columns needs the word row, with no s at the end.'),
     cols: L3("Bo'limlar hali yonma-yon emas. Har bir ustunga md:col-6 bering.", 'Разделы ещё не рядом. Дай каждой колонке md:col-6.', 'The sections aren’t side by side yet. Give each column md:col-6.'),
     drill: L3("endi birinchi ustundagi so'zni tuzating", 'теперь почини слово у первой колонки', 'now fix the word on the first column'),
     drillNo: L3("md va col o'rtasida chiziqcha emas, ikki nuqta turadi: md:col-4.", 'Между md и col не чёрточка, а двоеточие: md:col-4.', 'Between md and col there’s a colon, not a dash: md:col-4.')
@@ -7191,9 +7191,9 @@ const C = {
     ask: L3("O'z sahifangizning to'rini quring", 'Построй сетку своей страницы', 'Build your page’s grid'),
     ok: L3("Vau, haqiqiy to'r! Bu sahifa har qanday ekranga moslashadi!", 'Вау, настоящая сетка! Эта страница подстроится под любой экран!', 'Wow, a real grid! This page adapts to any screen!'),
     hints: [
-      L3("Ro'yxatga qarang: to'rtta shart. Tashqi div tegidan boshlang: unga sahifani o'rtaga yig'adigan so'z kerak.", 'Посмотри на список: четыре условия. Начни с внешнего div: ему нужно слово, которое собирает страницу посередине.', 'Look at the list: four conditions. Start with the outer div: it needs the word that centers the page.'),
+      L3("Ro'yxatga qarang: to'rtta shart bor. Tashqi div tegidan boshlang: unga sahifani o'rtaga yig'adigan so'z kerak.", 'Посмотри на список: четыре условия. Начни с внешнего div: ему нужно слово, которое собирает страницу посередине.', 'Look at the list: four conditions. Start with the outer div: it needs the word that centers the page.'),
       L3("Tashqi div tegiga container, keyingisiga row, uchta ustunga esa md:col-4 yozing.", 'Внешнему div — container, следующему — row, а трём колонкам — md:col-4.', 'Give the outer div container, the next one row, and the three columns md:col-4.'),
-      L3("Namuna kod ostida. Xuddi shunday tartibda o'z sahifangizga yozing va Tekshirishni bosing.", 'Образец под кодом. Напиши в таком же порядке на своей странице и нажми «Проверить».', 'The example is under the code. Write it in the same order on your page and tap Check.')
+      L3("Namuna kod ostida. Xuddi shunday tartibda o'z sahifangizga yozing va «Tekshirish»ni bosing.", 'Образец под кодом. Напиши в таком же порядке на своей странице и нажми «Проверить».', 'The example is under the code. Write it in the same order on your page and tap Check.')
     ],
     cont: L3("Tashqi div tegiga container so'zi kerak: u sahifani o'rtaga yig'adi.", 'Внешнему div нужно слово container: оно собирает страницу посередине.', 'The outer div needs the word container: it centers the page.'),
     row: L3("Ustunlarni o'rab turgan div tegiga row so'zi kerak.", 'Тегу div вокруг колонок нужно слово row.', 'The div around the columns needs the word row.'),
@@ -7203,18 +7203,18 @@ const C = {
   fin: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Hamma sahifalar to'rga tushdi! Qarang, bu sizning sahifangiz.", 'Все страницы снова в сетке! Смотри, это твоя страница.', 'All the pages are on the grid again! Look, this is your page.') },
+      { k: null, text: L3("Hamma sahifalar yana to'r bo'yicha joylashdi! Qarang, bu sizning sahifangiz.", 'Все страницы снова в сетке! Смотри, это твоя страница.', 'All the pages are on the grid again! Look, this is your page.') },
       { k: 'a', text: L3("container sahifani o'rtaga yig'adi va kengligini cheklaydi.", 'container собирает страницу посередине и ограничивает ширину.', 'container centers the page and limits its width.') },
       { k: 'b', text: L3("row qator yasaydi, ustunlar esa uning o'n ikki bo'lagini bo'lishadi.", 'row делает ряд, а колонки делят его двенадцать частей.', 'row makes a row, and the columns share its twelve parts.') },
       { k: 'c', text: L3("md:col-4 kabi so'z ekranga qarab ishlaydi: telefonda ustma-ust, kompyuterda yonma-yon.", 'Слово вроде md:col-4 работает по экрану: на телефоне столбиком, на компьютере рядом.', 'A word like md:col-4 depends on the screen: stacked on a phone, side by side on a computer.') },
-      { k: 'd', text: L3("So'zlar saytning Layout bo'limida, eski col-md nomlari esa ishlamaydi.", 'Слова — в разделе Layout на сайте, а старые имена col-md не работают.', 'The words are in the Layout section of the site, and old col-md names don’t work.') },
-      { k: null, text: L3("Tabriklayman! Keyingi darsda saytga Navbar, ya'ni menyu satrini qo'shamiz. Ko'rishguncha!", 'Поздравляю! На следующем уроке добавим сайту Navbar — строку меню. До встречи!', 'Congratulations! Next lesson we’ll add a Navbar, the site’s menu bar. See you!') }
+      { k: 'd', text: L3("So'zlar saytning Layout bo'limida turibdi, eski col-md nomlari esa ishlamaydi.", 'Слова — в разделе Layout на сайте, а старые имена col-md не работают.', 'The words are in the Layout section of the site, and old col-md names don’t work.') },
+      { k: null, text: L3("Tabriklayman! Keyingi darsda saytga Navbar degan menyu satrini qo'shamiz. Ko'rishguncha!", 'Поздравляю! На следующем уроке добавим сайту Navbar — строку меню. До встречи!', 'Congratulations! Next lesson we’ll add a Navbar, the site’s menu bar. See you!') }
     ],
     roles: {
       a: L3("container: o'rtada", 'container: посередине', 'container: centered'),
       b: L3("row · col: 12 bo'lak", 'row · col: 12 частей', 'row · col: 12 parts'),
       c: L3("md:col-4: ekranga qarab", 'md:col-4: по экрану', 'md:col-4: by screen'),
-      d: L3("So'zlar Layout da", 'Слова в Layout', 'Words are in Layout')
+      d: L3("So'zlar Layout bo'limida", 'Слова в Layout', 'Words are in Layout')
     },
     ask: L3("Sahifangizga qarang", 'Посмотри на свою страницу', 'Look at your page')
   }

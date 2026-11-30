@@ -69,7 +69,7 @@ export default {
   // Часть 1 не загадывает загадку: S1 кончается обещанием этой части (проценты и @media), про порядок правил — ни слова.
   s1Done: null,
   s1Riddle: {
-    uz: "Endi o'zingiz ham saytni ekranga moslashtirishni o'rganasiz: bannerni foizga o'tkazasiz, kartalar uchun esa telefonga alohida qoida yozasiz. Oldin bannerdan boshlaymiz.",
+    uz: "Keling, saytni birga moslashtiramiz: oldin bannerni foizga o'tkazamiz, keyin kartalar uchun telefonga alohida qoida yozamiz.",
     ru: 'Сейчас ты сам научишься подстраивать сайт под экран: переведёшь баннер на проценты и напишешь отдельное правило для карточек на телефоне. Начнём с баннера.',
     en: 'Now you’ll learn to fit a site to a screen yourself: switch the banner to percent and write a separate rule for the cards on a phone. We’ll start with the banner.'
   },
@@ -92,7 +92,7 @@ export default {
         ru: 'А карточки поставило друг под другом правило media. Оно работает только в узком окне, а на компьютере спит, поэтому там карточки остались в ряду.',
         en: 'And the cards were stacked by a media rule. It works only in a narrow window and sleeps on a computer, which is why the cards stayed in a row there.' } },
       { k: 'cond', text: {
-        uz: "Qoida qachon ishlashini shart aytadi. Qavs ichida max-width olti yuz piksel turibdi, ya'ni «oyna olti yuz pikseldan keng bo'lmasa» degani.",
+        uz: "Qoida qachon ishlashini shart aytadi. Qavs ichidagi max-width olti yuz piksel nimani bildirardi? Oyna olti yuz pikseldan keng bo'lmasagina, qoida ishlaydi.",
         ru: 'Когда правилу работать, говорит условие. В скобках max-width шестьсот пикселей, то есть «если окно не шире шестисот пикселей».',
         en: 'The condition tells the rule when to work. In brackets it says max-width six hundred pixels, meaning if the window is no wider than six hundred pixels.' } },
       { k: null, text: {
@@ -102,26 +102,26 @@ export default {
     ]
   },
   h2: {
-    eyebrow: { uz: 'Yangi garov', ru: 'Новая загадка', en: 'A new riddle' },
+    eyebrow: { uz: "Tomoshabinning xati", ru: 'Письмо зрителя', en: 'A visitor’s message' },
     ask: { uz: "Media qoidasi eng tepada", ru: 'Правило media в самом верху', en: 'The media rule at the very top' },
     roles: true,
     say: [
       { k: 'riddle', text: {
-        uz: "Sizga bir savol: bitta narsa haqida ikkita qator gapirsa, oxirgi so'z qaysi qatorniki bo'ladi? Mana, bannerning eni haqida ikki qator bor. Birinchisi media ichida turibdi va yuz foiz deydi, ikkinchisi esa yetti yuz piksel deydi.",
-        ru: 'Вопрос: если про одну вещь в коде говорят две строки, чья строка скажет последнее слово? Вот две строки про ширину баннера. Одна лежит внутри media и говорит «сто процентов», другая говорит «семьсот пикселей».',
-        en: 'A question: if two lines of code talk about the same thing, whose line has the last word? Here are two lines about the banner’s width. One sits inside media and says a hundred percent, the other says seven hundred pixels.' } },
+        uz: "Telefonda nimani yashirsak, joy ko'payishi haqidagi savolimni esingizdami? Javobini birozdan keyin topamiz. Hozir esa bir tomoshabinning xati meni to'xtatib qo'ydi: u telefonda saytimning banneri ekrandan chiqib ketganini yozibdi. Mana, bannerning eni haqida kodda ikki qator bor. Birinchisi media ichida turibdi va yuz foiz deydi, ikkinchisi esa yetti yuz piksel deydi.",
+        ru: 'Помнишь мой вопрос, что спрятать на телефоне, чтобы стало просторнее? Ответ найдём чуть позже. А пока меня остановило письмо зрителя: он пишет, что на телефоне баннер моего сайта вылезает за экран. Вот две строки кода про ширину баннера. Одна лежит внутри media и говорит «сто процентов», другая говорит «семьсот пикселей».',
+        en: 'Remember my question about what to hide on a phone to make room? We’ll get to the answer in a bit. For now, a visitor’s message stopped me: he writes that on a phone my site’s banner sticks out of the screen. Here are two lines of code about the banner’s width. One sits inside media and says a hundred percent, the other says seven hundred pixels.' } },
       { k: 'riddle', text: {
-        uz: "Keling, garov o'ynaymiz. Men media qoidasini kodning eng tepasiga, oddiy qoidadan oldin yozdim. Menimcha, qoidaning joyi muhim emas: telefonda banner baribir ekranga sig'adi. Kompyuterda hammasi joyida turibdi-ku. Siz nima deb o'ylaysiz, men haqmanmi?",
-        ru: 'Спорим? Я поставил правило media в самом верху, до обычного. По-моему, место не важно: на телефоне баннер всё равно поместится в экран. На компьютере же всё хорошо. Как думаешь, я прав?',
-        en: 'Want a bet? I put the media rule at the very top, before the ordinary one. I think the place doesn’t matter: on a phone the banner will still fit the screen. On a computer everything looks fine. What do you think, am I right?' } },
+        uz: "Men unga: «Ishonmayman, media qoidam kodning eng tepasida, oddiy qoidadan oldin turibdi-ku», deb javob yozdim. Menimcha, qoidaning joyi muhim emas: telefonda banner baribir ekranga sig'adi. Kompyuterda esa hammasi joyida. Sizningcha, kim rost aytyapti: tomoshabinmi yoki men?",
+        ru: 'Я ответил ему: «Не верю, правило media у меня в самом верху кода, до обычного!» По-моему, место не важно: на телефоне баннер всё равно поместится в экран. А на компьютере всё хорошо. Как думаешь, кто говорит правду: зритель или я?',
+        en: 'I answered: “I don’t believe it, my media rule sits at the very top of the code, before the ordinary one!” I think the place doesn’t matter: on a phone the banner will still fit the screen. On a computer everything looks fine. What do you think, who is telling the truth: the visitor or me?' } },
       { k: 'pct', text: {
-        uz: "Javobni dars oxirida birga topamiz. Hozircha o'tgan darsdagi saytga qaytaylik: u yerda foiz bannerni telefon ekraniga roppa-rosa sig'dirgan edi.",
-        ru: 'Ответ найдём вместе в конце урока. А пока вернёмся к сайту с прошлого урока: там проценты сделали баннер ровно по экрану телефона.',
-        en: 'We’ll find the answer together at the end of the lesson. For now, let’s go back to the site from last time: there, percent made the banner fit the phone screen exactly.' } },
+        uz: "Javobini hozir aytmayman, kodning o'zi ko'rsatadi. Hozircha o'tgan darsdagi saytga qaytaylik: u yerda foiz bannerni telefon ekraniga ham sig'dirgan edi.",
+        ru: 'Ответ сейчас не скажу, его покажет сам код. А пока вернёмся к сайту с прошлого урока: там проценты вместили баннер и в экран телефона.',
+        en: 'I won’t give the answer right now, the code itself will show it. For now, let’s go back to the site from last time: there, percent made the banner fit the phone screen too.' } },
       { k: 'mq', text: {
-        uz: "Media qoidasi esa kartalarni ustma-ust qo'ygan edi. Bu darsda unga yangi ish beramiz: telefonda ortiqcha narsani yashirish. Shundan keyin garovning javobi ham ravshan bo'ladi.",
-        ru: 'А правило media поставило карточки друг под другом. Теперь у него появится новая работа: прятать на телефоне лишнее. После этого ответ на загадку станет понятнее.',
-        en: 'And a media rule stacked the cards. Now it gets a new job: hiding extras on a phone. After that, the answer to the riddle will be clearer.' } }
+        uz: "Media qoidasi esa kartalarni ustma-ust qo'ygan edi. Endi unga yangi ish beramiz: telefonda ortiqcha narsani yashirish. Tomoshabinga nima deb javob yozishni esa dars oxirida kodning o'zi aytib beradi.",
+        ru: 'А правило media поставило карточки друг под другом. Теперь у него появится новая работа: прятать на телефоне лишнее. А что ответить зрителю, в конце урока подскажет сам код.',
+        en: 'And a media rule stacked the cards. Now it gets a new job: hiding extras on a phone. As for what to answer the visitor, the code itself will tell us at the end of the lesson.' } }
     ]
   },
   e1Edits: E1_EDITS,

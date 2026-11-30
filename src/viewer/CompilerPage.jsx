@@ -14,6 +14,9 @@ const NO_RESULT = new Set(['ai', 'tilda']);
 const IMG_RESULT = new Set(['tilda']);
 const imageUrl = (it) => '/kompilyator/' + it.module + '/' + String(it.n).padStart(2, '0') + '.png';
 // Ширина картинки в карточке (доля ширины кадра, cqw), где длинному тексту нужно больше места (по замеру на трёх языках).
+// Вкладка браузера над страницей-результатом (30.11.2026): в задании HTML 1 страница — только <title>, без вкладки слайд
+// показал бы пустой белый квадрат; вкладка показывает название страницы, как в браузере.
+const TAB_BAR = new Set(['html:1']);
 const IMG_MAX_W = { 'tilda:18': 12, 'tilda:19': 19 };
 // Результат — отдельным слайдом «Amaliy ish ko'rinishi» (заказчик, 23.11.2026, Bootstrap: «если не вмещается результат, то можешь
 // в 2 картинки вынести»): на первом слайде только условия, на втором — сайт целиком в ширину ноутбука (RES_W), крупно.
@@ -68,6 +71,8 @@ function StudentView({ it, lang }) {
   useEffect(() => { setImgBad(false); }, [it.module, it.n]);
   const withImg = imgMode && !imgBad;
   const noRes = (NO_RESULT.has(it.module) && !withImg) || two;
+  const tabBar = TAB_BAR.has(it.module + ':' + it.n);
+  const [tabTitle, setTabTitle] = useState('');
   const measure = () => {
     const f = frame.current, v = view.current;
     const d = f && f.contentDocument;
@@ -119,8 +124,9 @@ function StudentView({ it, lang }) {
               style={IMG_MAX_W[it.module + ':' + it.n] ? { maxWidth: IMG_MAX_W[it.module + ':' + it.n] + 'cqw' } : undefined} />
           </div>
         ) : <div className="cmp-slide-res">
+          {tabBar ? <div className="cmp-slide-tabbar"><span className="cmp-slide-tab"><i aria-hidden="true" />{tabTitle}</span></div> : null}
           <div ref={view} className="cmp-slide-view" style={fit ? { height: Math.ceil(fit.ch * fit.s) } : undefined}>
-            <iframe ref={frame} title={'Результат ' + it.n} src={url} sandbox="allow-same-origin" scrolling="no" onLoad={() => { tries.current = 0; measure(); }}
+            <iframe ref={frame} title={'Результат ' + it.n} src={url} sandbox="allow-same-origin" scrolling="no" onLoad={() => { tries.current = 0; if (tabBar) { try { setTabTitle(frame.current.contentDocument.title || ''); } catch (e) { /* no-op */ } } measure(); }}
               style={fit ? { width: (100 / fit.s) + '%', height: fit.ch, transform: 'scale(' + fit.s + ')' } : undefined} />
           </div>
         </div>}

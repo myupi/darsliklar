@@ -1,50 +1,20 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Game store</title>
+    <title>School news</title>
     <style>
-      body { margin: 0; font-family: Arial, sans-serif; background-color: #12141C; color: white; }
-      header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; }
-      a { color: #B0BEC5; text-decoration: none; margin-left: 14px; }
-      .banner {
-        padding: 36px 20px;
-        background-color: #3949AB;
-        background-image: url("banner.svg");
-        background-repeat: no-repeat;
-        background-size: cover;
-      }
-      .cards { display: flex; gap: 14px; padding: 20px; }
-      .card {
-        position: relative;
-        width: 33%;
-        padding: 14px;
-        border-radius: 14px;
-        background-color: #232838;
-        box-shadow: 0px 6px 14px black;
-        transition: transform 0.3s ease;
-      }
-      .card:hover { transform: scale(1.05); }
-      .sale { position: absolute; top: 10px; right: 10px; padding: 2px 8px; border-radius: 8px; background-color: #FA4F28; font-size: 12px; }
-      .image { font-size: 40px; }
-      @media (max-width: 600px) {
-        .cards { flex-direction: column; }
-        .card { width: 100%; box-sizing: border-box; }
-      }
+      .important { background-color: #FFF59D; }
+      .date { display: block; color: gray; }
+      .tag { display: inline; color: #1E88E5; }
+      .old { display: none; }
     </style>
   </head>
   <body>
-    <header>
-      <b>🎮 Game World</b>
-      <nav><a href="#">Store</a><a href="#">Library</a><a href="#">Log in</a></nav>
-    </header>
-    <div class="banner">
-      <h1>Autumn sale!</h1>
-      <p>Top games up to −30% off</p>
-    </div>
-    <div class="cards">
-      <div class="card"><div class="image">🏎</div><b>Space Race</b><p>120,000 UZS</p><span class="sale">−30%</span></div>
-      <div class="card"><div class="image">🐉</div><b>Dragon Castle</b><p>95,000 UZS</p></div>
-      <div class="card"><div class="image">⚽</div><b>Football 26</b><p>150,000 UZS</p></div>
-    </div>
+    <div class="tag">#sport</div>
+    <div class="tag">#school</div>
+    <h2>Our basketball team is in the final!</h2>
+    <span class="date">November 28</span>
+    <p>The final will be <span class="important">on Saturday at 10:00</span> in the school hall.</p>
+    <p class="old">Old notice: the game is cancelled.</p>
   </body>
 </html>

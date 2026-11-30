@@ -20,7 +20,20 @@ const CODE_OLD = "<KzCode lines={rows.map((r, i) => cssL('r' + i, 0, r, { cls: r
 // В окне кода — тусклая основа страницы, как на остальных экранах части 1.
 const codeNew = (pg) => `<KzCode lines={baseL(${pg}).concat(rows.map((r, i) => cssL('r' + i + r, 1, r, { cls: riddle ? 'is-read' : '' })))} cls="kz-code-sm" />`;
 
+// Правки только для части 2: ссылки на прошлый урок (в целом уроке эти реплики стоят в одном уроке, «прошлого» нет).
+const textFixes = [
+  ["Endi sahifadagi narsalarni birma-bir sanab o'tamiz: div, abzas va sarlavha kabi block elementlar butun qatorni band qiladi, shuning uchun biri ostida biri turadi.",
+   "Endi hamma qiymatlarni birga eslab chiqamiz. div, abzas va sarlavha block elementlar: ular butun qatorni band qiladi, shuning uchun biri ostida biri turadi."],
+  ['Блочные элементы, например div, абзац и заголовок, занимают всю строку.',
+   'Теперь вспомним все значения вместе. Блочные элементы, например div, абзац и заголовок, занимают всю строку.'],
+  ['Block elements, like div, paragraphs and headings, take the whole line.',
+   'Now let’s recall all the values together. Block elements, like div, paragraphs and headings, take the whole line.'],
+  ["Esingizdami, olma bilan nok? Hozir span teglari block",
+   "O'tgan darsdagi olma bilan nok esingizdami? Hozir span teglari block"]
+];
+
 export default {
+  textFixes,
   course: 'css',
   dir: 'tools/css9',
   src: 'c9.src.jsx',
@@ -48,55 +61,55 @@ export default {
   // Часть 1 не загадывает загадку про width: S1 кончается обещанием этой части (div и span, как они стоят на странице).
   s1Done: null,
   s1Riddle: {
-    uz: "Bu darsda ikkita yangi teg bilan tanishamiz: div va span. Ikkalasi sahifada butunlay boshqacha turadi: biri butun qatorni band qiladi, ikkinchisi esa faqat o'z matnicha joy oladi. Nega shunday ekan? Buni birga aniqlaymiz.",
-    ru: 'В этом уроке ты познакомишься с двумя новыми тегами: div и span. Ведут они себя на странице совсем по-разному: один занимает всю строку, другой — только место по своему тексту. Почему так? Сейчас разберёмся.',
-    en: 'In this lesson you’ll meet two new tags: div and span. They behave very differently on a page: one takes the whole line, the other only the room its text needs. Why is that? Let’s find out.'
+    uz: "Bugun elementlar sahifada o'zini qanday tutishini bilib olasiz. Oldin ikkita yangi teg bilan tanishamiz: div va span. Men esa ikkalasi ham sahifada bir xil turadi, deb o'ylagan edim. Sizningcha-chi, shunday bo'ladimi? Javobi shu darsning o'zida chiqadi. Menyumning sirini esa keyingi darsda ochamiz.",
+    ru: 'Сегодня ты узнаешь, как элементы ведут себя на странице. Сначала познакомимся с двумя новыми тегами: div и span. Я думал, что они стоят на странице одинаково. А как думаешь ты? Ответ найдётся в самом этом уроке. А секрет меню раскроем на следующем уроке.',
+    en: 'Today you’ll learn how elements behave on a page. First we’ll meet two new tags: div and span. I thought they would stand on the page the same way. What do you think? The answer will come in this very lesson. And we’ll reveal the menu’s secret in the next lesson.'
   },
   e1: {
     eyebrow: { uz: 'Xulosa', ru: 'Итог', en: 'Summary' },
-    ask: { uz: "Elementlar ikki guruhga bo'lindi", ru: 'Элементы разделились на две группы', en: 'Elements split into two groups' },
+    ask: { uz: 'Elementlar ikki guruhga bo\'lindi', ru: 'Элементы разделились на две группы', en: 'Elements split into two groups' },
     next: { uz: "Keyingi dars: inline-block va buzilgan display", ru: 'Следующий урок: inline-block и поломки display', en: 'Next lesson: inline-block and broken display' },
     roles: true,
     say: [
       { k: 'blk', text: {
-        uz: "Xo'sh, bu darsda sahifadagi hamma narsani ikki guruhga ajratdik. Birinchisi block elementlar: div, abzas va sarlavha. Ularning har biri butun qatorni band qiladi, shuning uchun hammasi ustma-ust, ustundek terilib turadi.",
-        ru: 'Итак, в этом уроке мы разделили все элементы страницы на две группы. Первая — блочные, block: div, абзац и заголовок. Каждый занимает всю строку, поэтому они стоят друг под другом, как в столбик.',
-        en: 'So in this lesson we split every element on the page into two groups. The first is block elements: div, paragraphs and headings. Each takes the whole line, so they stand one under another, like a column.' } },
+        uz: "Qani, bugun nimalarni bilib olganimizni eslab chiqamiz! Sahifadagi narsalar ikki guruhga bo'linar ekan: qutilarga va so'zlarga. Qutilar guruhida div, abzas va sarlavha bor: har biri butun qatorni o'zi band qiladi, shuning uchun biri ostida biri turadi. Bunday elementlar block deyiladi.",
+        ru: 'Давай вспомним, что мы сегодня узнали! Всё на странице делится на две группы: коробки и слова. В группе коробок div, абзац и заголовок: каждый занимает всю строку, поэтому они стоят друг под другом. Такие элементы называются блочными, block.',
+        en: 'Let’s recall what we learned today! Everything on a page splits into two groups: boxes and words. The box group has div, paragraphs and headings: each takes the whole line, so they stand one under another. Such elements are called block elements.' } },
       { k: 'inl', text: {
-        uz: "Ikkinchi guruh inline elementlar bo'ladi: span va havola. Ular faqat o'z matnicha joy oladi, shuning uchun so'zlardek yonma-yon, bir qatorga tushaveradi.",
-        ru: 'Вторая — строчные, inline: span и ссылка. Они занимают место только по своему тексту, поэтому стоят рядом, как слова в строке.',
-        en: 'The second group is inline elements: span and links. They take only as much room as their text, so they sit side by side, like words in a line.' } },
+        uz: "So'zlar guruhida esa span bilan havola bor. Ular faqat o'z matnicha joy oladi, shuning uchun gapdagi so'zlardek yonma-yon, bir qatorga tushaveradi. Bular inline elementlar.",
+        ru: 'В группе слов — span и ссылка. Они занимают место только по своему тексту, поэтому стоят рядом, как слова в строке. Это строчные элементы, inline.',
+        en: 'The word group has span and links. They take only as much room as their text, so they sit side by side, like words in a line. These are inline elements.' } },
       { k: 'none', text: {
-        uz: "Bu ikki xil turishni display xususiyati belgilab beradi. Uning none qiymati esa elementni butunlay yashirib qo'yadi: sahifada o'rni ham qolmaydi.",
-        ru: 'Как именно стоит элемент, решает свойство display. А его значение none прячет элемент совсем: на странице не остаётся даже места.',
-        en: 'How an element stands is decided by the display property. And its value none hides the element completely: it doesn’t even leave room on the page.' } },
+        uz: "Dars boshida men div ham, span ham bir xil turadi, deb o'ylagan edim. Siz nima deb o'ylagan edingiz? Adashibman: div quti kabi butun qatorni oladi, span esa so'zdek yonma-yon turadi. Bu odatni display xususiyati o'zgartira oladi: masalan, none elementni butunlay yashirib qo'yadi, sahifada o'rni ham qolmaydi.",
+        ru: 'В начале урока я думал, что div и span стоят одинаково. А ты как думал? Я ошибся: div стоит как коробка и занимает всю строку, а span как слово, рядом с другими. Эту привычку можно поменять свойством display: например, none прячет элемент совсем, и места на странице не остаётся.',
+        en: 'At the start of the lesson I thought div and span would stand the same way. What did you think? I was wrong: div stands like a box and takes the whole line, while span stands like a word, next to the others. The display property can change that habit: for example, none hides an element completely, and no room is left on the page.' } },
       { k: 'tease', text: {
-        uz: "Lekin bitta narsa bu rasmga sig'mayapti: menyudagi havolalar hali ham mitti-mitti, ularni bir xil tugmalarga aylantirib bo'lmayapti. Nimadir mos kelmayapti!",
-        ru: 'Но кое-что в эту картину не помещается: ссылки в моём меню всё ещё крошечные, и одинаковых кнопок из них не получается. Что-то не сходится!',
-        en: 'But something doesn’t fit this picture: the links in my menu are still tiny, and I can’t make equal buttons out of them. Something doesn’t add up!' } }
+        uz: "Lekin menyu esingizdami? Birinchi ekranda havolalar bir xil tugmalarga aylangan edi. Buni display qiymati inline-block qilgan. Nomiga qarang-chi: unda inline ham bor, block ham! Bu qanaqa qiymat ekan? Uni keyingi darsda aniqlaymiz.",
+        ru: 'Но вспомни меню: в начале урока ссылки стали одинаковыми кнопками. Это сделало значение display inline-block. Посмотри на название: в нём есть и inline, и block! Что это за значение? Выясним на следующем уроке.',
+        en: 'But think of the menu: at the start of the lesson the links turned into equal buttons. That was the display value inline-block. Look at the name: it has both inline and block in it! What kind of value is that? We’ll find out in the next lesson.' } }
     ]
   },
   h2: {
     eyebrow: { uz: 'Davom etamiz', ru: 'Продолжаем', en: 'Let’s continue' },
-    ask: { uz: "Hiyla: faqat width", ru: 'Хитрость: только width', en: 'The trick: only width' },
+    ask: { uz: "Maslahat: faqat width", ru: 'Совет: только width', en: 'The tip: only width' },
     roles: true,
     say: [
       { k: 'what', text: {
-        uz: "Nima bo'larkin, agar menyudagi havolalarni yashirib qo'ysam? Qani, display none yozib ko'raman.",
-        ru: 'А что будет, если спрятать ссылки меню? Попробую написать display none.',
-        en: 'What happens if I hide the menu links? Let me try writing display none.' } },
+        uz: "Oldingi darsning oxirida bitta savol qoldirgan edim: inline-block qanaqa qiymat ekan? Uni topish uchun menyuni noldan yig'amiz. Oldin havolalarni yashirib turaman: display none yozaman.",
+        ru: 'В конце прошлого урока я оставил вопрос: что за значение inline-block? Чтобы его найти, соберём меню с нуля. Сначала уберу ссылки: напишу display none.',
+        en: 'At the end of the last lesson I left a question: what kind of value is inline-block? To find out, we’ll build the menu from scratch. First I’ll take the links away: I’ll write display none.' } },
       { k: 'hide', text: {
-        uz: "Mana! Hammasi g'oyib bo'ldi, sahifada faqat sarlavha qoldi. O'tgan darsda none aynan shuni qilishini bilgan edik.",
-        ru: 'Вот! Всё исчезло, на странице остался только заголовок. На прошлом уроке мы узнали, что none так и делает.',
-        en: 'There! Everything disappeared, only the heading is left. In the last lesson we learned that none does exactly that.' } },
+        uz: "Hammasi g'oyib bo'ldi, sahifada faqat sarlavha qoldi. O'tgan darsda none shunday ishlashini ko'rgan edik, esingizdami?",
+        ru: 'Всё исчезло, на странице остался только заголовок. Помнишь, на прошлом уроке none так и работал?',
+        en: 'Everything disappeared, only the heading is left. Remember, in the last lesson none worked exactly like this?' } },
       { k: 'plan', text: {
-        uz: "Endi havolalarni joyiga qaytaraman. Inspektorga qarang-chi: uchalasining kengligi uch xil, men esa ularni teng tugmalarga aylantirmoqchiman. Menda vaqtni tejaydigan bir hiyla bor: har bir havolaga faqat width yuz yigirma piksel beraman, boshqa hech narsa yozmayman. Hammasi teng bo'lib qolishi kerak-ku!",
-        ru: 'Возвращаю ссылки на место. Смотри в Инспектор: ширина у всех трёх разная, а я хочу сделать из них одинаковые кнопки. У меня есть хитрость, чтобы сэкономить время: даю каждой ссылке только width сто двадцать пикселей и больше ничего не пишу. Все должны стать равными, разве нет?',
-        en: 'I’m putting the links back. Look at the Inspector: all three widths are different, and I want equal buttons. I have a time-saving trick: I give each link only width one hundred twenty pixels and write nothing else. They should all become equal, right?' } },
+        uz: "Endi havolalarni joyiga qaytaraman. Inspektorga qarang-chi: uchalasining kengligi uch xil, men esa ularni teng tugmalarga aylantirmoqchiman. Kecha internetda bir maslahat o'qidim: «Hamma havolaga bir xil width bering, tamom». Juda oddiy ko'rinadi-ku! Har biriga width yuz yigirma piksel yozaman, boshqa hech narsa kerak emas.",
+        ru: 'Возвращаю ссылки на место. Смотри в Инспектор: ширина у всех трёх разная, а я хочу сделать из них одинаковые кнопки. Вчера в интернете я прочитал совет: «Дай всем ссылкам одинаковый width — и всё». Выглядит очень просто! Дам каждой ссылке width сто двадцать пикселей, больше ничего не нужно.',
+        en: 'I’m putting the links back. Look at the Inspector: all three widths are different, and I want equal buttons. Yesterday I read a tip online: “Give all the links the same width, and that’s it.” It looks very simple! I’ll give each link width one hundred twenty pixels, nothing else is needed.' } },
       { k: 'think', text: {
-        uz: "Siz nima deb o'ylaysiz, hiylam ishlaydimi? Javobni hozir aytmayman: dars oxirida Inspektorning o'zi hal qiladi.",
-        ru: 'Как думаешь, моя хитрость сработает? Ответ пока не скажу: в конце урока его покажет сам Инспектор.',
-        en: 'What do you think, will my trick work? I won’t say yet: at the end of the lesson the Inspector itself will show.' } }
+        uz: "Bu maslahatga ishonsa bo'ladimi, yo'qmi? Havolalar shunda bir xil tugmalarga aylanarmikin? Inspektor hammasini ko'rsatadi, inline-block sirini ham shunda ochamiz.",
+        ru: 'Можно ли верить этому совету? Станут ли ссылки одинаковыми кнопками? Инспектор всё покажет, и тогда же раскроем секрет inline-block.',
+        en: 'Can this tip be trusted? Will the links turn into equal buttons that way? The Inspector will show everything, and that’s when we’ll reveal the secret of inline-block.' } }
     ]
   },
   e1Edits: COMMON.concat([

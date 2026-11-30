@@ -6924,14 +6924,14 @@ const C = {
   },
   s1: {
     eyebrow: L3("Telefonda buzilgan sayt", 'Сайт ломается на телефоне', 'A site that breaks on a phone'),
-    say: L3("Salom! Mana mening saytim: tepada yangi o'yin haqida banner, pastida uchta karta. Kompyuterda hammasi chiroyli turibdi. Endi oyna telefondek torayadi. Qarang-chi: banner ekrandan chiqib ketdi, kartalar esa siqilib qoldi! Saytni ko'pchilik telefondan ochadi-ku, bunday sayt ularga yoqmaydi. Qani, «Aylantirish» tugmasini bosib, nima bo'lishini ko'ring.",
+    say: L3("O'yin saytimga qarang: tepada banner, pastida uchta karta. Kompyuterda hammasi joyida turibdi. Endi oyna telefondek torayadi. Qarang-chi: banner ekrandan chiqib ketdi, kartalar esa siqilib qoldi! Saytni ko'pchilik telefondan ochadi-ku, bunday sayt ularga yoqmaydi. Buni tuzatish uchun «Aylantirish» tugmasini bosing.",
       'Привет! Смотри, на компьютере мой сайт красивый: сверху баннер, ниже три карточки. Но сейчас окно сузится, как у телефона. Смотри, что будет: баннер вылез за экран, а карточки сжались. А ведь сайты чаще всего открывают с телефона! Нажми «Превратить».',
       'Hi! Look, my site looks great on a computer: a banner on top, three cards below. But now the window will get narrow, like a phone. Watch what happens: the banner sticks out of the screen, and the cards get squeezed. And most people open sites on their phones! Tap “Transform”.'),
-    magic: L3("Voy, qarang! Banner endi ekranga to'liq sig'di, kartalar esa telefonda ustma-ust terilib oldi. Ishonmasangiz, pastdagi tugmalar bilan kompyuterni ham, telefonni ham sinab ko'ring-chi.", 'Вот! Теперь баннер помещается в экран, а карточки на телефоне стоят друг под другом. Переключай компьютер и телефон кнопками внизу.', 'There! Now the banner fits the screen, and on a phone the cards stack one under another. Switch between computer and phone with the buttons below.'),
-    magicP: L3("Bunga ikkita narsa sabab bo'ldi. Biri foiz: u o'lcham oynaning qancha qismi bo'lishini aytadi. Ikkinchisi media qoidasi: u ekranning o'lchamiga qarab ishlaydi. Shuning uchun sayt ekranga moslashib oldi. Bunday saytni moslashuvchan sayt deyishadi.", 'Это сделали две вещи. Проценты, то есть «какая часть окна», и media, то есть правило, которое смотрит на размер экрана. Сайт подстроился под экран. Это называют адаптивным сайтом.', 'Two things did it. Percent, meaning what part of the window, and media, meaning a rule that looks at the screen size. The site adapted to the screen. That’s called a responsive site.'),
-    done: L3("Bugun siz ham saytni har qanday ekranga moslashtirishni o'rganasiz. Endi bir garov o'ynaymiz! Saytimni ilk bor moslashtirganimda, media qoidasini kodning eng tepasiga, oddiy qoidalardan oldin qo'ygandim. Men aytaman: qoidaning joyi muhim emas, u baribir ishlaydi. Siz qaysi tarafdasiz? Kim yutganini darsning so'nggi ekranida ko'ramiz.",
-      'Сегодня ты научишься подстраивать сайт под любой экран. Но сначала загадка. В первый раз я написал правило media в самом верху кода, до обычных правил. По-моему, место не важно, всё равно сработает. Как думаешь, я прав? Ответ найдём вместе в конце урока.',
-      'Today you’ll learn to fit a site to any screen. But first, a riddle. The first time, I put the media rule at the very top of the code, before the ordinary rules. I think the place doesn’t matter, it’ll still work. What do you think, am I right? We’ll find the answer together at the end of the lesson.'),
+    magic: L3("Ko'rdingizmi? Banner endi ekranga to'liq sig'di, kartalar esa telefonda ustma-ust terilib oldi! Ishonmasangiz, pastdagi tugmalar bilan kompyuterni ham, telefonni ham sinab ko'ring-chi.", 'Вот! Теперь баннер помещается в экран, а карточки на телефоне стоят друг под другом. Переключай компьютер и телефон кнопками внизу.', 'There! Now the banner fits the screen, and on a phone the cards stack one under another. Switch between computer and phone with the buttons below.'),
+    magicP: L3("Banner foiz tufayli sig'di, kartalar esa media qoidasi tufayli ustma-ust turdi. Foiz bannerga oynaning qancha qismini olishini aytadi, media qoidasi esa ekran qanchalik keng ekaniga qarab ishga tushadi. Shunday saytni moslashuvchan sayt deyishadi.", 'Это сделали две вещи. Проценты, то есть «какая часть окна», и media, то есть правило, которое смотрит на размер экрана. Сайт подстроился под экран. Это называют адаптивным сайтом.', 'Two things did it. Percent, meaning what part of the window, and media, meaning a rule that looks at the screen size. The site adapted to the screen. That’s called a responsive site.'),
+    done: L3("Bugun siz ham saytni har qanday ekranga moslashtirishni o'rganasiz. Hozir esa bitta gap meni o'ylantiryapti. Kecha saytim haqida bir tomoshabin yozibdi: telefonda banner ekrandan chiqib ketgan. Men unga: «Ishonmayman, media qoidam kodning eng tepasida turibdi-ku», deb javob yozdim. Sizningcha, kim rost aytyapti: tomoshabinmi yoki men? Buni oxirida kodning o'zi hal qiladi.",
+      'Сегодня ты научишься подстраивать сайт под любой экран. А пока меня беспокоит одно письмо. Вчера зритель написал про мой сайт: на телефоне баннер вылезает за экран. Я ответил: «Не верю, правило media у меня в самом верху кода!» Как думаешь, кто говорит правду: зритель или я? В конце это решит сам код.',
+      'Today you’ll learn to fit a site to any screen. For now, one message is bothering me. Yesterday a visitor wrote about my site: on a phone the banner sticks out of the screen. I answered: “I don’t believe it, my media rule is at the very top of the code!” What do you think, who is telling the truth: the visitor or me? In the end, the code itself will decide.'),
     ask: L3('«Aylantirish» tugmasini bosing', 'Нажми «Превратить»', 'Tap “Transform”'),
     askDone: L3("Foiz va @media", 'Проценты и @media', 'Percent and @media')
   },
@@ -6947,8 +6947,8 @@ const C = {
       'First, the banner. Right now it’s seven hundred pixels wide. On a computer it fits easily.'),
     sayPhone: L3("Endi oyna telefondek torayib, uch yuz oltmish pikselga tushdi. Yetti yuz piksellik banner bunga sig'maydi-ku! Pastda paydo bo'lgan chiziqqa qarang: endi saytni yonga surish kerak.", 'Теперь окно как у телефона: триста шестьдесят пикселей. Семьсот пикселей сюда не влезают, сайт стал прокручиваться вбок. Посмотри на полосу прокрутки внизу.', 'Now the window is like a phone: three hundred sixty pixels. Seven hundred pixels don’t fit, so the site scrolls sideways. Look at the scrollbar at the bottom.'),
     sayPct: L3("Endi yetti yuz piksel o'rniga yuz foiz yozamiz. Yuz foiz oynaning butun eni degani: oyna qancha keng bo'lsa, banner ham shuncha keng bo'ladi. Qarang-chi, telefonda u ekranga roppa-rosa sig'di!", 'Сто процентов — то есть вся ширина. Баннер такой же широкий, как окно. На телефоне он поместился ровно по экрану.', 'A hundred percent means the whole width. The banner is as wide as the window. On a phone it fits the screen exactly.'),
-    sayWide: L3("Kompyuterga qaytsak-chi? Qoida o'sha-o'sha, banner esa endi kompyuter oynasining ham butun eniga cho'zildi. Ko'rdingizmi, bitta qoida ikkala ekranga ham mos keldi!", 'И на компьютере то же правило: баннер снова во всю ширину. Одно правило подошло обоим экранам.', 'On a computer, the same rule: the banner is again the full width. One rule fits both screens.'),
-    done: L3("Demak, piksel qaysi ekranda bo'lmasin bir xil qoladi, foiz esa oyna bilan birga kengayib, torayadi.", 'Значит, пиксели всегда одинаковые, а проценты меняются вместе с окном.', 'So pixels always stay the same, and percent changes with the window.'),
+    sayWide: L3("Kompyuterga qaytsak-chi? Qoida o'sha-o'sha, banner esa endi kompyuter oynasining ham butun eniga cho'zildi. Bitta qoida ikkala ekranga ham mos keldi, ko'ryapsizmi!", 'И на компьютере то же правило: баннер снова во всю ширину. Одно правило подошло обоим экранам.', 'On a computer, the same rule: the banner is again the full width. One rule fits both screens.'),
+    done: L3("Piksel qaysi ekranda bo'lmasin o'z o'lchamida qotib turadi, foiz esa oyna bilan birga kengayib, torayadi.", 'Значит, пиксели всегда одинаковые, а проценты меняются вместе с окном.', 'So pixels always stay the same, and percent changes with the window.'),
     askStart: L3("Qarang: kompyuterda 700px", 'Смотри: 700px на компьютере', 'Watch: 700px on a computer'),
     askPhone: L3("Qarang: telefonda sig'madi", 'Смотри: на телефоне не влез', 'Watch: it doesn’t fit on a phone'),
     askPct: L3("Qarang: 100 foiz — butun en", 'Смотри: 100 процентов — вся ширина', 'Watch: 100 percent is the full width'),
@@ -6957,7 +6957,7 @@ const C = {
   },
   s3: {
     eyebrow: L3("Butun en bo'ylab", 'Во всю ширину', 'Full width'),
-    say: L3("Qani, endi bannerni o'zingiz tuzatib ko'ring! U har qanday ekranda oynaning butun eniga cho'zilib tursin: width uchun qiymat yozing. Keyin pastdagi tugmalar bilan bannerni ikkala ekranda ko'rib chiqing.",
+    say: L3("Bannerni endi o'zingiz tuzatib ko'ring! U har qanday ekranda oynaning butun eniga cho'zilib tursin: width uchun qiymat yozing. Keyin pastdagi tugmalar bilan bannerni ikkala ekranda ko'rib chiqing.",
       'Теперь твоя очередь. Пусть баннер на любом экране будет во всю ширину: впиши значение ширины. Потом проверь на компьютере и на телефоне.',
       'Now it’s your turn. Make the banner full width on any screen: type the width value. Then check it on the computer and the phone.'),
     msgs: {
@@ -6966,7 +6966,7 @@ const C = {
       noPct: L3("Son yozilibdi, lekin yonida foiz belgisi yo'q. Usiz brauzer bu sonni tushunmaydi.", 'Число есть, а знака процента нет.', 'There’s a number but no percent sign.'),
       otherPct: L3("Bu oynaning faqat bir qismi bo'ladi. O'ylab ko'ring-chi, butun en necha foiz?", 'Это только часть ширины. Сколько процентов — вся ширина?', 'That’s only part of the width. What percent is the whole width?'),
       bad: L3("Brauzer bunday qiymatni tanimadi. Oldin sonni, keyin foiz belgisini yozing.", 'Браузер не узнал это значение. Напиши число и знак процента.', 'The browser didn’t recognize that value. Write a number and a percent sign.'),
-      other: L3("Bunday qiymat bannerni oynaning chetidan chetigacha cho'zmaydi. Oynaning hammasini egallash uchun necha foiz kerak?", 'Это другое значение. Нужна вся ширина в процентах.', 'That’s a different value. We need the whole width in percent.')
+      other: L3("Bunday qiymat bannerni oynaning chetidan chetigacha cho'zmaydi. Butun oynaga yetishi uchun necha foiz kerak?", 'Это другое значение. Нужна вся ширина в процентах.', 'That’s a different value. We need the whole width in percent.')
     },
     hints: [
       L3("Biror narsaning hammasi necha foiz bo'ladi, esingizdami?", 'Сколько процентов — это всё целиком?', 'How many percent is the whole thing?'),
@@ -6978,7 +6978,7 @@ const C = {
   },
   s4: {
     eyebrow: L3("px yoki foiz?", 'px или проценты?', 'px or percent?'),
-    say: L3("Saytimga yana bir nechta narsa qo'shmoqchiman. Har bir vazifani o'qing-da, o'lchami uchun nima kerakligini tanlang: piksel yoki foiz.",
+    say: L3("Saytimga yana bir nechta narsa qo'shmoqchiman. Har birining o'lchami qanday bo'lishi kerak: piksel yoki foiz? Kartochkalarni o'qib, tanlang.",
       'Теперь проверь себя. Я скажу задачу, а ты выбери, что нужно: пиксели или проценты.',
       'Now check yourself. I’ll say a task, and you pick what’s needed: pixels or percent.'),
     ask: L3("Buning uchun nima kerak?", 'Что для этого нужно?', 'What does this need?'),
@@ -6989,16 +6989,16 @@ const C = {
       { t: L3("Logotip har qanday ekranda aynan qirq piksel.", 'Логотип на любом экране ровно сорок пикселей.', 'The logo is exactly forty pixels on any screen.'), right: 'px', why: L3("Logotip qaysi ekranda bo'lmasin, qirq pikselligicha qoladi. O'zgarmaydigan o'lcham piksel bilan yoziladi.", 'Размер всегда одинаковый, значит, пиксели.', 'The size never changes, so pixels.') },
       { t: L3("Rasm oynaning yarmini egallasin.", 'Картинка должна занимать половину окна.', 'The picture should take half the window.'), right: '%', why: L3("Oynaning yarmi ellik foiz bo'ladi: oyna torayadimi, kengayadimi, rasm doim uning yarmini oladi.", 'Половина окна — это пятьдесят процентов.', 'Half the window is fifty percent.') },
       { t: L3("Banner har qanday ekranda butun en bo'ylab tursin.", 'Баннер на любом экране во всю ширину.', 'The banner is full width on any screen.'), right: '%', why: L3("Butun en har qanday ekranda yuz foiz bo'ladi, xuddi biz bannerga yozgandek.", 'Вся ширина — это сто процентов.', 'The whole width is a hundred percent.') },
-      { t: L3("Tugma doim bir xil: yuz yigirma piksel.", 'Кнопка всегда одинаковая: сто двадцать пикселей.', 'The button is always the same: a hundred twenty pixels.'), right: 'px', why: L3("Tugma hamma ekranda bir xil bo'lsin degan ekanmiz, uning o'lchamini pikselda yozamiz.", 'Всегда одинаковая, значит, пиксели.', 'Always the same, so pixels.') }
+      { t: L3("Tugma doim bir xil: yuz yigirma piksel.", 'Кнопка всегда одинаковая: сто двадцать пикселей.', 'The button is always the same: a hundred twenty pixels.'), right: 'px', why: L3("Tugma hamma ekranda bir xil bo'lsin degan ekanmiz, uning o'lchamini piksel bilan yozamiz.", 'Всегда одинаковая, значит, пиксели.', 'Always the same, so pixels.') }
     ],
     right: L3("To'ppa-to'g'ri!", 'Точно!', 'Exactly!'),
-    ok: L3("Logotipdan tugmagacha hammasiga mos o'lcham topdingiz! Qayerda piksel, qayerda foiz kerakligi endi sizga tushunarli.", 'Всё верно! Ты не путаешь пиксели и проценты.', 'All correct! You don’t mix up pixels and percent.')
+    ok: L3("Logotipdan tugmagacha hammasiga mos o'lcham topdingiz! Qoida oddiy: o'zgarmaydigan o'lcham piksel bilan, oynaga qarab o'zgaradigani esa foiz bilan yoziladi.", 'Всё верно! Ты не путаешь пиксели и проценты.', 'All correct! You don’t mix up pixels and percent.')
   },
   s5: {
     eyebrow: L3("@media", '@media', '@media'),
     help: [
-      L3("Kartalarga bir qarang-chi, oyna kengligiga ham. Oyna tor bo'lsa, kartalar ustma-ust turadi, keng bo'lsa, yana qatorga tiziladi.", 'Посмотри на карточки и ширину окна: в узком окне они друг под другом, в широком — в ряд.', 'Look at the cards and the window width: in a narrow window they stack, in a wide one they sit in a row.'),
-      L3("Hammasi shartga bog'liq: media ichidagi qoidalar faqat shart bajarilgandagina ishlaydi. max-width olti yuz piksel bo'lsa, bu «oyna olti yuz pikseldan keng bo'lmasa», degani.", 'Правила внутри media работают, только когда выполнено условие. max-width шестьсот пикселей — значит, окно не шире шестисот.', 'Rules inside media only work when the condition is met. max-width six hundred pixels means the window is no wider than six hundred.'),
+      L3("Oyna kengligi o'zgarganda kartalar nima qilishini kuzating: tor oynada ustma-ust turadi, keng oynada yana qatorga tizilib oladi.", 'Посмотри на карточки и ширину окна: в узком окне они друг под другом, в широком — в ряд.', 'Look at the cards and the window width: in a narrow window they stack, in a wide one they sit in a row.'),
+      L3("Hammasi shartga bog'liq: media ichidagi qoidalar faqat shart to'g'ri bo'lsagina ishlaydi. Qavs ichida max-width olti yuz piksel turgan bo'lsa, «oyna olti yuz pikseldan keng bo'lmasa, qoida ishlasin» deb o'qiymiz.", 'Правила внутри media работают, только когда выполнено условие. max-width шестьсот пикселей — значит, окно не шире шестисот.', 'Rules inside media only work when the condition is met. max-width six hundred pixels means the window is no wider than six hundred.'),
       L3("Soyabonni doim ochib yurmaysiz-ku, faqat yomg'ir yog'sa ochasiz. media qoidasi uchun tor oyna xuddi yomg'irga o'xshaydi: oyna torayishi bilan qoida ishga tushadi, kengayishi bilan to'xtaydi.", 'Зонт открывают, только когда идёт дождь. Правило media так же работает, только когда окно узкое.', 'You open an umbrella only when it rains. A media rule works only when the window is narrow.')
     ],
     say: L3("Banner joyiga keldi, endi kartalarga o'tamiz. Kompyuterda ular qatorda chiroyli turibdi. Telefonda-chi? Qani, ko'ramiz.",
@@ -7007,7 +7007,7 @@ const C = {
     sayTight: L3("Telefonda esa kartalar siqilib qolibdi, yozuvlar ham zo'rg'a sig'yapti. Bunday tor ekranda ularni ustma-ust qo'ysak, ancha yaxshi bo'lardi.", 'На телефоне карточки сжались, надписи еле помещаются. На телефоне лучше поставить их друг под другом.', 'On a phone the cards are squeezed, and the labels barely fit. On a phone it’s better to stack them.'),
     sayMedia: L3("Kodga media qoidasini qo'shdik. Qavslar ichida uning sharti turibdi: max-width olti yuz piksel. max-width inglizchada «eng katta en» degani. Demak, oyna olti yuz pikseldan keng bo'lmasagina, ichidagi qoida ishlaydi. Qarang, telefonda kartalar shu zahoti ustma-ust terilib oldi!", 'Это правило media. В скобках условие: max-width шестьсот пикселей, то есть «если окно не шире шестисот пикселей». Правило внутри работает только тогда. На телефоне карточки встали друг под другом.', 'This is a media rule. In brackets is a condition: max-width six hundred pixels, meaning if the window is no wider than six hundred pixels. The rule inside works only then. On a phone the cards stacked.'),
     sayWide: L3("Kompyuterda-chi? Bu yerda oyna sakkiz yuz piksel, olti yuzdan kengroq. Shart bajarilmadi, shuning uchun qoida uxlab yotibdi, kartalar esa yana qatorda turibdi.", 'На компьютере окно восемьсот пикселей, это больше шестисот. Условие не выполнено, правило спит, карточки снова в ряд.', 'On a computer the window is eight hundred pixels, more than six hundred. The condition isn’t met, the rule sleeps, and the cards are in a row again.'),
-    done: L3("Xullas, media ichidagi qoidalar faqat shart bajarilganda uyg'onadi, qolgan paytda esa uxlab yotadi.", 'Значит, правила внутри media работают, только когда выполнено условие.', 'So the rules inside media only work when the condition is met.'),
+    done: L3("Media ichidagi qoidalar faqat shart to'g'ri bo'lganda uyg'onadi, qolgan paytda esa uxlab yotadi.", 'Значит, правила внутри media работают, только когда выполнено условие.', 'So the rules inside media only work when the condition is met.'),
     askStart: L3("Qarang: kompyuterda qatorda", 'Смотри: на компьютере в ряд', 'Watch: in a row on a computer'),
     askTight: L3("Qarang: telefonda siqildi", 'Смотри: на телефоне тесно', 'Watch: squeezed on a phone'),
     askMedia: L3("Qarang: @media — telefonda ustma-ust", 'Смотри: @media — на телефоне столбиком', 'Watch: @media stacks them on a phone'),
@@ -7021,7 +7021,7 @@ const C = {
       'Your turn. Make the cards stack in windows six hundred pixels wide and narrower: type the value in the condition.'),
     msgs: {
       empty: L3("Shartga hali hech narsa yozilmabdi. Qiymatni yozing.", 'Впиши значение.', 'Type the value.'),
-      noPx: L3("Son yozilibdi, lekin px qolib ketibdi. px bo'lmasa, brauzer shartni tushunmaydi va butun media qoidasini o'tkazib yuboradi.", 'Число есть, а px нет. Без них браузер выбросит всё правило media.', 'There’s a number but no px. Without it the browser throws the whole media rule away.'),
+      noPx: L3("px qolib ketibdi-ku: son bor, birligi yo'q. Birliksiz brauzer shartni tushunmaydi va butun media qoidasini o'tkazib yuboradi.", 'Число есть, а px нет. Без них браузер выбросит всё правило media.', 'There’s a number but no px. Without it the browser throws the whole media rule away.'),
       bad: L3("Bu qiymat brauzerga notanish ekan. Sonni yozing-da, yoniga px qo'shing.", 'Браузер не узнал это значение. Напиши число и px.', 'The browser didn’t recognize that value. Write a number and px.'),
       other: L3("Bu boshqa chegara bo'lib qoldi. Bizga olti yuz piksellik chegara kerak.", 'Это другая граница. Нужно шестьсот пикселей.', 'That’s a different breakpoint. We need six hundred pixels.')
     },
@@ -7030,12 +7030,12 @@ const C = {
       L3("Bu yerga son bilan px harflari kerak, xuddi oddiy o'lchamdagidek.", 'Нужны число и буквы px.', 'You need the number and the letters px.'),
       L3("Olti yuz deb yozing, yoniga px qo'shing-da, «Tekshirish»ni bosing.", 'Впиши шестьсот и px, потом нажми «Проверить».', 'Type six hundred and px, then tap Check.')
     ],
-    ok: L3("Barakalla! Telefonda kartalar ustma-ust terildi. Endi kompyuterda ham bir tekshirib ko'ring.", 'Молодец! На телефоне карточки друг под другом. Проверь и на компьютере.', 'Well done! On a phone the cards stack. Check the computer too.'),
+    ok: L3("Barakalla! Telefonda kartalar ustma-ust terildi. Kompyuter oynasida ular qayerda qolganini ham ko'ring-chi.", 'Молодец! На телефоне карточки друг под другом. Проверь и на компьютере.', 'Well done! On a phone the cards stack. Check the computer too.'),
     ask: L3("Kartalar 600 piksel va undan tor oynada ustma-ust tursin", "Карточки столбиком в окнах 600 пикселей и уже", "Cards stacked in windows 600 pixels and narrower")
   },
   s7: {
     eyebrow: L3("Ishlaydimi?", 'Сработает?', 'Will it work?'),
-    say: L3("Qani, endi brauzerning ishini o'zingiz qilib ko'ring! Men oyna kengligini va shartni ko'rsataman, siz ularni solishtirasiz: qoida ishlaydimi yoki uxlab qoladimi? Shuni tanlang.",
+    say: L3("Endi brauzerning ishini o'zingiz qilib ko'ring! Men oyna kengligini va shartni ko'rsataman, siz ularni solishtirasiz: qoida ishlaydimi yoki uxlab qoladimi? Shuni tanlang.",
       'Теперь проверь себя. Я покажу ширину окна и условие media, а ты выбери: правило сработает или будет спать.',
       'Now check yourself. I’ll show the window width and a media condition, and you pick: will the rule work or sleep?'),
     ask: L3("Bu oynada qoida ishlaydimi?", 'Сработает ли правило в этом окне?', 'Will the rule work in this window?'),
@@ -7052,21 +7052,21 @@ const C = {
       { mq: '(max-width: 600px)', vw: 600, right: 'yes', why: L3("Oyna olti yuz piksel, bu chegaraning o'zi. Undan katta emas-ku, shuning uchun qoida ishlaydi.", 'Шестьсот — ровно граница. Не больше, значит, работает.', 'Six hundred is exactly the breakpoint. It’s not more, so it works.') }
     ],
     right: L3("Topdingiz!", 'Точно!', 'Exactly!'),
-    ok: L3("Uchala oynada ham adashmadingiz! media shartini xuddi brauzerdek tekshirasiz.", 'Всё верно! Ты читаешь условие media, как браузер.', 'All correct! You read media conditions like a browser.')
+    ok: L3("Uchala oynada ham adashmadingiz! media shartini xuddi brauzerdek tekshira olasiz.", 'Всё верно! Ты читаешь условие media, как браузер.', 'All correct! You read media conditions like a browser.')
   },
   s8: {
     eyebrow: L3("Telefonda yana nima?", 'Что ещё на телефоне?', 'What else on a phone?'),
     help: [
       L3("Bannerni kuzatib turing: telefonda u g'oyib bo'ladi, kompyuterda esa o'z joyida turaveradi.", 'Посмотри на баннер: на телефоне он пропадает, а на компьютере остаётся.', 'Look at the banner: on a phone it disappears, and on a computer it stays.'),
       L3("Buni media qoidasi qilyapti. Uning ichida telefon uchun istagan narsani o'zgartirsa bo'ladi: joylashuvni ham, o'lchamni ham. Hatto butunlay yashirsa ham bo'ladi, buning uchun display none yoziladi.", 'Внутри media можно писать любые изменения для телефона: расположение, размеры, что спрятать. display none прячет элемент.', 'Inside media you can write any change for a phone: layout, sizes, what to hide. display none hides an element.'),
-      L3("Safarga chiqayotganda sumkaga hamma narsani solmaysiz-ku, keraksizini uyda qoldirasiz. display none telefonda aynan shu ishni qiladi: ortiqcha narsani «uyda qoldiradi».", 'В дорогу не берут всё подряд — лишнее оставляют дома. На телефоне лишнее так же прячут через display none.', 'You don’t pack everything for a trip; you leave extras at home. On a phone you hide extras with display none.')
+      L3("Sumkangizni yig'ayotganda keraksiz narsani uyda qoldirasiz, shunday emasmi? display none telefonda aynan shu ishni qiladi: ortiqcha narsani «uyda qoldiradi».", 'В дорогу не берут всё подряд — лишнее оставляют дома. На телефоне лишнее так же прячут через display none.', 'You don’t pack everything for a trip; you leave extras at home. On a phone you hide extras with display none.')
     ],
-    say: L3("media qoidasi faqat kartalarni emas, sahifadagi istalgan narsani o'zgartira oladi. Masalan, telefonning ekrani kichkina, banner esa undan ancha joy olib qo'yibdi.",
+    say: L3("Bannerga qaraymiz. media qoidasi faqat kartalarni emas, sahifadagi istalgan narsani o'zgartira oladi. Masalan, telefonning ekrani kichkina, banner esa undan ancha joy olib qo'yibdi.",
       'Внутри media можно менять не только карточки, а что угодно. Например, на телефоне экран маленький, а баннер занимает много места.',
       'Inside media you can change anything, not just the cards. For example, a phone screen is small, and the banner takes up a lot of space.'),
     sayHide: L3("Kodga yana bitta media qoidasi qo'shdik, ichida display none turibdi. Esingizdami, display darsida none narsalarni yashirgan edi? Qarang, telefonda banner g'oyib bo'ldi, kartalarga esa joy ko'payib qoldi!", 'Ещё одно правило media: display none, то есть «спрятать». На телефоне баннер исчез, карточкам стало просторнее.', 'One more media rule: display none, meaning hide. On a phone the banner disappeared, and the cards got more room.'),
     sayWide: L3("Kompyuter oynasiga qaytamiz: banner o'z joyida turibdi, chunki keng oynada shart bajarilmaydi.", 'А на компьютере баннер на месте: там условие не выполняется.', 'On a computer the banner is still there: the condition isn’t met.'),
-    done: L3("Shunday qilib, telefonga kerakli hamma o'zgarishni media ichiga yozamiz: joylashuvni ham, o'lchamni ham, yashirishni ham.", 'Значит, внутри media пишут изменения для телефона: расположение, размеры, что спрятать.', 'So inside media you write the changes for a phone: layout, sizes, what to hide.'),
+    done: L3("Telefon uchun nima o'zgarishi kerak bo'lsa, hammasini media ichiga yozamiz: joylashuvni ham, o'lchamni ham, yashirishni ham.", 'Значит, внутри media пишут изменения для телефона: расположение, размеры, что спрятать.', 'So inside media you write the changes for a phone: layout, sizes, what to hide.'),
     askStart: L3("Qarang: telefonda banner", 'Смотри: баннер на телефоне', 'Watch: the banner on a phone'),
     askHide: L3("Qarang: display none — yashirildi", 'Смотри: display none — спрятан', 'Watch: display none hides it'),
     askWide: L3("Qarang: kompyuterda joyida", 'Смотри: на компьютере на месте', 'Watch: still there on a computer'),
@@ -7087,7 +7087,7 @@ const C = {
       L3("Yashirish uchun display qiymatiga none yoziladi. none inglizchada «hech qaysi» degani.", 'Спрятать — это none.', 'Hiding is none.'),
       L3("Maydonga none deb yozing-da, «Tekshirish»ni bosing.", 'Впиши none и нажми «Проверить».', 'Type none and tap Check.')
     ],
-    ok: L3("Ajoyib! Telefonda banner yashirindi, kompyuterda esa o'z joyida qoldi.", 'Отлично! На телефоне баннер спрятан, а на компьютере на месте.', 'Great! The banner is hidden on a phone and still there on a computer.'),
+    ok: L3("Banner telefonda g'oyib bo'ldi, kompyuterda esa o'z joyida turibdi!", 'Отлично! На телефоне баннер спрятан, а на компьютере на месте.', 'Great! The banner is hidden on a phone and still there on a computer.'),
     ask: L3("Telefonda bannerni yashiring", 'Спрячь баннер на телефоне', 'Hide the banner on a phone')
   },
   s10: {
@@ -7110,7 +7110,7 @@ const C = {
       { t: L3("Kartalar o'rtasida hamma ekranda sakkiz piksel bo'lsin.", 'Между карточками на всех экранах восемь пикселей.', 'There should be eight pixels between the cards on every screen.'), right: 'always', why: L3("Sakkiz piksellik oraliq hamma ekranda bir xil, unga shart kerak emas: oddiy qoida yetadi.", 'Везде одинаково — значит, обычное правило.', 'The same everywhere, so an ordinary rule.') }
     ],
     right: L3("Xuddi shunday!", 'Точно!', 'Exactly!'),
-    ok: L3("Qoyil, to'rttala qoida ham o'z joyini topdi! Endi qaysi qoida qayerga yozilishini aniq bilasiz.", 'Всё верно! Ты знаешь, какое правило куда писать.', 'All correct! You know which rule goes where.')
+    ok: L3("To'rttala qoida ham o'z joyini topdi: telefonga kerak bo'lsa, media ichiga, hammaga kerak bo'lsa, oddiy qoidaga yozamiz.", 'Всё верно! Ты знаешь, какое правило куда писать.', 'All correct! You know which rule goes where.')
   },
   s11: {
     eyebrow: L3("Qachon ishlamaydi", 'Когда не работает', 'When it doesn’t work'),
@@ -7122,10 +7122,10 @@ const C = {
     say: L3("Saytimni moslashtirayotganda media qoidasini bir necha marta buzib qo'ygandim. Keling, o'sha uchta xatoni telefonda birga ko'ramiz. Hozircha hammasi joyida: kartalar ustma-ust turibdi.",
       'И в правиле media бывают ошибки. Давай посмотрим на три на телефоне. Сейчас всё правильно: карточки друг под другом.',
       'Media rules have mistakes too. Let’s look at three on a phone. Right now everything is correct: the cards are stacked.'),
-    sayParens: L3("Birinchi xatom: shartni qavssiz yozibman. Brauzer uni tushunmadi va butun media qoidasini o'tkazib yubordi. Ko'rdingizmi, kartalar yana qatorga qaytdi.", 'Первая: условие без скобок. Браузер его не понял и выбросил всё правило media. Карточки снова в ряд.', 'The first: the condition has no brackets. The browser didn’t understand it and threw the whole media rule away. The cards are in a row again.'),
-    sayPx: L3("Ikkinchisida olti yuzni yozibman-u, px qolib ketibdi. Brauzer bunday shartni ham tushunmaydi, shuning uchun qoidani yana o'tkazib yubordi.", 'Вторая: написано шестьсот, а px нет. Это тоже ошибка, браузер снова выбросил правило.', 'The second: six hundred is written, but no px. That’s a mistake too, and the browser threw the rule away again.'),
-    sayMin: L3("Uchinchisi ayyorroq: max o'rniga min yozibman. min-width inglizchada «eng kichik en» degani: bu shart oyna olti yuz piksel yoki undan keng bo'lsa bajariladi. Natijada qoida telefonda uxlab qoldi, keng kompyuterda esa kartalarni ustma-ust qo'yib qo'ydi. Hammasi teskari bo'lib ketdi!", "Третья — хитрее: min вместо max. min-width — то есть «если окно шестьсот пикселей или шире». Теперь правило спит на телефоне, а на широком компьютере ставит карточки столбиком. Всё наоборот!", "The third is sneakier: min instead of max. min-width means if the window is six hundred pixels or wider. Now the rule sleeps on a phone, and on a wide computer it stacks the cards. Backwards!"),
-    done: L3("Demak, shartni doim qavs ichiga olamiz, songa px qo'shamiz, telefon uchun esa max-width yozamiz.", 'Значит, условие пишут в скобках, число — с px, а для телефона нужен max-width.', 'So the condition goes in brackets, the number has px, and a phone needs max-width.'),
+    sayParens: L3("Birinchi o'zgarishda shartdagi qavslarni olib tashladim. Brauzer shartni tushunmadi va butun media qoidasini o'tkazib yubordi. Ko'rdingizmi, kartalar yana qatorga qaytdi.", 'Первая: условие без скобок. Браузер его не понял и выбросил всё правило media. Карточки снова в ряд.', 'The first: the condition has no brackets. The browser didn’t understand it and threw the whole media rule away. The cards are in a row again.'),
+    sayPx: L3("Keyin olti yuzning yonidan px harflarini o'chirdim. Brauzer bunday shartni ham tushunmaydi, shuning uchun qoidani yana o'tkazib yubordi.", 'Вторая: написано шестьсот, а px нет. Это тоже ошибка, браузер снова выбросил правило.', 'The second: six hundred is written, but no px. That’s a mistake too, and the browser threw the rule away again.'),
+    sayMin: L3("Eng ayyori esa max o'rniga min yozish. min-width inglizchada «eng kichik en» degani: bu shart oyna olti yuz piksel yoki undan keng bo'lsa bajariladi. Natijada qoida telefonda uxlab qoldi, keng kompyuterda esa kartalarni ustma-ust qo'yib qo'ydi. Hammasi teskari bo'lib ketdi!", "Третья — хитрее: min вместо max. min-width — то есть «если окно шестьсот пикселей или шире». Теперь правило спит на телефоне, а на широком компьютере ставит карточки столбиком. Всё наоборот!", "The third is sneakier: min instead of max. min-width means if the window is six hundred pixels or wider. Now the rule sleeps on a phone, and on a wide computer it stacks the cards. Backwards!"),
+    done: L3("Shart to'g'ri ishlashi uchun uchta narsa kerak: qavslar, son yonida px va telefon uchun max-width.", 'Значит, условие пишут в скобках, число — с px, а для телефона нужен max-width.', 'So the condition goes in brackets, the number has px, and a phone needs max-width.'),
     askStart: L3("Qarang: hammasi to'g'ri", 'Смотри: всё правильно', 'Watch: everything is correct'),
     askParens: L3("Qarang: qavssiz", 'Смотри: без скобок', 'Watch: no brackets'),
     askPx: L3("Qarang: px yo'q", 'Смотри: нет px', 'Watch: no px'),
@@ -7134,7 +7134,7 @@ const C = {
   },
   s12: {
     eyebrow: L3("Tuzating", 'Исправь', 'Fix it'),
-    say: L3("Ana xolos, telefonda kartalar ustma-ust tursin, deb shart yozgandim, ular esa hamon qatorda qolib ketdi! Shartim mana shu maydonda. Unga diqqat bilan qarang-chi, nimasi yetishmayapti? Topsangiz, o'sha yerning o'zida tuzating.",
+    say: L3("Telefonda kartalar ustma-ust tursin, deb shart yozgan edim, ammo ular hamon yonma-yon turibdi! Shartim mana shu maydonda. Unga diqqat bilan qarang-chi, nimadir tushib qolibdi. Topsangiz, o'sha yerning o'zida tuzating.",
       'Ой, я написал, чтобы на телефоне карточки стояли друг под другом, а они в ряд! В поле — моё условие. Найди ошибку и исправь.',
       'Oops, I wrote that the cards should stack on a phone, but they’re in a row! My condition is in the field. Find the mistake and fix it.'),
     msgs: {
@@ -7155,14 +7155,14 @@ const C = {
   },
   s13: {
     eyebrow: L3('Xatoni toping', 'Найди ошибку', 'Find the bug'),
-    say: L3("Saytimni telefonda ochdim-u, yana nimadir buzilibdi. Kodda uchta qoida bor, bittasi esa ishlamayapti. Qaysi biri ekan? Sahifaga qarang-da, o'sha qoidani bosing.",
-      'Теперь проверь себя. Сайт открыт на телефоне. В коде три правила, но одно не работает. Посмотри на страницу и нажми это правило.',
-      'Now check yourself. The site is open on a phone. There are three rules in the code, but one doesn’t work. Look at the page and tap that rule.'),
+    say: L3("Tomoshabin yana yozibdi: telefonda saytim buzilgan. Qarasam, rost ekan! Sababi kodning uchta qoidasidan bittasida yashiringan. Sahifaga qarab, o'sha qoidani toping-da, ustiga bosing.",
+      'Зритель снова написал: на телефоне мой сайт сломался. Посмотрел, и правда! Причина спряталась в одном из трёх правил кода. Посмотри на страницу и нажми это правило.',
+      'The visitor wrote again: on a phone my site is broken. I looked, and it’s true! The cause is hiding in one of the three rules in the code. Look at the page and tap that rule.'),
     say2: L3("Bittasini tuzatdik, lekin telefonda yana bir narsa buzilib qolibdi: kartalar qatorga qaytib ketgan. Endi qaysi qoida ishlamay qoldi, topa olasizmi?", 'Класс, первая найдена! Теперь сломалось другое. Какое правило не работает?', 'Great, the first one is found! Now something else broke. Which rule doesn’t work?'),
     ask: L3('Ishlamayotgan qoidani bosing', 'Нажми правило, которое не работает', 'Tap the rule that doesn’t work'),
     fine: L3("Bu qoida o'z ishini qilyapti, buni sahifada ko'rib turibmiz. Telefonda kartalarga bir qarang-chi: ustma-ust turibdimi?", 'Это правило работает: на странице видно, что оно сделало. Что не так, как в коде?', 'This rule works: you can see what it did on the page. What doesn’t match the code?'),
     found: {
-      px: L3("Topdingiz! Chegaradagi olti yuzning yonida px yo'q edi, shuning uchun brauzer butun qoidani o'tkazib yuborgan.", 'Есть! У границы не было px.', 'Found it! The breakpoint had no px.'),
+      px: L3("Aynan o'sha! Chegaradagi olti yuzning yonida px yo'q edi, shuning uchun brauzer butun qoidani o'tkazib yuborgan.", 'Есть! У границы не было px.', 'Found it! The breakpoint had no px.'),
       min: L3("Ana, aybdor shu! U yerda min yozilgan edi, telefon uchun esa max kerak.", 'Есть! Для телефона нужен был max, а не min.', 'Found it! A phone needed max, not min.')
     },
     hint1: L3("Kartalarga qarang: telefonda ular ustma-ust turibdimi yoki yo'qmi?", 'Карточки на телефоне стоят друг под другом?', 'Are the cards stacked on the phone?'),
@@ -7174,11 +7174,11 @@ const C = {
       px: L3("Buzuq joy media qoidasida: olti yuzdan keyin px yo'q. O'sha qatorni bosing.", 'Ошибка в правиле media: после шестисот нет px. Нажми эту строку.', 'The bug is in the media rule: no px after six hundred. Tap that line.'),
       min: L3("Buzuq joy media qoidasida: u yerda min-width yozilgan. O'sha qatorni bosing.", 'Ошибка в правиле media: min-width. Нажми эту строку.', 'The bug is in the media rule: min-width. Tap that line.')
     },
-    ok: L3("Mana, saytim telefonda ham soz! Endi har safar saytni telefonda ham ochib ko'ramiz: buzilish shu yerda tez ko'rinadi.", 'Супер! Обе найдены. Ты проверяешь сайты как настоящий разработчик.', 'Super! Both found. You check sites like a real developer.')
+    ok: L3("Saytim telefonda ham soz! Endi har safar saytni telefonda ham ochib ko'ramiz: buzilish shu yerda tez ko'rinadi.", 'Супер! Обе найдены. Ты проверяешь сайты как настоящий разработчик.', 'Super! Both found. You check sites like a real developer.')
   },
   w1: {
     eyebrow: L3("Qoidani o'zingiz yozing", 'Напиши правило целиком', 'Write the rule yourself'),
-    say: L3("Endi bilganlaringizni bitta qoidaga yig'amiz! Olti yuz piksel va undan tor oynada banner yashirinsin: buning uchun media qoidasini boshidan oxirigacha o'zingiz yozing. Yozib bo'lgach, banner telefonda yo'qolib, kompyuterda qolayotganini o'zingiz ko'ring.",
+    say: L3("Endi bilganlaringizni bitta qoidaga yig'amiz! Olti yuz piksel va undan tor oynada banner yashirinsin: media qoidasining hammasini o'zingiz yozing. Yozib bo'lgach, banner telefonda yo'qolib, kompyuterda qolayotganini ko'rasiz.",
       'Теперь напиши правило media целиком. Пусть в окнах шириной шестьсот пикселей и уже баннер прячется. Потом проверь на телефоне и на компьютере.',
       'Now write the whole media rule yourself. Hide the banner in windows six hundred pixels wide and narrower. Then check on the phone and the computer.'),
     msgs: {
@@ -7191,7 +7191,7 @@ const C = {
       bad: L3("Brauzer shartni o'qiy olmadi. Qavs ichida max-width, ikki nuqta va px bilan son bo'lishi kerak.", 'Браузер не узнал условие. max-width, двоеточие и число с px.', 'The browser didn’t recognize the condition. max-width, a colon and a number with px.'),
       min: L3("Tor oyna uchun min-width emas, max-width kerak.", 'Для узкого окна нужен max-width.', 'A narrow window needs max-width.'),
       other: L3("Bu chegara vazifadagidan boshqacha. Bizga olti yuz piksel kerak.", 'Граница другая. Нужно шестьсот пикселей.', 'The breakpoint is different. We need six hundred pixels.'),
-      sel: L3("Ichkarida banner klassi kerak: oldin nuqta, keyin banner so'zi.", 'Селектор внутри: точка и класс баннера.', 'The selector inside: a dot and the banner’s class.'),
+      sel: L3("Ichkarida bannerning class nomi kerak: oldin nuqta, keyin banner so'zi.", 'Селектор внутри: точка и класс баннера.', 'The selector inside: a dot and the banner’s class.'),
       colon: L3("Ikki nuqta tushib qolibdi-ku: u xususiyat bilan qiymat o'rtasida turadi.", 'Между свойством и значением нет двоеточия.', 'There’s no colon between the property and the value.'),
       prop: L3("Bu xususiyat narsani yashira olmaydi, buni faqat display qila oladi.", 'Прячет свойство display.', 'The display property does the hiding.'),
       val: L3("Oz qoldi! display to'g'ri, faqat qiymati boshqa: yashirish uchun none kerak.", 'Чтобы спрятать, нужно none.', 'To hide it you need none.')
@@ -7201,23 +7201,23 @@ const C = {
       L3("Shartga max-width olti yuz px yoziladi. Ichkariga esa nuqta banner va display none kerak.", 'Условие: max-width 600px. Внутри: точка banner, display none.', 'Condition: max-width 600px. Inside: dot banner, display none.'),
       L3("Kod ostiga tayyor namunani qo'yib qo'ydim. Uni maydonga harfma-harf ko'chiring-da, «Tekshirish»ni bosing.", "Образец появился под кодом. Перепиши его в поле и нажми «Проверить».", "An example appeared under the code. Copy it into the field and tap Check.")
     ],
-    ok: L3("Zo'r chiqdi! Telefonda banner yashirindi, kompyuterda esa joyida turibdi. Bu media qoidasini boshidan oxirigacha o'zingiz yozdingiz!", 'Отлично! На телефоне баннер спрятан, на компьютере на месте. Правило написано тобой целиком.', 'Great! The banner is hidden on a phone and there on a computer. You wrote the whole rule yourself.'),
+    ok: L3("Telefonda banner yashirindi, kompyuterda esa joyida turibdi! Bu qoidaning har bir qavsi sizniki.", 'Отлично! На телефоне баннер спрятан, на компьютере на месте. Правило написано тобой целиком.', 'Great! The banner is hidden on a phone and there on a computer. You wrote the whole rule yourself.'),
     ask: L3("Telefonda bannerni yashiring: @media", 'Спрячь баннер на телефоне: @media', 'Hide the banner on a phone: @media')
   },
   s14: {
     eyebrow: L3("O'z saytingiz", 'Свой сайт', 'Your own site'),
-    say: L3("Endi esa o'z saytingizni moslashtirasiz! Chegarani ham, tor oynadagi banner va kartalar rangini ham o'zingiz tanlang. Keyin saytingizni ikkala ekranda ham ko'rib chiqing-da, «Tayyor»ni bosing.",
+    say: L3("Endi esa o'z saytingizni moslashtirasiz! Chegarani ham, tor oynada banner bilan kartalar qanday rangda bo'lishini ham o'zingiz tanlang. Keyin saytingizni ikkala ekranda ham ko'rib chiqing-da, «Tayyor»ni bosing.",
       'Теперь подстрой свой сайт. Сам выбери границу, цвет баннера и цвет карточек в узком окне. Потом переключи телефон и компьютер и нажми «Готово».',
       'Now make your own site responsive. Choose the breakpoint, the banner color and the card color for a narrow window. Then switch phone and computer and tap “Done”.'),
     msgs: {
       noPx: L3("Chegaraga px qo'shishni unutibsiz.", 'У границы нет px.', 'The breakpoint has no px.'),
       bp: L3("Bunday chegarani brauzer tanimadi: \u2063{w}\u2064. Son yozing-da, yoniga px qo'shing.", 'Браузер не узнал такую границу: \u2063{w}\u2064. Напиши число и px.', 'The browser didn’t recognize this breakpoint: \u2063{w}\u2064. Write a number and px.'),
-      range: L3("Chegara kamida uch yuz oltmish piksel, ko'pi bilan ming piksel bo'lsin, aks holda telefon bilan kompyuterning farqini ko'rmaysiz.", 'Напиши границу от трёхсот шестидесяти до тысячи пикселей, иначе разницы не увидишь.', 'Write a breakpoint from three hundred sixty to a thousand pixels, otherwise you won’t see a difference.'),
+      range: L3("Chegara uch yuz oltmish bilan ming piksel oralig'ida bo'lsin: aks holda telefon bilan kompyuterning farqi ko'rinmaydi.", 'Напиши границу от трёхсот шестидесяти до тысячи пикселей, иначе разницы не увидишь.', 'Write a breakpoint from three hundred sixty to a thousand pixels, otherwise you won’t see a difference.'),
       color: L3("Bunday rang brauzerga notanish ekan: \u2063{w}\u2064. Rangning nomini yoki kodini yozing.", 'Браузер не узнал такой цвет: \u2063{w}\u2064. Напиши название или код цвета.', 'The browser didn’t recognize this color: \u2063{w}\u2064. Write a color name or code.')
     },
     hints: [
       L3("Uchta maydon bor, har biriga bittadan qiymat yozing.", 'В каждое поле — одно значение.', 'One value in each field.'),
-      L3("Birinchisiga px bilan chegara yoziladi, qolgan ikkitasiga esa rang nomlari.", 'В первое — граница с px, в следующие — названия цветов.', 'In the first, a breakpoint with px; in the others, color names.'),
+      L3("Birinchisiga px bilan chegara yoziladi, qolgan ikkitasiga esa rang nomlari yoziladi.", 'В первое — граница с px, в следующие — названия цветов.', 'In the first, a breakpoint with px; in the others, color names.'),
       L3("Masalan, olti yuz px, gold va white yozsa bo'ladi. Keyin «Tayyor»ni bosing.", 'Например: 600px, gold и white. Потом нажми «Готово».', 'For example: 600px, gold and white. Then tap “Done”.')
     ],
     ok: L3("Mana bu boshqa gap! Endi saytingiz har qanday ekranga o'zi moslashadi.", 'Ого, классно! Твой сайт теперь подстраивается под любой экран.', 'Wow, great! Your site now adapts to any screen.'),
@@ -7225,14 +7225,14 @@ const C = {
   },
   q1: {
     eyebrow: L3("To'g'rimi?", 'Верно или нет?', 'True or false?'),
-    say: L3("Dars tugashiga oz qoldi! Sizga to'rtta gap aytaman, ulardan biri hatto eng tepadagi media qoidamiz haqida. Qani, qaysi biri rost, qaysi biri yo'q?", 'Теперь быстрая проверка. Я говорю фразу, а ты выбери: верно или неверно.', 'Now a quick check. I say a sentence, and you choose: true or false.'),
+    say: L3("Tomoshabin menga yana to'rtta gap yozibdi, lekin hammasi ham rost emas. Kartochkadagini o'qing-da, rost bo'lsa «To'g'ri»ni, yolg'on bo'lsa «Noto'g'ri»ni bosing. Bittasi kodning eng tepasidagi media qoidamiz haqida.", 'Зритель прислал мне ещё четыре фразы, но не все они верны. Прочитай карточку: верно или неверно? Одна из фраз про правило media в самом верху кода.', 'The visitor sent me four more sentences, but not all of them are true. Read the card: true or false? One of them is about the media rule at the very top of the code.'),
     ask: L3("To'g'rimi yoki noto'g'rimi?", 'Верно или неверно?', 'True or false?'),
     card: L3("Fikr", 'Фраза', 'Statement'),
     yes: L3("To'g'ri", 'Верно', 'True'),
     no: L3("Noto'g'ri", 'Неверно', 'False'),
     right: L3('Barakalla!', 'Точно!', 'Exactly!'),
     hint1: L3("Bu fikr nima haqida ekan: foiz haqidami, shart haqidami yoki qoidaning joyi haqidami?", 'О чём фраза: о процентах, об условии или о месте правила?', 'What’s the sentence about: percent, the condition or where the rule goes?'),
-    hint2: L3("Esingizdami: foiz oynaga qarab o'zgaradi, media esa faqat shart bajarilsa ishlaydi. Kodli fikrda qoidalarning tartibiga ham bir qarab qo'ying.", 'Вспомни: проценты меняются с окном, media работает только при выполненном условии, побеждает правило, что ниже.', 'Remember: percent changes with the window, media only works when its condition is met, and the lower rule wins.'),
+    hint2: L3("Esingizdami: foiz oynaga qarab o'zgaradi, media esa faqat shart bajarilsa ishlaydi. Kodli gapda qoidalarning tartibiga ham bir qarab qo'ying.", 'Вспомни: проценты меняются с окном, media работает только при выполненном условии, побеждает правило, что ниже.', 'Remember: percent changes with the window, media only works when its condition is met, and the lower rule wins.'),
     items: [
       { t: L3("Yuz foizli banner oyna qancha keng bo'lsa, shuncha keng bo'ladi.", 'Баннер шириной сто процентов такой же широкий, как окно.', 'A banner at a hundred percent is as wide as the window.'), right: true,
         why: L3("Ha, shunday: foiz oynaga qarab o'zgaradi, yuz foiz esa doim oynaning butun eni bo'ladi.", 'Верно: проценты меняются вместе с окном.', 'Right: percent changes with the window.') },
@@ -7241,25 +7241,25 @@ const C = {
       { t: L3("Media ichidagi qoidalar hamma ekranda ishlaydi.", 'Правила внутри media работают на всех экранах.', 'The rules inside media work on every screen.'), right: false,
         why: L3("Yo'q, ular faqat shart bajarilganda ishlaydi, qolgan paytda uxlab yotadi.", 'На самом деле они работают только при выполненном условии.', 'Actually they only work when the condition is met.') },
       { t: L3("Shunday yozilsa, telefonda banner ekranga sig'adi.", 'Если написать так, на телефоне баннер поместится в экран.', 'Written like this, the banner fits the screen on a phone.'), right: false, code: 'order',
-        why: L3("Yo'q, banner sig'maydi: pastda yetti yuz piksel turibdi va aynan u yutib chiqadi. Nega shunday ekanini bir daqiqadan keyin bilib olasiz.", 'На самом деле не поместится: оба правила одной силы, а побеждает то, что ниже. А ниже стоит 700px.', 'Actually it won’t fit: both rules are equally strong, and the lower one wins. And the lower one says 700px.') }
+        why: L3("Yo'q, banner sig'maydi: pastdagi yetti yuz piksel uni yana ekrandan chiqarib yuboradi. Sababini bir daqiqadan keyin bilib olasiz.", 'На самом деле не поместится: семьсот пикселей ниже снова выталкивают баннер за экран. Почему, узнаешь через минуту.', 'Actually it won’t fit: the seven hundred pixels below push the banner out of the screen again. You’ll see why in a minute.') }
     ],
-    ok: L3("Qoyil, to'rttasini ham to'g'ri ajratdingiz! Moslashuvchan sayt qanday ishlashini endi yaxshi bilasiz.", 'Всё верно! Ты отлично понимаешь адаптивный сайт.', 'All correct! You understand responsive sites really well.')
+    ok: L3("To'rttasini ham ajratdingiz! Oxirgisining sababini esa hozir birga ko'ramiz.", 'Всё верно! Ты отлично понимаешь адаптивный сайт.', 'All correct! You understand responsive sites really well.')
   },
   s15: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
     say: [
-      { text: L3("Garovimiz esingizdami? Mana o'sha kod: media qoidasi eng tepada turibdi. Qarang-chi, telefonda banner baribir ekrandan chiqib ketdi! Demak, garovni men yutqazdim. Nega shunday bo'ldi? Ikkala qoida ham bannerga bir xil selektor bilan yozilgan, shuning uchun ularning kuchi teng. Kuchi teng bo'lsa, brauzer pastda turganini tanlaydi. Pastda esa yetti yuz piksel turibdi.",
-        'Вернёмся к загадке. Помнишь, я написал правило media в самом верху? Смотри: на телефоне баннер всё равно вылез за экран! Я ошибся. Оба правила одной силы, и тогда браузер берёт то, что ниже. А ниже стоит семьсот пикселей.',
-        'Back to our riddle. Remember, I put the media rule at the very top? Look: on a phone the banner still sticks out of the screen! I was wrong. Both rules are equally strong, and then the browser takes the lower one. And the lower one says seven hundred pixels.'), k: 'riddle' },
-      { text: L3("Endi media qoidasini pastga, oddiy qoidadan keyinga ko'chiramiz. Ana, telefonda endi u yutib chiqdi va banner ekranga sig'ib ketdi!", 'Перенесём правило media вниз — и на телефоне оно победит. Баннер поместился в экран. Вот!', 'Move the media rule to the bottom, and on a phone it wins. The banner fits the screen. There!'), k: 'riddle2' },
+      { text: L3("Tomoshabinning xati esingizdami? Mana o'sha kod: media qoidasi eng tepada turibdi. Qarang-chi, telefonda banner baribir ekrandan chiqib ketdi! Tomoshabin rost yozgan ekan, men esa tekshirib ham ko'rmagan edim. Nega shunday bo'ldi? Ikkala qoida ham bannerga bir xil selektor bilan yozilgan, shuning uchun ularning kuchi teng. Kuchi teng bo'lsa, brauzer pastda turganini tanlaydi. Pastda esa yetti yuz piksel turibdi.",
+        'Помнишь письмо зрителя? Вот тот самый код: правило media в самом верху. Смотри: на телефоне баннер всё равно вылез за экран! Зритель написал правду, а я даже не проверил. Оба правила одной силы, и тогда браузер берёт то, что ниже. А ниже стоит семьсот пикселей.',
+        'Remember the visitor’s message? Here’s that very code: the media rule at the very top. Look: on a phone the banner still sticks out of the screen! The visitor told the truth, and I hadn’t even checked. Both rules are equally strong, and then the browser takes the lower one. And the lower one says seven hundred pixels.'), k: 'riddle' },
+      { text: L3("Endi media qoidasini pastga, oddiy qoidadan keyinga ko'chiramiz. Ana, telefonda endi u yutib chiqdi va banner ekranga sig'ib ketdi! Tomoshabinga endi yaxshi xabar yozsa bo'ladi: sayt tuzaldi.", 'Перенесём правило media вниз — и на телефоне оно победит. Баннер поместился в экран. Вот! Теперь зрителю можно написать, что сайт исправлен.', 'Move the media rule to the bottom, and on a phone it wins. The banner fits the screen. There! Now we can tell the visitor the site is fixed.'), k: 'riddle2' },
       { text: L3("Mana, sizning saytingiz: kompyuterda keng, telefonda ixcham, ranglarini esa o'zingiz tanladingiz!", 'Смотри, это твой адаптивный сайт!', 'Look, this is your responsive site!'), k: 'own' },
       { text: L3("Foiz o'lchamni oynaga moslab beradi.", 'Проценты подстраивают размер под окно.', 'Percent fits the size to the window.'), k: 'pct' },
       { text: L3("media qoidasi faqat shart bajarilganda ishlaydi.", 'Правило media работает, когда выполнено условие.', 'A media rule works when its condition is met.'), k: 'mq' },
       { text: L3("Telefon uchun shartga max-width yozamiz, son esa qavs ichida px bilan turadi.", 'Для телефона — max-width и число с px в скобках.', 'For a phone: max-width and a number with px in brackets.'), k: 'cond' },
       { text: L3("media qoidasini esa doim oddiy qoidalardan keyin, pastga yozamiz.", 'А media пишут после обычных правил, внизу.', 'And media goes after the ordinary rules, at the bottom.'), k: 'order' },
-      { text: L3("Endi saytingiz telefonda ham, kompyuterda ham chiroyli ko'rinadi. CSS kursining hamma asosiy mavzularini o'tib bo'ldik! Keyingi darsda esa bir sarguzasht kutyapti: lagerimiz saytining butun dizayni o'chib ketadi, siz esa o'rgangan hamma narsangiz bilan uni qaytarasiz. Ko'rishguncha!",
-        'Ура! Теперь твой сайт красивый и на телефоне, и на компьютере. Все главные темы CSS позади. На следующем уроке соберёшь всё вместе и сделаешь свой сайт от начала до конца. До встречи!',
-        'Hooray! Now your site looks good on both phone and computer. You’ve covered all the main CSS topics. Next lesson you’ll put it all together and build your own site from start to finish. See you!') }
+      { text: L3("Endi saytingiz telefonda ham, kompyuterda ham chiroyli ko'rinadi, CSS kursining hamma asosiy mavzulari ham orqada qoldi! Keyingi darsda esa sizni bir sinov kutyapti: bitta lager saytining dizayni butunlay o'chib ketgan, uni siz o'rgangan narsalaringiz bilan qaytarasiz.",
+        'Ура! Теперь твой сайт красивый и на телефоне, и на компьютере. Все главные темы CSS позади. На следующем уроке тебя ждёт испытание: у сайта одного лагеря пропал весь дизайн, и вернёшь его ты, со всем, чему научился.',
+        'Hooray! Now your site looks good on both phone and computer. You’ve covered all the main CSS topics. Next lesson a challenge awaits: a camp’s website has lost all its design, and you’ll bring it back with everything you’ve learned.') }
     ],
     roles: {
       pct: L3("foiz — oynaga qarab", 'проценты — по окну', 'percent — follows the window'),
@@ -10829,12 +10829,12 @@ Object.assign(C, {
       { text: L3("Mana, bitta sayt, ikkita ekran! Oldin kompyuterga qarang: banner butun eniga cho'zilgan, uchta karta esa qatorda yonma-yon turibdi.", "Вот один сайт и два экрана! Сначала посмотри на компьютер: баннер растянут на всю ширину, три карточки стоят в ряд.", "Here’s one site and two screens! First, the computer: the banner stretches the full width and the three cards sit in a row."), k: "pc" },
       { text: L3("Endi o'sha sayt telefonda ochildi. Qarang-chi, banner bu safar ekrandan chiqib ketmadi-ku! Buni foiz qildi: kodda yetti yuz piksel emas, yuz foiz turibdi, shuning uchun oyna qancha keng bo'lsa, banner ham shuncha keng bo'ladi.", "А вот тот же сайт на телефоне. Смотри, баннер на этот раз не вылез за экран! Это сделали проценты: в коде не семьсот пикселей, а сто процентов, поэтому баннер такой же широкий, как окно.", "And here’s the same site on a phone. Look, this time the banner didn’t stick out of the screen! Percent did it: the code says a hundred percent instead of seven hundred pixels, so the banner is as wide as the window."), k: "pct" },
       { text: L3("Kartalarni esa media qoidasi ustma-ust qo'ydi. U faqat tor oynada ishlaydi, kompyuterda esa uxlab yotadi, shuning uchun u yerda kartalar qatorda qolgan.", "А карточки поставило друг под другом правило media. Оно работает только в узком окне, а на компьютере спит, поэтому там карточки остались в ряду.", "And the cards were stacked by a media rule. It works only in a narrow window and sleeps on a computer, which is why the cards stayed in a row there."), k: "mq" },
-      { text: L3("Qoida qachon ishlashini shart aytadi. Qavs ichida max-width olti yuz piksel turibdi, ya'ni «oyna olti yuz pikseldan keng bo'lmasa» degani.", "Когда правилу работать, говорит условие. В скобках max-width шестьсот пикселей, то есть «если окно не шире шестисот пикселей».", "The condition tells the rule when to work. In brackets it says max-width six hundred pixels, meaning if the window is no wider than six hundred pixels."), k: "cond" },
+      { text: L3("Qoida qachon ishlashini shart aytadi. Qavs ichidagi max-width olti yuz piksel nimani bildirardi? Oyna olti yuz pikseldan keng bo'lmasagina, qoida ishlaydi.", "Когда правилу работать, говорит условие. В скобках max-width шестьсот пикселей, то есть «если окно не шире шестисот пикселей».", "The condition tells the rule when to work. In brackets it says max-width six hundred pixels, meaning if the window is no wider than six hundred pixels."), k: "cond" },
       { text: L3("Lekin telefonning ekrani juda kichkina-ku! Sizningcha, sahifadagi nimani yashirsak, qolgan narsalarga joy ko'payadi?", "Но экран телефона совсем маленький. Как думаешь, что на странице можно спрятать, чтобы остальному стало просторнее?", "But a phone screen is really small. What do you think we could hide on the page to give the rest more room?"), k: null }
     ]
   }
 });
-C.s1.done = L3("Endi o'zingiz ham saytni ekranga moslashtirishni o'rganasiz: bannerni foizga o'tkazasiz, kartalar uchun esa telefonga alohida qoida yozasiz. Oldin bannerdan boshlaymiz.", "Сейчас ты сам научишься подстраивать сайт под экран: переведёшь баннер на проценты и напишешь отдельное правило для карточек на телефоне. Начнём с баннера.", "Now you’ll learn to fit a site to a screen yourself: switch the banner to percent and write a separate rule for the cards on a phone. We’ll start with the banner.");
+C.s1.done = L3("Keling, saytni birga moslashtiramiz: oldin bannerni foizga o'tkazamiz, keyin kartalar uchun telefonga alohida qoida yozamiz.", "Сейчас ты сам научишься подстраивать сайт под экран: переведёшь баннер на проценты и напишешь отдельное правило для карточек на телефоне. Начнём с баннера.", "Now you’ll learn to fit a site to a screen yourself: switch the banner to percent and write a separate rule for the cards on a phone. We’ll start with the banner.");
 
 // =============================================================================
 // E1. ВЫВОД ЧАСТИ 1 (tools/qism/build.mjs; построен из S15 этого урока)
@@ -15125,5 +15125,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (max-width: 759px) and (min-height: 700px) and (max-height: 799px) {
   .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .r28 .c16-sheet .kz-br.c16-br, .r28 .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .c16-sheet .kz-br.c16-br,
   .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok.r28 .c16-sheet .kz-br.c16-br { --brh: 21dvh !important; }
+}
+
+/* Ноутбук и планшет лёжа (высота до 800: 1280×720, 1024×768; прогон 30.11.2026): в «Своём сайте» окно, переключатель ширины и код
+   не помещались в столбик — окно закрывало строку задания, «Готово» налезало на код. Окно ниже, промежутки меньше. */
+@media (min-width: 760px) and (max-height: 800px) {
+  .r28 .c16-sheet.c16-own .kz-scene-col .c16-br.kz-br.is-short { --brh: 19dvh; }
+  .r28 .c16-sheet.c16-own .kz-scene-col > .kz-col { gap: 6px; }
 }
 `;

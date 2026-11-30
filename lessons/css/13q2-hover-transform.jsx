@@ -6922,30 +6922,30 @@ const C = {
   },
   s1: {
     eyebrow: L3("O'ynash tugmasi", 'Кнопка «Играть»', 'The Play button'),
-    say: L3("Salom! O'yinimga «O'ynash» tugmasini qo'ydim, lekin u devordagi rasmga o'xshab qoldi: sichqonchani ustiga olib borsangiz ham, qimir etmaydi. Haqiqiy saytlarda esa tugmalar jonlanadi-ku! Qani, «Aylantirish» tugmasini bosing.",
+    say: L3("O'yinim uchun «O'ynash» tugmasi yasadim. Chiroyli-yu, lekin jonsiz: sichqonchani ustiga olib borsangiz ham, devordagi rasmdek qimir etmaydi. O'zim o'ynaydigan saytlardagi tugmalar esa sizni kutib turganday jonlanadi-ku! «Aylantirish»ni bosing-chi, bizniki ham shunday bo'larmikin.",
       'Привет! Я поставил в игру кнопку «Играть». Но она как картинка: наведёшь мышку — ничего не происходит. А на настоящих сайтах кнопка оживает! Нажми «Превратить».',
       'Hi! I put a Play button in my game. But it’s like a picture: point the mouse at it and nothing happens. On real sites a button comes alive! Tap “Transform”.'),
-    magic: L3("Voy, qarang! Sichqoncha ustiga kelishi bilan tugma to'q sariq rangga kirdi-yu, biroz kattalashdi. Ko'rsatkich esa qo'lga aylanib qoldi!", 'Вот! Когда мышка над кнопкой, она становится оранжевой и немного увеличивается. А указатель превращается в руку.', 'There! When the mouse is over the button, it turns orange and grows a little. And the pointer turns into a hand.'),
-    magicP: L3("Buni uchta narsa qildi. Biri hover, u «sichqoncha ustida» degani: shuning uchun qoida faqat sichqoncha kelganda ishladi. Tugmani transform kattalashtirdi, ko'rsatkichni esa cursor qo'lga aylantirdi. Telefonda sichqoncha yo'q-ku, u yerda tugma barmoq tekkanda jonlanadi.", 'Это сделали hover, то есть «мышка над элементом», transform, то есть преобразование, и cursor, то есть указатель. А на телефоне так бывает при касании кнопки.', 'hover did it, meaning the mouse is over the element, plus transform, meaning a change of shape, and cursor, meaning the pointer. On a phone it happens when you tap the button.'),
-    done: L3("Bugun siz ham tugmalarni shunday jonlantirishni o'rganasiz. Kecha eski papkamdan bir kod topib oldim: unda tugma bilan hover o'rtasida bitta bo'sh joy turibdi. Menimcha, bo'sh joy hech narsani buzmaydi, aksincha, kod chiroyliroq ko'rinadi. Siz nima deysiz, shu kod bilan tugma jonlanadimi? Dars oxirida o'sha eski kodni ishga tushirib ko'ramiz.",
-      'Сегодня ты научишься оживлять кнопки. Но сначала загадка. В первый раз я поставил пробел между кнопкой и hover, чтобы было красивее. По-моему, пробел ничего не меняет. Как думаешь, я прав? Ответ найдём вместе в конце урока.',
-      'Today you’ll learn to bring buttons to life. But first, a riddle. The first time, I put a space between the button and hover to make it look nicer. I think a space changes nothing. What do you think, am I right? We’ll find the answer together at the end of the lesson.'),
+    magic: L3("Ana, jonlandi! Sichqoncha ustiga kelishi bilan tugma to'q sariq rangga kirdi-yu, biroz kattalashdi. Ko'rsatkich esa qo'lga aylanib qoldi!", 'Вот! Когда мышка над кнопкой, она становится оранжевой и немного увеличивается. А указатель превращается в руку.', 'There! When the mouse is over the button, it turns orange and grows a little. And the pointer turns into a hand.'),
+    magicP: L3("Sirini aytaymi? Buni uchta so'z qildi. Birinchisi hover, ya'ni «sichqoncha ustida» degani: shuning uchun qoida faqat sichqoncha kelganda ishladi-da. Tugmani transform kattalashtirdi, ko'rsatkichni esa cursor qo'lga aylantirdi. Telefonda sichqoncha yo'q-ku, u yerda tugma barmoq tekkanda jonlanadi.", 'Это сделали hover, то есть «мышка над элементом», transform, то есть преобразование, и cursor, то есть указатель. А на телефоне так бывает при касании кнопки.', 'hover did it, meaning the mouse is over the element, plus transform, meaning a change of shape, and cursor, meaning the pointer. On a phone it happens when you tap the button.'),
+    done: L3("Shu tugmani bugun jonlantiramiz. Faqat bitta narsa menga tinchlik bermayapti: sevimli o'yin saytimdagi tugma sichqonchaga javob beradi, men esa uning qoidasini o'z kodimga ko'chirdim. Chiroyli bo'lsin deb, tugma bilan hover o'rtasiga bitta bo'sh joy qo'yganman. Menimcha, bitta bo'sh joy hech narsani o'zgartirmaydi. Sizningcha, tugmam rostdan jonlanadimi? Javobni dars oxirida qoidaning o'zi aytib beradi.",
+      'Эту кнопку мы сегодня оживим. Но сначала загадка. На моём любимом игровом сайте кнопка откликается на мышку, и я переписал это правило к себе. Только ради красоты поставил между кнопкой и hover пробел. По-моему, один пробел ничего не меняет. Как думаешь, оживёт ли моя кнопка? Ответ найдём вместе в конце урока.',
+      'Today we’ll bring this button to life. But first, a riddle. On my favorite game site the button reacts to the mouse, and I copied that rule into my code. I just put a space between the button and hover to make it look nicer. I think one space changes nothing. What do you think, will my button come alive? We’ll find the answer together at the end of the lesson.'),
     ask: L3('«Aylantirish» tugmasini bosing', 'Нажми «Превратить»', 'Tap “Transform”'),
     askDone: L3(":hover · transform · cursor", ':hover · transform · cursor', ':hover · transform · cursor')
   },
   s2: {
     eyebrow: L3(":hover", ':hover', ':hover'),
     help: [
-      L3("Tugmaga, keyin Inspektordagi hover belgisiga bir qarang-chi: tugma faqat sichqoncha ustiga kelgandagina o'zgaryapti.", 'Посмотри на кнопку и на метку hover в Инспекторе: кнопка меняется только тогда, когда мышка над ней.', 'Look at the button and the hover tag in the Inspector: the button changes only when the mouse is over it.'),
-      L3("Nega shunday? Chunki selektordan keyin hover yozilsa, qoida faqat sichqoncha element ustida turganda ishlaydi. Telefonda esa barmoq tekkanda ishlaydi.", 'Если после селектора написать hover, правило работает только когда мышка над элементом. А на телефоне — при касании.', 'If you write hover after the selector, the rule works only while the mouse is over the element. On a phone, when you tap.'),
+      L3("Tugmaga, keyin Inspektordagi hover belgisiga qarang: tugma faqat sichqoncha ustiga kelgandagina o'zgaryapti.", 'Посмотри на кнопку и на метку hover в Инспекторе: кнопка меняется только тогда, когда мышка над ней.', 'Look at the button and the hover tag in the Inspector: the button changes only when the mouse is over it.'),
+      L3("Mana shu hover so'zi sababchi: selektordan keyin ikki nuqta qo'yib yozilsa, qoida faqat sichqoncha element ustida turganda ishlaydi.", 'Если после селектора написать hover, правило работает только когда мышка над элементом. А на телефоне — при касании.', 'If you write hover after the selector, the rule works only while the mouse is over the element. On a phone, when you tap.'),
       L3("Kompyuter o'yinlarida sichqonchani tugmaga olib borsangiz, tugma yorishib ketadi, xuddi sizni o'yinga chaqirayotgandek. hover ham aynan shu ishni qiladi.", 'В играх кнопка подсвечивается, когда наводишь на неё мышку. Это и есть hover: кнопка будто говорит «нажми меня».', 'In games a button lights up when you point the mouse at it. That’s hover: the button seems to say “press me”.')
     ],
     say: L3("Endi hover bilan yaqinroq tanishamiz. Selektordan keyin ikki nuqta qo'yib, hover deb yozsak, qoida doim emas, faqat sichqoncha element ustida turganda ishlaydi. Qani, tugmada sinab ko'ramiz.",
       'Если после селектора написать двоеточие и hover, правило работает, только когда мышка над элементом. Давай посмотрим.',
       'If you write a colon and hover after the selector, the rule only works while the mouse is over the element. Let’s see.'),
-    sayRule: L3("Mana, qoida yozildi: hover paytida fon to'q sariq bo'lsin. Lekin qarang-chi, tugma o'zgarmadi! Chunki sichqoncha hali uning ustiga kelgani yo'q.", 'Правило готово: при hover фон оранжевый. Но смотри, кнопка не изменилась, ведь мышка пока не над ней.', 'The rule is ready: on hover the background is orange. But look, the button didn’t change, because the mouse isn’t over it yet.'),
-    sayHover: L3("Endi sichqonchani tugma ustiga olib boramiz. Ana, fon darrov to'q sariq bo'ldi! Inspektor ham buni hover belgisi bilan ko'rsatib turibdi.", 'Теперь представь, что мышка навелась на кнопку. Вот, фон стал оранжевым! Инспектор показывает это меткой hover.', 'Now imagine the mouse moved over the button. There, the background turned orange! The Inspector shows it with a hover tag.'),
-    sayColor: L3("Yana bitta qoida qo'shamiz: hover paytida matn oq bo'lsin. Ko'rdingizmi, hover uchun qoidalarni xohlagancha yozish mumkin.", 'Ещё одно правило: при hover текст белый. Правил может быть сколько угодно.', 'One more rule: on hover the text is white. You can have as many rules as you like.'),
+    sayRule: L3("Qoida yozildi: hover paytida fon to'q sariq bo'lsin. Lekin qarang-chi, tugma o'zgarmadi! Chunki sichqoncha hali uning ustiga kelgani yo'q.", 'Правило готово: при hover фон оранжевый. Но смотри, кнопка не изменилась, ведь мышка пока не над ней.', 'The rule is ready: on hover the background is orange. But look, the button didn’t change, because the mouse isn’t over it yet.'),
+    sayHover: L3("Endi sichqonchani tugma ustiga olib boramiz. Fon darrov to'q sariq bo'ldi, ko'ryapsizmi? Inspektor ham buni hover belgisi bilan ko'rsatib turibdi.", 'Теперь представь, что мышка навелась на кнопку. Вот, фон стал оранжевым! Инспектор показывает это меткой hover.', 'Now imagine the mouse moved over the button. There, the background turned orange! The Inspector shows it with a hover tag.'),
+    sayColor: L3("Yana bitta hover qoidasi qo'shamiz: sichqoncha ustida matn oq bo'lsin. Yozuv ham oqarib qoldi-ku! Demak, hover uchun qoidalarni xohlagancha yozish mumkin, hammasi sichqoncha ustida birga ishlaydi.", 'Ещё одно правило: при hover текст белый. Правил может быть сколько угодно.', 'One more rule: on hover the text is white. You can have as many rules as you like.'),
     done: L3("Demak, hover qoidasi doim ishlamaydi: kompyuterda sichqoncha element ustiga kelganda, telefonda esa barmoq tekkanda ishga tushadi.", 'Значит, правило с hover работает не всегда, а только когда мышка над элементом. А на телефоне — при касании.', 'So a hover rule doesn’t work all the time, only while the mouse is over the element. On a phone, when you tap.'),
     askStart: L3("Qarang: oddiy tugma", 'Смотри: обычная кнопка', 'Watch: a plain button'),
     askRule: L3("Qarang: qoida bor, sichqoncha yo'q", 'Смотри: правило есть, мышки нет', 'Watch: a rule, but no mouse'),
@@ -6955,9 +6955,9 @@ const C = {
   },
   s3: {
     eyebrow: L3("Ustida — oltin", 'Под мышкой — золотая', 'Gold on hover'),
-    say: L3("Endi navbat sizga! Sichqoncha ustiga kelganda tugma oltin rangga kirsin: hover qoidasiga shu rangni yozing. Keyin sichqonchani tugmaga olib borib ko'ring, telefonda esa ustiga bir bosing.", "Теперь твоя очередь. Пусть под мышкой кнопка становится золотой — впиши этот цвет в правило с hover. Потом наведи мышку на кнопку, а на телефоне — коснись её.", "Now it’s your turn. Make the button turn gold on hover: type that color into the hover rule. Then point the mouse at the button, or tap it on a phone."),
+    say: L3("Bu safar rangni o'zingiz yozasiz: sichqoncha ustiga kelganda tugma oltin rangga kirsin. hover qoidasiga shu rangni yozing. Keyin sichqonchani tugmaga olib borib ko'ring, telefonda esa ustiga bir bosing.", "Теперь твоя очередь. Пусть под мышкой кнопка становится золотой — впиши этот цвет в правило с hover. Потом наведи мышку на кнопку, а на телефоне — коснись её.", "Now it’s your turn. Make the button turn gold on hover: type that color into the hover rule. Then point the mouse at the button, or tap it on a phone."),
     msgs: {
-      empty: L3("Maydon hali bo'sh-ku. Bu yerga rangning nomi kerak.", 'Впиши цвет.', 'Type a color.'),
+      empty: L3("Rang hali yozilmagan-ku. Bu yerga rangning nomi kerak.", 'Впиши цвет.', 'Type a color.'),
       bad: L3("Brauzer bunday rangni bilmas ekan. Rangning nomini inglizcha yozib ko'ring.", 'Браузер не узнал этот цвет. Напиши название цвета по-английски.', 'The browser didn’t recognize that color. Write the color name in English.'),
       other: L3("Bu ham chiroyli rang, lekin bizga oltin rang kerak. U inglizcha gold deyiladi.", 'Это другой цвет. Золотой называется gold.', 'That’s a different color. Gold is called gold.')
     },
@@ -6966,7 +6966,7 @@ const C = {
       L3("Oltin rang inglizchada gold bo'ladi.", 'Золотой — gold.', 'It’s gold.'),
       L3("Maydonga gold deb yozing-da, «Tekshirish»ni bosing.", 'Впиши gold и нажми «Проверить».', 'Type gold and tap Check.')
     ],
-    ok: L3("Zo'r! Endi sichqoncha ustiga kelishi bilan tugma oltin rangga kiradi.", 'Огонь! Теперь под мышкой кнопка золотая.', 'Awesome! Now the button turns gold under the mouse.'),
+    ok: L3("Oltin rang tayyor! Endi sichqoncha ustiga kelishi bilan tugma oltinday yaltirab ketadi.", 'Огонь! Теперь под мышкой кнопка золотая.', 'Awesome! Now the button turns gold under the mouse.'),
     ask: L3("Ustida bo'lganda tugma gold bo'lsin", 'Сделай кнопку золотой при hover', 'Make the button gold on hover')
   },
   s4: {
@@ -6979,16 +6979,16 @@ const C = {
       always: L3("Doim", 'Всегда', 'Always'),
       hover: L3("Faqat ustida", 'Только под мышкой', 'Only on hover')
     },
-    hint1: L3("Selektorning oxiriga qarang-chi: u yerda hover bormi?", 'Посмотри на селектор: есть ли в конце hover?', 'Look at the selector: is there hover at the end?'),
+    hint1: L3("Selektorning oxiriga qarang: u yerda hover bormi?", 'Посмотри на селектор: есть ли в конце hover?', 'Look at the selector: is there hover at the end?'),
     hint2: L3("hover bor bo'lsa, qoida faqat sichqoncha ustida ishlaydi, yo'q bo'lsa, doim ishlaydi.", 'Есть hover — только под мышкой; нет — всегда.', 'With hover, only under the mouse; without it, always.'),
     items: [
-      { code: '.tugma { color: white; }', right: 'always', why: L3("Bu selektorda hover yo'q, shuning uchun matn doim oq bo'lib turadi.", 'hover нет: текст белый всегда.', 'No hover: the text is always white.') },
+      { code: '.tugma { color: white; }', right: 'always', why: L3("hover yo'q ekan, matn sichqonchani kutib o'tirmaydi: doim oq turadi.", 'hover нет: текст белый всегда.', 'No hover: the text is always white.') },
       { code: '.tugma:hover { color: white; }', right: 'hover', why: L3("Selektor oxirida hover turibdi: matn faqat sichqoncha ustida oqaradi.", 'hover есть: только под мышкой.', 'There’s hover: only under the mouse.') },
-      { code: 'a:hover { color: red; }', right: 'hover', why: L3("Havolaning selektorida ham hover bor, shuning uchun u faqat sichqoncha ustida qizarib ketadi.", 'Ссылка становится красной только под мышкой.', 'The link turns red only under the mouse.') },
-      { code: 'h1 { color: orange; }', right: 'always', why: L3("h1 selektorida hover yo'q, shuning uchun sarlavha doim to'q sariq rangda turadi.", 'hover нет: заголовок оранжевый всегда.', 'No hover: the heading is always orange.') }
+      { code: 'a:hover { color: red; }', right: 'hover', why: L3("Havolada ham hover bor, demak, u faqat sichqoncha ustiga kelganda qizaradi.", 'Ссылка становится красной только под мышкой.', 'The link turns red only under the mouse.') },
+      { code: 'h1 { color: orange; }', right: 'always', why: L3("h1 yonida hover yo'q-ku, demak, sarlavha doim to'q sariq turadi.", 'hover нет: заголовок оранжевый всегда.', 'No hover: the heading is always orange.') }
     ],
     right: L3("To'ppa-to'g'ri!", 'Точно!', 'Exactly!'),
-    ok: L3("To'rttasini ham to'g'ri ajratdingiz! Endi hover qoidasini birinchi qarashdayoq taniysiz.", 'Всё верно! Ты сразу узнаёшь правило с hover.', 'All correct! You spot a hover rule right away.')
+    ok: L3("Qaysi qoida doim ishlab turishini, qaysi biri esa faqat sichqoncha ustida jonlanishini aniq ajratdingiz! Hover qoidasini endi birinchi qarashdayoq taniysiz.", 'Всё верно! Ты сразу узнаёшь правило с hover.', 'All correct! You spot a hover rule right away.')
   },
   s5: {
     eyebrow: L3("transform", 'transform', 'transform'),
@@ -6997,12 +6997,12 @@ const C = {
       L3("Buni transform qiladi: scale elementni kattalashtiradi, rotate buradi, translate suradi. Qo'shnilar esa bundan bexabar, o'z joyida qolaveradi.", 'transform меняет элемент: scale увеличивает, rotate поворачивает, translate сдвигает. А соседи остаются на месте.', 'transform changes an element: scale makes it bigger, rotate turns it, translate moves it. The neighbors stay in place.'),
       L3("Telefonda rasmni ikki barmoq bilan kattalashtirib yoki burib ko'rganmisiz? Rasm o'zgaradi, atrofidagi tugmalar esa joyida qoladi. transform ham elementni xuddi shunday o'zgartiradi.", 'Когда на телефоне увеличиваешь или поворачиваешь фото двумя пальцами, всё вокруг остаётся на месте. transform работает так же.', 'When you zoom or turn a photo on a phone with two fingers, everything around it stays put. transform works the same way.')
     ],
-    say: L3("Endi eng qiziq xususiyatlardan biri bilan tanishamiz: transform, inglizchada «o'zgartirish» degani. U elementni kattalashtira oladi, bura oladi, hatto sura ham oladi. Qanchaga kattalashtirish yoki burishni esa qavs ichiga yozamiz. Qani, tugmani kuzatib turing!",
+    say: L3("Endi transform bilan tanishamiz, inglizchada «o'zgartirish» degani. U tugmani kattalashtira oladi, bura oladi, hatto sura ham oladi. Buning uchun uchta so'z bor: scale, rotate va translate. Qancha o'zgartirishni esa qavs ichiga yozamiz. Qani, tugmani kuzatib turing!",
       'Теперь transform, то есть преобразование. Он увеличивает элемент, поворачивает или сдвигает. В скобках пишем, насколько.',
       'Now transform, meaning a change of shape. It makes an element bigger, turns it or moves it. In the brackets we write how much.'),
-    sayScale: L3("Oldin scale bir yarim yozamiz. Ana, tugma bir yarim barobar kattalashib ketdi! Qarang-chi, pastdagi abzas esa joyidan jilmadi.", 'scale полтора: кнопка стала в полтора раза больше. Смотри, абзац под ней не сдвинулся.', 'scale one and a half: the button got one and a half times bigger. Look, the paragraph below didn’t move.'),
-    sayRotate: L3("Endi rotate o'n besh deg qo'yamiz. deg so'zi gradusni bildiradi. Ko'rdingizmi? Tugma o'n besh gradusga burilib, qiyshayib qoldi.", 'rotate пятнадцать deg: кнопка повернулась на пятнадцать градусов. deg — то есть градусы.', 'rotate fifteen deg: the button turned fifteen degrees. deg means degrees.'),
-    sayTranslate: L3("Oxirida translate qirq va o'n piksel yozamiz. Birinchi son tugmani o'ngga, ikkinchisi pastga suradi, ularning o'rtasida esa vergul turadi. Ana, tugma o'ngga qirq, pastga o'n piksel surildi. Qo'shnilar-chi? Ular yana o'sha joyida!", "translate сорок и десять пикселей: первое число двигает вправо, второе — вниз. Кнопка уехала вправо на сорок и вниз на десять. Между числами запятая. А соседи опять на месте.", "translate forty and ten pixels: the first number moves right, the second moves down. The button moved forty right and ten down. There’s a comma between the numbers. The neighbours stayed in place again."),
+    sayScale: L3("Oldin scale bir yarim yozamiz. Ana, tugma bir yarim barobar kattalashib ketdi! Pastdagi abzas tugmaning qo'shnisi, u esa joyidan jilmadi, sezdingizmi?", 'scale полтора: кнопка стала в полтора раза больше. Смотри, абзац под ней не сдвинулся.', 'scale one and a half: the button got one and a half times bigger. Look, the paragraph below didn’t move.'),
+    sayRotate: L3("Endi rotate o'n besh deg qo'yamiz. deg so'zi gradusni bildiradi. Tugma o'n besh gradusga burilib, qiyshayib qoldi-ku!", 'rotate пятнадцать deg: кнопка повернулась на пятнадцать градусов. deg — то есть градусы.', 'rotate fifteen deg: the button turned fifteen degrees. deg means degrees.'),
+    sayTranslate: L3("Oxirida translate qirq va o'n piksel yozamiz. Birinchi son tugmani o'ngga, ikkinchisi pastga suradi, ularning o'rtasida esa vergul turadi. Tugma o'ngga qirq, pastga o'n piksel surildi. Qo'shnilar-chi? Ular yana o'sha joyida!", "translate сорок и десять пикселей: первое число двигает вправо, второе — вниз. Кнопка уехала вправо на сорок и вниз на десять. Между числами запятая. А соседи опять на месте.", "translate forty and ten pixels: the first number moves right, the second moves down. The button moved forty right and ten down. There’s a comma between the numbers. The neighbours stayed in place again."),
     done: L3("Shunday qilib, transform elementni kattalashtiradi, buradi yoki suradi, qo'shnilarga esa tegmaydi.", 'Значит, transform увеличивает, поворачивает или сдвигает элемент, а соседи остаются на месте.', 'So transform scales, turns or moves an element, and the neighbours stay in place.'),
     askStart: L3("Qarang: oddiy tugma", 'Смотри: обычная кнопка', 'Watch: a plain button'),
     askScale: L3("Qarang: scale — kattalashtirish", 'Смотри: scale — увеличение', 'Watch: scale makes it bigger'),
@@ -7022,14 +7022,14 @@ const C = {
       zero: L3("Nol bilan tugma butunlay g'oyib bo'ldi-ku! Bizga ikki barobar kattasi kerak.", 'С нулём кнопка совсем пропала. Нужно вдвое.', 'With zero the button vanished. We need twice as big.'),
       one: L3("Bir bilan tugma o'z o'lchamida qoldi. Uni ikki barobar kattalashtirish kerak.", 'С единицей кнопка не изменилась. Нужно вдвое.', 'With one the button didn’t change. We need twice as big.'),
       other: L3("Tugma o'zgardi, lekin boshqa o'lchamga. Bizga aynan ikki barobar kerak.", 'Это другой размер. Нужно вдвое.', 'That’s a different size. We need twice as big.'),
-      comma: L3("CSS kodida kasr son vergul bilan emas, nuqta bilan yoziladi. Lekin bu yerga kasr emas, butun son kerak: tugma necha barobar kattalashsin?", "Дробь в CSS пишут через точку, а не через запятую. А здесь нужно целое число — во сколько раз.", "In CSS a decimal uses a dot, not a comma. And here you need a whole number: how many times.")
+      comma: L3("Bu yerga vergul ham, kasr ham kerak emas: butun son yozing. Tugma necha barobar kattalashsin?", "Здесь не нужны ни запятая, ни дробь: впиши целое число — во сколько раз увеличить кнопку.", "No comma and no fraction here: write a whole number, how many times the button should grow.")
     },
     hints: [
       L3("scale ichidagi son tugmani necha barobar kattalashtirishni aytadi.", 'Число в scale говорит, во сколько раз.', 'The number in scale says how many times.'),
       L3("Tugma necha barobar kattalashishi kerak bo'lsa, qavs ichiga aynan o'sha sonni yozing.", 'Вдвое — это два.', 'Twice is two.'),
       L3("Qavs ichiga ikki sonini yozing-da, «Tekshirish»ni bosing.", 'Впиши число два и нажми «Проверить».', 'Type the number two and tap Check.')
     ],
-    ok: L3("Barakalla! Tugma roppa-rosa ikki barobar kattalashdi.", 'Молодец! Кнопка вдвое больше.', 'Well done! The button is twice as big.'),
+    ok: L3("Tugma katta bo'ldi! U roppa-rosa ikki barobar kattalashdi.", 'Молодец! Кнопка вдвое больше.', 'Well done! The button is twice as big.'),
     ask: L3("Tugmani ikki barobar kattalashtiring", 'Увеличь кнопку вдвое', 'Make the button twice as big')
   },
   s7: {
@@ -7038,18 +7038,18 @@ const C = {
       'Теперь проверь себя. Посмотри на кнопку и выбери, какой transform сделал её такой.',
       'Now check yourself. Look at the button and pick which transform made it look like that.'),
     ask: L3("Tugmani qaysi transform shunday qildi?", 'Какой transform сделал кнопку такой?', 'Which transform made the button like this?'),
-    hint1: L3("Tugmaga yaxshilab qarang-chi: u kattalashganmi, burilganmi yoki surilganmi?", 'Кнопка увеличилась, повернулась или сдвинулась?', 'Did the button grow, turn or move?'),
-    hint2: L3("scale kattalashtiradi yoki kichraytiradi, rotate buradi, translate esa suradi: birinchi soni o'ngga, ikkinchisi pastga.", "scale увеличивает или уменьшает, rotate поворачивает, translate сдвигает: первое число — вправо, второе — вниз.", "scale makes it bigger or smaller, rotate turns it, translate moves it: the first number right, the second down."),
+    hint1: L3("Tugmaga yaxshilab qarang: u kattalashganmi, burilganmi yoki surilganmi?", 'Кнопка увеличилась, повернулась или сдвинулась?', 'Did the button grow, turn or move?'),
+    hint2: L3("scale kattalashtiradi yoki kichraytiradi, rotate buradi, translate esa suradi: birinchi son tugmani o'ngga, ikkinchisi pastga suradi.", "scale увеличивает или уменьшает, rotate поворачивает, translate сдвигает: первое число — вправо, второе — вниз.", "scale makes it bigger or smaller, rotate turns it, translate moves it: the first number right, the second down."),
     rounds: [
       { want: 'rotate(20deg)', opts: ['scale(1.5)', 'rotate(20deg)', 'translate(40px, 0px)'],
-        why: L3("Tugma bir tomonga qiyshayib turibdi, buni rotate qilgan.", 'Кнопка наклонена: rotate.', 'The button is tilted: rotate.') },
+        why: L3("Tugma bir tomonga qiyshayib turibdi, uni rotate burgan.", 'Кнопка наклонена: rotate.', 'The button is tilted: rotate.') },
       { want: 'scale(1.5)', opts: ['scale(0.5)', 'scale(1.5)', 'translate(0px, 20px)'],
-        why: L3("Tugma odatdagidan kattaroq bo'lib qolgan: bu scale bir yarim ishi.", 'Кнопка больше: scale полтора.', 'The button is bigger: scale one and a half.') },
+        why: L3("Tugma odatdagidan kattaroq bo'lib qolgan, uni scale bir yarim barobar kattalashtirgan.", 'Кнопка больше: scale полтора.', 'The button is bigger: scale one and a half.') },
       { want: 'translate(60px, 0px)', opts: ['rotate(20deg)', 'translate(60px, 0px)', 'translate(0px, 30px)'],
-        why: L3("Tugma joyidan o'ngga surilib ketgan, uni translate oltmish va nol olib borgan.", 'Кнопка сдвинута вправо: translate шестьдесят и ноль.', 'The button moved right: translate sixty and zero.') }
+        why: L3("Tugma joyidan o'ngga surilib ketgan, uni translate oltmish va nol bilan surgan.", 'Кнопка сдвинута вправо: translate шестьдесят и ноль.', 'The button moved right: translate sixty and zero.') }
     ],
     right: L3("Topdingiz!", 'Точно!', 'Exactly!'),
-    ok: L3("Uchala tugmaning ham sirini ochdingiz! Endi transform qiymatini tugmaning o'ziga qarab bilib olasiz.", 'Всё верно! Ты читаешь transform с одного взгляда.', 'All correct! You read transform at a glance.')
+    ok: L3("Uchalasini ham topdingiz! Tugmaning o'ziga qarab, transform nima qilganini ayta olasiz.", 'Всё верно! Ты читаешь transform с одного взгляда.', 'All correct! You read transform at a glance.')
   },
   s8: {
     eyebrow: L3("hover va transform", 'hover и transform', 'hover and transform'),
@@ -7058,7 +7058,7 @@ const C = {
       L3("Bu yerda hover bilan transform birga ishlayapti: tugma faqat sichqoncha ustida kattalashadi. cursor pointer esa ko'rsatkichni qo'lga aylantirib, «Buni bosish mumkin», deb aytadi.", 'hover и transform вместе оживляют кнопку. А cursor pointer превращает указатель в руку и показывает, что на это можно нажать.', 'hover and transform together bring the button to life. cursor pointer turns the pointer into a hand and shows it can be pressed.'),
       L3("Istalgan saytda havolaga sichqoncha olib borib ko'ring: strelka o'rniga qo'l paydo bo'ladi. Ana shu qo'lni cursor pointer chiqaradi. Hamma saytlarda u bitta ma'noni bildiradi: bu narsa bosiladi.", 'На сайтах над ссылкой появляется рука. Это cursor pointer — знак «сюда можно нажать».', 'On websites a hand appears over a link. That’s cursor pointer, a sign that says “you can press this”.')
     ],
-    say: L3("Endi hover bilan transform ikkalasini birlashtiramiz: tugma faqat sichqoncha ustiga kelganda kattalashsin. Yana bitta yangi xususiyat ham qo'shamiz: cursor, u sichqoncha ko'rsatkichining ko'rinishini o'zgartiradi.",
+    say: L3("Endi hover bilan transform ikkalasini birlashtiramiz: tugma faqat sichqoncha ustiga kelganda kattalashsin. Yana bitta yangi xususiyat ham qo'shamiz: cursor, u sichqoncha ko'rsatkichi qanday ko'rinishda bo'lishini belgilaydi.",
       'Теперь соединим оба: пусть кнопка увеличивается только под мышкой. И ещё одно свойство: cursor, то есть указатель.',
       'Now let’s combine them: make the button grow only under the mouse. And one more property: cursor, meaning the pointer.'),
     sayRule: L3("Qoidani yozdik: hover paytida scale bir butun o'ndan ikki bo'lsin. Hozircha sichqoncha uzoqda, shuning uchun tugma odatdagidek turibdi.", 'Правило: при hover scale одна целая две десятых. Сейчас мышки нет, кнопка обычная.', 'The rule: on hover, scale one point two. Right now there’s no mouse, the button is normal.'),
@@ -7078,7 +7078,7 @@ const C = {
       'Your turn. On a computer, make the pointer turn into a hand over the button: type the value for cursor.'),
     msgs: {
       empty: L3("Maydon bo'sh qoldi-ku. Bu yerga bitta inglizcha so'z kerak.", 'Впиши значение: одно слово.', 'Type the value: one word.'),
-      hand: L3("Inglizchada qo'l hand bo'ladi, lekin CSS bunday so'zni bilmaydi. Bizga «ko'rsatkich» degan so'z kerak.", 'В CSS рука — не hand. Нужно слово «указатель».', 'In CSS the hand isn’t hand. We need the word for pointer.'),
+      hand: L3("Inglizchada qo'l hand bo'ladi, lekin CSS bunday so'zni bilmaydi. Bu yerga ko'rsatkichning inglizcha nomi kerak.", 'В CSS рука — не hand. Нужно слово «указатель».', 'In CSS the hand isn’t hand. We need the word for pointer.'),
       bad: L3("Bu so'zni brauzer tanimadi, shuning uchun ko'rsatkich o'zgarmadi. Harflarini bir tekshirib ko'ring.", 'Браузер не узнал это слово. Проверь слово для cursor.', 'The browser didn’t recognize that word. Check the word for cursor.'),
       other: L3("Bunday ko'rsatkich ham bor, lekin u qo'l emas. Qo'l shaklidagi ko'rsatkich pointer deyiladi.", 'Это другой указатель. Рука называется pointer.', 'That’s a different pointer. The hand is called pointer.')
     },
@@ -7087,7 +7087,7 @@ const C = {
       L3("Inglizchada ko'rsatkichni pointer deyishadi.", 'Указатель-рука — pointer.', 'The hand pointer is pointer.'),
       L3("pointer deb yozing-da, «Tekshirish»ni bosing.", 'Впиши pointer и нажми «Проверить».', 'Type pointer and tap Check.')
     ],
-    ok: L3("Ajoyib! Kompyuterda sichqonchani tugma ustiga olib borib ko'ring-chi: strelka darrov qo'lga aylanadi.", 'Отлично! На компьютере наведи мышку на кнопку: указатель станет рукой.', 'Great! On a computer, point the mouse at the button: the pointer becomes a hand.'),
+    ok: L3("Qo'l paydo bo'ldi! Kompyuterda sichqonchani tugma ustiga olib borib ko'ring: strelka darrov qo'lga aylanadi.", 'Отлично! На компьютере наведи мышку на кнопку: указатель станет рукой.', 'Great! On a computer, point the mouse at the button: the pointer becomes a hand.'),
     ask: L3("Ko'rsatkich qo'l bo'lsin", 'Сделай указатель рукой', 'Make the pointer a hand')
   },
   s10: {
@@ -7112,7 +7112,7 @@ const C = {
     eyebrow: L3("Qachon ishlamaydi", 'Когда не работает', 'When it doesn’t work'),
     help: [
       L3("Har bir qadamda oldin kodga qarang: scale ichida birlik bormi, rotate ichida deg bormi, translate ichida vergul bormi? Keyin tugma nima bo'lganini ko'ring.", 'Каждый раз смотри на код: есть ли единица в scale, есть ли deg в rotate, есть ли запятая в translate? Потом смотри на кнопку.', 'Each time, look at the code: does scale have a unit, does rotate have deg, does translate have a comma? Then look at the button.'),
-      L3("Nega tugma ishlamay qoladi? Chunki scale ichiga birlik yozilmaydi, rotate ichida deg bo'lishi shart, translate sonlarini esa vergul ajratib turadi. Ikkita transform yozsangiz, ikkinchisi birinchisini o'chirib yuboradi.", 'В scale единица не нужна, в rotate нужен deg, в translate числа разделяют запятой. Если написать два transform, второй сотрёт первый.', 'scale needs no unit, rotate needs deg, translate separates numbers with a comma. Write two transforms and the second erases the first.'),
+      L3("Tugma ishlamay qolsa, sabab odatda mayda: scale ichiga birlik yozilgan, rotate ichida deg tushib qolgan yoki translate sonlari o'rtasida vergul yo'q. Yana bir tuzoq bor: ikkita alohida transform yozsangiz, ikkinchisi birinchisini o'chirib yuboradi.", 'В scale единица не нужна, в rotate нужен deg, в translate числа разделяют запятой. Если написать два transform, второй сотрёт первый.', 'scale needs no unit, rotate needs deg, translate separates numbers with a comma. Write two transforms and the second erases the first.'),
       L3("Retseptda «yuz gramm un» o'rniga «yuz dona un» deb yozilsa, taom chiqmaydi-ku. transform ichida ham shunday: rotate gradusni kutadi, scale esa birliksiz sonni.", 'Если в рецепте перепутать граммы и штуки, блюдо не получится. В CSS у каждой функции тоже своя единица.', 'Mix up grams and pieces in a recipe and the dish won’t work out. In CSS each function wants its own unit too.')
     ],
     say: L3("transform juda injiq: bitta harf yoki vergul tushib qolsa, tugma qimir etmaydi. Hozir tugma bir yarim barobar katta bo'lib turibdi. Keling, u qanday holatlarda ishlamay qolishini birma-bir ko'ramiz.",
@@ -7132,7 +7132,7 @@ const C = {
   },
   s12: {
     eyebrow: L3("Tuzating", 'Исправь', 'Fix it'),
-    say: L3("Voy, men tugmani burmoqchi edim, u esa tik turibdi-ku! Maydondagi qiymatni men yozganman. Nimani unutganimni topib, tuzatib qo'ying-chi.",
+    say: L3("Tugmani burmoqchi edim-u, u tik turibdi-ku! Qiymatdan nimadir tushib qolganga o'xshaydi. Maydonga qarab, nima yetishmayotganini toping-da, tuzating.",
       'Ой, я написал поворот кнопки, а она стоит прямо! В поле — моё значение. Найди ошибку и исправь.',
       'Oops, I wrote a turn for the button, but it stands straight! My value is in the field. Find the mistake and fix it.'),
     msgs: {
@@ -7151,12 +7151,12 @@ const C = {
   },
   s13: {
     eyebrow: L3('Xatoni toping', 'Найди ошибку', 'Find the bug'),
-    say: L3("O'yin sahifamda nimadir joyida emas. Kodda uchta qoida bor, lekin bittasi tugmaga hech narsa qilmayapti. Sahifaga qarang-da, ishlamayotgan qoidani bosing.",
+    say: L3("Sahifam chiroyli ko'rinadi-yu, lekin bitta qoida jim turibdi: tugmaga tegmayapti ham. Uchta qoidadan qaysi biri? Sahifaga qarab toping-da, ustiga bosing.",
       'Теперь проверь себя. В коде три правила, но одно не работает. Посмотри на страницу и нажми это правило.',
       'Now check yourself. There are three rules in the code, but one doesn’t work. Look at the page and tap that rule.'),
-    say2: L3("Tugma tuzaldi, lekin men yana bir joyini buzib qo'yibman. Bu safar qaysi qoida ishlamayapti ekan?", 'Класс, первая найдена! Теперь сломалось другое. Какое правило не работает?', 'Great, the first one is found! Now something else broke. Which rule doesn’t work?'),
+    say2: L3("Birinchisini topdingiz, ammo tugma hali ham to'liq jonlanmagan: yana bitta qoida ishlamayapti. Qani, bu safar qaysi biri ekan?", 'Класс, первая найдена! Теперь сломалось другое. Какое правило не работает?', 'Great, the first one is found! Now something else broke. Which rule doesn’t work?'),
     ask: L3('Ishlamayotgan qoidani bosing', 'Нажми правило, которое не работает', 'Tap the rule that doesn’t work'),
-    fine: L3("Bu qoida bemalol ishlayapti, natijasi sahifada ko'rinib turibdi. Kodda yozilgan-u, sahifada ko'rinmayotgan narsani qidiring.", 'Это правило работает: на странице видно, что оно сделало. Что не так, как в коде?', 'This rule works: you can see what it did on the page. What doesn’t match the code?'),
+    fine: L3("Bu qoida o'z ishini qilyapti: tugmada uning natijasini ko'rib turibsiz. Boshqa qoidalarni tekshirib ko'ring.", 'Это правило работает: на странице видно, что оно сделало. Что не так, как в коде?', 'This rule works: you can see what it did on the page. What doesn’t match the code?'),
     found: {
       unit: L3("Topdingiz! scale ichiga px yozilgan ekan, shuning uchun tugma kattalashmagan.", 'Есть! В scale не должно быть px.', 'Found it! There shouldn’t be px in scale.'),
       comma: L3("Mana u! translate sonlarining o'rtasida vergul tushib qolgan ekan.", 'Есть! Между числами translate не было запятой.', 'Found it! There was no comma between translate’s numbers.')
@@ -7170,7 +7170,7 @@ const C = {
       unit: L3("Ikkinchi qoidada scale ichiga px yozilgan. O'sha qatorni bosing.", 'Ошибка во втором правиле: px в scale. Нажми эту строку.', 'The bug is in the second rule: px in scale. Tap that line.'),
       comma: L3("Ikkinchi qoidada translate sonlari vergulsiz qolgan. O'sha qatorni bosing.", 'Ошибка во втором правиле: нет запятой. Нажми эту строку.', 'The bug is in the second rule: no comma. Tap that line.')
     },
-    ok: L3("Ikki joydagi nosozlikni ham topdingiz, endi tugma kattalashyapti ham, surilyapti ham! Kod bilan sahifani shunday solishtirsangiz, birorta ham buzuqlik ko'zingizdan qochib qutulolmaydi.", 'Супер! Обе найдены. Ты проверяешь кнопки как настоящий разработчик.', 'Super! Both found. You check buttons like a real developer.')
+    ok: L3("Ikkala joyni ham topdingiz: tugma kattalashyapti ham, surilyapti ham! Kodni sahifa bilan shunday solishtirsangiz, buzilgan joy sizdan yashirinib qola olmaydi.", 'Супер! Обе найдены. Ты проверяешь кнопки как настоящий разработчик.', 'Super! Both found. You check buttons like a real developer.')
   },
   w1: {
     eyebrow: L3("Qoidani o'zingiz yozing", 'Напиши правило целиком', 'Write the rule yourself'),
@@ -7192,9 +7192,9 @@ const C = {
     hints: [
       L3("Selektorga hover qo'shing, xususiyat sifatida esa transform yozing.", 'Добавь к селектору hover, а свойство — transform.', 'Add hover to the selector, and the property is transform.'),
       L3("Selektor nuqta, tugma, ikki nuqta va hover bo'ladi, qiymat esa rotate, qavs ichida o'n deg.", 'Селектор: точка tugma двоеточие hover, значение: rotate десять deg.', 'Selector: dot tugma colon hover; value: rotate ten deg.'),
-      L3("Kodning tagida namuna paydo bo'ldi. Uni maydonga ko'chirib yozing-da, «Tekshirish»ni bosing.", "Образец появился под кодом. Перепиши его в поле и нажми «Проверить».", "An example appeared under the code. Copy it into the field and tap Check.")
+      L3("Kodning tagidagi namunaga qarab, qoidani maydonga yozing, so'ng «Tekshirish»ni bosing.", "Образец появился под кодом. Перепиши его в поле и нажми «Проверить».", "An example appeared under the code. Copy it into the field and tap Check.")
     ],
-    ok: L3("Ajoyib! Sichqoncha kelishi bilan tugma qiyshayib qoladi. Bu qoidani boshidan oxirigacha o'zingiz yozdingiz!", 'Отлично! Под мышкой кнопка наклоняется. Правило написано тобой целиком.', 'Great! The button tilts on hover. You wrote the whole rule yourself.'),
+    ok: L3("Qoida ishga tushdi! Sichqoncha kelishi bilan tugma qiyshayib qoladi, qoidani esa o'zingiz yozdingiz.", 'Отлично! Под мышкой кнопка наклоняется. Правило написано тобой целиком.', 'Great! The button tilts on hover. You wrote the whole rule yourself.'),
     ask: L3("Ustida tugma 10 gradusga burilsin", 'Поверни кнопку на 10 градусов при hover', 'Turn the button 10 degrees on hover')
   },
   s14: {
@@ -7214,17 +7214,17 @@ const C = {
       L3("Rang maydoniga rangning nomini yozing. transform uchun scale, rotate yoki translate so'zini yozib, qavs ichiga son qo'ying. cursor uchun esa pointer yetadi.", "Для цвета — название цвета, для transform — scale, rotate или translate со скобками и числом, для cursor — pointer.", "For the color, a color name; for transform, scale, rotate or translate with brackets and a number; for cursor, pointer."),
       L3("Masalan, gold, scale bir butun o'ndan bir va pointer yozing. Keyin «Tayyor»ni bosing.", 'Например: gold, scale одна целая одна десятая и pointer. Потом нажми «Готово».', 'For example: gold, scale one point one and pointer. Then tap “Done”.')
     ],
-    ok: L3("Zo'r tugma chiqdi! Sichqonchani olib borib ko'ring-chi, u sizga javob beradi.", 'Ого, как красиво! Это твоя живая кнопка.', 'Wow, how pretty! This is your living button.'),
+    ok: L3("Tugmangiz jonlandi! Sichqonchani olib borib ko'ring, u sizga javob beradi.", 'Ого, как красиво! Это твоя живая кнопка.', 'Wow, how pretty! This is your living button.'),
     ask: L3("Uchta qiymatni yozing, «Tayyor»ni bosing", 'Впиши три значения и нажми «Готово»', 'Type three values, tap “Done”')
   },
   q1: {
     eyebrow: L3("To'g'rimi?", 'Верно или нет?', 'True or false?'),
-    say: L3("To'rtta gap aytaman: hover haqida, transform haqida va bitta yashirin tuzoq haqida. Har birini eshitib, to'g'rimi yoki noto'g'rimi, tanlang.", 'Теперь быстрая проверка. Я говорю фразу, а ты выбери: верно или неверно.', 'Now a quick check. I say a sentence, and you choose: true or false.'),
+    say: L3("Sizni sinab ko'raman: to'rtta gap aytaman, ularning ichida bitta tuzoq ham bor. Har bir gapni eshiting-da, to'g'rimi yoki noto'g'rimi, tanlang.", 'Теперь быстрая проверка. Я говорю фразу, а ты выбери: верно или неверно.', 'Now a quick check. I say a sentence, and you choose: true or false.'),
     ask: L3("To'g'rimi yoki noto'g'rimi?", 'Верно или неверно?', 'True or false?'),
     card: L3('Gap', 'Фраза', 'Statement'),
     yes: L3("To'g'ri", 'Верно', 'True'),
     no: L3("Noto'g'ri", 'Неверно', 'False'),
-    right: L3('Barakalla!', 'Точно!', 'Exactly!'),
+    right: L3("Ha, aynan shunday!", 'Точно!', 'Exactly!'),
     hint1: L3("Gapni yana bir o'qing: u hover haqidami, transform haqidami yoki selektorning yozilishi haqidami?", 'О чём фраза: о hover, о transform или о записи селектора?', 'What’s the sentence about: hover, transform, or how the selector is written?'),
     hint2: L3("Esingizdami: hover faqat sichqoncha ustida ishlaydi, transform qo'shnilarni surmaydi, rotate ichida deg bo'ladi. Oxirgi gapda esa kodga diqqat bilan qarang.", 'Вспомни: hover работает только под мышкой, transform не двигает соседей, rotate нужен deg, hover пишут слитно с кнопкой.', 'Remember: hover only works under the mouse, transform doesn’t move neighbours, rotate needs deg, and hover is written right after the button.'),
     items: [
@@ -7235,23 +7235,23 @@ const C = {
       { t: L3("rotate ichida son yoniga deg yoziladi.", 'В rotate рядом с числом пишут deg.', 'In rotate you write deg next to the number.'), right: true,
         why: L3("deg gradusni bildiradi, usiz rotate tugmani burolmaydi.", 'Верно: deg — это градусы.', 'Right: deg means degrees.') },
       { t: L3("Bu qoida sichqoncha tugma ustiga kelganda ishlaydi.", 'Это правило сработает, когда мышка над кнопкой.', 'This rule works when the mouse is over the button.'), right: false, code: 'space',
-        why: L3("Aslida bu qoida tugmani jonlantirmaydi. Bo'sh joy nima qilganini dars oxirida birga ko'ramiz.", 'На самом деле пробел ломает селектор: браузер ищет что-то внутри кнопки.', 'Actually the space breaks the selector: the browser looks for something inside the button.') }
+        why: L3("Bu qoida tugmaga tegmaydi, boshqa narsaga tegadi. Qaysi narsaga? Bo'sh joy nima qilganini dars oxirida birga ko'ramiz.", 'На самом деле это правило кнопку не оживит: оно относится к другому элементу. К какому, посмотрим в конце урока.', 'Actually this rule won’t bring the button to life: it applies to a different element. Which one, we’ll see at the end of the lesson.') }
     ],
     ok: L3("To'rtala gapda ham adashmadingiz! Endi hover ham, transform ham sizga yaxshi tanish.", 'Всё верно! Ты отлично разбираешься в hover и transform.', 'All correct! You know hover and transform really well.')
   },
   s15: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
     say: [
-      { text: L3("Endi eski papkadagi o'sha kodni ishga tushiramiz. Unda tugma bilan hover o'rtasida bo'sh joy bor edi, esingizdami? Qarang: sichqoncha tugmaning ustida turibdi, tugma esa qimir etmayapti! Men noto'g'ri o'ylagan ekanman. Bo'sh joy bo'lsa, brauzer hover holatini tugmaning o'zidan emas, uning ichidagi boshqa elementdan qidirar ekan.",
-        'Вернёмся к загадке. Помнишь, я поставил пробел между кнопкой и hover? Смотри: мышка над кнопкой, а она не меняется! Я ошибся. С пробелом браузер ищет какой-то другой элемент внутри кнопки.',
-        'Back to our riddle. Remember, I put a space between the button and hover? Look: the mouse is over the button, but it doesn’t change! I was wrong. With a space, the browser looks for some other element inside the button.'), k: 'riddle' },
+      { text: L3("Bitta bo'sh joy tugmani jonlantirdimi, degan savolim hali turibdi-ku. Mana, o'sha qoidam. Sichqoncha tugmaning ustida turibdi, tugma esa qimir etmayapti! Chunki bo'sh joy bo'lsa, brauzer «tugma ichida hover bo'lgan narsa»ni qidiradi, tugmaning o'zini emas. Chiroyli bo'lsin deb qo'ygan bitta bo'sh joyim meni aldab qo'ydi.",
+        'Вернёмся к загадке. Вот моё правило с любимого сайта. Смотри: мышка над кнопкой, а она не меняется! С пробелом браузер ищет какой-то другой элемент внутри кнопки. Пробел, который я поставил для красоты, меня подвёл.',
+        'Back to our riddle. Here’s my rule from the favorite site. Look: the mouse is over the button, but it doesn’t change! With a space, the browser looks for some other element inside the button. The space I added to make it look nicer let me down.'), k: 'riddle' },
       { text: L3("Bo'sh joyni olib tashlasak bas: hover darrov ishlab ketdi. Mana!", 'Уберём пробел, и hover сразу работает. Вот!', 'Remove the space, and hover works right away. There!'), k: 'riddle2' },
-      { text: L3("Qarang, bu sizning jonli tugmangiz, uni o'zingiz yasadingiz!", 'Смотри, это твоя живая кнопка!', 'Look, this is your living button!'), k: 'own' },
+      { text: L3("Endi o'zingiz yasagan tugmaga qaraylik: u ham sichqonchaga javob beryapti!", 'Смотри, это твоя живая кнопка!', 'Look, this is your living button!'), k: 'own' },
       { text: L3("Esingizda bo'lsin: hover qoidasi faqat sichqoncha element ustida turganda ishlaydi.", 'Правило с hover работает только под мышкой.', 'A hover rule only works under the mouse.'), k: 'hover' },
-      { text: L3("transform elementni kattalashtiradi, buradi va suradi, qo'shnilarga esa tegmaydi.", 'transform увеличивает, поворачивает и сдвигает.', 'transform scales, turns and moves.'), k: 'tf' },
+      { text: L3("transform tugmani kattalashtiradi, buradi va suradi, lekin injiq: scale birliksiz, rotate deg bilan, translate vergul bilan yoziladi, bir nechtasi bitta qatorda turadi.", 'transform увеличивает, поворачивает и сдвигает, но капризничает: scale без единицы, rotate с deg, translate с запятой, а несколько значений — в одной строке.', 'transform scales, turns and moves, but it’s picky: scale takes no unit, rotate needs deg, translate needs a comma, and several values go on one line.'), k: 'tf' },
       { text: L3("cursor pointer esa ko'rsatkichni qo'lga aylantirib, bu narsani bosish mumkinligini ko'rsatadi.", 'cursor pointer показывает, что на элемент можно нажать.', 'cursor pointer shows something can be pressed.'), k: 'cur' },
-      { text: L3("hover so'zini esa selektorga bo'sh joysiz, yopishtirib yozamiz.", 'А hover пишут вплотную к кнопке, без пробела.', 'And hover is written right after the button, with no space.'), k: 'space' },
-      { text: L3("Qoyil! Endi tugmalaringiz jonli. Keyingi darsda ularni yanada silliq qilamiz: o'zgarish birdaniga emas, asta-sekin bo'ladi. Ko'rishguncha!",
+      { text: L3("Eng kichik narsa ham muhim: hover selektorga bo'sh joysiz, yopishtirib yoziladi.", 'А hover пишут вплотную к кнопке, без пробела.', 'And hover is written right after the button, with no space.'), k: 'space' },
+      { text: L3("Qoyil! Endi «O'ynash» tugmasi sichqonchangizga javob beradi. Hozircha u birdaniga o'zgaryapti, keyingi darsda esa shu o'zgarishni asta-sekin, silliq qilishni o'rganamiz. O'sha darsda ko'rishamiz!",
         'Ура! Теперь твои кнопки живые. На следующем уроке сделаем их плавными: изменения будут не сразу, а постепенно. До встречи!',
         'Hooray! Now your buttons are alive. Next lesson we’ll make them smooth: changes will happen gradually, not all at once. See you!') }
     ],
@@ -10470,9 +10470,9 @@ Object.assign(C, {
     ask: L3("Tugma o'zi o'ngga ketdi", "Кнопка сама уехала вправо", "The button moved right on its own"),
     roles: C.s15.roles,
     say: [
-      { text: L3("Ana, tugmaga qarang: u o'zi o'ngga sakrab ketibdi! Men sichqonchani yaqinlashtirmadim ham, hech narsani bosmadim. Gap shundaki, transform oddiy qoidaga yozilsa, doim ishlaydi: sichqoncha bormi, yo'qmi, baribir.", "Смотри, кнопка сама ускакала вправо! Я даже мышку не подводил и ничего не нажимал. Дело в том, что transform в обычном правиле работает всегда: есть мышка или нет.", "Look, the button jumped to the right all by itself! I didn’t bring the mouse near it or press anything. The thing is, transform in a plain rule works all the time, mouse or no mouse."), k: "tf" },
-      { text: L3("Men esa tugma faqat sichqoncha kelganda sakrasin, deb xohlagandim. Buning uchun transform bilan hover bitta qoidada birga ishlashi kerak. Buni hozir o'rganamiz. Lekin oldin eski bir kodni ko'rsatay.", "А я хотел, чтобы кнопка прыгала только когда подводишь мышку. Для этого transform и hover должны работать в одном правиле. Этому мы сейчас и научимся. Но сначала покажу один старый код.", "And I wanted the button to jump only when the mouse arrives. For that, transform and hover have to work in one rule. We’ll learn that right now. But first let me show you some old code."), k: "hover" },
-      { text: L3("Eski papkamdan bir kod topib oldim: unda tugma bilan hover o'rtasida bitta bo'sh joy turibdi. Menimcha, bo'sh joy hech narsani buzmaydi, aksincha, kod chiroyliroq ko'rinadi. Siz nima deysiz, shu kod bilan tugma jonlanadimi? Dars oxirida o'sha kodni ishga tushirib ko'ramiz.", "В старой папке я нашёл код: между кнопкой и hover там стоит пробел. По-моему, пробел ничего не ломает, даже наоборот: так код красивее. Как думаешь, оживёт ли кнопка с этим кодом? Ответ найдём вместе в конце урока.", "In my old folder I found some code: there’s a space between the button and hover. I think a space breaks nothing, it even makes the code look nicer. What do you think, will the button come alive with this code? We’ll find the answer together at the end of the lesson."), k: "riddle" }
+      { text: L3("O'tgan darsning oxirida bir savol bergandim: tugma faqat sichqoncha kelganda o'ngga sakrasa-chi? Mana, birinchi urinishim. Tugmaga qarang: u o'zi o'ngga sakrab ketibdi! Men sichqonchani yaqinlashtirmadim ham, hech narsani bosmadim. Gap shundaki, transform oddiy qoidaga yozilsa, doim ishlaydi: sichqoncha bormi, yo'qmi, baribir.", "В конце прошлого урока я спросил: а что, если кнопка будет прыгать вправо только под мышкой? Вот моя первая попытка. Смотри, кнопка сама ускакала вправо! Я даже мышку не подводил и ничего не нажимал. Дело в том, что transform в обычном правиле работает всегда: есть мышка или нет.", "At the end of the last lesson I asked a question: what if the button jumps to the right only under the mouse? Here’s my first try. Look, the button jumped to the right all by itself! I didn’t bring the mouse near it or press anything. The thing is, transform in a plain rule works all the time, mouse or no mouse."), k: "tf" },
+      { text: L3("Men esa tugma faqat sichqoncha kelganda sakrasin, deb xohlagandim. Buning uchun transform bilan hover bitta qoidada birga ishlashi kerak, buni hozir o'rganamiz. Sevimli o'yin saytimdagi tugma esa aynan shunday ishlaydi-ku! Uning qoidasini o'z kodimga ko'chirib oldim.", "А я хотел, чтобы кнопка прыгала только когда подводишь мышку. Для этого transform и hover должны работать в одном правиле. Этому мы сейчас и научимся. На моём любимом игровом сайте кнопка отзывается именно так! Это правило я переписал к себе.", "And I wanted the button to jump only when the mouse arrives. For that, transform and hover have to work in one rule. We’ll learn that right now. On my favorite game site, the button reacts exactly like that! I copied that rule into my own code."), k: "hover" },
+      { text: L3("Faqat chiroyli bo'lsin deb, tugma bilan hover o'rtasiga bitta bo'sh joy qo'ydim. Menimcha, bitta bo'sh joy hech narsani o'zgartirmaydi. Sizningcha, tugmam rostdan jonlanadimi? Javobni dars oxirida qoidaning o'zi aytib beradi.", "Только ради красоты я поставил между кнопкой и hover пробел. По-моему, один пробел ничего не меняет. Как думаешь, оживёт ли моя кнопка? Ответ даст само правило в конце урока.", "Only to make it look nicer, I put a space between the button and hover. I think one space changes nothing. What do you think, will my button come alive? The rule itself will give the answer at the end of the lesson."), k: "riddle" }
     ]
   }
 });

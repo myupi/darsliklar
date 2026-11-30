@@ -458,6 +458,11 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .cmp-tag { color: #E8141B; font-weight: 600; white-space: nowrap; }
 .cmp-slide-res { overflow: hidden; border: .2cqw solid #E8141B; border-radius: .5cqw; background: #fff; }
 .cmp-slide-view { position: relative; height: 12cqw; min-height: 9cqw; overflow: hidden; }
+/* Вкладка браузера над результатом (TAB_BAR в CompilerPage.jsx): название страницы из <title>. */
+.cmp-slide-tabbar { display: flex; padding: .5cqw .6cqw 0; background: #DEE1E6; }
+.cmp-slide-tab { display: inline-flex; align-items: center; gap: .5cqw; max-width: 70%; padding: .45cqw 1.2cqw .5cqw .8cqw; border-radius: .5cqw .5cqw 0 0;
+  background: #fff; font-size: 1.15cqw; font-weight: 600; color: #1F2937; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmp-slide-tab i { flex: none; width: 1cqw; height: 1cqw; border-radius: .25cqw; background: #E8141B; }
 /* Результат картинкой со слайда заказчика (Tilda): рамка — у самой картинки, картинка целиком в карточке. */
 .cmp-slide-card.has-img { grid-template-columns: minmax(0, 1fr) auto; }
 .cmp-slide-res.is-img { display: flex; align-items: center; justify-content: center; overflow: visible; border: 0; border-radius: 0; background: none; }

@@ -1,24 +1,28 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Кружки</title>
+    <title>Магазин кроссовок</title>
     <style>
-      body { font-family: Arial, sans-serif; }
-      .cards { display: flex; gap: 5%; }
-      .card { width: 30%; padding: 12px; border-radius: 10px; background-color: #E3F2FD; text-align: center; box-sizing: border-box; }
-      .icon { font-size: 34px; }
-      @media (max-width: 600px) {
-        .cards { flex-direction: column; }
-        .card { width: 100%; margin-bottom: 8px; }
+      body { background-color: #F4F6F8; font-family: Arial, sans-serif; }
+      .card {
+        width: 240px;
+        padding: 16px;
+        background-color: white;
+        border-radius: 16px;
+        box-shadow: 0px 6px 14px silver;
+        border-top: 6px solid #FA4F28;
       }
+      .image { font-size: 70px; text-align: center; background-color: #FFF3E0; border-radius: 12px; }
+      h2 { font-size: 20px; }
+      .price { padding: 4px 12px; border-radius: 12px; background-color: #FFD54F; font-weight: bold; }
     </style>
   </head>
   <body>
-    <h2>Наши кружки</h2>
-    <div class="cards">
-      <div class="card"><div class="icon">⚽</div><b>Футбол</b></div>
-      <div class="card"><div class="icon">🤖</div><b>Робототехника</b></div>
-      <div class="card"><div class="icon">🎨</div><b>Рисование</b></div>
+    <div class="card">
+      <div class="image">👟</div>
+      <h2>Speed Run 3</h2>
+      <p>Лёгкие кроссовки для бега.</p>
+      <span class="price">450 000 сум</span>
     </div>
   </body>
 </html>

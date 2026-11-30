@@ -1096,3 +1096,10 @@
   .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .r28 .c16-sheet .kz-br.c16-br, .r28 .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .c16-sheet .kz-br.c16-br,
   .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok.r28 .c16-sheet .kz-br.c16-br { --brh: 21dvh !important; }
 }
+
+/* Ноутбук и планшет лёжа (высота до 800: 1280×720, 1024×768; прогон 30.11.2026): в «Своём сайте» окно, переключатель ширины и код
+   не помещались в столбик — окно закрывало строку задания, «Готово» налезало на код. Окно ниже, промежутки меньше. */
+@media (min-width: 760px) and (max-height: 800px) {
+  .r28 .c16-sheet.c16-own .kz-scene-col .c16-br.kz-br.is-short { --brh: 19dvh; }
+  .r28 .c16-sheet.c16-own .kz-scene-col > .kz-col { gap: 6px; }
+}

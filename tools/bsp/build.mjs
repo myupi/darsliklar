@@ -34,6 +34,9 @@ const must = (s, from, to, what) => {
     + 'const BS_CSS = ' + JSON.stringify(css).split('http://').join('http:\\u002F\\u002F') + ';\n');
 }
 
+// --gen-only: только общая папка gen/ (набор облика, b16-chrome с английскими словами, bs-css.jsx) — для tools/bsp/build-parts.mjs.
+if (process.argv.includes('--gen-only')) process.exit(0);
+
 const course = readFileSync(join(root, 'lessons/bootstrap/_course.js'), 'utf8');
 const slugOf = (n) => { const m = new RegExp('n:\\s*' + n + ',\\s*slug:\\s*\'([^\']+)\'').exec(course); return m ? m[1] : null; };
 

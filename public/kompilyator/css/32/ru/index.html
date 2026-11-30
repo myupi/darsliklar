@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Новости</title>
+    <style>
+      .page { display: flex; }
+      .main { width: 70%; }
+      .side { width: 30%; padding: 12px; background-color: #FFF8E1; }
+      h1 { font-size: 36px; }
+      
+      @media (max-width: 600px) {
+        .side { display: none; }
+        .main { width: 100%; }
+        h1 { font-size: 24px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="main">
+        <h1>В нашей школе открылась новая библиотека</h1>
+        <p>В библиотеке больше 3 тысяч книг и 20 компьютеров. Бесплатно для всех учеников.</p>
+      </div>
+      <div class="side">
+        <h3>Погода</h3>
+        <p>Сегодня +12°, солнечно.</p>
+      </div>
+    </div>
+  </body>
+</html>
