@@ -166,7 +166,7 @@ async function boot() {
   emit('loaded', { file, ms: Math.round(performance.now() - t0), component: Lesson.name || 'Lesson', props: isTest ? ['lang', 'mode', 'onReady', 'registerCheck', 'onSubmit'] : Object.keys(props) });
   root.render(
     <ErrorBoundary>
-      {isTest ? <QuizShell Lesson={Lesson} lang={lang} onFinished={onFinished} bar={q.get('bar') !== '0'} /> : <Lesson {...props} />}
+      {isTest ? <QuizShell Lesson={Lesson} lang={lang} onFinished={onFinished} bar={q.get('bar') !== '0'} lms={q.get('lms') || ''} /> : <Lesson {...props} />}
     </ErrorBoundary>
   );
 }

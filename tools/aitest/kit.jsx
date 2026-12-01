@@ -230,39 +230,82 @@ function aqCover(el) {
 }
 // Высота теста — от его верха до низа окна минус панель платформы; пересчёт при смене окна и после ответа (панель растёт).
 // low — ноутбук с низким окном: раскладка плотнее (.aq.is-low). ver растёт, когда высота поменялась.
+// Платформа может держать тест в окне (iframe), высоту которого подгоняет под его содержимое (страница ученика
+// go.junior-it.uz, 01.12.2026): тогда «до низа окна минус 80 px» каждый раз отнимает 80 px, тест съёживается до 240 px,
+// картинка прячется, а варианты C–D уходят за край — верный ответ не нажать. Признак такого окна: оно ровно по
+// документу, а под тестом нет оставленного места. Тогда высота — по содержимому, а не по окну.
+// И в любом окне тест не ниже вопроса, вариантов и плашки без картинки: варианты не обрезаются никогда.
+function aqRest(el) {   // высота всего, кроме картинки: шапка, вопрос, варианты, плашка, отступы
+  const m = el.querySelector('.aq-main');
+  if (!m) return AQ_MIN;
+  const W = el.ownerDocument.defaultView, cs = W.getComputedStyle(m);
+  let h = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+  Array.prototype.forEach.call(m.children, (c) => {
+    if (c.classList.contains('aq-vis') || c.tagName === 'STYLE') return;
+    const s = W.getComputedStyle(c);
+    if (s.display === 'none') return;
+    h += c.offsetHeight + (parseFloat(s.marginTop) || 0) + (parseFloat(s.marginBottom) || 0);
+  });
+  return Math.ceil(h) + 2;
+}
 function useAqHeight(ref, dep) {
-  const [st, setSt] = useState({ low: false, ver: 0 });
+  const [st, setSt] = useState({ low: false, ver: 0, auto: false });
   const fitRef = useRef(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
     const W = el.ownerDocument.defaultView, D = el.ownerDocument.documentElement;
-    let lastH = -1;
+    let ro = null, raf = 0;
+    let inFrame = false;
+    try { inFrame = W.parent !== W; } catch (e) { inFrame = true; }
+    let lastH = -1, auto = false;
     const fit = () => {
       if (W.getComputedStyle(el).getPropertyValue('--aq-h').trim()) el.style.height = '';
       else {
-        const res = Math.max(AQ_RESERVE, aqCover(el));
-        const h = Math.max(AQ_MIN, Math.round(W.innerHeight - el.getBoundingClientRect().top - res));
-        el.style.height = h + 'px';
-        let over = D.scrollHeight - W.innerHeight;
-        for (let p = el.parentElement; p && p !== D && p !== el.ownerDocument.body; p = p.parentElement) {
-          const oy = W.getComputedStyle(p).overflowY;
-          if ((oy === 'auto' || oy === 'scroll') && p.scrollHeight > p.clientHeight + 1) { over = Math.max(over, p.scrollHeight - p.clientHeight); break; }
+        const rest = aqRest(el);
+        const hasVis = !!el.querySelector('.aq-vis');
+        const gap = W.innerHeight - el.getBoundingClientRect().bottom;
+        if (!auto && inFrame && lastH > 0 && Math.abs(D.scrollHeight - W.innerHeight) <= 2 && gap < AQ_RESERVE - 10) {
+          auto = true;
+          setSt((p) => ({ ...p, auto: true, ver: p.ver + 1 }));
+          const m = el.querySelector('.aq-main');   // высота по содержимому — пересчёт, когда меняется содержимое
+          if (m && typeof ResizeObserver !== 'undefined') {
+            ro = new ResizeObserver(() => { W.cancelAnimationFrame(raf); raf = W.requestAnimationFrame(fit); });
+            Array.prototype.forEach.call(m.children, (c) => ro.observe(c));
+            const vc = m.querySelector('.aq-vis > *'); if (vc) ro.observe(vc);
+          }
         }
-        if (over > 1) el.style.height = Math.max(AQ_MIN, h - Math.ceil(over)) + 'px';
+        if (auto) {   // окно растёт под тест: высота по содержимому, картинке — заметное место, но не выше экрана телефона
+          const scr = (W.screen && W.screen.availHeight) || 800;
+          const vis = el.querySelector('.aq-vis'), card = vis && vis.firstElementChild;
+          let want = hasVis ? Math.min(420, Math.max(220, Math.round(el.clientWidth * 0.8))) : 0;
+          if (card && card.matches('.aq-prompt, .aq-msg') && !card.style.zoom) want = Math.min(want, card.offsetHeight + (parseFloat(W.getComputedStyle(vis).marginTop) || 0) + 4);
+          const cap = Math.max(rest + (hasVis ? 160 : 0), scr - 300);
+          el.style.height = Math.max(rest, Math.min(rest + want, cap)) + 'px';
+        } else {
+          const res = Math.max(AQ_RESERVE, aqCover(el));
+          const h = Math.max(AQ_MIN, rest, Math.round(W.innerHeight - el.getBoundingClientRect().top - res));
+          el.style.height = h + 'px';
+          let over = D.scrollHeight - W.innerHeight;
+          for (let p = el.parentElement; p && p !== D && p !== el.ownerDocument.body; p = p.parentElement) {
+            const oy = W.getComputedStyle(p).overflowY;
+            if ((oy === 'auto' || oy === 'scroll') && p.scrollHeight > p.clientHeight + 1) { over = Math.max(over, p.scrollHeight - p.clientHeight); break; }
+          }
+          if (over > 1) el.style.height = Math.max(AQ_MIN, rest, h - Math.ceil(over)) + 'px';
+        }
       }
       const hh = el.clientHeight;
       if (Math.abs(hh - lastH) > 1) {
         lastH = hh;
         const low = el.clientWidth >= 720 && hh < 600;
-        setSt((p) => ({ low, ver: p.ver + 1 }));
+        setSt((p) => ({ ...p, low, ver: p.ver + 1 }));
       }
     };
     fitRef.current = fit;
     fit();
     const t1 = setTimeout(fit, 300), t2 = setTimeout(fit, 1200);
     W.addEventListener('resize', fit);
-    return () => { clearTimeout(t1); clearTimeout(t2); W.removeEventListener('resize', fit); fitRef.current = null; };
+    return () => { clearTimeout(t1); clearTimeout(t2); W.removeEventListener('resize', fit); fitRef.current = null; if (ro) ro.disconnect(); W.cancelAnimationFrame(raf); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {   // после ответа панель платформы вырастает не сразу — меряем ещё несколько раз
     if (!dep) return undefined;
@@ -302,7 +345,7 @@ function AqTest({ Q, lang, mode = 'answer', initialAnswer = null, onReady, regis
   const [tight, setTight] = useState(false);
   // Ноутбук в LMS (is-low): после ответа сначала прячутся невыбранные варианты (slim), картинка остаётся; прячется она, только если и тогда тесно.
   const [slim, setSlim] = useState(false);
-  const shrink = () => { if (hgt.low && checked && !slim) setSlim(true); else setTight(true); };
+  const shrink = () => { if (hgt.auto) return; if (hgt.low && checked && !slim) setSlim(true); else setTight(true); };
   // Огрызок: после ответа картинку сжало до полоски (меньше двух строк кода), хотя до ответа она была заметно больше.
   // Короткий код в 1–2 строки сам по себе низкий — его не трогаем.
   const visMax = useRef(0);
