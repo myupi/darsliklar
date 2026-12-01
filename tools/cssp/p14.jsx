@@ -45,8 +45,8 @@ const P14_BASE = 'html{background:#1E1B3A}body{background:#1E1B3A;color:#F1F0FF;
 const p14Page = (h, a, btn) => (pk) => '<h1>' + pk(h) + '</h1><p>' + pk(a) + '</p><button class="btn">' + pk(btn) + '</button>';
 const p14Afisha = (pk) => '<h1>' + pk(P14.afisha) + '</h1><p>' + pk(P14.film1) + '</p><p>' + pk(P14.film2) + '</p><button class="btn">' + pk(P14.buy) + '</button>';
 const p14Tickets = (pk) => '<h1>' + pk(P14.tickets) + '</h1><div class="card">' + pk(P14.hall1) + '</div><div class="card">' + pk(P14.hall2) + '</div>';
-const p14Popcorn = (pk) => '<h1>' + pk(P14.popcorn) + '</h1><p>' + pk(P14.bucket) + '</p><div class="popcorn">🍿</div>';
-const p14Reviews = (pk) => '<h1>' + pk(P14.reviews) + '</h1><p>' + pk(P14.review) + '</p><button class="like">♥ 125</button><span class="star">★ 4.9</span>';
+const p14Popcorn = (pk) => '<h1>' + pk(P14.popcorn) + '</h1><p>' + pk(P14.bucket) + '</p><div class="popcorn"><img src="popkorn.svg" alt=""></div>';
+const p14Reviews = (pk) => '<h1>' + pk(P14.reviews) + '</h1><p>' + pk(P14.review) + '</p><button class="like"><img src="yurak.svg" alt=""> 125</button><span class="star"><img src="yulduz.svg" alt=""> 4.9</span>';
 
 // Проверка по живой странице: время (computed — всегда в s), плавные свойства, правила с hover.
 const p14Sec = (v) => Math.max(0, ...String(v || '').split(',').map((x) => { const t = x.trim(); const n = parseFloat(t); return isNaN(n) ? 0 : /ms$/.test(t) ? n / 1000 : n; }));
@@ -123,7 +123,7 @@ const PR = {
     (pk) => cpTask(3, {
       kind: 'write-rule', code0: '', answer: '.popcorn {\n  transition: transform 1s linear;\n}',
       page: p14Popcorn, given: ['.popcorn:hover { transform: rotate(-20deg); }'],
-      htmlAid: () => ['<div class="popcorn">🍿</div>'],
+      htmlAid: () => ['<div class="popcorn"><img src="popkorn.svg" alt=""></div>'],
       goal: (D) => {
         if (p14InHover(D, '.popcorn')) return C.t3.hover;
         if (!p14Dur(D, '.popcorn')) return C.t3.none;

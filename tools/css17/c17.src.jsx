@@ -309,7 +309,7 @@ const C = {
     },
     hints: [
       L3("Flex darsida narsalarni qatorga tizgan so'z esingizdami?", 'Вспомни слово из урока про flex, которое ставит в ряд.', 'Remember the word from the flex lesson that makes a row.'),
-      L3("U so'z flex edi.", 'Это слово flex.', 'The word is flex.'),
+      L3("Qiymat «qator» klassining display qatoriga yoziladi. U ota qutini egiluvchan qiladi, kartalar esa uning ichida qatorga tiziladi.", 'Значение пишется в строку display у класса «qator». Оно делает родителя гибким, и карточки внутри встают в ряд.', 'The value goes into the display line of the «qator» class. It makes the parent flexible, and the cards inside line up in a row.'),
       L3("flex deb yozing va natijani tekshirib ko'ring.", 'Впиши flex и нажми «Проверить».', 'Type flex and tap Check.')
     ],
     ok: L3("Barakalla! Kartalar yana bir qatorga tizildi.", 'Молодец! Карточки стоят в ряд.', 'Well done! The cards are in a row.'),
@@ -326,7 +326,7 @@ const C = {
     },
     hints: [
       L3("Bo'sh joy qayerda qolishi kerak: chetlardami yoki kartalarning orasidami?", 'Где должно быть пустое место: по краям или между карточками?', 'Where should the empty space go: at the edges or between the cards?'),
-      L3("Bo'sh joy faqat kartalarning orasida qoladi. between so'zi inglizchada «orasida» degani.", 'Пустое место только между карточками. between — то есть «между».', 'The space goes only between the cards. between means between.'),
+      L3("Chetdagi ikki karta qutining ikki chetiga tegib tursin, qolgan bo'sh joy esa kartalarning o'rtasiga teng bo'linsin. Variantlarning nomini o'qing: bittasining nomi aynan shuni aytib turibdi.", 'Крайние карточки касаются краёв, а остальное пустое место поровну делится между карточками. Прочитай названия вариантов: одно из них прямо об этом и говорит.', 'The outer cards touch the edges, and the rest of the empty space is shared equally between the cards. Read the option names: one of them says exactly that.'),
       L3("Demak, space-between kerak, shuni tanlang.", 'Выбери space-between.', 'Pick space-between.')
     ],
     ok: L3("Juda zo'r! Kartalar endi butun qator bo'ylab bir tekis taralib turibdi.", 'Отлично! Карточки ровно стоят по всему ряду.', 'Great! The cards are spread evenly across the row.'),
@@ -343,7 +343,7 @@ const C = {
     },
     hints: [
       L3("Belgi oddiy oqimdan chiqib, kartaning burchagiga yopishib olishi kerak. Qaysi qiymat shunday qila oladi?", 'Значок должен выйти из потока и прилипнуть к углу карточки.', 'The badge has to leave the flow and stick to the card’s corner.'),
-      L3("Belgini oqimdan faqat absolute chiqara oladi. U langar bo'lgan kartaga qarab joy oladi.", 'Значение, которое ставит относительно родителя, — absolute.', 'The value that places it relative to the parent is absolute.'),
+      L3("Kartadagi relative langar bo'lib turibdi. Belgiga shunday qiymat kerakki, u matndan chiqib, top bilan right ni shu kartaning burchagidan sanasin.", 'relative у карточки — это якорь. Значку нужно такое значение, чтобы он вышел из текста и отсчитывал top и right от угла карточки.', 'The card’s relative is the anchor. The badge needs a value that takes it out of the text and counts top and right from the card’s corner.'),
       L3("absolute variantini tanlang.", 'Выбери absolute.', 'Pick absolute.')
     ],
     ok: L3("Topdingiz! «Yangi» belgisi kartaning burchagiga xuddi stikerdek yopishib oldi.", 'Класс! Значок в углу, как наклейка.', 'Great! The badge is in the corner, like a sticker.'),
@@ -405,8 +405,8 @@ const C = {
       bad: L3("Rejaning nomi bitta so'z bo'ladi, unda belgilar bo'lmaydi.", 'Имя — одно слово, без знаков.', 'A name is one word, with no symbols.')
     },
     hints: [
-      L3("keyframes qatoriga qarang: rejaning nomi shu so'zdan keyin yozilgan.", 'Имя рецепта написано после слова keyframes.', 'The recipe’s name is written after the word keyframes.'),
-      L3("Rejaning nomi aylan.", 'Его имя — aylan.', 'Its name is aylan.'),
+      L3("animation qaysi rejani ishlatishni bilishi kerak: buning uchun unga rejaning nomi yoziladi. Reja kodning o'zida bor.", 'animation должен знать, какой рецепт крутить: для этого в него пишут имя рецепта. Рецепт уже есть в коде.', 'animation has to know which recipe to play: for that you write the recipe’s name in it. The recipe is already in the code.'),
+      L3("keyframes qatoriga qarang: nom shu so'z bilan jingalak qavsning o'rtasida turibdi. O'sha bitta so'zni harfma-harf ko'chiring.", 'Посмотри на строку keyframes: имя стоит между этим словом и фигурной скобкой. Перепиши это одно слово буква в букву.', 'Look at the keyframes line: the name sits between that word and the curly brace. Copy that one word letter by letter.'),
       L3("Maydonga aylan deb yozing, keyin «Tekshirish»ni bosing.", 'Впиши aylan и нажми «Проверить».', 'Type aylan and tap Check.')
     ],
     ok: L3("Voy, qarang, quyosh aylanyapti! Animatsiya ham joyiga qaytdi.", 'Ух ты, солнце крутится! Анимация готова.', 'Wow, the sun is spinning! The animation is ready.'),
@@ -425,7 +425,7 @@ const C = {
     },
     hints: [
       L3("«Ustun» inglizchada nima bo'ladi?", 'Как будет «столбик» по-английски?', 'What’s the English word for a column?'),
-      L3("Ustun inglizchada column bo'ladi.", 'Столбик — это column.', 'A column is column.'),
+      L3("Qiymat telefon uchun yozilgan qoidaning flex-direction qatoriga tushadi. flex-direction ikki asosiy so'zni biladi: biri qator, ya'ni row degani, ikkinchisi esa ustun. Bizga row emas, ikkinchisi kerak.", 'Значение пишется в строку flex-direction в правиле для телефона. У flex-direction два главных слова: ряд, то есть row, и столбик. Нам нужно не row, а второе.', 'The value goes into the flex-direction line of the phone rule. flex-direction has two main words: a row, that is row, and a column. We need the second one, not row.'),
       L3("column deb yozing-da, «Tekshirish»ni bosing.", 'Впиши column и нажми «Проверить».', 'Type column and tap Check.')
     ],
     ok: L3("Ajoyib! Telefonda kartalar ustma-ust, kompyuterda esa qatorda turibdi. O'n olti bekatning hammasini bosib o'tdik!", 'Отлично! На телефоне карточки столбиком, на компьютере в ряд. Все шестнадцать станций готовы!', 'Great! On a phone the cards stack, on a computer they’re in a row. All sixteen stops are done!'),
@@ -460,7 +460,7 @@ const C = {
     no: L3("Noto'g'ri", 'Неверно', 'False'),
     right: L3("To'ppa-to'g'ri!", 'Точно!', 'Exactly!'),
     hint1: L3("Bu fikr qaysi mavzu haqida ekan?", 'О какой теме эта фраза?', 'Which topic is this sentence about?'),
-    hint2: L3("Bilganlarimizni bir yig'aylik: nuqta klassni bildiradi, padding ichki bo'shliq beradi, flex ota qutiga yoziladi, animation esa rejani nomi bilan chaqiradi.", 'Вспомни: точка — это класс, padding — внутри, flex пишут родителю, animation зовёт рецепт по имени.', 'Remember: a dot is a class, padding is inside, flex goes on the parent, and animation calls a recipe by name.'),
+    hint2: L3("Gapdagi asosiy CSS so'zini toping va u nima qilishini o'zingizga bir jumla bilan ayting. Keyin gap bilan solishtiring: ikkalasi bir xil narsani aytyaptimi?", 'Найди в фразе главное слово CSS и скажи себе одной фразой, что оно делает. Потом сравни с фразой: говорят ли они одно и то же?', 'Find the main CSS word in the sentence and tell yourself in one sentence what it does. Then compare: do they say the same thing?'),
     items: [
       { t: L3("Nuqta bilan boshlangan selektor klassni tanlaydi.", 'Селектор с точкой в начале выбирает класс.', 'A selector starting with a dot picks a class.'), right: true, code: '.karta { color: navy; }',
         why: L3("Bu fikr rost: nuqta klassni, panjara esa id nomini tanlaydi.", 'Верно: точка — это класс, а решётка — id.', 'Right: a dot is a class, and a hash is an id.') },
@@ -486,9 +486,9 @@ const C = {
       range: L3("Qirq pikseldan oshmasin, aks holda karta g'alati ko'rinib qoladi.", 'Не больше сорока пикселей, иначе карточка станет странной.', 'No more than forty pixels, or the card will look odd.')
     },
     hints: [
-      L3("Har bir maydonga bittadan qiymat yozing.", 'В каждое поле — одно значение.', 'One value in each field.'),
-      L3("Birinchi ikkitasiga rang yoziladi, uchinchisiga esa px bilan son.", 'В первые два — цвета, в третье — число в px.', 'Colors in the first two, a number in px in the third.'),
-      L3("Masalan, lavender, tomato va o'n olti px yozsa bo'ladi. Keyin «Tayyor»ni bosing.", 'Например: lavender, tomato и 16px. Потом нажми «Готово».', 'For example: lavender, tomato and 16px. Then tap “Done”.')
+      L3("Oldin o'ylab oling: sahifa foni qanday bo'lsin, tugma qaysi rangda, burchaklar qanchalik yumaloq?", 'Сначала реши: какой будет фон страницы, какого цвета кнопка, насколько круглые углы?', 'First decide: what should the page background be, what color the button, how round the corners?'),
+      L3("Birinchi maydon sahifa foni, ikkinchisi tugma rangi: ularga rangning nomi yoki kodi yoziladi. Uchinchisi burchaklar uchun: son va px.", 'Первое поле — фон страницы, второе — цвет кнопки: в них пишут название или код цвета. Третье — для углов: число и px.', 'The first field is the page background, the second the button color: they take a color name or code. The third is for the corners: a number and px.'),
+      L3("Ranglarni kursda o'rganganingizdek yozing: nomi bilan yoki palitradagi kod bilan. Burchak uchun kartochkalar mavzusini eslang: kichik son burchakni ozgina, kattasi ko'proq yumaloqlaydi. Keyin «Tayyor»ni bosing.", 'Цвета пиши, как учил в курсе: названием или кодом из палитры. Для углов вспомни тему про карточки: маленькое число скругляет чуть-чуть, большое — сильнее. Потом нажми «Готово».', 'Write the colors the way you learned in the course: by name or with a code from the palette. For the corners, remember the cards topic: a small number rounds them a little, a big one more. Then tap “Done”.')
     ],
     ok: L3("Qoyil, juda chiroyli chiqdi! Bu endi sizning lageringiz sayti!", 'Ого, классно! Теперь это сайт твоего лагеря.', 'Wow, great! Now this is your camp’s site.'),
     ask: L3("Uchta qiymatni yozing, «Tayyor»ni bosing", 'Впиши три значения и нажми «Готово»', 'Type three values, tap “Done”')

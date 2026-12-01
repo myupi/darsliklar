@@ -10035,7 +10035,7 @@ function RunBar({ onRun, ready, canTap, label }) {
   const pick = usePick();
   return (
     <div className="keys j1-runbar" translate="no">
-      <button type="button" className={'key-b key-go' + (ready ? ' is-ready' : '')} disabled={!canTap} onClick={onRun}>▶ {pick(label || UI.run)}</button>
+      <button type="button" className={'key-b key-go' + (ready ? ' is-ready' : '')} disabled={!canTap} onClick={onRun}><svg width="0.8em" height="0.8em" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-.05em" }}><path d="M2 1l7 4-7 4z" fill="currentColor" /></svg> {pick(label || UI.run)}</button>
     </div>
   );
 }
@@ -10137,7 +10137,7 @@ function S1({ p }) {
               <button type="button" className={'j5-keyb' + (stage === 1 && canTap && !busy ? ' is-led' : '') + (key ? ' is-have' : '')} onClick={take} disabled={!canTap || busy || stage !== 1}>
                 <i>{KEY_ICO}</i><span>{pick(key ? UI.haveKey : UI.takeKey)}</span>
               </button>
-              <button type="button" className={'j5-runb' + ((stage === 0 || stage === 2) && canTap && !busy ? ' is-led' : '')} onClick={run} disabled={!canTap || busy || stage === 1 || stage === 3}>▶ {pick(UI.run)}</button>
+              <button type="button" className={'j5-runb' + ((stage === 0 || stage === 2) && canTap && !busy ? ' is-led' : '')} onClick={run} disabled={!canTap || busy || stage === 1 || stage === 3}><svg width="0.8em" height="0.8em" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-.05em" }}><path d="M2 1l7 4-7 4z" fill="currentColor" /></svg> {pick(UI.run)}</button>
             </div>
           </div>
           <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} /></div>

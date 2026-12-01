@@ -14,7 +14,7 @@ Object.assign(P15, {
 });
 // Космонавт — как остальные значки сайта: inline-block, иначе transform на нём не работает.
 PR.base = P15_BASE + '.kosmonavt{display:inline-block;font-size:46px;line-height:1;margin:10px 16px}';
-const p15Astro = p15Page(P15.astro, P15.astroText, '<div class="kosmonavt">🧑‍🚀</div>');
+const p15Astro = p15Page(P15.astro, P15.astroText, '<div class="kosmonavt"><img src="kosmonavt.svg" alt=""></div>');
 
 // Четыре страницы части 2: космонавт (новая), планеты, сигналы, своя тарелка (прежние).
 PR.tabs.splice(0, PR.tabs.length,
@@ -52,7 +52,7 @@ PR.tasks.splice(0, PR.tasks.length,
   (pk) => cpTask(2, {
     kind: 'write-rule', code0: '', answer: '.sayyora {\n  animation: aylan 4s linear infinite;\n}',
     page: p15Planets, given: ['@keyframes aylan {', '  from { transform: rotate(0deg); }', '  to { transform: rotate(360deg); }', '}'],
-    htmlAid: () => ['<div class="sayyora">🪐</div>'],
+    htmlAid: () => ['<div class="sayyora"><img src="sayyora.svg" alt=""></div>'],
     goal: (D) => {
       const n = p15Name(D, '.sayyora');
       if (!n || n === 'none') return C.t2.none;

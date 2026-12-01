@@ -55,7 +55,8 @@ const p10Trip = (pk) => '<nav><a>' + pk(P10.earth) + '</a><a>' + pk(P10.moon) + 
 const p10Foot = (pk) => '<h1>' + pk(P10.trip) + '</h1><p>' + pk(P10.pick) + '</p><footer><a>' + pk(P10.contact) + '</a><a>' + pk(P10.help) + '</a></footer>';
 
 // Проверка цели: вычисленные display и flex-direction (как в DevTools); есть ли у селектора свойство в правилах ученика.
-const p10D = (D, sel) => D.cs(sel, 'display');
+// inline-flex — тоже flex-коробка (аудит 30.11.2026): направление и оси работают так же, принимаем как flex.
+const p10D = (D, sel) => { const d = D.cs(sel, 'display'); return d === 'inline-flex' ? 'flex' : d; };
 const p10Dir = (D, sel) => D.cs(sel, 'flex-direction');
 const p10Has = (D, sel, prop) => D.rules.some((r) => r.sel && r.style && cpNormSel(r.sel) === cpNormSel(sel) && !!r.style.getPropertyValue(prop));
 

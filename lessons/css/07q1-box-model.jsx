@@ -7269,9 +7269,9 @@ const C = {
   s15: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
     say: [
-      { text: L3("Ukamga bergan maslahatimni eslatmalarimda sinab ko'rdim: padding o'ttiz piksel. Eslatmalar semirib ketdi-yu, oralig'i o'sha-o'sha qoldi. Maslahatim ish bermadi! padding joyni qutining ichida beradi, eslatmalarni esa bir-biridan uzoqlashtirmaydi.",
-        'Проверяю совет, который я дал брату: padding тридцать пикселей. Смотри: заметки стали толще, а расстояние между ними не изменилось. Мой совет не сработал! padding даёт место внутри коробки и соседей не отодвигает.',
-        'I’m testing the advice I gave my brother: padding thirty pixels. Look: the notes got thicker, but the gap between them didn’t change. My advice didn’t work! padding gives room inside the box and doesn’t push the neighbors away.'), k: 'riddle' },
+      { text: L3("Ukamga bergan maslahatimni eslatmalarimda sinab ko'rdim: padding o'ttiz piksel. Eslatmalar semirib ketdi-yu, oralig'i o'sha-o'sha qoldi. Maslahatim ish bermadi! padding joyni qutining ichida beradi: eslatma kattalashgani uchun pastdagisi biroz suriladi, lekin ularning orasiga bo'sh joy qo'shilmaydi.",
+        'Проверяю совет, который я дал брату: padding тридцать пикселей. Смотри: заметки стали толще, а расстояние между ними не изменилось. Мой совет не сработал! padding даёт место внутри коробки: заметка выросла, поэтому нижняя чуть сдвинулась, но промежутка между ними не прибавилось.',
+        'I’m testing the advice I gave my brother: padding thirty pixels. Look: the notes got thicker, but the gap between them didn’t change. My advice didn’t work! padding gives room inside the box: the note grew, so the one below moved down a bit, but the gap between them didn’t get any bigger.'), k: 'riddle' },
       { text: L3("Endi ukamning savoliga javob bera olaman: eslatmalarni margin ajratadi. Mana, margin o'ttiz piksel, endi eslatmalar bir-biridan ancha uzoqda turibdi!",
         'Теперь я могу ответить на вопрос брата: заметки раздвигает margin. Вот margin тридцать пикселей: теперь они далеко друг от друга.',
         'Now I can answer my brother’s question: margin moves the notes apart. Here’s margin thirty pixels: now they’re far apart.'), k: 'riddle2' },
@@ -10432,7 +10432,7 @@ Object.assign(C, {
       { text: L3("Mana, hammasini bir joyga yig'ib ko'raylik! Eslatma haqiqiy qutiga o'xshab qoldi: o'rtada matn turibdi, uni yashil ichki bo'shliq o'rab olgan, eng tashqarida esa chegara devor bo'lib turibdi.", "Соберём всё вместе! Заметка стала настоящей коробкой: в середине текст, вокруг него зелёный внутренний отступ, а снаружи рамка, как стенка.", "Let’s put it all together! The note turned into a real box: the text is in the middle, a green inner space wraps around it, and the frame stands outside like a wall."), k: null },
       { text: L3("Matnni telefon desak, padding g'ilofdagi bo'sh joy: u matnni qutining chetidan uzoqlashtiradi. Fon bu joyga ham yoyiladi, shuning uchun eslatma semirib qoladi. Qiymatda sonning yonida px turishini ham unutmang.", "Если текст — телефон, то padding — свободное место в чехле: он отодвигает текст от края коробки. Фон заходит и на это место, поэтому заметка становится толще. И не забывай про px рядом с числом.", "If the text is a phone, padding is the free room inside the case: it moves the text away from the edge of the box. The background covers that room too, so the note gets thicker. And don’t forget px next to the number."), k: "pad" },
       { text: L3("G'ilofning devori esa chegara: uni border chizadi. Unga uchta narsa kerak: qalinlik, chiziq turi va rang. Chiziq turini yozmasak, brauzer chegarani umuman chizmaydi.", "А стенка чехла — рамка: её рисует border. Ей нужны три вещи: толщина, вид линии и цвет. Если не написать вид линии, браузер рамку вообще не нарисует.", "And the wall of the case is the frame: border draws it. It needs three things: thickness, line type and color. Without a line type the browser won’t draw the frame at all."), k: "brd" },
-      { text: L3("Ukam eslatmalarini qanday ajratishni so'ragan edi, yodingizdami? Men padding o'ttiz piksel degandim, mana, sinab ko'rdim. Qarang, eslatmalar semirdi-yu, oralaridagi masofa o'sha-o'sha qoldi. Maslahatim ish bermadi: joyni padding faqat qutining ichida ochadi, qo'shnilarni nariga surmaydi.", "Помнишь, брат спрашивал, как раздвинуть заметки? Я посоветовал padding тридцать пикселей, вот проверил. Смотри, заметки стали толще, а расстояние между ними не изменилось. Мой совет не сработал: padding даёт место только внутри коробки и соседей не отодвигает.", "Remember, my brother asked how to push his notes apart? I told him padding thirty pixels, so I tested it. Look, the notes got thicker, but the gap between them didn’t change. My advice didn’t work: padding makes room only inside the box and doesn’t push the neighbors away."), k: "riddle" },
+      { text: L3("Ukam eslatmalarini qanday ajratishni so'ragan edi, yodingizdami? Men padding o'ttiz piksel degandim, mana, sinab ko'rdim. Qarang, eslatmalar semirdi-yu, oralaridagi masofa o'sha-o'sha qoldi. Maslahatim ish bermadi: padding joyni qutining ichida ochadi. Eslatma kattalashgani uchun pastdagisi biroz surildi, lekin ularning orasiga bo'sh joy qo'shilmadi.", "Помнишь, брат спрашивал, как раздвинуть заметки? Я посоветовал padding тридцать пикселей, вот проверил. Смотри, заметки стали толще, а расстояние между ними не изменилось. Мой совет не сработал: padding даёт место внутри коробки. Заметка выросла, поэтому нижняя чуть сдвинулась, но промежутка между ними не прибавилось.", "Remember, my brother asked how to push his notes apart? I told him padding thirty pixels, so I tested it. Look, the notes got thicker, but the gap between them didn’t change. My advice didn’t work: padding makes room inside the box. The note grew, so the one below moved down a bit, but the gap between them didn’t get any bigger."), k: "riddle" },
       { text: L3("Xo'sh, eslatmalarni bir-biridan nima ajratadi? Esingizdami, dars boshida uchinchi qoida ham bor edi: margin. Uning qanday ishlashini keyingi darsda ko'ramiz, ukamga ham o'shanda to'g'ri javob beraman.", "Так что же раздвигает заметки? Помнишь, в начале урока было и третье правило: margin. Как оно работает, посмотрим на следующем уроке, и тогда я дам брату верный ответ.", "So what does move the notes apart? Remember, at the start there was a third rule too: margin. We’ll see how it works next lesson, and then I’ll give my brother the right answer."), k: null }
     ]
   }
@@ -13635,6 +13635,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .kz-s15 .kz-s15-left:has(> .kz-br) { display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
   .r28 .kz-s15 .kz-s15-left > .kz-br { flex: 1 0 auto; height: auto; max-height: none; aspect-ratio: 16 / 9.5; max-width: 100%; width: 100%; }
 }
+/* Область нажатия не меньше 44 px (аудит CSS, 01.12.2026): «Yordam», «Pauza» 34 × 34 и символьные кнопки шириной 34 px —
+   невидимое поле вокруг, внешне кнопки прежние. */
+.r28.b-stage .cc-row2 .ctl-btn { position: relative; }
+.r28.b-stage .cc-row2 .ctl-btn::before { content: ''; position: absolute; inset: -5px; }
+.r28 .keys .key-b { position: relative; }
+.r28 .keys .key-b::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: -5px; right: -5px; }
 /* ── УРОК 4 «Ссылки и атрибуты» — свои части в облике «Редактор» (классы c7-*) ─────────────
    Весь CSS урока — здесь (основа — CSS уроков 2–3), поверх r28.css эталона. Бумаги нет нигде.
    Страница в Chrome — как браузер по умолчанию: шрифт с засечками, ссылка — синяя с подчёркиванием
@@ -14441,4 +14447,9 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .is-kbd .r28 .c7-sheet .kz-scene > .kz-col:has(> .kz-br) { flex: 1 1 auto; display: flex; flex-direction: column; }
 .is-kbd .r28 .c7-sheet .kz-scene .kz-br.c7-br { flex: 1 1 auto; min-height: 0; height: auto; max-height: none; display: flex; flex-direction: column; }
 .is-kbd .r28 .c7-sheet .kz-scene .kz-br.c7-br .kz-br-body { flex: 1 1 auto; height: auto; min-height: 34px; }
+/* Итог урока на маленьком телефоне (360 × 640, ru): три правила кода и подпись следующего урока в две строки —
+   на 3 px выше экрана (замер 01.12.2026). Окно браузера чуть ниже. */
+@media (max-width: 759px) and (max-height: 660px) {
+  .r28 .kz-scene.kz-s15 .kz-br.c7-br { --brh: 25dvh; }
+}
 `;

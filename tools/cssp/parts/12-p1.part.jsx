@@ -18,7 +18,7 @@ Object.assign(P12, {
 });
 
 // Страница спутника: орбита (коробка), в ней планета и сам спутник — пока обычный кусочек текста в строке под Землёй.
-const p12Orbit = (pk) => '<h1>' + pk(P12.satTab) + '</h1><div class="orbita"><div class="sayyora">🌍</div><span class="yoldosh">🛰️</span></div>';
+const p12Orbit = (pk) => '<h1>' + pk(P12.satTab) + '</h1><div class="orbita"><div class="sayyora"><img src="yer.svg" alt=""></div><span class="yoldosh"><img src="yoldosh.svg" alt=""></span></div>';
 const P12_ORBIT = ['.orbita { background-color: midnightblue; }'];
 PR.base += '.orbita{padding:34px 12px;border-radius:10px;text-align:center}.sayyora{font-size:44px;line-height:1.1}.yoldosh{font-size:26px;line-height:1}';
 // На сколько пикселей элемент поднялся вверх от своего места (минус — опустился). Считаем по вычисленному top, а если у спрятанной
@@ -105,7 +105,7 @@ PR.tasks.splice(0, PR.tasks.length,
   (pk, store) => cpTask(4, {
     kind: 'write-rules', code0: '', answer: '.orbita {\n  position: relative;\n}\n.yoldosh {\n  position: absolute;\n  top: 0px;\n  left: 0px;\n}',
     page: p12Orbit, given: P12_ORBIT,
-    htmlAid: () => ['<div class="orbita">', '  <div class="sayyora">🌍</div>', '  <span class="yoldosh">🛰️</span>', '</div>'],
+    htmlAid: () => ['<div class="orbita">', '  <div class="sayyora"><img src="yer.svg" alt=""></div>', '  <span class="yoldosh"><img src="yoldosh.svg" alt=""></span>', '</div>'],
     goal: (D) => {
       const a = D.cs('.orbita', 'position'), s = D.cs('.yoldosh', 'position');
       const h = (p) => !!p12Decl(D, '.yoldosh', p);

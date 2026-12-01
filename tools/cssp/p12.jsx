@@ -42,8 +42,8 @@ const P12 = {
 const p12Card = (h1, h2, p, badge) => (pk) => '<h1>' + pk(h1) + '</h1><div class="karta"><h2>' + pk(h2) + ' <span class="belgi">' + pk(badge) + '</span></h2><p>' + pk(p) + '</p></div>';
 const p12Trips = p12Card(P12.trips, P12.mars, P12.marsP, P12.badge);
 const p12Mine = p12Card(P12.mine, P12.saturn, P12.saturnP, P12.super);
-const p12Rocket = (pk) => '<h1>' + pk(P12.rocket) + '</h1><div class="osmon"><div class="raketa">🚀</div></div>';
-const p12Space = (pk) => '<h1>' + pk(P12.planets) + '</h1><div class="kosmos"><div class="yer">🌍</div><div class="oy">🌕</div><span class="yulduz">⭐</span></div>';
+const p12Rocket = (pk) => '<h1>' + pk(P12.rocket) + '</h1><div class="osmon"><div class="raketa"><img src="raketa.svg" alt=""></div></div>';
+const p12Space = (pk) => '<h1>' + pk(P12.planets) + '</h1><div class="kosmos"><div class="yer"><img src="yer.svg" alt=""></div><div class="oy"><img src="oy.svg" alt=""></div><span class="yulduz"><img src="yulduz.svg" alt=""></span></div>';
 const p12Diary = (pk) => '<div class="kundalik" data-nofit><h1>' + pk(P12.diary) + '</h1>' + [P12.d1, P12.d2, P12.d3, P12.d4, P12.d5].map((x) => '<p>' + pk(x) + '</p>').join('') +
   '<button class="tugma">' + pk(P12.up) + '</button></div>';
 // Что ученик написал для селектора (последнее правило с этим селектором; готовые правила с тем же селектором не мешают).

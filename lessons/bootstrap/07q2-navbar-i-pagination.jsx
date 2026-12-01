@@ -10096,8 +10096,8 @@ function BxHome({ onRead, readLed, readHl }) {
         <p className="bx-lead">Bootstrap 6 has been rebuilt for today’s web as a framework-agnostic design toolkit that anyone—human or AI, novice or pro—can use to build anything.</p>
         <div className="bx-cta">
           <span className="bx-npm">npm i bootstrap@6.0.0-alpha.1 <CopyIcon /></span>
-          <span className="bx-agents">🚀 For Agents</span>
-          <button type="button" className={'bx-read' + (readHl ? ' is-hl' : '')} onClick={onRead} data-x="read">📖 Read the docs<Led on={!!readLed} /></button>
+          <span className="bx-agents"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginRight: 5 }}><path d="M12 2c4 3 6 7 6 11v4H6v-4c0-4 2-8 6-11z" /><circle cx="12" cy="10" r="2" /><path d="M9 21h6" /></svg>For Agents</span>
+          <button type="button" className={'bx-read' + (readHl ? ' is-hl' : '')} onClick={onRead} data-x="read"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginRight: 5 }}><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z" /><path d="M12 6v14" /></svg>Read the docs<Led on={!!readLed} /></button>
         </div>
         <p className="bx-cur">Currently v6.0.0-alpha.1 · <u>Bootstrap 5 docs</u> · <u>All releases</u></p>
       </div>
@@ -15316,6 +15316,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .b1-sheet .kz-scene.l6-t3 .b6-widths { margin-top: 2px; }
   .r28 .b1-sheet .kz-scene.l6-t3 .b6-widths .b2-chip { min-height: 28px; padding-top: 2px; padding-bottom: 2px; }
   .r28 .kz-sheet.b1-sheet .kz-scene.b1-tri.l6-t3:not(.is-done) > .kz-col > .kz-br.b1-docs.is-short { --brh: 11dvh; }
+}
+/* 30.11.2026, прогон 360×640: при задании в две строки (ru, uz) окно сайта сжималось до адресной строки и уходило под
+   задание. На маленьком телефоне окна сайта здесь нет (ответ виден по двум соседним строкам кода), окно страницы выше. */
+@media (max-width: 759px) and (max-height: 660px) {
+  .r28 .kz-sheet.b1-sheet .kz-scene.b1-tri.l6-t3:not(.is-done) > .kz-col > .kz-br.b1-docs { display: none; }
+  .r28 .kz-sheet.b1-sheet .kz-scene.b1-tri.l6-t3:not(.is-done) > .b1-tri-page > .kz-br { --brh: 15dvh; }
 }
 /* =============================================================================
    УРОК 9 МОДУЛЯ BOOTSTRAP «Menu и Dialog» — свои стили поверх bs1…bs6. Префикс bn-.

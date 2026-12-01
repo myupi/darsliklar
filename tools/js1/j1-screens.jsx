@@ -56,7 +56,7 @@ function RunBar({ onRun, ready, canTap, label }) {
   const pick = usePick();
   return (
     <div className="keys j1-runbar" translate="no">
-      <button type="button" className={'key-b key-go' + (ready ? ' is-ready' : '')} disabled={!canTap} onClick={onRun}>▶ {pick(label || UI.run)}</button>
+      <button type="button" className={'key-b key-go' + (ready ? ' is-ready' : '')} disabled={!canTap} onClick={onRun}><svg width="0.8em" height="0.8em" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-.05em" }}><path d="M2 1l7 4-7 4z" fill="currentColor" /></svg> {pick(label || UI.run)}</button>
     </div>
   );
 }
@@ -369,7 +369,7 @@ function S7({ p }) {
         <div className="kz-scene j1-scene j1-pair">
           <div className="kz-col">
             <KzCode lines={[jsL('l1', 0, S7_CODE, { cls: ran ? 'is-run' : 'is-hl' })]} cls="kz-code-sm j1-js" />
-            <span className={'j1-runchip' + (ran ? ' is-on' : '')} translate="no">▶ Run</span>
+            <span className={'j1-runchip' + (ran ? ' is-on' : '')} translate="no"><svg width="0.8em" height="0.8em" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-.05em" }}><path d="M2 1l7 4-7 4z" fill="currentColor" /></svg> Run</span>
             {con ? <span className="j1-f12 kz-a-drop" translate="no"><b>F12</b> → Console</span> : null}
           </div>
           <div className="kz-col"><JsWin page={<KodiPage mode="css" />} con={con} items={ran ? jsRun([S7_CODE]) : []} conHl={0} /></div>

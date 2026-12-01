@@ -172,8 +172,8 @@ function BxHome({ onRead, readLed, readHl }) {
         <p className="bx-lead">Bootstrap 6 has been rebuilt for today’s web as a framework-agnostic design toolkit that anyone—human or AI, novice or pro—can use to build anything.</p>
         <div className="bx-cta">
           <span className="bx-npm">npm i bootstrap@6.0.0-alpha.1 <CopyIcon /></span>
-          <span className="bx-agents">🚀 For Agents</span>
-          <button type="button" className={'bx-read' + (readHl ? ' is-hl' : '')} onClick={onRead} data-x="read">📖 Read the docs<Led on={!!readLed} /></button>
+          <span className="bx-agents"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginRight: 5 }}><path d="M12 2c4 3 6 7 6 11v4H6v-4c0-4 2-8 6-11z" /><circle cx="12" cy="10" r="2" /><path d="M9 21h6" /></svg>For Agents</span>
+          <button type="button" className={'bx-read' + (readHl ? ' is-hl' : '')} onClick={onRead} data-x="read"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginRight: 5 }}><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z" /><path d="M12 6v14" /></svg>Read the docs<Led on={!!readLed} /></button>
         </div>
         <p className="bx-cur">Currently v6.0.0-alpha.1 · <u>Bootstrap 5 docs</u> · <u>All releases</u></p>
       </div>

@@ -37,12 +37,12 @@ const P15_BASE = 'html{background:#0B1026}body{background:#0B1026;color:#E8EAF6;
   '.raketa,.yulduz,.sayyora,.antenna,.yoldosh,.qahramon{display:inline-block;font-size:46px;line-height:1;margin:10px 16px}' +
   '.yulduz{font-size:34px;margin:10px}';
 const p15Page = (h, a, body) => (pk) => '<h1>' + pk(h) + '</h1><p>' + pk(a) + '</p>' + body;
-const p15Hook = p15Page(P15.title, P15.go, '<div class="raketa">🚀</div>');
-const p15Rocket = p15Page(P15.rocket, P15.soon, '<div class="raketa">🚀</div>');
-const p15Stars = p15Page(P15.stars, P15.wish, '<div class="yulduz">⭐</div><div class="yulduz">⭐</div><div class="yulduz">⭐</div>');
-const p15Planets = p15Page(P15.planets, P15.rings, '<div class="sayyora">🪐</div>');
-const p15Signals = p15Page(P15.signals, P15.write, '<div class="antenna">📡</div><div class="yoldosh">🛰️</div>');
-const p15Own = p15Page(P15.mine, P15.mine1, '<div class="qahramon">🛸</div>');
+const p15Hook = p15Page(P15.title, P15.go, '<div class="raketa"><img src="raketa.svg" alt=""></div>');
+const p15Rocket = p15Page(P15.rocket, P15.soon, '<div class="raketa"><img src="raketa.svg" alt=""></div>');
+const p15Stars = p15Page(P15.stars, P15.wish, '<div class="yulduz"><img src="yulduz.svg" alt=""></div><div class="yulduz"><img src="yulduz.svg" alt=""></div><div class="yulduz"><img src="yulduz.svg" alt=""></div>');
+const p15Planets = p15Page(P15.planets, P15.rings, '<div class="sayyora"><img src="sayyora.svg" alt=""></div>');
+const p15Signals = p15Page(P15.signals, P15.write, '<div class="antenna"><img src="antenna.svg" alt=""></div><div class="yoldosh"><img src="yoldosh.svg" alt=""></div>');
+const p15Own = p15Page(P15.mine, P15.mine1, '<div class="qahramon"><img src="nlo.svg" alt=""></div>');
 
 // Проверка по живой странице: вычисленные animation-*, план — последний @keyframes с этим именем (как у браузера).
 const p15Sec = (v) => Math.max(0, ...String(v || '').split(',').map((x) => { const t = x.trim(); const n = parseFloat(t); return isNaN(n) ? 0 : /ms$/.test(t) ? n / 1000 : n; }));
@@ -115,7 +115,7 @@ const PR = {
     (pk) => cpTask(3, {
       kind: 'write-rule', code0: '', answer: '.sayyora {\n  animation: aylan 4s linear infinite;\n}',
       page: p15Planets, given: ['@keyframes aylan {', '  from { transform: rotate(0deg); }', '  to { transform: rotate(360deg); }', '}'],
-      htmlAid: () => ['<div class="sayyora">🪐</div>'],
+      htmlAid: () => ['<div class="sayyora"><img src="sayyora.svg" alt=""></div>'],
       goal: (D) => {
         const n = p15Name(D, '.sayyora');
         if (!n || n === 'none') return C.t3.none;

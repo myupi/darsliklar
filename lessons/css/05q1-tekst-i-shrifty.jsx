@@ -6935,7 +6935,7 @@ const C = {
     eyebrow: L3("Harf o'lchami", 'Размер букв', 'Text size'),
     help: [
       L3("Koddagi font-size qatorida son o'zgarayotganini ko'ryapsizmi? Brauzerdagi harflar ham u bilan birga kattalashadi yoki kichrayadi.", 'Посмотри на код: в строке font-size меняется число. Потом посмотри в браузер: буквы сразу становятся крупнее или мельче.', 'Look at the code: the number in the font-size line changes. Then look at the browser: the letters get bigger or smaller right away.'),
-      L3("Sababi oddiy: font-size brauzerga harflar qancha katta bo'lishini aytadi. Son qancha katta bo'lsa, harflar ham shuncha yirik chiqadi. Faqat son yonida doim px turishi kerak.", 'font-size говорит, какого размера буквы. Больше число — крупнее буквы. Рядом с числом всегда пишут px.', 'font-size says how big the letters are. A bigger number means bigger letters. You always write px next to the number.'),
+      L3("Sababi oddiy: font-size brauzerga harflar qancha katta bo'lishini aytadi. Son qancha katta bo'lsa, harflar ham shuncha yirik chiqadi. Faqat son yonida birlik turishi kerak: bu darsda biz doim px yozamiz.", 'font-size говорит, какого размера буквы. Больше число — крупнее буквы. Рядом с числом нужна единица: на этом уроке мы всегда пишем px.', 'font-size says how big the letters are. A bigger number means bigger letters. The number needs a unit: in this lesson we always write px.'),
       L3("Kitobning sarlavhasini oddiy matn bilan solishtirib ko'ring: sarlavhaning harflari yirikroq-ku. Saytda ham shunday: sarlavhaga kattaroq, matnga kichikroq son yozasiz.", 'Сравни заголовок и обычный текст в книге: буквы заголовка крупнее. На сайте так же: заголовку пишешь число побольше, тексту поменьше.', 'Compare a heading and the normal text in a book: the heading’s letters are bigger. On a website it’s the same: you give the heading a bigger number and the text a smaller one.')
     ],
     say: L3("Blogimdagi harflar hozir brauzerning odatdagi o'lchamida turibdi, uni esa font-size o'zgartiradi. Bu inglizchada «harf o'lchami» degani. O'lchamni pikselda yozamiz: oldin son, yonida esa px. Piksel nima deysizmi? Bu ekrandagi eng kichkina nuqta. Oddiy matn odatda o'n olti piksel bo'ladi. Qani, sonni o'zgartirib ko'ramiz!",
@@ -9549,7 +9549,7 @@ function useFitPage(dep) {
     const fit = () => {
       let k = 1;
       el.style.fontSize = '';
-      while (page.scrollHeight > page.clientHeight + 1 && k > 0.56) { k -= 0.06; el.style.fontSize = k.toFixed(2) + 'em'; }
+      while (page.scrollHeight > page.clientHeight + 1 && k > 0.86) { k -= 0.06; el.style.fontSize = k.toFixed(2) + 'em'; }
     };
     fit();
     if (typeof ResizeObserver === 'undefined') return undefined;
@@ -13610,6 +13610,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .kz-s15 .kz-s15-left:has(> .kz-br) { display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
   .r28 .kz-s15 .kz-s15-left > .kz-br { flex: 1 0 auto; height: auto; max-height: none; aspect-ratio: 16 / 9.5; max-width: 100%; width: 100%; }
 }
+/* Область нажатия не меньше 44 px (аудит CSS, 01.12.2026): «Yordam», «Pauza» 34 × 34 и символьные кнопки шириной 34 px —
+   невидимое поле вокруг, внешне кнопки прежние. */
+.r28.b-stage .cc-row2 .ctl-btn { position: relative; }
+.r28.b-stage .cc-row2 .ctl-btn::before { content: ''; position: absolute; inset: -5px; }
+.r28 .keys .key-b { position: relative; }
+.r28 .keys .key-b::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: -5px; right: -5px; }
 /* ── УРОК 4 «Ссылки и атрибуты» — свои части в облике «Редактор» (классы c5-*) ─────────────
    Весь CSS урока — здесь (основа — CSS уроков 2–3), поверх r28.css эталона. Бумаги нет нигде.
    Страница в Chrome — как браузер по умолчанию: шрифт с засечками, ссылка — синяя с подчёркиванием
@@ -14342,4 +14348,14 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .is-kbd .r28 .c5-sheet .kz-scene > .kz-col:has(> .kz-br) { flex: 1 1 auto; display: flex; flex-direction: column; }
 .is-kbd .r28 .c5-sheet .kz-scene .kz-br.c5-br { flex: 1 1 auto; min-height: 0; height: auto; max-height: none; display: flex; flex-direction: column; }
 .is-kbd .r28 .c5-sheet .kz-scene .kz-br.c5-br .kz-br-body { flex: 1 1 auto; height: auto; min-height: 34px; }
+/* Телефон (аудит CSS, 01.12.2026): окно браузера было 19–24% высоты экрана, страница ужималась до 6–7 px (useFitPage до 0,56).
+   Окно выше — текст страницы не мельче ~11 px. */
+@media (max-width: 759px) and (max-height: 699px) {
+  .r28 .c5-sheet:not(.c5-own) .kz-br.c5-br.is-short { aspect-ratio: 16 / 10 !important; --brh: 30dvh; }
+}
+@media (max-width: 759px) and (min-height: 700px) {
+  .r28 .c5-sheet:not(.c5-own) .kz-br.c5-br.is-short { aspect-ratio: 16 / 11 !important; --brh: 32dvh; }
+}
+/* Текст страницы ужимается не мельче 0,86 (аудит, 01.12.2026: было до 0,56 — 6–7 px); не влезла — окно листается. */
+@media (max-width: 759px) { .r28 .c5-br .kz-br-page { overflow-y: auto; } }
 `;

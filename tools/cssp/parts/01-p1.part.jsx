@@ -30,9 +30,14 @@ PR.tasks.splice(2, 3,
     kind: 'write-rule', code0: '', answer: 'h1 {\n  color: red;\n}',
     page: p1Page(P1.brk, P1.porridge, P1.sandwich),
     htmlAid: (pk2) => ['<h1>' + pk2(P1.brk) + '</h1>', '<p>' + pk2(P1.porridge) + '</p>', '<p>' + pk2(P1.sandwich) + '</p>'],
-    goal: (D) => (D.same(D.cs('h1', 'color'), 'red') ? null : C.t3.no),
+    // Аудит 30.11.2026: «body { color: red }» красит заголовок через наследование — нужно правило именно для h1 (как в т4).
+    goal: (D) => {
+      const red = D.same(D.cs('h1', 'color'), 'red');
+      if (red && D.val('h1', 'color')) return null;
+      return red ? C.t3.notH1 : C.t3.no;
+    },
     sample: ['p {', '  color: blue;', '}'],
-    drill: { code0: '', answer: 'p { color: gray; }', goal: (D) => (D.same(D.cs('p', 'color'), 'gray') ? null : C.t3.drillNo) }
+    drill: { code0: '', answer: 'p { color: gray; }', goal: (D) => (D.val('p', 'color') && D.same(D.cs('p', 'color'), 'gray') ? null : C.t3.drillNo) }
   }),
   // Т4 · два правила: заголовок и абзацы разного цвета — у каждого правила свой селектор.
   (pk, store) => cpTask(4, {
@@ -81,6 +86,9 @@ Object.assign(C, {
       L3("Namunada abzaslar ko'k tusga kirgan. Sarlavhaga ham xuddi shunday yozing, faqat p o'rniga h1, blue o'rniga red qo'ying.", 'В образце абзацы стали синими. Напиши так же для заголовка: h1 вместо p и red вместо blue.', 'In the example the paragraphs turned blue. Write it the same way for the heading: h1 instead of p and red instead of blue.')
     ],
     no: L3("Hechqisi yo'q! Sarlavha hali qizil emas. Uni h1 tanlaydi, qizil rang esa red deyiladi.", 'Заголовок пока не красный. Его выбирает h1, а красный — это red.', 'The heading isn’t red yet. h1 picks it, and red is red.'),
+    notH1: L3("Sarlavha qizardi-yu, lekin u bilan birga butun matn ham qizarib ketdi. Qoidani sarlavhaning o'ziga yozing: u h1 bilan boshlanadi.",
+      'Заголовок покраснел, но вместе с ним покраснел весь текст. Напиши правило для самого заголовка: оно начинается с h1.',
+      'The heading turned red, but all the text turned red along with it. Write the rule for the heading itself: it starts with h1.'),
     drill: L3("endi abzaslarni kulrang qiling, qoidani o'zingiz yozing", 'теперь сделай абзацы серыми, правило пиши сам', 'now make the paragraphs gray, write the rule yourself'),
     drillNo: L3("Abzaslar hali kulrang bo'lmadi. Qoidani p bilan boshlang, rang uchun esa gray yozing.", 'Абзацы пока не серые. Их выбирает p, а серый — это gray.', 'The paragraphs aren’t gray yet. p picks them, and gray is gray.')
   },

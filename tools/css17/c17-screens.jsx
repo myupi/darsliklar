@@ -37,7 +37,7 @@ const site = (pick, hl) => {
   const H = [].concat(hl || []);
   const m = (el) => (H.indexOf(el.k) >= 0 ? Object.assign(el, { hl: true }) : el);
   return [
-    m({ t: 'div', cls: 'shapka', k: 'sh', kids: [m({ t: 'h1', k: 'h1', kids: [m({ t: 'span', cls: 'quyosh', k: 'qu', text: '☀' }), ' ' + pick(C.site.title)] })] }),
+    m({ t: 'div', cls: 'shapka', k: 'sh', kids: [m({ t: 'h1', k: 'h1', kids: [m({ t: 'img', cls: 'quyosh', k: 'qu', src: 'quyosh.svg', alt: '' }), ' ' + pick(C.site.title)] })] }),
     m({ t: 'div', cls: 'nav', k: 'nav', kids: C.site.menu.map((x, i) => m({ t: 'div', cls: 'menu', k: 'm' + i, text: pick(x) })) }),
     m({ t: 'img', cls: 'rasm', k: 'img', src: 'lager.jpg', alt: pick(C.site.alt) }),
     m({ t: 'p', k: 'p', text: pick(C.site.lead) }),
@@ -818,7 +818,7 @@ function lessonCss17Artifact(store) {
   const css = BASE_LAGER.concat([TUGMA_BG], ALL, ownRules(v)).map((r) => '      ' + escHtml(r));
   return { type: 'html-page', bg: v[0], button: v[1], radius: v[2], rules: N_RULES,
     html: ['<!DOCTYPE html>', '<html>', '  <head>', '    <meta name="viewport" content="width=device-width, initial-scale=1">', '    <title>Kodi yozgi lageri</title>', '    <style>'].concat(css,
-      ['    </style>', '  </head>', '  <body>', '    <div class="shapka"><h1><span class="quyosh">☀</span> Kodi yozgi lageri</h1></div>',
+      ['    </style>', '  </head>', '  <body>', '    <div class="shapka"><h1><img class="quyosh" src="quyosh.svg" alt=""> Kodi yozgi lageri</h1></div>',
         '    <div class="nav"><div class="menu">Bosh sahifa</div> <div class="menu">To\'garaklar</div> <div class="menu">Aloqa</div></div>',
         '    <img class="rasm" src="lager.jpg" alt="Lager">', '    <p>Yozda yetti kun: suzish, futbol va robotlar!</p>',
         '    <div class="qator">', '      <div class="karta"><span class="yangi">Yangi</span> Suzish</div>', '      <div class="karta">Futbol</div>', '      <div class="karta">Robototexnika</div>', '    </div>',

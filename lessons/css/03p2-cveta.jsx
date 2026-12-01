@@ -6825,6 +6825,27 @@ const CANON_LIB_CSS = `
 // и библиотека заданий второй части.
 const CANON_SCREEN_CSS = CANON_SCREEN_CSS_BASE + CANON_MECH_CSS + CANON_DZ_CSS + CANON_CRT_CSS + CANON_LIB_CSS;
 // ==============================  У Р О К  =====================================
+// @IKONKALAR@ — рисунки вместо эмодзи (01.12.2026); вставляет node tools/ikonkalar/build.mjs, руками не править.
+const CP_ICONS = {"raketa.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%204c9%207%2013%2017%2013%2028v14H19V32C19%2021%2023%2011%2032%204z%22%20fill%3D%22%23ECEFF4%22%2F%3E%3Cpath%20d%3D%22M32%204c4%203%207%207%209%2012H23c2-5%205-9%209-12z%22%20fill%3D%22%23FA4F28%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2227%22%20r%3D%226%22%20fill%3D%22%2338BDF8%22%20stroke%3D%22%231E3A5F%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M19%2034l-8%2010v6l8-4zM45%2034l8%2010v6l-8-4z%22%20fill%3D%22%23FA4F28%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%2246%22%20width%3D%2212%22%20height%3D%224%22%20rx%3D%221%22%20fill%3D%22%2394A3B8%22%2F%3E%3Cpath%20d%3D%22M27%2050h10l-2%208c-1%203-5%203-6%200z%22%20fill%3D%22%23FBBF24%22%2F%3E%3Cpath%20d%3D%22M30%2050h4l-1%206c0%201-2%201-2%200z%22%20fill%3D%22%23FA4F28%22%2F%3E%3C%2Fsvg%3E",
+  "yer.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2226%22%20fill%3D%22%233B82F6%22%2F%3E%3Cpath%20d%3D%22M18%2016c6%202%207%208%203%2011s-1%209%205%2010%204%209-2%2012c-6-3-12-10-12-17%200-6%202-11%206-16z%22%20fill%3D%22%2322C55E%22%2F%3E%3Cpath%20d%3D%22M38%209c7%202%2013%208%2015%2015-4%201-7-2-9%201s1%207-3%209-6-3-5-7-4-6-1-10%201-6%203-8z%22%20fill%3D%22%2322C55E%22%2F%3E%3Cpath%20d%3D%22M40%2044c4-2%209%200%209%203-2%204-6%207-10%208-2-3-2-9%201-11z%22%20fill%3D%22%2322C55E%22%2F%3E%3C%2Fsvg%3E",
+  "oy.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M40%206a26%2026%200%201%200%2018%2040A22%2022%200%200%201%2040%206z%22%20fill%3D%22%23FDE68A%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2224%22%20r%3D%223.5%22%20fill%3D%22%23FCD34D%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2240%22%20r%3D%225%22%20fill%3D%22%23FCD34D%22%2F%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2249%22%20r%3D%223%22%20fill%3D%22%23FCD34D%22%2F%3E%3C%2Fsvg%3E",
+  "yulduz.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%204l8%2017%2018%202-13%2013%204%2019-17-9-17%209%204-19L6%2023l18-2z%22%20fill%3D%22%23FBBF24%22%20stroke%3D%22%23F59E0B%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+  "sayyora.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2234%22%20rx%3D%2229%22%20ry%3D%229%22%20fill%3D%22none%22%20stroke%3D%22%23FDBA74%22%20stroke-width%3D%224%22%20transform%3D%22rotate(-18%2032%2034)%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2217%22%20fill%3D%22%23A78BFA%22%2F%3E%3Cpath%20d%3D%22M17%2028c8%202%2022%202%2030-2M16%2036c9%202%2023%202%2031-2%22%20stroke%3D%22%238B5CF6%22%20stroke-width%3D%223%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M5%2041c8%206%2040-3%2054-18%22%20fill%3D%22none%22%20stroke%3D%22%23FDBA74%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20transform%3D%22rotate(-6%2032%2034)%22%2F%3E%3C%2Fsvg%3E",
+  "antenna.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M12%2040a26%2026%200%200%200%2030-30z%22%20fill%3D%22%23E2E8F0%22%20stroke%3D%22%2364748B%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M26%2026l10-10%22%20stroke%3D%22%2364748B%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2214%22%20r%3D%224%22%20fill%3D%22%23FA4F28%22%2F%3E%3Cpath%20d%3D%22M24%2034l-6%2022h20l-6-22%22%20fill%3D%22%2394A3B8%22%2F%3E%3Cpath%20d%3D%22M46%208a12%2012%200%200%201%2010%2010M46%202a18%2018%200%200%201%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22%2338BDF8%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+  "yoldosh.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%23CBD5E1%22%20stroke%3D%22%23475569%22%20stroke-width%3D%222.5%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2227%22%20width%3D%2216%22%20height%3D%2210%22%20fill%3D%22%233B82F6%22%20stroke%3D%22%231E40AF%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2244%22%20y%3D%2227%22%20width%3D%2216%22%20height%3D%2210%22%20fill%3D%22%233B82F6%22%20stroke%3D%22%231E40AF%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M20%2032h4M40%2032h4M12%2027v10M52%2027v10%22%20stroke%3D%22%231E40AF%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2218%22%20r%3D%223%22%20fill%3D%22%23FA4F28%22%2F%3E%3Cpath%20d%3D%22M32%2021v3%22%20stroke%3D%22%23475569%22%20stroke-width%3D%222.5%22%2F%3E%3C%2Fsvg%3E",
+  "nlo.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2227%22%20rx%3D%2212%22%20ry%3D%2211%22%20fill%3D%22%237DD3FC%22%20stroke%3D%22%230369A1%22%20stroke-width%3D%222.5%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2236%22%20rx%3D%2227%22%20ry%3D%229%22%20fill%3D%22%2394A3B8%22%20stroke%3D%22%23475569%22%20stroke-width%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2237%22%20r%3D%222.5%22%20fill%3D%22%23FBBF24%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2239%22%20r%3D%222.5%22%20fill%3D%22%23FBBF24%22%2F%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2237%22%20r%3D%222.5%22%20fill%3D%22%23FBBF24%22%2F%3E%3Cpath%20d%3D%22M22%2046l-4%2012h28l-4-12z%22%20fill%3D%22%23FDE68A%22%20opacity%3D%22.7%22%2F%3E%3C%2Fsvg%3E",
+  "kometa.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M8%208l30%2018-8%208z%22%20fill%3D%22%237DD3FC%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M4%2020l32%2012-6%206z%22%20fill%3D%22%2338BDF8%22%20opacity%3D%22.5%22%2F%3E%3Cpath%20d%3D%22M20%204l20%2024-8%204z%22%20fill%3D%22%23BAE6FD%22%20opacity%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2240%22%20r%3D%2214%22%20fill%3D%22%23FDE68A%22%20stroke%3D%22%23F59E0B%22%20stroke-width%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2236%22%20r%3D%223%22%20fill%3D%22%23FCD34D%22%2F%3E%3C%2Fsvg%3E",
+  "kosmonavt.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%2218%22%20y%3D%2234%22%20width%3D%2228%22%20height%3D%2224%22%20rx%3D%228%22%20fill%3D%22%23F1F5F9%22%20stroke%3D%22%2364748B%22%20stroke-width%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2217%22%20fill%3D%22%23F1F5F9%22%20stroke%3D%22%2364748B%22%20stroke-width%3D%222.5%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2216%22%20width%3D%2222%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%231E3A5F%22%2F%3E%3Cpath%20d%3D%22M25%2021c2-2%205-2%207-1%22%20stroke%3D%22%237DD3FC%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%2242%22%20width%3D%2210%22%20height%3D%227%22%20rx%3D%221.5%22%20fill%3D%22%23FA4F28%22%2F%3E%3C%2Fsvg%3E",
+  "gitara.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M44%206l8%208-14%2014%22%20stroke%3D%22%237C2D12%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2247%22%20y%3D%223%22%20width%3D%2210%22%20height%3D%227%22%20rx%3D%222%22%20transform%3D%22rotate(45%2052%206)%22%20fill%3D%22%23451A03%22%2F%3E%3Cpath%20d%3D%22M30%2024c5-5%2012-3%2012%204%200%204-3%206-6%207%202%204%201%2010-4%2015-7%207-19%207-23%203s-4-16%203-23c5-5%2011-6%2015-4%201-3%201-1%203-2z%22%20fill%3D%22%23F59E0B%22%20stroke%3D%22%23B45309%22%20stroke-width%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2239%22%20r%3D%225%22%20fill%3D%22%2378350F%22%2F%3E%3Cpath%20d%3D%22M20%2044l20-20%22%20stroke%3D%22%23FEF3C7%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E",
+  "pianino.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22%23F8FAFC%22%20stroke%3D%22%23334155%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M19%2014v38M32%2014v38M45%2014v38%22%20stroke%3D%22%23334155%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%2222%22%20fill%3D%22%231E293B%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%2222%22%20fill%3D%22%231E293B%22%2F%3E%3Crect%20x%3D%2241%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%2222%22%20fill%3D%22%231E293B%22%2F%3E%3C%2Fsvg%3E",
+  "baraban.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2224%22%20rx%3D%2224%22%20ry%3D%228%22%20fill%3D%22%23FDE68A%22%20stroke%3D%22%23B45309%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M8%2024v18c0%205%2011%209%2024%209s24-4%2024-9V24%22%20fill%3D%22%23EF4444%22%20stroke%3D%22%23991B1B%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M14%2030l8%2018M26%2032l6%2018M38%2032l-6%2018M50%2030l-8%2018%22%20stroke%3D%22%23FEF3C7%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M20%204l10%2016M46%204L36%2020%22%20stroke%3D%22%2378350F%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+  "quloqchin.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M12%2038V32a20%2020%200%200%201%2040%200v6%22%20fill%3D%22none%22%20stroke%3D%22%23334155%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2234%22%20width%3D%2213%22%20height%3D%2220%22%20rx%3D%225%22%20fill%3D%22%23FA4F28%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2234%22%20width%3D%2213%22%20height%3D%2220%22%20rx%3D%225%22%20fill%3D%22%23FA4F28%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2238%22%20width%3D%224%22%20height%3D%2212%22%20rx%3D%222%22%20fill%3D%22%23FFF%22%20opacity%3D%22.5%22%2F%3E%3C%2Fsvg%3E",
+  "mikrofon.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%2222%22%20y%3D%224%22%20width%3D%2220%22%20height%3D%2232%22%20rx%3D%2210%22%20fill%3D%22%2394A3B8%22%20stroke%3D%22%23334155%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M22%2016h20M22%2024h20%22%20stroke%3D%22%23334155%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M14%2030a18%2018%200%200%200%2036%200%22%20fill%3D%22none%22%20stroke%3D%22%23334155%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%2048v10M22%2060h20%22%20stroke%3D%22%23334155%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+  "truba.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M6%2026h30l18-12v36L36%2038H6z%22%20fill%3D%22%23FBBF24%22%20stroke%3D%22%23B45309%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2216%22%20width%3D%225%22%20height%3D%2210%22%20fill%3D%22%23B45309%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2216%22%20width%3D%225%22%20height%3D%2210%22%20fill%3D%22%23B45309%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%2216%22%20width%3D%225%22%20height%3D%2210%22%20fill%3D%22%23B45309%22%2F%3E%3Cpath%20d%3D%22M10%2038v8h22%22%20fill%3D%22none%22%20stroke%3D%22%23B45309%22%20stroke-width%3D%222.5%22%2F%3E%3C%2Fsvg%3E",
+  "popkorn.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M14%2026h36l-5%2032H19z%22%20fill%3D%22%23FFF%22%20stroke%3D%22%23DC2626%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2026l2%2032M32%2026v32M42%2026l-2%2032%22%20stroke%3D%22%23DC2626%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2222%22%20r%3D%227%22%20fill%3D%22%23FEF3C7%22%20stroke%3D%22%23F59E0B%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2216%22%20r%3D%228%22%20fill%3D%22%23FEF3C7%22%20stroke%3D%22%23F59E0B%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%2217%22%20r%3D%227.5%22%20fill%3D%22%23FEF3C7%22%20stroke%3D%22%23F59E0B%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2223%22%20r%3D%226%22%20fill%3D%22%23FEF3C7%22%20stroke%3D%22%23F59E0B%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2224%22%20r%3D%226%22%20fill%3D%22%23FEF3C7%22%20stroke%3D%22%23F59E0B%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E",
+  "yurak.svg":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%2056S6%2040%206%2022C6%2013%2013%208%2020%208c6%200%2010%204%2012%208%202-4%206-8%2012-8%207%200%2014%205%2014%2014%200%2018-26%2034-26%2034z%22%20fill%3D%22%23EF4444%22%20stroke%3D%22%23B91C1C%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"};
+// @/IKONKALAR@
+
 // =============================================================================
 // ОБЩЕЕ ДЛЯ ВСЕХ ПРАКТИК КУРСА CSS (09.11.2026): L3, fillL, кнопки и подписи (UI), фразы проверки (FB),
 // дополнительная задача. Тексты — по /uzbekcha: «Siz», апостроф ASCII; в звучащих фразах нет символов
@@ -6881,9 +6902,25 @@ const FB = {
   cyr: L3("Harflar kirillchada yozilganga o'xshaydi. Brauzer CSS kodini faqat lotin harflarida tushunadi: klaviaturada EN tilini tanlang-da, qayta yozing.",
     'Похоже, буквы набраны по-русски. В CSS пишут английскими буквами: переключи клавиатуру на EN и набери ещё раз.',
     'Looks like some letters are Cyrillic. CSS uses English letters: switch your keyboard to EN and type again.'),
-  braceOpen: L3("Selektordan keyin ochuvchi jingalak qavs tushib qolibdi. Usiz brauzer qoida qayerdan boshlanishini bilmaydi.", 'Правилу нужна открывающая фигурная скобка: она стоит после селектора.', 'The rule needs an opening curly brace: it goes after the selector.'),
+  braceOpen: L3("Selektordan keyin ochuvchi jingalak qavs tushib qolibdi. Usiz brauzer qoida qayerdan boshlanishini bilmaydi.", 'Перед свойствами нет открывающей фигурной скобки. Поставь её сразу после селектора.', 'There’s no opening curly brace before the properties. Put it right after the selector.'),
   braceClose: L3("Qoida ochildi-yu, lekin yopilmadi. Oxiriga yopuvchi jingalak qavsni qo'ying.", 'Правило не закрыто: в конце поставь закрывающую фигурную скобку.', 'The rule isn’t closed: put a closing curly brace at the end.'),
   braceExtra: L3("Bu yerda bitta yopuvchi jingalak qavs ortiqcha ekan. Har bir ochuvchi qavsning bittagina yopuvchi jufti bo'ladi.", 'Есть лишняя закрывающая скобка. На каждую открывающую — одна закрывающая.', 'There’s an extra closing brace. Each opening brace gets one closing brace.'),
+  // Аудит 30.11.2026: ученик написал вокруг правила теги style, а они уже стоят в редакторе над полем и под ним.
+  styleTag: L3("style teglari muharrirda allaqachon turibdi: biri kodning tepasida, biri pastida. Ularni qayta yozmang, faqat qoidaning o'zini yozing.",
+    'Теги style уже стоят в редакторе: один над кодом, другой под ним. Не пиши их ещё раз, пиши только само правило.',
+    'The style tags are already in the editor: one above the code and one below it. Don’t write them again, write only the rule itself.'),
+  // Аудит 30.11.2026: в url() адрес чужого сайта — в окне практики такие картинки не грузятся (cpSan). extUrl — где у
+  // практики есть свои файлы картинок (PR.files), extUrl0 — где их нет.
+  extUrl: L3("Boshqa saytdagi rasm bu yerda ochilmaydi. url ichiga shu amaliyotdagi rasm faylining nomini yozing.",
+    'Картинки с чужих сайтов здесь не работают. Внутри url пиши имя файла картинки из этой практики.',
+    'Pictures from other websites don’t work here. Inside url, write the name of a picture file from this practice.'),
+  extUrl0: L3("Boshqa saytdagi rasm bu yerda ochilmaydi: amaliyot oynasi internetdan rasm yuklamaydi.",
+    'Картинки с чужих сайтов здесь не работают: окно практики не загружает их из интернета.',
+    'Pictures from other websites don’t work here: the practice window doesn’t load them from the internet.'),
+  // Аудит 30.11.2026: display: flexbox — название способа вместо значения.
+  flexbox: L3("display uchun flexbox degan qiymat yo'q. Flexbox butun usulning nomi bo'ladi, qiymatning o'zi esa qisqaroq: flex.",
+    'У display нет значения flexbox. Flexbox — название всего способа, а само значение короче: flex.',
+    'display has no value flexbox. Flexbox is the name of the whole method, and the value itself is shorter: flex.'),
   noSel: L3("Qavsdan oldin selektor yo'q, brauzer esa nimani bezashni qayerdan bilsin? Qavsning oldiga selektorni yozing.", 'Перед скобкой нет селектора: напиши, что оформляем.', 'There’s no selector before the brace: write what we’re styling.'),
   eq: L3("Mana bu xususiyatdan keyin tenglik belgisi turibdi: \u2063{p}\u2064. HTML atributlarida shunday yozardik-ku, lekin CSS kodida xususiyat bilan qiymatni ikki nuqta ajratib turadi.", 'После свойства \u2063{p}\u2064 стоит знак «равно». В CSS между свойством и значением — двоеточие.', 'There’s an equals sign after the property \u2063{p}\u2064. In CSS a colon goes between the property and the value.'),
   colon: L3("Bu xususiyatdan keyin ikki nuqta tushib qolibdi: \u2063{p}\u2064. Ikki nuqta brauzerga qiymat qayerdan boshlanishini ko'rsatadi, uni xususiyat bilan qiymatning o'rtasiga qo'ying.", 'После свойства \u2063{p}\u2064 нет двоеточия: поставь его между свойством и значением.', 'There’s no colon after the property \u2063{p}\u2064: put one between the property and the value.'),
@@ -9482,7 +9519,8 @@ function cpBlocks(src) {
     const ch = s[i];
     if (ch === '{') { stack.push({ prelude: buf.trim(), body: '', at: i }); buf = ''; continue; }
     if (ch === '}') {
-      if (!stack.length) { if (!out.extraClose) out.extraAt = i; out.extraClose = true; buf = ''; continue; }
+      // Лишняя «}»: что стояло перед ней (extraBuf) — «h1 color: red; }» — это свойства без открывающей скобки.
+      if (!stack.length) { if (!out.extraClose) { out.extraAt = i; out.extraBuf = buf; } out.extraClose = true; buf = ''; continue; }
       const b = stack.pop();
       b.body += buf; buf = '';
       b.parent = stack.length ? stack[stack.length - 1].prelude : '';
@@ -9497,6 +9535,14 @@ function cpBlocks(src) {
   return out;
 }
 const cpDecls = (body) => String(body || '').split(';').map((x) => x.trim()).filter(Boolean);
+// Аудит 30.11.2026: «:» внутри скобок и кавычек — часть значения (url(https://…)), а не граница свойства.
+const cpBare = (s) => String(s || '').replace(/"[^"]*"|'[^']*'/g, '""').replace(/\([^()]*\)/g, '()');
+// Аудит 30.11.2026: «!important» — не часть значения; CSS.supports его не принимает, проверяем значение без него.
+const cpNoImp = (v) => String(v || '').replace(/\s*!\s*important\s*$/i, '').trim();
+// Комментарии /* … */ заменяются пробелами (места символов не сдвигаются): русские буквы в них — не ошибка.
+const cpNoCmt = (s) => String(s || '').replace(/\/\*[\s\S]*?(\*\/|$)/g, (m) => m.replace(/[^\n]/g, ' '));
+// Внешний адрес в url(): http(s)://… или //… — такие картинки в окне практики не грузятся (cpSan).
+const cpExtUrl = (v) => /url\(\s*["']?\s*(https?:|\/\/)/i.test(String(v || ''));
 const CP_PROPS = ['color', 'background-color', 'background-image', 'background-repeat', 'background-size', 'background', 'font-size', 'font-family',
   'font-weight', 'font-style', 'text-align', 'text-decoration', 'width', 'height', 'padding', 'margin', 'border', 'border-radius', 'box-shadow',
   'box-sizing', 'border-top', 'border-right', 'border-bottom', 'border-left', 'display', 'flex-direction', 'justify-content', 'align-items', 'gap',
@@ -9528,9 +9574,14 @@ function cpDiagnose(code) {
   const src = cpQuotes(String(code || ''));
   const at = (a, m) => { CP_DIAG.at = a; return m; };
   if (!src.trim()) return FB.empty;
-  if (CP_CYR.test(src)) return at({ i: CP_CYR.exec(src).index }, FB.cyr);
+  const nc = cpNoCmt(src);
+  if (!nc.trim()) return FB.empty;
+  if (CP_CYR.test(nc)) return at({ i: CP_CYR.exec(nc).index }, FB.cyr);
+  // Теги <style> и </style> уже стоят в редакторе над и под полем — ученик написал их ещё раз.
+  const tg = /<\s*\/?\s*style\b[^>]*>?/i.exec(nc);
+  if (tg) return at({ i: tg.index }, FB.styleTag);
   const P = cpBlocks(src);
-  if (P.extraClose) return at({ i: P.extraAt }, FB.braceExtra);
+  if (P.extraClose) return at({ i: P.extraAt }, /:/.test(P.extraBuf || '') ? FB.braceOpen : FB.braceExtra);
   if (P.stray && /:/.test(P.stray)) return at({ s: P.stray }, FB.braceOpen);
   if (!P.blocks.length && P.stray) return at({ s: P.stray }, FB.noRule);
   if (P.unclosed) return at({ end: true }, FB.braceClose);
@@ -9540,17 +9591,19 @@ function cpDiagnose(code) {
     if (/^@keyframes/i.test(b.prelude)) continue;
     for (const d of cpDecls(b.body)) {
       const w = (m) => at({ s: d, from: b.at }, m);
-      const c = (d.match(/:/g) || []).length;
+      const c = (cpBare(d).match(/:/g) || []).length;
       const name = (d.split(/[:=\s]/)[0] || '').trim().toLowerCase();
       if (!c && d.indexOf('=') < 0 && name && !cpPropOk(name) && !cpNear(name)) return w(fillL(FB.declNoProp, { v: d.trim() }));
       if (!c) return w(fillL(d.indexOf('=') >= 0 ? FB.eq : FB.colon, { p: name || '…' }));
       if (c > 1) return w(FB.semi);
-      const i = d.indexOf(':');
-      const p = d.slice(0, i).trim().toLowerCase(), v = d.slice(i + 1).trim();
+      const i = cpBare(d).indexOf(':');
+      const p = d.slice(0, i).trim().toLowerCase(), v = cpNoImp(d.slice(i + 1));
       if (!p) return w(FB.noSel);
       if (!cpPropOk(p)) { const n = cpNear(p); return w(n ? fillL(FB.propNear, { p, n }) : fillL(FB.prop, { p })); }
       if (!v) return w(fillL(FB.value, { p }));
+      if (cpExtUrl(v)) return w(Object.keys(CP_FILES).length ? FB.extUrl : FB.extUrl0);
       if (!cpSup(p, cpSan(v))) {
+        if (p === 'display' && /^flex-?box$/i.test(v)) return w(FB.flexbox);
         if (/^(transition|animation)(-duration)?$/.test(p) && /(^|\s)\d+(\.\d+)?(\s|$)/.test(v) && !/\d,\d/.test(v)) return w(fillL(FB.time, { p }));
         if (/^-?\d+(\.\d+)?$/.test(v) && cpSup(p, v + 'px')) return w(fillL(FB.unit, { p }));
         if (/\d\s+(px|%|em|rem|s|ms|deg)\b/i.test(v)) return w(fillL(FB.space, { p }));
@@ -9654,8 +9707,13 @@ function cpDocApi(frame, code) {
 
 // Документ рамки: страница практики + свои стили (cp-base) + стили ученика (cp-u).
 const CP_BASE_CSS = 'html{-webkit-text-size-adjust:100%}body{margin:10px 12px;font-family:"Times New Roman",Times,serif;color:#202124}h1{margin:.3em 0 .35em}h2{margin:.3em 0}p{margin:.35em 0}img{max-width:100%}';
-const cpSrcdoc = (html, base) => '<!DOCTYPE html><html><head><meta charset="utf-8"><style id="cp-b">' + CP_BASE_CSS + (base || '') +
-  '</style><style id="cp-u"></style></head><body>' + html + '</body></html>';
+// Рисунки вместо эмодзи (01.12.2026): в HTML страницы — <img src="raketa.svg" alt="">, в рамке — сам рисунок (CP_ICONS),
+// высотой в 1em: размер берёт из font-size блока, как прежде эмодзи.
+const CP_ICO_CSS = '.cp-ico{width:1em;height:1em;vertical-align:-.12em}';
+const cpIcons = (html) => String(html || '').replace(/<img([^>]*?)\ssrc="([^"]+)"/g, (m, pre, name) => (typeof CP_ICONS !== 'undefined' && CP_ICONS[name]
+  ? '<img' + pre + ' class="cp-ico" src="' + CP_ICONS[name] + '"' : m));
+const cpSrcdoc = (html, base) => '<!DOCTYPE html><html><head><meta charset="utf-8"><style id="cp-b">' + CP_BASE_CSS + CP_ICO_CSS + (base || '') +
+  '</style><style id="cp-u"></style></head><body>' + cpIcons(html) + '</body></html>';
 
 // Честный браузер: рамка без скриптов; css ученика — в <style id="cp-u">; страница ужимается, чтобы влезть
 // (zoom), или рисуется в окне ширины vw и уменьшается целиком (как режим устройства в DevTools).
@@ -10131,7 +10189,7 @@ function useCpTask(cfg, frameRef) {
     if (spec.slot) {
       const v = String(st.v == null ? spec.slot.v0 : st.v);
       if (!v.trim()) return { ok: false, msg: FB.slotEmpty };
-      if (/[{}]/.test(v) || (spec.slot.role === 'val' && /:/.test(v))) return { ok: false, msg: FB[spec.slot.role === 'val' ? 'slotVal' : spec.slot.role === 'sel' ? 'slotSel' : 'slotDecl'] };
+      if (/[{}]/.test(v) || (spec.slot.role === 'val' && /:/.test(cpBare(v)))) return { ok: false, msg: FB[spec.slot.role === 'val' ? 'slotVal' : spec.slot.role === 'sel' ? 'slotSel' : 'slotDecl'] };
       // В рамку для «свойство: значение» написано одно значение (green) — нужно и свойство.
       if (spec.slot.role === 'decl' && !/[:=]/.test(v) && !cpPropOk(v.trim().split(/\s+/)[0].toLowerCase())) return { ok: false, msg: FB.slotNoProp };
     }
@@ -13759,6 +13817,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .kz-s15 .kz-s15-left:has(> .kz-br) { display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
   .r28 .kz-s15 .kz-s15-left > .kz-br { flex: 1 0 auto; height: auto; max-height: none; aspect-ratio: 16 / 9.5; max-width: 100%; width: 100%; }
 }
+/* Область нажатия не меньше 44 px (аудит CSS, 01.12.2026): «Yordam», «Pauza» 34 × 34 и символьные кнопки шириной 34 px —
+   невидимое поле вокруг, внешне кнопки прежние. */
+.r28.b-stage .cc-row2 .ctl-btn { position: relative; }
+.r28.b-stage .cc-row2 .ctl-btn::before { content: ''; position: absolute; inset: -5px; }
+.r28 .keys .key-b { position: relative; }
+.r28 .keys .key-b::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: -5px; right: -5px; }
 /* ── ПРАКТИКИ КУРСА CSS (каркас cssp, 09.11.2026) — облик «Редактор» поверх .r28 (рамка B, стол, Chrome) ──
    Свои классы — с префиксом cp-. Бумаги нет: плоские панели, цвета облика (var(--r-…)). */
 
@@ -14240,5 +14304,14 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
    на невысоком телефоне у HTML — две строки (в них класс), остальное прокручивается. */
 @media (max-width: 759px) and (max-height: 699px) {
   .r28 .cp-side:has(.cp-list) .cp-html-code { max-height: 2.65em; }
+}
+/* Высокий телефон (от 800 px: 390 × 844, 393 × 852, 414 × 896) — своя страница с кодом страницы (has-html) не помещалась:
+   08p2 т4 — на 80 px, 02p1 т4 — на 6 px (аудит CSS, 30.11.2026). Код страницы — до шести строк с прокруткой,
+   у большого редактора — меньшая высота, окно браузера ниже. */
+@media (max-width: 759px) and (min-height: 800px) {
+  .r28 .cp-work.has-html .cp-html-code { max-height: 8.6em; overflow: auto !important; }
+  .r28 .cp-work.is-big.has-html .cp-ed.is-big { max-height: 30dvh; }
+  .r28 .cp-work.is-big.has-html .cp-ed.is-big .cp-edit { min-height: 4.35em; }
+  .r28 .cp-work.is-big.has-html .cp-br { aspect-ratio: 16 / 6.2 !important; }
 }
 `;

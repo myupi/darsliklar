@@ -585,3 +585,5 @@
   .r28 .c2-sheet .c2-pair > .kz-col > .kz-code { max-height: 100%; overflow: auto; }
   .r28 .c2-sheet .c2-pair > .kz-col > .kz-code > .kz-line { flex-shrink: 0; }
 }
+/* Текст страницы ужимается не мельче 0,86 (аудит, 01.12.2026: было до 0,56 — 6–7 px); не влезла — окно листается. */
+@media (max-width: 759px) { .r28 .c2-br .kz-br-page { overflow-y: auto; } }

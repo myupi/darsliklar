@@ -309,9 +309,9 @@ export default [
     vis: {
       css: '.yulduz {\n  transform: rotate(20);\n}',
       html: {
-        uz: "<div class=\"yulduz\">⭐ Eng yaxshi o'yin</div>",
-        ru: '<div class="yulduz">⭐ Лучшая игра</div>',
-        en: '<div class="yulduz">⭐ Best game</div>',
+        uz: "<div class=\"yulduz\">Eng yaxshi o'yin</div>",
+        ru: '<div class="yulduz">Лучшая игра</div>',
+        en: '<div class="yulduz">Best game</div>',
       },
       base: '.yulduz { display: inline-block; margin: 24px; padding: 14px 20px; border-radius: 12px; background-color: #FDE68A; font-size: 18px; font-weight: bold; }',
     },
@@ -488,9 +488,9 @@ export default [
     vis: {
       css: '.qoshiq:hover {\n  background-color: gold;\n  transform: scale(1.1);\n}',
       html: {
-        uz: "<div class=\"qator\">\n  <div class=\"qoshiq\" data-t=\"q1\">🎵 Yulduzlar</div>\n  <div class=\"qoshiq\" data-t=\"q2\">🎵 Bahor</div>\n  <div class=\"qoshiq ustida\" data-t=\"q3\">🎵 Do'stlar</div>\n  <div class=\"qoshiq\" data-t=\"q4\">🎵 Yo'l</div>\n</div>",
-        ru: '<div class="qator">\n  <div class="qoshiq" data-t="q1">🎵 Звёзды</div>\n  <div class="qoshiq" data-t="q2">🎵 Весна</div>\n  <div class="qoshiq ustida" data-t="q3">🎵 Друзья</div>\n  <div class="qoshiq" data-t="q4">🎵 Дорога</div>\n</div>',
-        en: '<div class="qator">\n  <div class="qoshiq" data-t="q1">🎵 Stars</div>\n  <div class="qoshiq" data-t="q2">🎵 Spring</div>\n  <div class="qoshiq ustida" data-t="q3">🎵 Friends</div>\n  <div class="qoshiq" data-t="q4">🎵 The Road</div>\n</div>',
+        uz: "<div class=\"qator\">\n  <div class=\"qoshiq\" data-t=\"q1\">Yulduzlar</div>\n  <div class=\"qoshiq\" data-t=\"q2\">Bahor</div>\n  <div class=\"qoshiq ustida\" data-t=\"q3\">Do'stlar</div>\n  <div class=\"qoshiq\" data-t=\"q4\">Yo'l</div>\n</div>",
+        ru: '<div class="qator">\n  <div class="qoshiq" data-t="q1">Звёзды</div>\n  <div class="qoshiq" data-t="q2">Весна</div>\n  <div class="qoshiq ustida" data-t="q3">Друзья</div>\n  <div class="qoshiq" data-t="q4">Дорога</div>\n</div>',
+        en: '<div class="qator">\n  <div class="qoshiq" data-t="q1">Stars</div>\n  <div class="qoshiq" data-t="q2">Spring</div>\n  <div class="qoshiq ustida" data-t="q3">Friends</div>\n  <div class="qoshiq" data-t="q4">The Road</div>\n</div>',
       },
       base: '.qator { display: flex; flex-wrap: wrap; gap: 16px; padding: 10px; } .qoshiq { width: 130px; padding: 24px 0; border-radius: 12px; background-color: #E0E7FF; text-align: center; font-weight: bold; }',
       goal: '.ustida { background-color: gold; transform: scale(1.1); }',

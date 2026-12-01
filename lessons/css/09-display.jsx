@@ -7061,12 +7061,12 @@ const C = {
     eyebrow: L3("inline-block", 'inline-block', 'inline-block'),
     help: [
       L3("Inspektorda havolalarning o'lchamiga qarab turing: width yozilganda raqamlar joyidan qimirlamaydi, inline-block qo'yilgandan keyin esa darrov o'zgaradi.", 'Посмотри на размеры ссылок в Инспекторе: от width они не меняются, а после inline-block меняются.', 'Look at the link sizes in the Inspector: width doesn’t change them, but after inline-block it does.'),
-      L3("inline elementlar width bilan height xususiyatlarini qabul qilmaydi. inline-block esa elementni yonma-yon qoldiradi-yu, o'lchamni ham qabul qiladi.", 'Строчные элементы не принимают width и height. А с inline-block элемент стоит рядом и принимает размеры.', 'Inline elements don’t accept width and height. With inline-block, an element sits side by side and accepts sizes too.'),
+      L3("Havola va span kabi inline elementlar width bilan height xususiyatlarini qabul qilmaydi, surat esa qabul qiladi. inline-block esa elementni yonma-yon qoldiradi-yu, o'lchamni ham qabul qiladi.", 'Строчные элементы, такие как ссылка и span, не принимают width и height, а картинка принимает. А с inline-block элемент стоит рядом и принимает размеры.', 'Inline elements like links and span don’t accept width and height, though a picture does. With inline-block, an element sits side by side and accepts sizes too.'),
       L3("Klaviaturadagi tugmalarni ko'z oldingizga keltiring: ular qatorda yonma-yon turadi, lekin har birining o'z o'lchami bor. inline-block bilan yasalgan tugmalar ham ana shunday bo'ladi.", 'Вспомни клавиши на клавиатуре: они стоят рядом, но у каждой свой размер. Кнопки с inline-block — такие же.', 'Think of keyboard keys: they sit side by side, but each has its own size. inline-block buttons are like that.')
     ],
-    say: L3("Xo'sh, maslahatni sinab ko'ramiz. Menyudagi havolalar inline elementlar-ku. Ularning bitta sirli odati bor: width bilan height xususiyatlarini umuman qabul qilmaydilar. Hozir o'zingiz ko'rasiz.",
-      'Проверим совет. Ссылки в меню — строчные элементы, а у них есть секрет: строчные элементы не принимают width и height. Сейчас сам увидишь.',
-      'Let’s test the tip. The links in the menu are inline elements, and inline elements have a secret: they don’t accept width and height. You’ll see it yourself in a moment.'),
+    say: L3("Xo'sh, maslahatni sinab ko'ramiz. Menyudagi havolalar inline elementlar-ku. Havola bilan span tegining bitta sirli odati bor: width bilan height xususiyatlarini umuman qabul qilmaydi. Surat esa boshqacha: unga o'lchamni o'lchamlar mavzusida bemalol bergandik. Hozir havolalarda o'zingiz ko'rasiz.",
+      'Проверим совет. Ссылки в меню — строчные элементы, а у ссылок и span есть секрет: они не принимают width и height. Картинка — другое дело: ей размер мы давали в теме про размеры. Сейчас сам увидишь на ссылках.',
+      'Let’s test the tip. The links in the menu are inline elements, and links and span have a secret: they don’t accept width and height. A picture is different: we gave it a size in the topic about sizes. You’ll see it on the links in a moment.'),
     sayWidth: L3("Havolalarning hammasiga width beramiz, xuddi maslahatda aytilgandek. Inspektorga qarang: hech narsa o'zgarmadi! Chunki havolalar inline, kenglik ularga ta'sir qilmaydi.", 'Ссылкам width сто десять пикселей. Смотри, в Инспекторе ничего не изменилось! Ссылки строчные, ширина на них не действует.', 'Links get width one hundred ten pixels. Look, nothing changed in the Inspector! Links are inline, width doesn’t work on them.'),
     sayIB: L3("Mana, kerakli qiymat: display inline-block! Nomi aytib turibdi-ku: unda inline ham, block ham bor edi. Shuning uchun u ikkalasining yaxshi tomonini oladi: havolalar so'zlardek yonma-yon qolaveradi, kenglik bilan balandlik esa block kabi ishlaydi. Inspektor ham tasdiqlayapti: uchalasining kengligi bir xil bo'lib qoldi!", 'Теперь display inline-block. Он соединяет оба мира: ссылки стоят рядом, а ширина работает. Каждая — сто десять пикселей!', 'Now display inline-block. It combines both: the links stay side by side, and width works. Each one is one hundred ten pixels!'),
     sayHeight: L3("Endi height ham ishlaydi: qirq piksel beramiz. Qarang, bular endi haqiqiy tugmalarga o'xshab qoldi!", 'Теперь работает и height: сорок пикселей. Это настоящие кнопки!', 'Now height works too: forty pixels. These are real buttons!'),
@@ -7119,21 +7119,21 @@ const C = {
     eyebrow: L3("Qachon ishlamaydi", 'Когда не работает', 'When it doesn’t work'),
     help: [
       L3("Oldin koddagi so'zni tekshiring: harflari joyidami? Keyin olma bilan nokka qarang: ular qanday turibdi?", 'Каждый раз смотри на код: слово написано верно? Потом смотри, как стоят фрукты.', 'Each time, look at the code: is the word spelled right? Then see how the fruits are placed.'),
-      L3("display so'zlarida bitta harf ham muhim, chunki brauzer ularni harfma-harf tekshiradi. inline elementga esa width baribir ishlamaydi, qoida to'g'ri yozilgan bo'lsa ham.", 'Слова display пишутся буква в букву. А на строчный элемент width не действует, даже если правило верное.', 'display words must be spelled letter for letter. And width doesn’t work on an inline element, even when the rule is correct.'),
+      L3("display so'zlarida bitta harf ham muhim, chunki brauzer ularni harfma-harf tekshiradi. span kabi inline elementga esa width baribir ishlamaydi, qoida to'g'ri yozilgan bo'lsa ham.", 'Слова display пишутся буква в букву. А на строчный элемент вроде span width не действует, даже если правило верное.', 'display words must be spelled letter for letter. And width doesn’t work on an inline element like span, even when the rule is correct.'),
       L3("Telefon parolida bitta harfni adashtirsangiz, telefon ochilmaydi-ku. CSS so'zlari ham xuddi parol kabi aniq yozilishi kerak.", 'Если в пароле ошибиться на одну букву, дверь не откроется. Слова CSS тоже надо писать так же точно.', 'If one letter in a password is wrong, the door won’t open. CSS words must be just as exact.')
     ],
-    say: L3("display bilan adashish juda oson. Esingizdami, olma bilan nok? Hozir span teglari block, shuning uchun ular har biri o'z qatorida turibdi. Endi shu qoidani ataylab buzamiz va uchta tuzoqni birma-bir ko'ramiz.",
-      'И с display бывают ошибки. Давай посмотрим на три. Сейчас span — block, каждый на своей строке.',
-      'display has mistakes too. Let’s look at three. Right now the spans are block, each on its own line.'),
+    say: L3("display bilan adashish juda oson. Esingizdami, olma bilan nok? Hozir span teglariga display block yozilgan, shuning uchun ular har biri o'z qatorida turibdi. Endi shu qoidani ataylab buzamiz va uchta tuzoqni birma-bir ko'ramiz.",
+      'И с display бывают ошибки. Давай посмотрим на три. Сейчас span дали display block, поэтому каждый на своей строке.',
+      'display has mistakes too. Let’s look at three. Right now the spans are given display block, so each is on its own line.'),
     sayTypo: L3("Birinchi tuzoq: block so'zini o'zbekchasiga blok deb yozdim. Brauzer bunday so'zni tanimaydi, shuning uchun butun qoidani tashlab ketdi. Qarang, mevalar yana yonma-yon bo'lib qoldi!", 'Первая: в слове block ошибка, написано blok. Браузер выбросил правило, фрукты снова рядом.', 'The first: block is misspelled as blok. The browser threw the rule away, the fruit is side by side again.'),
     sayDash: L3("Ikkinchi tuzoqda inline-block so'zini chiziqchasiz, qo'shib yozdim. Brauzer buni ham tanimadi, qoida yana ishlamay qoldi. Qarang, menyu avvalgi holiga qaytdi!", 'Вторая: inline-block написан без чёрточки. Это тоже чужое слово, браузер его не знает.', 'The second: inline-block is written without the dash. That’s a different word too, the browser doesn’t know it.'),
-    sayWidth: L3("Uchinchi tuzoqda display umuman yo'q: span teglariga faqat width beramiz. Hammasi to'g'ri yozilgan, lekin span inline element-ku, kenglik unga baribir ishlamaydi.", 'Третья — не ошибка, а ловушка: даём строчному span width. Правило верное, но span строчный, ширина на него не действует.', 'The third isn’t a mistake but a trap: we give the inline span a width. The rule is right, but span is inline, so width doesn’t work on it.'),
-    done: L3("Xo'sh, nimani eslab qolamiz? Display so'zlarini harfma-harf aniq yozamiz, inline elementga esa width baribir ishlamaydi. Shu ikkitasi esingizda bo'lsin.", 'Значит, слова display пишутся точно, а на строчный элемент width не действует.', 'So display words must be written exactly, and width doesn’t work on an inline element.'),
-    askStart: L3("Qarang: span — block", 'Смотри: span — block', 'Watch: span is block'),
+    sayWidth: L3("Uchinchi tuzoqda display umuman yo'q: span teglariga faqat width beramiz. Hammasi to'g'ri yozilgan, lekin display yozilmasa, span yana o'zining inline holiga qaytadi, kenglik esa unga baribir ishlamaydi.", 'Третья — не ошибка, а ловушка: убираем display и даём span только width. Правило верное, но без display span снова строчный, и ширина на него не действует.', 'The third isn’t a mistake but a trap: we drop display and give span only a width. The rule is right, but without display span is inline again, so width doesn’t work on it.'),
+    done: L3("Xo'sh, nimani eslab qolamiz? Display so'zlarini harfma-harf aniq yozamiz, span yoki havola kabi inline elementga esa width baribir ishlamaydi. Shu ikkitasi esingizda bo'lsin.", 'Значит, слова display пишутся точно, а на строчный элемент вроде span или ссылки width не действует.', 'So display words must be written exactly, and width doesn’t work on an inline element like span or a link.'),
+    askStart: L3("Qarang: span tegiga block berilgan", 'Смотри: span дали block', 'Watch: span is given block'),
     askTypo: L3("Qarang: blok — xato so'z", 'Смотри: blok — ошибка в слове', 'Watch: blok is a typo'),
     askDash: L3("Qarang: chiziqcha yo'q", 'Смотри: нет чёрточки', 'Watch: no dash'),
-    askWidth: L3("Qarang: inline width olmaydi", 'Смотри: на inline width не действует', 'Watch: width doesn’t work on inline'),
-    askDone: L3("So'z aniq, inline width olmaydi", 'Точное слово, у inline нет width', 'Exact words, no width for inline')
+    askWidth: L3("Qarang: inline span width olmaydi", 'Смотри: на строчный span width не действует', 'Watch: width doesn’t work on inline span'),
+    askDone: L3("So'z aniq, span width olmaydi", 'Точное слово, у span нет width', 'Exact words, no width for span')
   },
   s12: {
     eyebrow: L3("Tuzating", 'Исправь', 'Fix it'),
@@ -13507,6 +13507,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .kz-s15 .kz-s15-left:has(> .kz-br) { display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
   .r28 .kz-s15 .kz-s15-left > .kz-br { flex: 1 0 auto; height: auto; max-height: none; aspect-ratio: 16 / 9.5; max-width: 100%; width: 100%; }
 }
+/* Область нажатия не меньше 44 px (аудит CSS, 01.12.2026): «Yordam», «Pauza» 34 × 34 и символьные кнопки шириной 34 px —
+   невидимое поле вокруг, внешне кнопки прежние. */
+.r28.b-stage .cc-row2 .ctl-btn { position: relative; }
+.r28.b-stage .cc-row2 .ctl-btn::before { content: ''; position: absolute; inset: -5px; }
+.r28 .keys .key-b { position: relative; }
+.r28 .keys .key-b::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: -5px; right: -5px; }
 /* ── УРОК 4 «Ссылки и атрибуты» — свои части в облике «Редактор» (классы c9-*) ─────────────
    Весь CSS урока — здесь (основа — CSS уроков 2–3), поверх r28.css эталона. Бумаги нет нигде.
    Страница в Chrome — как браузер по умолчанию: шрифт с засечками, ссылка — синяя с подчёркиванием

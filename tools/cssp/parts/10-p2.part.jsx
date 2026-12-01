@@ -22,9 +22,11 @@ Object.assign(P10, {
 
 // Полка высокая и идёт в ряд (row или row-reverse): карточки растягиваются по поперечной оси. Считаем по стилям,
 // не по раскладке: на телефоне окно браузера бывает спрятано, а у скрытой рамки раскладки нет.
-const p10Tall = (D, sel) => {
+const p10Tall = (D, sel, n) => {
   const h = D.cs(sel, 'height');
-  return /px$/.test(h) && parseFloat(h) >= 80 && p10D(D, sel) === 'flex' && /^row/.test(p10Dir(D, sel));
+  // n — высота из строки задания (т1: 150px, аудит 30.11.2026); без n — «высокая» (от 80px, дополнительная задача).
+  const ok = /px$/.test(h) && (n ? Math.abs(parseFloat(h) - n) < 0.6 : parseFloat(h) >= 80);
+  return ok && p10D(D, sel) === 'flex' && /^row/.test(p10Dir(D, sel));
 };
 
 // Четыре страницы части 2: плакаты, возвращение (новые), звёзды, своя вселенная (прежние).
@@ -47,7 +49,7 @@ PR.tasks.splice(0, PR.tasks.length,
     kind: 'write-declaration', given: ['.javon { display: flex; }'], code0: '.javon {\n  \n}', answer: '.javon {\n  height: 150px;\n}',
     page: p10Page(P10.posters, [P10.mars, P10.jup, P10.sat]),
     goal: (D) => {
-      if (p10Tall(D, '.javon')) return null;
+      if (p10Tall(D, '.javon', 150)) return null;
       if (D.val('.karta', 'height') && !D.val('.javon', 'height')) return C.t1.child;
       return D.val('.javon', 'height') ? C.t1.small : C.t1.no;
     },
@@ -143,9 +145,9 @@ Object.assign(C, {
     no: L3("Hechqisi yo'q, kartochkalar hali kalta turibdi. Ularni cho'zish uchun javonning o'ziga height kerak.",
       'Ничего страшного, карточки пока низкие. Чтобы их вытянуть, нужен height у самой полки.',
       'No worries, the cards are still short. To stretch them the shelf itself needs height.'),
-    small: L3("height yozildi, lekin kartochkalar baland bo'lmadi. Piksel bilan yozilgan kattaroq son kerak, masalan, yuz ellik.",
-      'height написан, но карточки не стали высокими. Нужно число побольше, записанное в пикселях, например сто пятьдесят.',
-      'height is written, but the cards didn’t get tall. You need a bigger number in pixels, like one hundred fifty.'),
+    small: L3("height yozildi, lekin balandlik boshqacha chiqdi. Vazifada javon balandligi yuz ellik piksel bo'lishi kerak.",
+      'height написан, но высота получилась другой. В задании высота полки — сто пятьдесят пикселей.',
+      'height is written, but the height came out different. In the task the shelf’s height is one hundred fifty pixels.'),
     child: L3("height kartochkalarning o'ziga yozilibdi. Bu safar uni javonga bering: kartochkalarni flex o'zi cho'zadi.",
       'height написан самим карточкам. На этот раз дай его полке: карточки растянет сам flex.',
       'height went on the cards themselves. This time give it to the shelf: flex will stretch the cards.'),

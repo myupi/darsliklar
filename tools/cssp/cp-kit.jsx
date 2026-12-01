@@ -40,7 +40,8 @@ function cpBlocks(src) {
     const ch = s[i];
     if (ch === '{') { stack.push({ prelude: buf.trim(), body: '', at: i }); buf = ''; continue; }
     if (ch === '}') {
-      if (!stack.length) { if (!out.extraClose) out.extraAt = i; out.extraClose = true; buf = ''; continue; }
+      // Лишняя «}»: что стояло перед ней (extraBuf) — «h1 color: red; }» — это свойства без открывающей скобки.
+      if (!stack.length) { if (!out.extraClose) { out.extraAt = i; out.extraBuf = buf; } out.extraClose = true; buf = ''; continue; }
       const b = stack.pop();
       b.body += buf; buf = '';
       b.parent = stack.length ? stack[stack.length - 1].prelude : '';
@@ -55,6 +56,14 @@ function cpBlocks(src) {
   return out;
 }
 const cpDecls = (body) => String(body || '').split(';').map((x) => x.trim()).filter(Boolean);
+// Аудит 30.11.2026: «:» внутри скобок и кавычек — часть значения (url(https://…)), а не граница свойства.
+const cpBare = (s) => String(s || '').replace(/"[^"]*"|'[^']*'/g, '""').replace(/\([^()]*\)/g, '()');
+// Аудит 30.11.2026: «!important» — не часть значения; CSS.supports его не принимает, проверяем значение без него.
+const cpNoImp = (v) => String(v || '').replace(/\s*!\s*important\s*$/i, '').trim();
+// Комментарии /* … */ заменяются пробелами (места символов не сдвигаются): русские буквы в них — не ошибка.
+const cpNoCmt = (s) => String(s || '').replace(/\/\*[\s\S]*?(\*\/|$)/g, (m) => m.replace(/[^\n]/g, ' '));
+// Внешний адрес в url(): http(s)://… или //… — такие картинки в окне практики не грузятся (cpSan).
+const cpExtUrl = (v) => /url\(\s*["']?\s*(https?:|\/\/)/i.test(String(v || ''));
 const CP_PROPS = ['color', 'background-color', 'background-image', 'background-repeat', 'background-size', 'background', 'font-size', 'font-family',
   'font-weight', 'font-style', 'text-align', 'text-decoration', 'width', 'height', 'padding', 'margin', 'border', 'border-radius', 'box-shadow',
   'box-sizing', 'border-top', 'border-right', 'border-bottom', 'border-left', 'display', 'flex-direction', 'justify-content', 'align-items', 'gap',
@@ -86,9 +95,14 @@ function cpDiagnose(code) {
   const src = cpQuotes(String(code || ''));
   const at = (a, m) => { CP_DIAG.at = a; return m; };
   if (!src.trim()) return FB.empty;
-  if (CP_CYR.test(src)) return at({ i: CP_CYR.exec(src).index }, FB.cyr);
+  const nc = cpNoCmt(src);
+  if (!nc.trim()) return FB.empty;
+  if (CP_CYR.test(nc)) return at({ i: CP_CYR.exec(nc).index }, FB.cyr);
+  // Теги <style> и </style> уже стоят в редакторе над и под полем — ученик написал их ещё раз.
+  const tg = /<\s*\/?\s*style\b[^>]*>?/i.exec(nc);
+  if (tg) return at({ i: tg.index }, FB.styleTag);
   const P = cpBlocks(src);
-  if (P.extraClose) return at({ i: P.extraAt }, FB.braceExtra);
+  if (P.extraClose) return at({ i: P.extraAt }, /:/.test(P.extraBuf || '') ? FB.braceOpen : FB.braceExtra);
   if (P.stray && /:/.test(P.stray)) return at({ s: P.stray }, FB.braceOpen);
   if (!P.blocks.length && P.stray) return at({ s: P.stray }, FB.noRule);
   if (P.unclosed) return at({ end: true }, FB.braceClose);
@@ -98,17 +112,19 @@ function cpDiagnose(code) {
     if (/^@keyframes/i.test(b.prelude)) continue;
     for (const d of cpDecls(b.body)) {
       const w = (m) => at({ s: d, from: b.at }, m);
-      const c = (d.match(/:/g) || []).length;
+      const c = (cpBare(d).match(/:/g) || []).length;
       const name = (d.split(/[:=\s]/)[0] || '').trim().toLowerCase();
       if (!c && d.indexOf('=') < 0 && name && !cpPropOk(name) && !cpNear(name)) return w(fillL(FB.declNoProp, { v: d.trim() }));
       if (!c) return w(fillL(d.indexOf('=') >= 0 ? FB.eq : FB.colon, { p: name || '…' }));
       if (c > 1) return w(FB.semi);
-      const i = d.indexOf(':');
-      const p = d.slice(0, i).trim().toLowerCase(), v = d.slice(i + 1).trim();
+      const i = cpBare(d).indexOf(':');
+      const p = d.slice(0, i).trim().toLowerCase(), v = cpNoImp(d.slice(i + 1));
       if (!p) return w(FB.noSel);
       if (!cpPropOk(p)) { const n = cpNear(p); return w(n ? fillL(FB.propNear, { p, n }) : fillL(FB.prop, { p })); }
       if (!v) return w(fillL(FB.value, { p }));
+      if (cpExtUrl(v)) return w(Object.keys(CP_FILES).length ? FB.extUrl : FB.extUrl0);
       if (!cpSup(p, cpSan(v))) {
+        if (p === 'display' && /^flex-?box$/i.test(v)) return w(FB.flexbox);
         if (/^(transition|animation)(-duration)?$/.test(p) && /(^|\s)\d+(\.\d+)?(\s|$)/.test(v) && !/\d,\d/.test(v)) return w(fillL(FB.time, { p }));
         if (/^-?\d+(\.\d+)?$/.test(v) && cpSup(p, v + 'px')) return w(fillL(FB.unit, { p }));
         if (/\d\s+(px|%|em|rem|s|ms|deg)\b/i.test(v)) return w(fillL(FB.space, { p }));
@@ -212,8 +228,13 @@ function cpDocApi(frame, code) {
 
 // Документ рамки: страница практики + свои стили (cp-base) + стили ученика (cp-u).
 const CP_BASE_CSS = 'html{-webkit-text-size-adjust:100%}body{margin:10px 12px;font-family:"Times New Roman",Times,serif;color:#202124}h1{margin:.3em 0 .35em}h2{margin:.3em 0}p{margin:.35em 0}img{max-width:100%}';
-const cpSrcdoc = (html, base) => '<!DOCTYPE html><html><head><meta charset="utf-8"><style id="cp-b">' + CP_BASE_CSS + (base || '') +
-  '</style><style id="cp-u"></style></head><body>' + html + '</body></html>';
+// Рисунки вместо эмодзи (01.12.2026): в HTML страницы — <img src="raketa.svg" alt="">, в рамке — сам рисунок (CP_ICONS),
+// высотой в 1em: размер берёт из font-size блока, как прежде эмодзи.
+const CP_ICO_CSS = '.cp-ico{width:1em;height:1em;vertical-align:-.12em}';
+const cpIcons = (html) => String(html || '').replace(/<img([^>]*?)\ssrc="([^"]+)"/g, (m, pre, name) => (typeof CP_ICONS !== 'undefined' && CP_ICONS[name]
+  ? '<img' + pre + ' class="cp-ico" src="' + CP_ICONS[name] + '"' : m));
+const cpSrcdoc = (html, base) => '<!DOCTYPE html><html><head><meta charset="utf-8"><style id="cp-b">' + CP_BASE_CSS + CP_ICO_CSS + (base || '') +
+  '</style><style id="cp-u"></style></head><body>' + cpIcons(html) + '</body></html>';
 
 // Честный браузер: рамка без скриптов; css ученика — в <style id="cp-u">; страница ужимается, чтобы влезть
 // (zoom), или рисуется в окне ширины vw и уменьшается целиком (как режим устройства в DevTools).
@@ -689,7 +710,7 @@ function useCpTask(cfg, frameRef) {
     if (spec.slot) {
       const v = String(st.v == null ? spec.slot.v0 : st.v);
       if (!v.trim()) return { ok: false, msg: FB.slotEmpty };
-      if (/[{}]/.test(v) || (spec.slot.role === 'val' && /:/.test(v))) return { ok: false, msg: FB[spec.slot.role === 'val' ? 'slotVal' : spec.slot.role === 'sel' ? 'slotSel' : 'slotDecl'] };
+      if (/[{}]/.test(v) || (spec.slot.role === 'val' && /:/.test(cpBare(v)))) return { ok: false, msg: FB[spec.slot.role === 'val' ? 'slotVal' : spec.slot.role === 'sel' ? 'slotSel' : 'slotDecl'] };
       // В рамку для «свойство: значение» написано одно значение (green) — нужно и свойство.
       if (spec.slot.role === 'decl' && !/[:=]/.test(v) && !cpPropOk(v.trim().split(/\s+/)[0].toLowerCase())) return { ok: false, msg: FB.slotNoProp };
     }

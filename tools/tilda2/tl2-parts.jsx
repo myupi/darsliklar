@@ -111,7 +111,7 @@ function TPage2({ blocks, cover, sel, onSel, onTool, onPlus, lite, gone, born, o
               <div className="tl2-tb" onClick={(e) => e.stopPropagation()}>
                 <span className="tl2-tbl">
                   <span className="tl-chip tl2-id">{b.id} ▾</span>
-                  <span className="tl-chip tl2-set">⚙<span className="tl2-w"> {pick(TL.settings)}</span></span>
+                  <span className="tl-chip tl2-set"><TlI k="gear" /><span className="tl2-w"> {pick(TL.settings)}</span></span>
                   <span className="tl-chip is-content">✎<span className="tl2-w"> {pick(TL.content)}</span></span>
                 </span>
                 {lite ? null : (

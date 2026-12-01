@@ -9528,6 +9528,17 @@ function usePoint(G, sel, on) {
 // Окна браузера и кода нет (заказчик, 24.11.2026). Сначала — телефон: одна колонка, крупные нажатия.
 // =============================================================================
 
+// Значки вместо эмодзи (01.12.2026: эмодзи в курсе нет): линейные, цветом текста, размером с букву.
+function TlI({ k }) {
+  const s = { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true', style: { verticalAlign: '-.14em', flex: 'none' } };
+  if (k === 'gear') return <svg {...s}><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></svg>;
+  if (k === 'globe') return <svg {...s}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>;
+  if (k === 'up') return <svg {...s}><path d="M12 19V5M6 11l6-6 6 6" /></svg>;
+  if (k === 'heart') return <svg {...s} fill="currentColor" stroke="none"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" /></svg>;
+  if (k === 'ball') return <svg {...s}><circle cx="12" cy="12" r="9" /><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4z" fill="currentColor" /><path d="M12 8V3M15.5 10.5l4.5-1.5M14.2 14.5l2.8 4M9.8 14.5L7 18.5M8.5 10.5L4 9" /></svg>;
+  return null;
+}
+
 // Обложка — одна и та же в редакторе и на опубликованном сайте.
 function TCover({ id, title, sub, onTitle, editing, edit }) {
   const look = (COVERS.find((c) => c.id === id) || {}).look || 'plate';
@@ -9620,7 +9631,7 @@ function TRecBar({ id }) {
   return (
     <div className="tl-bar">
       <span className="tl-chip">{id} ▾</span>
-      <span className="tl-chip">⚙ {pick(TL.settings)}</span>
+      <span className="tl-chip"><TlI k="gear" /> {pick(TL.settings)}</span>
       <span className="tl-chip is-content">✎ {pick(TL.content)}</span>
     </div>
   );
@@ -9838,11 +9849,11 @@ function TProject({ name, onNew, newLed }) {
     <div className="tl-ed tl-proj" translate="no">
       <TAccBar />
       <div className="tl-pj-band">
-        <span className="tl-pj-links"><span>🌐 {pick(TL.domain)}</span><span className="is-wide">⬆ {pick(TL.pubAll)}</span><span>☰ {pick(TL.leads)}</span><em>{pick(TL.addr)} https://{SITE_URL}</em></span>
+        <span className="tl-pj-links"><span><TlI k="globe" /> {pick(TL.domain)}</span><span className="is-wide"><TlI k="up" /> {pick(TL.pubAll)}</span><span>☰ {pick(TL.leads)}</span><em>{pick(TL.addr)} https://{SITE_URL}</em></span>
         <span className="tl-pj-main">
           <b className="tl-pj-name">{name}</b>
           <span className="tl-pj-btns">
-            <span className="tl-pj-set">⚙ {pick(TL.siteSet)}</span>
+            <span className="tl-pj-set"><TlI k="gear" /> {pick(TL.siteSet)}</span>
             <button type="button" className={'tl-pj-new' + (newLed ? ' is-led' : '')} disabled={!onNew} onClick={onNew || undefined}>+ {pick(TL.newPage)}</button>
           </span>
         </span>
@@ -10058,7 +10069,7 @@ function TPage2({ blocks, cover, sel, onSel, onTool, onPlus, lite, gone, born, o
               <div className="tl2-tb" onClick={(e) => e.stopPropagation()}>
                 <span className="tl2-tbl">
                   <span className="tl-chip tl2-id">{b.id} ▾</span>
-                  <span className="tl-chip tl2-set">⚙<span className="tl2-w"> {pick(TL.settings)}</span></span>
+                  <span className="tl-chip tl2-set"><TlI k="gear" /><span className="tl2-w"> {pick(TL.settings)}</span></span>
                   <span className="tl-chip is-content">✎<span className="tl2-w"> {pick(TL.content)}</span></span>
                 </span>
                 {lite ? null : (
@@ -10327,7 +10338,7 @@ function TPage4({ blocks, sel, onSel, onTool, onContent, contentLed, onSettings,
               <div className="tl2-tb" onClick={(e) => e.stopPropagation()}>
                 <span className="tl2-tbl">
                   <span className="tl-chip tl2-id">{b.id} ▾</span>
-                  <button type="button" data-t="settings" className={'tl-chip tl2-set tl3-cbtn tl4-sbtn' + (setLed ? ' is-led' : '')} disabled={!onSettings} onClick={onSettings || undefined}>⚙<span className="tl2-w"> {pick(TL.settings)}</span></button>
+                  <button type="button" data-t="settings" className={'tl-chip tl2-set tl3-cbtn tl4-sbtn' + (setLed ? ' is-led' : '')} disabled={!onSettings} onClick={onSettings || undefined}><TlI k="gear" /><span className="tl2-w"> {pick(TL.settings)}</span></button>
                   <button type="button" data-t="content" className={'tl-chip is-content tl3-cbtn' + (contentLed ? ' is-led' : '')} disabled={!onContent} onClick={onContent || undefined}>✎<span className="tl2-w"> {pick(TL.content)}</span></button>
                 </span>
                 {lite ? null : <span className="tl2-tbr">
@@ -10628,7 +10639,7 @@ function TPage5({ blocks, th, sel, onSel, onSettings, setLed, lite, rainbow }) {
               <div className="tl2-tb" onClick={(e) => e.stopPropagation()}>
                 <span className="tl2-tbl">
                   <span className="tl-chip tl2-id">{b.id} ▾</span>
-                  <button type="button" data-t="settings" className={'tl-chip tl2-set tl3-cbtn tl4-sbtn' + (setLed ? ' is-led' : '')} disabled={!onSettings} onClick={onSettings || undefined}>⚙<span className="tl2-w"> {pick(TL.settings)}</span></button>
+                  <button type="button" data-t="settings" className={'tl-chip tl2-set tl3-cbtn tl4-sbtn' + (setLed ? ' is-led' : '')} disabled={!onSettings} onClick={onSettings || undefined}><TlI k="gear" /><span className="tl2-w"> {pick(TL.settings)}</span></button>
                   <span className="tl-chip is-content">✎<span className="tl2-w"> {pick(TL.content)}</span></span>
                 </span>
                 {lite ? null : <span className="tl2-tbr">{TOOLS.map((t) => <span key={t} className="tl2-tool"><TIco k={t} /></span>)}</span>}
@@ -10649,7 +10660,7 @@ function TProj5({ onSet, setLed }) {
       <div className="tl5-proj-band">
         <b>RoboKlub</b>
         <span className="tl5-proj-btns">
-          <button type="button" data-t="siteset" className={'tl5-pj-set' + (setLed ? ' is-led' : '')} disabled={!onSet} onClick={onSet || undefined}>⚙ {pick(TL5.siteSet)}</button>
+          <button type="button" data-t="siteset" className={'tl5-pj-set' + (setLed ? ' is-led' : '')} disabled={!onSet} onClick={onSet || undefined}><TlI k="gear" /> {pick(TL5.siteSet)}</button>
           <span className="tl5-pj-new">+ {pick(TL5.newPage)}</span>
         </span>
       </div>
@@ -10823,7 +10834,7 @@ function TFix5({ fixed, onTap, flash }) {
   const tap = (k) => (onTap ? () => onTap(k) : undefined);
   return (
     <div className="tl5-fix" translate="no">
-      <div className="tl5-fix-top" style={{ background: '#1E3A8A' }}><b style={fontCss('montserrat')}>GOL</b><span>⚽</span></div>
+      <div className="tl5-fix-top" style={{ background: '#1E3A8A' }}><b style={fontCss('montserrat')}>GOL</b><span><TlI k="ball" /></span></div>
       <button type="button" data-v="fx-font" className={'tl5-fx tl5-fix-h' + (fixed.font ? ' is-fixed' : '') + (flash === 'font' ? ' is-flash' : '')} onClick={tap('font')}
         style={fixed.font ? fontCss('montserrat') : { fontFamily: '"Snell Roundhand", "Brush Script MT", "Segoe Script", cursive', fontWeight: 400, fontStyle: 'italic' }}>
         {pick(C.s11.site.title)}

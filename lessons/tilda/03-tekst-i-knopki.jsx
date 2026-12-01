@@ -9546,6 +9546,17 @@ function usePoint(G, sel, on) {
 // Окна браузера и кода нет (заказчик, 24.11.2026). Сначала — телефон: одна колонка, крупные нажатия.
 // =============================================================================
 
+// Значки вместо эмодзи (01.12.2026: эмодзи в курсе нет): линейные, цветом текста, размером с букву.
+function TlI({ k }) {
+  const s = { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true', style: { verticalAlign: '-.14em', flex: 'none' } };
+  if (k === 'gear') return <svg {...s}><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></svg>;
+  if (k === 'globe') return <svg {...s}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>;
+  if (k === 'up') return <svg {...s}><path d="M12 19V5M6 11l6-6 6 6" /></svg>;
+  if (k === 'heart') return <svg {...s} fill="currentColor" stroke="none"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" /></svg>;
+  if (k === 'ball') return <svg {...s}><circle cx="12" cy="12" r="9" /><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4z" fill="currentColor" /><path d="M12 8V3M15.5 10.5l4.5-1.5M14.2 14.5l2.8 4M9.8 14.5L7 18.5M8.5 10.5L4 9" /></svg>;
+  return null;
+}
+
 // Обложка — одна и та же в редакторе и на опубликованном сайте.
 function TCover({ id, title, sub, onTitle, editing, edit }) {
   const look = (COVERS.find((c) => c.id === id) || {}).look || 'plate';
@@ -9638,7 +9649,7 @@ function TRecBar({ id }) {
   return (
     <div className="tl-bar">
       <span className="tl-chip">{id} ▾</span>
-      <span className="tl-chip">⚙ {pick(TL.settings)}</span>
+      <span className="tl-chip"><TlI k="gear" /> {pick(TL.settings)}</span>
       <span className="tl-chip is-content">✎ {pick(TL.content)}</span>
     </div>
   );
@@ -9856,11 +9867,11 @@ function TProject({ name, onNew, newLed }) {
     <div className="tl-ed tl-proj" translate="no">
       <TAccBar />
       <div className="tl-pj-band">
-        <span className="tl-pj-links"><span>🌐 {pick(TL.domain)}</span><span className="is-wide">⬆ {pick(TL.pubAll)}</span><span>☰ {pick(TL.leads)}</span><em>{pick(TL.addr)} https://{SITE_URL}</em></span>
+        <span className="tl-pj-links"><span><TlI k="globe" /> {pick(TL.domain)}</span><span className="is-wide"><TlI k="up" /> {pick(TL.pubAll)}</span><span>☰ {pick(TL.leads)}</span><em>{pick(TL.addr)} https://{SITE_URL}</em></span>
         <span className="tl-pj-main">
           <b className="tl-pj-name">{name}</b>
           <span className="tl-pj-btns">
-            <span className="tl-pj-set">⚙ {pick(TL.siteSet)}</span>
+            <span className="tl-pj-set"><TlI k="gear" /> {pick(TL.siteSet)}</span>
             <button type="button" className={'tl-pj-new' + (newLed ? ' is-led' : '')} disabled={!onNew} onClick={onNew || undefined}>+ {pick(TL.newPage)}</button>
           </span>
         </span>
@@ -10076,7 +10087,7 @@ function TPage2({ blocks, cover, sel, onSel, onTool, onPlus, lite, gone, born, o
               <div className="tl2-tb" onClick={(e) => e.stopPropagation()}>
                 <span className="tl2-tbl">
                   <span className="tl-chip tl2-id">{b.id} ▾</span>
-                  <span className="tl-chip tl2-set">⚙<span className="tl2-w"> {pick(TL.settings)}</span></span>
+                  <span className="tl-chip tl2-set"><TlI k="gear" /><span className="tl2-w"> {pick(TL.settings)}</span></span>
                   <span className="tl-chip is-content">✎<span className="tl2-w"> {pick(TL.content)}</span></span>
                 </span>
                 {lite ? null : (
@@ -10272,7 +10283,7 @@ function TPage3({ blocks, sel, onSel, onTool, onContent, contentLed, born, onWor
               <div className="tl2-tb" onClick={(e) => e.stopPropagation()}>
                 <span className="tl2-tbl">
                   <span className="tl-chip tl2-id">{b.id} ▾</span>
-                  <span className="tl-chip tl2-set">⚙<span className="tl2-w"> {pick(TL.settings)}</span></span>
+                  <span className="tl-chip tl2-set"><TlI k="gear" /><span className="tl2-w"> {pick(TL.settings)}</span></span>
                   <button type="button" data-t="content" className={'tl-chip is-content tl3-cbtn' + (contentLed ? ' is-led' : '')} disabled={!onContent} onClick={onContent || undefined}>✎<span className="tl2-w"> {pick(TL.content)}</span></button>
                 </span>
                 {lite ? null : <span className="tl2-tbr">
@@ -10602,7 +10613,7 @@ function S4({ p }) {
                         <React.Fragment key={si}>
                           <span className="tl3-sent">{pick(PAGE3.sents[si])}</span>
                           {si < PAGE3.sents.length - 1 && cuts.indexOf(si) < 0 ? (
-                            <button type="button" data-v={'cut' + si} className={'tl3-cut' + (bad === si ? ' is-bad' : '')} disabled={!canTap || solved} onClick={() => cut(si)} aria-label={'✂ ' + (si + 1)}>
+                            <button type="button" data-v={'cut' + si} className={'tl3-cut' + (bad === si ? ' is-bad' : '')} disabled={!canTap || solved} onClick={() => cut(si)} aria-label={'cut ' + (si + 1)}>
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M8.5 7.5L20 18M8.5 16.5L20 6" /></svg>
                             </button>
                           ) : ' '}

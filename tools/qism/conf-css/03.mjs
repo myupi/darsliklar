@@ -74,9 +74,9 @@ export default {
     roles: true,
     say: [
       { k: 'riddle', text: {
-        uz: "Ukam kod haqida so'ragan edi-ku, endi unga nima deyishimni bilaman! Mana, kichik harflar bilan yozilgan o'sha kod, logotip yonida esa «Bir xil!» degan yozuv turibdi. Demak, «rang buziladi» deganim bekor ekan: hex kodda harf katta bo'ladimi, kichikmi, brauzer uchun baribir. Uyga borib, ukamdan uzr so'rayman.",
-        ru: 'Помнишь, брат спрашивал про код? Теперь я знаю, что ему сказать! Вот этот код маленькими буквами, а рядом с логотипом написано «Совпадает!». Выходит, зря я сказал, что цвет сломается: в hex-коде большие и маленькие буквы значат одно и то же. Приду домой и извинюсь перед братом.',
-        en: 'Remember, my brother asked about the code? Now I know what to tell him! Here’s that code in small letters, and next to the logo it says “A match!”. So I was wrong to say the color would break: in a hex code, big and small letters mean the same thing. I’ll go home and say sorry to him.' } },
+        uz: "Ukam kod haqida so'ragan edi-ku, endi unga nima deyishimni bilaman! Mana, kichik harflar bilan yozilgan o'sha kod, logotip yonida esa «Bir xil!» degan yozuv turibdi. Demak, «rang buziladi» deganim bekor ekan: hex kodda harf katta bo'ladimi, kichikmi, brauzer uchun baribir. Faqat oldidagi panjara belgisi albatta tursin: usiz brauzer kodni umuman tanimaydi. Uyga borib, ukamdan uzr so'rayman.",
+        ru: 'Помнишь, брат спрашивал про код? Теперь я знаю, что ему сказать! Вот этот код маленькими буквами, а рядом с логотипом написано «Совпадает!». Выходит, зря я сказал, что цвет сломается: в hex-коде большие и маленькие буквы значат одно и то же. Только решётка впереди обязательна: без неё браузер код вообще не узнает. Приду домой и извинюсь перед братом.',
+        en: 'Remember, my brother asked about the code? Now I know what to tell him! Here’s that code in small letters, and next to the logo it says “A match!”. So I was wrong to say the color would break: in a hex code, big and small letters mean the same thing. Only the hash sign in front is a must: without it the browser won’t recognize the code at all. I’ll go home and say sorry to him.' } },
       { k: 'name', text: {
         uz: "Bugun rangni ikki usulda yozdik. Birinchisi: nomi bilan, masalan, red, blue, green. Bu oson, lekin hamma rangga ham nom topilavermaydi.",
         ru: 'Мы научились записывать цвет двумя способами. Первый — названием: red, blue, green. Просто, но не у каждого цвета есть название.',

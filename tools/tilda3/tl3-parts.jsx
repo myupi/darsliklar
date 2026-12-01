@@ -123,7 +123,7 @@ function TPage3({ blocks, sel, onSel, onTool, onContent, contentLed, born, onWor
               <div className="tl2-tb" onClick={(e) => e.stopPropagation()}>
                 <span className="tl2-tbl">
                   <span className="tl-chip tl2-id">{b.id} ▾</span>
-                  <span className="tl-chip tl2-set">⚙<span className="tl2-w"> {pick(TL.settings)}</span></span>
+                  <span className="tl-chip tl2-set"><TlI k="gear" /><span className="tl2-w"> {pick(TL.settings)}</span></span>
                   <button type="button" data-t="content" className={'tl-chip is-content tl3-cbtn' + (contentLed ? ' is-led' : '')} disabled={!onContent} onClick={onContent || undefined}>✎<span className="tl2-w"> {pick(TL.content)}</span></button>
                 </span>
                 {lite ? null : <span className="tl2-tbr">

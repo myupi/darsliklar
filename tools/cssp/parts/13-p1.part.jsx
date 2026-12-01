@@ -12,10 +12,10 @@ Object.assign(P13, {
   radioP: L3("Efirda: «Tong musiqasi»", 'В эфире: «Утренняя музыка»', 'On air: “Morning music”'),
   stickers: L3("Stikerlar", 'Стикеры', 'Stickers'),
   track: L3("Kun treki", 'Трек дня', 'Track of the day'),
-  trackCard: L3("🎵 «Bahor qo'shig'i»", '🎵 «Весенняя песня»', '🎵 “Spring Song”')
+  trackCard: L3("«Bahor qo'shig'i»", '«Весенняя песня»', '“Spring Song”')
 });
 const p13Radio = p13Btn(P13.radio, P13.radioP, P13.listen);
-const p13Stickers = (pk) => '<h1>' + pk(P13.stickers) + '</h1><div class="stiker">🎧</div><div class="stiker">🎤</div><div class="stiker">🎺</div>';
+const p13Stickers = (pk) => '<h1>' + pk(P13.stickers) + '</h1><div class="stiker"><img src="quloqchin.svg" alt=""></div><div class="stiker"><img src="mikrofon.svg" alt=""></div><div class="stiker"><img src="truba.svg" alt=""></div>';
 const p13Track = (pk) => '<h1>' + pk(P13.track) + '</h1><div class="trek">' + pk(P13.trackCard) + '</div>';
 // Вид новых элементов «по умолчанию» (ученику не виден): квадраты стикеров и карточка трека.
 PR.base += '.stiker{display:inline-block;width:64px;height:64px;line-height:64px;margin:14px 10px;text-align:center;font-size:34px;border-radius:12px}' +
@@ -87,7 +87,7 @@ PR.tasks.splice(0, PR.tasks.length,
   (pk) => cpTask(3, {
     kind: 'write-rule', code0: '', answer: '.stiker {\n  transform: rotate(20deg);\n}',
     page: p13Stickers, given: ['.stiker { background-color: khaki; }'],
-    htmlAid: (pick) => ['<div class="stiker">🎧</div>', '<div class="stiker">🎤</div>', '<div class="stiker">🎺</div>'],
+    htmlAid: (pick) => ['<div class="stiker"><img src="quloqchin.svg" alt=""></div>', '<div class="stiker"><img src="mikrofon.svg" alt=""></div>', '<div class="stiker"><img src="truba.svg" alt=""></div>'],
     goal: (D) => {
       const v = p13Decl(D, '.stiker', 'transform');
       if (!v) return p13Decl(D, '.stiker:hover', 'transform') ? C.t3.hov : C.t3.no;

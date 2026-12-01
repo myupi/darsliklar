@@ -170,7 +170,7 @@ export default {
   expectFinish: true,
   data: {
     ru: { endS2: 'Запомни' },
-    uz: { endS2: 'Eslab qoling' },
+    uz: { endS2: 'Demak, sahifada nima' },
     en: { endS2: 'Remember:' }
   },
   steps: STEPS,

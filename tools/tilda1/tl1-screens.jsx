@@ -48,7 +48,7 @@ function THookSite({ t, n, views }) {
           </div>
         ) : null}
         {n >= 4 ? <div className="tl-hk-cards kz-a-drop">{t.cards.map((c, i) => <span key={i}><i aria-hidden="true" />{pick(c)}</span>)}</div> : null}
-        {n >= 5 ? <div className="tl-hk-foot kz-a-drop"><span>Made on Tilda</span><b>♥ {pick(fillL(C.s1.likes, { n: views }))}</b></div> : null}
+        {n >= 5 ? <div className="tl-hk-foot kz-a-drop"><span>Made on Tilda</span><b><TlI k="heart" /> {pick(fillL(C.s1.likes, { n: views }))}</b></div> : null}
         {n === 0 ? <div className="tl-hk-empty" aria-hidden="true" /> : null}
       </div>
     </div>

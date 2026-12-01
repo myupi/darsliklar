@@ -1161,3 +1161,8 @@
   .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .r28 .c17-sheet .kz-br.c17-br, .r28 .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .c17-sheet .kz-br.c17-br,
   .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok.r28 .c17-sheet .kz-br.c17-br { --brh: 21dvh !important; }
 }
+/* Высокий телефон (от 800 px): окно станции 25dvh срезало заголовок сайта лагеря, а над кодом и под окном оставалось
+   пусто (аудит CSS, 30.11.2026, экраны 2, 4, 6, 10, 16). Окно выше. */
+@media (max-width: 759px) and (min-height: 800px) {
+  .r28 .c17-sheet:not(.c17-own):not(.c17-w1) .kz-scene.c17-pair:not(:has(.c17-wt)) .kz-br.c17-br.is-short { --brh: 36dvh; }
+}

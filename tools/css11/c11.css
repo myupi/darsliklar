@@ -899,3 +899,8 @@
 .is-kbd .r28 .c11-sheet .kz-scene > .kz-col:has(> .kz-br) { flex: 1 1 auto; display: flex; flex-direction: column; }
 .is-kbd .r28 .c11-sheet .kz-scene .kz-br.c11-br { flex: 1 1 auto; min-height: 0; height: auto; max-height: none; display: flex; flex-direction: column; }
 .is-kbd .r28 .c11-sheet .kz-scene .kz-br.c11-br .kz-br-body { flex: 1 1 auto; height: auto; min-height: 34px; }
+/* Высокий телефон (от 800 px): полка с карточками и заголовок страницы не помещались в окно 31dvh — заголовок срезало
+   сверху (аудит CSS, 30.11.2026, 11q1/11q2 экран 6). Окно выше, страница целиком. */
+@media (max-width: 759px) and (min-height: 800px) {
+  .r28 .c11-sheet:not(.c11-own):not(.c11-w1) .kz-scene.c11-pair .kz-br.c11-br.is-short { --brh: 38dvh; }
+}

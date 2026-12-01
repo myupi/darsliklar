@@ -19,7 +19,7 @@ const QS = [
       ok: 'Nice work! animation takes the plan’s name, and it comes after the word keyframes: aylan.', hint: 'Which plan should animation start? Its name is on the first line.', alt: 'An animation line with an empty name' } },
   { id: 'css-15q1t2', target: 'css-15q1', ptype: 'CSS', tag: 'animation-vs-transition', correct: 3,
     vis: (L) => { const T = aqL(L); return <WqVis
-      html={`<div class="osmon"><span class="yulduz">⭐</span><b>${T('Tungi osmon', 'Ночное небо', 'Night sky')}</b></div>`}
+      html={`<div class="osmon"><span class="yulduz"><svg width="1em" height="1em" style="vertical-align:-.12em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 4l8 17 18 2-13 13 4 19-17-9-17 9 4-19L6 23l18-2z" fill="#FBBF24" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round"/></svg></span><b>${T('Tungi osmon', 'Ночное небо', 'Night sky')}</b></div>`}
       css={'@keyframes milt { 0% { opacity: 1; } 50% { opacity: 0.2; } 100% { opacity: 1; } } .osmon { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 14px; background: #1E1B4B; color: #fff; font-size: 20px; } .yulduz { font-size: 44px; animation: milt 1.2s infinite; }'} />; },
     uz: { ctx: "Sahifa ochilishi bilan yulduz o'zi miltillab turibdi. Sichqoncha kerak emas.", q: "Buning uchun nima kerak?", opts: [':hover bilan transform', 'transition va :hover', 'position: fixed va top', 'keyframes va animation'],
       ok: "Juda zo'r! transition faqat biror narsa o'zgarganda ishlaydi, animation esa o'zi, sichqonchasiz takrorlanadi.", hint: "transition sichqoncha kelishini kutadi. Qaysi biri o'zi boshlanib, o'zi takrorlanadi?", alt: "Miltillayotgan yulduz" },

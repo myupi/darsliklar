@@ -31,12 +31,16 @@ PR.hook = {
 PR.ownPage = p3Page(P3.jup, P3.jup1, P3.jup2);
 PR.ownDefault = 'h1 { color: #B5651D; }\nbody { background-color: #F3E1C0; }';
 
+// Фон, который видно у всей страницы: свой фон body, а если его нет (прозрачный) — фон html.
+const p3PageBg = (D) => { const b = D.cs('body', 'background-color'); return /^(transparent|rgba\(0, 0, 0, 0\))$/.test(b) ? D.cs('html', 'background-color') : b; };
+
 PR.tasks.splice(2, 3,
   // Т3 · НОВОЕ: правило целиком, цвет — название со словом light (фон всей страницы светло-серый).
   (pk) => cpTask(3, {
     kind: 'write-rule', code0: '', answer: 'body {\n  background-color: lightgray;\n}',
     page: p3Page(P3.moon, P3.moon1, P3.moon2),
-    goal: (D) => (D.same(D.cs('body', 'background-color'), 'lightgray') ? null : C.t3.no),
+    // Аудит 30.11.2026: фон всей страницы виден и от «html { background-color }» (у body фона нет — видно фон html).
+    goal: (D) => (D.same(p3PageBg(D), 'lightgray') ? null : C.t3.no),
     sample: ['h1 {', '  color: lightgreen;', '}'],
     drill: { code0: '', answer: 'h1 { color: darkgreen; }', goal: (D) => (D.same(D.cs('h1', 'color'), 'darkgreen') ? null : C.t3.drillNo) }
   }),

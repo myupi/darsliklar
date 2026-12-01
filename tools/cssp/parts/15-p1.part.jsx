@@ -15,8 +15,8 @@ Object.assign(P15, {
 });
 // Комета и луна — как остальные значки сайта: inline-block, иначе transform на них не работает.
 PR.base = P15_BASE + '.kometa,.oy{display:inline-block;font-size:46px;line-height:1;margin:10px 16px}';
-const p15Comet = p15Page(P15.comet, P15.cometText, '<div class="kometa">☄️</div>');
-const p15Moon = p15Page(P15.moon, P15.moonText, '<div class="oy">🌙</div>');
+const p15Comet = p15Page(P15.comet, P15.cometText, '<div class="kometa"><img src="kometa.svg" alt=""></div>');
+const p15Moon = p15Page(P15.moon, P15.moonText, '<div class="oy"><img src="oy.svg" alt=""></div>');
 
 // Кадры плана как список { at: 0…100, tf }: from и to Chrome отдаёт как 0% и 100%, но на случай другой записи (и списка
 // «0%, 100%» в одном кадре) разбираем сами. Сдвиг по вертикали: меньше нуля — вверх, больше — вниз.
@@ -80,7 +80,7 @@ PR.tasks.splice(0, PR.tasks.length,
   (pk) => cpTask(3, {
     kind: 'write-rule', code0: '', answer: '.kometa {\n  animation: uchqun 3s 2;\n}',
     page: p15Comet, given: ['@keyframes uchqun {', '  from { transform: translateX(-80px); }', '  to { transform: translateX(80px); }', '}'],
-    htmlAid: () => ['<div class="kometa">☄️</div>'],
+    htmlAid: () => ['<div class="kometa"><img src="kometa.svg" alt=""></div>'],
     goal: (D) => {
       const n = p15Name(D, '.kometa');
       if (!n || n === 'none') return C.t3.none;

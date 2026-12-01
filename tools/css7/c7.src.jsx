@@ -447,9 +447,9 @@ const C = {
   s15: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
     say: [
-      { text: L3("Ukamga bergan maslahatimni eslatmalarimda sinab ko'rdim: padding o'ttiz piksel. Eslatmalar semirib ketdi-yu, oralig'i o'sha-o'sha qoldi. Maslahatim ish bermadi! padding joyni qutining ichida beradi, eslatmalarni esa bir-biridan uzoqlashtirmaydi.",
-        'Проверяю совет, который я дал брату: padding тридцать пикселей. Смотри: заметки стали толще, а расстояние между ними не изменилось. Мой совет не сработал! padding даёт место внутри коробки и соседей не отодвигает.',
-        'I’m testing the advice I gave my brother: padding thirty pixels. Look: the notes got thicker, but the gap between them didn’t change. My advice didn’t work! padding gives room inside the box and doesn’t push the neighbors away.'), k: 'riddle' },
+      { text: L3("Ukamga bergan maslahatimni eslatmalarimda sinab ko'rdim: padding o'ttiz piksel. Eslatmalar semirib ketdi-yu, oralig'i o'sha-o'sha qoldi. Maslahatim ish bermadi! padding joyni qutining ichida beradi: eslatma kattalashgani uchun pastdagisi biroz suriladi, lekin ularning orasiga bo'sh joy qo'shilmaydi.",
+        'Проверяю совет, который я дал брату: padding тридцать пикселей. Смотри: заметки стали толще, а расстояние между ними не изменилось. Мой совет не сработал! padding даёт место внутри коробки: заметка выросла, поэтому нижняя чуть сдвинулась, но промежутка между ними не прибавилось.',
+        'I’m testing the advice I gave my brother: padding thirty pixels. Look: the notes got thicker, but the gap between them didn’t change. My advice didn’t work! padding gives room inside the box: the note grew, so the one below moved down a bit, but the gap between them didn’t get any bigger.'), k: 'riddle' },
       { text: L3("Ukamga to'g'ri maslahat shu: eslatmalarni margin ajratadi. Mana, margin o'ttiz piksel, endi eslatmalar bir-biridan ancha uzoqda turibdi!",
         'Брату нужно было сказать: заметки раздвигает margin. Вот margin тридцать пикселей: теперь они далеко друг от друга.',
         'I should have told my brother: margin moves the notes apart. Here’s margin thirty pixels: now they’re far apart.'), k: 'riddle2' },

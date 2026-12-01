@@ -767,3 +767,13 @@
 .is-kbd .r28 .c6-sheet .kz-scene > .kz-col:has(> .kz-br) { flex: 1 1 auto; display: flex; flex-direction: column; }
 .is-kbd .r28 .c6-sheet .kz-scene .kz-br.c6-br { flex: 1 1 auto; min-height: 0; height: auto; max-height: none; display: flex; flex-direction: column; }
 .is-kbd .r28 .c6-sheet .kz-scene .kz-br.c6-br .kz-br-body { flex: 1 1 auto; height: auto; min-height: 34px; }
+/* Телефон (аудит CSS, 01.12.2026): окно браузера было 19–24% высоты экрана, страница ужималась до 6–7 px (useFitPage до 0,56).
+   Окно выше — текст страницы не мельче ~11 px. */
+@media (max-width: 759px) and (max-height: 699px) {
+  .r28 .c6-sheet:not(.c6-own) .kz-br.c6-br.is-short { aspect-ratio: 16 / 10 !important; --brh: 30dvh; }
+}
+@media (max-width: 759px) and (min-height: 700px) {
+  .r28 .c6-sheet:not(.c6-own) .kz-br.c6-br.is-short { aspect-ratio: 16 / 11 !important; --brh: 32dvh; }
+}
+/* Текст страницы ужимается не мельче 0,86 (аудит, 01.12.2026: было до 0,56 — 6–7 px); не влезла — окно листается. */
+@media (max-width: 759px) { .r28 .c6-br .kz-br-page { overflow-y: auto; } }

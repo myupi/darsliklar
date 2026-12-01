@@ -804,3 +804,8 @@
 .is-kbd .r28 .c7-sheet .kz-scene > .kz-col:has(> .kz-br) { flex: 1 1 auto; display: flex; flex-direction: column; }
 .is-kbd .r28 .c7-sheet .kz-scene .kz-br.c7-br { flex: 1 1 auto; min-height: 0; height: auto; max-height: none; display: flex; flex-direction: column; }
 .is-kbd .r28 .c7-sheet .kz-scene .kz-br.c7-br .kz-br-body { flex: 1 1 auto; height: auto; min-height: 34px; }
+/* Итог урока на маленьком телефоне (360 × 640, ru): три правила кода и подпись следующего урока в две строки —
+   на 3 px выше экрана (замер 01.12.2026). Окно браузера чуть ниже. */
+@media (max-width: 759px) and (max-height: 660px) {
+  .r28 .kz-scene.kz-s15 .kz-br.c7-br { --brh: 25dvh; }
+}

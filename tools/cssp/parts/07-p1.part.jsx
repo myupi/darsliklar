@@ -36,42 +36,56 @@ PR.hook = {
 PR.ownPage = p7Promo;
 PR.ownDefault = '.card { border: 3px dotted gold; }\np { padding: 16px; }';
 
+// Аудит 30.11.2026: проверка — как в строке задания: отступ «от края» — со всех четырёх сторон, рамка — вокруг всей
+// коробки (не одна верхняя сторона); в т3 толщину и цвет ученик выбирает сам — они должны быть записаны.
+const P7_SIDES = ['top', 'right', 'bottom', 'left'];
+const p7Pad = (D, sel, n) => P7_SIDES.every((x) => p7Is(D, sel, 'padding-' + x, n));
+const p7Sides = (D, sel) => P7_SIDES.filter((x) => { const v = D.cs(sel, 'border-' + x + '-style'); return !!v && v !== 'none' && v !== 'hidden'; }).length;
+const p7All = (D, sel, style, w, c) => P7_SIDES.every((x) => D.cs(sel, 'border-' + x + '-style') === style &&
+  (w == null || p7Is(D, sel, 'border-' + x + '-width', w)) && (c == null || D.same(D.cs(sel, 'border-' + x + '-color'), c)));
+// Записано ли свойство в правиле ученика явно (border: dashed оставляет толщину medium и цвет currentcolor).
+const p7Set = (D, sel, prop) => D.rules.some((r) => r.sel && r.style && cpNormSel(r.sel) === cpNormSel(sel) &&
+  !/^(|medium|initial|currentcolor)$/i.test(r.style.getPropertyValue(prop).trim()));
+const P7_PART = L3("Chegara hamma tomondan chiqmadi. Butun qutini to'rt tomondan o'rash uchun border xususiyatini tomonning nomisiz yozing.",
+  'Рамка получилась не со всех сторон. Чтобы обвести коробку со всех четырёх, пиши border без названия стороны.',
+  'The frame isn’t on every side. To frame the box on all four sides, write border without a side name.');
+
 PR.tasks.splice(0, PR.tasks.length,
   // Т1 · заменить число в готовом правиле: внутренний отступ афиши 2px → 12px (прежнее; без ветки про margin).
   (pk) => cpTask(1, {
     kind: 'change-value', single: true, code0: 'p { padding: 2px; }', answer: 'p { padding: 12px; }',
     page: p7Page(P7.afisha, P7.film1, P7.film2),
-    goal: (D) => (p7Is(D, 'p', 'padding-top', 12) ? null : C.t1.no),
+    goal: (D) => (p7Pad(D, 'p', 12) ? null : C.t1.no),
     sample: ['h1 { padding: 10px; }'],
     drill: { single: true, code0: 'p { padding: 2px; }', answer: 'p { padding: 20px; }',
-      goal: (D) => (p7Is(D, 'p', 'padding-top', 20) ? null : C.t1.drillNo) }
+      goal: (D) => (p7Pad(D, 'p', 20) ? null : C.t1.drillNo) }
   }),
   // Т2 · НОВОЕ: вписать border в пустое правило .poster: четыре пикселя, сплошная линия, фиолетовая (рамка в строке).
   (pk) => cpTask(2, {
     kind: 'write-declaration', code0: '.poster {\n  \n}', answer: '.poster {\n  border: 4px solid purple;\n}',
     page: p7Poster,
     goal: (D) => {
-      if (!p7Line(D, '.poster')) return /border/i.test(D.code) ? C.t2.noLine : C.t2.noFrame;
-      const ok = D.cs('.poster', 'border-top-style') === 'solid' && p7Is(D, '.poster', 'border-top-width', 4) && D.same(D.cs('.poster', 'border-top-color'), 'purple');
-      return ok ? null : C.t2.no;
+      if (!p7Sides(D, '.poster')) return /border/i.test(D.code) ? C.t2.noLine : C.t2.noFrame;
+      if (p7Sides(D, '.poster') < 4) return P7_PART;
+      return p7All(D, '.poster', 'solid', 4, 'purple') ? null : C.t2.no;
     },
     sample: ['.box {', '  border: 2px solid green;', '}'],
     drill: { code0: 'h1 {\n  \n}', answer: 'h1 {\n  border: 3px solid green;\n}',
-      goal: (D) => (D.cs('h1', 'border-top-style') === 'solid' && p7Is(D, 'h1', 'border-top-width', 3) && D.same(D.cs('h1', 'border-top-color'), 'green') ? null : C.t2.drillNo) }
+      goal: (D) => (p7All(D, 'h1', 'solid', 3, 'green') ? null : C.t2.drillNo) }
   }),
   // Т3 · правило целиком: рамка из чёрточек у каждого отзыва (прежнее; новая причина — рамка не у абзацев).
   (pk) => cpTask(3, {
     kind: 'write-rule', code0: '', answer: 'p {\n  border: 2px dashed gray;\n}',
     page: p7Page(P7.reviews, P7.rev1, P7.rev2),
     goal: (D) => {
-      if (D.cs('p', 'border-top-style') === 'dashed') return null;
-      if (p7Line(D, 'p')) return C.t3.notDashed;
+      if (p7All(D, 'p', 'dashed')) return p7Set(D, 'p', 'border-top-width') && p7Set(D, 'p', 'border-top-color') ? null : C.t3.pick;
+      if (p7Sides(D, 'p')) return p7Sides(D, 'p') < 4 ? P7_PART : C.t3.notDashed;
       if (!/border/i.test(D.code)) return C.t3.no;
       return p7Framed(D) ? C.t3.otherSel : C.t3.noLine;
     },
     sample: ['h1 {', '  border: 3px dotted green;', '}'],
     drill: { code0: '', answer: 'h1 { border: 3px solid black; }',
-      goal: (D) => (D.cs('h1', 'border-top-style') === 'solid' ? null : C.t3.drillNo) }
+      goal: (D) => (p7All(D, 'h1', 'solid') ? null : C.t3.drillNo) }
   }),
   // Т4 · НОВОЕ: два правила — коробка акции в рамке из точек (.card) и абзац с внутренним отступом 16px (p).
   (pk, store) => cpTask(4, {
@@ -79,17 +93,18 @@ PR.tasks.splice(0, PR.tasks.length,
     page: p7Promo,
     htmlAid: (pk2) => ['<h1>' + pk2(P7.promo) + '</h1>', '<div class="card">' + pk2(P7.promo1) + '</div>', '<p>' + pk2(P7.promo2) + '</p>'],
     goal: (D) => {
-      if (!p7Line(D, '.card')) {
+      if (!p7Sides(D, '.card')) {
         if (!/border/i.test(D.code)) return C.t4.needCard;
         return p7Framed(D) ? C.t4.otherSel : C.t4.noLine;
       }
-      if (!D.val('p', 'padding-top')) return C.t4.needPad;
-      if (D.cs('.card', 'border-top-style') !== 'dotted') return C.t4.notDotted;
-      return p7Is(D, 'p', 'padding-top', 16) ? null : C.t4.no;
+      if (p7Sides(D, '.card') < 4) return P7_PART;
+      if (!P7_SIDES.some((x) => D.val('p', 'padding-' + x))) return C.t4.needPad;
+      if (!p7All(D, '.card', 'dotted')) return C.t4.notDotted;
+      return p7Pad(D, 'p', 16) ? null : C.t4.no;
     },
     sample: ['.panel { border: 4px dotted pink; }', '.note { padding: 8px; }'],
     drill: { code0: '', answer: '.card { padding: 24px; }',
-      goal: (D) => (p7Is(D, '.card', 'padding-top', 24) ? null : C.t4.drillNo) },
+      goal: (D) => (p7Pad(D, '.card', 24) ? null : C.t4.drillNo) },
     onSolved: (st) => store.set('myCss', st.code.trim())
   })
 );
@@ -204,6 +219,9 @@ Object.assign(C, {
     noLine: L3("Chegara yozilgan-u, lekin ko'rinmayapti: chiziq turi tushib qolibdi. Uni dashed deb yozing.",
       'Рамка записана, но не видна: пропал вид линии. Впиши его словом dashed.',
       'The frame is written but doesn’t show: the line type is missing. Write it as dashed.'),
+    pick: L3("Chiziqchali chegara chiqdi! Endi uning qalinligi bilan rangini o'zingiz tanlang: border qiymatiga piksel bilan son va rangni qo'shing.",
+      'Рамка из чёрточек появилась! Теперь выбери ей толщину и цвет сам: допиши в значение border число в пикселях и цвет.',
+      'The dashed frame is there! Now choose its thickness and color yourself: add a number in pixels and a color to the border value.'),
     notDashed: L3("Hechqisi yo'q, chegara chiqdi-ku! Faqat u chiziqchalardan emas. Chiziqchali chegara dashed so'zi bilan chiqadi.",
       'Ничего страшного, рамка есть! Только она не из чёрточек. Рамка из чёрточек получается со словом dashed.',
       'No worries, there’s a frame! It just isn’t made of dashes. A dashed frame comes from the word dashed.'),

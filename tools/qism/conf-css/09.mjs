@@ -28,8 +28,8 @@ const textFixes = [
    'Теперь вспомним все значения вместе. Блочные элементы, например div, абзац и заголовок, занимают всю строку.'],
   ['Block elements, like div, paragraphs and headings, take the whole line.',
    'Now let’s recall all the values together. Block elements, like div, paragraphs and headings, take the whole line.'],
-  ["Esingizdami, olma bilan nok? Hozir span teglari block",
-   "O'tgan darsdagi olma bilan nok esingizdami? Hozir span teglari block"]
+  ["Esingizdami, olma bilan nok? Hozir span teglariga display block",
+   "O'tgan darsdagi olma bilan nok esingizdami? Hozir span teglariga display block"]
 ];
 
 export default {

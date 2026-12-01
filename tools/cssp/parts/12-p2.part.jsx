@@ -48,6 +48,9 @@ PR.hook = {
 };
 // «Своя» страница части 2 — карточка с меткой (PR.ownPage, PR.ownGiven, PR.ownDefault из целой практики), как у т5 целой.
 
+// Аудит 30.11.2026: «в углу» — отступ от края окна небольшой (0–30px; в подсказке — 10px), а не «bottom: 500px».
+const p12Near = (D, sel, side) => { const v = D.cs(sel, side); return /px$/.test(v) && parseFloat(v) >= 0 && parseFloat(v) <= 30; };
+
 PR.tasks.splice(0, PR.tasks.length,
   // Т1 · НОВОЕ: заменить значение — панель absolute → fixed (рамка на значении): прокрутишь, и панель остаётся в окне.
   (pk) => cpTask(1, {
@@ -59,7 +62,10 @@ PR.tasks.splice(0, PR.tasks.length,
       return p === 'absolute' ? C.t1.abs : p === 'relative' ? C.t1.rel : C.t1.no;
     },
     sample: ['.reklama { position: fixed; left: 0px; }'],
-    drill: { single: true, slot: false, code0: '.menyu { position: fixed; top: 0px; }', answer: '.menyu { position: fixed; bottom: 0px; }',
+    // Своя страница у дополнительной задачи (30.11.2026): иначе под ней остаётся решённое «top: 0px» основного задания —
+    // панель растягивается на всё окно, и верный ответ не засчитывается (нашла автопроверка).
+    drill: { single: true, slot: false, page: p12News, given: ['.menyu { background-color: gold; }'],
+      code0: '.menyu { position: fixed; top: 0px; }', answer: '.menyu { position: fixed; bottom: 0px; }',
       goal: (D) => (D.cs('.menyu', 'position') === 'fixed' && p12Decl(D, '.menyu', 'bottom') && !p12Decl(D, '.menyu', 'top') ? null : C.t1.drillNo) }
   }),
   // Т2 · правило целиком: кнопка «Наверх» — fixed в правом нижнем углу окна длинного дневника (прежнее т3).
@@ -69,7 +75,10 @@ PR.tasks.splice(0, PR.tasks.length,
     htmlAid: (pick) => ['<button class="tugma">' + pick(P12.up) + '</button>'],
     goal: (D) => {
       const pos = D.cs('.tugma', 'position');
-      if (pos === 'fixed') return p12Decl(D, '.tugma', 'bottom') && p12Decl(D, '.tugma', 'right') ? null : C.t2.corner;
+      if (pos === 'fixed') {
+        if (!p12Decl(D, '.tugma', 'bottom') || !p12Decl(D, '.tugma', 'right')) return C.t2.corner;
+        return p12Near(D, '.tugma', 'bottom') && p12Near(D, '.tugma', 'right') ? null : C.t2.far;
+      }
       if (pos === 'absolute') return C.t2.abs;
       if (pos === 'relative') return C.t2.rel;
       if (['top', 'right', 'bottom', 'left'].some((x) => p12Decl(D, '.tugma', x))) return C.t2.noPos;
@@ -77,7 +86,8 @@ PR.tasks.splice(0, PR.tasks.length,
     },
     sample: ['.chat {', '  position: fixed;', '  top: 10px;', '  left: 10px;', '}'],
     drill: { code0: '', answer: '.tugma {\n  position: fixed;\n  bottom: 10px;\n  left: 10px;\n}', page: p12Diary, given: ['.tugma { background-color: gold; padding: 8px; }'],
-      goal: (D) => (D.cs('.tugma', 'position') === 'fixed' && p12Decl(D, '.tugma', 'bottom') && p12Decl(D, '.tugma', 'left') ? null : C.t2.drillNo) }
+      goal: (D) => (D.cs('.tugma', 'position') === 'fixed' && p12Decl(D, '.tugma', 'bottom') && p12Decl(D, '.tugma', 'left') &&
+        p12Near(D, '.tugma', 'bottom') && p12Near(D, '.tugma', 'left') ? null : C.t2.drillNo) }
   }),
   // Т3 · найти и починить две поломки: сдвиг без position (Луна) и absolut (звезда) (прежнее т4).
   (pk) => cpTask(3, {
@@ -202,6 +212,9 @@ Object.assign(C, {
     corner: L3("Tugma oynaga yopishdi, endi unga burchak kerak: pastdan va o'ngdan masofa.",
       'Кнопка прилипла к окну, теперь ей нужен угол: отступ от низа и от правой стороны.',
       'The button stuck to the window, now it needs a corner: a distance from the bottom and from the right side.'),
+    far: L3("Tugma oynaga yopishdi, lekin burchakdan ancha uzoqda turibdi. Burchak degani chetdan kichkina masofa, masalan, o'n piksel.",
+      'Кнопка прилипла к окну, но стоит далеко от угла. Угол — это маленький отступ от края, например десять пикселей.',
+      'The button stuck to the window, but it stands far from the corner. A corner means a small distance from the edge, like ten pixels.'),
     no: L3("Tugma oynadami? Yo'q, u hali kundalikning eng tagida yotibdi. Uni oynaga position fixed mahkamlaydi.",
       'Кнопка в окне? Нет, она всё ещё лежит в самом низу дневника. К окну её прикрепляет position fixed.',
       'Is the button in the window? No, it’s still lying at the very bottom of the diary. position fixed pins it to the window.'),

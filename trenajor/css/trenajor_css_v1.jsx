@@ -109,6 +109,28 @@ const MOD_LABELS = {
     },
   },
 };
+// Модуль Bootstrap (21.11.2026): миссия — та же «Сайт одевается», что у CSS: каждый верный ответ одевает одну часть сайта
+// готовым словом Bootstrap (подписи частей — слова модуля). Картинка вопроса — HTML с классами и страница на настоящем CSS Bootstrap 6.
+MOD_LABELS.bootstrap = {
+  uz: {
+    mod: 'Bootstrap',
+    rule3: "Har bir to'g'ri javob saytingizning bitta qismiga Bootstrap so'zini beradi: rang, tugma, karta. Oxirida — tayyor sayt!",
+    bubble: 'Saytni Bootstrap bilan bezaymizmi?', siteOf: (a, b) => `${a} / ${b} qism bezaldi`, holeHint: "Bezalmay qolgan qismni bosing — qaysi savol ekanini ko'rasiz",
+    parts: ['Logo: rounded-circle', 'Sarlavha: fg-*', 'Menyu: d-flex', 'Rasm: img-fluid', 'Banner: alert', 'Tugma: btn-solid', '1-karta: card', '2-karta: card', '3-karta: card', 'Matn: bg-*', 'Menyu: menu', 'Maydon: form-control', 'Tugma: theme-*', 'Pastki qism: container', 'Oyna: dialog'],
+  },
+  ru: {
+    mod: 'Bootstrap',
+    rule3: 'Каждый верный ответ даёт одной части твоего сайта слово Bootstrap: цвет, кнопка, карточка. В конце — готовый сайт!',
+    bubble: 'Оформим сайт на Bootstrap?', siteOf: (a, b) => `Оформлено частей: ${a} из ${b}`, holeHint: 'Нажми на неоформленную часть — увидишь, какой это был вопрос',
+    parts: ['Логотип: rounded-circle', 'Заголовок: fg-*', 'Меню: d-flex', 'Картинка: img-fluid', 'Баннер: alert', 'Кнопка: btn-solid', 'Карточка 1: card', 'Карточка 2: card', 'Карточка 3: card', 'Текст: bg-*', 'Меню: menu', 'Поле: form-control', 'Кнопка: theme-*', 'Подвал: container', 'Окно: dialog'],
+  },
+  en: {
+    mod: 'Bootstrap',
+    rule3: 'Every correct answer gives one part of your website a Bootstrap word: colour, button, card. At the end — a finished site!',
+    bubble: 'Let’s style the site with Bootstrap?', siteOf: (a, b) => `${a} of ${b} parts styled`, holeHint: 'Tap an unstyled part to see which question it was',
+    parts: ['Logo: rounded-circle', 'Heading: fg-*', 'Menu: d-flex', 'Picture: img-fluid', 'Banner: alert', 'Button: btn-solid', 'Card 1: card', 'Card 2: card', 'Card 3: card', 'Text: bg-*', 'Menu: menu', 'Field: form-control', 'Button: theme-*', 'Footer: container', 'Dialog: dialog'],
+  },
+};
 // Модуль «ИИ» (21.11.2026): вопросы только с выбором (как тесты модуля); миссия «Заказы студии» — 15 заказов клиентов,
 // верный ответ сдаёт заказ (готовый сайт), неверный — заказ вернулся на доработку. Картинка — «Prompt» и «Sayt».
 MOD_LABELS.ai = {
@@ -323,7 +345,7 @@ function AiBoard({ states, fresh, onPart, sel }) {
 let siteUid = 0;
 function Site({ states, fresh = [], onPart, sel, label, className = '', kind }) {
   const gid = useMemo(() => 'hts' + (++siteUid), []);
-  const css = kind === 'css';
+  const css = kind === 'css' || kind === 'bootstrap';   // Bootstrap — та же миссия «Сайт одевается»
   if (kind === 'ai') {
     return (
       <svg className={'ht-site is-ai ' + className} viewBox="0 0 120 104" role={onPart ? 'group' : 'img'} aria-label={label}>
@@ -463,12 +485,20 @@ function CodeBox({ code, mark, fs, maxH, compact, lines: tap, css }) {
 }
 
 // ── СТРАНИЦА: честный браузер (iframe srcdoc без скриптов; картинки из списка — рисунки, другое имя — сломанная картинка) ──
-const pic = (bg, em, w = 160, h = 120) => 'data:image/svg+xml;utf8,' + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><rect width="${w}" height="${h}" fill="${bg}"/><text x="50%" y="56%" font-size="${Math.round(h * 0.55)}" text-anchor="middle" dominant-baseline="middle">${em}</text></svg>`);
+// @IKONKALAR-T@ — рисунки картинок страниц вместо эмодзи (01.12.2026); вставляет node tools/ikonkalar/build.mjs.
+const TR_ICONS = {"sher":"<circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#D97706\"/><circle cx=\"32\" cy=\"34\" r=\"18\" fill=\"#FBBF24\"/><circle cx=\"18\" cy=\"20\" r=\"5\" fill=\"#FBBF24\"/><circle cx=\"46\" cy=\"20\" r=\"5\" fill=\"#FBBF24\"/><circle cx=\"25\" cy=\"31\" r=\"2.5\" fill=\"#3F2A16\"/><circle cx=\"39\" cy=\"31\" r=\"2.5\" fill=\"#3F2A16\"/><path d=\"M29 38h6l-3 3z\" fill=\"#7C2D12\"/><path d=\"M27 43c2 2 8 2 10 0\" stroke=\"#7C2D12\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>","mushuk":"<path d=\"M12 10l12 12h16l12-12v26c0 12-9 20-20 20S12 48 12 36z\" fill=\"#F9A8D4\" stroke=\"#BE185D\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><ellipse cx=\"24\" cy=\"34\" rx=\"3\" ry=\"4\" fill=\"#3F2A16\"/><ellipse cx=\"40\" cy=\"34\" rx=\"3\" ry=\"4\" fill=\"#3F2A16\"/><path d=\"M30 41h4l-2 2z\" fill=\"#BE185D\"/><path d=\"M8 40h12M8 45h12M44 40h12M44 45h12\" stroke=\"#BE185D\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>","it":"<ellipse cx=\"14\" cy=\"28\" rx=\"7\" ry=\"14\" fill=\"#92400E\"/><ellipse cx=\"50\" cy=\"28\" rx=\"7\" ry=\"14\" fill=\"#92400E\"/><circle cx=\"32\" cy=\"32\" r=\"20\" fill=\"#FDE68A\"/><circle cx=\"25\" cy=\"29\" r=\"2.8\" fill=\"#3F2A16\"/><circle cx=\"39\" cy=\"29\" r=\"2.8\" fill=\"#3F2A16\"/><ellipse cx=\"32\" cy=\"38\" rx=\"5\" ry=\"3.5\" fill=\"#3F2A16\"/><path d=\"M32 41v4M28 46c2 2 6 2 8 0\" stroke=\"#3F2A16\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>","pingvin":"<ellipse cx=\"32\" cy=\"36\" rx=\"20\" ry=\"24\" fill=\"#1E293B\"/><ellipse cx=\"32\" cy=\"40\" rx=\"13\" ry=\"18\" fill=\"#F8FAFC\"/><circle cx=\"26\" cy=\"24\" r=\"2.8\" fill=\"#FFF\"/><circle cx=\"38\" cy=\"24\" r=\"2.8\" fill=\"#FFF\"/><circle cx=\"26\" cy=\"24\" r=\"1.4\" fill=\"#1E293B\"/><circle cx=\"38\" cy=\"24\" r=\"1.4\" fill=\"#1E293B\"/><path d=\"M28 30h8l-4 5z\" fill=\"#F59E0B\"/><ellipse cx=\"24\" cy=\"60\" rx=\"6\" ry=\"3\" fill=\"#F59E0B\"/><ellipse cx=\"40\" cy=\"60\" rx=\"6\" ry=\"3\" fill=\"#F59E0B\"/>","robot":"<path d=\"M32 6v8\" stroke=\"#475569\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"6\" r=\"3.5\" fill=\"#FA4F28\"/><rect x=\"12\" y=\"14\" width=\"40\" height=\"30\" rx=\"8\" fill=\"#CBD5E1\" stroke=\"#475569\" stroke-width=\"2.5\"/><circle cx=\"24\" cy=\"28\" r=\"5\" fill=\"#38BDF8\"/><circle cx=\"40\" cy=\"28\" r=\"5\" fill=\"#38BDF8\"/><rect x=\"24\" y=\"36\" width=\"16\" height=\"3\" rx=\"1.5\" fill=\"#475569\"/><rect x=\"18\" y=\"46\" width=\"28\" height=\"14\" rx=\"4\" fill=\"#94A3B8\"/>","pitsa":"<path d=\"M32 58L6 12c16-8 36-8 52 0z\" fill=\"#FBBF24\" stroke=\"#D97706\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M8 14c15-7 33-7 48 0\" stroke=\"#B45309\" stroke-width=\"5\" fill=\"none\"/><circle cx=\"24\" cy=\"24\" r=\"4.5\" fill=\"#DC2626\"/><circle cx=\"38\" cy=\"26\" r=\"4.5\" fill=\"#DC2626\"/><circle cx=\"31\" cy=\"38\" r=\"4\" fill=\"#DC2626\"/><circle cx=\"32\" cy=\"22\" r=\"1.8\" fill=\"#15803D\"/><circle cx=\"27\" cy=\"32\" r=\"1.8\" fill=\"#15803D\"/>","tort":"<rect x=\"10\" y=\"30\" width=\"44\" height=\"24\" rx=\"4\" fill=\"#F9A8D4\" stroke=\"#BE185D\" stroke-width=\"2.5\"/><path d=\"M10 38c6 4 10-4 15 0s10-4 15 0 10-4 14 0\" stroke=\"#FFF\" stroke-width=\"3\" fill=\"none\"/><rect x=\"22\" y=\"18\" width=\"4\" height=\"12\" fill=\"#60A5FA\"/><rect x=\"38\" y=\"18\" width=\"4\" height=\"12\" fill=\"#60A5FA\"/><path d=\"M24 10c2 3 2 5 0 7-2-2-2-4 0-7zM40 10c2 3 2 5 0 7-2-2-2-4 0-7z\" fill=\"#F59E0B\"/><rect x=\"6\" y=\"54\" width=\"52\" height=\"4\" rx=\"2\" fill=\"#CBD5E1\"/>","top":"<circle cx=\"32\" cy=\"32\" r=\"26\" fill=\"#FFF\" stroke=\"#111827\" stroke-width=\"2.5\"/><path d=\"M32 22l9.5 7-3.6 11.2H26.1L22.5 29z\" fill=\"#111827\"/><path d=\"M32 22v-8M41.5 29l7.6-2.5M37.9 40.2l4.7 6.5M26.1 40.2l-4.7 6.5M22.5 29l-7.6-2.5\" stroke=\"#111827\" stroke-width=\"2\"/><path d=\"M26 7.5l6 6.5 6-6.5a26 26 0 0 0-12 0zM49.1 26.5l8.3 3.6a26 26 0 0 0-3.7-11.4zM42.6 46.7l.4 9a26 26 0 0 0 9.7-7.2zM21.4 46.7l-10.1 1.8a26 26 0 0 0 9.7 7.2zM14.9 26.5L10.3 18.7a26 26 0 0 0-3.7 11.4z\" fill=\"#111827\"/>","chodir":"<path d=\"M6 54L32 10l26 44z\" fill=\"#FA4F28\" stroke=\"#9A3412\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M32 10v44M24 54l8-16 8 16z\" fill=\"#7C2D12\"/><path d=\"M2 56h60\" stroke=\"#15803D\" stroke-width=\"4\" stroke-linecap=\"round\"/>","tog":"<path d=\"M2 54l20-32 10 14 8-10 22 28z\" fill=\"#64748B\"/><path d=\"M22 22l6 9-4-2-4 3-3-3z M40 26l5 7-3-1-3 2-2-2z\" fill=\"#FFF\"/><circle cx=\"50\" cy=\"14\" r=\"6\" fill=\"#FBBF24\"/><path d=\"M2 54h60v6H2z\" fill=\"#22C55E\"/>","stadion":"<ellipse cx=\"32\" cy=\"40\" rx=\"30\" ry=\"14\" fill=\"#64748B\"/><ellipse cx=\"32\" cy=\"40\" rx=\"22\" ry=\"9\" fill=\"#22C55E\"/><path d=\"M32 31v18M10 40h44\" stroke=\"#FFF\" stroke-width=\"1.5\"/><circle cx=\"32\" cy=\"40\" r=\"3\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"1.5\"/><path d=\"M8 26l4-14M56 26l-4-14\" stroke=\"#475569\" stroke-width=\"2.5\"/><circle cx=\"12\" cy=\"10\" r=\"3\" fill=\"#FDE68A\"/><circle cx=\"52\" cy=\"10\" r=\"3\" fill=\"#FDE68A\"/>","raketa":"<path d=\"M32 4c9 7 13 17 13 28v14H19V32C19 21 23 11 32 4z\" fill=\"#ECEFF4\"/><path d=\"M32 4c4 3 7 7 9 12H23c2-5 5-9 9-12z\" fill=\"#FA4F28\"/><circle cx=\"32\" cy=\"27\" r=\"6\" fill=\"#38BDF8\" stroke=\"#1E3A5F\" stroke-width=\"2.5\"/><path d=\"M19 34l-8 10v6l8-4zM45 34l8 10v6l-8-4z\" fill=\"#FA4F28\"/><rect x=\"26\" y=\"46\" width=\"12\" height=\"4\" rx=\"1\" fill=\"#94A3B8\"/><path d=\"M27 50h10l-2 8c-1 3-5 3-6 0z\" fill=\"#FBBF24\"/><path d=\"M30 50h4l-1 6c0 1-2 1-2 0z\" fill=\"#FA4F28\"/>"};
+// @/IKONKALAR-T@
+// Картинка страницы: цветной фон и рисунок по центру (01.12.2026: эмодзи в курсе нет — рисунки из tools/ikonkalar).
+const pic = (bg, k, w = 160, h = 120, f = 0.62) => { const z = Math.round(Math.min(w, h) * f);
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">`
+    + `<rect width="${w}" height="${h}" fill="${bg}"/><svg x="${(w - z) / 2}" y="${(h - z) / 2}" width="${z}" height="${z}" viewBox="0 0 64 64">${TR_ICONS[k] || ''}</svg></svg>`); };
 const FILES = {
-  'sher.png': pic('#FDE68A', '🦁'), 'mushuk.png': pic('#FBCFE8', '🐱'), 'it.png': pic('#BFDBFE', '🐶'), 'pingvin.png': pic('#E0F2FE', '🐧'),
-  'robot.png': pic('#DDD6FE', '🤖'), 'pitsa.png': pic('#FED7AA', '🍕'), 'tort.png': pic('#FCE7F3', '🎂'), 'top.png': pic('#DCFCE7', '⚽'),
-  'logo.png': pic('#FFEDD5', '🏕️', 90, 90), 'tog.png': pic('#BAE6FD', '🏔️', 320, 180),
+  'sher.png': pic('#FDE68A', 'sher'), 'mushuk.png': pic('#FBCFE8', 'mushuk'), 'it.png': pic('#BFDBFE', 'it'), 'pingvin.png': pic('#E0F2FE', 'pingvin'),
+  'robot.png': pic('#DDD6FE', 'robot'), 'pitsa.png': pic('#FED7AA', 'pitsa'), 'tort.png': pic('#FCE7F3', 'tort'), 'top.png': pic('#DCFCE7', 'top'),
+  'logo.png': pic('#FFEDD5', 'chodir', 90, 90), 'tog.png': pic('#BAE6FD', 'tog', 320, 180),
+  'banner.png': pic('#C7D2FE', 'stadion', 800, 300),
+  // Рисунки-фоны для вопросов CSS (01.12.2026, вместо эмодзи): ракета и мяч на прозрачном фоне.
+  'raketa.png': pic('none', 'raketa', 64, 64, 1), 'koptok.png': pic('none', 'top', 64, 64, 1),   // Bootstrap (21.11.2026): широкое фото шире страницы — для img-fluid
 };
 const withFiles = (s) => s.replace(/(src\s*=\s*")([^"]+)(")/g, (m, a, n, b) => (FILES[n] ? a + FILES[n] + b : m))
   .replace(/url\(\s*(["']?)([^"')]+)\1\s*\)/g, (m, q, n) => (FILES[n] ? 'url("' + FILES[n] + '")' : m));   // фон из CSS: url(tog.png)
@@ -476,7 +506,14 @@ const withFiles = (s) => s.replace(/(src\s*=\s*")([^"]+)(")/g, (m, a, n, b) => (
 const TAP_CSS = '[data-t]{outline:2px dashed rgba(250,79,40,.45);outline-offset:3px;cursor:pointer;transition:outline-color .15s,background-color .15s}'
   + '[data-hv]{outline:2.5px solid #FA4F28;background-color:rgba(250,79,40,.08)}[data-st=pick]{outline:3px solid #FA4F28;background-color:rgba(250,79,40,.12)}'
   + '[data-st=ok]{outline:3px solid #09B163;background-color:rgba(9,177,99,.12)}[data-st=bad]{outline:3px solid #D93A3A;background-color:rgba(217,58,58,.10)}[data-st=off]{outline-color:rgba(150,150,170,.35)}';
-function pageDoc(html, tap) {
+// Bootstrap (21.11.2026): CSS Bootstrap 6.0.0-alpha.1 кладёт сборщик только в тренажёр модуля bootstrap (в остальных строка пустая).
+// Страница с bs — светлая тема, свой отступ после сброса Bootstrap; картинки сами не сжимаются (это делает img-fluid).
+const BS_CSS = /*@BS_CSS@*/'';
+function pageDoc(html, tap, bs) {
+  if (bs && BS_CSS) {
+    const h0 = withFiles(html);
+    return '<!doctype html><html data-bs-theme="light" style="color-scheme:light"><head><meta charset="utf-8"><style>' + BS_CSS + '</style><style>body{padding:12px}' + (tap ? TAP_CSS : '') + '</style></head><body>' + h0 + '</body></html>';
+  }
   const base = '<style>html{font-family:Arial,Helvetica,sans-serif;color:#111}body{margin:12px}img{max-width:100%}' + (tap ? TAP_CSS : '') + '</style>';
   const h = withFiles(html);
   if (/<html[\s>]/i.test(h)) return /<head[\s>]/i.test(h) ? h.replace(/<head([^>]*)>/i, '<head$1>' + base) : h.replace(/<html([^>]*)>/i, '<html$1>' + base);
@@ -716,7 +753,7 @@ function decodeVis(raw, lang) {
   const raw0 = v.code != null ? tx(v.code, lang).replace(/^\n+|\s+$/g, '') : null;
   const page = v.page === true ? raw0 : v.page != null ? tx(v.page, lang) : null;
   const code = raw0 == null ? null : raw0.replace(/\s+data-t="[^"]*"/g, '');   // метки целей «нажми на странице» ученику не видны
-  return code == null && page == null ? null : { code, page, mark: v.mark || [] };
+  return code == null && page == null ? null : { code, page, mark: v.mark || [], bs: !!v.bs, vw: Number(v.vw) || 0 };
 }
 
 // Картинка вопроса подстраивается под оставшееся место: код — размером шрифта (не мельче 10 px, иначе видна часть),
@@ -740,7 +777,8 @@ function Visual({ vis, T, onCut, lines: lineTap, tap }) {
   const ai = vis.aiLeft || null;   // «ИИ»: слева — сообщение клиента и поле промпта вместо кода
   const hasCode = vis.code != null || !!ai;
   const hasPage = vis.page != null;
-  const row = hasCode && hasPage && size.w >= 600;
+  // Bootstrap (21.11.2026): широкая страница (vw ≥ 700, сетка md:) рядом с кодом на планшете была бы мельче 0.45 — там код над ней
+  const row = hasCode && hasPage && size.w >= (vis.bs && vis.vw >= 700 ? 900 : 600);
   const vw = !hasPage ? 0 : vis.vw || (size.w < 520 ? 360 : row ? 420 : 520);   // vis.vw — своя ширина страницы (@media, урок 16 CSS)
   const onLoad = () => {
     const d = frame.current && frame.current.contentDocument;
@@ -867,7 +905,7 @@ function Visual({ vis, T, onCut, lines: lineTap, tap }) {
           <div className={'ht-br-page' + (tap && !tap.answered ? ' is-tap' : '')} style={{ height: F.pageCut != null ? Math.min(pageH - pageOff, F.pageCut) : pageH }}
             {...(tap && !tap.answered ? { onClick: (e) => { const t = tapTarget(e); if (t && !tap.disabled) tap.onTap(t.getAttribute('data-t')); },
               onMouseMove: (e) => hover(tapTarget(e)), onMouseLeave: () => hover(null) } : {})}>
-            <iframe ref={frame} title="page" sandbox="allow-same-origin" srcDoc={pageDoc(vis.page, !!tap)} onLoad={onLoad} tabIndex={-1}
+            <iframe ref={frame} title="page" sandbox="allow-same-origin" srcDoc={pageDoc(vis.page, !!tap, vis.bs)} onLoad={onLoad} tabIndex={-1}
               style={{ width: vw, height: dh, transform: (pageOff ? `translateY(${-pageOff}px) ` : '') + `scale(${F.pageScale})` }} />
           </div>
         </div>

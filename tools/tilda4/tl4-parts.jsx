@@ -196,7 +196,7 @@ function TPage4({ blocks, sel, onSel, onTool, onContent, contentLed, onSettings,
               <div className="tl2-tb" onClick={(e) => e.stopPropagation()}>
                 <span className="tl2-tbl">
                   <span className="tl-chip tl2-id">{b.id} ▾</span>
-                  <button type="button" data-t="settings" className={'tl-chip tl2-set tl3-cbtn tl4-sbtn' + (setLed ? ' is-led' : '')} disabled={!onSettings} onClick={onSettings || undefined}>⚙<span className="tl2-w"> {pick(TL.settings)}</span></button>
+                  <button type="button" data-t="settings" className={'tl-chip tl2-set tl3-cbtn tl4-sbtn' + (setLed ? ' is-led' : '')} disabled={!onSettings} onClick={onSettings || undefined}><TlI k="gear" /><span className="tl2-w"> {pick(TL.settings)}</span></button>
                   <button type="button" data-t="content" className={'tl-chip is-content tl3-cbtn' + (contentLed ? ' is-led' : '')} disabled={!onContent} onClick={onContent || undefined}>✎<span className="tl2-w"> {pick(TL.content)}</span></button>
                 </span>
                 {lite ? null : <span className="tl2-tbr">

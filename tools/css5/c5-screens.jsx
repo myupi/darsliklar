@@ -118,7 +118,7 @@ function useFitPage(dep) {
     const fit = () => {
       let k = 1;
       el.style.fontSize = '';
-      while (page.scrollHeight > page.clientHeight + 1 && k > 0.56) { k -= 0.06; el.style.fontSize = k.toFixed(2) + 'em'; }
+      while (page.scrollHeight > page.clientHeight + 1 && k > 0.86) { k -= 0.06; el.style.fontSize = k.toFixed(2) + 'em'; }
     };
     fit();
     if (typeof ResizeObserver === 'undefined') return undefined;

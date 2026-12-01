@@ -69,7 +69,7 @@ PR.tasks.splice(0, PR.tasks.length,
   (pk) => cpTask(2, {
     kind: 'write-rule', code0: '', answer: '.popcorn {\n  transition: transform 1s linear;\n}',
     page: p14Popcorn, given: ['.popcorn:hover { transform: rotate(-20deg); }'],
-    htmlAid: () => ['<div class="popcorn">🍿</div>'],
+    htmlAid: () => ['<div class="popcorn"><img src="popkorn.svg" alt=""></div>'],
     goal: (D) => {
       if (p14InHover(D, '.popcorn')) return C.t2.hover;
       if (!p14Dur(D, '.popcorn')) return C.t2.no;

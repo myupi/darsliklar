@@ -323,13 +323,13 @@ The exact values, colors, image and text content do not matter; the image does n
 НАЗВАНИЕ (EN): Practice. Borders on each side and broken cards
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 Krossovka do'koni uchun mahsulot kartasini yasang.
-- <div class="karta"> ichida rasm, <h2>, <p> va narx
+- <div class="karta"> ichida krossovka.svg rasmi, <h2>, <p> va narx
 - Kartaga `width`, `padding` va `border-radius`
 - Kartaga `box-shadow` va bitta tomonda chiziq: `border-top`
 - Narx belgisiga `border-radius`, `padding` va `background-color`
-(RU: Сделай карточку товара для магазина кроссовок: в <div class="card"> — картинка, <h2>, <p> и цена; карточке — `width`, `padding` и `border-radius`;
+(RU: Сделай карточку товара для магазина кроссовок: в <div class="card"> — картинка krossovka.svg, <h2>, <p> и цена; карточке — `width`, `padding` и `border-radius`;
 карточке — `box-shadow` и полоса с одной стороны: `border-top`; метке цены — `border-radius`, `padding` и `background-color`.)
-(EN: Make a product card for a sneaker shop: inside <div class="card"> — a picture, <h2>, <p> and a price; the card — `width`, `padding` and `border-radius`; the card — `box-shadow` and a stripe on one side: `border-top`; the price tag — `border-radius`, `padding` and `background-color`.)
+(EN: Make a product card for a sneaker shop: inside <div class="card"> — the picture krossovka.svg, <h2>, <p> and a price; the card — `width`, `padding` and `border-radius`; the card — `box-shadow` and a stripe on one side: `border-top`; the price tag — `border-radius`, `padding` and `background-color`.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
 Use a <div> with a class, with <h2> and <p> inside it.
 On that element use width, padding and border-radius.
@@ -490,15 +490,15 @@ Exact values, colors and text content do not matter.
 НАЗВАНИЕ (RU): Практика. fixed, отступы и поломки
 НАЗВАНИЕ (EN): Practice. fixed, offsets and bugs
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Internet do'kon uchun mahsulot kartasi va savatni yasang.
+Internet do'kon uchun mahsulot kartasi va savatni yasang. Rasmlar: quloqchin.svg, yurak.svg, savat.svg.
 - Mahsulot rasmi blokiga `position: relative`
 - «−50%» belgisi rasm burchagida: `position: absolute`, `top` va `left`
-- Sevimlilar ❤ tugmasi: `position: absolute`, `top` va `right`
+- Sevimlilar rasmi yurak.svg: `position: absolute`, `top` va `right`
 - Savatdagi son «3»: savatga `relative`, songa `absolute`
 - «Yordam» chati: `position: fixed`, `bottom` va `right`
-(RU: Сделай карточку товара и корзину интернет-магазина: блоку картинки товара — `position: relative`; метка «−50%» в углу картинки — `position: absolute`, `top` и `left`;
-кнопка «Избранное» ❤ — `position: absolute`, `top` и `right`; число «3» в корзине — корзине `relative`, числу `absolute`; чат «Помощь» — `position: fixed`, `bottom` и `right`.)
-(EN: Make a product card and a cart for an online shop: the product picture block — `position: relative`; the "−50%" tag in the corner of the picture — `position: absolute`, `top` and `left`; the ❤ "Favourite" button — `position: absolute`, `top` and `right`; the number "3" on the cart — the cart `relative`, the number `absolute`; the "Help" chat — `position: fixed`, `bottom` and `right`.)
+(RU: Сделай карточку товара и корзину интернет-магазина (картинки quloqchin.svg, yurak.svg, savat.svg): блоку картинки товара — `position: relative`; метка «−50%» в углу картинки — `position: absolute`, `top` и `left`;
+картинка «Избранное» yurak.svg — `position: absolute`, `top` и `right`; число «3» в корзине — корзине `relative`, числу `absolute`; чат «Помощь» — `position: fixed`, `bottom` и `right`.)
+(EN: Make a shop product card and cart (pictures quloqchin.svg, yurak.svg, savat.svg): the product picture block — `position: relative`; the "−50%" tag in the picture corner — `position: absolute`, `top` and `left`; the "Favourite" picture yurak.svg — `position: absolute`, `top` and `right`; the "3" on the cart — the cart `relative`, the number `absolute`; the "Help" chat — `position: fixed`, `bottom` and `right`.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
 Use position: relative on an element (the image block).
 Inside it, use position: absolute with top and left on one element and with top and right on another.
@@ -512,20 +512,20 @@ Exact values, colors and text content do not matter.
 НАЗВАНИЕ (RU): Практика. :hover и transform
 НАЗВАНИЕ (EN): Practice. :hover and transform
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Chat uchun emoji reaksiyalarni jonlantiring.
-- Har bir emoji <span> ga `display: inline-block` va katta `font-size`
-- 👍 `:hover` da kattalashsin: `transform: scale()`
-- 😂 `:hover` da aylansin: `transform: rotate()`
-- 🚀 `:hover` da yuqoriga ko'tarilsin: `transform: translate()`
-(RU: Оживи эмодзи-реакции для чата: каждому эмодзи <span> — `display: inline-block` и большой `font-size`; 👍 при `:hover` увеличивается — `transform: scale()`;
-😂 при `:hover` поворачивается — `transform: rotate()`; 🚀 при `:hover` поднимается — `transform: translate()`.)
-(EN: Bring emoji reactions to life for a chat: each emoji <span> gets `display: inline-block` and a big `font-size`; 👍 grows on `:hover` — `transform: scale()`; 😂 turns on `:hover` — `transform: rotate()`; 🚀 rises on `:hover` — `transform: translate()`.)
+Chat uchun reaksiya rasmlarini jonlantiring: layk.svg, kulgi.svg, raketa.svg.
+- Har bir rasm <img> ga `width`
+- Layk `:hover` da kattalashsin: `transform: scale()`
+- Kulgi `:hover` da aylansin: `transform: rotate()`
+- Raketa `:hover` da yuqoriga ko'tarilsin: `transform: translate()`
+(RU: Оживи картинки-реакции для чата (layk.svg, kulgi.svg, raketa.svg): каждой картинке <img> — `width`; лайк при `:hover` увеличивается — `transform: scale()`;
+смех при `:hover` поворачивается — `transform: rotate()`; ракета при `:hover` поднимается — `transform: translate()`.)
+(EN: Bring the chat reaction pictures to life (layk.svg, kulgi.svg, raketa.svg): each <img> picture gets a `width`; the like grows on `:hover` — `transform: scale()`; the laugh turns on `:hover` — `transform: rotate()`; the rocket rises on `:hover` — `transform: translate()`.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
-Use display: inline-block on the emoji elements.
+Use <img> tags with a width.
 Use :hover with transform: scale().
 Use :hover with transform: rotate().
 Use :hover with transform: translate().
-The exact values, emoji and text content do not matter.
+The exact values, file names and text content do not matter; the images do not have to load.
 
 ======================================================================
 
@@ -536,19 +536,19 @@ The exact values, emoji and text content do not matter.
 Musiqa sayti albomlarini sichqoncha bilan jonlantiring.
 - Kartalar va tugmalarga `cursor: pointer`
 - Albom kartasi `:hover` da yuqoriga ko'tarilsin: `translate()`
-- ▶ tugmasi `:hover` da kattalashsin: `scale()`
-- ❤ `:hover` da kattalashib qizarsin: `scale()` va `color`
-- 🔄 ga `display: inline-block`, `:hover` da aylansin: `rotate()`
+- «Tinglash» tugmasi `:hover` da kattalashsin: `scale()`
+- «Yoqdi» <span>: `display: inline-block`, `:hover` da `scale()` va `color`
+- yangilash.svg rasmi `:hover` da aylansin: `rotate()`
 (RU: Оживи альбомы музыкального сайта под мышкой: карточкам и кнопкам — `cursor: pointer`; карточка альбома при `:hover` поднимается — `translate()`;
-кнопка ▶ при `:hover` увеличивается — `scale()`; ❤ при `:hover` увеличивается и краснеет — `scale()` и `color`; 🔄 — `display: inline-block`, при `:hover` поворачивается — `rotate()`.)
-(EN: Bring the albums of a music site to life under the mouse: cards and buttons — `cursor: pointer`; an album card rises on `:hover` — `translate()`; the ▶ button grows on `:hover` — `scale()`; ❤ grows and turns red on `:hover` — `scale()` and `color`; 🔄 — `display: inline-block`, turns on `:hover` — `rotate()`.)
+кнопка «Слушать» при `:hover` увеличивается — `scale()`; надписи «Нравится» в <span> — `display: inline-block`, при `:hover` — `scale()` и `color`; картинка yangilash.svg при `:hover` поворачивается — `rotate()`.)
+(EN: Bring the albums of a music site to life under the mouse: cards and buttons — `cursor: pointer`; an album card rises on `:hover` — `translate()`; the "Play" button grows on `:hover` — `scale()`; the "Like" <span> gets `display: inline-block`, and on `:hover` — `scale()` and `color`; the picture yangilash.svg turns on `:hover` — `rotate()`.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
 Use cursor: pointer.
 Use :hover with transform: translate() on a card.
 Use :hover with transform: scale() on a button.
-Use :hover with transform: scale() and color on another element.
-Use display: inline-block and :hover with transform: rotate() on another element.
-Values, class names and text content do not matter.
+Use display: inline-block and :hover with transform: scale() and color on a <span>.
+Use :hover with transform: rotate() on an <img>.
+Values, class names and text content do not matter; the image does not have to load.
 
 ======================================================================
 
@@ -600,19 +600,18 @@ Values, class names and text content do not matter.
 НАЗВАНИЕ (RU): Практика. @keyframes: кадры и повторы
 НАЗВАНИЕ (EN): Practice. @keyframes: frames and repeats
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Yangi xabar kelganda qo'ng'iroq 🔔 silkinsin.
+Yangi xabar kelganda qo'ng'iroq rasmi (qongiroq.svg) silkinsin.
 - Nomli `@keyframes` yozing, masalan `silkinish`
 - Kadrlar foizda: `0%`, `50%`, `100%` da `transform: rotate()`
-- 🔔 ga `display: inline-block` va `animation`: nom, vaqt va son, masalan 3
-(RU: Пусть колокольчик 🔔 качается, когда приходит новое сообщение: напиши `@keyframes` с именем, например `shake`; кадры в процентах: `0%`, `50%`, `100%` — `transform: rotate()`;
-колокольчику — `display: inline-block` и `animation`: имя, время и число повторов, например 3.)
-(EN: Make the bell 🔔 shake when a new message arrives: write a named `@keyframes`, for example `shake`; frames in percent: `0%`, `50%`, `100%` with `transform: rotate()`; the bell gets `display: inline-block` and an `animation`: the name, a time and a number of repeats, for example 3.)
+- Qo'ng'iroq rasmiga `width` va `animation`: nom, vaqt va son, masalan 3
+(RU: Пусть картинка колокольчика (qongiroq.svg) качается, когда приходит новое сообщение: напиши `@keyframes` с именем, например `shake`; кадры в процентах: `0%`, `50%`, `100%` — `transform: rotate()`;
+картинке колокольчика — `width` и `animation`: имя, время и число повторов, например 3.)
+(EN: Make the bell picture (qongiroq.svg) shake when a new message arrives: write a named `@keyframes`, for example `shake`; frames in percent: `0%`, `50%`, `100%` with `transform: rotate()`; the bell picture gets a `width` and an `animation`: the name, a time and a number of repeats, for example 3.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
 Use @keyframes with a name and percentage frames (0%, 50%, 100%).
 Use transform: rotate() inside the frames.
-Use animation on the bell with the keyframes name, a time and a number of repeats.
-Use display: inline-block on the bell.
-The name, values and text content do not matter.
+Use an <img> with a width and an animation with the keyframes name, a time and a number of repeats.
+The name, values, file name and text content do not matter; the image does not have to load.
 
 ======================================================================
 

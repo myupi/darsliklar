@@ -90,7 +90,7 @@ function TPage5({ blocks, th, sel, onSel, onSettings, setLed, lite, rainbow }) {
               <div className="tl2-tb" onClick={(e) => e.stopPropagation()}>
                 <span className="tl2-tbl">
                   <span className="tl-chip tl2-id">{b.id} ▾</span>
-                  <button type="button" data-t="settings" className={'tl-chip tl2-set tl3-cbtn tl4-sbtn' + (setLed ? ' is-led' : '')} disabled={!onSettings} onClick={onSettings || undefined}>⚙<span className="tl2-w"> {pick(TL.settings)}</span></button>
+                  <button type="button" data-t="settings" className={'tl-chip tl2-set tl3-cbtn tl4-sbtn' + (setLed ? ' is-led' : '')} disabled={!onSettings} onClick={onSettings || undefined}><TlI k="gear" /><span className="tl2-w"> {pick(TL.settings)}</span></button>
                   <span className="tl-chip is-content">✎<span className="tl2-w"> {pick(TL.content)}</span></span>
                 </span>
                 {lite ? null : <span className="tl2-tbr">{TOOLS.map((t) => <span key={t} className="tl2-tool"><TIco k={t} /></span>)}</span>}
@@ -111,7 +111,7 @@ function TProj5({ onSet, setLed }) {
       <div className="tl5-proj-band">
         <b>RoboKlub</b>
         <span className="tl5-proj-btns">
-          <button type="button" data-t="siteset" className={'tl5-pj-set' + (setLed ? ' is-led' : '')} disabled={!onSet} onClick={onSet || undefined}>⚙ {pick(TL5.siteSet)}</button>
+          <button type="button" data-t="siteset" className={'tl5-pj-set' + (setLed ? ' is-led' : '')} disabled={!onSet} onClick={onSet || undefined}><TlI k="gear" /> {pick(TL5.siteSet)}</button>
           <span className="tl5-pj-new">+ {pick(TL5.newPage)}</span>
         </span>
       </div>
@@ -285,7 +285,7 @@ function TFix5({ fixed, onTap, flash }) {
   const tap = (k) => (onTap ? () => onTap(k) : undefined);
   return (
     <div className="tl5-fix" translate="no">
-      <div className="tl5-fix-top" style={{ background: '#1E3A8A' }}><b style={fontCss('montserrat')}>GOL</b><span>⚽</span></div>
+      <div className="tl5-fix-top" style={{ background: '#1E3A8A' }}><b style={fontCss('montserrat')}>GOL</b><span><TlI k="ball" /></span></div>
       <button type="button" data-v="fx-font" className={'tl5-fx tl5-fix-h' + (fixed.font ? ' is-fixed' : '') + (flash === 'font' ? ' is-flash' : '')} onClick={tap('font')}
         style={fixed.font ? fontCss('montserrat') : { fontFamily: '"Snell Roundhand", "Brush Script MT", "Segoe Script", cursive', fontWeight: 400, fontStyle: 'italic' }}>
         {pick(C.s11.site.title)}

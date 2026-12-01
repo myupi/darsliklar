@@ -153,10 +153,10 @@ export default [
     sort: false,
     vis: {
       css: '.ikki {\n  position: relative;\n  ___\n}',
-      html: '<div class="start">\n  <div class="r">🚀</div>\n  <div class="r ikki">🚀</div>\n  <div class="r">🚀</div>\n</div>',
+      html: '<div class="start">\n  <div class="r"></div>\n  <div class="r ikki"></div>\n  <div class="r"></div>\n</div>',
       base: '.start{display:flex;gap:12px;padding:28px 8px 0;background:#EEF2FF;border-bottom:5px solid #6366F1}'
-        + '.r{width:60px;height:60px;line-height:60px;text-align:center;font-size:30px;background:#C7D2FE;border-radius:10px 10px 0 0}'
-        + '.ikki{background:#FDBA74}',
+        + '.r{width:60px;height:60px;background:#C7D2FE url(raketa.png) center / 70% no-repeat;border-radius:10px 10px 0 0}'
+        + '.ikki{background-color:#FDBA74}',
       goal: '.ikki { position: relative; bottom: 20px; }',
     },
     uz: {
@@ -486,10 +486,10 @@ export default [
     answer: 'br',
     vis: {
       css: '.maydon { position: relative; }\n.burchak {\n  position: absolute;\n  bottom: 10px;\n  right: 10px;\n}',
-      html: '<div class="maydon">\n  <div class="t t1" data-t="tl">⚽</div>\n  <div class="t t2" data-t="tr">⚽</div>\n'
-        + '  <div class="t t3" data-t="bl">⚽</div>\n  <div class="t burchak" data-t="br">⚽</div>\n</div>',
+      html: '<div class="maydon">\n  <div class="t t1" data-t="tl"></div>\n  <div class="t t2" data-t="tr"></div>\n'
+        + '  <div class="t t3" data-t="bl"></div>\n  <div class="t burchak" data-t="br"></div>\n</div>',
       base: '.maydon{height:150px;background:#BBF7D0;border:3px solid #fff;outline:3px solid #16A34A;border-radius:8px}'
-        + '.t{position:absolute;width:38px;height:38px;line-height:38px;text-align:center;font-size:26px}'
+        + '.t{position:absolute;width:36px;height:36px;background:url(koptok.png) center / contain no-repeat}'
         + '.t1{top:10px;left:10px}.t2{top:10px;right:10px}.t3{bottom:10px;left:10px}',
     },
     uz: {

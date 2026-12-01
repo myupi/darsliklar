@@ -22,21 +22,21 @@ const META = {
 const P13 = {
   player: L3("Pleyer", 'Плеер', 'Player'),
   now: L3("Hozir: «Bahor qo'shig'i»", 'Сейчас играет: «Весенняя песня»', 'Now playing: “Spring Song”'),
-  listen: L3("▶ Tinglash", '▶ Слушать', '▶ Listen'),
+  listen: L3("Tinglash", 'Слушать', 'Listen'),
   albums: L3("Albomlar", 'Альбомы', 'Albums'),
   fav: L3("Yoqtirganlar", 'Любимое', 'Favourites'),
   favP: L3("Qo'shiq yoqdimi? Yurakni bosing!", 'Понравилась песня? Жми сердечко!', 'Like the song? Tap the heart!'),
-  like: L3("❤ Yoqdi", '❤ Нравится', '❤ Like'),
+  like: L3("Yoqdi", 'Нравится', 'Like'),
   next: L3("Navbatda", 'Очередь', 'Up next'),
   nextP: L3("Keyingisi: «Yozgi kuy»", 'Следующая: «Летняя мелодия»', 'Next: “Summer Tune”'),
-  nextBtn: L3("Keyingi ▶", 'Дальше ▶', 'Next ▶'),
+  nextBtn: L3("Keyingi", 'Дальше', 'Next'),
   mine: L3("Mening pleyerim", 'Мой плеер', 'My player'),
   mineP: L3("Sevimli qo'shiqlarim shu yerda!", 'Здесь мои любимые песни!', 'My favourite songs live here!'),
-  start: L3("▶ Boshlash", '▶ Старт', '▶ Start')
+  start: L3("Boshlash", 'Старт', 'Start')
 };
 const p13Btn = (h1, p, btn, cls) => (pk) => '<h1>' + pk(h1) + '</h1><p>' + pk(p) + '</p><button class="' + (cls || 'tugma') + '">' + pk(btn) + '</button>';
 const p13Player = p13Btn(P13.player, P13.now, P13.listen);
-const p13Albums = (pk) => '<h1>' + pk(P13.albums) + '</h1><div class="albom">🎸</div><div class="albom">🎹</div><div class="albom">🥁</div>';
+const p13Albums = (pk) => '<h1>' + pk(P13.albums) + '</h1><div class="albom"><img src="gitara.svg" alt=""></div><div class="albom"><img src="pianino.svg" alt=""></div><div class="albom"><img src="baraban.svg" alt=""></div>';
 const p13Fav = p13Btn(P13.fav, P13.favP, P13.like, 'yurak');
 const p13Next = p13Btn(P13.next, P13.nextP, P13.nextBtn);
 const p13Mine = p13Btn(P13.mine, P13.mineP, P13.start);

@@ -552,6 +552,8 @@ const FILES = {
   // Небо с горами и солнцем — плитка 160×80: повтор (repeat) сразу виден рядом одинаковых гор.
   'osmon.jpg': svgUri("<svg xmlns='http://www.w3.org/2000/svg' width='160' height='80' viewBox='0 0 160 80'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#4FA9E8'/><stop offset='1' stop-color='#BFE3FA'/></linearGradient></defs><rect width='160' height='80' fill='url(#g)'/><circle cx='128' cy='20' r='9' fill='#FFD54A'/><path d='M0 80 L38 34 L62 58 L92 22 L136 80 Z' fill='#2F7D5B'/><path d='M92 22 L82 34 L88 33 L92 38 L97 33 L102 34 Z' fill='#fff'/><path d='M0 80 L24 60 L48 80 Z' fill='#3E9B6A'/></svg>"),
   // Фото лагеря: палатки у озера, 600×160 — шире окна телефона, пока у img нет width.
+  // Солнце в заголовке — рисунок вместо эмодзи (01.12.2026: эмодзи в курсе нет).
+  'quyosh.svg': svgUri("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><g stroke=\"#F59E0B\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6\"/></g><circle cx=\"32\" cy=\"32\" r=\"13\" fill=\"#FBBF24\" stroke=\"#F59E0B\" stroke-width=\"2.5\"/></svg>"),
   'lager.jpg': svgUri("<svg xmlns='http://www.w3.org/2000/svg' width='600' height='160' viewBox='0 30 600 160' preserveAspectRatio='xMidYMid slice'><rect width='600' height='220' fill='#BFE3FA'/><circle cx='520' cy='48' r='26' fill='#FFD54A'/><path d='M0 150 L120 70 L220 130 L330 50 L470 140 L600 90 L600 220 L0 220 Z' fill='#5BAF7A'/><rect y='160' width='600' height='60' fill='#4FA9E8'/><path d='M60 160 L110 96 L160 160 Z' fill='#FA4F28'/><path d='M110 96 L100 160 L120 160 Z' fill='#C93A1A'/><path d='M200 162 L240 112 L280 162 Z' fill='#FFB020'/><path d='M240 112 L232 162 L248 162 Z' fill='#D98E00'/><path d='M380 162 L425 104 L470 162 Z' fill='#1E9E72'/><path d='M425 104 L416 162 L434 162 Z' fill='#147A57'/><path d='M500 175 h50 l-10 12 h-30 z' fill='#8B5A2B'/></svg>")
 };
 // url("имя") → настоящий файл урока; имени нет среди файлов — картинки нет (как «файл не найден»).
@@ -642,7 +644,7 @@ function useFill(id, c, issueOf, pose) {
 // Основа сайта лагеря (урок 17): то, что не относится ни к одной станции, — отступы, размеры, белые карточки.
 // Цвет кнопки — отдельной строкой (TUGMA_BG): в «большой проверке» её нет, там цвет кнопки задаёт сама поломка.
 const TUGMA_BG = '.tugma { background-color: #FA4F28; }';
-const BASE_LAGER = ['.shapka { padding: 14px 12px; }', 'h1 { margin: 0; font-size: 24px; }', '.quyosh { display: inline-block; }', '.nav { padding: 6px 0; }', '.menu { padding: 4px 8px; }',
+const BASE_LAGER = ['.shapka { padding: 14px 12px; }', 'h1 { margin: 0; font-size: 24px; }', '.quyosh { width: 1em; height: 1em; vertical-align: -0.12em; }', '.nav { padding: 6px 0; }', '.menu { padding: 4px 8px; }',
   '.rasm { align-self: flex-start; }', '.karta { background-color: white; width: 28%; box-sizing: border-box; }', '.yangi { background-color: gold; padding: 2px 6px; font-size: 12px; }',
   '.tugma { color: white; padding: 10px 18px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }'];
 const BASES = { site: BASE_LAGER.concat([TUGMA_BG]), boss: BASE_LAGER, none: [] };

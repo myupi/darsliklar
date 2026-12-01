@@ -480,3 +480,12 @@
 @media (max-width: 759px) and (max-height: 699px) {
   .r28 .cp-side:has(.cp-list) .cp-html-code { max-height: 2.65em; }
 }
+/* Высокий телефон (от 800 px: 390 × 844, 393 × 852, 414 × 896) — своя страница с кодом страницы (has-html) не помещалась:
+   08p2 т4 — на 80 px, 02p1 т4 — на 6 px (аудит CSS, 30.11.2026). Код страницы — до шести строк с прокруткой,
+   у большого редактора — меньшая высота, окно браузера ниже. */
+@media (max-width: 759px) and (min-height: 800px) {
+  .r28 .cp-work.has-html .cp-html-code { max-height: 8.6em; overflow: auto !important; }
+  .r28 .cp-work.is-big.has-html .cp-ed.is-big { max-height: 30dvh; }
+  .r28 .cp-work.is-big.has-html .cp-ed.is-big .cp-edit { min-height: 4.35em; }
+  .r28 .cp-work.is-big.has-html .cp-br { aspect-ratio: 16 / 6.2 !important; }
+}

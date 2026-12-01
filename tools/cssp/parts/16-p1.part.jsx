@@ -68,7 +68,11 @@ PR.tasks.splice(0, PR.tasks.length,
     answer: '@media (max-width: 600px) {\n  .qator {\n    flex-direction: column;\n  }\n}',
     page: p16Team,
     goal: (D) => {
-      if (p16Stacked(D)) return D.rules.some((r) => r.sel && !r.media && /qator|karta/.test(r.sel)) ? C.t2.everywhere : null;
+      if (p16Stacked(D)) {
+        if (D.rules.some((r) => r.sel && !r.media && /qator|karta/.test(r.sel))) return C.t2.everywhere;
+        // Аудит 30.11.2026: столбик должен дать направление flex (flex-direction column), а не другой display у ряда.
+        return /flex/.test(D.cs('.qator', 'display')) && D.cs('.qator', 'flex-direction') === 'column' ? null : C.t2.notDir;
+      }
       return p16Why(D) || C.t2.no;
     },
     sample: ['@media (max-width: 600px) {', '  .menyu {', '    flex-direction: column;', '  }', '}'],
@@ -196,6 +200,9 @@ Object.assign(C, {
     no: L3("Kartalar yonma-yon qolgan. Ularni ustma-ust qiladigan narsa flex-direction xususiyatining column qiymati.",
       'Карточки всё ещё рядом. Друг под другом их ставит flex-direction со значением column.',
       'The cards are still side by side. flex-direction with the value column stacks them.'),
+    notDir: L3("Kartalar ustma-ust tushdi-yu, lekin boshqa yo'l bilan. Bu yerda ustunni flex yo'nalishi beradi: qatorga flex-direction xususiyatini column qiymati bilan yozing, display esa flex bo'lib qolsin.",
+      'Карточки встали друг под другом, но другим способом. Здесь столбик даёт направление flex: дай ряду flex-direction со значением column, а display пусть остаётся flex.',
+      'The cards stacked, but in another way. Here the column comes from the flex direction: give the row flex-direction with the value column, and keep display flex.'),
     everywhere: L3("Kartalar kompyuterda ham ustma-ust bo'lib qoldi. Qoidani media ichida qoldiring, shunda u faqat telefonda ishlaydi.",
       'Карточки встали столбиком и на компьютере. Оставь правило внутри media, тогда оно сработает только на телефоне.',
       'The cards stacked on a computer too. Keep the rule inside media, and it will work only on a phone.'),

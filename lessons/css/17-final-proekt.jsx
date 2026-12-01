@@ -7130,7 +7130,7 @@ const C = {
     },
     hints: [
       L3("Flex darsida narsalarni qatorga tizgan so'z esingizdami?", 'Вспомни слово из урока про flex, которое ставит в ряд.', 'Remember the word from the flex lesson that makes a row.'),
-      L3("U so'z flex edi.", 'Это слово flex.', 'The word is flex.'),
+      L3("Qiymat «qator» klassining display qatoriga yoziladi. U ota qutini egiluvchan qiladi, kartalar esa uning ichida qatorga tiziladi.", 'Значение пишется в строку display у класса «qator». Оно делает родителя гибким, и карточки внутри встают в ряд.', 'The value goes into the display line of the «qator» class. It makes the parent flexible, and the cards inside line up in a row.'),
       L3("flex deb yozing va natijani tekshirib ko'ring.", 'Впиши flex и нажми «Проверить».', 'Type flex and tap Check.')
     ],
     ok: L3("Barakalla! Kartalar yana bir qatorga tizildi.", 'Молодец! Карточки стоят в ряд.', 'Well done! The cards are in a row.'),
@@ -7147,7 +7147,7 @@ const C = {
     },
     hints: [
       L3("Bo'sh joy qayerda qolishi kerak: chetlardami yoki kartalarning orasidami?", 'Где должно быть пустое место: по краям или между карточками?', 'Where should the empty space go: at the edges or between the cards?'),
-      L3("Bo'sh joy faqat kartalarning orasida qoladi. between so'zi inglizchada «orasida» degani.", 'Пустое место только между карточками. between — то есть «между».', 'The space goes only between the cards. between means between.'),
+      L3("Chetdagi ikki karta qutining ikki chetiga tegib tursin, qolgan bo'sh joy esa kartalarning o'rtasiga teng bo'linsin. Variantlarning nomini o'qing: bittasining nomi aynan shuni aytib turibdi.", 'Крайние карточки касаются краёв, а остальное пустое место поровну делится между карточками. Прочитай названия вариантов: одно из них прямо об этом и говорит.', 'The outer cards touch the edges, and the rest of the empty space is shared equally between the cards. Read the option names: one of them says exactly that.'),
       L3("Demak, space-between kerak, shuni tanlang.", 'Выбери space-between.', 'Pick space-between.')
     ],
     ok: L3("Juda zo'r! Kartalar endi butun qator bo'ylab bir tekis taralib turibdi.", 'Отлично! Карточки ровно стоят по всему ряду.', 'Great! The cards are spread evenly across the row.'),
@@ -7164,7 +7164,7 @@ const C = {
     },
     hints: [
       L3("Belgi oddiy oqimdan chiqib, kartaning burchagiga yopishib olishi kerak. Qaysi qiymat shunday qila oladi?", 'Значок должен выйти из потока и прилипнуть к углу карточки.', 'The badge has to leave the flow and stick to the card’s corner.'),
-      L3("Belgini oqimdan faqat absolute chiqara oladi. U langar bo'lgan kartaga qarab joy oladi.", 'Значение, которое ставит относительно родителя, — absolute.', 'The value that places it relative to the parent is absolute.'),
+      L3("Kartadagi relative langar bo'lib turibdi. Belgiga shunday qiymat kerakki, u matndan chiqib, top bilan right ni shu kartaning burchagidan sanasin.", 'relative у карточки — это якорь. Значку нужно такое значение, чтобы он вышел из текста и отсчитывал top и right от угла карточки.', 'The card’s relative is the anchor. The badge needs a value that takes it out of the text and counts top and right from the card’s corner.'),
       L3("absolute variantini tanlang.", 'Выбери absolute.', 'Pick absolute.')
     ],
     ok: L3("Topdingiz! «Yangi» belgisi kartaning burchagiga xuddi stikerdek yopishib oldi.", 'Класс! Значок в углу, как наклейка.', 'Great! The badge is in the corner, like a sticker.'),
@@ -7226,8 +7226,8 @@ const C = {
       bad: L3("Rejaning nomi bitta so'z bo'ladi, unda belgilar bo'lmaydi.", 'Имя — одно слово, без знаков.', 'A name is one word, with no symbols.')
     },
     hints: [
-      L3("keyframes qatoriga qarang: rejaning nomi shu so'zdan keyin yozilgan.", 'Имя рецепта написано после слова keyframes.', 'The recipe’s name is written after the word keyframes.'),
-      L3("Rejaning nomi aylan.", 'Его имя — aylan.', 'Its name is aylan.'),
+      L3("animation qaysi rejani ishlatishni bilishi kerak: buning uchun unga rejaning nomi yoziladi. Reja kodning o'zida bor.", 'animation должен знать, какой рецепт крутить: для этого в него пишут имя рецепта. Рецепт уже есть в коде.', 'animation has to know which recipe to play: for that you write the recipe’s name in it. The recipe is already in the code.'),
+      L3("keyframes qatoriga qarang: nom shu so'z bilan jingalak qavsning o'rtasida turibdi. O'sha bitta so'zni harfma-harf ko'chiring.", 'Посмотри на строку keyframes: имя стоит между этим словом и фигурной скобкой. Перепиши это одно слово буква в букву.', 'Look at the keyframes line: the name sits between that word and the curly brace. Copy that one word letter by letter.'),
       L3("Maydonga aylan deb yozing, keyin «Tekshirish»ni bosing.", 'Впиши aylan и нажми «Проверить».', 'Type aylan and tap Check.')
     ],
     ok: L3("Voy, qarang, quyosh aylanyapti! Animatsiya ham joyiga qaytdi.", 'Ух ты, солнце крутится! Анимация готова.', 'Wow, the sun is spinning! The animation is ready.'),
@@ -7246,7 +7246,7 @@ const C = {
     },
     hints: [
       L3("«Ustun» inglizchada nima bo'ladi?", 'Как будет «столбик» по-английски?', 'What’s the English word for a column?'),
-      L3("Ustun inglizchada column bo'ladi.", 'Столбик — это column.', 'A column is column.'),
+      L3("Qiymat telefon uchun yozilgan qoidaning flex-direction qatoriga tushadi. flex-direction ikki asosiy so'zni biladi: biri qator, ya'ni row degani, ikkinchisi esa ustun. Bizga row emas, ikkinchisi kerak.", 'Значение пишется в строку flex-direction в правиле для телефона. У flex-direction два главных слова: ряд, то есть row, и столбик. Нам нужно не row, а второе.', 'The value goes into the flex-direction line of the phone rule. flex-direction has two main words: a row, that is row, and a column. We need the second one, not row.'),
       L3("column deb yozing-da, «Tekshirish»ni bosing.", 'Впиши column и нажми «Проверить».', 'Type column and tap Check.')
     ],
     ok: L3("Ajoyib! Telefonda kartalar ustma-ust, kompyuterda esa qatorda turibdi. O'n olti bekatning hammasini bosib o'tdik!", 'Отлично! На телефоне карточки столбиком, на компьютере в ряд. Все шестнадцать станций готовы!', 'Great! On a phone the cards stack, on a computer they’re in a row. All sixteen stops are done!'),
@@ -7281,7 +7281,7 @@ const C = {
     no: L3("Noto'g'ri", 'Неверно', 'False'),
     right: L3("To'ppa-to'g'ri!", 'Точно!', 'Exactly!'),
     hint1: L3("Bu fikr qaysi mavzu haqida ekan?", 'О какой теме эта фраза?', 'Which topic is this sentence about?'),
-    hint2: L3("Bilganlarimizni bir yig'aylik: nuqta klassni bildiradi, padding ichki bo'shliq beradi, flex ota qutiga yoziladi, animation esa rejani nomi bilan chaqiradi.", 'Вспомни: точка — это класс, padding — внутри, flex пишут родителю, animation зовёт рецепт по имени.', 'Remember: a dot is a class, padding is inside, flex goes on the parent, and animation calls a recipe by name.'),
+    hint2: L3("Gapdagi asosiy CSS so'zini toping va u nima qilishini o'zingizga bir jumla bilan ayting. Keyin gap bilan solishtiring: ikkalasi bir xil narsani aytyaptimi?", 'Найди в фразе главное слово CSS и скажи себе одной фразой, что оно делает. Потом сравни с фразой: говорят ли они одно и то же?', 'Find the main CSS word in the sentence and tell yourself in one sentence what it does. Then compare: do they say the same thing?'),
     items: [
       { t: L3("Nuqta bilan boshlangan selektor klassni tanlaydi.", 'Селектор с точкой в начале выбирает класс.', 'A selector starting with a dot picks a class.'), right: true, code: '.karta { color: navy; }',
         why: L3("Bu fikr rost: nuqta klassni, panjara esa id nomini tanlaydi.", 'Верно: точка — это класс, а решётка — id.', 'Right: a dot is a class, and a hash is an id.') },
@@ -7307,9 +7307,9 @@ const C = {
       range: L3("Qirq pikseldan oshmasin, aks holda karta g'alati ko'rinib qoladi.", 'Не больше сорока пикселей, иначе карточка станет странной.', 'No more than forty pixels, or the card will look odd.')
     },
     hints: [
-      L3("Har bir maydonga bittadan qiymat yozing.", 'В каждое поле — одно значение.', 'One value in each field.'),
-      L3("Birinchi ikkitasiga rang yoziladi, uchinchisiga esa px bilan son.", 'В первые два — цвета, в третье — число в px.', 'Colors in the first two, a number in px in the third.'),
-      L3("Masalan, lavender, tomato va o'n olti px yozsa bo'ladi. Keyin «Tayyor»ni bosing.", 'Например: lavender, tomato и 16px. Потом нажми «Готово».', 'For example: lavender, tomato and 16px. Then tap “Done”.')
+      L3("Oldin o'ylab oling: sahifa foni qanday bo'lsin, tugma qaysi rangda, burchaklar qanchalik yumaloq?", 'Сначала реши: какой будет фон страницы, какого цвета кнопка, насколько круглые углы?', 'First decide: what should the page background be, what color the button, how round the corners?'),
+      L3("Birinchi maydon sahifa foni, ikkinchisi tugma rangi: ularga rangning nomi yoki kodi yoziladi. Uchinchisi burchaklar uchun: son va px.", 'Первое поле — фон страницы, второе — цвет кнопки: в них пишут название или код цвета. Третье — для углов: число и px.', 'The first field is the page background, the second the button color: they take a color name or code. The third is for the corners: a number and px.'),
+      L3("Ranglarni kursda o'rganganingizdek yozing: nomi bilan yoki palitradagi kod bilan. Burchak uchun kartochkalar mavzusini eslang: kichik son burchakni ozgina, kattasi ko'proq yumaloqlaydi. Keyin «Tayyor»ni bosing.", 'Цвета пиши, как учил в курсе: названием или кодом из палитры. Для углов вспомни тему про карточки: маленькое число скругляет чуть-чуть, большое — сильнее. Потом нажми «Готово».', 'Write the colors the way you learned in the course: by name or with a code from the palette. For the corners, remember the cards topic: a small number rounds them a little, a big one more. Then tap “Done”.')
     ],
     ok: L3("Qoyil, juda chiroyli chiqdi! Bu endi sizning lageringiz sayti!", 'Ого, классно! Теперь это сайт твоего лагеря.', 'Wow, great! Now this is your camp’s site.'),
     ask: L3("Uchta qiymatni yozing, «Tayyor»ni bosing", 'Впиши три значения и нажми «Готово»', 'Type three values, tap “Done”')
@@ -10083,6 +10083,8 @@ const FILES = {
   // Небо с горами и солнцем — плитка 160×80: повтор (repeat) сразу виден рядом одинаковых гор.
   'osmon.jpg': svgUri("<svg xmlns='http://www.w3.org/2000/svg' width='160' height='80' viewBox='0 0 160 80'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#4FA9E8'/><stop offset='1' stop-color='#BFE3FA'/></linearGradient></defs><rect width='160' height='80' fill='url(#g)'/><circle cx='128' cy='20' r='9' fill='#FFD54A'/><path d='M0 80 L38 34 L62 58 L92 22 L136 80 Z' fill='#2F7D5B'/><path d='M92 22 L82 34 L88 33 L92 38 L97 33 L102 34 Z' fill='#fff'/><path d='M0 80 L24 60 L48 80 Z' fill='#3E9B6A'/></svg>"),
   // Фото лагеря: палатки у озера, 600×160 — шире окна телефона, пока у img нет width.
+  // Солнце в заголовке — рисунок вместо эмодзи (01.12.2026: эмодзи в курсе нет).
+  'quyosh.svg': svgUri("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><g stroke=\"#F59E0B\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6\"/></g><circle cx=\"32\" cy=\"32\" r=\"13\" fill=\"#FBBF24\" stroke=\"#F59E0B\" stroke-width=\"2.5\"/></svg>"),
   'lager.jpg': svgUri("<svg xmlns='http://www.w3.org/2000/svg' width='600' height='160' viewBox='0 30 600 160' preserveAspectRatio='xMidYMid slice'><rect width='600' height='220' fill='#BFE3FA'/><circle cx='520' cy='48' r='26' fill='#FFD54A'/><path d='M0 150 L120 70 L220 130 L330 50 L470 140 L600 90 L600 220 L0 220 Z' fill='#5BAF7A'/><rect y='160' width='600' height='60' fill='#4FA9E8'/><path d='M60 160 L110 96 L160 160 Z' fill='#FA4F28'/><path d='M110 96 L100 160 L120 160 Z' fill='#C93A1A'/><path d='M200 162 L240 112 L280 162 Z' fill='#FFB020'/><path d='M240 112 L232 162 L248 162 Z' fill='#D98E00'/><path d='M380 162 L425 104 L470 162 Z' fill='#1E9E72'/><path d='M425 104 L416 162 L434 162 Z' fill='#147A57'/><path d='M500 175 h50 l-10 12 h-30 z' fill='#8B5A2B'/></svg>")
 };
 // url("имя") → настоящий файл урока; имени нет среди файлов — картинки нет (как «файл не найден»).
@@ -10173,7 +10175,7 @@ function useFill(id, c, issueOf, pose) {
 // Основа сайта лагеря (урок 17): то, что не относится ни к одной станции, — отступы, размеры, белые карточки.
 // Цвет кнопки — отдельной строкой (TUGMA_BG): в «большой проверке» её нет, там цвет кнопки задаёт сама поломка.
 const TUGMA_BG = '.tugma { background-color: #FA4F28; }';
-const BASE_LAGER = ['.shapka { padding: 14px 12px; }', 'h1 { margin: 0; font-size: 24px; }', '.quyosh { display: inline-block; }', '.nav { padding: 6px 0; }', '.menu { padding: 4px 8px; }',
+const BASE_LAGER = ['.shapka { padding: 14px 12px; }', 'h1 { margin: 0; font-size: 24px; }', '.quyosh { width: 1em; height: 1em; vertical-align: -0.12em; }', '.nav { padding: 6px 0; }', '.menu { padding: 4px 8px; }',
   '.rasm { align-self: flex-start; }', '.karta { background-color: white; width: 28%; box-sizing: border-box; }', '.yangi { background-color: gold; padding: 2px 6px; font-size: 12px; }',
   '.tugma { color: white; padding: 10px 18px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }'];
 const BASES = { site: BASE_LAGER.concat([TUGMA_BG]), boss: BASE_LAGER, none: [] };
@@ -10420,7 +10422,7 @@ const site = (pick, hl) => {
   const H = [].concat(hl || []);
   const m = (el) => (H.indexOf(el.k) >= 0 ? Object.assign(el, { hl: true }) : el);
   return [
-    m({ t: 'div', cls: 'shapka', k: 'sh', kids: [m({ t: 'h1', k: 'h1', kids: [m({ t: 'span', cls: 'quyosh', k: 'qu', text: '☀' }), ' ' + pick(C.site.title)] })] }),
+    m({ t: 'div', cls: 'shapka', k: 'sh', kids: [m({ t: 'h1', k: 'h1', kids: [m({ t: 'img', cls: 'quyosh', k: 'qu', src: 'quyosh.svg', alt: '' }), ' ' + pick(C.site.title)] })] }),
     m({ t: 'div', cls: 'nav', k: 'nav', kids: C.site.menu.map((x, i) => m({ t: 'div', cls: 'menu', k: 'm' + i, text: pick(x) })) }),
     m({ t: 'img', cls: 'rasm', k: 'img', src: 'lager.jpg', alt: pick(C.site.alt) }),
     m({ t: 'p', k: 'p', text: pick(C.site.lead) }),
@@ -11201,7 +11203,7 @@ function lessonCss17Artifact(store) {
   const css = BASE_LAGER.concat([TUGMA_BG], ALL, ownRules(v)).map((r) => '      ' + escHtml(r));
   return { type: 'html-page', bg: v[0], button: v[1], radius: v[2], rules: N_RULES,
     html: ['<!DOCTYPE html>', '<html>', '  <head>', '    <meta name="viewport" content="width=device-width, initial-scale=1">', '    <title>Kodi yozgi lageri</title>', '    <style>'].concat(css,
-      ['    </style>', '  </head>', '  <body>', '    <div class="shapka"><h1><span class="quyosh">☀</span> Kodi yozgi lageri</h1></div>',
+      ['    </style>', '  </head>', '  <body>', '    <div class="shapka"><h1><img class="quyosh" src="quyosh.svg" alt=""> Kodi yozgi lageri</h1></div>',
         '    <div class="nav"><div class="menu">Bosh sahifa</div> <div class="menu">To\'garaklar</div> <div class="menu">Aloqa</div></div>',
         '    <img class="rasm" src="lager.jpg" alt="Lager">', '    <p>Yozda yetti kun: suzish, futbol va robotlar!</p>',
         '    <div class="qator">', '      <div class="karta"><span class="yangi">Yangi</span> Suzish</div>', '      <div class="karta">Futbol</div>', '      <div class="karta">Robototexnika</div>', '    </div>',
@@ -14338,6 +14340,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .kz-s15 .kz-s15-left:has(> .kz-br) { display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
   .r28 .kz-s15 .kz-s15-left > .kz-br { flex: 1 0 auto; height: auto; max-height: none; aspect-ratio: 16 / 9.5; max-width: 100%; width: 100%; }
 }
+/* Область нажатия не меньше 44 px (аудит CSS, 01.12.2026): «Yordam», «Pauza» 34 × 34 и символьные кнопки шириной 34 px —
+   невидимое поле вокруг, внешне кнопки прежние. */
+.r28.b-stage .cc-row2 .ctl-btn { position: relative; }
+.r28.b-stage .cc-row2 .ctl-btn::before { content: ''; position: absolute; inset: -5px; }
+.r28 .keys .key-b { position: relative; }
+.r28 .keys .key-b::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: -5px; right: -5px; }
 /* ── УРОК 4 «Ссылки и атрибуты» — свои части в облике «Редактор» (классы c17-*) ─────────────
    Весь CSS урока — здесь (основа — CSS уроков 2–3), поверх r28.css эталона. Бумаги нет нигде.
    Страница в Chrome — как браузер по умолчанию: шрифт с засечками, ссылка — синяя с подчёркиванием
@@ -15500,5 +15508,10 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (max-width: 759px) and (min-height: 700px) and (max-height: 799px) {
   .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .r28 .c17-sheet .kz-br.c17-br, .r28 .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .c17-sheet .kz-br.c17-br,
   .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok.r28 .c17-sheet .kz-br.c17-br { --brh: 21dvh !important; }
+}
+/* Высокий телефон (от 800 px): окно станции 25dvh срезало заголовок сайта лагеря, а над кодом и под окном оставалось
+   пусто (аудит CSS, 30.11.2026, экраны 2, 4, 6, 10, 16). Окно выше. */
+@media (max-width: 759px) and (min-height: 800px) {
+  .r28 .c17-sheet:not(.c17-own):not(.c17-w1) .kz-scene.c17-pair:not(:has(.c17-wt)) .kz-br.c17-br.is-short { --brh: 36dvh; }
 }
 `;

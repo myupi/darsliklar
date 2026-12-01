@@ -9562,6 +9562,17 @@ function usePoint(G, sel, on) {
 // Окна браузера и кода нет (заказчик, 24.11.2026). Сначала — телефон: одна колонка, крупные нажатия.
 // =============================================================================
 
+// Значки вместо эмодзи (01.12.2026: эмодзи в курсе нет): линейные, цветом текста, размером с букву.
+function TlI({ k }) {
+  const s = { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true', style: { verticalAlign: '-.14em', flex: 'none' } };
+  if (k === 'gear') return <svg {...s}><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></svg>;
+  if (k === 'globe') return <svg {...s}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>;
+  if (k === 'up') return <svg {...s}><path d="M12 19V5M6 11l6-6 6 6" /></svg>;
+  if (k === 'heart') return <svg {...s} fill="currentColor" stroke="none"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" /></svg>;
+  if (k === 'ball') return <svg {...s}><circle cx="12" cy="12" r="9" /><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4z" fill="currentColor" /><path d="M12 8V3M15.5 10.5l4.5-1.5M14.2 14.5l2.8 4M9.8 14.5L7 18.5M8.5 10.5L4 9" /></svg>;
+  return null;
+}
+
 // Обложка — одна и та же в редакторе и на опубликованном сайте.
 function TCover({ id, title, sub, onTitle, editing, edit }) {
   const look = (COVERS.find((c) => c.id === id) || {}).look || 'plate';
@@ -9654,7 +9665,7 @@ function TRecBar({ id }) {
   return (
     <div className="tl-bar">
       <span className="tl-chip">{id} ▾</span>
-      <span className="tl-chip">⚙ {pick(TL.settings)}</span>
+      <span className="tl-chip"><TlI k="gear" /> {pick(TL.settings)}</span>
       <span className="tl-chip is-content">✎ {pick(TL.content)}</span>
     </div>
   );
@@ -9872,11 +9883,11 @@ function TProject({ name, onNew, newLed }) {
     <div className="tl-ed tl-proj" translate="no">
       <TAccBar />
       <div className="tl-pj-band">
-        <span className="tl-pj-links"><span>🌐 {pick(TL.domain)}</span><span className="is-wide">⬆ {pick(TL.pubAll)}</span><span>☰ {pick(TL.leads)}</span><em>{pick(TL.addr)} https://{SITE_URL}</em></span>
+        <span className="tl-pj-links"><span><TlI k="globe" /> {pick(TL.domain)}</span><span className="is-wide"><TlI k="up" /> {pick(TL.pubAll)}</span><span>☰ {pick(TL.leads)}</span><em>{pick(TL.addr)} https://{SITE_URL}</em></span>
         <span className="tl-pj-main">
           <b className="tl-pj-name">{name}</b>
           <span className="tl-pj-btns">
-            <span className="tl-pj-set">⚙ {pick(TL.siteSet)}</span>
+            <span className="tl-pj-set"><TlI k="gear" /> {pick(TL.siteSet)}</span>
             <button type="button" className={'tl-pj-new' + (newLed ? ' is-led' : '')} disabled={!onNew} onClick={onNew || undefined}>+ {pick(TL.newPage)}</button>
           </span>
         </span>
@@ -10029,7 +10040,7 @@ function THookSite({ t, n, views }) {
           </div>
         ) : null}
         {n >= 4 ? <div className="tl-hk-cards kz-a-drop">{t.cards.map((c, i) => <span key={i}><i aria-hidden="true" />{pick(c)}</span>)}</div> : null}
-        {n >= 5 ? <div className="tl-hk-foot kz-a-drop"><span>Made on Tilda</span><b>♥ {pick(fillL(C.s1.likes, { n: views }))}</b></div> : null}
+        {n >= 5 ? <div className="tl-hk-foot kz-a-drop"><span>Made on Tilda</span><b><TlI k="heart" /> {pick(fillL(C.s1.likes, { n: views }))}</b></div> : null}
         {n === 0 ? <div className="tl-hk-empty" aria-hidden="true" /> : null}
       </div>
     </div>
