@@ -58,6 +58,8 @@ function jsLex(src, tolerant) {
   return out;
 }
 const tokDesc = (k) => (!k ? null : k.t === 'id' ? "Unexpected identifier '" + k.v + "'" : k.t === 'str' ? 'Unexpected string' : k.t === 'num' ? 'Unexpected number' : "Unexpected token '" + k.v + "'");
+// Короткое последнее слово ошибки ('x', ===) не отрывается на новую строку консоли (UX-прогон 02.12.2026).
+const noOrphan = (t) => String(t).replace(/ (?=\S{1,8}$)/, '\u00a0');
 // Разбор строки в список операторов. Бросает { syn } при синтаксической ошибке.
 function jsParseLine(src) {
   const ts = jsLex(src).filter((k) => k.t !== 'cm');
@@ -280,7 +282,7 @@ function JsConsole({ items, hl, empty, cls }) {
         {list.map((x, i) => (
           <div key={i} className={'j1-con-row is-' + x.type + (hl === i ? ' is-hl' : '') + ' kz-a-drop'} style={{ '--dl': (i * 0.12) + 's' }}>
             {x.type === 'err' ? <i className="j1-con-x" aria-hidden="true">×</i> : null}
-            <span className={'j1-con-t' + (x.num ? ' is-num' : '')}>{x.type === 'alert' ? 'alert: ' + x.text : x.text}</span>
+            <span className={'j1-con-t' + (x.num ? ' is-num' : '')}>{x.type === 'alert' ? 'alert: ' + x.text : x.type === 'err' ? noOrphan(x.text) : x.text}</span>
             <em>{(x.file || 'script.js') + ':' + x.line}</em>
           </div>
         ))}
@@ -328,7 +330,8 @@ function JsOut({ anim, items, empty }) {
 // замок. Новая коробка выезжает, новое значение падает в коробку, старое — гаснет.
 const J2_LOCK = <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" /><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>;
 const memShow = (v) => (typeof v === 'string' ? '"' + v + '"' : v === undefined ? 'undefined' : String(v));
-function JsMem({ mem, lit, title, empty, cls }) {
+// onPick (крючок урока 3, 02.12.2026) — коробки нажимаются: onPick(имя); pickOk / pickBad — подсветка верной и промаха.
+function JsMem({ mem, lit, title, empty, cls, onPick, pickOk, pickBad }) {
   const pick = usePick();
   const list = mem || [];
   return (
@@ -336,7 +339,9 @@ function JsMem({ mem, lit, title, empty, cls }) {
       <div className="j2-mem-h"><i aria-hidden="true" />{pick(title || UI.mem)}</div>
       <div className="j2-mem-row">
         {list.map((b) => (
-          <div key={b.name} className={'j2-box j3-box is-' + b.kind + ' is-t-' + (b.emp ? 'emp' : typeof b.val) + (b.nw ? ' is-new' : '') + (b.ch ? ' is-ch' : '') + (lit === b.name ? ' is-lit' : '')}>
+          <div key={b.name} data-v={'box-' + b.name} role={onPick ? 'button' : undefined} tabIndex={onPick ? 0 : undefined}
+            onClick={onPick ? () => onPick(b.name) : undefined} onKeyDown={onPick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(b.name); } } : undefined}
+            className={'j2-box j3-box is-' + b.kind + ' is-t-' + (b.emp ? 'emp' : typeof b.val) + (b.nw ? ' is-new' : '') + (b.ch ? ' is-ch' : '') + (lit === b.name ? ' is-lit' : '') + (onPick ? ' j3x-pick' : '') + (pickOk === b.name ? ' j3x-ok' : '') + (pickBad === b.name ? ' j3x-bad' : '')}>
             <span className="j2-box-n">{b.kind === 'const' ? J2_LOCK : null}{b.name}</span>
             {b.emp ? <b className="j2-box-v is-emp" aria-hidden="true" /> : <b key={memShow(b.val)} className={'j2-box-v' + (typeof b.val === 'string' ? ' is-str' : typeof b.val === 'number' ? ' is-num' : typeof b.val === 'boolean' ? ' is-bool' : ' is-und')}>{memShow(b.val)}</b>}
             {!b.emp ? <span className="j3-type">{typeof b.val}</span> : null}
@@ -349,10 +354,10 @@ function JsMem({ mem, lit, title, empty, cls }) {
   );
 }
 // Правая колонка: «Память» сверху, консоль снизу.
-function JsSide({ anim, items, mem, empty, lit }) {
+function JsSide({ anim, items, mem, empty, lit, onPick, pickOk, pickBad }) {
   return (
     <div className="j2-side">
-      <JsMem mem={anim ? anim.mem : mem} lit={lit} />
+      <JsMem mem={anim ? anim.mem : mem} lit={lit} onPick={onPick} pickOk={pickOk} pickBad={pickBad} />
       <JsOut anim={anim} items={items} empty={empty || UI.conEmpty} />
     </div>
   );

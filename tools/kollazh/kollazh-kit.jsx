@@ -397,7 +397,9 @@ function useKzLadder(active) {
   }, [pulse]);
   const bump = useCallback(() => setLv((l) => Math.min(3, l + 1)), []);
   const reset = useCallback(() => { setLv(0); asked.current = 0; }, []);
-  return { lv, bump, reset, asked };
+  // clear — новая ступень с нуля (следующий раунд), счёт подсказок для журнала остаётся
+  const clear = useCallback(() => setLv(0), []);
+  return { lv, bump, reset, clear, asked };
 }
 const hintAt = (lv, hints) => (lv > 0 && hints && hints[lv - 1] ? hints[lv - 1] : null);
 const navOf = (p, canGo) => <><BackBtn onPrev={p.prev} /><NextBtn disabled={!canGo} onClick={p.next} /></>;

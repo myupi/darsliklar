@@ -196,3 +196,10 @@
 .r28 .j1-br .j1-pagearea { display: flex; flex-direction: column; }
 .r28 .j1-br .j1-pagearea > .j1-page { flex: 1 1 auto; min-height: 100%; }
 .r28 .j1-br.has-con .j1-con { flex: 1 1 auto; border-top: 1px solid #CACACA; }
+/* Урок 1, экран s7 (02.12.2026): клавиша F12 на кнопке «Открыть консоль» — светлая плашка на оранжевой кнопке */
+.r28 .j1x-key { display: inline-block; margin-right: 8px; padding: 2px 6px; border-radius: 4px; background: #fff; color: var(--r-pri, #FA4F28); font: 700 12px/1.2 var(--r-mono); vertical-align: .05em; }
+/* Урок 1, s6 и s7 (02.12.2026): картинка kodi.png в полосе файлов; две кнопки предсказания до «Запустить». */
+.r28 .j1-files .j1-file.j1y-png i { background: #0EA5E9; }
+.r28 .j1y-pred { margin-top: 10px; }
+/* Урок 1, часть 1 (02.12.2026): в s7, s7b и E1 код — в файле kodi.js (s6), вкладка редактора с тем же именем. */
+.r28 .kz-code.j1-js.j1y-kodi::before { content: 'kodi.js'; }

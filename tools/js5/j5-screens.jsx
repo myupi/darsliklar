@@ -7,7 +7,7 @@
 const sp1 = () => <span className="c1-sp">{' '}</span>;
 const spaced1 = (parts) => (parts || []).map((x) => (x === ' ' ? sp1() : x));
 const codeLine = (k, parts, extra) => Object.assign({ k, d: 0, place: k, parts: spaced1(parts) }, extra || {});
-const CYR_JS = L3("Harflar kirillchada yozilganga o'xshaydi. JavaScript buyruqlari lotin harflarida yoziladi: klaviaturani EN ga almashtiring.",
+const CYR_JS = L3("Harflar kirillchada yozilganga o'xshaydi. JavaScript buyruqlari lotin harflarida yoziladi: klaviaturani ingliz tiliga almashtiring.",
   'Похоже, буквы набраны по-русски. Команды JavaScript пишут английскими буквами: переключи клавиатуру на EN.',
   'Looks like some letters are Cyrillic. JavaScript commands use English letters: switch your keyboard to EN.');
 const hasCyr = (s) => /[Ѐ-ӿ]/.test(String(s || '').replace(/(["'`]).*?\1/g, ''));
@@ -23,6 +23,22 @@ function useShowHelp(help) {
   return { now: lad.lv > 0 ? num(Math.min(lad.lv, help.length)) : null, next: help[Math.min(lad.lv, help.length - 1)] };
 }
 const shake = (set, k) => { set(k); setTimeout(() => set(null), 700); };
+// Похвала раунда: массив — по очереди (чтобы «To'g'ri!» не звучало каждый раз).
+const praiseAt = (x, r) => (Array.isArray(x) ? x[r % x.length] : x);
+// Раунды с близнецом (s3; из урока 4, 02.12.2026): промах в раунде с полем twin вставляет после него похожий раунд —
+// засчитывается, только если ответить и на него (перебором не пройти). q — текущий список раундов, add(r) → true, если близнец добавлен.
+function useTwins(rounds) {
+  const [q, setQ] = useState(rounds);
+  const added = useRef({});
+  const add = (r) => {
+    const R = q[r];
+    if (!R || !R.twin || added.current[r]) return false;
+    added.current[r] = true;
+    setQ((x) => x.slice(0, r + 1).concat([Object.assign({ isTwin: true }, R.twin)], x.slice(r + 1)));
+    return true;
+  };
+  return { q, add };
+}
 const arrOf = (pick, x) => (Array.isArray(x) ? x : pick(x));
 // Кнопка «Запустить» (без клавиш символов).
 function RunBar({ onRun, ready, canTap, label }) {
@@ -33,6 +49,9 @@ function RunBar({ onRun, ready, canTap, label }) {
     </div>
   );
 }
+// Та же причина ещё раз: панель рамки закрыта на этом тексте («Попробовать ещё») —
+// через раз к тексту дописывается невидимый U+200B, и панель открывается снова.
+const zwOdd = (m, n) => { if (!m || typeof m !== 'object' || n % 2 === 0) return m; const o = {}; for (const k in m) o[k] = m[k] + '\u200B'; return o; };
 // Общий ход задания с запуском кода: попытки, ступени помощи, сообщение.
 function useRunTask(hints) {
   const lad = useKzLadder(true);
@@ -40,7 +59,7 @@ function useRunTask(hints) {
   const st = useRef({ tries: 0, misses: 0 });
   return {
     lad, msg, setMsg, st,
-    miss: (m, sayNow) => { st.current.tries += 1; st.current.misses += 1; sfx('soft', true); setMsg(m); sayNow(m, 'think'); if (st.current.misses >= 2) lad.bump(); },
+    miss: (m, sayNow) => { st.current.tries += 1; st.current.misses += 1; sfx('soft', true); setMsg(zwOdd(m, st.current.misses)); sayNow(m, 'think'); if (st.current.misses >= 2) lad.bump(); },
     hit: () => { st.current.tries += 1; setMsg(null); },
     now: () => msg || hintAt(lad.lv, hints),
     next: () => hintAt(Math.min(3, lad.lv + 1), hints),
@@ -229,15 +248,18 @@ function Predict({ p, id, type }) {
   const log = useLog();
   const [rec, put] = useRec(id);
   const solved = !!(rec && rec.done);
+  const tw = useTwins(c.rounds);
+  const RS = tw.q;
   const [r, setR] = useState(solved ? c.rounds.length - 1 : 0);
   const [okK, setOkK] = useState(solved ? c.rounds[c.rounds.length - 1].a : null);
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
-  const R = c.rounds[r];
+  const R = RS[r];
   const code0 = codeOfL(pick, R.code);
   const opts = arrOf(pick, R.opts);
   const code = okK != null && c.fill ? code0.map((l) => l.replace('___', opts[okK])) : code0;
@@ -248,15 +270,20 @@ function Predict({ p, id, type }) {
   const A = useTraceAnim(tr, r);
   const tap = (i) => {
     if (!canTap || solved || okK != null) return;
-    if (i !== R.a) { misses.current += 1; shake(setBad, i); sfx('soft', true); sayNow(R.no && R.no[i] ? R.no[i] : misses.current >= 2 ? c.hint2 : c.hint1, 'think'); if (misses.current >= 2) lad.bump(); return; }
+    if (i !== R.a) {
+      misses.current += 1; shake(setBad, i); sfx('soft', true);
+      const more = tw.add(r);
+      const m = R.no && R.no[i] ? R.no[i] : misses.current >= 2 ? c.hint2 : c.hint1;
+      sayNow(more ? joinL(m, UI.twinMore) : m, 'think'); if (misses.current >= 2) lad.bump(); return;
+    }
     sfx('ok', true); setOkK(i);
-    if (r === c.rounds.length - 1) {
+    if (r === RS.length - 1) {
       put({ done: true });
-      log({ screenId: id, type: type, correct: true, firstTry: misses.current === 0, attempts: c.rounds.length + misses.current, hints: lad.asked.current, depth: lad.lv });
+      log({ screenId: id, type: type, correct: true, firstTry: misses.current === 0, attempts: RS.length + misses.current, hints: lad.asked.current, depth: lad.lv });
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(RS[r + 1] && RS[r + 1].isTwin ? joinL(joinL(praiseAt(c.right, r), R.why), UI.twinNext) : joinL(praiseAt(c.right, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkK(null); }, reduceMotion() ? 300 : 2600 + (tr ? 0 : code.length * 420));
   };
   const lines = code.map((t, i) => jsL('l' + i, 0, t, { cls: (okK != null ? execCls(A, i + 1) : '') + (okK == null && t.indexOf('___') >= 0 ? ' is-hl' : '') }));
@@ -266,7 +293,7 @@ function Predict({ p, id, type }) {
         <KzAsk text={c.ask} hint={solved ? null : hintAt(lad.lv, hints)} />
         <div className={'kz-scene j1-scene j1-pair j1-predict' + (c.fill ? ' j5-fillscene' : '')}>
           <div className="kz-col">
-            <span className="j1-dots">{c.rounds.map((x, i) => <i key={i} className={i < r || (i === r && okK != null) ? 'is-done' : i === r ? 'is-now' : ''} />)}</span>
+            <span className="j1-dots">{RS.map((x, i) => <i key={i} className={(i < r || (i === r && okK != null) ? 'is-done' : i === r ? 'is-now' : '') + (x.isTwin ? ' j4x-twin' : '')} />)}</span>
             {R.q ? <div className="j5-rule kz-a-drop" key={'q' + r}>{pick(R.q)}</div> : null}
             <KzCode key={r} lines={lines} cls="kz-code-sm j1-js j1-num" />
             {okK != null && tr ? <JsCalc steps={lastCalc(code, tr, A.k)} /> : null}
@@ -305,9 +332,14 @@ function S4({ p }) {
   const canGo = useAdvanceGate(solved || k >= N, spoken);
   const tr = useMemo(() => (k >= N ? jsTrace(code) : null), [k]); // eslint-disable-line react-hooks/exhaustive-deps
   const A = useTraceAnim(tr);
+  const posMiss = useRef({});
   const tap = (j) => {
     if (!canTap || k >= N) return;
-    if (j !== k) { shake(setBad, j); T.miss(c.piece[k], sayNow); return; }
+    if (j !== k) {
+      // Первый промах на этом месте — почему нажатая строка ещё рано; второй — какая строка нужна сейчас.
+      const n = posMiss.current[k] || 0; posMiss.current[k] = n + 1;
+      shake(setBad, j); T.miss(n === 0 && c.early && c.early[j] ? c.early[j] : c.piece[k], sayNow); return;
+    }
     T.hit(); sfx('pop', true);
     const nk = k + 1; setK(nk);
     if (nk === N) { sfx('win', true); put({ done: true }); log(T.logRec('s4', 'assemble-if')); sayNow(c.ok, 'cheer'); }
@@ -340,7 +372,7 @@ function S4({ p }) {
 // =============================================================================
 // ЗАДАНИЕ С ПОЛЕМ (s5, s8, s10, s14) — строка с полем ¤; «Запустить»; проверка по смыслу — check(v) → сообщение или null.
 // =============================================================================
-function GapTask({ p, id, tpl, gapAt, check, keys, max, prefill, example, type, okVal, ready }) {
+function GapTask({ p, id, tpl, gapAt, check, keys, max, prefill, initRun, example, type, okVal, ready }) {
   const pick = usePick();
   const c = C[id];
   const log = useLog();
@@ -352,8 +384,8 @@ function GapTask({ p, id, tpl, gapAt, check, keys, max, prefill, example, type, 
   const [runN, setRunN] = useState(0);
   const base = pick(tpl);
   const codeOf = (v) => base.map((l) => l.replace('¤', v));
-  const [cv, setCv] = useState(solved ? rec.v : null);
-  const [tr, setTr] = useState(solved ? jsTrace(codeOf(rec.v)) : null);
+  const [cv, setCv] = useState(solved ? rec.v : initRun && prefill ? prefill : null);
+  const [tr, setTr] = useState(solved ? jsTrace(codeOf(rec.v)) : initRun && prefill ? jsTrace(codeOf(prefill)) : null);
   const A = useTraceAnim(tr, runN);
   const T = useRunTask(c.hints);
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
@@ -399,20 +431,36 @@ function GapTask({ p, id, tpl, gapAt, check, keys, max, prefill, example, type, 
 // Вывод строки n (с 1) в запуске.
 const ranLine = (t, n) => ranLines(t).indexOf(n) >= 0;
 const ASSIGN_RE = /(^|[^=!<>])=([^=]|$)/;
-const S5_TPL = L3(['let score = 150;', 'if (¤) {', '  console.log("Yangi daraja!");', '}'], ['let score = 150;', 'if (¤) {', '  console.log("Новый уровень!");', '}'], ['let score = 150;', 'if (¤) {', '  console.log("New level!");', '}']);
+const S5_TPL = ['let lives = 0;', 'if (¤) {', '  console.log("Game over");', '}'];
+// Проверка по смыслу: при 0 жизней блок работает, при 1 и 3 — нет (lives < 1, lives === 0, lives <= 0, 1 > lives — все верны).
+const withFirst = (codeOf, v, first) => jsTrace(codeOf(v).map((l, i) => (i === 0 ? first : l)));
 const S5 = ({ p }) => {
   const c = C.s5;
   const check = (v, t, codeOf) => {
     if (jsErr(t.items)) return /is not defined/.test(jsErr(t.items).text) ? c.msgs.name : c.msgs.syntax;
     if (ASSIGN_RE.test(v)) return c.msgs.assign;
-    if (!/\bscore\b/.test(v)) return c.msgs.noScore;
-    if (!/\b100\b/.test(v)) return c.msgs.no100;
+    if (!/\blives\b/.test(v)) return c.msgs.noLives;
     if (!ranLine(t, 3)) return c.msgs.dir;
-    const low = jsTrace(codeOf(v).map((l, i) => (i === 0 ? 'let score = 50;' : l)));
-    if (ranLine(low, 3)) return c.msgs.always;
+    if (ranLine(withFirst(codeOf, v, 'let lives = 1;'), 3) || ranLine(withFirst(codeOf, v, 'let lives = 3;'), 3)) return c.msgs.always;
     return null;
   };
-  return <GapTask p={p} id="s5" tpl={S5_TPL} gapAt={1} check={check} keys={['>', '<']} example={L3('if (score > 100) {', 'if (score > 100) {', 'if (score > 100) {')} type="write-condition" ready={(x) => x.trim().length > 6} />;
+  return <GapTask p={p} id="s5" tpl={L3(S5_TPL, S5_TPL, S5_TPL)} gapAt={1} check={check} keys={['=', '<', '>']} example={L3('if (lives === 0) {', 'if (lives === 0) {', 'if (lives === 0) {')} type="write-condition" ready={(x) => x.trim().length > 4} />;
+};
+// S19 (часть 1, последнее задание): условие по правилу «уровень равен пяти — босс», после блока — строка, которая работает всегда.
+const S19_TPL = L3(['let level = 5;', 'if (¤) {', '  console.log("Boss keldi!");', '}', 'console.log("O\'yin davom etadi");'],
+  ['let level = 5;', 'if (¤) {', '  console.log("Пришёл босс!");', '}', 'console.log("Игра продолжается");'],
+  ['let level = 5;', 'if (¤) {', '  console.log("The boss is here!");', '}', 'console.log("The game goes on");']);
+const S19 = ({ p }) => {
+  const c = C.s19;
+  const check = (v, t, codeOf) => {
+    if (jsErr(t.items)) return /is not defined/.test(jsErr(t.items).text) ? c.msgs.name : c.msgs.syntax;
+    if (ASSIGN_RE.test(v)) return c.msgs.assign;
+    if (!/\blevel\b/.test(v)) return c.msgs.noLevel;
+    if (!ranLine(t, 3)) return c.msgs.dir;
+    if (ranLine(withFirst(codeOf, v, 'let level = 4;'), 3) || ranLine(withFirst(codeOf, v, 'let level = 7;'), 3)) return c.msgs.always;
+    return null;
+  };
+  return <GapTask p={p} id="s19" tpl={S19_TPL} gapAt={1} check={check} keys={['=', '<', '>']} example={L3('if (level === 5) {', 'if (level === 5) {', 'if (level === 5) {')} type="condition-from-rule" ready={(x) => x.trim().length > 4} />;
 };
 const S8_TPL = L3(['let coins = ¤;', 'if (coins > 50) {', '  console.log("Qilich sizniki!");', '} else {', '  console.log("Tanga yetmaydi");', '}'],
   ['let coins = ¤;', 'if (coins > 50) {', '  console.log("Меч твой!");', '} else {', '  console.log("Монет не хватает");', '}'],
@@ -459,6 +507,101 @@ const S14 = ({ p }) => {
   return <GapTask p={p} id="s14" tpl={S14_TPL} gapAt={1} check={check} keys={['=']} prefill="lives = 0" example={L3('if (lives === 0) {', 'if (lives === 0) {', 'if (lives === 0) {')} type="fix-assign" ready={(x) => /==/.test(x)} />;
 };
 
+// S21 (часть 2): сломанный else — «} else (lives === 0) {» в поле; найти лишнее и исправить. Консоль красная сразу.
+const S21_TPL = L3(['let lives = 0;', 'if (lives > 0) {', '  console.log("Davom eting!");', '¤', '  console.log("Game over");', '}'],
+  ['let lives = 0;', 'if (lives > 0) {', '  console.log("Беги дальше!");', '¤', '  console.log("Game over");', '}'],
+  ['let lives = 0;', 'if (lives > 0) {', '  console.log("Keep running");', '¤', '  console.log("Game over");', '}']);
+const S21 = ({ p }) => {
+  const c = C.s21;
+  const check = (v, t) => {
+    const w = v.replace(/\s+/g, ' ').trim();
+    if (/\belse\s+if\b/i.test(w)) return c.msgs.elseIf;
+    if (jsErr(t.items)) {
+      if (/\belse\s*\(/i.test(w)) return c.msgs.cond;
+      if (!/^\}/.test(w)) return c.msgs.close;
+      if (!/\{$/.test(w)) return c.msgs.open;
+      if (/\belse\b/i.test(w) && !/\belse\b/.test(w)) return c.msgs.caps;
+      return c.msgs.syntax;
+    }
+    if (!/\belse\b/.test(w)) return c.msgs.noElse;
+    if (!/^\} ?else ?\{$/.test(w)) return c.msgs.syntax;
+    if (!ranLine(t, 5) || ranLine(t, 3)) return c.msgs.syntax;
+    return null;
+  };
+  return <GapTask p={p} id="s21" tpl={S21_TPL} gapAt={3} check={check} keys={['{', '}']} prefill="} else (lives === 0) {" initRun example={L3('} else {', '} else {', '} else {')} type="fix-else" ready={(x) => x.trim().length > 0} />;
+};
+
+// =============================================================================
+// S20 (часть 2). ЗАДАНИЕ «НАПИШИ ELSE» — после блока if два пропуска: слово else и своё сообщение; «Запустить».
+// =============================================================================
+const s20Code = (kw, msg) => ['let level = 2;', 'if (level > 5) {', null, '} ' + kw + ' {', '  console.log("' + msg + '");', '}'];
+const S20_OPEN = L3('  console.log("Sandiq ochildi!");', '  console.log("Сундук открыт!");', '  console.log("The chest is open!");');
+function S20({ p }) {
+  const pick = usePick();
+  const c = C.s20;
+  const log = useLog();
+  const [rec, put] = useRec('s20');
+  const solved = !!(rec && rec.done);
+  const t1 = useTagTyping({ max: 16 }), t2 = useTagTyping({ max: 24 });
+  const [ok, setOk] = useState(solved);
+  const [runN, setRunN] = useState(0);
+  const codeOf = (v) => s20Code(v[0], v[1]).map((l) => (l === null ? pick(S20_OPEN) : l));
+  const [cv, setCv] = useState(solved ? rec.v : null);
+  const [tr, setTr] = useState(solved ? jsTrace(codeOf(rec.v)) : null);
+  const A = useTraceAnim(tr, runN);
+  const T = useRunTask(c.hints);
+  const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
+  const canTap = useCanAnswer(spoken);
+  const canGo = useAdvanceGate(solved || ok, spoken);
+  const led = useIdleLed(canTap && !ok && !t1.val, 0);
+  const run = () => {
+    if (!canTap || ok) return;
+    const kw = JS_Q(t1.val).replace(/\s+/g, ' ').trim();
+    const msg = JS_Q(t2.val).trim();
+    if (!kw) { T.miss(c.msgs.word, sayNow); return; }
+    if (hasCyr(kw)) { T.miss(CYR_JS, sayNow); return; }
+    if (!/["\\]/.test(msg)) { const t = jsTrace(codeOf([kw, msg])); setTr(t); setCv([kw, msg]); setRunN((x) => x + 1); }
+    if (/^else\s*\(|^else\s+if\b/i.test(kw)) { T.miss(c.msgs.cond, sayNow); return; }
+    if (/^else$/i.test(kw) && kw !== 'else') { T.miss(c.msgs.caps, sayNow); return; }
+    if (/^if\b/i.test(kw)) { T.miss(c.msgs.ifWord, sayNow); return; }
+    if (kw !== 'else') { T.miss(c.msgs.other, sayNow); return; }
+    if (!msg) { T.miss(c.msgs.text, sayNow); return; }
+    if (/["\\]/.test(msg)) { T.miss(c.msgs.quote, sayNow); return; }
+    const t = jsTrace(codeOf([kw, msg]));
+    if (jsErr(t.items) || !ranLine(t, 5)) { T.miss(c.msgs.quote, sayNow); return; }
+    T.hit(); sfx('win', true); setOk(true); put({ done: true, v: [kw, msg] });
+    log(T.logRec('s20', 'write-else'));
+    sayNow(c.ok, 'cheer');
+  };
+  const f = (ty, k, ph, mx, wide, ld) => gapOf(k, ty, T.setMsg, run, ph, c.ask, mx, ld, wide);
+  const code0 = codeOf(['else', '']);
+  const lines = ok ? codeOf(cv).map((t, i) => jsL('l' + i, 0, t, { cls: execCls(A, i + 1) })) : [
+    jsL('l0', 0, code0[0], { cls: tr ? execCls(A, 1) : '' }),
+    jsL('l1', 0, code0[1], { cls: tr ? execCls(A, 2) : '' }),
+    jsL('l2', 0, code0[2], { cls: tr ? execCls(A, 3) : '' }),
+    gapLine('l3', '} ¤ {', f(t1, 'f1', c.ph[0], 16, false, led)),
+    gapLine('l4', '  console.log("¤");', f(t2, 'f2', c.ph[1], 24, true, false)),
+    jsL('l5', 0, '}')
+  ];
+  return (
+    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
+      <Sheet cls="j1-sheet">
+        <KzAsk text={ok ? c.ok : c.ask} hint={ok ? null : T.now()} err={!!T.msg} />
+        <div className="kz-scene j1-scene j1-pair">
+          <div className="kz-col">
+            <div className="j5-rule">{pick(c.goal)}</div>
+            <KzCode lines={lines} cls="kz-code-sm j1-js j1-num j5-own" />
+            {tr && !jsErr(tr.items) ? <JsCalc steps={lastCalc(codeOf(cv), tr, A.k)} /> : null}
+            {!ok && T.lad.lv >= 3 ? <HelpCode code={pick(c.example)} /> : null}
+          </div>
+          <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} /></div>
+        </div>
+        {!ok ? <RunBar onRun={run} ready={!!(t1.val.trim() && t2.val.trim())} canTap={canTap} /> : null}
+      </Sheet>
+    </StageB>
+  );
+}
+
 // =============================================================================
 // S12. ЗАДАНИЕ «КАКИЕ СТРОКИ ВЫПОЛНЯТСЯ?» — отметить строки, «Проверить»; потом код идёт по шагам. 2 раунда.
 // =============================================================================
@@ -474,6 +617,7 @@ function S12({ p }) {
   const [runN, setRunN] = useState(0);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -496,7 +640,7 @@ function S12({ p }) {
     if (extra.length || miss.length) {
       misses.current += 1; sfx('soft', true);
       const m = extra.length ? c.extra : miss.indexOf(want[want.length - 1]) >= 0 && want[want.length - 1] > (full.steps.find((s) => s.cond != null) || {}).line ? c.after : c.miss;
-      setMsg(m); sayNow(m, 'think'); if (misses.current >= 2) lad.bump(); return;
+      setMsg(zwOdd(m, misses.current)); sayNow(m, 'think'); if (misses.current >= 2) lad.bump(); return;
     }
     sfx('ok', true); setOkR(true); setMsg(null); setRunN((x) => x + 1);
     if (r === c.rounds.length - 1) {
@@ -505,7 +649,7 @@ function S12({ p }) {
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(joinL(praiseAt(c.right, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkR(false); setSel({}); }, reduceMotion() ? 300 : 3200 + full.n * 560);
   };
   const lines = code.map((t, i) => {
@@ -550,6 +694,7 @@ function S13({ p }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -567,7 +712,7 @@ function S13({ p }) {
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(joinL(praiseAt(c.right, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkR(false); }, reduceMotion() ? 300 : 2600);
   };
   const RL = codeOfL(pick, R.lines);
@@ -592,9 +737,32 @@ function S13({ p }) {
 }
 
 // =============================================================================
-// S16. ЗАДАНИЕ «СВОЯ ДВЕРЬ» — сколько очков у игрока, сколько нужно, два сообщения; «Запустить».
+// S16. ЗАДАНИЕ «СВОЯ ДВЕРЬ» — правило на карточке («очков больше 100 — дверь открывается»); ученик пишет очки, условие
+//   if (…) и два сообщения. Условие проверяется прогоном при score = 50, 100, 101, 150 (верно — false, false, true, true:
+//   score > 100, score >= 101, 100 < score). Перед запуском ученик угадывает: дверь откроется или нет (по факту запуска).
+//   Готово, когда угаданы обе ветки: один запуск с if, один с else (решение методиста и редактора, 02.12.2026).
 // =============================================================================
-const s16Code = (v) => ['let score = ' + v[0] + ';', 'if (score > ' + v[1] + ') {', '  console.log("' + v[2] + '");', '} else {', '  console.log("' + v[3] + '");', '}'];
+const s16Code = (v) => ['let score = ' + v[0] + ';', 'if (' + v[1] + ') {', '  console.log("' + v[2] + '");', '} else {', '  console.log("' + v[3] + '");', '}'];
+const S16_PROBE = [50, 100, 101, 150];
+// Причина неверного условия или null: assign, noScore, syntax — до прогона; edge, exact, dir, always, never — по прогону.
+function s16CondIssue(cond) {
+  if (ASSIGN_RE.test(cond)) return 'assign';
+  if (!/\bscore\b/.test(cond)) return 'noScore';
+  const tf = [];
+  for (const x of S16_PROBE) {
+    const t = jsTrace(s16Code([String(x), cond, 'a', 'b']));
+    if (jsErr(t.items)) return 'syntax';
+    tf.push(ranLine(t, 3));
+  }
+  const [a, b, c, d] = tf;
+  if (!a && !b && c && d) return null;
+  if (a && b && c && d) return 'always';
+  if (a && !d) return 'dir';
+  if (!a && b && c && d) return 'edge';
+  if (!a && b && !c && !d) return 'exact';
+  if (a || b) return 'always';
+  return 'never';
+}
 function S16({ p }) {
   const pick = usePick();
   const c = C.s16;
@@ -602,8 +770,9 @@ function S16({ p }) {
   const store = useStore();
   const [rec, put] = useRec('s16');
   const solved = !!(rec && rec.done);
-  const t1 = useTagTyping({ max: 5 }), t2 = useTagTyping({ max: 5 }), t3 = useTagTyping({ max: 24 }), t4 = useTagTyping({ max: 24 });
+  const t1 = useTagTyping({ max: 5 }), t2 = useTagTyping({ max: 24 }), t3 = useTagTyping({ max: 24 }), t4 = useTagTyping({ max: 24 });
   const [ok, setOk] = useState(solved);
+  const [got, setGot] = useState(solved ? { if: true, else: true } : { if: false, else: false });
   const [runN, setRunN] = useState(0);
   const [cv, setCv] = useState(solved ? rec.v : null);
   const [tr, setTr] = useState(solved ? jsTrace(s16Code(rec.v)) : null);
@@ -612,43 +781,74 @@ function S16({ p }) {
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved || ok, spoken);
-  const run = () => {
-    if (!canTap || ok) return;
-    const v = [t1.val.trim(), t2.val.trim(), JS_Q(t3.val).trim(), JS_Q(t4.val).trim()];
-    if (!v[0] || !v[1]) { T.miss(c.msgs.nums, sayNow); return; }
-    if (!/^\d{1,5}$/.test(v[0]) || !/^\d{1,5}$/.test(v[1])) { T.miss(c.msgs.digits, sayNow); return; }
+  const busy = !!(tr && A.fresh);
+  const filled = !!(t1.val.trim() && t2.val.trim() && t3.val.trim() && t4.val.trim());
+  // Кнопка ответа сама запускает код: «▶ Откроется» / «▶ Не откроется» — угадать можно только перед запуском.
+  const run = (pred) => {
+    if (!canTap || ok || busy) return;
+    const v = [t1.val.trim(), JS_Q(t2.val).trim().replace(/;$/, ''), JS_Q(t3.val).trim(), JS_Q(t4.val).trim()];
+    if (!v[0]) { T.miss(c.msgs.nums, sayNow); return; }
+    if (!/^\d{1,5}$/.test(v[0])) { T.miss(c.msgs.digits, sayNow); return; }
+    if (!v[1]) { T.miss(c.msgs.empty, sayNow); return; }
     if (!v[2] || !v[3]) { T.miss(c.msgs.texts, sayNow); return; }
     if (/["\\]/.test(v[2] + v[3])) { T.miss(c.msgs.quote, sayNow); return; }
+    if (hasCyr(v[1])) { T.miss(CYR_JS, sayNow); return; }
+    const why = s16CondIssue(v[1]);
+    if (why === 'assign' || why === 'noScore') { T.miss(c.msgs[why], sayNow); return; }
     const t = jsTrace(s16Code(v));
     setTr(t); setCv(v); setRunN((x) => x + 1);
+    if (why === 'syntax') { T.miss(c.msgs.syntax, sayNow); return; }
     if (jsErr(t.items)) { T.miss(c.msgs.quote, sayNow); return; }
-    T.hit(); sfx('win', true); setOk(true); put({ done: true, v: v });
+    if (why) { T.miss(c.msgs[why], sayNow); return; }
+    const went = ranLine(t, 3);
+    if (went !== pred) { T.miss(went ? c.msgs.missIf : c.msgs.missElse, sayNow); return; }
     store.set('j5Prog', s16Code(v));
-    log(T.logRec('s16', 'own-if-else'));
-    sayNow(joinL(Number(v[0]) > Number(v[1]) ? c.wentIf : c.wentElse, c.ok), 'cheer');
+    const key = went ? 'if' : 'else';
+    if (got[key]) { sfx('soft', true); T.setMsg(zwOdd(c.msgs.same, ++T.st.current.misses)); sayNow(c.msgs.same, 'think'); return; }
+    T.hit();
+    const ng = Object.assign({}, got, { [key]: true }); setGot(ng);
+    if (ng.if && ng.else) {
+      sfx('win', true); setOk(true); put({ done: true, v: v });
+      log(T.logRec('s16', 'own-if-else'));
+      sayNow(joinL(c.guessOk, went ? c.wentIf : c.wentElse, c.ok), 'cheer');
+      return;
+    }
+    sfx('ok', true);
+    sayNow(joinL(c.guessOk, went ? c.wentIf : c.wentElse, c.again), 'smile');
   };
-  const f = (ty, k, ph, mx, wide) => gapOf(k, ty, T.setMsg, run, ph, c.ask, mx, false, wide);
+  const f = (ty, k, ph, mx, wide) => gapOf(k, ty, T.setMsg, () => {}, ph, c.ask, mx, false, wide);
   const lines = ok ? s16Code(cv).map((t, i) => jsL('l' + i, 0, t, { cls: execCls(A, i + 1) })) : [
     gapLine('l0', 'let score = ¤;', f(t1, 'f1', c.ph[0], 5)),
-    gapLine('l1', 'if (score > ¤) {', f(t2, 'f2', c.ph[1], 5)),
+    gapLine('l1', 'if (¤) {', f(t2, 'f2', c.ph[1], 24, true)),
     gapLine('l2', '  console.log("¤");', f(t3, 'f3', c.ph[2], 24, true)),
     jsL('l3', 0, '} else {'),
     gapLine('l4', '  console.log("¤");', f(t4, 'f4', c.ph[3], 24, true)),
     jsL('l5', 0, '}')
   ];
+  const ask = ok ? c.ok : (got.if || got.else) ? c.askOther : c.ask;
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
-        <KzAsk text={ok ? c.ok : c.ask} hint={ok ? null : T.now()} err={!!T.msg} />
-        <div className="kz-scene j1-scene j1-pair">
+        <KzAsk text={ask} hint={ok ? null : T.now()} err={!!T.msg} />
+        <div className="kz-scene j1-scene j1-pair j5-s16">
           <div className="kz-col">
+            <div className="j5-s16top">
+              <div className="j5-rule">{pick(c.goal)}</div>
+              <span className="j5-runs j5-paths">{['if', 'else'].map((k) => <i key={k} className={got[k] ? 'is-done' : ''}>{k}</i>)}</span>
+            </div>
             <KzCode lines={lines} cls="kz-code-sm j1-js j1-num j5-own" />
             {tr && !jsErr(tr.items) ? <JsCalc steps={lastCalc(s16Code(cv), tr, A.k)} /> : null}
             {!ok && T.lad.lv >= 3 ? <HelpCode code={pick(c.example)} /> : null}
           </div>
           <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} /></div>
         </div>
-        {!ok ? <RunBar onRun={run} ready={!!(t1.val.trim() && t2.val.trim() && t3.val.trim() && t4.val.trim())} canTap={canTap} /> : null}
+        {!ok ? (
+          <div className="keys j1-runbar j5-predbar" translate="no">
+            {[true, false].map((v) => (
+              <button key={String(v)} type="button" data-v={'p' + v} className={'key-b key-go' + (filled && !busy ? ' is-ready' : '')} disabled={!canTap || busy} onClick={() => run(v)}><svg width="0.8em" height="0.8em" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-.05em" }}><path d="M2 1l7 4-7 4z" fill="currentColor" /></svg> {pick(v ? c.predYes : c.predNo)}</button>
+            ))}
+          </div>
+        ) : null}
       </Sheet>
     </StageB>
   );
@@ -668,6 +868,7 @@ function S17({ p }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -685,7 +886,7 @@ function S17({ p }) {
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(joinL(praiseAt(c.right, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkK(null); }, reduceMotion() ? 300 : 1600);
   };
   return (
@@ -717,7 +918,7 @@ function S18({ p }) {
   const pick = usePick();
   const c = C.s18;
   const store = useStore();
-  const prog = store.get('j5Prog') || s16Code(['120', '100', pick(c.def[0]), pick(c.def[1])]);
+  const prog = store.get('j5Prog') || s16Code(['120', 'score > 100', pick(c.def[0]), pick(c.def[1])]);
   const [speaker, , spoken] = useVoice(c.say.map((x, i) => ({ text: x.text, pose: i === c.say.length - 1 ? 'celebrate' : i === 0 ? 'shy' : 'point' })));
   const canGo = useAdvanceGate(true, spoken);
   useEffect(() => { const t = setTimeout(() => celebrate(), 900); return () => clearTimeout(t); }, []);
@@ -735,7 +936,7 @@ function S18({ p }) {
           </div>
           <div className="kz-roles j1-endroles">
             {['riddle', 'if', 'else', 'cond'].map((k) => (
-              <span key={k} className={'kz-role' + (curK === k ? ' is-on' : '')} style={{ '--c': k === 'riddle' ? '#FA4F28' : k === 'if' ? '#16A34A' : k === 'else' ? '#2563EB' : '#7C3AED' }}>
+              <span key={k} className={'kz-role' + (curK === k ? ' is-on' : '')} style={{ '--jc': k === 'riddle' ? '#FA4F28' : k === 'if' ? '#16A34A' : k === 'else' ? '#2563EB' : '#7C3AED' }}>
                 <i aria-hidden="true" />{pick(c.roles[k])}
               </span>
             ))}

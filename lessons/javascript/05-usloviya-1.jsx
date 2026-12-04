@@ -6879,11 +6879,13 @@ const UI = {
   nextLesson: L3('Keyingi dars', 'Следующий урок', 'Next lesson'),
   next: L3('Shartlar: 2-qism', 'Условия — 2 часть', 'Conditions, part 2'),
   finish: L3('Darsni tugatish', 'Завершить урок', 'Finish the lesson'),
+  twinMore: L3("Shoshmang: bundan keyin yana bitta shunaqa savol bo'ladi.", 'Не спеши: после этого будет ещё один похожий вопрос.', 'Take your time: after this there will be one more like it.'),
+  twinNext: L3("Endi shunga o'xshash savol.", 'Теперь похожий вопрос.', 'Now a similar one.'),
   types: { string: L3('matn', 'текст', 'text'), number: L3('son', 'число', 'number'), boolean: L3("ha / yo'q", 'да / нет', 'yes / no') }
 };
 
 const YES_NO = L3(['Ha, chiqadi', "Yo'q, chiqmaydi"], ['Да, появится', 'Нет, не появится'], ['Yes, it will', "No, it won't"]);
-const BOTH_NO = L3("Ikkalasi hech qachon chiqmaydi: yo if ishlaydi, yo else, faqat bittasi.", 'Оба не появятся никогда: работает либо if, либо else, только один.', 'Both never appear: either if runs or else does, only one.');
+const BOTH_NO = L3("Ikkalasi birga hech qachon chiqmaydi: yo if ishlaydi, yo else, faqat bittasi.", 'Оба не появятся никогда: работает либо if, либо else, только один.', 'Both never appear: either if runs or else does, only one.');
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ТЕКСТЫ. Звучат: say, steps, ok, msgs, hints, help, why, right, wrong, no …; печатаются: eyebrow, ask, q, code, opts.
@@ -6901,9 +6903,9 @@ const C = {
       'Дверь закрыта: в консоли «Нужен ключ». Смотри: первая строка с сообщением погасла, JavaScript её пропустил. Теперь возьми ключ.',
       'The door stayed shut: the console says You need a key. Look: the first message line went grey, JavaScript skipped it. Now take the key.'),
     took: L3("Kalit sizda! Birinchi qatorga qarang: endi hasKey qutisida true. Yana ishga tushiring.", 'Ключ у тебя! Смотри на первую строку: теперь в hasKey лежит true. Запусти ещё раз.', 'You’ve got the key! Look at the first line: now hasKey holds true. Run it again.'),
-    works: L3("Eshik ochildi! Kod o'sha-o'sha, faqat qutidagi qiymat o'zgardi, dastur esa boshqa yo'ldan ketdi. Bu if, ya'ni agar degani: dastur shartga qarab o'zi qaror qiladi.",
-      'Дверь открылась! Код тот же, изменилось только значение в коробке, а программа пошла другим путём. Это if, то есть «если»: программа сама решает по условию.',
-      'The door opened! The code is the same, only the value in the box changed, yet the program took a different path. This is if: the program decides by itself based on a condition.'),
+    works: L3("Eshik ochildi! Kod o'sha-o'sha, faqat qutidagi qiymat o'zgardi, dastur esa boshqa yo'ldan ketdi. Bu if, ya'ni agar degani: dastur shartga qarab o'zi qaror qiladi. Qavs ichida qutining o'zi ham tura oladi: unda true yoki false bo'lsa, shuning o'zi shart bo'ladi.",
+      'Дверь открылась! Код тот же, изменилось только значение в коробке, а программа пошла другим путём. Это if, то есть «если»: программа сама решает по условию. В скобках может стоять и сама коробка: если в ней true или false, она и есть условие.',
+      'The door opened! The code is the same, only the value in the box changed, yet the program took a different path. This is if: the program decides by itself based on a condition. The brackets can hold the box itself: if it holds true or false, that is the condition.'),
     riddle: L3("Bugun shartlarni o'rganamiz. Lekin oldin topishmoq. Menimcha, shart false bo'lsa va else yo'q bo'lsa, dastur shu joyda to'xtaydi: pastdagi qatorlar endi ishlamaydi. Men haqmanmi? Dars davomida bilib olamiz.",
       'Сегодня изучаем условия. Но сначала загадка. По-моему, если условие false и else нет, программа останавливается прямо там: строки ниже больше не работают. Прав ли я? Узнаем по ходу урока.',
       'Today we learn conditions. But first, a riddle. I think if the condition is false and there’s no else, the program stops right there: the lines below don’t run anymore. Am I right? We’ll find out during the lesson.'),
@@ -6918,7 +6920,7 @@ const C = {
       'Давай медленно посмотрим, как работает if. Код запустится дважды: сначала монет много, потом мало.',
       'Let’s slowly see how if works. The code runs twice: first with lots of coins, then with few.'),
     steps: [
-      L3("if dan keyin qavs ichida shart turadi, ya'ni savol degani: tanga yuzdan ko'pmi? Hisob qatoriga qarang: bir yuz yigirma yuzdan katta, javob true.",
+      L3("if so'zidan keyin qavs ichida shart turadi, ya'ni savol degani: tanga yuzdan ko'pmi? Hisob qatoriga qarang: bir yuz yigirma yuzdan katta, javob true.",
         'После if в круглых скобках стоит условие — это вопрос: монет больше ста? Смотри на «Расчёт»: сто двадцать больше ста, ответ true.',
         'After if, the condition sits in round brackets: it’s a question, are there more than a hundred coins? Look at the Calculation: a hundred and twenty is greater than a hundred, the answer is true.'),
       L3("Shart true bo'lgani uchun JavaScript jingalak qavslar ichiga kirdi va xabarni chiqardi. Jingalak qavslar ichidagi qatorlar blok deyiladi.",
@@ -6933,36 +6935,51 @@ const C = {
       L3("true bo'lsa, blok ishlaydi. false bo'lsa, blok o'tkazib yuboriladi.", 'true — блок выполняется. false — блок пропускается.', 'true: the block runs. false: the block is skipped.'),
       L3("Hayotda ham shunday: agar yomg'ir yog'sa, soyabon olaman. Yog'masa, olmayman.", 'В жизни так же: если идёт дождь, беру зонт. Не идёт — не беру.', 'Same in life: if it’s raining, I take an umbrella. If not, I don’t.')
     ],
-    ask: L3('Kuzating: shart true yoki false?', 'Смотри: условие true или false?', 'Watch: is the condition true or false?'),
+    ask: L3("Qarang-chi: shart true yoki false bo'ladi?", 'Посмотри: условие true или false?', 'Take a look: is the condition true or false?'),
     askDone: L3("true: blok ishlaydi · false: o'tkazib yuboriladi", 'true — блок работает · false — пропускается', 'true: the block runs · false: it’s skipped')
   },
   s3: {
     eyebrow: L3('Xabar chiqadimi?', 'Будет сообщение?', 'Will there be a message?'),
-    say: L3("Endi siz bashorat qiling. Kodga qarang: konsolda xabar chiqadimi yoki yo'qmi?", 'Теперь предскажи. Смотри на код: появится ли сообщение в консоли?', 'Now you predict. Look at the code: will a message appear in the console?'),
+    say: L3("Endi navbat sizga: taxmin qiling. Kodga qarang: konsolda xabar chiqadimi yoki yo'qmi?", 'Теперь предскажи. Смотри на код: появится ли сообщение в консоли?', 'Now you predict. Look at the code: will a message appear in the console?'),
     ask: L3('Konsolda xabar chiqadimi?', 'Сообщение появится?', 'Will a message appear?'),
     rounds: [
       { code: L3(['let score = 80;', 'if (score > 50) {', '  console.log("Yulduz oldingiz!");', '}'], ['let score = 80;', 'if (score > 50) {', '  console.log("Звезда твоя!");', '}'], ['let score = 80;', 'if (score > 50) {', '  console.log("You got a star!");', '}']),
-        opts: YES_NO, a: 0, why: L3("Sakson ellikdan katta, true: blok ishlaydi.", 'Восемьдесят больше пятидесяти, true: блок работает.', 'Eighty is greater than fifty, true: the block runs.') },
+        opts: YES_NO, a: 0, why: L3("Sakson ellikdan katta, true: blok ishlaydi.", 'Восемьдесят больше пятидесяти, true: блок работает.', 'Eighty is greater than fifty, true: the block runs.'),
+        twin: { code: L3(['let stars = 9;', 'if (stars > 5) {', '  console.log("Yangi daraja!");', '}'], ['let stars = 9;', 'if (stars > 5) {', '  console.log("Новый уровень!");', '}'], ['let stars = 9;', 'if (stars > 5) {', '  console.log("New level!");', '}']),
+          opts: YES_NO, a: 0, why: L3("To'qqiz beshdan katta, true: blok ishlaydi.", 'Девять больше пяти, true: блок работает.', 'Nine is greater than five, true: the block runs.') } },
       { code: L3(['let lives = 0;', 'if (lives > 0) {', '  console.log("Yuguring!");', '}'], ['let lives = 0;', 'if (lives > 0) {', '  console.log("Беги!");', '}'], ['let lives = 0;', 'if (lives > 0) {', '  console.log("Run!");', '}']),
-        opts: YES_NO, a: 1, why: L3("Nol noldan katta emas, false: blok o'tkazib yuboriladi.", 'Ноль не больше нуля, false: блок пропускается.', 'Zero isn’t greater than zero, false: the block is skipped.') },
-      { code: L3(['let level = 3;', 'if (level === 3) {', '  console.log("Boss keldi!");', '}'], ['let level = 3;', 'if (level === 3) {', '  console.log("Пришёл босс!");', '}'], ['let level = 3;', 'if (level === 3) {', '  console.log("The boss is here!");', '}']),
-        opts: YES_NO, a: 0, why: L3("Uch uchga teng, true: boss keldi.", 'Три равно трём, true: босс пришёл.', 'Three equals three, true: the boss is here.') },
+        opts: YES_NO, a: 1, why: L3("Nol noldan katta emas, false: blok o'tkazib yuboriladi.", 'Ноль не больше нуля, false: блок пропускается.', 'Zero isn’t greater than zero, false: the block is skipped.'),
+        twin: { code: L3(['let coins = 10;', 'if (coins > 10) {', '  console.log("Do\'kon ochildi!");', '}'], ['let coins = 10;', 'if (coins > 10) {', '  console.log("Магазин открыт!");', '}'], ['let coins = 10;', 'if (coins > 10) {', '  console.log("The shop is open!");', '}']),
+          opts: YES_NO, a: 1, why: L3("O'n o'ndan katta emas, false: blok o'tkazib yuboriladi.", 'Десять не больше десяти, false: блок пропускается.', 'Ten isn’t greater than ten, false: the block is skipped.') } },
+      { code: L3(['let hasShield = true;', 'if (hasShield) {', '  console.log("Qalqon sizni asradi!");', '}'], ['let hasShield = true;', 'if (hasShield) {', '  console.log("Щит тебя спас!");', '}'], ['let hasShield = true;', 'if (hasShield) {', '  console.log("The shield saved you!");', '}']),
+        opts: YES_NO, a: 0, why: L3("Qavs ichida qutining o'zi turibdi, unda esa true. Demak, shart true: blok ishlaydi.", 'В скобках сама коробка, а в ней true. Значит, условие true: блок работает.', 'The brackets hold the box itself, and it holds true. So the condition is true: the block runs.'),
+        twin: { code: L3(['let hasMap = false;', 'if (hasMap) {', '  console.log("Xazina topildi!");', '}'], ['let hasMap = false;', 'if (hasMap) {', '  console.log("Сокровище найдено!");', '}'], ['let hasMap = false;', 'if (hasMap) {', '  console.log("Treasure found!");', '}']),
+          opts: YES_NO, a: 1, why: L3("hasMap qutisida false: blok o'tkazib yuboriladi.", 'В hasMap false: блок пропускается.', 'hasMap holds false: the block is skipped.') } },
       { code: L3(['let pin = "5";', 'if (pin === 5) {', '  console.log("Ochildi!");', '}'], ['let pin = "5";', 'if (pin === 5) {', '  console.log("Открыто!");', '}'], ['let pin = "5";', 'if (pin === 5) {', '  console.log("Unlocked!");', '}']),
-        opts: YES_NO, a: 1, why: L3("Qo'shtirnoqdagi besh matn, qo'shtirnoqsiz besh esa son. Turlari har xil, false.", 'Пять в кавычках — текст, а пять без кавычек — число. Типы разные, false.', 'Five in quotes is text, five without quotes is a number. Different types, false.') }
+        opts: YES_NO, a: 1, why: L3("Qo'shtirnoqdagi besh matn, qo'shtirnoqsiz besh esa son. Turlari har xil, false.", 'Пять в кавычках — текст, а пять без кавычек — число. Типы разные, false.', 'Five in quotes is text, five without quotes is a number. Different types, false.'),
+        twin: { code: L3(['let code = "7";', 'if (code === 7) {', '  console.log("Ochildi!");', '}'], ['let code = "7";', 'if (code === 7) {', '  console.log("Открыто!");', '}'], ['let code = "7";', 'if (code === 7) {', '  console.log("Unlocked!");', '}']),
+          opts: YES_NO, a: 1, why: L3("Qo'shtirnoqdagi yetti matn, oddiy yetti esa son. Turlari har xil, false.", 'Семь в кавычках — текст, просто семь — число. Типы разные, false.', 'Seven in quotes is text, plain seven is a number. Different types, false.') } }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3('Xuddi shunday!', 'Точно!', 'Exactly!'), L3('Barakalla!', 'Молодец!', 'Well done!')],
     hint1: L3("Oldin shartni hisoblang: true yoki false?", 'Сначала посчитай условие: true или false?', 'First work out the condition: true or false?'),
     hint2: L3("true bo'lsa, xabar chiqadi. false bo'lsa, blok o'tkazib yuboriladi.", 'true — сообщение будет. false — блок пропускается.', 'true: the message appears. false: the block is skipped.'),
     ok: L3("Zo'r! Siz shartni xuddi JavaScript kabi o'qiyapsiz.", 'Супер! Ты читаешь условие как JavaScript.', 'Awesome! You read conditions just like JavaScript.')
   },
   s4: {
-    eyebrow: L3("if ni yig'ing", 'Собери if', 'Build the if'),
+    eyebrow: L3("if shartini yig'ing", 'Собери if', 'Build the if'),
     code: L3(['let score = 80;', 'if (score > 50) {', '  console.log("Yulduz oldingiz!");', '}'], ['let score = 80;', 'if (score > 50) {', '  console.log("Звезда твоя!");', '}'], ['let score = 80;', 'if (score > 50) {', '  console.log("You got a star!");', '}']),
-    say: L3("Voy, qatorlar aralashib ketdi! Ularni to'g'ri tartibda bosing va if ni qayta yig'ing.", 'Ой, строки перепутались! Нажимай их в правильном порядке и собери if заново.', 'Oops, the lines got mixed up! Tap them in the right order and rebuild the if.'),
+    say: L3("Voy, qatorlar aralashib ketdi! Ularni to'g'ri tartibda bosing va if shartini qayta yig'ing.", 'Ой, строки перепутались! Нажимай их в правильном порядке и собери if заново.', 'Oops, the lines got mixed up! Tap them in the right order and rebuild the if.'),
     ask: L3('Qatorlarni tartib bilan bosing', 'Нажимай строки по порядку', 'Tap the lines in order'),
+    // Промах: сначала — почему нажатая строка ещё не может стоять здесь (early[j]); второй промах на том же месте — piece[k].
+    early: [
+      null,
+      L3("if score qutisiga qaraydi, lekin bu quti hali yo'q. Oldin quti paydo bo'lishi kerak.", 'if смотрит в коробку score, а её ещё нет. Сначала должна появиться коробка.', 'if looks at the score box, but it doesn’t exist yet. The box has to appear first.'),
+      L3("Bu qator blok ichida yashaydi, blok esa hali ochilmagan.", 'Эта строка живёт внутри блока, а блок ещё не открыт.', 'This line lives inside the block, and the block isn’t open yet.'),
+      L3("Yopuvchi jingalak qavs blokni yopadi. U eng oxirida keladi.", 'Закрывающая фигурная скобка закрывает блок. Она идёт в самом конце.', 'The closing curly brace closes the block. It comes at the very end.')
+    ],
     piece: [
       L3("Oldin quti kerak: if unga qaraydi. let bilan boshlanadigan qatorni toping.", 'Сначала нужна коробка: if будет на неё смотреть. Найди строку с let.', 'First you need the box: if will look at it. Find the line with let.'),
-      L3("Endi savol: if va qavs ichida shart, oxirida ochuvchi jingalak qavs.", 'Теперь вопрос: if и условие в скобках, в конце открывающая фигурная скобка.', 'Now the question: if with the condition in brackets, ending with an opening curly brace.'),
+      L3("Endi savol qatori: if, qavs ichida shart va oxirida ochuvchi jingalak qavs turgan qatorni toping.", 'Теперь вопрос: if и условие в скобках, в конце открывающая фигурная скобка.', 'Now the question: if with the condition in brackets, ending with an opening curly brace.'),
       L3("Blok ichida nima bo'ladi? Xabar chiqaradigan qator.", 'Что внутри блока? Строка, которая выводит сообщение.', 'What goes inside the block? The line that prints the message.'),
       L3("Blokni yopish kerak: yopuvchi jingalak qavs.", 'Блок нужно закрыть: закрывающая фигурная скобка.', 'The block needs closing: the closing curly brace.')
     ],
@@ -6975,25 +6992,25 @@ const C = {
   },
   s5: {
     eyebrow: L3('Shartni yozing', 'Напиши условие', 'Write the condition'),
-    say: L3("Yangi daraja faqat ochko yuzdan ko'p bo'lganda ochilsin. Qavs ichiga shu shartni yozing va ishga tushiring.", 'Новый уровень должен открываться, только когда очков больше ста. Впиши это условие в скобки и запусти.', 'The new level should open only when the score is above a hundred. Type that condition into the brackets and run it.'),
-    ask: L3('Shart: score 100 dan katta', 'Условие: score больше 100', 'Condition: score greater than 100'),
-    ph: L3('score …', 'score …', 'score …'),
+    say: L3("Endi shartni o'zingiz yozing. Qoida: jon qolmasa, o'yin tugaydi, Game over. Shu qoidani qanday shartga aylantirasiz? Qavs ichiga yozing-da, ishga tushiring.", 'Теперь напиши условие сам. Правило: жизней не осталось — игра окончена, Game over. Как превратить это правило в условие? Впиши его в скобки и запусти.', 'Now write the condition yourself. Rule: no lives left means Game over. How do you turn that into a condition? Type it in the brackets and run.'),
+    ask: L3("Qoidaga mos shart yozing", 'Напиши условие под правило', 'Write a condition for the rule'),
+    goal: L3("Qoida: jon qolmasa, Game over", 'Правило: жизней не осталось — Game over', 'Rule: no lives left means Game over'),
+    ph: L3('lives …', 'lives …', 'lives …'),
     msgs: {
       empty: L3("Qavs ichiga shart yozing.", 'Впиши условие в скобки.', 'Type a condition into the brackets.'),
       syntax: L3("JavaScript buni tushunmadi. Shakl: quti nomi, belgi, son.", 'JavaScript не понял. Форма: имя коробки, знак, число.', 'JavaScript didn’t understand. The shape: box name, sign, number.'),
-      name: L3("Bunday quti yo'q. Quti nomi score, kichik harflar bilan.", 'Такой коробки нет. Имя коробки — score, маленькими буквами.', 'There’s no such box. The box name is score, in lowercase.'),
-      assign: L3("Bitta teng belgisi qutiga soladi, solishtirmaydi. Bu yerda katta belgisi kerak.", 'Один знак равно кладёт в коробку, а не сравнивает. Здесь нужен знак «больше».', 'One equals sign puts into a box, it doesn’t compare. Here you need the greater-than sign.'),
-      noScore: L3("Shartda score qutisi bo'lishi kerak: biz ochkoni tekshiryapmiz.", 'В условии должна быть коробка score: мы проверяем очки.', 'The condition needs the score box: we’re checking the score.'),
-      no100: L3("Ochkoni yuz bilan solishtiring.", 'Сравни очки со ста.', 'Compare the score with a hundred.'),
-      dir: L3("Xabar chiqmadi: shart false bo'ldi. Belgi qaysi tomonga qaraganini tekshiring: score kattami?", 'Сообщения нет: условие получилось false. Проверь, куда смотрит знак: score больше?', 'No message: the condition came out false. Check which way the sign points: is score greater?'),
-      always: L3("Ochko ellik bo'lsa ham daraja ochilyapti. Shart faqat ochko yuzdan ko'p bo'lganda true bo'lsin.", 'Уровень открывается, даже когда очков пятьдесят. Условие должно быть true, только когда очков больше ста.', 'The level opens even with a score of fifty. The condition must be true only when the score is above a hundred.')
+      name: L3("Bunday quti yo'q. Quti nomi lives, kichik harflar bilan.", 'Такой коробки нет. Имя коробки — lives, маленькими буквами.', 'There’s no such box. The box name is lives, in lowercase.'),
+      assign: L3("Bitta tenglik belgisi qutiga soladi, solishtirmaydi. Bu yerda solishtiradigan belgi kerak.", 'Один знак равно кладёт в коробку, а не сравнивает. Нужен знак, который сравнивает.', 'One equals sign puts into a box, it doesn’t compare. You need a comparing sign.'),
+      noLives: L3("Shartda lives qutisi bo'lishi kerak: biz jonni tekshiryapmiz.", 'В условии должна быть коробка lives: мы проверяем жизни.', 'The condition needs the lives box: we’re checking the lives.'),
+      dir: L3("Game over chiqmadi: jon nolta, lekin shart false bo'ldi. Belgini va sonni tekshiring: shart jon qolmadimi, deb so'rayaptimi?", 'Game over не вышел: жизней ноль, а условие false. Проверь знак и число: спрашивает ли условие, что жизней не осталось?', 'No Game over: zero lives, but the condition is false. Check the sign and number: does it ask whether no lives are left?'),
+      always: L3("Jon qolgan bo'lsa ham Game over chiqyapti. Shart faqat jon qolmaganda true bo'lsin.", 'Game over выходит, даже когда жизни есть. Условие должно быть true, только когда жизней не осталось.', 'Game over shows even with lives left. The condition must be true only when none are left.')
     },
     hints: [
-      L3("O'tgan darsdagi katta belgisi esingizdami?", 'Помнишь знак «больше» из прошлого урока?', 'Remember the greater-than sign from the last lesson?'),
-      L3("score, katta belgisi, yuz.", 'score, знак «больше», сто.', 'score, the greater-than sign, a hundred.'),
+      L3("O'tgan darsdagi solishtirish belgilari esingizdami?", 'Помнишь знаки сравнения с прошлого урока?', 'Remember the comparison signs from last lesson?'),
+      L3("Jon qolmadi, ya'ni jon nolta degani. lives nolga tengmi, deb so'rang.", '«Жизней не осталось» — это «жизней ноль». Спроси, равно ли lives нулю.', 'No lives left means zero lives. Ask whether lives equals zero.'),
       L3("Namunani ko'chirib yozing.", 'Перепиши образец.', 'Copy the example.')
     ],
-    ok: L3("Zo'r! Bir yuz ellik yuzdan katta: yangi daraja ochildi. Ochko ellik bo'lsa, daraja yopiq qolardi.", 'Супер! Сто пятьдесят больше ста: новый уровень открыт. При пятидесяти очках он остался бы закрыт.', 'Awesome! A hundred and fifty is greater than a hundred: the new level is open. With fifty, it would stay locked.')
+    ok: L3("Zo'r! Jon nolta: shart true, Game over chiqdi. Jon qolganda esa bu blok o'tkazib yuboriladi.", 'Супер! Жизней ноль: условие true, вышел Game over. А когда жизни есть, блок пропускается.', 'Awesome! Zero lives: the condition is true, Game over. With lives left, the block is skipped.')
   },
   s6: {
     eyebrow: L3('else — aks holda', 'else — «иначе»', 'else means otherwise'),
@@ -7008,20 +7025,20 @@ const C = {
       L3("true bo'lsa, if bloki. false bo'lsa, else bloki.", 'true — блок if. false — блок else.', 'true: the if block. false: the else block.'),
       L3("Hayotda: agar qorningiz och bo'lsa, ovqatlanasiz, aks holda o'ynaysiz.", 'В жизни: если хочется есть — обед, иначе — игра.', 'In life: if you’re hungry, you eat; otherwise, you play.')
     ],
-    ask: L3('Kuzating: qaysi blok ishlaydi?', 'Смотри: какой блок сработает?', 'Watch: which block runs?'),
+    ask: L3('Qaysi blok ishlarkin? Kuzatib turing', 'Какой блок сработает? Следи', 'Which block will run? Keep watching'),
     askDone: L3('true: if bloki · false: else bloki', 'true — блок if · false — блок else', 'true: the if block · false: the else block')
   },
   s7: {
     eyebrow: L3('Qaysi xabar?', 'Какое сообщение?', 'Which message?'),
-    say: L3("Endi else bilan. Konsolda qaysi xabar chiqadi? Yaxshilab hisoblang.", 'Теперь с else. Какое сообщение появится в консоли? Посчитай внимательно.', 'Now with else. Which message will appear in the console? Work it out carefully.'),
+    say: L3("Endi kodda else ham bor. Konsolda qaysi xabar chiqadi? Yaxshilab hisoblang.", 'Теперь с else. Какое сообщение появится в консоли? Посчитай внимательно.', 'Now with else. Which message will appear in the console? Work it out carefully.'),
     ask: L3('Konsolda qaysi xabar chiqadi?', 'Что появится в консоли?', 'What will the console show?'),
     rounds: [
       { code: L3(['let coins = 70;', 'if (coins > 50) {', '  console.log("Qilich sizniki!");', '} else {', '  console.log("Tanga yetmaydi");', '}'], ['let coins = 70;', 'if (coins > 50) {', '  console.log("Меч твой!");', '} else {', '  console.log("Монет не хватает");', '}'], ['let coins = 70;', 'if (coins > 50) {', '  console.log("The sword is yours!");', '} else {', '  console.log("Not enough coins");', '}']),
         opts: L3(['Qilich sizniki!', 'Tanga yetmaydi', 'Ikkalasi ham'], ['Меч твой!', 'Монет не хватает', 'Оба'], ['The sword is yours!', 'Not enough coins', 'Both']), a: 0, no: { 2: BOTH_NO },
         why: L3("Yetmish ellikdan katta, true: if bloki.", 'Семьдесят больше пятидесяти, true: блок if.', 'Seventy is greater than fifty, true: the if block.') },
-      { code: L3(['let hasKey = false;', 'if (hasKey) {', '  console.log("Eshik ochildi!");', '} else {', '  console.log("Kalit kerak");', '}'], ['let hasKey = false;', 'if (hasKey) {', '  console.log("Дверь открыта!");', '} else {', '  console.log("Нужен ключ");', '}'], ['let hasKey = false;', 'if (hasKey) {', '  console.log("The door is open!");', '} else {', '  console.log("You need a key");', '}']),
-        opts: L3(['Eshik ochildi!', 'Kalit kerak', 'Ikkalasi ham'], ['Дверь открыта!', 'Нужен ключ', 'Оба'], ['The door is open!', 'You need a key', 'Both']), a: 1, no: { 2: BOTH_NO },
-        why: L3("hasKey qutisida false: else bloki ishlaydi.", 'В hasKey лежит false: работает блок else.', 'hasKey holds false: the else block runs.') },
+      { code: L3(['let hasTicket = false;', 'if (hasTicket) {', '  console.log("Marhamat, kiring!");', '} else {', '  console.log("Chipta oling");', '}'], ['let hasTicket = false;', 'if (hasTicket) {', '  console.log("Проходи!");', '} else {', '  console.log("Купи билет");', '}'], ['let hasTicket = false;', 'if (hasTicket) {', '  console.log("Come on in!");', '} else {', '  console.log("Get a ticket");', '}']),
+        opts: L3(['Marhamat, kiring!', 'Chipta oling', 'Ikkalasi ham'], ['Проходи!', 'Купи билет', 'Оба'], ['Come on in!', 'Get a ticket', 'Both']), a: 1, no: { 2: BOTH_NO },
+        why: L3("hasTicket qutisida false: else bloki ishlaydi.", 'В hasTicket false: работает блок else.', 'hasTicket holds false: the else block runs.') },
       { code: L3(['let time = 20;', 'if (time < 18) {', '  console.log("Kunduz");', '} else {', '  console.log("Kechqurun");', '}'], ['let time = 20;', 'if (time < 18) {', '  console.log("День");', '} else {', '  console.log("Вечер");', '}'], ['let time = 20;', 'if (time < 18) {', '  console.log("Day");', '} else {', '  console.log("Evening");', '}']),
         opts: L3(['Kunduz', 'Kechqurun', 'Ikkalasi ham'], ['День', 'Вечер', 'Оба'], ['Day', 'Evening', 'Both']), a: 1, no: { 2: BOTH_NO },
         why: L3("Yigirma o'n sakkizdan kichik emas, false: else bloki.", 'Двадцать не меньше восемнадцати, false: блок else.', 'Twenty isn’t less than eighteen, false: the else block.') },
@@ -7029,9 +7046,9 @@ const C = {
         opts: L3(["To'g'ri!", 'Xato', 'Ikkalasi ham'], ['Верно!', 'Ошибка', 'Оба'], ['Correct!', 'Wrong', 'Both']), a: 0, no: { 2: BOTH_NO },
         why: L3("Oldin uch karra to'rt: o'n ikki. O'n ikki o'n ikkiga teng, true.", 'Сначала три на четыре — двенадцать. Двенадцать равно двенадцати, true.', 'First three times four: twelve. Twelve equals twelve, true.') }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
-    hint1: L3("Oldin shartni hisoblang. Keyin qaysi blokka borishini ayting.", 'Сначала посчитай условие. Потом реши, в какой блок идти.', 'First work out the condition. Then decide which block to go to.'),
-    hint2: L3("true bo'lsa, birinchi xabar. false bo'lsa, else dagi xabar.", 'true — первое сообщение. false — сообщение из else.', 'true: the first message. false: the message in else.'),
+    right: [L3('Topdingiz!', 'В точку!', 'Spot on!'), L3("To'ppa-to'g'ri!", 'Абсолютно верно!', 'Absolutely right!'), L3("Zo'r!", 'Здорово!', 'Great!')],
+    hint1: L3("Oldin shartni hisoblang. Keyin qaysi blok ishlashini toping.", 'Сначала посчитай условие. Потом реши, в какой блок идти.', 'First work out the condition. Then decide which block to go to.'),
+    hint2: L3("true bo'lsa, birinchi xabar. false bo'lsa, else blokidagi xabar.", 'true — первое сообщение. false — сообщение из else.', 'true: the first message. false: the message in else.'),
     ok: L3("Ajoyib! Siz ikki yo'ldan to'g'risini tanlaysiz.", 'Отлично! Ты выбираешь верный путь из двух.', 'Excellent! You pick the right path of the two.')
   },
   s8: {
@@ -7049,7 +7066,7 @@ const C = {
       L3("Ellikdan katta bo'lmagan son yozing.", 'Впиши число, которое не больше пятидесяти.', 'Type a number that isn’t greater than fifty.'),
       L3("Masalan, yigirma yozing.", 'Например, впиши двадцать.', 'For example, type twenty.')
     ],
-    ok: L3("Zo'r! Shart false bo'ldi, JavaScript else ga o'tdi: Tanga yetmaydi.", 'Супер! Условие стало false, и JavaScript перешёл в else: «Монет не хватает».', 'Awesome! The condition became false, and JavaScript went to else: Not enough coins.')
+    ok: L3("Zo'r! Shart false bo'ldi, JavaScript else blokiga o'tdi: Tanga yetmaydi.", 'Супер! Условие стало false, и JavaScript перешёл в else: «Монет не хватает».', 'Awesome! The condition became false, and JavaScript went to else: Not enough coins.')
   },
   s9: {
     eyebrow: L3("Shart qanday bo'ladi", 'Каким бывает условие', 'What a condition can be'),
@@ -7057,7 +7074,7 @@ const C = {
     steps: [
       L3("Birinchisi oddiy: qavs ichida hasKey qutisining o'zi. Unda true bor, demak shart true.", 'Первый простой: в скобках сама коробка hasKey. В ней true, значит, условие true.', 'The first is simple: the hasKey box itself is in the brackets. It holds true, so the condition is true.'),
       L3("Blok ishladi: eshik ochildi. true yoki false saqlaydigan qutini to'g'ridan-to'g'ri shart qilib yozsa bo'ladi.", 'Блок сработал: дверь открыта. Коробку с true или false можно сразу писать условием.', 'The block ran: the door is open. A box holding true or false can be written as the condition directly.'),
-      L3("Ikkinchisi parol. Uchta teng belgisi tekshiradi: parol mos keladimi? Hisob qatoriga qarang: false! Qutida kichik k harfi, shartda esa katta K.", 'Второй — пароль. Три знака равно проверяют, совпадает ли пароль. Смотри на «Расчёт»: false! В коробке маленькая k, а в условии большая K.', 'The second is a password. Three equals signs check whether the password matches. Look at the Calculation: false! The box has a small k, but the condition has a capital K.'),
+      L3("Ikkinchisi parol. Uchta tenglik belgisi tekshiradi: parol mos keladimi? Hisob qatoriga qarang: false! Qutida kichik k harfi, shartda esa katta K.", 'Второй — пароль. Три знака равно проверяют, совпадает ли пароль. Смотри на «Расчёт»: false! В коробке маленькая k, а в условии большая K.', 'The second is a password. Three equals signs check whether the password matches. Look at the Calculation: false! The box has a small k, but the condition has a capital K.'),
       L3("Shuning uchun else ishladi: Parol xato. JavaScript uchun katta va kichik harflar har xil.", 'Поэтому сработал else: «Неверный пароль». Для JavaScript большие и маленькие буквы разные.', 'That’s why else ran: Wrong password. To JavaScript, capital and small letters are different.')
     ],
     help: [
@@ -7065,7 +7082,7 @@ const C = {
       L3("Shart bo'lishi mumkin: true yoki false qutisi, solishtirish, uchta teng.", 'Условием может быть: коробка с true или false, сравнение, три знака равно.', 'A condition can be: a box with true or false, a comparison, three equals signs.'),
       L3("Telefon paroli ham shunday: bitta harf noto'g'ri bo'lsa, ochilmaydi.", 'С паролем на телефоне так же: одна неверная буква — и не открывается.', 'A phone password works the same: one wrong letter and it won’t open.')
     ],
-    ask: L3('Kuzating: qavs ichida nima bor?', 'Смотри: что стоит в скобках?', 'Watch: what’s in the brackets?'),
+    ask: L3('Qavs ichida nima turibdi? Bir qarang', 'Что стоит в скобках? Взгляни', 'What’s in the brackets? Have a look'),
     askDone: L3('Shart: true yoki false beradigan narsa', 'Условие — всё, что даёт true или false', 'A condition: anything that gives true or false')
   },
   s10: {
@@ -7089,7 +7106,7 @@ const C = {
   },
   s11: {
     eyebrow: L3('Blokdan keyin', 'После блока', 'After the block'),
-    say: L3("Topishmoqni yechamiz. Shart false bo'lsa, dastur to'xtaydimi? Blokdan keyin yana bitta qator qo'shdim. Qarang.", 'Разгадаем загадку. Если условие false, программа останавливается? Я добавил после блока ещё одну строку. Смотри.', 'Let’s solve the riddle. If the condition is false, does the program stop? I added one more line after the block. Watch.'),
+    say: L3("Topishmoqni yechamiz. Shart false bo'lsa, dastur to'xtaydimi? Blokdan keyin yana bitta qator qo'shdim. Qani, ko'ramiz, u ishlarmikan?", 'Разгадаем загадку. Если условие false, программа останавливается? Я добавил после блока ещё одну строку. Давай посмотрим, сработает ли она.', 'Let’s solve the riddle. If the condition is false, does the program stop? I added one more line after the block. Let’s see if it runs.'),
     steps: [
       L3("Tanga o'ttizta, o'ttiz yuzdan katta emas: false. Endi nima bo'ladi?", 'Монет тридцать, тридцать не больше ста: false. Что же будет?', 'Thirty coins, thirty isn’t greater than a hundred: false. So what happens?'),
       L3("Blok o'tkazib yuborildi, lekin yopuvchi jingalak qavsdan keyingi qator ishladi: Keyingi daraja. Dastur to'xtamadi! Men xato qilibman.", 'Блок пропущен, но строка после закрывающей скобки сработала: «Следующий уровень». Программа не остановилась! Я ошибся.', 'The block was skipped, but the line after the closing brace ran: Next level. The program didn’t stop! I was wrong.'),
@@ -7100,12 +7117,12 @@ const C = {
       L3("Shart faqat blokni boshqaradi. Blokdan keyin dastur davom etadi.", 'Условие управляет только блоком. После блока программа идёт дальше.', 'The condition only controls the block. After the block, the program carries on.'),
       L3("Yo'lda ko'prik yopiq bo'lsa, uni aylanib o'tasiz, lekin yo'l davom etadi.", 'Если мост закрыт, его объезжают, но дорога продолжается.', 'If a bridge is closed, you go around it, but the road continues.')
     ],
-    ask: L3('Kuzating: blokdan keyingi qator ishlaydimi?', 'Смотри: работает ли строка после блока?', 'Watch: does the line after the block run?'),
+    ask: L3('Blokdan keyingi qator ishlarmikan? Kuzatib turing', 'Сработает ли строка после блока? Следи', 'Will the line after the block run? Keep watching'),
     askDone: L3('Blokdan keyingi qator har doim ishlaydi', 'Строка после блока работает всегда', 'The line after the block always runs')
   },
   s12: {
     eyebrow: L3('Qaysi qatorlar ishlaydi?', 'Какие строки сработают?', 'Which lines will run?'),
-    say: L3("Endi JavaScript siz bo'lasiz. Bajariladigan qatorlarni belgilang va Tekshirish tugmasini bosing. Jingalak qavsli qatorlarni belgilash shart emas.", 'Теперь JavaScript — это ты. Отметь строки, которые выполнятся, и нажми «Проверить». Строки со скобками отмечать не нужно.', 'Now you are JavaScript. Mark the lines that will run and tap Check. You don’t need to mark the brace lines.'),
+    say: L3("Endi JavaScript o'rnida sizsiz. Bajariladigan qatorlarni belgilang-da, «Tekshirish»ni bosing. Faqat yopuvchi qavs yoki else turgan qatorlarni belgilash shart emas.", 'Теперь JavaScript — это ты. Отметь строки, которые выполнятся, и нажми «Проверить». Строки, где стоит только закрывающая скобка или else, отмечать не нужно.', 'Now you are JavaScript. Mark the lines that will run and tap Check. You don’t need to mark lines with only a closing brace or else.'),
     ask: L3('Bajariladigan qatorlarni belgilang', 'Отметь строки, которые выполнятся', 'Mark the lines that will run'),
     rounds: [
       { code: L3(['let coins = 30;', 'if (coins > 100) {', '  console.log("Sovg\'a!");', '}', 'console.log("Keyingi daraja");'], ['let coins = 30;', 'if (coins > 100) {', '  console.log("Подарок!");', '}', 'console.log("Следующий уровень");'], ['let coins = 30;', 'if (coins > 100) {', '  console.log("A gift!");', '}', 'console.log("Next level");']),
@@ -7113,7 +7130,7 @@ const C = {
       { code: L3(['let lives = 2;', 'if (lives > 0) {', '  console.log("Yuguring!");', '} else {', '  console.log("Game over");', '}', 'console.log("Ochko: 120");'], ['let lives = 2;', 'if (lives > 0) {', '  console.log("Беги!");', '} else {', '  console.log("Game over");', '}', 'console.log("Очки: 120");'], ['let lives = 2;', 'if (lives > 0) {', '  console.log("Run!");', '} else {', '  console.log("Game over");', '}', 'console.log("Score: 120");']),
         why: L3("Birinchi, ikkinchi, uchinchi va yettinchi: shart true, if bloki ishlaydi, else o'tkazib yuboriladi, oxirgi qator esa har doim ishlaydi.", 'Первая, вторая, третья и седьмая: условие true, блок if работает, else пропускается, а последняя строка работает всегда.', 'Lines one, two, three and seven: the condition is true, the if block runs, else is skipped, and the last line always runs.') }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
+    right: [L3('Xuddi shunday!', 'Точно!', 'Exactly!'), L3("To'g'ri!", 'Верно!', 'Right!')],
     extra: L3("Ortiqcha qator belgilangan: u o'tkazib yuboriladigan blok ichida. Shartni hisoblang.", 'Отмечена лишняя строка: она в блоке, который пропускается. Посчитай условие.', 'An extra line is marked: it’s inside a block that gets skipped. Work out the condition.'),
     miss: L3("Bitta qator yetishmayapti. Shart qatori ham bajariladi, ishlaydigan blok ichini ham unutmang.", 'Не хватает строки. Строка с условием тоже выполняется, и не забудь про блок, который сработает.', 'A line is missing. The condition line runs too, and don’t forget the block that will run.'),
     after: L3("Blokdan keyingi qatorni unutdingiz: u har doim ishlaydi.", 'Забыта строка после блока: она работает всегда.', 'You forgot the line after the block: it always runs.'),
@@ -7129,17 +7146,17 @@ const C = {
       { lines: L3(['let coins = 120;', 'if coins > 100 {', '  console.log("Sovg\'a!");', '}'], ['let coins = 120;', 'if coins > 100 {', '  console.log("Подарок!");', '}'], ['let coins = 120;', 'if coins > 100 {', '  console.log("A gift!");', '}']), bad: 1,
         why: L3("Shart qavs ichida bo'lishi kerak. Konsol ham ikkinchi qatorni ko'rsatyapti.", 'Условие должно стоять в скобках. Консоль тоже указывает на вторую строку.', 'The condition must be in brackets. The console points to line two as well.') },
       { lines: L3(['let level = 3;', 'If (level === 3) {', '  console.log("Boss keldi!");', '}'], ['let level = 3;', 'If (level === 3) {', '  console.log("Пришёл босс!");', '}'], ['let level = 3;', 'If (level === 3) {', '  console.log("The boss is here!");', '}']), bad: 1,
-        why: L3("If katta harf bilan yozilgan. JavaScript faqat kichik harfli if ni taniydi.", 'If написан с большой буквы. JavaScript знает только if маленькими буквами.', 'If is written with a capital letter. JavaScript only knows if in lowercase.') },
+        why: L3("If katta harf bilan yozilgan. JavaScript faqat kichik harf bilan yozilgan if so'zini taniydi.", 'If написан с большой буквы. JavaScript знает только if маленькими буквами.', 'If is written with a capital letter. JavaScript only knows if in lowercase.') },
       { lines: L3(['let lives = 3;', 'if (lives = 0) {', '  console.log("Game over");', '} else {', '  console.log("Davom eting");', '}', 'console.log(lives);'], ['let lives = 3;', 'if (lives = 0) {', '  console.log("Game over");', '} else {', '  console.log("Играй дальше");', '}', 'console.log(lives);'], ['let lives = 3;', 'if (lives = 0) {', '  console.log("Game over");', '} else {', '  console.log("Keep playing");', '}', 'console.log(lives);']), bad: 1,
         ask: L3("Xato yo'q, lekin lives nolga aylandi. Qaysi qator aybdor?", 'Ошибки нет, но lives стало нулём. Какая строка виновата?', 'No error, but lives became zero. Which line is to blame?'),
         hint1: L3("Xotiradagi lives qutisiga qarang: unga nolni kim soldi?", 'Смотри на коробку lives в «Памяти»: кто положил туда ноль?', 'Look at the lives box in the Memory: who put zero in it?'),
-        why: L3("Shartda bitta teng belgisi: u solishtirmaydi, qutiga nol soladi. Solishtirish uchun uchta teng kerak.", 'В условии один знак равно: он не сравнивает, а кладёт ноль в коробку. Для сравнения нужно три.', 'The condition has one equals sign: it doesn’t compare, it puts zero into the box. Comparing takes three.') }
+        why: L3("Shartda bitta tenglik belgisi: u solishtirmaydi, qutiga nol soladi. Solishtirish uchun uchta teng kerak.", 'В условии один знак равно: он не сравнивает, а кладёт ноль в коробку. Для сравнения нужно три.', 'The condition has one equals sign: it doesn’t compare, it puts zero into the box. Comparing takes three.') }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
+    right: [L3("Ana, o'sha qator!", 'Вот она!', 'There it is!'), L3('Qoyil!', 'Здорово!', 'Nice!'), L3("To'g'ri!", 'Верно!', 'Right!')],
     wrong: L3("Bu qator joyida. Konsol va Xotiraga yana qarang.", 'Эта строка в порядке. Посмотри ещё раз на консоль и «Память».', 'This line is fine. Look at the console and the Memory again.'),
     hint1: L3("Konsoldagi qizil xabar oxirida qator raqami bor.", 'В конце красного сообщения в консоли есть номер строки.', 'The red message in the console ends with a line number.'),
     hint2: L3("Shart qatorlarini tekshiring: qavslar, kichik harf, uchta teng.", 'Проверь строки с условием: скобки, маленькие буквы, три знака равно.', 'Check the condition lines: brackets, lowercase, three equals signs.'),
-    ok: L3("Ajoyib! Endi if dagi xatolar sizdan yashirina olmaydi.", 'Отлично! Теперь ошибки в if от тебя не спрячутся.', 'Excellent! Now bugs in an if can’t hide from you.')
+    ok: L3("Ajoyib! Endi if qatoridagi xatolar sizdan yashirina olmaydi.", 'Отлично! Теперь ошибки в if от тебя не спрячутся.', 'Excellent! Now bugs in an if can’t hide from you.')
   },
   s14: {
     eyebrow: L3('Tuzating', 'Исправь', 'Fix it'),
@@ -7147,13 +7164,13 @@ const C = {
     ask: L3("Shartni tuzating: lives nolga tengmi?", 'Исправь условие: lives равно нулю?', 'Fix the condition: does lives equal zero?'),
     msgs: {
       empty: L3("Qavs ichiga shart yozing.", 'Впиши условие в скобки.', 'Type a condition into the brackets.'),
-      still: L3("Hali ham bitta teng belgisi: u qutiga soladi. Solishtirish uchun uchta teng yozing.", 'Всё ещё один знак равно: он кладёт в коробку. Для сравнения напиши три.', 'Still one equals sign: it puts into the box. Write three to compare.'),
+      still: L3("Hali ham bitta tenglik belgisi: u qutiga soladi. Solishtirish uchun uchta teng yozing.", 'Всё ещё один знак равно: он кладёт в коробку. Для сравнения напиши три.', 'Still one equals sign: it puts into the box. Write three to compare.'),
       keep: L3("Shart lives nolga tengmi, deb so'rashi kerak: lives, uchta teng, nol.", 'Условие должно спрашивать, равно ли lives нулю: lives, три знака равно, ноль.', 'The condition must ask whether lives equals zero: lives, three equals signs, zero.'),
       syntax: L3("JavaScript buni tushunmadi. Shakl: lives, uchta teng, nol.", 'JavaScript не понял. Форма: lives, три знака равно, ноль.', 'JavaScript didn’t understand. The shape: lives, three equals signs, zero.')
     },
     hints: [
       L3("Bitta teng soladi, uchta teng solishtiradi.", 'Один знак равно кладёт, три — сравнивают.', 'One equals sign puts in, three compare.'),
-      L3("Teng belgisiga yana ikkitasini qo'shing.", 'Добавь к знаку равно ещё два.', 'Add two more to the equals sign.'),
+      L3("Tenglik belgisiga yana ikkitasini qo'shing.", 'Добавь к знаку равно ещё два.', 'Add two more to the equals sign.'),
       L3("Namunani ko'chirib yozing.", 'Перепиши образец.', 'Copy the example.')
     ],
     ok: L3("Tuzatildi! Jon uchta qoldi va o'yin davom etyapti. Uchta teng faqat so'raydi, hech narsani o'zgartirmaydi.", 'Исправлено! Жизней осталось три, и игра продолжается. Три знака равно только спрашивают и ничего не меняют.', 'Fixed! Three lives remain and the game goes on. Three equals signs only ask, they change nothing.')
@@ -7176,44 +7193,128 @@ const C = {
         no: { 1: L3("Bitta teng qutiga to'rtni soladi, so'ramaydi.", 'Один знак равно кладёт четвёрку в коробку, а не спрашивает.', 'One equals sign puts four into the box, it doesn’t ask.'), 2: L3("Qo'shtirnoqdagi answer shunchaki matn, quti emas.", 'answer в кавычках — просто текст, а не коробка.', 'answer in quotes is just text, not the box.') },
         why: L3("Uchta teng qutidagi qiymatni to'rt bilan solishtiradi.", 'Три знака равно сравнивают значение коробки с четвёркой.', 'Three equals signs compare the box’s value with four.') }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3('Barakalla!', 'Молодец!', 'Well done!'), L3('Xuddi shunday!', 'Точно!', 'Exactly!')],
     hint1: L3("Qoidani o'qing: qaysi so'z belgini aytadi? Kam, ko'p yoki teng?", 'Прочитай правило: какое слово подсказывает знак? Меньше, больше или равно?', 'Read the rule: which word tells you the sign? Below, above, or equals?'),
     hint2: L3("Teng bo'lsa, uchta teng. Kam bo'lsa, kichik belgisi. Bitta teng solishtirmaydi.", 'Равно — три знака равно. Меньше — знак «меньше». Один знак равно не сравнивает.', 'Equals: three equals signs. Below: the less-than sign. One equals sign doesn’t compare.'),
     ok: L3("Zo'r! Siz qoidani shartga aylantirasiz, dasturchilar aynan shunday ishlaydi.", 'Супер! Ты превращаешь правило в условие, именно так работают программисты.', 'Awesome! You turn a rule into a condition, which is exactly what programmers do.')
   },
   s16: {
     eyebrow: L3("O'z eshigingiz", 'Своя дверь', 'Your own door'),
-    say: L3("Endi o'z eshigingizni yarating. Qancha ochko borligini, qancha kerakligini va ikkala xabarni yozing. Keyin ishga tushiring: qaysi yo'l ishlaydi?", 'Теперь создай свою дверь. Впиши, сколько очков есть, сколько нужно, и оба сообщения. Потом запусти: какой путь сработает?', 'Now create your own door. Type how many points there are, how many are needed, and both messages. Then run it: which path will run?'),
-    ask: L3("Hamma bo'sh joylarni to'ldiring va ishga tushiring", 'Заполни все пропуски и запусти', 'Fill in every gap and run it'),
-    ph: [L3('ochko', 'очки', 'score'), L3('kerak', 'нужно', 'needed'), L3('ochilsa', 'если открыто', 'if open'), L3('yopiq bo\'lsa', 'если закрыто', 'if closed')],
+    say: L3("Endi shartni ham o'zingiz yozasiz! Kartochkadagi qoidani o'qing, qavs ichiga shart yozing, ochkoni va ikkala xabarni to'ldiring. Keyin taxmin qiling: eshik ochiladimi? Javobingizni bosing, kod ishga tushadi.", 'Теперь и условие пишешь ты! Прочитай правило на карточке, впиши условие в скобки, заполни очки и оба сообщения. Потом угадай: дверь откроется? Нажми ответ, и код запустится.', 'Now you write the condition too! Read the rule on the card, type the condition, fill in the score and both messages. Then guess: will the door open? Tap your answer to run the code.'),
+    ask: L3("To'ldiring. Eshik ochiladimi? Javobingizni bosing", 'Заполни. Дверь откроется? Нажми свой ответ', 'Fill in. Will the door open? Tap your answer'),
+    goal: L3("Qoida: ochko yuzdan ko'p bo'lsa, eshik ochiladi", 'Правило: очков больше ста — дверь открывается', 'Rule: more than 100 points opens the door'),
+    askOther: L3("Ochkoni o'zgartiring: endi ikkinchi yo'l ishlasin", 'Поменяй очки: пусть сработает второй путь', 'Change the score: make the other path run'),
+    predYes: L3('Ochiladi', 'Откроется', 'It opens'),
+    predNo: L3('Ochilmaydi', 'Не откроется', 'It stays shut'),
+    ph: [L3('ochko', 'очки', 'score'), L3('score …', 'score …', 'score …'), L3('ochiq', 'открыто', 'open'), L3('yopiq', 'закрыто', 'closed')],
     msgs: {
-      nums: L3("Ikkala songa ham raqam yozing.", 'Впиши оба числа.', 'Type both numbers.'),
-      digits: L3("Sonlarga faqat raqamlar yozing.", 'В числа пиши только цифры.', 'Use digits only for the numbers.'),
+      nums: L3("Ochkoga son yozing.", 'Впиши очки числом.', 'Type the score as a number.'),
+      digits: L3("Ochkoga faqat raqamlar yozing.", 'В очки пиши только цифры.', 'Use digits only for the score.'),
+      empty: L3("Qavs ichiga shart yozing.", 'Впиши условие в скобки.', 'Type a condition into the brackets.'),
       texts: L3("Ikkala xabarni ham yozing: eshik ochilganda va yopiq qolganda.", 'Впиши оба сообщения: когда дверь открылась и когда осталась закрытой.', 'Type both messages: when the door opens and when it stays shut.'),
+      quote: L3("Xabar ichida qo'shtirnoq bo'lmasin: ular allaqachon bor.", 'Внутри сообщения не нужны кавычки: они уже есть.', 'No quotes inside the message: they’re already there.'),
+      assign: L3("Bitta tenglik belgisi qutiga soladi, solishtirmaydi. Qoidada ko'p so'zi bor: bu yerda katta belgisi kerak.", 'Один знак равно кладёт, а не сравнивает. В правиле слово «больше» — нужен знак «больше».', 'One equals sign puts in, it doesn’t compare. The rule says more: use greater-than.'),
+      dir: L3("Belgi teskari bo'lib qoldi: shart ochko kam bo'lganda true bo'lyapti. Qoida esa ochko ko'p bo'lsa, deydi.", 'Знак наоборот: условие true, когда очков мало. А правило — когда очков больше.', 'The sign is backwards: it’s true when the score is low. The rule says when it’s higher.'),
+      noScore: L3("Shartda score qutisi bo'lishi kerak: biz ochkoni tekshiryapmiz.", 'В условии нужна коробка score: мы проверяем очки.', 'The condition needs the score box: we’re checking the score.'),
+      exact: L3("Bu shart faqat ochko aynan yuz bo'lganda true bo'ladi. Qoida esa yuzdan ko'p, deydi.", 'Это условие true, только когда очков ровно сто. А правило — больше ста.', 'This is true only at exactly 100. The rule says more than 100.'),
+      edge: L3("Oz qoldi! Lekin ochko aynan yuz bo'lsa ham eshik ochilyapti. Qoida yuzdan ko'p, deydi.", 'Почти! Но дверь открывается и при ровно ста. А правило — больше ста.', 'Close! But the door opens at exactly 100 too. The rule says more than 100.'),
+      always: L3("Ochko oz bo'lsa ham eshik ochilyapti. Shart faqat ochko yuzdan ko'p bo'lganda true bo'lsin.", 'Дверь открывается и при малом счёте. Условие должно быть true, только когда очков больше ста.', 'The door opens even with a low score. It must be true only above 100.'),
+      never: L3("Ochko yuzdan ko'p bo'lsa ham eshik ochilmayapti. Shart ochko yuzdan ko'p bo'lganda true bo'lsin.", 'Дверь не открывается, даже когда очков больше ста. Условие должно быть true, когда очков больше ста.', 'The door stays shut even above 100. It must be true when the score is over 100.'),
+      syntax: L3("JavaScript buni tushunmadi. Shakl: quti nomi, belgi, son.", 'JavaScript не понял. Форма: имя коробки, знак, число.', 'JavaScript didn’t understand. The shape: box name, sign, number.'),
+      missIf: L3("Unday emas: shart true bo'ldi, ochko yuzdan ko'p ekan, eshik ochildi. Sonni yana bir qarang-da, qayta taxmin qiling.", 'Не так: условие true, очков больше ста, дверь открылась. Посмотри на число и угадай снова.', 'Not quite: it’s true, the score is over 100, the door opened. Check the number and guess again.'),
+      missElse: L3("Unday emas: shart false bo'ldi, ochko yuzdan ko'p emas ekan, else ishladi. Sonni yana bir qarang-da, qayta taxmin qiling.", 'Не так: условие false, очков не больше ста, сработал else. Посмотри на число и угадай снова.', 'Not quite: it’s false, the score isn’t over 100, so else ran. Check the number and guess again.'),
+      same: L3("Bu yo'l allaqachon sinaldi. Ochkoni o'zgartiring: endi ikkinchi yo'l ishlasin.", 'Этот путь уже испытан. Поменяй очки: пусть сработает второй путь.', 'This path is already tested. Change the score so the other path runs.')
+    },
+    hints: [
+      L3("Qoidadagi ko'p so'zi qaysi belgiga to'g'ri keladi?", 'Какому знаку соответствует слово «больше» в правиле?', 'Which sign matches more in the rule?'),
+      L3("score, katta belgisi, yuz. Keyin ikki marta ishga tushiring: bir marta ochko ko'p, bir marta kam bo'lsin.", 'score, знак «больше», сто. Потом запусти дважды: очков больше и меньше.', 'score, greater-than, a hundred. Then run twice: once higher, once lower.'),
+      L3("Namunani ko'chirib yozing.", 'Перепиши образец.', 'Copy the example.')
+    ],
+    example: L3('score > 100 · 120 → Ochiladi · 50 → Ochilmaydi', 'score > 100 · 120 → Откроется · 50 → Не откроется', 'score > 100 · 120 → It opens · 50 → It stays shut'),
+    guessOk: L3("Taxminingiz to'g'ri chiqdi!", 'Прогноз верный!', 'Your guess was right!'),
+    wentIf: L3("Ochko yuzdan ko'p: eshik ochildi, birinchi xabar chiqdi.", 'Очков больше ста: дверь открылась, вышло первое сообщение.', 'Over 100: the door opened, the first message showed.'),
+    wentElse: L3("Ochko yetmadi: else ishladi, ikkinchi xabar chiqdi.", 'Очков не хватило: сработал else, вышло второе сообщение.', 'Not enough points: else ran, the second message showed.'),
+    again: L3("Endi ochkoni o'zgartiring-da, ikkinchi yo'lni sinab ko'ring: yana taxmin qilib, javobni bosing.", 'Теперь поменяй очки и испытай второй путь: снова угадай и нажми ответ.', 'Now change the score and test the other path: guess again and tap your answer.'),
+    ok: L3("Bu sizning dasturingiz! Shartni ham o'zingiz yozdingiz, ikkala yo'l ham ishladi: true bo'lsa if bloki, false bo'lsa else bloki.", 'Это твоя программа! И условие твоё, и оба пути сработали: true — if, false — else.', 'This is your program! You wrote the condition too, and both paths ran: true for if, false for else.')
+  },
+  s19: {
+    eyebrow: L3('Qoida', 'Правило', 'The rule'),
+    say: L3("Oxirgi topshiriq: qoidani o'zingiz shartga aylantiring. Qoidani o'qing-da, qavs ichiga shart yozing. Keyin ishga tushiring: blokdan keyingi qator nima qilarkin?", 'Последнее задание: преврати правило в условие сам. Прочитай правило и впиши условие в скобки. Потом запусти: что сделает строка после блока?', 'Last task: turn a rule into a condition yourself. Read the rule and type the condition into the brackets. Then run it: what will the line after the block do?'),
+    ask: L3('Qoidaga mos shart yozing', 'Напиши условие под правило', 'Write the condition for the rule'),
+    goal: L3("Qoida: daraja beshga teng bo'lsa, boss keladi", 'Правило: уровень равен пяти — приходит босс', 'Rule: if the level equals five, the boss comes'),
+    ph: L3('level …', 'level …', 'level …'),
+    msgs: {
+      empty: L3("Qavs ichiga shart yozing.", 'Впиши условие в скобки.', 'Type a condition into the brackets.'),
+      syntax: L3("JavaScript buni tushunmadi. Shakl: quti nomi, belgi, son.", 'JavaScript не понял. Форма: имя коробки, знак, число.', 'JavaScript didn’t understand. The shape: box name, sign, number.'),
+      name: L3("Bunday quti yo'q. Quti nomi level, kichik harflar bilan.", 'Такой коробки нет. Имя коробки — level, маленькими буквами.', 'There’s no such box. The box name is level, in lowercase.'),
+      assign: L3("Bitta tenglik belgisi qutiga beshni soladi, so'ramaydi. Tengmi, deb so'rash uchun uchta teng kerak.", 'Один знак равно кладёт пятёрку в коробку, а не спрашивает. Чтобы спросить «равно ли», нужно три.', 'One equals sign puts five into the box, it doesn’t ask. To ask whether it equals, you need three.'),
+      noLevel: L3("Shartda level qutisi bo'lishi kerak: biz darajani tekshiryapmiz.", 'В условии должна быть коробка level: мы проверяем уровень.', 'The condition needs the level box: we’re checking the level.'),
+      dir: L3("Boss kelmadi: daraja besh, lekin shart false bo'ldi. Qoidada teng so'zi bor-ku, shart shuni so'rasin.", 'Босс не пришёл: уровень пять, а условие получилось false. В правиле же слово «равен», пусть условие спрашивает именно это.', 'No boss: the level is five, but the condition came out false. The rule says equals, so the condition should ask exactly that.'),
+      always: L3("Daraja boshqa bo'lsa ham boss kelyapti. Shart faqat daraja beshga teng bo'lganda true bo'lsin.", 'Босс приходит и на другом уровне. Условие должно быть true, только когда уровень равен пяти.', 'The boss comes on other levels too. The condition must be true only when the level equals five.')
+    },
+    hints: [
+      L3("Qoidadagi teng so'ziga qarang: qaysi belgi tengmi, deb so'raydi?", 'Посмотри на слово «равен» в правиле: какой знак спрашивает «равно ли»?', 'Look at the word equals in the rule: which sign asks whether things are equal?'),
+      L3("level, uchta teng, besh.", 'level, три знака равно, пять.', 'level, three equals signs, five.'),
+      L3("Namunani ko'chirib yozing.", 'Перепиши образец.', 'Copy the example.')
+    ],
+    ok: L3("Barakalla! Boss keldi, oxirgi qator ham ishladi: blokdan keyingi qator har doim ishlaydi.", 'Ура! Босс пришёл, и последняя строка тоже сработала: строка после блока работает всегда.', 'Hooray! The boss came, and the last line ran too: the line after the block always runs.')
+  },
+  s20: {
+    eyebrow: L3('else bloki', 'Свой else', 'Your else'),
+    say: L3("Endi else blokini o'zingiz yozing. Sandiq faqat beshinchi darajadan keyin ochiladi. Aks holda o'yinchi nima ko'rsin? Bo'sh joylarga else so'zini va o'z xabaringizni yozing-da, ishga tushiring.", 'Теперь напиши блок else сам. Сундук открывается только после пятого уровня. А иначе что увидит игрок? Впиши в пропуски слово else и своё сообщение, потом запусти.', 'Now write the else block yourself. The chest opens only after level five. Otherwise, what should the player see? Type the word else and your own message into the gaps, then run it.'),
+    ask: L3('else va xabarni yozing, keyin ishga tushiring', 'Впиши else и сообщение, потом запусти', 'Type else and a message, then run it'),
+    goal: L3("Sandiq yopiq qolsa, o'yinchi xabar ko'rsin", 'Если сундук закрыт, игрок видит сообщение', 'If the chest stays shut, the player sees a message'),
+    ph: [L3("so'z", 'слово', 'word'), L3('xabar', 'сообщение', 'message')],
+    msgs: {
+      word: L3("Birinchi bo'sh joyga «aks holda» degan inglizcha so'zni yozing.", 'В первый пропуск впиши английское слово «иначе».', 'Type the word for otherwise into the first gap.'),
+      caps: L3("Bu so'z katta harf bilan yozilgan. JavaScript else so'zini faqat kichik harflar bilan taniydi.", 'Слово написано с большой буквы. JavaScript узнаёт else только маленькими буквами.', 'The word starts with a capital letter. JavaScript only knows else in lowercase.'),
+      cond: L3("else so'zidan keyin shart yozilmaydi: u if sharti false bo'lganda o'zi ishlaydi. Qavsni o'chiring.", 'После else условие не пишут: он сам работает, когда условие if — false. Убери скобки.', 'No condition after else: it runs by itself when the if condition is false. Remove the brackets.'),
+      ifWord: L3("if yangi savol beradi. Bizga esa aks holda degan so'z kerak.", 'if задаёт новый вопрос. А нам нужно слово «иначе».', 'if asks a new question. We need the word for otherwise.'),
+      other: L3("JavaScript bu so'zni tanimadi. Bu yerga aks holda degan so'z kerak.", 'JavaScript не узнал это слово. Здесь нужно слово «иначе».', 'JavaScript didn’t recognise this word. The word for otherwise goes here.'),
+      text: L3("Xabarni ham yozing: sandiq yopiq qolganda o'yinchi nima ko'radi?", 'Впиши и сообщение: что увидит игрок, когда сундук закрыт?', 'Type the message too: what does the player see when the chest stays shut?'),
       quote: L3("Xabar ichida qo'shtirnoq bo'lmasin: ular allaqachon bor.", 'Внутри сообщения не нужны кавычки: они уже есть.', 'No quotes inside the message: they’re already there.')
     },
     hints: [
-      L3("Birinchi qatorga ochko, ikkinchisiga kerakli ochko yozing.", 'В первую строку — очки, во вторую — сколько нужно.', 'First line: the score; second line: how many are needed.'),
-      L3("Xabarlar qo'shtirnoq ichida, istalgan so'zlar bilan.", 'Сообщения — в кавычках, любыми словами.', 'Messages go inside the quotes, in any words.'),
-      L3("Masalan: 120, 100, Ochildi, Yopiq.", 'Например: 120, 100, Открыто, Закрыто.', 'For example: 120, 100, Open, Closed.')
+      L3("if blokidan keyin ikkinchi yo'l qaysi so'z bilan boshlanadi?", 'С какого слова начинается второй путь после блока if?', 'Which word starts the second path after the if block?'),
+      L3("Yopuvchi qavsdan keyin else turadi. Xabarni esa istalgan so'zlar bilan yozing.", 'После закрывающей скобки стоит else. А сообщение — любыми словами.', 'After the closing brace comes else. The message can be any words.'),
+      L3("Namunani ko'chirib yozing.", 'Перепиши образец.', 'Copy the example.')
     ],
-    example: L3('120 · 100 · "Ochildi!" · "Yopiq"', '120 · 100 · "Открыто!" · "Закрыто"', '120 · 100 · "Open!" · "Closed"'),
-    wentIf: L3("Ochko kerakligidan ko'p: eshik ochildi, birinchi xabar chiqdi.", 'Очков больше, чем нужно: дверь открылась, вышло первое сообщение.', 'The score is above what’s needed: the door opened, the first message showed.'),
-    wentElse: L3("Ochko yetmadi: else ishladi, ikkinchi xabar chiqdi.", 'Очков не хватило: сработал else, вышло второе сообщение.', 'Not enough points: else ran, the second message showed.'),
-    ok: L3("Bu sizning dasturingiz! Endi u o'zi qaror qiladi.", 'Это твоя программа! Теперь она сама принимает решения.', 'This is your program! Now it makes decisions by itself.')
+    example: L3('} else {   "Sandiq yopiq"', '} else {   "Сундук закрыт"', '} else {   "The chest is locked"'),
+    ok: L3("Barakalla! Ikki beshdan katta emas: shart false, sizning else blokingiz ishladi.", 'Ура! Два не больше пяти: условие false, и сработал твой блок else.', 'Hooray! Two isn’t greater than five: the condition is false, and your else block ran.')
+  },
+  s21: {
+    eyebrow: L3('Buzuq else', 'Сломанный else', 'A broken else'),
+    say: L3("Voy, men else qo'shgandim, lekin konsol qizarib ketdi! Qizil xabarga va else qatoriga qarang: unda ortiqcha narsa bor. Tuzating-da, ishga tushiring.", 'Ой, я дописал else, а консоль покраснела! Посмотри на красное сообщение и на строку с else: там есть что-то лишнее. Исправь и запусти.', 'Oops, I added else, but the console turned red! Look at the red message and the else line: there’s something extra in it. Fix it and run.'),
+    ask: L3('else qatorini tuzating', 'Исправь строку с else', 'Fix the else line'),
+    msgs: {
+      empty: L3("Qator bo'sh qoldi. Bu yerda if blokini yopib, else blokini ochadigan qator turadi.", 'Строка пустая. Здесь стоит строка, которая закрывает блок if и открывает блок else.', 'The line is empty. This is where the line that closes the if block and opens the else block goes.'),
+      cond: L3("Hali ham else so'zidan keyin shart turibdi. else shartsiz ishlaydi: qavsni va uning ichidagini o'chiring.", 'После else всё ещё стоит условие. else работает без условия: убери скобки и то, что внутри.', 'There’s still a condition after else. else works without a condition: remove the brackets and what’s inside.'),
+      elseIf: L3("else if haqida keyingi darsda gaplashamiz. Hozir else shartsiz tursin.", 'Про else if поговорим на следующем уроке. Сейчас else пусть стоит без условия.', 'We’ll talk about else if next lesson. For now, else stands without a condition.'),
+      close: L3("if blokini yopuvchi jingalak qavs tushib qolibdi. Qator u bilan boshlansin.", 'Пропала закрывающая фигурная скобка блока if. Пусть строка начинается с неё.', 'The closing curly brace of the if block is missing. Start the line with it.'),
+      open: L3("else blokini ochuvchi jingalak qavs tushib qolibdi. Qator u bilan tugasin.", 'Пропала открывающая фигурная скобка блока else. Пусть строка заканчивается ей.', 'The opening curly brace of the else block is missing. End the line with it.'),
+      caps: L3("else kichik harflar bilan yoziladi.", 'else пишут маленькими буквами.', 'else is written in lowercase.'),
+      noElse: L3("else so'zi yo'qolibdi: endi Game over har doim chiqadi. Qavslar o'rtasida else tursin.", 'Слово else пропало: теперь Game over выходит всегда. Пусть между скобками стоит else.', 'The word else is gone: now Game over always shows. Put else between the braces.'),
+      syntax: L3("JavaScript buni tushunmadi. Shakl: yopuvchi qavs, else, ochuvchi qavs.", 'JavaScript не понял. Форма: закрывающая скобка, else, открывающая скобка.', 'JavaScript didn’t understand. The shape: closing brace, else, opening brace.')
+    },
+    hints: [
+      L3("else qatorini if qatori bilan solishtiring: else qatorida nima ortiqcha?", 'Сравни строку с else со строкой с if: что лишнее в строке с else?', 'Compare the else line with the if line: what’s extra in the else line?'),
+      L3("else yonida shart yozilmaydi: qavsni va uning ichidagini o'chiring.", 'У else нет своего условия: убери скобки и то, что внутри.', 'else has no condition of its own: remove the brackets and what’s inside.'),
+      L3("Namunani ko'chirib yozing.", 'Перепиши образец.', 'Copy the example.')
+    ],
+    ok: L3("Tuzatildi! Shart false, else bloki ishladi: Game over. else hech qachon o'z shartini so'ramaydi.", 'Исправлено! Условие false, сработал блок else: Game over. У else никогда нет своего условия.', 'Fixed! The condition is false, the else block ran: Game over. else never has a condition of its own.')
   },
   s17: {
     eyebrow: L3('Tekshiruv', 'Проверка', 'Check'),
-    say: L3("Kichik tekshiruv. Har bir gap to'g'rimi yoki noto'g'rimi? Bosing.", 'Маленькая проверка. Каждое утверждение верно или нет? Нажимай.', 'A little check. Is each statement true or false? Tap.'),
-    ask: L3("To'g'rimi yoki noto'g'rimi?", 'Верно или нет?', 'True or false?'),
+    say: L3("Qani, o'zingizni sinab ko'ring! Har bir gapni o'qing-da, u to'g'rimi yoki yo'qmi, tugmani bosib ayting.", 'Ну-ка, проверь себя! Прочитай каждое утверждение и нажми, верно оно или нет.', 'Let’s test yourself! Read each statement and tap whether it’s true or not.'),
+    ask: L3("To'g'rimi yoki yo'qmi?", 'Верно или нет?', 'True or false?'),
     rounds: [
       { q: L3("if blokidagi qatorlar har doim bajariladi.", 'Строки в блоке if выполняются всегда.', 'The lines in an if block always run.'), a: false, why: L3("Yo'q, faqat shart true bo'lganda.", 'Нет, только когда условие true.', 'No, only when the condition is true.') },
       { q: L3("else bloki shart false bo'lganda ishlaydi.", 'Блок else работает, когда условие false.', 'The else block runs when the condition is false.'), a: true, why: L3("Ha, else, ya'ni aks holda degani.", 'Да, else — это «иначе».', 'Yes, else means otherwise.') },
-      { q: L3("Shart qavs ichida yoziladi.", 'Условие пишут в круглых скобках.', 'The condition goes in round brackets.'), a: true, why: L3("Ha, if dan keyin qavs ichida.", 'Да, после if в скобках.', 'Yes, after if, in brackets.') },
-      { q: L3("if (lives = 0) lives nolga tengmi, deb so'raydi.", 'if (lives = 0) спрашивает, равно ли lives нулю.', 'if (lives = 0) asks whether lives equals zero.'), a: false, why: L3("Yo'q, bitta teng qutiga nol soladi.", 'Нет, один знак равно кладёт ноль в коробку.', 'No, one equals sign puts zero into the box.') },
+      { q: L3("Shart qavs ichida yoziladi.", 'Условие пишут в круглых скобках.', 'The condition goes in round brackets.'), a: true, why: L3("Ha, if so'zidan keyin qavs ichida.", 'Да, после if в скобках.', 'Yes, after if, in brackets.') },
+      { q: L3("if bloki ham, else bloki ham bir vaqtda ishlashi mumkin.", 'Блоки if и else могут сработать оба сразу.', 'The if and else blocks can both run at once.'), a: false, why: L3("Yo'q, ikki yo'ldan har doim faqat bittasi ishlaydi.", 'Нет, из двух путей всегда работает только один.', 'No, only one of the two paths ever runs.') },
       { q: L3("Shart false bo'lsa, dastur to'xtaydi.", 'Если условие false, программа останавливается.', 'If the condition is false, the program stops.'), a: false, why: L3("Yo'q, faqat blok o'tkazib yuboriladi, keyingi qatorlar ishlaydi.", 'Нет, пропускается только блок, дальше всё работает.', 'No, only the block is skipped, the rest runs.') }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3('Xuddi shunday!', 'Точно!', 'Exactly!'), L3('Barakalla!', 'Молодец!', 'Well done!'), L3('Topdingiz!', 'В точку!', 'Spot on!'), L3("Zo'r!", 'Здорово!', 'Great!')],
     hint1: L3("Darsda ko'rganlaringiz esingizdami?", 'Вспомни, что было на уроке.', 'Remember what you saw in the lesson.'),
     hint2: L3("true bo'lsa if bloki, false bo'lsa else bloki, blokdan keyin dastur davom etadi.", 'true — блок if, false — блок else, после блока программа идёт дальше.', 'true: the if block, false: the else block, after the block the program carries on.'),
     ok: L3("Ajoyib! Siz shartlarni bilasiz.", 'Отлично! Ты знаешь условия.', 'Excellent! You know conditions.')
@@ -7224,8 +7325,8 @@ const C = {
       { k: 'riddle', text: L3("Esingizdami, men shart false bo'lsa, dastur to'xtaydi, degandim? Xato qilibman! Faqat blok o'tkazib yuboriladi, blokdan keyingi qatorlar baribir ishlaydi.",
         'Помнишь, я говорил, что при false программа останавливается? Я ошибся! Пропускается только блок, строки после него всё равно работают.',
         'Remember when I said the program stops when the condition is false? I was wrong! Only the block is skipped, the lines after it still run.') },
-      { k: 'if', text: L3("if shart true bo'lsa, jingalak qavslar ichidagi blokni bajaradi.", 'if выполняет блок в фигурных скобках, когда условие true.', 'if runs the block in curly braces when the condition is true.') },
-      { k: 'else', text: L3("else shart false bo'lganda ishlaydi. Ikki yo'ldan har doim faqat bittasi.", 'else работает, когда условие false. Из двух путей — всегда только один.', 'else runs when the condition is false. Of the two paths, always just one.') },
+      { k: 'if', text: L3("Shart true bo'lsa, if jingalak qavslar ichidagi blokni bajaradi.", 'if выполняет блок в фигурных скобках, когда условие true.', 'if runs the block in curly braces when the condition is true.') },
+      { k: 'else', text: L3("else shart false bo'lganda ishlaydi. Ikki yo'ldan har doim faqat bittasi ishlaydi.", 'else работает, когда условие false. Из двух путей всегда работает только один.', 'else runs when the condition is false. Of the two paths, only one ever runs.') },
       { k: 'cond', text: L3("Shart qavs ichida turadi: solishtirish, uchta teng yoki true va false qutisi.", 'Условие стоит в скобках: сравнение, три знака равно или коробка с true и false.', 'The condition goes in brackets: a comparison, three equals signs, or a box with true and false.') },
       { k: null, text: L3("Barakalla! Endi dasturingiz o'zi qaror qiladi. Keyingi darsda shartlar davom etadi: bir nechta yo'l va ikkita shart birga.",
         'Ура! Теперь твоя программа сама принимает решения. На следующем уроке условия продолжаются: несколько путей и два условия сразу.',
@@ -7944,7 +8045,7 @@ function GoalCard({ goal, n, total, done, doneText }) {
 }
 
 // Ключи реплик урока — для прогрева озвучки (heroLines).
-Object.assign(SPOKEN, { steps: 1, help: 1, hint1: 1, hint2: 1, hints: 1, why: 1, right: 1, rounds: 1, ok: 1, wrong: 1, msgs: 1, works: 1, riddle: 1, locked: 1, took: 1, piece: 1, extra: 1, miss: 1, after: 1, wentIf: 1, wentElse: 1, no: 1 });
+Object.assign(SPOKEN, { steps: 1, help: 1, hint1: 1, hint2: 1, hints: 1, why: 1, right: 1, rounds: 1, ok: 1, wrong: 1, msgs: 1, works: 1, riddle: 1, locked: 1, took: 1, piece: 1, extra: 1, miss: 1, after: 1, wentIf: 1, wentElse: 1, no: 1, early: 1, guessOk: 1, again: 1 });
 Object.assign(NOT_SPOKEN_IN, { rounds: { q: 1, a: 1, v: 1, code: 1, opts: 1, lines: 1, bad: 1, want: 1, ask: 1 } });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -8997,7 +9098,9 @@ function useKzLadder(active) {
   }, [pulse]);
   const bump = useCallback(() => setLv((l) => Math.min(3, l + 1)), []);
   const reset = useCallback(() => { setLv(0); asked.current = 0; }, []);
-  return { lv, bump, reset, asked };
+  // clear — новая ступень с нуля (следующий раунд), счёт подсказок для журнала остаётся
+  const clear = useCallback(() => setLv(0), []);
+  return { lv, bump, reset, clear, asked };
 }
 const hintAt = (lv, hints) => (lv > 0 && hints && hints[lv - 1] ? hints[lv - 1] : null);
 const navOf = (p, canGo) => <><BackBtn onPrev={p.prev} /><NextBtn disabled={!canGo} onClick={p.next} /></>;
@@ -9479,6 +9582,8 @@ function jsLex(src, tolerant) {
   return out;
 }
 const tokDesc = (k) => (!k ? null : k.t === 'id' ? "Unexpected identifier '" + k.v + "'" : k.t === 'str' ? 'Unexpected string' : k.t === 'num' ? 'Unexpected number' : "Unexpected token '" + k.v + "'");
+// Короткое последнее слово ошибки ('x', ===) не отрывается на новую строку консоли (UX-прогон 02.12.2026).
+const noOrphan = (t) => String(t).replace(/ (?=\S{1,8}$)/, '\u00a0');
 // Разбор списка лексем (у каждой — номер строки ln). Бросает { syn, ln } при синтаксической ошибке.
 function jsParse(ts, lastLn) {
   let i = 0;
@@ -9804,7 +9909,7 @@ function JsConsole({ items, hl, empty, cls }) {
         {list.map((x, i) => (
           <div key={i} className={'j1-con-row is-' + x.type + (hl === i ? ' is-hl' : '') + ' kz-a-drop'} style={{ '--dl': (i * 0.12) + 's' }}>
             {x.type === 'err' ? <i className="j1-con-x" aria-hidden="true">×</i> : null}
-            <span className={'j1-con-t' + (x.num ? ' is-num' : '')}>{x.type === 'alert' ? 'alert: ' + x.text : x.text}</span>
+            <span className={'j1-con-t' + (x.num ? ' is-num' : '')}>{x.type === 'alert' ? 'alert: ' + x.text : x.type === 'err' ? noOrphan(x.text) : x.text}</span>
             <em>{(x.file || 'script.js') + ':' + x.line}</em>
           </div>
         ))}
@@ -9993,10 +10098,10 @@ function JsCalc({ steps, cls, still }) {
       <span className="j4-calc-h">{pick(J4_CALC)}</span>
       <div className="j4-calc-row">
         {list.slice(0, k).map((t, i) => (
-          <React.Fragment key={i + ':' + t}>
+          <span key={i + ':' + t} className="j4-calc-g">
             {i > 0 ? <i className="j4-calc-arr" aria-hidden="true">→</i> : null}
             <code className={'j4-calc-st kz-a-drop' + (i === list.length - 1 ? ' is-res' : '') + (i === k - 1 ? ' is-cur' : '')}>{jsParts(t)}</code>
-          </React.Fragment>
+          </span>
         ))}
         {!list.length ? <span className="j4-calc-empty">…</span> : null}
       </div>
@@ -10013,7 +10118,7 @@ function JsCalc({ steps, cls, still }) {
 const sp1 = () => <span className="c1-sp">{' '}</span>;
 const spaced1 = (parts) => (parts || []).map((x) => (x === ' ' ? sp1() : x));
 const codeLine = (k, parts, extra) => Object.assign({ k, d: 0, place: k, parts: spaced1(parts) }, extra || {});
-const CYR_JS = L3("Harflar kirillchada yozilganga o'xshaydi. JavaScript buyruqlari lotin harflarida yoziladi: klaviaturani EN ga almashtiring.",
+const CYR_JS = L3("Harflar kirillchada yozilganga o'xshaydi. JavaScript buyruqlari lotin harflarida yoziladi: klaviaturani ingliz tiliga almashtiring.",
   'Похоже, буквы набраны по-русски. Команды JavaScript пишут английскими буквами: переключи клавиатуру на EN.',
   'Looks like some letters are Cyrillic. JavaScript commands use English letters: switch your keyboard to EN.');
 const hasCyr = (s) => /[Ѐ-ӿ]/.test(String(s || '').replace(/(["'`]).*?\1/g, ''));
@@ -10029,6 +10134,22 @@ function useShowHelp(help) {
   return { now: lad.lv > 0 ? num(Math.min(lad.lv, help.length)) : null, next: help[Math.min(lad.lv, help.length - 1)] };
 }
 const shake = (set, k) => { set(k); setTimeout(() => set(null), 700); };
+// Похвала раунда: массив — по очереди (чтобы «To'g'ri!» не звучало каждый раз).
+const praiseAt = (x, r) => (Array.isArray(x) ? x[r % x.length] : x);
+// Раунды с близнецом (s3; из урока 4, 02.12.2026): промах в раунде с полем twin вставляет после него похожий раунд —
+// засчитывается, только если ответить и на него (перебором не пройти). q — текущий список раундов, add(r) → true, если близнец добавлен.
+function useTwins(rounds) {
+  const [q, setQ] = useState(rounds);
+  const added = useRef({});
+  const add = (r) => {
+    const R = q[r];
+    if (!R || !R.twin || added.current[r]) return false;
+    added.current[r] = true;
+    setQ((x) => x.slice(0, r + 1).concat([Object.assign({ isTwin: true }, R.twin)], x.slice(r + 1)));
+    return true;
+  };
+  return { q, add };
+}
 const arrOf = (pick, x) => (Array.isArray(x) ? x : pick(x));
 // Кнопка «Запустить» (без клавиш символов).
 function RunBar({ onRun, ready, canTap, label }) {
@@ -10039,6 +10160,9 @@ function RunBar({ onRun, ready, canTap, label }) {
     </div>
   );
 }
+// Та же причина ещё раз: панель рамки закрыта на этом тексте («Попробовать ещё») —
+// через раз к тексту дописывается невидимый U+200B, и панель открывается снова.
+const zwOdd = (m, n) => { if (!m || typeof m !== 'object' || n % 2 === 0) return m; const o = {}; for (const k in m) o[k] = m[k] + '\u200B'; return o; };
 // Общий ход задания с запуском кода: попытки, ступени помощи, сообщение.
 function useRunTask(hints) {
   const lad = useKzLadder(true);
@@ -10046,7 +10170,7 @@ function useRunTask(hints) {
   const st = useRef({ tries: 0, misses: 0 });
   return {
     lad, msg, setMsg, st,
-    miss: (m, sayNow) => { st.current.tries += 1; st.current.misses += 1; sfx('soft', true); setMsg(m); sayNow(m, 'think'); if (st.current.misses >= 2) lad.bump(); },
+    miss: (m, sayNow) => { st.current.tries += 1; st.current.misses += 1; sfx('soft', true); setMsg(zwOdd(m, st.current.misses)); sayNow(m, 'think'); if (st.current.misses >= 2) lad.bump(); },
     hit: () => { st.current.tries += 1; setMsg(null); },
     now: () => msg || hintAt(lad.lv, hints),
     next: () => hintAt(Math.min(3, lad.lv + 1), hints),
@@ -10235,15 +10359,18 @@ function Predict({ p, id, type }) {
   const log = useLog();
   const [rec, put] = useRec(id);
   const solved = !!(rec && rec.done);
+  const tw = useTwins(c.rounds);
+  const RS = tw.q;
   const [r, setR] = useState(solved ? c.rounds.length - 1 : 0);
   const [okK, setOkK] = useState(solved ? c.rounds[c.rounds.length - 1].a : null);
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
-  const R = c.rounds[r];
+  const R = RS[r];
   const code0 = codeOfL(pick, R.code);
   const opts = arrOf(pick, R.opts);
   const code = okK != null && c.fill ? code0.map((l) => l.replace('___', opts[okK])) : code0;
@@ -10254,15 +10381,20 @@ function Predict({ p, id, type }) {
   const A = useTraceAnim(tr, r);
   const tap = (i) => {
     if (!canTap || solved || okK != null) return;
-    if (i !== R.a) { misses.current += 1; shake(setBad, i); sfx('soft', true); sayNow(R.no && R.no[i] ? R.no[i] : misses.current >= 2 ? c.hint2 : c.hint1, 'think'); if (misses.current >= 2) lad.bump(); return; }
+    if (i !== R.a) {
+      misses.current += 1; shake(setBad, i); sfx('soft', true);
+      const more = tw.add(r);
+      const m = R.no && R.no[i] ? R.no[i] : misses.current >= 2 ? c.hint2 : c.hint1;
+      sayNow(more ? joinL(m, UI.twinMore) : m, 'think'); if (misses.current >= 2) lad.bump(); return;
+    }
     sfx('ok', true); setOkK(i);
-    if (r === c.rounds.length - 1) {
+    if (r === RS.length - 1) {
       put({ done: true });
-      log({ screenId: id, type: type, correct: true, firstTry: misses.current === 0, attempts: c.rounds.length + misses.current, hints: lad.asked.current, depth: lad.lv });
+      log({ screenId: id, type: type, correct: true, firstTry: misses.current === 0, attempts: RS.length + misses.current, hints: lad.asked.current, depth: lad.lv });
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(RS[r + 1] && RS[r + 1].isTwin ? joinL(joinL(praiseAt(c.right, r), R.why), UI.twinNext) : joinL(praiseAt(c.right, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkK(null); }, reduceMotion() ? 300 : 2600 + (tr ? 0 : code.length * 420));
   };
   const lines = code.map((t, i) => jsL('l' + i, 0, t, { cls: (okK != null ? execCls(A, i + 1) : '') + (okK == null && t.indexOf('___') >= 0 ? ' is-hl' : '') }));
@@ -10272,7 +10404,7 @@ function Predict({ p, id, type }) {
         <KzAsk text={c.ask} hint={solved ? null : hintAt(lad.lv, hints)} />
         <div className={'kz-scene j1-scene j1-pair j1-predict' + (c.fill ? ' j5-fillscene' : '')}>
           <div className="kz-col">
-            <span className="j1-dots">{c.rounds.map((x, i) => <i key={i} className={i < r || (i === r && okK != null) ? 'is-done' : i === r ? 'is-now' : ''} />)}</span>
+            <span className="j1-dots">{RS.map((x, i) => <i key={i} className={(i < r || (i === r && okK != null) ? 'is-done' : i === r ? 'is-now' : '') + (x.isTwin ? ' j4x-twin' : '')} />)}</span>
             {R.q ? <div className="j5-rule kz-a-drop" key={'q' + r}>{pick(R.q)}</div> : null}
             <KzCode key={r} lines={lines} cls="kz-code-sm j1-js j1-num" />
             {okK != null && tr ? <JsCalc steps={lastCalc(code, tr, A.k)} /> : null}
@@ -10311,9 +10443,14 @@ function S4({ p }) {
   const canGo = useAdvanceGate(solved || k >= N, spoken);
   const tr = useMemo(() => (k >= N ? jsTrace(code) : null), [k]); // eslint-disable-line react-hooks/exhaustive-deps
   const A = useTraceAnim(tr);
+  const posMiss = useRef({});
   const tap = (j) => {
     if (!canTap || k >= N) return;
-    if (j !== k) { shake(setBad, j); T.miss(c.piece[k], sayNow); return; }
+    if (j !== k) {
+      // Первый промах на этом месте — почему нажатая строка ещё рано; второй — какая строка нужна сейчас.
+      const n = posMiss.current[k] || 0; posMiss.current[k] = n + 1;
+      shake(setBad, j); T.miss(n === 0 && c.early && c.early[j] ? c.early[j] : c.piece[k], sayNow); return;
+    }
     T.hit(); sfx('pop', true);
     const nk = k + 1; setK(nk);
     if (nk === N) { sfx('win', true); put({ done: true }); log(T.logRec('s4', 'assemble-if')); sayNow(c.ok, 'cheer'); }
@@ -10346,7 +10483,7 @@ function S4({ p }) {
 // =============================================================================
 // ЗАДАНИЕ С ПОЛЕМ (s5, s8, s10, s14) — строка с полем ¤; «Запустить»; проверка по смыслу — check(v) → сообщение или null.
 // =============================================================================
-function GapTask({ p, id, tpl, gapAt, check, keys, max, prefill, example, type, okVal, ready }) {
+function GapTask({ p, id, tpl, gapAt, check, keys, max, prefill, initRun, example, type, okVal, ready }) {
   const pick = usePick();
   const c = C[id];
   const log = useLog();
@@ -10358,8 +10495,8 @@ function GapTask({ p, id, tpl, gapAt, check, keys, max, prefill, example, type, 
   const [runN, setRunN] = useState(0);
   const base = pick(tpl);
   const codeOf = (v) => base.map((l) => l.replace('¤', v));
-  const [cv, setCv] = useState(solved ? rec.v : null);
-  const [tr, setTr] = useState(solved ? jsTrace(codeOf(rec.v)) : null);
+  const [cv, setCv] = useState(solved ? rec.v : initRun && prefill ? prefill : null);
+  const [tr, setTr] = useState(solved ? jsTrace(codeOf(rec.v)) : initRun && prefill ? jsTrace(codeOf(prefill)) : null);
   const A = useTraceAnim(tr, runN);
   const T = useRunTask(c.hints);
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
@@ -10405,20 +10542,36 @@ function GapTask({ p, id, tpl, gapAt, check, keys, max, prefill, example, type, 
 // Вывод строки n (с 1) в запуске.
 const ranLine = (t, n) => ranLines(t).indexOf(n) >= 0;
 const ASSIGN_RE = /(^|[^=!<>])=([^=]|$)/;
-const S5_TPL = L3(['let score = 150;', 'if (¤) {', '  console.log("Yangi daraja!");', '}'], ['let score = 150;', 'if (¤) {', '  console.log("Новый уровень!");', '}'], ['let score = 150;', 'if (¤) {', '  console.log("New level!");', '}']);
+const S5_TPL = ['let lives = 0;', 'if (¤) {', '  console.log("Game over");', '}'];
+// Проверка по смыслу: при 0 жизней блок работает, при 1 и 3 — нет (lives < 1, lives === 0, lives <= 0, 1 > lives — все верны).
+const withFirst = (codeOf, v, first) => jsTrace(codeOf(v).map((l, i) => (i === 0 ? first : l)));
 const S5 = ({ p }) => {
   const c = C.s5;
   const check = (v, t, codeOf) => {
     if (jsErr(t.items)) return /is not defined/.test(jsErr(t.items).text) ? c.msgs.name : c.msgs.syntax;
     if (ASSIGN_RE.test(v)) return c.msgs.assign;
-    if (!/\bscore\b/.test(v)) return c.msgs.noScore;
-    if (!/\b100\b/.test(v)) return c.msgs.no100;
+    if (!/\blives\b/.test(v)) return c.msgs.noLives;
     if (!ranLine(t, 3)) return c.msgs.dir;
-    const low = jsTrace(codeOf(v).map((l, i) => (i === 0 ? 'let score = 50;' : l)));
-    if (ranLine(low, 3)) return c.msgs.always;
+    if (ranLine(withFirst(codeOf, v, 'let lives = 1;'), 3) || ranLine(withFirst(codeOf, v, 'let lives = 3;'), 3)) return c.msgs.always;
     return null;
   };
-  return <GapTask p={p} id="s5" tpl={S5_TPL} gapAt={1} check={check} keys={['>', '<']} example={L3('if (score > 100) {', 'if (score > 100) {', 'if (score > 100) {')} type="write-condition" ready={(x) => x.trim().length > 6} />;
+  return <GapTask p={p} id="s5" tpl={L3(S5_TPL, S5_TPL, S5_TPL)} gapAt={1} check={check} keys={['=', '<', '>']} example={L3('if (lives === 0) {', 'if (lives === 0) {', 'if (lives === 0) {')} type="write-condition" ready={(x) => x.trim().length > 4} />;
+};
+// S19 (часть 1, последнее задание): условие по правилу «уровень равен пяти — босс», после блока — строка, которая работает всегда.
+const S19_TPL = L3(['let level = 5;', 'if (¤) {', '  console.log("Boss keldi!");', '}', 'console.log("O\'yin davom etadi");'],
+  ['let level = 5;', 'if (¤) {', '  console.log("Пришёл босс!");', '}', 'console.log("Игра продолжается");'],
+  ['let level = 5;', 'if (¤) {', '  console.log("The boss is here!");', '}', 'console.log("The game goes on");']);
+const S19 = ({ p }) => {
+  const c = C.s19;
+  const check = (v, t, codeOf) => {
+    if (jsErr(t.items)) return /is not defined/.test(jsErr(t.items).text) ? c.msgs.name : c.msgs.syntax;
+    if (ASSIGN_RE.test(v)) return c.msgs.assign;
+    if (!/\blevel\b/.test(v)) return c.msgs.noLevel;
+    if (!ranLine(t, 3)) return c.msgs.dir;
+    if (ranLine(withFirst(codeOf, v, 'let level = 4;'), 3) || ranLine(withFirst(codeOf, v, 'let level = 7;'), 3)) return c.msgs.always;
+    return null;
+  };
+  return <GapTask p={p} id="s19" tpl={S19_TPL} gapAt={1} check={check} keys={['=', '<', '>']} example={L3('if (level === 5) {', 'if (level === 5) {', 'if (level === 5) {')} type="condition-from-rule" ready={(x) => x.trim().length > 4} />;
 };
 const S8_TPL = L3(['let coins = ¤;', 'if (coins > 50) {', '  console.log("Qilich sizniki!");', '} else {', '  console.log("Tanga yetmaydi");', '}'],
   ['let coins = ¤;', 'if (coins > 50) {', '  console.log("Меч твой!");', '} else {', '  console.log("Монет не хватает");', '}'],
@@ -10465,6 +10618,101 @@ const S14 = ({ p }) => {
   return <GapTask p={p} id="s14" tpl={S14_TPL} gapAt={1} check={check} keys={['=']} prefill="lives = 0" example={L3('if (lives === 0) {', 'if (lives === 0) {', 'if (lives === 0) {')} type="fix-assign" ready={(x) => /==/.test(x)} />;
 };
 
+// S21 (часть 2): сломанный else — «} else (lives === 0) {» в поле; найти лишнее и исправить. Консоль красная сразу.
+const S21_TPL = L3(['let lives = 0;', 'if (lives > 0) {', '  console.log("Davom eting!");', '¤', '  console.log("Game over");', '}'],
+  ['let lives = 0;', 'if (lives > 0) {', '  console.log("Беги дальше!");', '¤', '  console.log("Game over");', '}'],
+  ['let lives = 0;', 'if (lives > 0) {', '  console.log("Keep running");', '¤', '  console.log("Game over");', '}']);
+const S21 = ({ p }) => {
+  const c = C.s21;
+  const check = (v, t) => {
+    const w = v.replace(/\s+/g, ' ').trim();
+    if (/\belse\s+if\b/i.test(w)) return c.msgs.elseIf;
+    if (jsErr(t.items)) {
+      if (/\belse\s*\(/i.test(w)) return c.msgs.cond;
+      if (!/^\}/.test(w)) return c.msgs.close;
+      if (!/\{$/.test(w)) return c.msgs.open;
+      if (/\belse\b/i.test(w) && !/\belse\b/.test(w)) return c.msgs.caps;
+      return c.msgs.syntax;
+    }
+    if (!/\belse\b/.test(w)) return c.msgs.noElse;
+    if (!/^\} ?else ?\{$/.test(w)) return c.msgs.syntax;
+    if (!ranLine(t, 5) || ranLine(t, 3)) return c.msgs.syntax;
+    return null;
+  };
+  return <GapTask p={p} id="s21" tpl={S21_TPL} gapAt={3} check={check} keys={['{', '}']} prefill="} else (lives === 0) {" initRun example={L3('} else {', '} else {', '} else {')} type="fix-else" ready={(x) => x.trim().length > 0} />;
+};
+
+// =============================================================================
+// S20 (часть 2). ЗАДАНИЕ «НАПИШИ ELSE» — после блока if два пропуска: слово else и своё сообщение; «Запустить».
+// =============================================================================
+const s20Code = (kw, msg) => ['let level = 2;', 'if (level > 5) {', null, '} ' + kw + ' {', '  console.log("' + msg + '");', '}'];
+const S20_OPEN = L3('  console.log("Sandiq ochildi!");', '  console.log("Сундук открыт!");', '  console.log("The chest is open!");');
+function S20({ p }) {
+  const pick = usePick();
+  const c = C.s20;
+  const log = useLog();
+  const [rec, put] = useRec('s20');
+  const solved = !!(rec && rec.done);
+  const t1 = useTagTyping({ max: 16 }), t2 = useTagTyping({ max: 24 });
+  const [ok, setOk] = useState(solved);
+  const [runN, setRunN] = useState(0);
+  const codeOf = (v) => s20Code(v[0], v[1]).map((l) => (l === null ? pick(S20_OPEN) : l));
+  const [cv, setCv] = useState(solved ? rec.v : null);
+  const [tr, setTr] = useState(solved ? jsTrace(codeOf(rec.v)) : null);
+  const A = useTraceAnim(tr, runN);
+  const T = useRunTask(c.hints);
+  const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
+  const canTap = useCanAnswer(spoken);
+  const canGo = useAdvanceGate(solved || ok, spoken);
+  const led = useIdleLed(canTap && !ok && !t1.val, 0);
+  const run = () => {
+    if (!canTap || ok) return;
+    const kw = JS_Q(t1.val).replace(/\s+/g, ' ').trim();
+    const msg = JS_Q(t2.val).trim();
+    if (!kw) { T.miss(c.msgs.word, sayNow); return; }
+    if (hasCyr(kw)) { T.miss(CYR_JS, sayNow); return; }
+    if (!/["\\]/.test(msg)) { const t = jsTrace(codeOf([kw, msg])); setTr(t); setCv([kw, msg]); setRunN((x) => x + 1); }
+    if (/^else\s*\(|^else\s+if\b/i.test(kw)) { T.miss(c.msgs.cond, sayNow); return; }
+    if (/^else$/i.test(kw) && kw !== 'else') { T.miss(c.msgs.caps, sayNow); return; }
+    if (/^if\b/i.test(kw)) { T.miss(c.msgs.ifWord, sayNow); return; }
+    if (kw !== 'else') { T.miss(c.msgs.other, sayNow); return; }
+    if (!msg) { T.miss(c.msgs.text, sayNow); return; }
+    if (/["\\]/.test(msg)) { T.miss(c.msgs.quote, sayNow); return; }
+    const t = jsTrace(codeOf([kw, msg]));
+    if (jsErr(t.items) || !ranLine(t, 5)) { T.miss(c.msgs.quote, sayNow); return; }
+    T.hit(); sfx('win', true); setOk(true); put({ done: true, v: [kw, msg] });
+    log(T.logRec('s20', 'write-else'));
+    sayNow(c.ok, 'cheer');
+  };
+  const f = (ty, k, ph, mx, wide, ld) => gapOf(k, ty, T.setMsg, run, ph, c.ask, mx, ld, wide);
+  const code0 = codeOf(['else', '']);
+  const lines = ok ? codeOf(cv).map((t, i) => jsL('l' + i, 0, t, { cls: execCls(A, i + 1) })) : [
+    jsL('l0', 0, code0[0], { cls: tr ? execCls(A, 1) : '' }),
+    jsL('l1', 0, code0[1], { cls: tr ? execCls(A, 2) : '' }),
+    jsL('l2', 0, code0[2], { cls: tr ? execCls(A, 3) : '' }),
+    gapLine('l3', '} ¤ {', f(t1, 'f1', c.ph[0], 16, false, led)),
+    gapLine('l4', '  console.log("¤");', f(t2, 'f2', c.ph[1], 24, true, false)),
+    jsL('l5', 0, '}')
+  ];
+  return (
+    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
+      <Sheet cls="j1-sheet">
+        <KzAsk text={ok ? c.ok : c.ask} hint={ok ? null : T.now()} err={!!T.msg} />
+        <div className="kz-scene j1-scene j1-pair">
+          <div className="kz-col">
+            <div className="j5-rule">{pick(c.goal)}</div>
+            <KzCode lines={lines} cls="kz-code-sm j1-js j1-num j5-own" />
+            {tr && !jsErr(tr.items) ? <JsCalc steps={lastCalc(codeOf(cv), tr, A.k)} /> : null}
+            {!ok && T.lad.lv >= 3 ? <HelpCode code={pick(c.example)} /> : null}
+          </div>
+          <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} /></div>
+        </div>
+        {!ok ? <RunBar onRun={run} ready={!!(t1.val.trim() && t2.val.trim())} canTap={canTap} /> : null}
+      </Sheet>
+    </StageB>
+  );
+}
+
 // =============================================================================
 // S12. ЗАДАНИЕ «КАКИЕ СТРОКИ ВЫПОЛНЯТСЯ?» — отметить строки, «Проверить»; потом код идёт по шагам. 2 раунда.
 // =============================================================================
@@ -10480,6 +10728,7 @@ function S12({ p }) {
   const [runN, setRunN] = useState(0);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -10502,7 +10751,7 @@ function S12({ p }) {
     if (extra.length || miss.length) {
       misses.current += 1; sfx('soft', true);
       const m = extra.length ? c.extra : miss.indexOf(want[want.length - 1]) >= 0 && want[want.length - 1] > (full.steps.find((s) => s.cond != null) || {}).line ? c.after : c.miss;
-      setMsg(m); sayNow(m, 'think'); if (misses.current >= 2) lad.bump(); return;
+      setMsg(zwOdd(m, misses.current)); sayNow(m, 'think'); if (misses.current >= 2) lad.bump(); return;
     }
     sfx('ok', true); setOkR(true); setMsg(null); setRunN((x) => x + 1);
     if (r === c.rounds.length - 1) {
@@ -10511,7 +10760,7 @@ function S12({ p }) {
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(joinL(praiseAt(c.right, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkR(false); setSel({}); }, reduceMotion() ? 300 : 3200 + full.n * 560);
   };
   const lines = code.map((t, i) => {
@@ -10556,6 +10805,7 @@ function S13({ p }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -10573,7 +10823,7 @@ function S13({ p }) {
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(joinL(praiseAt(c.right, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkR(false); }, reduceMotion() ? 300 : 2600);
   };
   const RL = codeOfL(pick, R.lines);
@@ -10598,9 +10848,32 @@ function S13({ p }) {
 }
 
 // =============================================================================
-// S16. ЗАДАНИЕ «СВОЯ ДВЕРЬ» — сколько очков у игрока, сколько нужно, два сообщения; «Запустить».
+// S16. ЗАДАНИЕ «СВОЯ ДВЕРЬ» — правило на карточке («очков больше 100 — дверь открывается»); ученик пишет очки, условие
+//   if (…) и два сообщения. Условие проверяется прогоном при score = 50, 100, 101, 150 (верно — false, false, true, true:
+//   score > 100, score >= 101, 100 < score). Перед запуском ученик угадывает: дверь откроется или нет (по факту запуска).
+//   Готово, когда угаданы обе ветки: один запуск с if, один с else (решение методиста и редактора, 02.12.2026).
 // =============================================================================
-const s16Code = (v) => ['let score = ' + v[0] + ';', 'if (score > ' + v[1] + ') {', '  console.log("' + v[2] + '");', '} else {', '  console.log("' + v[3] + '");', '}'];
+const s16Code = (v) => ['let score = ' + v[0] + ';', 'if (' + v[1] + ') {', '  console.log("' + v[2] + '");', '} else {', '  console.log("' + v[3] + '");', '}'];
+const S16_PROBE = [50, 100, 101, 150];
+// Причина неверного условия или null: assign, noScore, syntax — до прогона; edge, exact, dir, always, never — по прогону.
+function s16CondIssue(cond) {
+  if (ASSIGN_RE.test(cond)) return 'assign';
+  if (!/\bscore\b/.test(cond)) return 'noScore';
+  const tf = [];
+  for (const x of S16_PROBE) {
+    const t = jsTrace(s16Code([String(x), cond, 'a', 'b']));
+    if (jsErr(t.items)) return 'syntax';
+    tf.push(ranLine(t, 3));
+  }
+  const [a, b, c, d] = tf;
+  if (!a && !b && c && d) return null;
+  if (a && b && c && d) return 'always';
+  if (a && !d) return 'dir';
+  if (!a && b && c && d) return 'edge';
+  if (!a && b && !c && !d) return 'exact';
+  if (a || b) return 'always';
+  return 'never';
+}
 function S16({ p }) {
   const pick = usePick();
   const c = C.s16;
@@ -10608,8 +10881,9 @@ function S16({ p }) {
   const store = useStore();
   const [rec, put] = useRec('s16');
   const solved = !!(rec && rec.done);
-  const t1 = useTagTyping({ max: 5 }), t2 = useTagTyping({ max: 5 }), t3 = useTagTyping({ max: 24 }), t4 = useTagTyping({ max: 24 });
+  const t1 = useTagTyping({ max: 5 }), t2 = useTagTyping({ max: 24 }), t3 = useTagTyping({ max: 24 }), t4 = useTagTyping({ max: 24 });
   const [ok, setOk] = useState(solved);
+  const [got, setGot] = useState(solved ? { if: true, else: true } : { if: false, else: false });
   const [runN, setRunN] = useState(0);
   const [cv, setCv] = useState(solved ? rec.v : null);
   const [tr, setTr] = useState(solved ? jsTrace(s16Code(rec.v)) : null);
@@ -10618,43 +10892,74 @@ function S16({ p }) {
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved || ok, spoken);
-  const run = () => {
-    if (!canTap || ok) return;
-    const v = [t1.val.trim(), t2.val.trim(), JS_Q(t3.val).trim(), JS_Q(t4.val).trim()];
-    if (!v[0] || !v[1]) { T.miss(c.msgs.nums, sayNow); return; }
-    if (!/^\d{1,5}$/.test(v[0]) || !/^\d{1,5}$/.test(v[1])) { T.miss(c.msgs.digits, sayNow); return; }
+  const busy = !!(tr && A.fresh);
+  const filled = !!(t1.val.trim() && t2.val.trim() && t3.val.trim() && t4.val.trim());
+  // Кнопка ответа сама запускает код: «▶ Откроется» / «▶ Не откроется» — угадать можно только перед запуском.
+  const run = (pred) => {
+    if (!canTap || ok || busy) return;
+    const v = [t1.val.trim(), JS_Q(t2.val).trim().replace(/;$/, ''), JS_Q(t3.val).trim(), JS_Q(t4.val).trim()];
+    if (!v[0]) { T.miss(c.msgs.nums, sayNow); return; }
+    if (!/^\d{1,5}$/.test(v[0])) { T.miss(c.msgs.digits, sayNow); return; }
+    if (!v[1]) { T.miss(c.msgs.empty, sayNow); return; }
     if (!v[2] || !v[3]) { T.miss(c.msgs.texts, sayNow); return; }
     if (/["\\]/.test(v[2] + v[3])) { T.miss(c.msgs.quote, sayNow); return; }
+    if (hasCyr(v[1])) { T.miss(CYR_JS, sayNow); return; }
+    const why = s16CondIssue(v[1]);
+    if (why === 'assign' || why === 'noScore') { T.miss(c.msgs[why], sayNow); return; }
     const t = jsTrace(s16Code(v));
     setTr(t); setCv(v); setRunN((x) => x + 1);
+    if (why === 'syntax') { T.miss(c.msgs.syntax, sayNow); return; }
     if (jsErr(t.items)) { T.miss(c.msgs.quote, sayNow); return; }
-    T.hit(); sfx('win', true); setOk(true); put({ done: true, v: v });
+    if (why) { T.miss(c.msgs[why], sayNow); return; }
+    const went = ranLine(t, 3);
+    if (went !== pred) { T.miss(went ? c.msgs.missIf : c.msgs.missElse, sayNow); return; }
     store.set('j5Prog', s16Code(v));
-    log(T.logRec('s16', 'own-if-else'));
-    sayNow(joinL(Number(v[0]) > Number(v[1]) ? c.wentIf : c.wentElse, c.ok), 'cheer');
+    const key = went ? 'if' : 'else';
+    if (got[key]) { sfx('soft', true); T.setMsg(zwOdd(c.msgs.same, ++T.st.current.misses)); sayNow(c.msgs.same, 'think'); return; }
+    T.hit();
+    const ng = Object.assign({}, got, { [key]: true }); setGot(ng);
+    if (ng.if && ng.else) {
+      sfx('win', true); setOk(true); put({ done: true, v: v });
+      log(T.logRec('s16', 'own-if-else'));
+      sayNow(joinL(c.guessOk, went ? c.wentIf : c.wentElse, c.ok), 'cheer');
+      return;
+    }
+    sfx('ok', true);
+    sayNow(joinL(c.guessOk, went ? c.wentIf : c.wentElse, c.again), 'smile');
   };
-  const f = (ty, k, ph, mx, wide) => gapOf(k, ty, T.setMsg, run, ph, c.ask, mx, false, wide);
+  const f = (ty, k, ph, mx, wide) => gapOf(k, ty, T.setMsg, () => {}, ph, c.ask, mx, false, wide);
   const lines = ok ? s16Code(cv).map((t, i) => jsL('l' + i, 0, t, { cls: execCls(A, i + 1) })) : [
     gapLine('l0', 'let score = ¤;', f(t1, 'f1', c.ph[0], 5)),
-    gapLine('l1', 'if (score > ¤) {', f(t2, 'f2', c.ph[1], 5)),
+    gapLine('l1', 'if (¤) {', f(t2, 'f2', c.ph[1], 24, true)),
     gapLine('l2', '  console.log("¤");', f(t3, 'f3', c.ph[2], 24, true)),
     jsL('l3', 0, '} else {'),
     gapLine('l4', '  console.log("¤");', f(t4, 'f4', c.ph[3], 24, true)),
     jsL('l5', 0, '}')
   ];
+  const ask = ok ? c.ok : (got.if || got.else) ? c.askOther : c.ask;
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
-        <KzAsk text={ok ? c.ok : c.ask} hint={ok ? null : T.now()} err={!!T.msg} />
-        <div className="kz-scene j1-scene j1-pair">
+        <KzAsk text={ask} hint={ok ? null : T.now()} err={!!T.msg} />
+        <div className="kz-scene j1-scene j1-pair j5-s16">
           <div className="kz-col">
+            <div className="j5-s16top">
+              <div className="j5-rule">{pick(c.goal)}</div>
+              <span className="j5-runs j5-paths">{['if', 'else'].map((k) => <i key={k} className={got[k] ? 'is-done' : ''}>{k}</i>)}</span>
+            </div>
             <KzCode lines={lines} cls="kz-code-sm j1-js j1-num j5-own" />
             {tr && !jsErr(tr.items) ? <JsCalc steps={lastCalc(s16Code(cv), tr, A.k)} /> : null}
             {!ok && T.lad.lv >= 3 ? <HelpCode code={pick(c.example)} /> : null}
           </div>
           <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} /></div>
         </div>
-        {!ok ? <RunBar onRun={run} ready={!!(t1.val.trim() && t2.val.trim() && t3.val.trim() && t4.val.trim())} canTap={canTap} /> : null}
+        {!ok ? (
+          <div className="keys j1-runbar j5-predbar" translate="no">
+            {[true, false].map((v) => (
+              <button key={String(v)} type="button" data-v={'p' + v} className={'key-b key-go' + (filled && !busy ? ' is-ready' : '')} disabled={!canTap || busy} onClick={() => run(v)}><svg width="0.8em" height="0.8em" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-.05em" }}><path d="M2 1l7 4-7 4z" fill="currentColor" /></svg> {pick(v ? c.predYes : c.predNo)}</button>
+            ))}
+          </div>
+        ) : null}
       </Sheet>
     </StageB>
   );
@@ -10674,6 +10979,7 @@ function S17({ p }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -10691,7 +10997,7 @@ function S17({ p }) {
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(joinL(praiseAt(c.right, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkK(null); }, reduceMotion() ? 300 : 1600);
   };
   return (
@@ -10723,7 +11029,7 @@ function S18({ p }) {
   const pick = usePick();
   const c = C.s18;
   const store = useStore();
-  const prog = store.get('j5Prog') || s16Code(['120', '100', pick(c.def[0]), pick(c.def[1])]);
+  const prog = store.get('j5Prog') || s16Code(['120', 'score > 100', pick(c.def[0]), pick(c.def[1])]);
   const [speaker, , spoken] = useVoice(c.say.map((x, i) => ({ text: x.text, pose: i === c.say.length - 1 ? 'celebrate' : i === 0 ? 'shy' : 'point' })));
   const canGo = useAdvanceGate(true, spoken);
   useEffect(() => { const t = setTimeout(() => celebrate(), 900); return () => clearTimeout(t); }, []);
@@ -10741,7 +11047,7 @@ function S18({ p }) {
           </div>
           <div className="kz-roles j1-endroles">
             {['riddle', 'if', 'else', 'cond'].map((k) => (
-              <span key={k} className={'kz-role' + (curK === k ? ' is-on' : '')} style={{ '--c': k === 'riddle' ? '#FA4F28' : k === 'if' ? '#16A34A' : k === 'else' ? '#2563EB' : '#7C3AED' }}>
+              <span key={k} className={'kz-role' + (curK === k ? ' is-on' : '')} style={{ '--jc': k === 'riddle' ? '#FA4F28' : k === 'if' ? '#16A34A' : k === 'else' ? '#2563EB' : '#7C3AED' }}>
                 <i aria-hidden="true" />{pick(c.roles[k])}
               </span>
             ))}
@@ -13902,6 +14208,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .kz-s15 .kz-s15-left:has(> .kz-br) { display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
   .r28 .kz-s15 .kz-s15-left > .kz-br { flex: 1 0 auto; height: auto; max-height: none; aspect-ratio: 16 / 9.5; max-width: 100%; width: 100%; }
 }
+/* Область нажатия не меньше 44 px (аудит CSS, 01.12.2026): «Yordam», «Pauza» 34 × 34 и символьные кнопки шириной 34 px —
+   невидимое поле вокруг, внешне кнопки прежние. */
+.r28.b-stage .cc-row2 .ctl-btn { position: relative; }
+.r28.b-stage .cc-row2 .ctl-btn::before { content: ''; position: absolute; inset: -5px; }
+.r28 .keys .key-b { position: relative; }
+.r28 .keys .key-b::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: -5px; right: -5px; }
 /* ── УРОК 4 «Ссылки и атрибуты» — свои части в облике «Редактор» (классы c1-*) ─────────────
    Весь CSS урока — здесь (основа — CSS уроков 2–3), поверх r28.css эталона. Бумаги нет нигде.
    Страница в Chrome — как браузер по умолчанию: шрифт с засечками, ссылка — синяя с подчёркиванием
@@ -14637,6 +14949,13 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j1-br .j1-pagearea { display: flex; flex-direction: column; }
 .r28 .j1-br .j1-pagearea > .j1-page { flex: 1 1 auto; min-height: 100%; }
 .r28 .j1-br.has-con .j1-con { flex: 1 1 auto; border-top: 1px solid #CACACA; }
+/* Урок 1, экран s7 (02.12.2026): клавиша F12 на кнопке «Открыть консоль» — светлая плашка на оранжевой кнопке */
+.r28 .j1x-key { display: inline-block; margin-right: 8px; padding: 2px 6px; border-radius: 4px; background: #fff; color: var(--r-pri, #FA4F28); font: 700 12px/1.2 var(--r-mono); vertical-align: .05em; }
+/* Урок 1, s6 и s7 (02.12.2026): картинка kodi.png в полосе файлов; две кнопки предсказания до «Запустить». */
+.r28 .j1-files .j1-file.j1y-png i { background: #0EA5E9; }
+.r28 .j1y-pred { margin-top: 10px; }
+/* Урок 1, часть 1 (02.12.2026): в s7, s7b и E1 код — в файле kodi.js (s6), вкладка редактора с тем же именем. */
+.r28 .kz-code.j1-js.j1y-kodi::before { content: 'kodi.js'; }
 /* ── Урок 2 JavaScript «Переменные»: «Память» с коробками, монета, кусочки строки (поверх c1.css и j1.css) ── */
 .r28 .j2-kw { color: #569CD6; }
 .r28 .j2-var { color: #9CDCFE; }
@@ -14724,6 +15043,11 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j1-end { gap: 6px; }
   .r28 .j1-endroles .kz-role { padding: 4px 10px; }
 }
+/* Близнецы s10 (решение 02.12.2026) — как .j4x-twin урока 4: точка вставленного похожего раунда. */
+.r28 .j1-dots i.j2y-twin { box-shadow: inset 0 0 0 1.5px #FA4F28; animation: j2y-pop .35s ease-out; }
+.r28 .j1-dots i.j2y-twin.is-done { box-shadow: none; }
+@keyframes j2y-pop { from { transform: scaleX(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .r28 .j1-dots i.j2y-twin { animation: none; } }
 /* ── Урок 3 JavaScript «Типы данных»: коробки «Памяти» по типу, кнопки типов (поверх j1.css и j2.css) ── */
 /* Цвета типов: string — оранжевый, number — зелёный, boolean — синий, undefined — серый. */
 .r28 .j3-box { --t: #9CA3AF; --tt: #fff; border-color: var(--t); padding-bottom: 14px; }
@@ -14775,6 +15099,22 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j1-endpair .j1-con-row { padding-top: 2px; padding-bottom: 2px; }
   .r28 .j1-endpair .j1-con-prompt { display: none; }
 }
+/* Крючок урока 3 (02.12.2026): коробки «Памяти» нажимаются — «какая коробка с числом?» */
+.r28 .j3x-pick { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.r28 .j3x-pick:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0, 0, 0, .12); }
+.r28 .j3x-pick:focus-visible { outline: 3px solid #FA4F28; outline-offset: 2px; }
+.r28 .j3x-pick.j3x-ok { box-shadow: 0 0 0 3px #16A34A; }
+.r28 .j3x-pick.j3x-bad { animation: j3x-shake .5s ease; box-shadow: 0 0 0 3px #DC2626; }
+@keyframes j3x-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.r28 .j3x-goal { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font: 600 13px/1.3 var(--r-font); color: #4B5563; }
+.r28 .j3x-goal b { font: 700 13px/1.3 var(--r-mono); color: #1F2937; background: #FFF4EC; border: 1px solid #F8C9A8; border-radius: 6px; padding: 2px 7px; }
+.r28 .j3x-dimv { color: #6B7280; }
+.r28 .j3x-goalrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.r28 .j3x-goalrow .j1-dots { flex: none; }
+/* Вывод части 1 (тема 5, 02.12.2026): в коде своё сохранение из s15 (шесть строк) — на маленьком телефоне без вкладок консоли */
+@media (max-width: 759px) and (max-height: 680px) {
+  .r28 .j3y-e1 .j1-con-tabs { display: none; }
+}
 /* ── Урок 4 JavaScript «Операторы»: полоса «Расчёт», магазин, знаки (поверх j1.css, j2.css, j3.css) ── */
 .r28 .j4-calc { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 10px; border: 1px solid #D9E8DD; border-radius: 10px; background: #F4FBF6; }
 .r28 .j4-calc.is-empty { opacity: .55; }
@@ -14820,6 +15160,11 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j4-buy i { width: 30px; height: 30px; }
   .r28 .j4-buy b { padding: 4px 8px; font-size: 13px; }
 }
+/* Раунд-близнец после промаха (s6, s9; 02.12.2026): точка появляется с рамкой — видно, что добавился ещё один вопрос. */
+.r28 .j1-dots i.j4x-twin { box-shadow: inset 0 0 0 1.5px #FA4F28; animation: j4x-pop .35s ease-out; }
+.r28 .j1-dots i.j4x-twin.is-done { box-shadow: none; }
+@keyframes j4x-pop { from { transform: scaleX(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .r28 .j1-dots i.j4x-twin { animation: none; } }
 /* ── Урок 5 JavaScript «Условия — 1 часть»: ветки, дверь, выбор строк (поверх j1.css … j4.css) ── */
 /* Пропущенная ветка — гаснет и зачёркнута тонко; у строки if — ответ условия справа */
 .r28 .kz-line.j5-skip { opacity: .34; text-decoration: line-through; text-decoration-color: rgba(255, 255, 255, .35); transition: opacity .3s; }
@@ -14910,5 +15255,150 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 }
 @media (max-width: 759px) and (max-height: 680px) {
   .r28 .j5-fillscene .j2-mem:has(.j2-mem-empty) { display: none; }
+}
+/* Своя дверь (s16): кнопка ответа «откроется / не откроется» сама запускает код; отметки веток if / else */
+.r28 .j5-predbar { gap: 10px; }
+.r28 .j5-predbar .key-go { flex: 1 1 0; min-width: 0; }
+.r28 .j5-paths i { font-family: var(--r-mono); }
+.r28 .j5-paths i.is-done { background: #DCFCE7; color: #15803D; box-shadow: inset 0 0 0 1.5px #16A34A; }
+/* Раунд-близнец после промаха (s3; как в уроке 4, 02.12.2026): точка появляется с рамкой — добавился ещё один вопрос. */
+.r28 .j1-dots i.j4x-twin { box-shadow: inset 0 0 0 1.5px #FA4F28; animation: j5x-pop .35s ease-out; }
+.r28 .j1-dots i.j4x-twin.is-done { box-shadow: none; }
+@keyframes j5x-pop { from { transform: scaleX(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .r28 .j1-dots i.j4x-twin { animation: none; } }
+/* Своя дверь (s16, 02.12.2026): карточка правила и отметки веток if / else — одной строкой; на маленьком телефоне
+   без «Памяти» и «Расчёта» (очки и true / false видны в коде), иначе кнопки ответа закрывают консоль. */
+.r28 .j5-s16top { display: flex; align-items: center; gap: 8px; }
+.r28 .j5-s16top .j5-rule { flex: 1 1 auto; min-width: 0; }
+.r28 .j5-s16top .j5-paths { flex: 0 0 auto; flex-direction: column; gap: 4px; }
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j5-s16 .j2-mem, .r28 .j5-s16 .j4-calc { display: none; }
+}
+/* Предсказание (s3, s7) на маленьком телефоне: после ответа остаётся только выбранный вариант и нет «Памяти» (значение
+   видно в коде) — иначе варианты в два ряда и «Расчёт» в три строки выталкивают консоль за край (02.12.2026). */
+@media (max-width: 759px) and (max-height: 680px) {
+  .r28 .j1-predict .j1-opts.is-answered .j1-opt:not(.is-ok) { display: none; }
+  .r28 .j1-predict:has(.j1-opts.is-answered) .j2-mem { display: none; }
+}
+/* ══ JavaScript: правки раскладки по UX-прогону 02.12.2026 (заказчик: «да, всё») — для всех уроков курса, подключается
+   последним (после j1.css … j5.css). Телефон, планшет, ноутбук, открытая клавиатура; uz, ru, en. ══ */
+
+/* ── 1. Строки кода не рвутся посреди выражения: окно кода листается вбок (как в Bootstrap, заказчик 23.11.2026).
+   Строка с полем ввода не переносится: поле ужимается, хвост «");» не отрывается от строки. ── */
+.r28 .j1-sheet .kz-code { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #5B6478 transparent; overscroll-behavior-x: contain; }
+.r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)), .r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { flex-wrap: nowrap; }
+.r28 .j1-sheet .kz-line .kz-gap { flex: 0 1 auto; min-width: 3.4em; }
+.r28 .j1-sheet .kz-line .kz-gap .tk-input { max-width: 100%; }
+.r28 .j1-sheet .kz-line .kz-gap:not(.j1-wide) .tk-input { min-width: 0; }
+.r28 .j1-sheet .kz-line .kz-gap.j1-wide .tk-input { min-width: min(12em, 100%); }
+/* Поле — тем же шрифтом, что код (размер 16 px остаётся: iPhone иначе увеличивает страницу); в фокусе — оранжевая черта. */
+.r28 .j1-sheet .kz-line .kz-gap .tk-input { font-family: var(--r-mono); }
+.r28 .j1-sheet .kz-line .kz-gap .tk-input:focus { box-shadow: inset 0 -2px 0 #FA4F28; }
+/* Поле стоит на линии строки, а не выше неё */
+.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { align-items: center; }
+
+/* ── 2. Строки задания, плашки и подсказки без одинокого последнего слова ── */
+.r28 .j1-sheet .kz-ask, .r28 .j1-sheet .kz-role, .r28 .j1-sheet .kz-next span, .r28 .j1-sheet .j5-rule { text-wrap: balance; }
+.r28:has(.j1-sheet) .b-sheet-tx { text-wrap: pretty; }
+
+/* ── 3. Плашки итога: точка — цвет своей вещи (string оранжевая, number зелёная, boolean синяя…); общий набор облика
+   красил их по номеру (html, head, body урока 1 HTML). ── */
+.r28 .j1-endroles .kz-role { --c: var(--jc, #9CA3AF) !important; }
+/* «Следующий урок» — светлая плашка (оформление слайдов только светлое, заказчик 17.11.2026) */
+.r28 .j1-sheet .kz-next { background: #FFF1EC; color: #7C2D12; border: 1px solid #FDBA74; }
+.r28 .j1-sheet .kz-next b { color: #C2410C; }
+.r28 .j1-sheet .kz-next svg { color: #FA4F28; }
+/* Итог и крючок части: сцена — сразу под заданием, как на остальных экранах */
+.r28 .j1-scene.j1-end { justify-content: flex-start; }
+
+/* ── 4. Ноутбук и планшет лёжа: код и правая колонка — по верху; сцена по высоте содержимого, кнопка запуска — сразу под ней ── */
+@media (min-width: 760px) {
+  .r28 .j1-pair > .kz-col { justify-content: flex-start; }
+  .r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) { flex: 0 1 auto; }
+}
+@media (min-width: 1024px) {
+  .r28 .j1-endpair { width: min(100%, 980px); }
+}
+
+/* ── 5. Планшет стоя (768×1024): код во всю ширину, «Память» и консоль под ним — как на телефоне ── */
+@media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
+  .r28 .j1-pair:not(.j1-solo), .r28 .j1-endpair { flex-direction: column; align-items: stretch; }
+  .r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) { flex: 1 1 auto; }
+  .r28 .j1-pair:not(.j1-solo) > .kz-col { flex: none; max-width: none; }
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child { flex: 1 1 auto; min-height: 0; }
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .j2-side,
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .j1-concard,
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .kz-br.j1-br.has-con { flex: 1 1 auto; height: auto; min-height: 220px; }
+  .r28 .j1-pair:not(.j1-solo) .j2-side .j1-concard { flex: 1 1 auto; height: auto; min-height: 160px; }
+  .r28 .j1-endpair { width: 100%; }
+  .r28 .j1-endpair > * { flex: none; }
+}
+
+/* ── 6. Стрелки «выше / ниже» (урок 1, порядок строк): своя колонка у правого края кода, кнопки под палец ── */
+.r28 .j1-sheet .kz-code > .kz-line-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 6px; width: 100%; min-width: 0; padding-right: 8px; }
+.r28 .j1-sheet .kz-line-row > .kz-line { min-width: 0; overflow: hidden; padding-right: 2px !important; }
+.r28 .j1-sheet .kz-line-row .kz-move { position: static; translate: none; }
+.r28 .j1-sheet .kz-move-b { position: relative; width: 36px; height: 28px; }
+.r28 .j1-sheet .kz-move-b::before { content: ""; position: absolute; inset: -8px -3px; }
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-code.j1-order { font-size: 11.5px; }
+  .r28 .j1-sheet .kz-code.j1-order .kz-line { padding-left: 2.6em; }
+  .r28 .j1-sheet .kz-code.j1-order > .kz-line-row { min-height: 50px; }
+  .r28 .j1-sheet .kz-line-row .kz-move { flex-direction: column; gap: 4px; }
+  .r28 .j1-sheet .kz-move-b { width: 38px; height: 22px; }
+  .r28 .j1-sheet .kz-move-b::before { inset: -2px -4px; }
+}
+
+/* ── 7. Места «+ script» (урок 1): строка-место выше — легче попасть пальцем ── */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-line.j1-slotline { min-height: 34px; align-items: center; }
+}
+
+/* ── 8. Кнопки ответа во всю ширину: две — пополам; на телефоне — по ширине текста: короткие в один ряд,
+   длинные («The sword is yours!», «Not enough coins») — в два ряда, без переносов внутри кнопки ── */
+.r28 .j1-opts:has(> :last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 759px) {
+  .r28 .j1-opts:not(.j5-optc):not(.j4-ops) { display: flex; flex-wrap: wrap; }
+  .r28 .j1-opts:not(.j5-optc):not(.j4-ops) > .j1-opt { flex: 1 1 auto; min-width: calc(33.3% - 6px); }
+}
+
+/* ── 9. «Расчёт»: стрелка держится со следующим шагом, итог не отрывается от цепочки ── */
+.r28 .j4-calc-g { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+/* ── 10. Маленький телефон: у «Расчёта» есть подпись (пустой «Расчёт» не похож на поле ввода); «Память» без подписи —
+   пустая пишет «Коробок пока нет», полная — коробки с именами; консоль ниже, чтобы кнопка запуска не ложилась на неё ── */
+@media (max-width: 759px) and (max-height: 680px) {
+  .r28 .j4-calc-h { display: inline; font-size: 9px; }
+  .r28 .j1-scene .j1-con { min-height: 70px; }
+  .r28 .j2-side .j1-concard { min-height: 72px; }
+}
+
+/* ── 11. Подписи «три языка» (урок 1) на узком телефоне — в одну строку ── */
+@media (max-width: 380px) {
+  .r28 .j1-roles { gap: 6px; }
+  .r28 .j1-role { padding: 6px 9px; font-size: 12px; }
+}
+
+/* ── 12. Итог на телефоне: плашки «что умеем» — одной колонкой; на маленьком (360×640) — в две, иначе итог не помещается ── */
+@media (max-width: 759px) and (min-height: 681px) {
+  .r28 .j1-endroles { grid-template-columns: 1fr; }
+}
+@media (max-width: 759px) and (max-height: 680px) {
+  .r28 .j1-endroles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .r28 .j1-endroles .kz-role { justify-content: flex-start; min-width: 0; padding: 5px 8px; font-size: 12.5px; line-height: 1.2; text-align: left; }
+}
+
+/* ── 13. Шапка на телефоне: название экрана читается дальше (без значка карандаша, чуть мельче) ── */
+@media (max-width: 420px) {
+  .r28:has(.j1-sheet) .cc-row2 > .b-chip { flex: 1 1 auto; min-width: 0; padding-left: 9px; padding-right: 9px; gap: 0; }
+  .r28:has(.j1-sheet) .cc-row2 > .b-chip > svg { display: none; }
+  .r28:has(.j1-sheet) .cc-row2 > .b-chip .b-chip-t { font-size: 13px; }
+}
+
+/* ── 14. Телефон с открытой панелью «Молодец» / ошибки: строка задания прячется (её смысл — в самой панели), иначе
+   консоль и «Расчёт» уходят под панель (360×640, оценка 02.12.2026). ── */
+@media (max-width: 759px) and (max-height: 760px) {
+  .r28.has-sheet .j1-sheet .kz-ask-wrap { display: none; }
 }
 `;

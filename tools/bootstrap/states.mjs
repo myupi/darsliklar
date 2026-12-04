@@ -23,6 +23,7 @@ const [W, H] = opt('--size', '390x844').split('x').map(Number);
 const scr = opt('--screens', '0-17');
 const screens = scr.includes('-') ? (() => { const [x, y] = scr.split('-').map(Number); return Array.from({ length: y - x + 1 }, (_, i) => x + i); })() : scr.split(',').map(Number);
 const out = opt('--out', 'scratch-states'), base = opt('--base', 'http://localhost:5173'), wait = +opt('--wait', '3500');
+const course = opt("--course", "bootstrap");   // курс уроков: bootstrap по умолчанию, можно javascript, css, html (02.12.2026)
 const VVH = 460;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -88,7 +89,7 @@ const MEASURE = (kb) => `(() => {
 async function open(file, lang, n, kb) {
   await page.send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: true });
   errs = [];
-  await page.send('Page.navigate', { url: `${base}/player.html?file=bootstrap/${file}&lang=${lang}&voice=fast&start=${n}` });
+  await page.send('Page.navigate', { url: `${base}/player.html?file=${course}/${file}&lang=${lang}&voice=fast&start=${n}` });
   await sleep(700);
   if (kb) await ev(KBD_JS);
   await sleep(wait);

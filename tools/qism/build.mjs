@@ -37,7 +37,8 @@ const must = (s, from, to, what) => {
   return s.replace(from, () => to);
 };
 
-// node tools/qism/build.mjs <NN>[,<NN>]|all [css] — курс по умолчанию html (конфиги conf/), css — конфиги conf-css/ (27.11.2026).
+// node tools/qism/build.mjs <NN>[,<NN>]|all [css|bootstrap|javascript] — курс по умолчанию html (конфиги conf/), другие —
+// конфиги conf-<курс>/ (css 27.11.2026, bootstrap 29.11.2026, javascript 02.12.2026).
 const COURSE = process.argv[3] || 'html';
 const confDir = join(here, COURSE === 'html' ? 'conf' : 'conf-' + COURSE);
 const arg = process.argv[2];
@@ -63,7 +64,8 @@ function deriveE1(s15, edits, fn = 'S15') {
   if (!poseRe.test(s)) throw new Error('qism: в S15 нет ожидаемой строки поз');
   s = s.replace(poseRe, (m, p0) => `pose: i === c.say.length - 1 ? 'curious' : i === 0 ? '${p0}' : 'point'`);
   if (!nextRe.test(s)) throw new Error('qism: в S15 нет строки «Следующий урок»');
-  s = s.replace(nextRe, '<span><b>{pick(c.next)}</b></span>');
+  // JavaScript (UX-прогон 02.12.2026): «Следующий урок:» — подписью, название — оранжевым, как в итоге урока; c.next — название части 2.
+  s = s.replace(nextRe, COURSE === 'javascript' ? '<span>{pick(UI.nextLesson)}: <b>{pick(c.next)}</b></span>' : '<span><b>{pick(c.next)}</b></span>');
   for (const [from, to] of edits || []) s = must(s, from, to, 'E1-правка');
   return s;
 }
@@ -103,7 +105,9 @@ for (const NN of nums) {
   const fn = conf.achievement || 'S15';          // функция итогового экрана (у урока 2 CSS — S12)
   const s15 = s15Source(scrRaw, fn);
   const E1 = deriveE1(s15, conf.e1Edits, fn);
-  const H2 = deriveH2(s15, conf.h2Edits, fn);
+  // h2Screen — свой крючок части 2 строкой кода (JavaScript, методический разбор 02.12.2026: «угадай, что выведет код» —
+  // крючок с действием ученика, а не показ); без него H2 строится из итогового экрана.
+  const H2 = conf.h2Screen || deriveH2(s15, conf.h2Edits, fn);
 
   const textBlock = (name, o) => `  ${name}: {
     eyebrow: ${L3js(o.eyebrow)},
@@ -116,12 +120,15 @@ ${o.say.map((x) => `      { text: ${L3js(x.text)}, k: ${x.k ? q(x.k) : 'null'} }
   conf.parts.forEach((P, idx) => {
     const k = idx + 1;
     const out = `lessons/${course}/${NN}q${k}-${conf.slug}.jsx`;
-    const lessonId = conf.lessonId.replace(/^((?:html|css|bootstrap)-\d\d)-/, `$1q${k}-`);
+    const lessonId = conf.lessonId.replace(/^((?:html|css|bootstrap|js)-\d\d)-/, `$1q${k}-`);
     const part1 = k === 1;
 
     // Тексты: новые экраны своей части + правки существующих.
     let texts = `\n// ── Урок ${Number(NN)} частями (tools/qism/build.mjs, 26.11.2026): ${part1 ? 'вывод части 1' : 'крючок части 2'}. ──\n`;
-    texts += 'Object.assign(C, {\n' + (part1 ? textBlock('e1', conf.e1) : textBlock('h2', conf.h2)) + '\n});\n';
+    const e1T = COURSE === 'javascript' && conf.lessonTitleParts   // название части 2 без «Урок N.»
+      ? Object.assign({}, conf.e1, { next: Object.fromEntries(Object.entries(conf.lessonTitleParts[1]).map(([k, v]) => [k, v.replace(/^(\d+-dars|Урок \d+|Lesson \d+)\. /, '')])) })
+      : conf.e1;
+    texts += 'Object.assign(C, {\n' + (part1 ? textBlock('e1', e1T) : textBlock('h2', conf.h2)) + '\n});\n';
     if (part1 && conf.s1Done) {
       texts += '{\n  const d = C.s1.done;\n  const fix = (s, pairs) => pairs.reduce((a, [f, t]) => { if (!a.includes(f)) throw new Error("qism: нет фрагмента в s1.done: " + f); return a.split(f).join(t); }, s);\n';
       texts += `  C.s1.done = L3(fix(d.uz, ${q(conf.s1Done.uz || [])}), fix(d.ru, ${q(conf.s1Done.ru || [])}), fix(d.en, ${q(conf.s1Done.en || [])}));\n}\n`;
@@ -131,6 +138,9 @@ ${o.say.map((x) => `      { text: ${L3js(x.text)}, k: ${x.k ? q(x.k) : 'null'} }
       texts += `C.s1.done = ${L3js(conf.s1Riddle)};\n`;
     }
     if (!part1 && conf.riddleInE1) texts += 'C.' + fn.toLowerCase() + '.say = C.' + fn.toLowerCase() + '.say.slice(1);   // разгадка загадки — в выводе части 1\n';
+    // partTexts — свой код текстов каждой части (JavaScript, 02.12.2026: загадка в C.s1.riddle, а не в done; свои next):
+    // строка JS, выполняется после Object.assign(C, …) своей части.
+    if (conf.partTexts && conf.partTexts[idx]) texts += conf.partTexts[idx] + '\n';
     if (!part1 && conf.s15Drop) texts += `C.${fn.toLowerCase()}.say = C.${fn.toLowerCase()}.say.filter((x) => !${JSON.stringify(conf.s15Drop)}.includes(x.k));   // реплики итога, уже показанные в выводе части 1\n`;
 
     // Экраны: список своей части + E1 или H2 перед реестром.
@@ -144,8 +154,21 @@ ${o.say.map((x) => `      { text: ${L3js(x.text)}, k: ${x.k ? q(x.k) : 'null'} }
       const a15 = scr.indexOf('function ' + fn + '(');
       const b15 = scr.indexOf('\n}\n', a15);
       let f15 = scr.slice(a15, b15 + 3);
-      if (!/i === 0 \? '(?:embarrassed|wonder)' : 'point'/.test(f15)) throw new Error('qism: в S15 нет ожидаемой позы первой реплики');
-      f15 = f15.replace(/i === 0 \? '(?:embarrassed|wonder)' : 'point'/, "i === 0 ? 'wonder' : 'point'");
+      if (!/i === 0 \? '(?:embarrassed|wonder|shy)' : 'point'/.test(f15)) throw new Error('qism: в S15 нет ожидаемой позы первой реплики');
+      f15 = f15.replace(/i === 0 \? '(?:embarrassed|wonder|shy)' : 'point'/, "i === 0 ? 'wonder' : 'point'");
+      scr = scr.slice(0, a15) + f15 + scr.slice(b15 + 3);
+    }
+    // finalKeys — свои плашки итога части 2 ({ keys: [...], colors: { k: '#hex' } }; тексты — C.<итог>.roles в partTexts):
+    // итог части 2 подводит итог своей темы, а не части 1 (методический разбор JavaScript, 02.12.2026).
+    if (!part1 && conf.finalKeys) {
+      const a15 = scr.indexOf('function ' + fn + '(');
+      const b15 = scr.indexOf('\n}\n', a15);
+      let f15 = scr.slice(a15, b15 + 3);
+      const keysRe = /\{\[(?:'[a-zA-Z]+'(?:, )?)+\]\.map\(\(k\) => \(/;
+      const colRe = /style=\{\{ '--jc': [^}]*\}\}/;
+      if (!keysRe.test(f15) || !colRe.test(f15)) throw new Error('qism: finalKeys — в ' + fn + ' нет списка плашек');
+      f15 = f15.replace(keysRe, () => '{' + JSON.stringify(conf.finalKeys.keys).replace(/"/g, "'") + '.map((k) => (')
+        .replace(colRe, () => "style={{ '--jc': " + JSON.stringify(conf.finalKeys.colors) + '[k] }}');
       scr = scr.slice(0, a15) + f15 + scr.slice(b15 + 3);
     }
     // Маркер реестра: «// ====…\n// РЕЕСТР И КОРЕНЬ» (HTML, CSS, Bootstrap 1–3) или просто «// РЕЕСТР И КОРЕНЬ» (Bootstrap 4+).

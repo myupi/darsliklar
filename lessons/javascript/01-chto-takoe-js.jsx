@@ -6903,73 +6903,73 @@ const C = {
       'Nothing happened, right? The button is pretty, but dead. To bring it to life we need a third language: JavaScript. Tap “Connect JavaScript”.'),
     alive: L3("Ulandi! Endi tugmani yana bosing.", 'Подключили! Теперь нажми кнопку ещё раз.', 'Connected! Now press the button again.'),
     works: L3("Ishladi! Har bosganingizda son ortadi. Buni JavaScript qildi.", 'Работает! С каждым нажатием число растёт. Это сделал JavaScript.', 'It works! The number grows with every press. JavaScript did that.'),
-    riddle: L3("Bugun JavaScript bilan tanishasiz va birinchi buyrug'ingizni yozasiz. Lekin oldin topishmoq. Men console.log degan buyruqni bilaman. Menimcha, uning ichiga Salom deb yozsam, Salom so'zi sahifada katta bo'lib chiqadi. Men haqmanmi? Dars oxirida bilamiz.",
-      'Сегодня ты познакомишься с JavaScript и напишешь свою первую команду. Но сначала загадка. Я знаю команду console.log. По-моему, если написать в ней Salom, слово Salom появится на странице крупными буквами. Прав ли я? Узнаем в конце урока.',
-      'Today you’ll meet JavaScript and write your first command. But first, a riddle. I know a command called console.log. I think if I write Salom in it, the word Salom will appear big on the page. Am I right? We’ll find out at the end of the lesson.'),
+    riddle: L3("Bugun JavaScript bilan tanishasiz va birinchi buyrug'ingizni yozasiz. Lekin oldin topishmoq. Men console.log degan buyruqni bilaman. Menimcha, uning ichiga Salom deb yozsam, Salom so'zi sahifada katta bo'lib chiqadi. Men haqmanmi? Javobini dars oxirida birga topamiz.",
+      'Сегодня ты познакомишься с JavaScript и напишешь свою первую команду. Но сначала загадка. Я знаю команду console.log. По-моему, если написать в ней Salom, слово Salom появится на странице крупными буквами. Прав ли я? Ответ найдём вместе в конце урока.',
+      'Today you’ll meet JavaScript and write your first command. But first, a riddle. I know a command called console.log. I think if I write Salom in it, the word Salom will appear big on the page. Am I right? We’ll find the answer together at the end of the lesson.'),
     ask: L3('«Bosing» tugmasini bosing', 'Нажми кнопку «Нажми»', 'Press the “Press” button'),
-    askJs: L3("«JavaScript'ni ulash» ni bosing", 'Нажми «Подключить JavaScript»', 'Tap “Connect JavaScript”'),
+    askJs: L3("«JavaScript'ni ulash»ni bosing", 'Нажми «Подключить JavaScript»', 'Tap “Connect JavaScript”'),
     askAgain: L3('Tugmani yana bosing', 'Нажми кнопку ещё раз', 'Press the button again'),
     askDone: L3("Topishmoq: console.log sahifaga yozadimi?", 'Загадка: console.log пишет на страницу?', 'Riddle: does console.log write on the page?')
   },
   s2: {
     eyebrow: L3('Uchta til', 'Три языка', 'Three languages'),
-    say: L3("Har bir sayt uchta tildan yasaladi. Bitta sahifada uchalasini solishtiramiz. Kuzating.",
-      'Каждый сайт делают из трёх языков. Сравним все три на одной странице. Смотри.',
+    say: L3("Har bir sayt uchta tildan yasaladi. Keling, bitta sahifada uchalasini solishtirib ko'ramiz. Qani, kuzatib turing!",
+      'Каждый сайт делают из трёх языков. Давай сравним все три на одной странице. Смотри внимательно!',
       'Every site is made of three languages. Let’s compare all three on one page. Watch.'),
     steps: [
-      L3("Faqat HTML. Sarlavha, matn va tugma bor, lekin hammasi oddiy. HTML saytning skeleti, ya'ni sahifada nima borligini aytadi degani.", 'Только HTML. Есть заголовок, текст и кнопка, но всё простое. HTML — скелет сайта: он говорит, что есть на странице.', 'HTML only. There’s a title, text and a button, but it’s all plain. HTML is the site’s skeleton: it says what’s on the page.'),
-      L3("CSS qo'shildi: ranglar, shrift, chiroyli tugma. CSS saytning kiyimi, u qanday ko'rinishini aytadi.", 'Добавили CSS: цвета, шрифт, красивая кнопка. CSS — одежда сайта: он говорит, как всё выглядит.', 'CSS is added: colors, a font, a pretty button. CSS is the site’s clothes: it says how everything looks.'),
-      L3("Endi JavaScript: tugma bosilganda son ortadi. JavaScript saytning miyasi, ya'ni sayt nima qilishini aytadi degani.", 'А теперь JavaScript: при нажатии число растёт. JavaScript — мозг сайта: он говорит, что сайт делает.', 'And now JavaScript: the number grows when you press. JavaScript is the site’s brain: it says what the site does.')
+      L3("Mana, faqat HTML. Sarlavha, matn va tugma bor, lekin hammasi oddiy. HTML saytning skeleti bo'ladi: u sahifada nima borligini aytadi.", 'Только HTML. Есть заголовок, текст и кнопка, но всё простое. HTML — скелет сайта: он говорит, что есть на странице.', 'HTML only. There’s a title, text and a button, but it’s all plain. HTML is the site’s skeleton: it says what’s on the page.'),
+      L3("Endi CSS qo'shildi: ranglar, shrift, chiroyli tugma. CSS saytning kiyimi bo'ladi: u sahifa qanday ko'rinishini aytadi.", 'Добавили CSS: цвета, шрифт, красивая кнопка. CSS — одежда сайта: он говорит, как всё выглядит.', 'CSS is added: colors, a font, a pretty button. CSS is the site’s clothes: it says how everything looks.'),
+      L3("Va nihoyat JavaScript: tugma bosilganda son ortadi. JavaScript esa saytning miyasi bo'ladi: u sayt nima qilishini aytadi.", 'А теперь JavaScript: при нажатии число растёт. JavaScript — мозг сайта: он говорит, что сайт делает.', 'And now JavaScript: the number grows when you press. JavaScript is the site’s brain: it says what the site does.')
     ],
     help: [
       L3("Uchta sahifaga qarang: faqat HTML, keyin CSS bilan, keyin JavaScript bilan.", 'Посмотри на три вида: только HTML, потом с CSS, потом с JavaScript.', 'Look at the three versions: HTML only, then with CSS, then with JavaScript.'),
-      L3("HTML nima bor, CSS qanday ko'rinadi, JavaScript nima qiladi.", 'HTML — что есть, CSS — как выглядит, JavaScript — что делает.', 'HTML is what’s there, CSS is how it looks, JavaScript is what it does.'),
+      L3("HTML nima borligini, CSS qanday ko'rinishini, JavaScript esa nima qilishini aytadi.", 'HTML — что есть, CSS — как выглядит, JavaScript — что делает.', 'HTML is what’s there, CSS is how it looks, JavaScript is what it does.'),
       L3("Xuddi odam kabi: skelet tanani ushlaydi, kiyim chiroy beradi, miya esa harakatni boshqaradi.", 'Как человек: скелет держит тело, одежда украшает, а мозг управляет движениями.', 'Like a person: the skeleton holds the body, clothes make it look nice, and the brain controls movement.')
     ],
     roles: { html: L3('HTML · skelet', 'HTML · скелет', 'HTML · skeleton'), css: L3('CSS · kiyim', 'CSS · одежда', 'CSS · clothes'), js: L3('JS · miya', 'JS · мозг', 'JS · brain') },
     ask: L3('Uchta tilni kuzating', 'Смотри на три языка', 'Watch the three languages'),
-    askDone: L3("HTML nima bor, CSS qanday, JS nima qiladi", 'HTML — что есть, CSS — как, JS — что делает', 'HTML: what, CSS: how, JS: does')
+    askDone: L3("HTML — nima bor, CSS — qanday, JS — nima qiladi", 'HTML — что есть, CSS — как, JS — что делает', 'HTML: what, CSS: how, JS: does')
   },
   s3: {
     eyebrow: L3('Kim qiladi?', 'Кто это делает?', 'Who does it?'),
-    say: L3("Endi siz ajrating. Har bir ishni qaysi til qiladi: HTML, CSS yoki JavaScript? Bosing.",
+    say: L3("Endi navbat sizga! Har bir ishni qaysi til qiladi: HTML, CSS yoki JavaScript? Qani, bosib ko'ring!",
       'Теперь распредели сам. Какой язык делает каждое дело: HTML, CSS или JavaScript? Нажимай.',
       'Now you sort them. Which language does each job: HTML, CSS or JavaScript? Tap.'),
     ask: L3('Bu ishni qaysi til qiladi?', 'Какой язык это делает?', 'Which language does this?'),
     rounds: [
       { q: L3("Sahifaga sarlavha qo'yish", 'Поставить на страницу заголовок', 'Put a title on the page'), a: 'html', why: L3("Sahifada nima bor, buni HTML aytadi.", 'Что есть на странице — говорит HTML.', 'What’s on the page is HTML’s job.') },
-      { q: L3("Tugmani yashil qilish", 'Сделать кнопку зелёной', 'Make the button green'), a: 'css', why: L3("Rang bu ko'rinish. Bu CSS ishi.", 'Цвет — это внешний вид. Это CSS.', 'Color is looks. That’s CSS.') },
+      { q: L3("Tugmani yashil qilish", 'Сделать кнопку зелёной', 'Make the button green'), a: 'css', why: L3("Rang ko'rinishga kiradi, demak bu CSS ishi.", 'Цвет — это внешний вид. Это CSS.', 'Color is looks. That’s CSS.') },
       { q: L3("Tugma bosilganda son ortadi", 'При нажатии кнопки число растёт', 'The number grows when the button is pressed'), a: 'js', why: L3("Bosilganda nimadir bo'ladi, demak bu JavaScript.", 'При нажатии что-то происходит — значит, это JavaScript.', 'Something happens on a press, so it’s JavaScript.') },
-      { q: L3("Sahifaga rasm qo'shish", 'Добавить на страницу картинку', 'Add a picture to the page'), a: 'html', why: L3("Rasm sahifada bor narsa. Bu HTML.", 'Картинка — то, что есть на странице. Это HTML.', 'A picture is something on the page. That’s HTML.') },
-      { q: L3("Matnni kattaroq qilish", 'Сделать текст крупнее', 'Make the text bigger'), a: 'css', why: L3("O'lcham bu ko'rinish. Bu CSS.", 'Размер — это внешний вид. Это CSS.', 'Size is looks. That’s CSS.') },
-      { q: L3("O'yinda ochkolarni hisoblash", 'Считать очки в игре', 'Count points in a game'), a: 'js', why: L3("Hisoblash bu harakat. Buni JavaScript qiladi.", 'Считать — это действие. Это делает JavaScript.', 'Counting is an action. JavaScript does it.') }
+      { q: L3("Sahifaga rasm qo'shish", 'Добавить на страницу картинку', 'Add a picture to the page'), a: 'html', why: L3("Rasm sahifada turadigan narsa, demak bu HTML.", 'Картинка — то, что есть на странице. Это HTML.', 'A picture is something on the page. That’s HTML.') },
+      { q: L3("Matnni kattaroq qilish", 'Сделать текст крупнее', 'Make the text bigger'), a: 'css', why: L3("O'lcham ham ko'rinishga kiradi, demak bu CSS.", 'Размер — это внешний вид. Это CSS.', 'Size is looks. That’s CSS.') },
+      { q: L3("O'yinda ochkolarni hisoblash", 'Считать очки в игре', 'Count points in a game'), a: 'js', why: L3("Hisoblash harakat-ku, uni JavaScript qiladi.", 'Считать — это действие. Это делает JavaScript.', 'Counting is an action. JavaScript does it.') }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
-    hint1: L3("O'ylang: bu narsa sahifada bormi, u qanday ko'rinadimi yoki u biror narsa qiladimi?", 'Подумай: это что-то на странице, то, как оно выглядит, или то, что оно делает?', 'Think: is it something on the page, how it looks, or something it does?'),
-    hint2: L3("Nima bor bu HTML. Qanday ko'rinadi bu CSS. Bosganda nima bo'ladi bu JavaScript.", 'Что есть — HTML. Как выглядит — CSS. Что происходит при нажатии — JavaScript.', 'What’s there is HTML. How it looks is CSS. What happens on a press is JavaScript.'),
-    ok: L3("Barakalla! Siz uchta tilni ajratasiz.", 'Молодец! Ты различаешь три языка.', 'Well done! You can tell the three languages apart.')
+    right: L3("Topdingiz!", 'Точно!', 'Spot on!'),
+    hint1: L3("O'ylab ko'ring-chi: bu narsa sahifada bormi, u qanday ko'rinadimi yoki u biror narsa qiladimi?", 'Подумай: это что-то на странице, то, как оно выглядит, или то, что оно делает?', 'Think: is it something on the page, how it looks, or something it does?'),
+    hint2: L3("Nima borligini HTML aytadi. Qanday ko'rinishini CSS aytadi. Bosganda nima bo'lishini esa JavaScript aytadi.", 'Что есть — HTML. Как выглядит — CSS. Что происходит при нажатии — JavaScript.', 'What’s there is HTML. How it looks is CSS. What happens on a press is JavaScript.'),
+    ok: L3("Barakalla! Endi uchta tilni bemalol ajrata olasiz.", 'Молодец! Ты различаешь три языка.', 'Well done! You can tell the three languages apart.')
   },
   s4: {
     eyebrow: L3('JS qayerda yashaydi', 'Где живёт JS', 'Where JS lives'),
-    say: L3("JavaScript qayerda yashaydi? Uni HTML sahifaga script tegi olib keladi. Kuzating.",
-      'Где живёт JavaScript? На HTML-страницу его приводит тег script. Смотри.',
+    say: L3("JavaScript qayerda yashaydi? Uni HTML sahifaga script tegi olib keladi. Keling, ko'ramiz!",
+      'Где живёт JavaScript? На HTML-страницу его приводит тег script. Давай посмотрим!',
       'Where does JavaScript live? The script tag brings it into the HTML page. Watch.'),
     steps: [
-      L3("script tegi body ichida, eng oxirida turadi. Uning ichiga JavaScript kodi yoziladi.", 'Тег script стоит внутри body, в самом конце. Внутри него пишут код JavaScript.', 'The script tag sits inside body, at the very end. JavaScript code is written inside it.'),
-      L3("Nega oxirida? Brauzer sahifani tepadan pastga o'qiydi. Avval tugma paydo bo'lsin, keyin skript uni topadi.", 'Почему в конце? Браузер читает страницу сверху вниз. Сначала пусть появится кнопка, потом скрипт её найдёт.', 'Why at the end? The browser reads the page from top to bottom. First the button appears, then the script finds it.'),
-      L3("Odatda kodni alohida faylga yozamiz: script.js. Unda script tegiga src atributi qo'yiladi, ya'ni fayl nomi degani. Xuddi rasmdagi src kabi.", 'Обычно код пишут в отдельный файл — script.js. Тогда у тега script ставят атрибут src — имя файла. Как src у картинки.', 'Usually the code goes in a separate file, script.js. Then the script tag gets a src attribute, the file name. Just like src on an image.')
+      L3("Mana, script tegi body ichida, eng oxirida turibdi. Uning ichiga JavaScript kodi yoziladi.", 'Тег script стоит внутри body, в самом конце. Внутри него пишут код JavaScript.', 'The script tag sits inside body, at the very end. JavaScript code is written inside it.'),
+      L3("Nimaga oxirida deysizmi? Brauzer sahifani tepadan pastga o'qiydi. Oldin tugma paydo bo'lsin, keyin skript uni topadi.", 'Почему в конце? Браузер читает страницу сверху вниз. Сначала пусть появится кнопка, потом скрипт её найдёт.', 'Why at the end? The browser reads the page from top to bottom. First the button appears, then the script finds it.'),
+      L3("Odatda kodni alohida faylga yozamiz: script.js. Unda script tegining src atributiga fayl nomi yoziladi. Xuddi img tegidagi src kabi.", 'Обычно код пишут в отдельный файл — script.js. Тогда в атрибут src тега script пишут имя файла. Как src у тега img.', 'Usually the code goes in a separate file, script.js. Then the file name goes into the src attribute of the script tag. Just like src on the img tag.')
     ],
     help: [
-      L3("Kodga qarang: body oxirida script tegi paydo bo'ladi.", 'Посмотри на код: в конце body появляется тег script.', 'Look at the code: a script tag appears at the end of body.'),
+      L3("Kodga bir qarang-chi: body oxirida script tegi paydo bo'ladi.", 'Посмотри на код: в конце body появляется тег script.', 'Look at the code: a script tag appears at the end of body.'),
       L3("JavaScript script tegi ichida yoki src bilan ulangan alohida faylda yashaydi.", 'JavaScript живёт внутри тега script или в отдельном файле, подключённом через src.', 'JavaScript lives inside a script tag or in a separate file connected with src.'),
-      L3("Xuddi kitob oxiridagi javoblar kabi: avval savollar, keyin ularning yechimi.", 'Как ответы в конце учебника: сначала задачи, потом их решения.', 'Like the answers at the back of a textbook: first the tasks, then their solutions.')
+      L3("Xuddi kitob oxiridagi javoblar kabi: oldin savollar keladi, keyin ularning yechimi.", 'Как ответы в конце учебника: сначала задачи, потом их решения.', 'Like the answers at the back of a textbook: first the tasks, then their solutions.')
     ],
     ask: L3("JavaScript qayerga yozilishini kuzating", 'Смотри, куда пишут JavaScript', 'Watch where JavaScript goes'),
-    askDone: L3("script — body oxirida, kod — script.js da", 'script — в конце body, код — в script.js', 'script at the end of body, code in script.js')
+    askDone: L3("script — body oxirida, kod — script.js faylida", 'script — в конце body, код — в script.js', 'script at the end of body, code in script.js')
   },
   s5: {
     eyebrow: L3('Skript joyi', 'Место скрипта', 'Where the script goes'),
-    say: L3("Kodi sahifasiga skriptni qo'yamiz. Uchta joy bor. Qaysi joyda skript tugmani topadi? Bosing.",
+    say: L3("Endi mening sahifamga skript qo'yamiz. Uchta joy bor. Qaysi joyda skript tugmani topadi? Shu joyni bosing.",
       'Поставим скрипт на страницу Коди. Есть три места. Где скрипт найдёт кнопку? Нажми.',
       'Let’s add the script to Kodi’s page. There are three places. Where will the script find the button? Tap.'),
     ask: L3("script tegini qayerga qo'yamiz?", 'Куда поставить тег script?', 'Where should the script tag go?'),
@@ -6986,13 +6986,13 @@ const C = {
   },
   s6: {
     eyebrow: L3('Faylni ulash', 'Подключи файл', 'Connect the file'),
-    say: L3("Kodni alohida faylga yozdik. Endi uni sahifaga ulaymiz: src ichiga JavaScript faylining nomini yozing. Fayllar ro'yxati pastda.",
-      'Код мы написали в отдельный файл. Теперь подключим его к странице: впиши в src имя файла JavaScript. Список файлов внизу.',
-      'We wrote the code in a separate file. Now let’s connect it to the page: type the JavaScript file’s name into src. The file list is below.'),
+    say: L3("Kodni alohida faylga yozdik, bu safar uning nomi boshqacha. Fayllar ro'yxatiga qarang: qaysi biri JavaScript fayli? Uning nomini src ichiga yozing.", 'Код мы написали в отдельный файл, и на этот раз имя у него другое. Посмотри в список файлов: какой из них JavaScript? Впиши его имя в src.', 'We wrote the code in a separate file, and this time its name is different. Check the file list: which one is JavaScript? Type its name into src.'),
     ask: L3("src ichiga JavaScript faylining nomini yozing", 'Впиши в src имя файла JavaScript', 'Type the JavaScript file’s name into src'),
     msgs: {
       empty: L3("Fayl nomini yozing.", 'Впиши имя файла.', 'Type the file name.'),
-      css: L3("style.css bu CSS fayli, u ko'rinish uchun. Bizga JavaScript fayli kerak.", 'style.css — файл CSS, он для внешнего вида. Нам нужен файл JavaScript.', 'style.css is a CSS file, it’s for looks. We need the JavaScript file.'),
+      css: L3("kodi.css bu CSS fayli, ya'ni saytning kiyimi. Bizga JavaScript fayli kerak.", 'kodi.css — файл CSS, одежда сайта. Нам нужен файл JavaScript.', 'kodi.css is the CSS file, the site’s clothes. We need the JavaScript file.'),
+      png: L3("kodi.png bu rasm. JavaScript fayli boshqa.", 'kodi.png — это картинка. Файл JavaScript другой.', 'kodi.png is a picture. The JavaScript file is a different one.'),
+      script: L3("Bu ro'yxatda script.js yo'q. Ro'yxatga qarang: JavaScript fayli bu yerda boshqa nom bilan turibdi.", 'В этом списке нет script.js. Посмотри в список: файл JavaScript здесь называется по-другому.', 'There’s no script.js in this list. Look again: here the JavaScript file has another name.'),
       html: L3("index.html bu sahifaning o'zi. JavaScript fayli boshqa.", 'index.html — это сама страница. Файл JavaScript другой.', 'index.html is the page itself. The JavaScript file is a different one.'),
       noExt: L3("Fayl nomi oxirida nuqta va js bo'ladi. Ro'yxatdagidek to'liq yozing.", 'В конце имени файла — точка и js. Напиши полностью, как в списке.', 'The file name ends with a dot and js. Type it in full, like in the list.'),
       other: L3("Bunday fayl yo'q. Fayllar ro'yxatiga qarang va nomni aynan o'shandek yozing.", 'Такого файла нет. Посмотри в список файлов и напиши имя точно так же.', 'There’s no such file. Look at the file list and type the name exactly the same.')
@@ -7000,31 +7000,56 @@ const C = {
     hints: [
       L3("Fayllar ro'yxatida JavaScript fayli qaysi?", 'Какой файл в списке — файл JavaScript?', 'Which file in the list is the JavaScript file?'),
       L3("JavaScript fayllari oxirida nuqta va js bo'ladi.", 'Файлы JavaScript заканчиваются на точку и js.', 'JavaScript files end with a dot and js.'),
-      L3("script.js deb yozing.", 'Напиши script.js.', 'Type script.js.')
+      L3("kodi.js deb yozing.", 'Напиши kodi.js.', 'Type kodi.js.')
     ],
-    ok: L3("Ulandi! Endi sahifa script.js faylini o'qiydi.", 'Подключено! Теперь страница читает файл script.js.', 'Connected! Now the page reads the script.js file.')
+    ok: L3("Ulandi! Endi sahifa kodi.js faylini o'qiydi.", 'Подключено! Теперь страница читает файл kodi.js.', 'Connected! Now the page reads kodi.js.')
   },
   s7: {
     eyebrow: L3('Birinchi buyruq', 'Первая команда', 'The first command'),
-    say: L3("Endi birinchi buyruq: console.log, ya'ni konsolga yozish degani. Qavs ichida, qo'shtirnoqda xabar yoziladi. Kuzating.",
-      'Теперь первая команда: console.log — «написать в консоль». В скобках, в кавычках пишут сообщение. Смотри.',
-      'Now the first command: console.log, “write to the console”. The message goes inside the brackets, in quotes. Watch.'),
+    say: L3("Mana, birinchi buyruq: console.log. Qavs ichida, qo'shtirnoqda xabar yoziladi. Men aminman: Salom so'zi sahifada chiqadi! Siz-chi, nima deb o'ylaysiz?", 'Вот первая команда: console.log. В скобках, в кавычках пишут сообщение. Я уверен: слово Salom появится на странице! А ты как думаешь?', 'Here’s the first command: console.log. The message goes in brackets, in quotes. I’m sure the word Salom will show up on the page! What do you think?'),
+    predYes: L3('Sahifada', 'На странице', 'On the page'),
+    predNo: L3('Sahifada emas', 'Не на странице', 'Not on the page'),
+    reacYes: L3("Men ham shunday deyman! Qani, «Ishga tushirish»ni bosing.", 'Я тоже так думаю! Ну-ка, нажми «Запустить».', 'I think so too! Go on, tap “Run”.'),
+    reacNo: L3("Menga ishonmayapsizmi? Qani, «Ishga tushirish»ni bosib ko'ring!", 'Не веришь мне? Ну-ка, нажми «Запустить»!', 'You don’t believe me? Go on, tap “Run”!'),
+    askPredict: L3('Xabar qayerda chiqadi?', 'Где появится сообщение?', 'Where will the message show up?'),
     steps: [
-      L3("Kodni ishga tushiraman. Sahifaga qarang: hech narsa o'zgarmadi! Xabar qayerda?", 'Запускаю код. Посмотри на страницу: ничего не изменилось! Где сообщение?', 'I run the code. Look at the page: nothing changed! Where’s the message?'),
-      L3("Brauzerda yashirin oyna bor: konsol. Uni F12 tugmasi ochadi yoki sichqonchaning o'ng tugmasi, keyin Inspect va Console. Mana xabarimiz!", 'В браузере есть скрытое окно — консоль. Его открывает клавиша F12 или правая кнопка мыши, потом Inspect и Console. Вот наше сообщение!', 'The browser has a hidden window: the console. F12 opens it, or a right click, then Inspect and Console. Here’s our message!'),
-      L3("Konsol dasturchining daftari. U yerga kod natijasini va xatolarni yozamiz. Saytga kirgan odam uni ko'rmaydi.", 'Консоль — тетрадь программиста. Туда пишут результаты кода и ошибки. Посетитель сайта её не видит.', 'The console is the programmer’s notebook. Code results and errors go there. A site visitor doesn’t see it.')
+      L3("Kod ishladi, lekin sahifaga qarang: hech narsa o'zgarmadi! Xabar qayerda ekan? Brauzerda yashirin oyna bor: konsol. «Konsolni ochish»ni bosing.", 'Код сработал, но посмотри на страницу: ничего не изменилось! Где же сообщение? В браузере есть скрытое окно — консоль. Нажми «Открыть консоль».', 'The code ran, but look at the page: nothing changed! So where’s the message? The browser has a hidden window: the console. Tap “Open the console”.'),
+      L3("Mana xabarimiz! U sahifada emas, konsolda ekan. Kompyuterda konsolni F12 tugmasi ochadi. Darsda esa konsol sahifaning tagida ko'rinib turadi.", 'Вот наше сообщение! Оно не на странице, а в консоли. На компьютере консоль открывает клавиша F12. А в уроке консоль видна прямо под страницей.', 'Here’s our message! It’s not on the page, it’s in the console. On a computer, the F12 key opens the console. In the lesson it’s shown right under the page.'),
+      L3("Konsol dasturchining daftari bo'ladi. U yerga kod natijasi va xatolar yoziladi. Saytga kirgan odam uni ko'rmaydi.", 'Консоль — тетрадь программиста. Туда пишутся результаты кода и ошибки. Посетитель сайта её не видит.', 'The console is the programmer’s notebook. Code results and errors go there. A site visitor doesn’t see it.')
     ],
+    openBtn: L3('Konsolni ochish', 'Открыть консоль', 'Open the console'),
     help: [
-      L3("Kuzating: kod ishladi, sahifa o'zgarmadi, xabar esa pastdagi konsolda.", 'Следи: код сработал, страница не изменилась, а сообщение — в консоли внизу.', 'Watch: the code ran, the page didn’t change, and the message is in the console below.'),
+      L3("Oldin «Ishga tushirish»ni bosing, keyin konsolni oching.", 'Сначала нажми «Запустить», потом открой консоль.', 'First tap “Run”, then open the console.'),
       L3("console.log xabarni sahifaga emas, konsolga yozadi.", 'console.log пишет сообщение не на страницу, а в консоль.', 'console.log writes the message not on the page but in the console.'),
       L3("Xuddi oshpazning qoralama daftari kabi: mehmonlar ko'rmaydi, lekin oshpaz u yerda hammasini tekshiradi.", 'Как черновик повара: гости его не видят, а повар проверяет там всё.', 'Like a chef’s rough notebook: guests don’t see it, but the chef checks everything there.')
     ],
-    ask: L3("console.log qanday ishlashini kuzating", 'Смотри, как работает console.log', 'Watch how console.log works'),
+    ask: L3("Kodni ishga tushiring", 'Запусти код', 'Run the code'),
+    askOpen: L3("Konsolni oching: xabar o'sha yerda", 'Открой консоль: сообщение там', 'Open the console: the message is there'),
     askDone: L3("console.log konsolga yozadi", 'console.log пишет в консоль', 'console.log writes to the console')
+  },
+  // s7b — только в части 1 (tools/qism/conf-javascript/01.mjs): своё слово в готовой строке console.log.
+  s7b: {
+    eyebrow: L3("O'z so'zingiz", 'Своё слово', 'Your own word'),
+    say: L3("Endi navbat sizga! Mana, xuddi o'sha buyruq. Qo'shtirnoq ichidagi so'zni o'zingiznikiga almashtiring-da, «Ishga tushirish»ni bosing. Qani, xabaringiz qayerda chiqarkin?",
+      'Теперь твоя очередь! Вот та же команда. Замени слово в кавычках на своё и нажми «Запустить». Ну-ка, где появится твоё сообщение?',
+      'Now it’s your turn! Here’s the same command. Change the word in the quotes to your own and tap “Run”. So, where will your message show up?'),
+    ask: L3("Qo'shtirnoq ichidagi so'zni almashtiring va ishga tushiring", 'Замени слово в кавычках и запусти', 'Change the word in the quotes and run'),
+    msgs: {
+      same: L3("Bu hali Kodining so'zi. Uni o'chiring-da, o'z so'zingizni yozing: masalan, ismingizni.", 'Это пока слово Коди. Сотри его и напиши своё — например, своё имя.', 'That’s still Kodi’s word. Erase it and type your own, for example your name.'),
+      empty: L3("Qo'shtirnoq ichi bo'm-bo'sh. Biror so'z yozing.", 'В кавычках пусто. Напиши какое-нибудь слово.', 'The quotes are empty. Type some word.'),
+      quote: L3("Qo'shtirnoqlar allaqachon bor. Ichiga faqat so'z yozing.", 'Кавычки уже есть. Внутри напиши только слово.', 'The quotes are already there. Just type a word inside.')
+    },
+    hints: [
+      L3("Qo'shtirnoq ichidagi so'zga bosing va uni o'chiring.", 'Нажми на слово в кавычках и сотри его.', 'Tap the word in the quotes and erase it.'),
+      L3("O'rniga istalgan so'z yozing: ismingizni yoki sevimli o'yiningizni.", 'Вместо него напиши любое слово: своё имя или любимую игру.', 'Type any word instead: your name or your favorite game.'),
+      L3("Masalan, Salom, Kodi deb yozing va «Ishga tushirish»ni bosing.", 'Например, напиши «Привет, Коди» и нажми «Запустить».', 'For example, type Hi, Kodi and tap “Run”.')
+    ],
+    sample: L3('console.log("Salom, Kodi!");', 'console.log("Привет, Коди!");', 'console.log("Hi, Kodi!");'),
+    ok: L3("Barakalla! Bu sizning birinchi buyrug'ingiz. Xabaringiz ham konsolga chiqdi, sahifa esa o'zgarmadi.", 'Молодец! Это твоя первая команда. Твоё сообщение тоже вышло в консоль, а страница не изменилась.', 'Well done! That’s your first command. Your message went to the console too, and the page didn’t change.')
   },
   s8: {
     eyebrow: L3('Sizning xabaringiz', 'Твоё сообщение', 'Your message'),
-    say: L3("Endi siz. Qo'shtirnoq ichiga istalgan so'z yozing va «Ishga tushirish» tugmasini bosing.",
+    say: L3("Endi navbat sizga! Qo'shtirnoq ichiga istalgan so'z yozing-da, «Ishga tushirish»ni bosing.",
       'Теперь ты. Напиши в кавычках любое слово и нажми «Запустить».',
       'Now you. Type any word inside the quotes and tap “Run”.'),
     ask: L3("Qo'shtirnoq ichiga so'z yozing va ishga tushiring", 'Напиши слово в кавычках и запусти', 'Type a word in the quotes and run'),
@@ -7035,7 +7060,7 @@ const C = {
     hints: [
       L3("Kulrang joyga bosing va so'z yozing.", 'Нажми на серое место и напиши слово.', 'Tap the grey spot and type a word.'),
       L3("Masalan, ismingizni yoki Salom so'zini yozing.", 'Например, своё имя или слово «Привет».', 'For example, your name or the word Hello.'),
-      L3("Salom deb yozing va «Ishga tushirish» ni bosing.", 'Напиши «Привет» и нажми «Запустить».', 'Type Hello and tap “Run”.')
+      L3("Salom deb yozing va «Ishga tushirish»ni bosing.", 'Напиши «Привет» и нажми «Запустить».', 'Type Hello and tap “Run”.')
     ],
     ok: L3("Zo'r! Konsolda sizning xabaringiz. Bu sizning birinchi JavaScript buyrug'ingiz!", 'Супер! В консоли — твоё сообщение. Это твоя первая команда на JavaScript!', 'Awesome! Your message is in the console. That’s your first JavaScript command!')
   },
@@ -7047,26 +7072,33 @@ const C = {
     ask: L3("Konsolda nima chiqadi?", 'Что появится в консоли?', 'What will the console show?'),
     rounds: [
       { code: 'console.log("Kodi");', opts: ['"Kodi"', 'Kodi', 'err'], a: 1, why: L3("Qo'shtirnoqlar konsolga chiqmaydi, ular faqat matnning chegarasi.", 'Кавычки в консоль не выводятся — это только границы текста.', 'Quotes don’t show in the console; they only mark where the text starts and ends.') },
-      { code: 'console.log(2 + 3);', opts: ['23', '2 + 3', '5'], a: 2, why: L3("Qo'shtirnoqsiz bu misol. JavaScript uni hisoblaydi: besh.", 'Без кавычек это пример. JavaScript его считает: пять.', 'Without quotes it’s a sum. JavaScript works it out: five.') },
-      { code: 'console.log("2 + 3");', opts: ['2 + 3', '5', 'err'], a: 0, why: L3("Qo'shtirnoq ichida bu oddiy matn. JavaScript uni hisoblamaydi.", 'В кавычках это просто текст. JavaScript его не считает.', 'In quotes it’s just text. JavaScript doesn’t work it out.') }
+      { code: 'console.log(2 + 3);', opts: ['23', '2 + 3', '5'], a: 2, why: L3("Qo'shtirnoqsiz bu misol bo'ladi. JavaScript uni hisoblaydi: besh.", 'Без кавычек это пример. JavaScript его считает: пять.', 'Without quotes it’s a sum. JavaScript works it out: five.') },
+      { code: 'console.log("2 + 3");', opts: ['2 + 3', '5', 'err'], a: 0, why: L3("Qo'shtirnoq ichida bu oddiy matn bo'ladi. JavaScript uni hisoblamaydi.", 'В кавычках это просто текст. JavaScript его не считает.', 'In quotes it’s just text. JavaScript doesn’t work it out.') },
+      // «Что выйдет первым?» — код идёт сверху вниз, а не «по смыслу».
+      { q: L3("Konsolda birinchi nima chiqadi?", 'Что появится в консоли первым?', 'What will the console show first?'),
+        code: L3(['console.log("Xayr!");', 'console.log("Salom!");'], ['console.log("Пока!");', 'console.log("Привет!");'], ['console.log("Bye!");', 'console.log("Hi!");']),
+        opts: L3(['Salom!', 'Xayr!'], ['Привет!', 'Пока!'], ['Hi!', 'Bye!']), a: 1,
+        h1: L3("Qaysi qator tepada turibdi?", 'Какая строка стоит наверху?', 'Which line is at the top?'),
+        h2: L3("Kod tepadan pastga ishlaydi: tepadagi qator birinchi ishlaydi.", 'Код работает сверху вниз: верхняя строка — первая.', 'Code runs from top to bottom: the top line goes first.'),
+        why: L3("Birinchi Xayr chiqadi, chunki kod tepadan pastga, qatorma-qator ishlaydi. JavaScript gapning ma'nosiga qaramaydi, qatorlar tartibiga qaraydi.", 'Первым выйдет «Пока», потому что код работает сверху вниз, строка за строкой. JavaScript смотрит не на смысл, а на порядок строк.', 'Bye comes out first, because code runs top to bottom, line by line. JavaScript doesn’t look at the meaning, it looks at the order of the lines.') }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
-    hint1: L3("Qo'shtirnoqqa qarang: ular bormi yoki yo'qmi?", 'Посмотри на кавычки: они есть или нет?', 'Look at the quotes: are they there or not?'),
+    right: L3("Xuddi shunday!", 'Именно!', 'Exactly!'),
+    hint1: L3("Qo'shtirnoqqa bir qarang-chi: ular bormi yoki yo'qmi?", 'Посмотри на кавычки: они есть или нет?', 'Look at the quotes: are they there or not?'),
     hint2: L3("Qo'shtirnoq ichidagi matn o'zgarmay chiqadi. Qo'shtirnoqsiz misolni JavaScript hisoblaydi.", 'Текст в кавычках выводится как есть. Пример без кавычек JavaScript считает.', 'Text in quotes comes out as is. JavaScript works out a sum without quotes.'),
-    ok: L3("Barakalla! Matn va misolning farqini bildingiz.", 'Молодец! Теперь разница между текстом и примером понятна.', 'Well done! You know the difference between text and a sum.')
+    ok: L3("Barakalla! Endi matn va misolning farqini bilasiz, kod qaysi tartibda ishlashini ham.", 'Молодец! Теперь понятна разница между текстом и примером и в каком порядке работает код.', 'Well done! Now you know the difference between text and a sum, and the order code runs in.')
   },
   s10: {
     eyebrow: L3('Qizil xabarlar', 'Красные сообщения', 'Red messages'),
-    say: L3("Kodda xato bo'lsa, konsol qizil xabar beradi. Qo'rqmang, bu yordam: u nima noto'g'ri va qaysi qatorda ekanini aytadi. Uchta misolni ko'ramiz.",
-      'Если в коде ошибка, консоль показывает красное сообщение. Не бойся, это помощь: оно говорит, что не так и в какой строке. Посмотрим три примера.',
+    say: L3("Kodda xato bo'lsa, konsol qizil xabar beradi. Qo'rqmang, bu yordam: u nima noto'g'ri va qaysi qatorda ekanini aytadi. Keling, uchta misolni ko'rib chiqamiz!",
+      'Если в коде ошибка, консоль показывает красное сообщение. Не бойся, это помощь: оно говорит, что не так и в какой строке. Давай разберём три примера!',
       'If the code has a mistake, the console shows a red message. Don’t worry, it’s help: it says what’s wrong and on which line. Let’s look at three examples.'),
     steps: [
-      L3("Qo'shtirnoq unutildi. JavaScript Salom so'zini matn emas, nom deb o'yladi va uni topa olmadi. Xabar: Salom is not defined, ya'ni Salom topilmadi degani.", 'Забыли кавычки. JavaScript решил, что Salom — не текст, а имя, и не нашёл его. Сообщение: Salom is not defined — Salom не найден.', 'The quotes were forgotten. JavaScript thought Salom was a name, not text, and couldn’t find it. The message: Salom is not defined.'),
-      L3("Bu yerda Console bosh harf bilan yozilgan. JavaScript katta va kichik harflarni farqlaydi: console faqat kichik harf bilan.", 'Здесь Console написан с большой буквы. JavaScript различает большие и маленькие буквы: console — только с маленькой.', 'Here Console is written with a capital letter. JavaScript tells capital and small letters apart: console is only lowercase.'),
-      L3("Bu yerda yopuvchi qavs yo'q. Xabar shuni aytadi: missing qavs. O'ng tomonda esa qator raqami, ya'ni xato qayerda ekani degani.", 'Здесь нет закрывающей скобки. Сообщение так и говорит: missing скобка. А справа — номер строки, где ошибка.', 'Here the closing bracket is missing. The message says just that: missing bracket. And on the right is the line number where the mistake is.')
+      L3("Birinchi misolda log o'rniga lg yozilgan. JavaScript bunaqa buyruqni bilmaydi. Xabar: console.lg is not a function, ya'ni console.lg degan buyruq yo'q degani.", 'В первом примере вместо log написано lg. JavaScript такой команды не знает. Сообщение: console.lg is not a function — команды console.lg нет.', 'In the first example lg is written instead of log. JavaScript doesn’t know that command. The message: console.lg is not a function.'),
+      L3("Bu yerda Console bosh harf bilan yozilgan. JavaScript katta va kichik harflarni farqlaydi: console faqat kichik harf bilan yoziladi.", 'Здесь Console написан с большой буквы. JavaScript различает большие и маленькие буквы: console — только с маленькой.', 'Here Console is written with a capital letter. JavaScript tells capital and small letters apart: console is only lowercase.'),
+      L3("Bu yerda yopuvchi qavs yo'q. Xabardagi missing so'zi «yetishmayapti» degani: qavs yetishmayapti. O'ng tomonda esa qator raqami turadi: xato o'sha qatorda.", 'Здесь нет закрывающей скобки. Слово missing в сообщении значит «не хватает»: не хватает скобки. А справа — номер строки, где ошибка.', 'Here the closing bracket is missing. The word missing in the message says just that: a bracket is missing. And on the right is the line number where the mistake is.')
     ],
     help: [
-      L3("Har bir qatorga va konsoldagi qizil xabarga qarang.", 'Смотри на каждую строку и красное сообщение в консоли.', 'Look at each line and the red message in the console.'),
+      L3("Har bir qatorga va konsoldagi qizil xabarga bir qarang-chi.", 'Смотри на каждую строку и красное сообщение в консоли.', 'Look at each line and the red message in the console.'),
       L3("Qizil xabar nima noto'g'riligini, o'ng tomondagi raqam esa qaysi qatorda ekanini aytadi.", 'Красное сообщение говорит, что не так, а номер справа — в какой строке.', 'The red message says what’s wrong, and the number on the right says which line.'),
       L3("Xuddi o'qituvchining qizil ruchkasi kabi: xatoni ko'rsatadi, siz uni tuzatasiz.", 'Как красная ручка учителя: показывает ошибку, а исправляешь ты.', 'Like a teacher’s red pen: it points out the mistake, and you fix it.')
     ],
@@ -7075,20 +7107,20 @@ const C = {
   },
   s11: {
     eyebrow: L3('Tuzating', 'Исправь', 'Fix it'),
-    say: L3("Kodi xabar yozdi, lekin konsol qizil. Qatorni tuzating va ishga tushiring.",
-      'Коди написал сообщение, но консоль красная. Исправь строку и запусти.',
-      'Kodi wrote a message, but the console is red. Fix the line and run it.'),
-    ask: L3("Salom so'zini qo'shtirnoqqa oling", 'Возьми слово Salom в кавычки', 'Put the word Salom in quotes'),
+    say: L3("Voy, men xabar yozdim, lekin konsol qizarib ketdi! Qatorga diqqat bilan qarang-chi: nimadir tushib qolibdi. Tuzating-da, «Ishga tushirish»ni bosing.",
+      'Ой, я написал сообщение, а консоль покраснела! Посмотри на строку внимательно: что-то потерялось. Исправь и нажми «Запустить».',
+      'Oops, I wrote a message, but the console turned red! Look closely at the line: something is missing. Fix it and tap “Run”.'),
+    ask: L3("Qizil xabarni yo'qoting: qatorni tuzating", 'Убери красную ошибку: исправь строку', 'Get rid of the red error: fix the line'),
     msgs: {
-      still: L3("Konsol yana qizil: so'z hali ham qo'shtirnoqsiz. Uni ikki tomondan qo'shtirnoq bilan o'rang.", 'Консоль снова красная: слово всё ещё без кавычек. Окружи его кавычками с двух сторон.', 'The console is red again: the word still has no quotes. Put quotes on both sides of it.'),
-      half: L3("Bitta qo'shtirnoq yetmaydi: matn qo'shtirnoq bilan boshlanadi va tugaydi.", 'Одной кавычки мало: текст начинается и заканчивается кавычкой.', 'One quote isn’t enough: text starts and ends with a quote.'),
-      other: L3("Konsolda boshqa qizil xabar chiqdi. Uni o'qing va faqat qo'shtirnoq qo'shing.", 'В консоли другое красное сообщение. Прочитай его и добавь только кавычки.', 'A different red message appeared. Read it and only add quotes.'),
-      word: L3("Kod ishladi, lekin so'z boshqa. Salom so'zini qoldiring, faqat qo'shtirnoq qo'shing.", 'Код сработал, но слово другое. Оставь слово Salom, добавь только кавычки.', 'The code ran, but the word is different. Keep the word Salom and just add quotes.')
+      half: L3("Konsol hali ham qizil: qo'shtirnoq bitta, ikkinchisi yo'q. Matn qo'shtirnoq bilan boshlanadi va qo'shtirnoq bilan tugaydi.", 'Консоль всё ещё красная: кавычка одна, второй нет. Текст начинается кавычкой и кавычкой заканчивается.', 'The console is still red: there’s one quote, but not the second. Text starts with a quote and ends with a quote.'),
+      still: L3("Endi qo'shtirnoq umuman yo'q: JavaScript so'zni nom deb o'yladi. So'zni ikki tomondan qo'shtirnoqqa oling.", 'Теперь кавычек совсем нет: JavaScript принял слово за имя. Возьми слово в кавычки с двух сторон.', 'Now there are no quotes at all: JavaScript took the word for a name. Put quotes on both sides of the word.'),
+      other: L3("Konsolda boshqa qizil xabar chiqdi. Uni o'qing va faqat qo'shtirnoq qo'shing.", 'В консоли другое красное сообщение. Прочитай его и добавь только кавычку.', 'A different red message appeared. Read it and only add a quote.'),
+      word: L3("Kod ishladi, lekin so'z boshqa. Kodi so'zini qoldiring, faqat qo'shtirnoq qo'shing.", 'Код сработал, но слово другое. Оставь слово Kodi, добавь только кавычку.', 'The code ran, but the word is different. Keep the word Kodi and just add a quote.')
     },
     hints: [
-      L3("Konsoldagi qizil xabarni o'qing: Salom is not defined.", 'Прочитай красное сообщение: Salom is not defined.', 'Read the red message: Salom is not defined.'),
-      L3("Matn har doim qo'shtirnoq ichida bo'ladi. Pastdagi qo'shtirnoq tugmasi yordam beradi.", 'Текст всегда в кавычках. Кнопка кавычек внизу поможет.', 'Text is always in quotes. The quote key below will help.'),
-      L3("So'zning oldiga va orqasiga qo'shtirnoq qo'ying.", 'Поставь кавычку перед словом и после него.', 'Put a quote before the word and after it.')
+      L3("Qo'shtirnoqlarni sanang: so'zning boshida bittasi bor, oxirida-chi?", 'Посчитай кавычки: в начале слова одна есть, а в конце?', 'Count the quotes: there’s one at the start of the word, and at the end?'),
+      L3("Matn qo'shtirnoq bilan boshlanadi va qo'shtirnoq bilan tugaydi. Pastdagi qo'shtirnoq tugmasi yordam beradi.", 'Текст начинается кавычкой и заканчивается кавычкой. Кнопка кавычек внизу поможет.', 'Text starts with a quote and ends with a quote. The quote key below will help.'),
+      L3("Kodi so'zining oxiriga qo'shtirnoq qo'ying.", 'Поставь кавычку после слова Kodi.', 'Put a quote after the word Kodi.')
     ],
     ok: L3("Tuzatildi! Konsol endi qizil emas, xabar chiqdi.", 'Исправлено! Консоль больше не красная, сообщение вышло.', 'Fixed! The console isn’t red anymore, and the message is out.')
   },
@@ -7099,10 +7131,11 @@ const C = {
       'The console says which line has the mistake. Look at the red message and the number on the right, then tap the broken line.'),
     ask: L3("Buzilgan qatorni bosing", 'Нажми сломанную строку', 'Tap the broken line'),
     rounds: [
-      { lines: L3(['console.log("Salom!");', 'console.lg("Men Kodiman");', 'console.log("Xayr!");'], ['console.log("Привет!");', 'console.lg("Я Коди");', 'console.log("Пока!");'], ['console.log("Hello!");', 'console.lg("I am Kodi");', 'console.log("Bye!");']), bad: 1, why: L3("Ikkinchi qatorda log o'rniga lg yozilgan.", 'Во второй строке вместо log написано lg.', 'On the second line lg is written instead of log.') },
-      { lines: L3(['console.log("Bir");', 'console.log("Ikki");', 'Console.log("Uch");'], ['console.log("Раз");', 'console.log("Два");', 'Console.log("Три");'], ['console.log("One");', 'console.log("Two");', 'Console.log("Three");']), bad: 2, why: L3("Uchinchi qatorda Console bosh harf bilan.", 'В третьей строке Console с большой буквы.', 'On the third line Console has a capital letter.') }
+      { lines: L3(['console.log("Salom!");', 'consol.log("Men Kodiman");', 'console.log("Xayr!");'], ['console.log("Привет!");', 'consol.log("Я Коди");', 'console.log("Пока!");'], ['console.log("Hello!");', 'consol.log("I am Kodi");', 'console.log("Bye!");']), bad: 1, why: L3("Ikkinchi qatorda console so'zining oxirgi e harfi tushib qolibdi. Uchinchi qator esa umuman ishlamadi.", 'Во второй строке у слова console потерялась последняя буква e. А третья строка так и не выполнилась.', 'On the second line console lost its last letter e. And the third line never ran.') },
+      { lines: L3(['console.log("Bir");', 'console.log("Ikki");', 'Console.log("Uch");'], ['console.log("Раз");', 'console.log("Два");', 'Console.log("Три");'], ['console.log("One");', 'console.log("Two");', 'Console.log("Three");']), bad: 2, why: L3("Uchinchi qatorda Console bosh harf bilan yozilgan.", 'В третьей строке Console с большой буквы.', 'On the third line Console has a capital letter.') }
     ],
     wrong: L3("Bu qator ishladi: uning xabari konsolda bor. Qizil xabar yonidagi raqamga qarang.", 'Эта строка сработала — её сообщение есть в консоли. Посмотри на номер у красного сообщения.', 'This line worked: its message is in the console. Look at the number next to the red message.'),
+    below: L3("Bu qator umuman ishlamadi: xatodan keyin JavaScript to'xtaydi. Qizil xabar yonidagi raqamga qarang.", 'Эта строка даже не запустилась: после ошибки JavaScript останавливается. Посмотри на номер у красного сообщения.', 'This line didn’t even run: after a mistake JavaScript stops. Look at the number next to the red message.'),
     right: L3("Topildi!", 'Есть!', 'Found it!'),
     hint1: L3("Qizil xabarning o'ng tomonida raqam bor. U qator raqami.", 'Справа у красного сообщения есть число. Это номер строки.', 'There’s a number on the right of the red message. It’s the line number.'),
     hint2: L3("Raqamni toping va koddagi o'sha qatorni bosing.", 'Найди число и нажми эту строку в коде.', 'Find the number and tap that line in the code.'),
@@ -7129,14 +7162,15 @@ const C = {
       'Now write the whole line yourself: console.log, brackets, quotes and a message inside. For example, I am a programmer. The symbols you need are below.'),
     ask: L3("Butun qatorni yozing va ishga tushiring", 'Напиши всю строку и запусти', 'Write the whole line and run it'),
     msgs: {
-      empty: L3("Qator bo'sh. console.log dan boshlang.", 'Строка пустая. Начни с console.log.', 'The line is empty. Start with console.log.'),
+      empty: L3("Qator bo'm-bo'sh. console.log buyrug'idan boshlang.", 'Строка пустая. Начни с console.log.', 'The line is empty. Start with console.log.'),
       ref: L3("Qo'shtirnoq yo'q: JavaScript so'zni nom deb o'yladi. Matnni qo'shtirnoqqa oling.", 'Нет кавычек: JavaScript принял слово за имя. Возьми текст в кавычки.', 'No quotes: JavaScript took the word for a name. Put the text in quotes.'),
       cap: L3("console kichik harf bilan yoziladi.", 'console пишется с маленькой буквы.', 'console is written in lowercase.'),
-      fn: L3("Buyruq nomida xato bor: console nuqta log deb yozing.", 'В имени команды ошибка: напиши console точка log.', 'There’s a typo in the command: write console dot log.'),
+      fn: L3("Buyruq nomi boshqacha yozilibdi: console nuqta log deb yozing.", 'В имени команды ошибка: напиши console точка log.', 'There’s a typo in the command: write console dot log.'),
       paren: L3("Yopuvchi qavs yetishmayapti.", 'Не хватает закрывающей скобки.', 'The closing bracket is missing.'),
       token: L3("Qo'shtirnoq yopilmagan yoki ortiqcha belgi bor.", 'Кавычка не закрыта или есть лишний знак.', 'A quote isn’t closed, or there’s an extra symbol.'),
       syntax: L3("JavaScript bu qatorni tushunmadi. Namunaga qarang: console, nuqta, log, qavs, qo'shtirnoqda matn, qavs.", 'JavaScript не понял эту строку. Сверься с образцом: console, точка, log, скобка, текст в кавычках, скобка.', 'JavaScript didn’t understand this line. Check the pattern: console, dot, log, bracket, text in quotes, bracket.'),
-      noLog: L3("Kod ishladi, lekin konsolga hech narsa chiqmadi. console.log yozing.", 'Код сработал, но в консоль ничего не вышло. Напиши console.log.', 'The code ran, but nothing reached the console. Write console.log.')
+      noLog: L3("Kod ishladi, lekin konsolga hech narsa chiqmadi. console.log yozing.", 'Код сработал, но в консоль ничего не вышло. Напиши console.log.', 'The code ran, but nothing reached the console. Write console.log.'),
+      noStr: L3("Konsolga nimadir chiqdi, lekin bu matn emas. Bu topshiriqda xabar kerak: uni qo'shtirnoq ichiga yozing.", 'В консоль что-то вышло, но это не текст. Здесь нужно сообщение: напиши его в кавычках.', 'Something reached the console, but it isn’t text. This task needs a message: write it in quotes.')
     },
     hints: [
       L3("Qator console so'zi bilan boshlanadi.", 'Строка начинается со слова console.', 'The line starts with the word console.'),
@@ -7144,11 +7178,11 @@ const C = {
       L3("Namunani ko'chirib yozing va ishga tushiring.", 'Перепиши образец и запусти.', 'Copy the example and run it.')
     ],
     sample: L3('console.log("Men dasturchiman!");', 'console.log("Я программист!");', 'console.log("I am a programmer!");'),
-    ok: L3("Ajoyib! Butun qatorni o'zingiz yozdingiz va u ishladi!", 'Отлично! Вся строка написана тобой — и она работает!', 'Excellent! You wrote the whole line yourself, and it works!')
+    ok: L3("Qoyil! Butun qatorni o'zingiz yozdingiz va u ishladi!", 'Отлично! Вся строка написана тобой — и она работает!', 'Excellent! You wrote the whole line yourself, and it works!')
   },
   s15: {
     eyebrow: L3('Sizning dasturingiz', 'Твоя программа', 'Your program'),
-    say: L3("Endi o'zingiz haqingizda kichik dastur. Uchta bo'sh joyni to'ldiring: ismingiz, sevimli o'yiningiz va tug'ilgan yilingiz. Oxirgisi raqam, qo'shtirnoqsiz: JavaScript yoshingizni o'zi hisoblaydi!",
+    say: L3("Endi o'zingiz haqingizda kichik dastur yozamiz. Uchta bo'sh joyni to'ldiring: ismingiz, sevimli o'yiningiz va tug'ilgan yilingiz. Oxirgisi son bo'ladi, uni qo'shtirnoqsiz yozing: JavaScript yoshingizni o'zi hisoblaydi!",
       'Теперь маленькая программа о тебе. Заполни три пропуска: имя, любимую игру и год рождения. Последний — число, без кавычек: JavaScript сам посчитает твой возраст!',
       'Now a small program about you. Fill in three gaps: your name, your favorite game and your birth year. The last one is a number without quotes: JavaScript will work out your age by itself!'),
     ask: L3("Uchta bo'sh joyni to'ldiring va ishga tushiring", 'Заполни три пропуска и запусти', 'Fill in the three gaps and run'),
@@ -7162,16 +7196,16 @@ const C = {
     hints: [
       L3("Birinchi ikkita joyga so'z, oxirgisiga raqam yozing.", 'В первые два пропуска — слова, в последний — число.', 'Words in the first two gaps, a number in the last one.'),
       L3("Raqamni qo'shtirnoqsiz yozamiz, shunda JavaScript uni hisoblaydi.", 'Число пишем без кавычек — тогда JavaScript его считает.', 'We write the number without quotes, so JavaScript calculates it.'),
-      L3("Yil to'rtta raqamdan iborat bo'ladi.", 'Год — это четыре цифры.', 'A year is four digits.')
+      L3("Yil to'rtta raqam bilan yoziladi.", 'Год — это четыре цифры.', 'A year is four digits.')
     ],
-    ok: L3("Zo'r! Bu sizning birinchi dasturingiz. Konsol yoshingizni o'zi hisobladi!", 'Супер! Это твоя первая программа. Консоль сама посчитала твой возраст!', 'Awesome! This is your first program. The console worked out your age by itself!')
+    ok: L3("Zo'r! Bu sizning birinchi dasturingiz. JavaScript yoshingizni o'zi hisobladi!", 'Супер! Это твоя первая программа. JavaScript сам посчитал твой возраст!', 'Awesome! This is your first program. JavaScript worked out your age by itself!')
   },
   s16: {
     eyebrow: L3('Tekshiruv', 'Проверка', 'Check'),
-    say: L3("Kichik tekshiruv. Har bir gap to'g'rimi yoki noto'g'rimi? Bosing.",
-      'Маленькая проверка. Каждое утверждение верно или нет? Нажимай.',
-      'A little check. Is each statement true or false? Tap.'),
-    ask: L3("To'g'rimi yoki noto'g'rimi?", 'Верно или нет?', 'True or false?'),
+    say: L3("Endi kichik tekshiruv. Har bir gapga qarang-chi: to'g'rimi yoki yo'qmi?",
+      'А теперь маленькая проверка. Посмотри на каждое утверждение: верно или нет?',
+      'Now a little check. Look at each statement: true or not?'),
+    ask: L3("To'g'rimi yoki yo'qmi?", 'Верно или нет?', 'True or false?'),
     rounds: [
       { q: L3("console.log xabarni sahifaga chiqaradi.", 'console.log выводит сообщение на страницу.', 'console.log shows the message on the page.'), a: false, why: L3("Yo'q, konsolga yozadi.", 'Нет, он пишет в консоль.', 'No, it writes to the console.') },
       { q: L3("JavaScript saytni jonlantiradi: bosilganda nimadir bo'ladi.", 'JavaScript оживляет сайт: при нажатии что-то происходит.', 'JavaScript brings a site to life: something happens on a press.'), a: true, why: L3("Ha, JavaScript saytning miyasi.", 'Да, JavaScript — мозг сайта.', 'Yes, JavaScript is the site’s brain.') },
@@ -7179,10 +7213,10 @@ const C = {
       { q: L3('console.log(2 + 3) konsolga «2 + 3» deb yozadi.', 'console.log(2 + 3) пишет в консоль «2 + 3».', 'console.log(2 + 3) writes “2 + 3” to the console.'), a: false, why: L3("Yo'q, qo'shtirnoqsiz misol hisoblanadi: besh.", 'Нет, пример без кавычек считается: пять.', 'No, a sum without quotes gets worked out: five.') },
       { q: L3("Console.log va console.log bir xil.", 'Console.log и console.log — одно и то же.', 'Console.log and console.log are the same.'), a: false, why: L3("Yo'q, JavaScript katta va kichik harfni farqlaydi.", 'Нет, JavaScript различает большие и маленькие буквы.', 'No, JavaScript tells capital and small letters apart.') }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
-    hint1: L3("Dars davomida ko'rganlaringizni eslang.", 'Вспомни, что было на уроке.', 'Remember what you saw in the lesson.'),
+    right: L3("Zo'r!", 'Здорово!', 'Great!'),
+    hint1: L3("Dars davomida ko'rganlaringiz esingizdami?", 'Вспомни, что было на уроке.', 'Remember what you saw in the lesson.'),
     hint2: L3("console.log konsolga yozadi, misol hisoblanadi, katta harf muhim.", 'console.log пишет в консоль, пример считается, большая буква важна.', 'console.log writes to the console, sums get worked out, capital letters matter.'),
-    ok: L3("Ajoyib! Siz JavaScriptning birinchi qoidalarini bilasiz.", 'Отлично! Ты знаешь первые правила JavaScript.', 'Excellent! You know the first rules of JavaScript.')
+    ok: L3("Xuddi shunday! Endi JavaScriptning birinchi qoidalarini bilasiz.", 'Отлично! Ты знаешь первые правила JavaScript.', 'Excellent! You know the first rules of JavaScript.')
   },
   s17: {
     eyebrow: L3('Xulosa', 'Итог', 'Summary'),
@@ -7909,7 +7943,7 @@ function GoalCard({ goal, n, total, done, doneText }) {
 }
 
 // Ключи реплик урока — для прогрева озвучки (heroLines).
-Object.assign(SPOKEN, { steps: 1, help: 1, hint1: 1, hint2: 1, hints: 1, why: 1, right: 1, rounds: 1, ok: 1, wrong: 1, msgs: 1, dead: 1, alive: 1, works: 1, riddle: 1 });
+Object.assign(SPOKEN, { steps: 1, help: 1, hint1: 1, hint2: 1, hints: 1, why: 1, right: 1, rounds: 1, ok: 1, wrong: 1, below: 1, msgs: 1, dead: 1, alive: 1, works: 1, riddle: 1 });
 Object.assign(NOT_SPOKEN_IN, { rounds: { q: 1, a: 1, code: 1, opts: 1, lines: 1, bad: 1 } });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -8962,7 +8996,9 @@ function useKzLadder(active) {
   }, [pulse]);
   const bump = useCallback(() => setLv((l) => Math.min(3, l + 1)), []);
   const reset = useCallback(() => { setLv(0); asked.current = 0; }, []);
-  return { lv, bump, reset, asked };
+  // clear — новая ступень с нуля (следующий раунд), счёт подсказок для журнала остаётся
+  const clear = useCallback(() => setLv(0), []);
+  return { lv, bump, reset, clear, asked };
 }
 const hintAt = (lv, hints) => (lv > 0 && hints && hints[lv - 1] ? hints[lv - 1] : null);
 const navOf = (p, canGo) => <><BackBtn onPrev={p.prev} /><NextBtn disabled={!canGo} onClick={p.next} /></>;
@@ -9432,6 +9468,8 @@ function jsLex(src, tolerant) {
   return out;
 }
 const tokDesc = (k) => (!k ? null : k.t === 'id' ? "Unexpected identifier '" + k.v + "'" : k.t === 'str' ? 'Unexpected string' : k.t === 'num' ? 'Unexpected number' : "Unexpected token '" + k.v + "'");
+// Короткое последнее слово ошибки ('x', ===) не отрывается на новую строку консоли (UX-прогон 02.12.2026).
+const noOrphan = (t) => String(t).replace(/ (?=\S{1,8}$)/, '\u00a0');
 // Разбор строки в список выражений-операторов. Бросает { syn } при синтаксической ошибке.
 function jsParseLine(src) {
   const ts = jsLex(src).filter((k) => k.t !== 'cm');
@@ -9517,6 +9555,8 @@ function jsEval(n, out, line) {
 // Выполнить строки скрипта (массив строк). Номер строки — с 1.
 function jsRun(lines, file) {
   const f = file || 'script.js';
+  // Свой файл (kodi.js в части 1, 02.12.2026) — подпись и у обычных сообщений консоли, не только у ошибок.
+  const stamp = (out) => (file ? out.map((x) => (x.file ? x : Object.assign({}, x, { file: f }))) : out);
   const out = [];
   const parsed = [];
   for (let i = 0; i < lines.length; i += 1) {
@@ -9527,11 +9567,11 @@ function jsRun(lines, file) {
   }
   for (let i = 0; i < parsed.length; i += 1) {
     try { parsed[i].forEach((n) => jsEval(n, out, i + 1)); } catch (e) {
-      if (e && e.rt) { out.push({ type: 'err', text: 'Uncaught ' + e.rt, line: i + 1, file: f }); return out; }
+      if (e && e.rt) { out.push({ type: 'err', text: 'Uncaught ' + e.rt, line: i + 1, file: f }); return stamp(out); }
       throw e;
     }
   }
-  return out;
+  return stamp(out);
 }
 const jsErr = (items) => (items || []).find((x) => x.type === 'err') || null;
 const jsLogs = (items) => (items || []).filter((x) => x.type === 'log').map((x) => x.text);
@@ -9586,7 +9626,7 @@ function JsConsole({ items, hl, empty, cls }) {
         {list.map((x, i) => (
           <div key={i} className={'j1-con-row is-' + x.type + (hl === i ? ' is-hl' : '') + ' kz-a-drop'} style={{ '--dl': (i * 0.12) + 's' }}>
             {x.type === 'err' ? <i className="j1-con-x" aria-hidden="true">×</i> : null}
-            <span className={'j1-con-t' + (x.num ? ' is-num' : '')}>{x.type === 'alert' ? 'alert: ' + x.text : x.text}</span>
+            <span className={'j1-con-t' + (x.num ? ' is-num' : '')}>{x.type === 'alert' ? 'alert: ' + x.text : x.type === 'err' ? noOrphan(x.text) : x.text}</span>
             <em>{(x.file || 'script.js') + ':' + x.line}</em>
           </div>
         ))}
@@ -9638,7 +9678,10 @@ const codeLine = (k, parts, extra) => Object.assign({ k, d: 0, place: k, parts: 
 const tagL = (k, d, t, close, extra) => codeLine(k, [T_(t, close)], Object.assign({ d }, extra || {}));
 const textL = (k, d, t, w, extra) => codeLine(k, [T_(t), W_(w), T_(t, true)], Object.assign({ d }, extra || {}));
 const htmlL = (k, d, parts, extra) => codeLine(k, parts, Object.assign({ d }, extra || {}));
-const scriptSrcL = (k, d, extra) => htmlL(k, d, htmlTag('script', [['src', '"script.js"']], true), extra);
+const scriptSrcL = (k, d, extra, file) => htmlL(k, d, htmlTag('script', [['src', '"' + (file || 'script.js') + '"']], true), extra);
+// Файл JavaScript урока в s6, s7, s7b и E1 части 1 (решение методиста и редактора 02.12.2026): kodi.js — не тот, что в показах s4/s5.
+const J1_FILE = 'kodi.js';
+const S6_FILES = ['index.html', 'kodi.css', 'kodi.js', 'kodi.png'];
 const CYR_JS = L3("Harflar kirillchada yozilganga o'xshaydi. JavaScript buyruqlari lotin harflarida yoziladi: klaviaturani EN ga almashtiring.",
   'Похоже, буквы набраны по-русски. Команды JavaScript пишут английскими буквами: переключи клавиатуру на EN.',
   'Looks like some letters are Cyrillic. JavaScript commands use English letters: switch your keyboard to EN.');
@@ -9693,7 +9736,7 @@ const FileBar = ({ files, hl }) => {
   return (
     <div className="c1-files j1-files" translate="no">
       <span className="c1-files-h">{pick(UI.files)}</span>
-      {files.map((f) => <span key={f} className={'c1-file j1-file is-' + f.split('.').pop() + (hl === f ? ' is-hl' : '')}><i aria-hidden="true" />{f}</span>)}
+      {files.map((f) => <span key={f} className={'c1-file j1-file is-' + f.split('.').pop() + (/\.png$/.test(f) ? ' j1y-png' : '') + (hl === f ? ' is-hl' : '')}><i aria-hidden="true" />{f}</span>)}
     </div>
   );
 };
@@ -9806,6 +9849,7 @@ function S3({ p }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -9921,7 +9965,7 @@ function S5({ p }) {
 }
 
 // =============================================================================
-// S6. ЗАДАНИЕ «ВПИШИ ФАЙЛ» — <script src="…"> → script.js.
+// S6. ЗАДАНИЕ «ВПИШИ ФАЙЛ» — <script src="…"> → kodi.js (в списке index.html, kodi.css, kodi.js, kodi.png; script.js нет).
 // =============================================================================
 function S6({ p }) {
   const pick = usePick();
@@ -9943,7 +9987,7 @@ function S6({ p }) {
     if (!canTap || ok) return;
     st.current.tries += 1;
     const w = JS_Q(ty.val).replace(/["']/g, '').trim().toLowerCase();
-    const issue = /[Ѐ-ӿ]/.test(ty.val) ? CYR_JS : !w ? c.msgs.empty : w === 'script.js' ? null : w === 'style.css' ? c.msgs.css : w === 'index.html' ? c.msgs.html : w === 'script' ? c.msgs.noExt : c.msgs.other;
+    const issue = /[Ѐ-ӿ]/.test(ty.val) ? CYR_JS : !w ? c.msgs.empty : w === J1_FILE ? null : w === 'kodi.css' ? c.msgs.css : w === 'kodi.png' ? c.msgs.png : w === 'script.js' ? c.msgs.script : w === 'index.html' ? c.msgs.html : w === 'kodi' ? c.msgs.noExt : c.msgs.other;
     if (!issue) {
       sfx('win', true); setMsg(null); setOk(true); put({ done: true });
       log({ screenId: 's6', type: 'script-src', correct: true, firstTry: st.current.misses === 0, attempts: st.current.tries, hints: lad.asked.current, depth: lad.lv });
@@ -9956,13 +10000,13 @@ function S6({ p }) {
   const field = [<span key="lt" className="j1-tb">{'<'}</span>, <span key="n" className="j1-tn">script</span>, ' ', <span key="a" className="j1-an">src</span>, <span key="e" className="j1-tb">=</span>, <span key="q1" className="j1-av">"</span>,
     <span key="g" className={'kz-gap c1-slot' + (led ? ' kz-gap-led' : '')}><InlineInput value={ty.val} onChange={(x) => { ty.setVal(x); setMsg(null); }} inputRef={ty.inputRef} onEnter={check} placeholder={L3('…', '…', '…')} label={c.ask} max={24} /></span>,
     <span key="q2" className="j1-av">"</span>, <span key="gt" className="j1-tb">{'>'}</span>, <span key="c" className="j1-tb">{'</'}</span>, <span key="cn" className="j1-tn">script</span>, <span key="cg" className="j1-tb">{'>'}</span>];
-  const lines = kodiHtml(pick).slice(0, -1).concat([ok ? scriptSrcL('ss', 1, { cls: 'is-new' }) : htmlL('ss', 1, field, { cls: 'is-hl' }), tagL('bc', 0, 'body', true, { cls: 'j1-edge' })]);
+  const lines = kodiHtml(pick).slice(0, -1).concat([ok ? scriptSrcL('ss', 1, { cls: 'is-new' }, J1_FILE) : htmlL('ss', 1, field, { cls: 'is-hl' }), tagL('bc', 0, 'body', true, { cls: 'j1-edge' })]);
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (hintAt(Math.min(3, lad.lv + 1), c.hints) || c.ask)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
         <KzAsk text={ok ? c.ok : c.ask} hint={ok ? null : (msg || hintAt(lad.lv, c.hints))} err={!!msg} />
         <div className="kz-scene j1-scene j1-pair">
-          <div className="kz-col"><KzCode lines={lines} cls="kz-code-sm" /><FileBar files={['index.html', 'style.css', 'script.js']} hl={lad.lv >= 3 ? 'script.js' : null} /></div>
+          <div className="kz-col"><KzCode lines={lines} cls="kz-code-sm" /><FileBar files={S6_FILES} hl={lad.lv >= 3 ? J1_FILE : null} /></div>
         </div>
         {!ok ? <KeyRow keys={['.']} ty={ty} canTap={canTap} onCheck={check} ready={ty.val.trim().length > 2} /> : null}
       </Sheet>
@@ -9971,42 +10015,108 @@ function S6({ p }) {
 }
 
 // =============================================================================
-// S7. ПОКАЗ «console.log» — «Запустить»: на странице ничего; открывается консоль — там сообщение.
+// S7. «console.log» — ученик сам жмёт «Запустить»: на странице ничего; сам открывает консоль — там сообщение.
+// (Методический разбор 02.12.2026: загадку разгадывает действие ученика, а не показ; F12 — на компьютере, в уроке
+// консоль видна под страницей.)
 // =============================================================================
 const S7_CODE = 'console.log("Salom, dunyo!");';
 function S7({ p }) {
+  const pick = usePick();
   const c = C.s7;
+  const log = useLog();
   const [rec, put] = useRec('s7');
   const solved = !!(rec && rec.done);
+  const [pred, setPred] = useState(solved ? 0 : null);   // предсказание: 1 — «на странице», 0 — «не на странице»; любой ответ засчитывается
   const [ran, setRan] = useState(solved);
   const [con, setCon] = useState(solved);
-  const [speaker, say, spoken, sayNow] = useVoice([{ text: c.say, pose: 'explain' }]);
-  const ms = reduceMotion() ? 0.1 : 1;
-  const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: [
-    { act: () => { sfx('tap', true); setRan(true); } }, { wait: 500 * ms }, { say: [{ text: c.steps[0], pose: 'think' }] },
-    { act: () => { sfx('pop', true); setCon(true); } }, { wait: 500 * ms }, { say: [{ text: c.steps[1], pose: 'wonder' }] },
-    { say: [{ text: c.steps[2], pose: 'smile' }] },
-    { act: () => put({ done: true }) }
-  ] });
-  const canGo = useAdvanceGate(solved || demo.done, spoken);
+  const [speaker, say, spoken, sayNow] = useVoice([{ text: solved ? c.steps[2] : c.say, pose: solved ? 'smile' : 'explain' }]);
+  const canTap = useCanAnswer(spoken);
+  const canGo = useAdvanceGate(solved || con, spoken);
   const help = useShowHelp(c.help);
+  const guess = (v) => { if (!canTap || pred != null) return; sfx('pop', true); setPred(v); sayNow(v ? c.reacYes : c.reacNo, v ? 'smile' : 'wonder'); };
+  const run = () => { if (!canTap || ran || pred == null) return; sfx('tap', true); setRan(true); sayNow(c.steps[0], 'think'); };
+  const open = () => {
+    if (!canTap || !ran || con) return;
+    sfx('pop', true); setCon(true); put({ done: true });
+    log({ screenId: 's7', type: 'run-open-console', correct: true, firstTry: true, attempts: 1, hints: 0, depth: 0 });
+    sayNow(c.steps[1], 'wonder'); say(c.steps[2], 'smile');
+  };
+  const ask = pred == null ? c.askPredict : !ran ? c.ask : !con ? c.askOpen : c.askDone;
   return (
-    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={help.next || c.ask} nav={navOf(p, canGo)}>
+    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={help.next || ask} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
-        <KzAsk text={solved || demo.done ? c.askDone : c.ask} hint={help.now} />
+        <KzAsk text={ask} hint={help.now} />
         <div className="kz-scene j1-scene j1-pair">
           <div className="kz-col">
-            <KzCode lines={[jsL('l1', 0, S7_CODE, { cls: ran ? 'is-run' : 'is-hl' })]} cls="kz-code-sm j1-js" />
-            <span className={'j1-runchip' + (ran ? ' is-on' : '')} translate="no"><svg width="0.8em" height="0.8em" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-.05em" }}><path d="M2 1l7 4-7 4z" fill="currentColor" /></svg> Run</span>
+            <KzCode lines={[jsL('l1', 0, S7_CODE, { cls: ran ? 'is-run' : 'is-hl' })]} cls="kz-code-sm j1-js j1y-kodi" />
             {con ? <span className="j1-f12 kz-a-drop" translate="no"><b>F12</b> → Console</span> : null}
           </div>
-          <div className="kz-col"><JsWin page={<KodiPage mode="css" />} con={con} items={ran ? jsRun([S7_CODE]) : []} conHl={0} /></div>
+          <div className="kz-col"><JsWin page={<KodiPage mode="css" />} con={con} items={ran ? jsRun([S7_CODE], J1_FILE) : []} conHl={0} /></div>
         </div>
+        {pred == null ? <div className="j1-opts j1y-pred">{[1, 0].map((v) => <button key={v} type="button" data-v={'p' + v} className="j1-tfb kz-a-drop" disabled={!canTap} onClick={() => guess(v)}>{pick(v ? c.predYes : c.predNo)}</button>)}</div> : null}
+        {pred != null && !ran ? <RunBar onRun={run} ready={canTap} canTap={canTap} /> : null}
+        {ran && !con ? <div className="kz-row"><button type="button" className="kz-btn is-coral" disabled={!canTap} onClick={open}><b className="j1x-key" translate="no">F12</b>{pick(c.openBtn)}<Led on={canTap} /></button></div> : null}
       </Sheet>
     </StageB>
   );
 }
 
+// =============================================================================
+// S7b. ЗАДАНИЕ «СВОЁ СЛОВО» (только часть 1) — готовая строка console.log("Salom, dunyo!"); ученик меняет слово в
+// кавычках и запускает. Своя причина: слово не изменено, пусто, лишние кавычки.
+// =============================================================================
+const S7B_WORD = 'Salom, dunyo!';
+function S7b({ p }) {
+  const pick = usePick();
+  const c = C.s7b;
+  const log = useLog();
+  const store = useStore();
+  const [rec, put] = useRec('s7b');
+  const solved = !!(rec && rec.done);
+  const ty = useTagTyping({ max: 30 });
+  useEffect(() => { if (!solved) ty.setVal(S7B_WORD); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const lineOf = (v) => 'console.log("' + v + '");';
+  const [ok, setOk] = useState(solved);
+  const [items, setItems] = useState(solved ? jsRun([lineOf(rec.v || S7B_WORD)], J1_FILE) : []);
+  const T = useRunTask(c.hints);
+  const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
+  const canTap = useCanAnswer(spoken);
+  const canGo = useAdvanceGate(solved || ok, spoken);
+  const norm = (x) => x.toLowerCase().replace(/[\s,.!?]/g, '');
+  const run = () => {
+    if (!canTap || ok) return;
+    const v = JS_Q(ty.val).trim();
+    if (!v) { T.miss(c.msgs.empty, sayNow); return; }
+    if (/["'`]/.test(v)) { T.miss(c.msgs.quote, sayNow); return; }
+    if (norm(v) === norm(S7B_WORD)) { T.miss(c.msgs.same, sayNow); return; }
+    T.hit(); setItems(jsRun([lineOf(v)], J1_FILE));
+    sfx('win', true); setOk(true); put({ done: true, v: v }); store.set('j1Msg', lineOf(v));
+    log(T.logRec('s7b', 'change-word'));
+    sayNow(c.ok, 'cheer');
+  };
+  const parts = [<span key="o" className="j1-obj">console</span>, <span key="d" className="j1-punc">.</span>, <span key="f" className="j1-fn">log</span>, <span key="p" className="j1-punc">(</span>, <span key="q" className="j1-str">"</span>,
+    <span key="g" className="kz-gap c1-slot"><InlineInput value={ty.val} onChange={(x) => { ty.setVal(x); T.setMsg(null); }} inputRef={ty.inputRef} onEnter={run} label={c.ask} max={30} /></span>,
+    <span key="q2" className="j1-str">"</span>, <span key="p2" className="j1-punc">)</span>, <span key="s" className="j1-punc">;</span>];
+  return (
+    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
+      <Sheet cls="j1-sheet">
+        <KzAsk text={ok ? c.ok : c.ask} hint={ok ? null : T.now()} err={!!T.msg} />
+        <div className="kz-scene j1-scene j1-pair">
+          <div className="kz-col">
+            <KzCode lines={[ok ? jsL('l1', 0, lineOf(rec && rec.v ? rec.v : JS_Q(ty.val).trim()), { cls: 'is-new' }) : codeLine('l1', parts, { cls: 'is-hl' })]} cls="kz-code-sm j1-js j1y-kodi" />
+            {!ok && T.lad.lv >= 3 ? <HelpCode code={pick(c.sample)} /> : null}
+          </div>
+          <div className="kz-col"><JsOut items={items} empty={UI.conEmpty} /></div>
+        </div>
+        {!ok ? <RunBar onRun={run} ready={JS_Q(ty.val).trim().length > 0} canTap={canTap} /> : null}
+      </Sheet>
+    </StageB>
+  );
+}
+
+// Та же причина ещё раз: панель рамки закрыта на этом тексте («Попробовать ещё») —
+// через раз к тексту дописывается невидимый U+200B, и панель открывается снова.
+const zwOdd = (m, n) => { if (!m || typeof m !== 'object' || n % 2 === 0) return m; const o = {}; for (const k in m) o[k] = m[k] + '\u200B'; return o; };
 // Общий ход задания с запуском кода: попытки, ступени помощи, сообщение.
 function useRunTask(hints) {
   const lad = useKzLadder(true);
@@ -10014,7 +10124,7 @@ function useRunTask(hints) {
   const st = useRef({ tries: 0, misses: 0 });
   return {
     lad, msg, setMsg, st,
-    miss: (m, sayNow) => { st.current.tries += 1; st.current.misses += 1; sfx('soft', true); setMsg(m); sayNow(m, 'think'); if (st.current.misses >= 2) lad.bump(); },
+    miss: (m, sayNow) => { st.current.tries += 1; st.current.misses += 1; sfx('soft', true); setMsg(zwOdd(m, st.current.misses)); sayNow(m, 'think'); if (st.current.misses >= 2) lad.bump(); },
     hit: () => { st.current.tries += 1; setMsg(null); },
     now: () => msg || hintAt(lad.lv, hints),
     next: () => hintAt(Math.min(3, lad.lv + 1), hints),
@@ -10079,16 +10189,20 @@ function S9({ p }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
   const R = c.rounds[r];
   const tm = useRef(null);
   useEffect(() => () => clearTimeout(tm.current), []);
-  const hints = [c.hint1, c.hint2, R.why];
+  const h1 = R.h1 || c.hint1, h2 = R.h2 || c.hint2;
+  const hints = [h1, h2, R.why];
+  const code9 = typeof R.code === 'string' ? [R.code] : Array.isArray(R.code) ? R.code : pick(R.code);
+  const opts9 = Array.isArray(R.opts) ? R.opts : pick(R.opts);
   const tap = (i) => {
     if (!canTap || solved || okK != null) return;
-    if (i !== R.a) { misses.current += 1; shake(setBad, i); sfx('soft', true); sayNow(misses.current >= 2 ? c.hint2 : c.hint1, 'think'); if (misses.current >= 2) lad.bump(); return; }
+    if (i !== R.a) { misses.current += 1; shake(setBad, i); sfx('soft', true); sayNow(misses.current >= 2 ? h2 : h1, 'think'); if (misses.current >= 2) lad.bump(); return; }
     sfx('ok', true); setOkK(i);
     if (r === c.rounds.length - 1) {
       put({ done: true });
@@ -10102,20 +10216,20 @@ function S9({ p }) {
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={solved ? null : (hintAt(Math.min(3, lad.lv + 1), hints) || c.ask)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
-        <KzAsk text={c.ask} hint={solved ? null : hintAt(lad.lv, hints)} />
+        <KzAsk text={R.q || c.ask} hint={solved ? null : hintAt(lad.lv, hints)} />
         <div className="kz-scene j1-scene j1-pair j1-predict">
           <div className="kz-col">
             <span className="j1-dots">{c.rounds.map((x, i) => <i key={i} className={i < r || (i === r && okK != null) ? 'is-done' : i === r ? 'is-now' : ''} />)}</span>
-            <KzCode key={r} lines={[jsL('l1', 0, R.code, { cls: okK != null ? 'is-run' : 'is-hl' })]} cls="kz-code-sm j1-js" />
+            <KzCode key={r} lines={code9.map((t, i) => jsL('l' + i, 0, t, { cls: okK != null ? 'is-run' : 'is-hl' }))} cls={'kz-code-sm j1-js' + (code9.length > 1 ? ' j1-num' : '')} />
             <div className="j1-opts" key={'o' + r}>
-              {R.opts.map((o, i) => (
+              {opts9.map((o, i) => (
                 <button key={i} type="button" data-v={'o' + i} disabled={!canTap || solved || okK != null} className={'j1-opt kz-a-drop' + (okK === i ? ' is-ok' : '') + (bad === i ? ' is-bad' : '') + (o === 'err' ? ' is-err' : '')} onClick={() => tap(i)} translate="no">
                   {o === 'err' ? pick(UI.err) : o}
                 </button>
               ))}
             </div>
           </div>
-          <div className="kz-col"><JsOut items={okK != null ? jsRun([R.code]) : []} empty={UI.conEmpty} /></div>
+          <div className="kz-col"><JsOut items={okK != null ? jsRun(code9) : []} empty={UI.conEmpty} /></div>
         </div>
       </Sheet>
     </StageB>
@@ -10123,9 +10237,9 @@ function S9({ p }) {
 }
 
 // =============================================================================
-// S10. ПОКАЗ «КРАСНЫЕ ОШИБКИ» — без кавычек, Console с большой буквы, без скобки.
+// S10. ПОКАЗ «КРАСНЫЕ ОШИБКИ» — console.lg (нет такой команды), Console с большой буквы, без скобки.
 // =============================================================================
-const S10_LINES = ['console.log(Salom);', 'Console.log("Salom");', 'console.log("Salom";'];
+const S10_LINES = ['console.lg("Salom");', 'Console.log("Salom");', 'console.log("Salom";'];
 function S10({ p }) {
   const c = C.s10;
   const [rec, put] = useRec('s10');
@@ -10159,7 +10273,7 @@ function S10({ p }) {
 }
 
 // =============================================================================
-// S11. ЗАДАНИЕ «ИСПРАВЬ» — console.log(Salom); → кавычки.
+// S11. ЗАДАНИЕ «ИСПРАВЬ» — console.log("Kodi); → закрыть кавычку (поломка не та, что в H2 и S10: там слово без кавычек).
 // =============================================================================
 function S11({ p }) {
   const c = C.s11;
@@ -10167,9 +10281,9 @@ function S11({ p }) {
   const [rec, put] = useRec('s11');
   const solved = !!(rec && rec.done);
   const ty = useTagTyping({ max: 24 });
-  useEffect(() => { if (!solved) ty.setVal('Salom'); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!solved) ty.setVal('"Kodi'); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [ok, setOk] = useState(solved);
-  const [items, setItems] = useState(solved ? jsRun(['console.log("Salom");']) : jsRun(['console.log(Salom);']));
+  const [items, setItems] = useState(solved ? jsRun(['console.log("Kodi");']) : jsRun(['console.log("Kodi);']));
   const T = useRunTask(c.hints);
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
@@ -10187,7 +10301,7 @@ function S11({ p }) {
       T.miss(c.msgs.other, sayNow); return;
     }
     const outs = jsLogs(res);
-    if (outs[0] !== 'Salom') { T.miss(c.msgs.word, sayNow); return; }
+    if (outs[0] !== 'Kodi') { T.miss(c.msgs.word, sayNow); return; }
     T.hit(); sfx('win', true); setOk(true); put({ done: true });
     log(T.logRec('s11', 'fix-quotes'));
     sayNow(c.ok, 'cheer');
@@ -10201,8 +10315,8 @@ function S11({ p }) {
         <KzAsk text={ok ? c.ok : c.ask} hint={ok ? null : T.now()} err={!!T.msg} />
         <div className="kz-scene j1-scene j1-pair">
           <div className="kz-col">
-            <KzCode lines={[ok ? jsL('l1', 0, 'console.log("Salom");', { cls: 'is-new' }) : codeLine('l1', parts, { cls: 'is-hl' })]} cls="kz-code-sm j1-js" />
-            {!ok && T.lad.lv >= 3 ? <HelpCode code={'console.log("Salom");'} /> : null}
+            <KzCode lines={[ok ? jsL('l1', 0, 'console.log("Kodi");', { cls: 'is-new' }) : codeLine('l1', parts, { cls: 'is-hl' })]} cls="kz-code-sm j1-js" />
+            {!ok && T.lad.lv >= 3 ? <HelpCode code={'console.log("Kodi");'} /> : null}
           </div>
           <div className="kz-col"><JsOut items={items} /></div>
         </div>
@@ -10226,6 +10340,7 @@ function S12({ p }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -10235,7 +10350,7 @@ function S12({ p }) {
   const hints = [c.hint1, c.hint2, R.why];
   const tap = (i) => {
     if (!canTap || solved || okR) return;
-    if (i !== R.bad) { misses.current += 1; shake(setBad, i); sfx('soft', true); sayNow(misses.current >= 2 ? joinL(c.wrong, c.hint2) : c.wrong, 'think'); if (misses.current >= 2) lad.bump(); return; }
+    if (i !== R.bad) { misses.current += 1; shake(setBad, i); sfx('soft', true); const w = i > R.bad && c.below ? c.below : c.wrong; sayNow(misses.current >= 2 ? joinL(w, c.hint2) : w, 'think'); if (misses.current >= 2) lad.bump(); return; }
     sfx('ok', true); setOkR(true);
     if (r === c.rounds.length - 1) {
       put({ done: true });
@@ -10248,7 +10363,7 @@ function S12({ p }) {
   };
   const RL = pick(R.lines);
   const A12 = useRunAnim(jsRun(RL));
-  const lines = RL.map((t, i) => jsL('l' + i, 0, t, { cls: execCls(A12, i + 1) + (okR && i === R.bad ? ' is-err-line is-found' : '') + (bad === i ? ' is-bad' : '') + (lad.lv >= 3 && !okR && i === R.bad ? ' is-hl' : ''),
+  const lines = RL.map((t, i) => jsL('l' + i, 0, t, { cls: execCls(A12, i + 1).replace(' is-err-line', '') + (okR && i === R.bad ? ' is-err-line is-found' : '') + (bad === i ? ' is-bad' : '') + (lad.lv >= 3 && !okR && i === R.bad ? ' is-hl' : ''),
     onTap: canTap && !solved && !okR ? () => tap(i) : null, disabled: !canTap }));
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={solved ? null : (hintAt(Math.min(3, lad.lv + 1), hints) || c.ask)} nav={navOf(p, canGo)}>
@@ -10297,7 +10412,7 @@ function S13({ p }) {
       <Sheet cls="j1-sheet">
         <KzAsk text={c.ask} hint={solved || done ? null : T.now()} />
         <div className="kz-scene j1-scene j1-pair">
-          <div className="kz-col"><KzCode lines={lines} cls="kz-code-sm j1-js j1-num" /></div>
+          <div className="kz-col"><KzCode lines={lines} cls="kz-code-sm j1-js j1-num j1-order" /></div>
           <div className="kz-col"><JsOut anim={A13} /></div>
         </div>
       </Sheet>
@@ -10337,6 +10452,8 @@ function S14({ p }) {
       T.miss(m, sayNow); return;
     }
     if (!jsLogs(res).some((x) => x.trim())) { T.miss(c.msgs.noLog, sayNow); return; }
+    // Сообщение — текст в кавычках внутри console.log: console.log(5) или console.log(2 + 3) не засчитываются.
+    if (!jsLex(v).some((k) => k.t === 'str' && String(k.val).trim())) { T.miss(c.msgs.noStr, sayNow); return; }
     T.hit(); sfx('win', true); setOk(true); put({ done: true, v: v });
     log(T.logRec('s14', 'write-line'));
     sayNow(c.ok, 'cheer');
@@ -10427,6 +10544,7 @@ function S16({ p }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -10493,7 +10611,7 @@ function S17({ p }) {
           </div>
           <div className="kz-roles j1-endroles">
             {['riddle', 'roles', 'where', 'errors'].map((k) => (
-              <span key={k} className={'kz-role' + (curK === k ? ' is-on' : '')} style={{ '--c': k === 'riddle' ? '#FA4F28' : k === 'roles' ? '#E5B800' : k === 'where' ? '#0FA38E' : '#DC2626' }}>
+              <span key={k} className={'kz-role' + (curK === k ? ' is-on' : '')} style={{ '--jc': k === 'riddle' ? '#FA4F28' : k === 'roles' ? '#E5B800' : k === 'where' ? '#0FA38E' : '#DC2626' }}>
                 <i aria-hidden="true" />{pick(c.roles[k])}
               </span>
             ))}
@@ -13654,6 +13772,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .kz-s15 .kz-s15-left:has(> .kz-br) { display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
   .r28 .kz-s15 .kz-s15-left > .kz-br { flex: 1 0 auto; height: auto; max-height: none; aspect-ratio: 16 / 9.5; max-width: 100%; width: 100%; }
 }
+/* Область нажатия не меньше 44 px (аудит CSS, 01.12.2026): «Yordam», «Pauza» 34 × 34 и символьные кнопки шириной 34 px —
+   невидимое поле вокруг, внешне кнопки прежние. */
+.r28.b-stage .cc-row2 .ctl-btn { position: relative; }
+.r28.b-stage .cc-row2 .ctl-btn::before { content: ''; position: absolute; inset: -5px; }
+.r28 .keys .key-b { position: relative; }
+.r28 .keys .key-b::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: -5px; right: -5px; }
 /* ── УРОК 4 «Ссылки и атрибуты» — свои части в облике «Редактор» (классы c1-*) ─────────────
    Весь CSS урока — здесь (основа — CSS уроков 2–3), поверх r28.css эталона. Бумаги нет нигде.
    Страница в Chrome — как браузер по умолчанию: шрифт с засечками, ссылка — синяя с подчёркиванием
@@ -14389,4 +14513,132 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j1-br .j1-pagearea { display: flex; flex-direction: column; }
 .r28 .j1-br .j1-pagearea > .j1-page { flex: 1 1 auto; min-height: 100%; }
 .r28 .j1-br.has-con .j1-con { flex: 1 1 auto; border-top: 1px solid #CACACA; }
+/* Урок 1, экран s7 (02.12.2026): клавиша F12 на кнопке «Открыть консоль» — светлая плашка на оранжевой кнопке */
+.r28 .j1x-key { display: inline-block; margin-right: 8px; padding: 2px 6px; border-radius: 4px; background: #fff; color: var(--r-pri, #FA4F28); font: 700 12px/1.2 var(--r-mono); vertical-align: .05em; }
+/* Урок 1, s6 и s7 (02.12.2026): картинка kodi.png в полосе файлов; две кнопки предсказания до «Запустить». */
+.r28 .j1-files .j1-file.j1y-png i { background: #0EA5E9; }
+.r28 .j1y-pred { margin-top: 10px; }
+/* Урок 1, часть 1 (02.12.2026): в s7, s7b и E1 код — в файле kodi.js (s6), вкладка редактора с тем же именем. */
+.r28 .kz-code.j1-js.j1y-kodi::before { content: 'kodi.js'; }
+/* ══ JavaScript: правки раскладки по UX-прогону 02.12.2026 (заказчик: «да, всё») — для всех уроков курса, подключается
+   последним (после j1.css … j5.css). Телефон, планшет, ноутбук, открытая клавиатура; uz, ru, en. ══ */
+
+/* ── 1. Строки кода не рвутся посреди выражения: окно кода листается вбок (как в Bootstrap, заказчик 23.11.2026).
+   Строка с полем ввода не переносится: поле ужимается, хвост «");» не отрывается от строки. ── */
+.r28 .j1-sheet .kz-code { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #5B6478 transparent; overscroll-behavior-x: contain; }
+.r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)), .r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { flex-wrap: nowrap; }
+.r28 .j1-sheet .kz-line .kz-gap { flex: 0 1 auto; min-width: 3.4em; }
+.r28 .j1-sheet .kz-line .kz-gap .tk-input { max-width: 100%; }
+.r28 .j1-sheet .kz-line .kz-gap:not(.j1-wide) .tk-input { min-width: 0; }
+.r28 .j1-sheet .kz-line .kz-gap.j1-wide .tk-input { min-width: min(12em, 100%); }
+/* Поле — тем же шрифтом, что код (размер 16 px остаётся: iPhone иначе увеличивает страницу); в фокусе — оранжевая черта. */
+.r28 .j1-sheet .kz-line .kz-gap .tk-input { font-family: var(--r-mono); }
+.r28 .j1-sheet .kz-line .kz-gap .tk-input:focus { box-shadow: inset 0 -2px 0 #FA4F28; }
+/* Поле стоит на линии строки, а не выше неё */
+.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { align-items: center; }
+
+/* ── 2. Строки задания, плашки и подсказки без одинокого последнего слова ── */
+.r28 .j1-sheet .kz-ask, .r28 .j1-sheet .kz-role, .r28 .j1-sheet .kz-next span, .r28 .j1-sheet .j5-rule { text-wrap: balance; }
+.r28:has(.j1-sheet) .b-sheet-tx { text-wrap: pretty; }
+
+/* ── 3. Плашки итога: точка — цвет своей вещи (string оранжевая, number зелёная, boolean синяя…); общий набор облика
+   красил их по номеру (html, head, body урока 1 HTML). ── */
+.r28 .j1-endroles .kz-role { --c: var(--jc, #9CA3AF) !important; }
+/* «Следующий урок» — светлая плашка (оформление слайдов только светлое, заказчик 17.11.2026) */
+.r28 .j1-sheet .kz-next { background: #FFF1EC; color: #7C2D12; border: 1px solid #FDBA74; }
+.r28 .j1-sheet .kz-next b { color: #C2410C; }
+.r28 .j1-sheet .kz-next svg { color: #FA4F28; }
+/* Итог и крючок части: сцена — сразу под заданием, как на остальных экранах */
+.r28 .j1-scene.j1-end { justify-content: flex-start; }
+
+/* ── 4. Ноутбук и планшет лёжа: код и правая колонка — по верху; сцена по высоте содержимого, кнопка запуска — сразу под ней ── */
+@media (min-width: 760px) {
+  .r28 .j1-pair > .kz-col { justify-content: flex-start; }
+  .r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) { flex: 0 1 auto; }
+}
+@media (min-width: 1024px) {
+  .r28 .j1-endpair { width: min(100%, 980px); }
+}
+
+/* ── 5. Планшет стоя (768×1024): код во всю ширину, «Память» и консоль под ним — как на телефоне ── */
+@media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
+  .r28 .j1-pair:not(.j1-solo), .r28 .j1-endpair { flex-direction: column; align-items: stretch; }
+  .r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) { flex: 1 1 auto; }
+  .r28 .j1-pair:not(.j1-solo) > .kz-col { flex: none; max-width: none; }
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child { flex: 1 1 auto; min-height: 0; }
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .j2-side,
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .j1-concard,
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .kz-br.j1-br.has-con { flex: 1 1 auto; height: auto; min-height: 220px; }
+  .r28 .j1-pair:not(.j1-solo) .j2-side .j1-concard { flex: 1 1 auto; height: auto; min-height: 160px; }
+  .r28 .j1-endpair { width: 100%; }
+  .r28 .j1-endpair > * { flex: none; }
+}
+
+/* ── 6. Стрелки «выше / ниже» (урок 1, порядок строк): своя колонка у правого края кода, кнопки под палец ── */
+.r28 .j1-sheet .kz-code > .kz-line-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 6px; width: 100%; min-width: 0; padding-right: 8px; }
+.r28 .j1-sheet .kz-line-row > .kz-line { min-width: 0; overflow: hidden; padding-right: 2px !important; }
+.r28 .j1-sheet .kz-line-row .kz-move { position: static; translate: none; }
+.r28 .j1-sheet .kz-move-b { position: relative; width: 36px; height: 28px; }
+.r28 .j1-sheet .kz-move-b::before { content: ""; position: absolute; inset: -8px -3px; }
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-code.j1-order { font-size: 11.5px; }
+  .r28 .j1-sheet .kz-code.j1-order .kz-line { padding-left: 2.6em; }
+  .r28 .j1-sheet .kz-code.j1-order > .kz-line-row { min-height: 50px; }
+  .r28 .j1-sheet .kz-line-row .kz-move { flex-direction: column; gap: 4px; }
+  .r28 .j1-sheet .kz-move-b { width: 38px; height: 22px; }
+  .r28 .j1-sheet .kz-move-b::before { inset: -2px -4px; }
+}
+
+/* ── 7. Места «+ script» (урок 1): строка-место выше — легче попасть пальцем ── */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-line.j1-slotline { min-height: 34px; align-items: center; }
+}
+
+/* ── 8. Кнопки ответа во всю ширину: две — пополам; на телефоне — по ширине текста: короткие в один ряд,
+   длинные («The sword is yours!», «Not enough coins») — в два ряда, без переносов внутри кнопки ── */
+.r28 .j1-opts:has(> :last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 759px) {
+  .r28 .j1-opts:not(.j5-optc):not(.j4-ops) { display: flex; flex-wrap: wrap; }
+  .r28 .j1-opts:not(.j5-optc):not(.j4-ops) > .j1-opt { flex: 1 1 auto; min-width: calc(33.3% - 6px); }
+}
+
+/* ── 9. «Расчёт»: стрелка держится со следующим шагом, итог не отрывается от цепочки ── */
+.r28 .j4-calc-g { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+/* ── 10. Маленький телефон: у «Расчёта» есть подпись (пустой «Расчёт» не похож на поле ввода); «Память» без подписи —
+   пустая пишет «Коробок пока нет», полная — коробки с именами; консоль ниже, чтобы кнопка запуска не ложилась на неё ── */
+@media (max-width: 759px) and (max-height: 680px) {
+  .r28 .j4-calc-h { display: inline; font-size: 9px; }
+  .r28 .j1-scene .j1-con { min-height: 70px; }
+  .r28 .j2-side .j1-concard { min-height: 72px; }
+}
+
+/* ── 11. Подписи «три языка» (урок 1) на узком телефоне — в одну строку ── */
+@media (max-width: 380px) {
+  .r28 .j1-roles { gap: 6px; }
+  .r28 .j1-role { padding: 6px 9px; font-size: 12px; }
+}
+
+/* ── 12. Итог на телефоне: плашки «что умеем» — одной колонкой; на маленьком (360×640) — в две, иначе итог не помещается ── */
+@media (max-width: 759px) and (min-height: 681px) {
+  .r28 .j1-endroles { grid-template-columns: 1fr; }
+}
+@media (max-width: 759px) and (max-height: 680px) {
+  .r28 .j1-endroles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .r28 .j1-endroles .kz-role { justify-content: flex-start; min-width: 0; padding: 5px 8px; font-size: 12.5px; line-height: 1.2; text-align: left; }
+}
+
+/* ── 13. Шапка на телефоне: название экрана читается дальше (без значка карандаша, чуть мельче) ── */
+@media (max-width: 420px) {
+  .r28:has(.j1-sheet) .cc-row2 > .b-chip { flex: 1 1 auto; min-width: 0; padding-left: 9px; padding-right: 9px; gap: 0; }
+  .r28:has(.j1-sheet) .cc-row2 > .b-chip > svg { display: none; }
+  .r28:has(.j1-sheet) .cc-row2 > .b-chip .b-chip-t { font-size: 13px; }
+}
+
+/* ── 14. Телефон с открытой панелью «Молодец» / ошибки: строка задания прячется (её смысл — в самой панели), иначе
+   консоль и «Расчёт» уходят под панель (360×640, оценка 02.12.2026). ── */
+@media (max-width: 759px) and (max-height: 760px) {
+  .r28.has-sheet .j1-sheet .kz-ask-wrap { display: none; }
+}
 `;

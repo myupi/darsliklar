@@ -1,0 +1,121 @@
+/* ══ JavaScript: правки раскладки по UX-прогону 02.12.2026 (заказчик: «да, всё») — для всех уроков курса, подключается
+   последним (после j1.css … j5.css). Телефон, планшет, ноутбук, открытая клавиатура; uz, ru, en. ══ */
+
+/* ── 1. Строки кода не рвутся посреди выражения: окно кода листается вбок (как в Bootstrap, заказчик 23.11.2026).
+   Строка с полем ввода не переносится: поле ужимается, хвост «");» не отрывается от строки. ── */
+.r28 .j1-sheet .kz-code { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #5B6478 transparent; overscroll-behavior-x: contain; }
+.r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)), .r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { flex-wrap: nowrap; }
+.r28 .j1-sheet .kz-line .kz-gap { flex: 0 1 auto; min-width: 3.4em; }
+.r28 .j1-sheet .kz-line .kz-gap .tk-input { max-width: 100%; }
+.r28 .j1-sheet .kz-line .kz-gap:not(.j1-wide) .tk-input { min-width: 0; }
+.r28 .j1-sheet .kz-line .kz-gap.j1-wide .tk-input { min-width: min(12em, 100%); }
+/* Поле — тем же шрифтом, что код (размер 16 px остаётся: iPhone иначе увеличивает страницу); в фокусе — оранжевая черта. */
+.r28 .j1-sheet .kz-line .kz-gap .tk-input { font-family: var(--r-mono); }
+.r28 .j1-sheet .kz-line .kz-gap .tk-input:focus { box-shadow: inset 0 -2px 0 #FA4F28; }
+/* Поле стоит на линии строки, а не выше неё */
+.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { align-items: center; }
+
+/* ── 2. Строки задания, плашки и подсказки без одинокого последнего слова ── */
+.r28 .j1-sheet .kz-ask, .r28 .j1-sheet .kz-role, .r28 .j1-sheet .kz-next span, .r28 .j1-sheet .j5-rule { text-wrap: balance; }
+.r28:has(.j1-sheet) .b-sheet-tx { text-wrap: pretty; }
+
+/* ── 3. Плашки итога: точка — цвет своей вещи (string оранжевая, number зелёная, boolean синяя…); общий набор облика
+   красил их по номеру (html, head, body урока 1 HTML). ── */
+.r28 .j1-endroles .kz-role { --c: var(--jc, #9CA3AF) !important; }
+/* «Следующий урок» — светлая плашка (оформление слайдов только светлое, заказчик 17.11.2026) */
+.r28 .j1-sheet .kz-next { background: #FFF1EC; color: #7C2D12; border: 1px solid #FDBA74; }
+.r28 .j1-sheet .kz-next b { color: #C2410C; }
+.r28 .j1-sheet .kz-next svg { color: #FA4F28; }
+/* Итог и крючок части: сцена — сразу под заданием, как на остальных экранах */
+.r28 .j1-scene.j1-end { justify-content: flex-start; }
+
+/* ── 4. Ноутбук и планшет лёжа: код и правая колонка — по верху; сцена по высоте содержимого, кнопка запуска — сразу под ней ── */
+@media (min-width: 760px) {
+  .r28 .j1-pair > .kz-col { justify-content: flex-start; }
+  .r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) { flex: 0 1 auto; }
+}
+@media (min-width: 1024px) {
+  .r28 .j1-endpair { width: min(100%, 980px); }
+}
+
+/* ── 5. Планшет стоя (768×1024): код во всю ширину, «Память» и консоль под ним — как на телефоне ── */
+@media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
+  .r28 .j1-pair:not(.j1-solo), .r28 .j1-endpair { flex-direction: column; align-items: stretch; }
+  .r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) { flex: 1 1 auto; }
+  .r28 .j1-pair:not(.j1-solo) > .kz-col { flex: none; max-width: none; }
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child { flex: 1 1 auto; min-height: 0; }
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .j2-side,
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .j1-concard,
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .kz-br.j1-br.has-con { flex: 1 1 auto; height: auto; min-height: 220px; }
+  .r28 .j1-pair:not(.j1-solo) .j2-side .j1-concard { flex: 1 1 auto; height: auto; min-height: 160px; }
+  .r28 .j1-endpair { width: 100%; }
+  .r28 .j1-endpair > * { flex: none; }
+}
+
+/* ── 6. Стрелки «выше / ниже» (урок 1, порядок строк): своя колонка у правого края кода, кнопки под палец ── */
+.r28 .j1-sheet .kz-code > .kz-line-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 6px; width: 100%; min-width: 0; padding-right: 8px; }
+.r28 .j1-sheet .kz-line-row > .kz-line { min-width: 0; overflow: hidden; padding-right: 2px !important; }
+.r28 .j1-sheet .kz-line-row .kz-move { position: static; translate: none; }
+.r28 .j1-sheet .kz-move-b { position: relative; width: 36px; height: 28px; }
+.r28 .j1-sheet .kz-move-b::before { content: ""; position: absolute; inset: -8px -3px; }
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-code.j1-order { font-size: 11.5px; }
+  .r28 .j1-sheet .kz-code.j1-order .kz-line { padding-left: 2.6em; }
+  .r28 .j1-sheet .kz-code.j1-order > .kz-line-row { min-height: 50px; }
+  .r28 .j1-sheet .kz-line-row .kz-move { flex-direction: column; gap: 4px; }
+  .r28 .j1-sheet .kz-move-b { width: 38px; height: 22px; }
+  .r28 .j1-sheet .kz-move-b::before { inset: -2px -4px; }
+}
+
+/* ── 7. Места «+ script» (урок 1): строка-место выше — легче попасть пальцем ── */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-line.j1-slotline { min-height: 34px; align-items: center; }
+}
+
+/* ── 8. Кнопки ответа во всю ширину: две — пополам; на телефоне — по ширине текста: короткие в один ряд,
+   длинные («The sword is yours!», «Not enough coins») — в два ряда, без переносов внутри кнопки ── */
+.r28 .j1-opts:has(> :last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 759px) {
+  .r28 .j1-opts:not(.j5-optc):not(.j4-ops) { display: flex; flex-wrap: wrap; }
+  .r28 .j1-opts:not(.j5-optc):not(.j4-ops) > .j1-opt { flex: 1 1 auto; min-width: calc(33.3% - 6px); }
+}
+
+/* ── 9. «Расчёт»: стрелка держится со следующим шагом, итог не отрывается от цепочки ── */
+.r28 .j4-calc-g { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+/* ── 10. Маленький телефон: у «Расчёта» есть подпись (пустой «Расчёт» не похож на поле ввода); «Память» без подписи —
+   пустая пишет «Коробок пока нет», полная — коробки с именами; консоль ниже, чтобы кнопка запуска не ложилась на неё ── */
+@media (max-width: 759px) and (max-height: 680px) {
+  .r28 .j4-calc-h { display: inline; font-size: 9px; }
+  .r28 .j1-scene .j1-con { min-height: 70px; }
+  .r28 .j2-side .j1-concard { min-height: 72px; }
+}
+
+/* ── 11. Подписи «три языка» (урок 1) на узком телефоне — в одну строку ── */
+@media (max-width: 380px) {
+  .r28 .j1-roles { gap: 6px; }
+  .r28 .j1-role { padding: 6px 9px; font-size: 12px; }
+}
+
+/* ── 12. Итог на телефоне: плашки «что умеем» — одной колонкой; на маленьком (360×640) — в две, иначе итог не помещается ── */
+@media (max-width: 759px) and (min-height: 681px) {
+  .r28 .j1-endroles { grid-template-columns: 1fr; }
+}
+@media (max-width: 759px) and (max-height: 680px) {
+  .r28 .j1-endroles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .r28 .j1-endroles .kz-role { justify-content: flex-start; min-width: 0; padding: 5px 8px; font-size: 12.5px; line-height: 1.2; text-align: left; }
+}
+
+/* ── 13. Шапка на телефоне: название экрана читается дальше (без значка карандаша, чуть мельче) ── */
+@media (max-width: 420px) {
+  .r28:has(.j1-sheet) .cc-row2 > .b-chip { flex: 1 1 auto; min-width: 0; padding-left: 9px; padding-right: 9px; gap: 0; }
+  .r28:has(.j1-sheet) .cc-row2 > .b-chip > svg { display: none; }
+  .r28:has(.j1-sheet) .cc-row2 > .b-chip .b-chip-t { font-size: 13px; }
+}
+
+/* ── 14. Телефон с открытой панелью «Молодец» / ошибки: строка задания прячется (её смысл — в самой панели), иначе
+   консоль и «Расчёт» уходят под панель (360×640, оценка 02.12.2026). ── */
+@media (max-width: 759px) and (max-height: 760px) {
+  .r28.has-sheet .j1-sheet .kz-ask-wrap { display: none; }
+}

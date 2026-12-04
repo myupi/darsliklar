@@ -43,3 +43,8 @@
   .r28 .j4-buy i { width: 30px; height: 30px; }
   .r28 .j4-buy b { padding: 4px 8px; font-size: 13px; }
 }
+/* Раунд-близнец после промаха (s6, s9; 02.12.2026): точка появляется с рамкой — видно, что добавился ещё один вопрос. */
+.r28 .j1-dots i.j4x-twin { box-shadow: inset 0 0 0 1.5px #FA4F28; animation: j4x-pop .35s ease-out; }
+.r28 .j1-dots i.j4x-twin.is-done { box-shadow: none; }
+@keyframes j4x-pop { from { transform: scaleX(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .r28 .j1-dots i.j4x-twin { animation: none; } }

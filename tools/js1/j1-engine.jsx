@@ -38,6 +38,8 @@ function jsLex(src, tolerant) {
   return out;
 }
 const tokDesc = (k) => (!k ? null : k.t === 'id' ? "Unexpected identifier '" + k.v + "'" : k.t === 'str' ? 'Unexpected string' : k.t === 'num' ? 'Unexpected number' : "Unexpected token '" + k.v + "'");
+// Короткое последнее слово ошибки ('x', ===) не отрывается на новую строку консоли (UX-прогон 02.12.2026).
+const noOrphan = (t) => String(t).replace(/ (?=\S{1,8}$)/, '\u00a0');
 // Разбор строки в список выражений-операторов. Бросает { syn } при синтаксической ошибке.
 function jsParseLine(src) {
   const ts = jsLex(src).filter((k) => k.t !== 'cm');
@@ -123,6 +125,8 @@ function jsEval(n, out, line) {
 // Выполнить строки скрипта (массив строк). Номер строки — с 1.
 function jsRun(lines, file) {
   const f = file || 'script.js';
+  // Свой файл (kodi.js в части 1, 02.12.2026) — подпись и у обычных сообщений консоли, не только у ошибок.
+  const stamp = (out) => (file ? out.map((x) => (x.file ? x : Object.assign({}, x, { file: f }))) : out);
   const out = [];
   const parsed = [];
   for (let i = 0; i < lines.length; i += 1) {
@@ -133,11 +137,11 @@ function jsRun(lines, file) {
   }
   for (let i = 0; i < parsed.length; i += 1) {
     try { parsed[i].forEach((n) => jsEval(n, out, i + 1)); } catch (e) {
-      if (e && e.rt) { out.push({ type: 'err', text: 'Uncaught ' + e.rt, line: i + 1, file: f }); return out; }
+      if (e && e.rt) { out.push({ type: 'err', text: 'Uncaught ' + e.rt, line: i + 1, file: f }); return stamp(out); }
       throw e;
     }
   }
-  return out;
+  return stamp(out);
 }
 const jsErr = (items) => (items || []).find((x) => x.type === 'err') || null;
 const jsLogs = (items) => (items || []).filter((x) => x.type === 'log').map((x) => x.text);
@@ -192,7 +196,7 @@ function JsConsole({ items, hl, empty, cls }) {
         {list.map((x, i) => (
           <div key={i} className={'j1-con-row is-' + x.type + (hl === i ? ' is-hl' : '') + ' kz-a-drop'} style={{ '--dl': (i * 0.12) + 's' }}>
             {x.type === 'err' ? <i className="j1-con-x" aria-hidden="true">×</i> : null}
-            <span className={'j1-con-t' + (x.num ? ' is-num' : '')}>{x.type === 'alert' ? 'alert: ' + x.text : x.text}</span>
+            <span className={'j1-con-t' + (x.num ? ' is-num' : '')}>{x.type === 'alert' ? 'alert: ' + x.text : x.type === 'err' ? noOrphan(x.text) : x.text}</span>
             <em>{(x.file || 'script.js') + ':' + x.line}</em>
           </div>
         ))}

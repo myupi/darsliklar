@@ -65,6 +65,8 @@ function jsLex(src, tolerant) {
   return out;
 }
 const tokDesc = (k) => (!k ? null : k.t === 'id' ? "Unexpected identifier '" + k.v + "'" : k.t === 'str' ? 'Unexpected string' : k.t === 'num' ? 'Unexpected number' : "Unexpected token '" + k.v + "'");
+// Короткое последнее слово ошибки ('x', ===) не отрывается на новую строку консоли (UX-прогон 02.12.2026).
+const noOrphan = (t) => String(t).replace(/ (?=\S{1,8}$)/, '\u00a0');
 // Разбор строки в список операторов. Бросает { syn } при синтаксической ошибке.
 function jsParseLine(src) {
   const ts = jsLex(src).filter((k) => k.t !== 'cm');
@@ -301,7 +303,7 @@ function JsConsole({ items, hl, empty, cls }) {
         {list.map((x, i) => (
           <div key={i} className={'j1-con-row is-' + x.type + (hl === i ? ' is-hl' : '') + ' kz-a-drop'} style={{ '--dl': (i * 0.12) + 's' }}>
             {x.type === 'err' ? <i className="j1-con-x" aria-hidden="true">×</i> : null}
-            <span className={'j1-con-t' + (x.num ? ' is-num' : '')}>{x.type === 'alert' ? 'alert: ' + x.text : x.text}</span>
+            <span className={'j1-con-t' + (x.num ? ' is-num' : '')}>{x.type === 'alert' ? 'alert: ' + x.text : x.type === 'err' ? noOrphan(x.text) : x.text}</span>
             <em>{(x.file || 'script.js') + ':' + x.line}</em>
           </div>
         ))}
@@ -334,7 +336,8 @@ function useTraceAnim(tr, key) {
     shown: T.items.filter((x) => x.line <= cur),
     errLine: err && err.line <= cur ? err.line : null,
     mem: c > 0 ? T.mem[c - 1] || [] : [],
-    fresh: cur <= last
+    fresh: cur <= last,
+    k: c   // строка, до которой дошло выполнение (после конца — последняя): для lastCalc угадайки h2Guess (calc: true), 02.12.2026
   };
 }
 // Класс строки кода по ходу выполнения (n — номер строки с 1).
@@ -463,10 +466,10 @@ function JsCalc({ steps, cls, still }) {
       <span className="j4-calc-h">{pick(J4_CALC)}</span>
       <div className="j4-calc-row">
         {list.slice(0, k).map((t, i) => (
-          <React.Fragment key={i + ':' + t}>
+          <span key={i + ':' + t} className="j4-calc-g">
             {i > 0 ? <i className="j4-calc-arr" aria-hidden="true">→</i> : null}
             <code className={'j4-calc-st kz-a-drop' + (i === list.length - 1 ? ' is-res' : '') + (i === k - 1 ? ' is-cur' : '')}>{jsParts(t)}</code>
-          </React.Fragment>
+          </span>
         ))}
         {!list.length ? <span className="j4-calc-empty">…</span> : null}
       </div>

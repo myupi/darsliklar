@@ -85,3 +85,8 @@
   .r28 .j1-end { gap: 6px; }
   .r28 .j1-endroles .kz-role { padding: 4px 10px; }
 }
+/* Близнецы s10 (решение 02.12.2026) — как .j4x-twin урока 4: точка вставленного похожего раунда. */
+.r28 .j1-dots i.j2y-twin { box-shadow: inset 0 0 0 1.5px #FA4F28; animation: j2y-pop .35s ease-out; }
+.r28 .j1-dots i.j2y-twin.is-done { box-shadow: none; }
+@keyframes j2y-pop { from { transform: scaleX(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .r28 .j1-dots i.j2y-twin { animation: none; } }

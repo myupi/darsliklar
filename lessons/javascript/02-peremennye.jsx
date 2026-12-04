@@ -6831,10 +6831,12 @@ const CANON_SCREEN_CSS = CANON_SCREEN_CSS_BASE + CANON_MECH_CSS + CANON_DZ_CSS +
 //
 // ЗАМЫСЕЛ. Коди делает игру «Kodi Run»: игре надо помнить монеты, жизни, уровень. Переменная — коробка в «Памяти»:
 // let открывает коробку, имя — ярлык, знак равно кладёт значение; новое значение вытесняет старое; у const — замок.
-// Загадка: Коди уверен, что console.log("coins") покажет число из коробки coins; разгадка — в кавычках просто текст.
-// Дуга (18): крючок → показ «коробка» → собери строку → что в консоли → своя переменная → показ «изменение» →
-// новый уровень → что будет в коробке → показ const → let или const → исправь const → показ «ошибки» → найди строку →
-// кавычки или имя → строка целиком → карточка героя → верно или нет → вывод.
+// Загадка: Коди уверен, что console.log("coins") покажет число из коробки coins; разгадка — в кавычках просто текст
+// (ученик разгадывает сам — раунд в s4; 02.12.2026).
+// Дуга (18): крючок → показ «коробка» → собери строку → что в консоли (и загадка) → свой герой и console.log →
+// показ «изменение» → новый уровень и coins = coins + 10 → что будет в коробке → показ const → let или const →
+// исправь const → показ «ошибки» → найди строку → строка const целиком → строка let целиком → карточка героя →
+// верно или нет → вывод. Методический разбор 02.12.2026 — правки по отчётам проверяющих (02.mjs).
 // Честный JavaScript: j2-engine.jsx выполняет let, const, присваивание и выдаёт ошибки как Chrome.
 // ОБРАЩЕНИЕ: UZ — Siz, RU — «ты» без рода, EN — «you».
 // =============================================================================
@@ -6875,7 +6877,10 @@ const UI = {
   nextLesson: L3('Keyingi dars', 'Следующий урок', 'Next lesson'),
   next: L3("Ma'lumot turlari", 'Типы данных', 'Data types'),
   finish: L3('Darsni tugatish', 'Завершить урок', 'Finish the lesson'),
-  undo: L3('Orqaga', 'Назад', 'Back')
+  undo: L3('Orqaga', 'Назад', 'Back'),
+  // Близнецы (s10): после промаха — похожий раунд (как в уроке 4, tools/js4/j4.src.jsx; решение 02.12.2026).
+  twinMore: L3("Shoshmang: bundan keyin yana bitta shunaqa savol bo'ladi.", 'Не спеши: после этого будет ещё один похожий вопрос.', 'Take your time: after this there will be one more like it.'),
+  twinNext: L3("Endi shunga o'xshash savol.", 'Теперь похожий вопрос.', 'Now a similar one.')
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -6888,51 +6893,51 @@ const C = {
       'Привет! Я делаю игру «Kodi Run». Герой бежит и собирает монеты. Игра должна помнить, сколько монет собрано. Нажми на монету!',
       'Hi! I’m making a game: “Kodi Run”. The hero runs and collects coins. The game has to remember how many coins were collected. Tap the coin!'),
     more: L3("Yana bosing. Kodga va xotiraga qarang.", 'Нажми ещё. Смотри на код и на память.', 'Tap again. Watch the code and the memory.'),
-    works: L3("Ko'rdingizmi? coins qutisi har safar kattalashdi: bir, ikki, uch. JavaScript sonni eslab qoldi. Bunday quti o'zgaruvchi deyiladi.",
+    works: L3("Ko'rdingizmi? coins qutisidagi son har safar oshdi: bir, ikki, uch. JavaScript sonni eslab qoldi. Bunday quti o'zgaruvchi deyiladi.",
       'Видишь? Коробка coins каждый раз росла: один, два, три. JavaScript запомнил число. Такая коробка называется переменной.',
       'See? The coins box grew each time: one, two, three. JavaScript remembered the number. A box like this is called a variable.'),
-    riddle: L3("Bugun o'zgaruvchilar bilan ishlaymiz. Lekin oldin topishmoq. coins qutisida uch bor. Men console.log ichiga qo'shtirnoq bilan coins deb yozsam, konsolda uch chiqadi, deb o'ylayman. Men haqmanmi? Dars oxirida bilamiz.",
-      'Сегодня работаем с переменными. Но сначала загадка. В коробке coins лежит три. Я думаю, если написать в console.log слово coins в кавычках, в консоли выйдет три. Прав ли я? Узнаем в конце урока.',
-      'Today we work with variables. But first, a riddle. The coins box holds three. I think if I write coins in quotes inside console.log, the console will show three. Am I right? We’ll find out at the end of the lesson.'),
+    riddle: L3("Bugun o'zgaruvchilar bilan ishlaymiz. Lekin oldin topishmoq. coins qutisida uch bor. Men console.log ichiga qo'shtirnoq bilan coins deb yozsam, konsolda uch chiqadi, deb o'ylayman. Men haqmanmi? Javobini dars davomida birga topamiz.",
+      'Сегодня работаем с переменными. Но сначала загадка. В коробке coins лежит три. Я думаю, если написать в console.log слово coins в кавычках, в консоли выйдет три. Прав ли я? Ответ найдём вместе по ходу урока.',
+      'Today we work with variables. But first, a riddle. The coins box holds three. I think if I write coins in quotes inside console.log, the console will show three. Am I right? We’ll find the answer together during the lesson.'),
     ask: L3("Tangani bosing", 'Нажми на монету', 'Tap the coin'),
     askMore: L3("Yana bosing", 'Нажми ещё', 'Tap again'),
     askDone: L3('Topishmoq: console.log("coins") nima chiqaradi?', 'Загадка: что выведет console.log("coins")?', 'Riddle: what will console.log("coins") show?')
   },
   s2: {
     eyebrow: L3("O'zgaruvchi — quti", 'Переменная — коробка', 'A variable is a box'),
-    say: L3("O'zgaruvchi qanday yasaladi? Bitta qatorni qismlarga bo'lib ko'ramiz. Kuzating.",
-      'Как делают переменную? Разберём одну строку по частям. Смотри.',
-      'How is a variable made? Let’s take one line apart. Watch.'),
+    say: L3("O'zgaruvchi qanday yasaladi? Keling, bitta qatorni bo'laklarga ajratamiz: har bir bo'lak o'z ishini qiladi. Qani, ko'ramiz!",
+      'Как делают переменную? Давай разберём одну строку по кусочкам: у каждого кусочка своя работа. Смотри!',
+      'How is a variable made? Let’s take one line apart: each piece has its own job. Watch!'),
     steps: [
-      L3("let so'zi JavaScript'ga aytadi: xotirada yangi quti och.", 'Слово let говорит JavaScript: открой в памяти новую коробку.', 'The word let tells JavaScript: open a new box in memory.'),
+      L3("let so'zi bilan JavaScript xotirada yangi quti ochadi.", 'Слово let говорит JavaScript: открой в памяти новую коробку.', 'The word let tells JavaScript: open a new box in memory.'),
       L3("hero bu qutining nomi, ya'ni yorlig'i degani. Keyin qutini shu nom bilan topamiz.", 'hero — имя коробки, её ярлык. Потом мы найдём коробку по этому имени.', 'hero is the box’s name, its label. Later we find the box by this name.'),
-      L3("Teng belgisi bu yerda «teng» degani emas. U «qutiga sol» degani. Qo'shtirnoqdagi Kodi qutiga tushadi.", 'Знак равно здесь не значит «равно». Он значит «положи в коробку». Kodi в кавычках падает в коробку.', 'The equals sign here doesn’t mean “equals”. It means “put into the box”. Kodi in quotes drops into the box.'),
+      L3("Tenglik belgisi bu yerda «teng» degani emas. U «qutiga sol» degani. Qo'shtirnoqdagi Kodi qutiga tushadi.", 'Знак равно здесь не значит «равно». Он значит «положи в коробку». Kodi в кавычках падает в коробку.', 'The equals sign here doesn’t mean “equals”. It means “put into the box”. Kodi in quotes drops into the box.'),
       L3("Endi console.log ichida qutining nomini qo'shtirnoqsiz yozamiz. JavaScript qutini topadi va ichidagi qiymatni konsolga chiqaradi: Kodi.", 'Теперь пишем в console.log имя коробки без кавычек. JavaScript находит коробку и выводит в консоль то, что внутри: Kodi.', 'Now we write the box’s name in console.log without quotes. JavaScript finds the box and shows what’s inside in the console: Kodi.')
     ],
     help: [
-      L3("Qatorning qismlariga qarang: let, nom, teng belgisi, qiymat.", 'Смотри на части строки: let, имя, знак равно, значение.', 'Look at the parts of the line: let, name, equals sign, value.'),
-      L3("let qutini ochadi, nom unga yorliq beradi, teng belgisi qiymatni qutiga soladi.", 'let открывает коробку, имя даёт ей ярлык, знак равно кладёт значение в коробку.', 'let opens the box, the name labels it, the equals sign puts the value in.'),
+      L3("Qatorning qismlariga qarang: let, nom, tenglik belgisi, qiymat.", 'Смотри на части строки: let, имя, знак равно, значение.', 'Look at the parts of the line: let, name, equals sign, value.'),
+      L3("let qutini ochadi, nom unga yorliq beradi, tenglik belgisi qiymatni qutiga soladi.", 'let открывает коробку, имя даёт ей ярлык, знак равно кладёт значение в коробку.', 'let opens the box, the name labels it, the equals sign puts the value in.'),
       L3("Xuddi maktabdagi shkafcha kabi: eshigida ismingiz, ichida narsangiz. Ismga qarab ochasiz.", 'Как шкафчик в школе: на дверце имя, внутри вещи. Открываешь по имени.', 'Like a school locker: your name on the door, your things inside. You open it by the name.')
     ],
     ask: L3("O'zgaruvchi qanday yasalishini kuzating", 'Смотри, как делают переменную', 'Watch how a variable is made'),
-    askDone: L3("let — quti, nom — yorliq, teng belgisi — qutiga sol", 'let — коробка, имя — ярлык, знак равно — «положи»', 'let is the box, the name is the label, equals means “put in”')
+    askDone: L3("let — quti, nom — yorliq, tenglik belgisi — qutiga sol", 'let — коробка, имя — ярлык, знак равно — «положи»', 'let is the box, the name is the label, equals means “put in”')
   },
   s3: {
     eyebrow: L3("Qatorni yig'ing", 'Собери строку', 'Build the line'),
-    say: L3("Endi siz. score nomli quti oching va unga nol soling. Bo'laklarni to'g'ri tartibda bosing.",
+    say: L3("Endi navbat sizga! score nomli quti oching va unga nol soling. Bo'laklarni to'g'ri tartibda bosing.",
       'Теперь ты. Открой коробку с именем score и положи в неё ноль. Нажимай кусочки по порядку.',
       'Now you. Open a box named score and put zero in it. Tap the pieces in the right order.'),
     ask: L3("score qutisini oching va unga 0 soling", 'Открой коробку score и положи в неё 0', 'Open the score box and put 0 in it'),
     piece: [
-      L3("Oldin let: u JavaScript'ga yangi quti ochishni aytadi.", 'Сначала let: он говорит JavaScript открыть новую коробку.', 'First let: it tells JavaScript to open a new box.'),
-      L3("let dan keyin qutining nomi keladi.", 'После let идёт имя коробки.', 'After let comes the box’s name.'),
-      L3("Nomdan keyin teng belgisi: u qiymatni qutiga soladi.", 'После имени — знак равно: он кладёт значение в коробку.', 'After the name comes the equals sign: it puts the value in the box.'),
-      L3("Endi qutiga solinadigan qiymat.", 'Теперь значение, которое кладём в коробку.', 'Now the value that goes into the box.'),
+      L3("Oldin let keladi: shu so'z bilan JavaScript yangi quti ochadi.", 'Сначала let: он говорит JavaScript открыть новую коробку.', 'First let: it tells JavaScript to open a new box.'),
+      L3("let so'zidan keyin qutining nomi keladi.", 'После let идёт имя коробки.', 'After let comes the box’s name.'),
+      L3("Nomdan keyin tenglik belgisi keladi: u qiymatni qutiga soladi.", 'После имени — знак равно: он кладёт значение в коробку.', 'After the name comes the equals sign: it puts the value in the box.'),
+      L3("Endi qutiga solinadigan qiymat keladi.", 'Теперь значение, которое кладём в коробку.', 'Now the value that goes into the box.'),
       L3("Oxirida nuqtali vergul: buyruq tugadi.", 'В конце точка с запятой: команда закончилась.', 'At the end, a semicolon: the command is over.')
     ],
     hints: [
       L3("Qator har doim let bilan boshlanadi.", 'Строка всегда начинается с let.', 'The line always starts with let.'),
-      L3("Tartib: let, nom, teng belgisi, qiymat, nuqtali vergul.", 'Порядок: let, имя, знак равно, значение, точка с запятой.', 'The order: let, name, equals sign, value, semicolon.'),
+      L3("Tartib: let, nom, tenglik belgisi, qiymat, nuqtali vergul.", 'Порядок: let, имя, знак равно, значение, точка с запятой.', 'The order: let, name, equals sign, value, semicolon.'),
       L3("Yonib turgan bo'lakni bosing.", 'Нажми кусочек, который светится.', 'Tap the glowing piece.')
     ],
     ok: L3("Zo'r! Xotirada score qutisi paydo bo'ldi, ichida nol. Konsol ham nolni ko'rsatdi.", 'Супер! В памяти появилась коробка score, в ней ноль. И консоль показала ноль.', 'Awesome! The score box appeared in memory with zero inside. And the console showed zero.')
@@ -6947,48 +6952,62 @@ const C = {
       { code: L3(['let pet = "mushuk";', 'console.log(pet);'], ['let pet = "кот";', 'console.log(pet);'], ['let pet = "cat";', 'console.log(pet);']),
         opts: L3(['pet', 'mushuk', 'err'], ['pet', 'кот', 'err'], ['pet', 'cat', 'err']), a: 1,
         why: L3("pet qutining nomi. Konsolga uning ichidagi qiymat chiqadi.", 'pet — имя коробки. В консоль выходит то, что лежит внутри.', 'pet is the box’s name. The console shows what’s inside it.') },
+      // Загадка урока (s1): ученик разгадывает её сам (методический разбор 02.12.2026).
+      { code: ['let coins = 3;', 'console.log("coins");'], opts: ['3', 'coins', 'err'], a: 1,
+        why: L3("Qo'shtirnoq ichida bu oddiy matn, shuning uchun konsolga coins so'zining o'zi chiqdi. Dars boshidagi topishmoqning javobini o'zingiz topdingiz!",
+          'В кавычках это просто текст, поэтому в консоль вышло само слово coins. Ты сам разгадал загадку из начала урока!',
+          'In quotes it’s just text, so the word coins itself came out. You solved the riddle from the start of the lesson yourself!') },
       { code: L3(['let a = 2 + 3;', 'console.log(a);'], ['let a = 2 + 3;', 'console.log(a);'], ['let a = 2 + 3;', 'console.log(a);']),
         opts: L3(['2 + 3', 'a', '5'], ['2 + 3', 'a', '5'], ['2 + 3', 'a', '5']), a: 2,
         why: L3("JavaScript oldin misolni hisoblaydi, keyin javobni qutiga soladi: qutida besh.", 'JavaScript сначала считает пример, потом кладёт ответ в коробку: в ней пять.', 'JavaScript works out the sum first, then puts the answer in the box: it holds five.') },
-      { code: L3(['let level = 4;', 'console.log(level * 2);'], ['let level = 4;', 'console.log(level * 2);'], ['let level = 4;', 'console.log(level * 2);']),
-        opts: L3(['level * 2', '8', '4'], ['level * 2', '8', '4'], ['level * 2', '8', '4']), a: 1,
-        why: L3("JavaScript qutidan to'rtni oladi va ikkiga ko'paytiradi: sakkiz.", 'JavaScript берёт из коробки четыре и умножает на два: восемь.', 'JavaScript takes four from the box and multiplies by two: eight.') }
+      { code: ['let level = 4;', 'console.log(level + 2);'],
+        opts: ['level + 2', '6', '4'], a: 1,
+        why: L3("JavaScript qutidan to'rtni oladi va ikkini qo'shadi: olti.", 'JavaScript берёт из коробки четыре и прибавляет два: шесть.', 'JavaScript takes four from the box and adds two: six.') }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
-    hint1: L3("Birinchi qatorga qarang: qutiga nima solinyapti?", 'Посмотри на первую строку: что кладут в коробку?', 'Look at the first line: what goes into the box?'),
-    hint2: L3("Nom qo'shtirnoqsiz yozilgan bo'lsa, konsolga qutining ichidagi qiymat chiqadi.", 'Если имя написано без кавычек, в консоль выходит то, что лежит в коробке.', 'If the name is written without quotes, the console shows what’s in the box.'),
-    ok: L3("Barakalla! Siz qutining nomi va uning ichidagi qiymatni ajratasiz.", 'Молодец! Ты различаешь имя коробки и то, что в ней лежит.', 'Well done! You can tell a box’s name from what’s inside it.')
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3('Topdingiz!', 'Угадал!', 'You got it!'), L3('Xuddi shunday!', 'Точно!', 'Exactly!')],
+    hint1: L3("Ikkala qatorga qarang: qutiga nima solinyapti va console.log ichida nima turibdi?", 'Посмотри на обе строки: что кладут в коробку и что стоит внутри console.log?', 'Look at both lines: what goes into the box, and what’s inside console.log?'),
+    hint2: L3("Nom qo'shtirnoqsiz yozilgan bo'lsa, konsolga qutining ichidagi qiymat chiqadi. Qo'shtirnoq ichida esa oddiy matn.", 'Если имя написано без кавычек, в консоль выходит то, что лежит в коробке. А в кавычках — просто текст.', 'If the name is written without quotes, the console shows what’s in the box. In quotes, it’s just text.'),
+    ok: L3("Barakalla! Siz qutining nomini, uning ichidagi qiymatni va oddiy matnni ajrata olasiz.", 'Молодец! Ты различаешь имя коробки, то, что в ней лежит, и просто текст.', 'Well done! You can tell a box’s name from what’s inside it and from plain text.')
   },
   s5: {
     eyebrow: L3('Sizning qahramoningiz', 'Твой герой', 'Your hero'),
-    say: L3("O'yinga qahramon kerak. Qo'shtirnoq ichiga qahramonning ismini yozing va ishga tushiring. hero qutisiga nima tushishini kuzating.",
-      'Игре нужен герой. Напиши в кавычках имя героя и запусти. Следи, что попадёт в коробку hero.',
-      'The game needs a hero. Type the hero’s name inside the quotes and run. Watch what lands in the hero box.'),
-    ask: L3("Qahramon ismini yozing va ishga tushiring", 'Напиши имя героя и запусти', 'Type the hero’s name and run'),
+    say: L3("Endi navbat sizga! O'yinga qahramon kerak. Qo'shtirnoq ichiga qahramonning ismini yozing. Ikkinchi qatorni esa o'zingiz yozing: console.log hero qutisidagi ismni konsolga chiqarsin.",
+      'Теперь твоя очередь! Игре нужен герой. Напиши в кавычках имя героя. А вторую строку напиши сам: пусть console.log выведет в консоль имя из коробки hero.',
+      'Your turn! The game needs a hero. Type the hero’s name inside the quotes. Then write the second line yourself: let console.log show the name from the hero box.'),
+    ask: L3("Qahramonga ism bering va uni hero qutisidan konsolga chiqaring", 'Дай герою имя и выведи его из коробки hero в консоль', 'Name the hero and show the name from the hero box in the console'),
     msgs: {
       empty: L3("Qo'shtirnoq ichi bo'sh. Qahramonga ism bering.", 'В кавычках пусто. Дай герою имя.', 'The quotes are empty. Give the hero a name.'),
-      quote: L3("Qo'shtirnoqlar allaqachon bor. Ichiga faqat ism yozing.", 'Кавычки уже есть. Внутри напиши только имя.', 'The quotes are already there. Just type a name inside.')
+      quote: L3("Qo'shtirnoqlar allaqachon bor. Ichiga faqat ism yozing.", 'Кавычки уже есть. Внутри напиши только имя.', 'The quotes are already there. Just type a name inside.'),
+      line: L3("Ikkinchi qator bo'sh. Unga console.log yozing, qavs ichiga esa qutining nomini qo'ying.", 'Вторая строка пустая. Напиши в ней console.log, а в скобки поставь имя коробки.', 'The second line is empty. Write console.log there and put the box’s name in the brackets.'),
+      cap: L3("Konsol qizil: console so'zi kichik harf bilan yoziladi.", 'Консоль красная: слово console пишут маленькими буквами.', 'The console is red: the word console is written in lowercase.'),
+      name: L3("Konsol qizil: JavaScript bunday nomli qutini topmadi. Qutining nomi aynan hero, kichik harflar bilan.", 'Консоль красная: JavaScript не нашёл коробку с таким именем. Имя коробки — точно hero, маленькими буквами.', 'The console is red: JavaScript found no box with that name. The box’s name is exactly hero, in lowercase.'),
+      value: L3("Konsol qizil: qavs ichida ism turibdi, JavaScript esa uni quti nomi deb qidirdi. Ismni emas, qutining nomini yozing.", 'Консоль красная: в скобках стоит имя героя, и JavaScript искал коробку с таким именем. Пиши не имя героя, а имя коробки.', 'The console is red: the hero’s name is in the brackets, and JavaScript looked for a box with that name. Write the box’s name, not the hero’s.'),
+      text: L3("Konsolga hero so'zining o'zi chiqdi: qo'shtirnoq ichida bu oddiy matn. Qutining nomini qo'shtirnoqsiz yozing.", 'В консоль вышло само слово hero: в кавычках это просто текст. Напиши имя коробки без кавычек.', 'The word hero itself came out: in quotes it’s just text. Write the box’s name without quotes.'),
+      retype: L3("Ism konsolga chiqdi, lekin qutidan emas: siz uni qo'shtirnoq ichida qaytadan yozdingiz. Qutining nomini qo'shtirnoqsiz yozing.", 'Имя вышло в консоль, но не из коробки: ты написал его заново в кавычках. Напиши имя коробки без кавычек.', 'The name came out, but not from the box: you typed it again in quotes. Write the box’s name without quotes.'),
+      noLog: L3("Konsol bo'sh qoldi: qatorda console.log yo'q. Ismni konsolga faqat console.log chiqara oladi.", 'Консоль осталась пустой: в строке нет console.log. Вывести имя в консоль может только console.log.', 'The console stayed empty: there’s no console.log in the line. Only console.log can show the name in the console.'),
+      only: L3("Qavs ichida faqat qutining nomi tursin, boshqa hech narsa kerak emas.", 'В скобках пусть будет только имя коробки, больше ничего.', 'Put only the box’s name in the brackets, nothing else.'),
+      shape: L3("JavaScript bu qatorni tushunmadi. Shakl: console, nuqta, log, qavs ichida qutining nomi, nuqtali vergul.", 'JavaScript не понял строку. Форма: console, точка, log, в скобках имя коробки, точка с запятой.', 'JavaScript didn’t understand the line. The shape: console, dot, log, the box’s name in brackets, a semicolon.')
     },
     hints: [
-      L3("Kulrang joyga bosing va ism yozing.", 'Нажми на серое место и напиши имя.', 'Tap the grey spot and type a name.'),
-      L3("Istalgan ism bo'ladi: Robo, Bars yoki o'zingizniki.", 'Подойдёт любое имя: Robo, Bars или своё.', 'Any name works: Robo, Bars or your own.'),
-      L3("Robo deb yozing va «Ishga tushirish» ni bosing.", 'Напиши Robo и нажми «Запустить».', 'Type Robo and tap “Run”.')
+      L3("Birinchi joyga ism yozing, ikkinchi qatorga esa console.log.", 'В первое место впиши имя, а во вторую строку — console.log.', 'Type a name in the first spot, and console.log on the second line.'),
+      L3("console.log qavsi ichiga qutining nomini qo'shtirnoqsiz yozing: hero.", 'В скобки console.log впиши имя коробки без кавычек: hero.', 'Inside the console.log brackets, write the box’s name without quotes: hero.'),
+      L3("Masalan, birinchi joyga Robo deb yozing. Ikkinchi qatorga namunani ko'chirib yozing.", 'Например, в первое место впиши Robo. Во вторую строку перепиши образец.', 'For example, type Robo in the first spot. Copy the example onto the second line.')
     ],
-    ok: L3("Zo'r! Qahramon ismi hero qutisida. console.log uni nom bo'yicha topib, konsolga chiqardi.", 'Супер! Имя героя лежит в коробке hero. console.log нашёл его по имени и вывел в консоль.', 'Awesome! The hero’s name is in the hero box. console.log found it by name and showed it in the console.')
+    ok: L3("Zo'r! Qahramon ismi hero qutisida. Siz yozgan console.log uni nom bo'yicha topib, konsolga chiqardi.", 'Супер! Имя героя лежит в коробке hero. Твой console.log нашёл его по имени и вывел в консоль.', 'Awesome! The hero’s name is in the hero box. Your console.log found it by name and showed it in the console.')
   },
   s6: {
     eyebrow: L3("Qiymat o'zgaradi", 'Значение меняется', 'The value changes'),
-    say: L3("O'yinda hayotlar bor. Qahramon to'siqqa urilsa, bitta hayot kamayadi. Qutidagi qiymat qanday o'zgaradi? Kuzating.",
-      'В игре есть жизни. Если герой врезается в преграду, жизней становится на одну меньше. Как меняется значение в коробке? Смотри.',
-      'The game has lives. When the hero hits an obstacle, one life is lost. How does the value in the box change? Watch.'),
+    say: L3("O'yinda hayotlar bor. Qahramon to'siqqa urilsa, bitta hayot kamayadi. Qutidagi qiymat qanday o'zgaradi? Qani, kuzatib turing!",
+      'В игре есть жизни. Если герой врезается в преграду, жизней становится на одну меньше. Как меняется значение в коробке? Следи внимательно!',
+      'The game has lives. When the hero hits an obstacle, one life is lost. How does the value in the box change? Keep your eyes on it!'),
     steps: [
-      L3("Hayotlar qutisi ochildi, uning nomi lives. Ichida uch. Konsol uchni ko'rsatdi.", 'Открылась коробка lives — жизни, в ней три. Консоль показала три.', 'The lives box opened with three inside. The console showed three.'),
-      L3("Qahramon urildi. lives teng belgisi ikki: eski qiymat chiqib ketdi, ikki tushdi. Diqqat qiling: let yana yozilmadi, chunki quti allaqachon bor.", 'Герой врезался. lives знак равно два: старое значение ушло, упало два. Заметь: let второй раз не пишут — коробка уже есть.', 'The hero crashed. lives equals sign two: the old value left, two dropped in. Note: we don’t write let again, the box already exists.'),
-      L3("Yana urildi. Endi qator lives teng belgisi lives minus bir. JavaScript oldin o'ng tomonni hisoblaydi: qutidan ikkini oladi, birni ayiradi, keyin javobni qutiga qaytaradi. Qutida bir.", 'Снова удар. Теперь строка: lives знак равно lives минус один. JavaScript сначала считает правую часть: берёт из коробки два, вычитает один и кладёт ответ обратно. В коробке один.', 'Another crash. Now the line is lives equals sign lives minus one. JavaScript works out the right side first: takes two from the box, subtracts one, and puts the answer back. The box holds one.')
+      L3("Hayotlar qutisi ochildi, uning nomi lives. Ichida uch turibdi. Konsol ham uchni ko'rsatdi.", 'Открылась коробка lives — жизни, в ней три. Консоль показала три.', 'The lives box opened with three inside. The console showed three.'),
+      L3("Qahramon urildi. lives tenglik belgisi ikki: eski qiymat chiqib ketdi, ikki tushdi. Diqqat qiling: let yana yozilmadi, chunki quti allaqachon bor.", 'Герой врезался. lives знак равно два: старое значение ушло, упало два. Заметь: let второй раз не пишут — коробка уже есть.', 'The hero crashed. lives equals sign two: the old value left, two dropped in. Note: we don’t write let again, the box already exists.'),
+      L3("Yana urildi. Endi qator lives tenglik belgisi lives minus bir. JavaScript oldin o'ng tomonni hisoblaydi: qutidan ikkini oladi, birni ayiradi, keyin javobni qutiga qaytaradi. Qutida bir.", 'Снова удар. Теперь строка: lives знак равно lives минус один. JavaScript сначала считает правую часть: берёт из коробки два, вычитает один и кладёт ответ обратно. В коробке один.', 'Another crash. Now the line is lives equals sign lives minus one. JavaScript works out the right side first: takes two from the box, subtracts one, and puts the answer back. The box holds one.')
     ],
     help: [
       L3("Xotiradagi lives qutisiga qarang: qiymat har safar almashadi.", 'Смотри на коробку lives в памяти: значение каждый раз меняется.', 'Watch the lives box in memory: the value changes each time.'),
-      L3("let qutini bir marta ochadi. Keyin faqat nom, teng belgisi va yangi qiymat yoziladi.", 'let открывает коробку один раз. Дальше пишут только имя, знак равно и новое значение.', 'let opens the box once. After that you write only the name, the equals sign and the new value.'),
+      L3("let qutini bir marta ochadi. Keyin faqat nom, tenglik belgisi va yangi qiymat yoziladi.", 'let открывает коробку один раз. Дальше пишут только имя, знак равно и новое значение.', 'let opens the box once. After that you write only the name, the equals sign and the new value.'),
       L3("Xuddi o'yindagi hayot belgisi kabi: belgi bitta, ichidagi son kamayib boradi.", 'Как счётчик жизней в игре: значок один, а число в нём уменьшается.', 'Like the lives counter in a game: one icon, but the number in it goes down.')
     ],
     ask: L3("Qiymat qanday o'zgarishini kuzating", 'Смотри, как меняется значение', 'Watch how the value changes'),
@@ -7002,18 +7021,40 @@ const C = {
     ask: L3("level qiymatini 5 ga o'zgartiring", 'Поменяй значение level на 5', 'Change level to 5'),
     msgs: {
       empty: L3("Qator bo'sh. Qutining nomidan boshlang.", 'Строка пустая. Начни с имени коробки.', 'The line is empty. Start with the box’s name.'),
-      redeclare: L3("Konsol qizil: level qutisi allaqachon bor. let faqat yangi quti uchun. let so'zini olib tashlang.", 'Консоль красная: коробка level уже есть. let — только для новой коробки. Убери слово let.', 'The console is red: the level box already exists. let is only for a new box. Remove the word let.'),
+      redeclare: L3("Konsol qizil: level qutisi allaqachon bor. let faqat yangi quti ochish uchun kerak. let so'zini olib tashlang.", 'Консоль красная: коробка level уже есть. let — только для новой коробки. Убери слово let.', 'The console is red: the level box already exists. let is only for a new box. Remove the word let.'),
       otherBox: L3("Kod ishladi, lekin xotirada yangi quti paydo bo'ldi va level o'zgarmadi. Nom aynan level bo'lsin: kichik harflar bilan.", 'Код сработал, но в памяти появилась новая коробка, а level не изменился. Имя должно быть точно level — маленькими буквами.', 'The code ran, but a new box appeared in memory and level didn’t change. The name must be exactly level, in lowercase.'),
-      notFive: L3("Konsolda besh emas. Teng belgisidan keyin besh yozing.", 'В консоли не пять. После знака равно напиши пять.', 'The console doesn’t show five. Write five after the equals sign.'),
+      notFive: L3("Konsolda besh emas. Tenglik belgisidan keyin besh yozing.", 'В консоли не пять. После знака равно напиши пять.', 'The console doesn’t show five. Write five after the equals sign.'),
       quoted: L3("Konsolda besh, lekin qutida qo'shtirnoqli matn. Son qo'shtirnoqsiz yoziladi.", 'В консоли пять, но в коробке текст в кавычках. Число пишут без кавычек.', 'The console shows five, but the box holds text in quotes. A number is written without quotes.'),
-      syntax: L3("JavaScript bu qatorni tushunmadi. Shakl: nom, teng belgisi, qiymat, nuqtali vergul.", 'JavaScript не понял строку. Форма: имя, знак равно, значение, точка с запятой.', 'JavaScript didn’t understand the line. The shape: name, equals sign, value, semicolon.')
+      syntax: L3("JavaScript bu qatorni tushunmadi. Shakl: nom, tenglik belgisi, qiymat, nuqtali vergul.", 'JavaScript не понял строку. Форма: имя, знак равно, значение, точка с запятой.', 'JavaScript didn’t understand the line. The shape: name, equals sign, value, semicolon.')
     },
     hints: [
       L3("Quti allaqachon bor, shuning uchun let kerak emas.", 'Коробка уже есть, поэтому let не нужен.', 'The box already exists, so let isn’t needed.'),
-      L3("Qator qutining nomi bilan boshlanadi, keyin teng belgisi va yangi qiymat.", 'Строка начинается с имени коробки, потом знак равно и новое значение.', 'The line starts with the box’s name, then the equals sign and the new value.'),
+      L3("Qator qutining nomi bilan boshlanadi, keyin tenglik belgisi va yangi qiymat.", 'Строка начинается с имени коробки, потом знак равно и новое значение.', 'The line starts with the box’s name, then the equals sign and the new value.'),
       L3("Namunani ko'chirib yozing.", 'Перепиши образец.', 'Copy the example.')
     ],
-    ok: L3("Ajoyib! level qutisida endi besh. Eski bir chiqib ketdi.", 'Отлично! В коробке level теперь пять. Старая единица ушла.', 'Excellent! The level box now holds five. The old one left.')
+    ok: L3("Ajoyib! level qutisida endi besh. Eski bir chiqib ketdi.", 'Отлично! В коробке level теперь пять. Старая единица ушла.', 'Excellent! The level box now holds five. The old one left.'),
+    // Второй раунд (методический разбор 02.12.2026): ученик сам пишет форму «x = x + n».
+    say2: L3("Endi qiyinrog'i! Qahramon yana o'nta tanga topdi. coins qutisida yigirma bor. Uchinchi qatorni yozing: tangalarga o'nni qo'shing, yangi qiymatni esa qutining o'zidan hisoblang.",
+      'А теперь посложнее! Герой нашёл ещё десять монет. В коробке coins двадцать. Напиши третью строку: прибавь к монетам десять, а новое значение посчитай из самой коробки.',
+      'Now a harder one! The hero found ten more coins. The coins box holds twenty. Write the third line: add ten to the coins, and work out the new value from the box itself.'),
+    ask2: L3("coins qutisidagi songa 10 ni qo'shing", 'Прибавь 10 к числу в коробке coins', 'Add 10 to the number in the coins box'),
+    msgs2: {
+      empty: L3("Qator bo'sh. Qutining nomidan boshlang: coins.", 'Строка пустая. Начни с имени коробки: coins.', 'The line is empty. Start with the box’s name: coins.'),
+      redeclare: L3("Konsol qizil: coins qutisi allaqachon bor, let esa faqat yangi quti uchun. let so'zini olib tashlang.", 'Консоль красная: коробка coins уже есть, а let — только для новой коробки. Убери слово let.', 'The console is red: the coins box already exists, and let is only for a new box. Remove the word let.'),
+      otherBox: L3("Kod ishladi, lekin xotirada yangi quti paydo bo'ldi va coins o'zgarmadi. Nom aynan coins bo'lsin: kichik harflar bilan.", 'Код сработал, но в памяти появилась новая коробка, а coins не изменился. Имя должно быть точно coins — маленькими буквами.', 'The code ran, but a new box appeared in memory and coins didn’t change. The name must be exactly coins, in lowercase.'),
+      name: L3("Konsol qizil: JavaScript bunday nomli qutini topmadi. Nom aynan coins bo'lsin, ikkala joyda ham kichik harflar bilan.", 'Консоль красная: JavaScript не нашёл коробку с таким именем. Имя должно быть точно coins, в обоих местах маленькими буквами.', 'The console is red: JavaScript found no box with that name. The name must be exactly coins, in lowercase in both places.'),
+      ten: L3("Qarang: qutida endi faqat o'n, eski yigirma tanga yo'qolib qoldi. Tangalarni yo'qotmaslik uchun o'nni qutidagi songa qo'shamiz.", 'Смотри: в коробке теперь только десять, старые двадцать монет пропали. Чтобы не потерять монеты, десять прибавляют к числу из коробки.', 'Look: the box now holds just ten, the old twenty coins are gone. To keep the coins, we add ten to the number in the box.'),
+      fixed: L3("Konsolda o'ttiz chiqdi, lekin sonni o'zingiz hisobladingiz. Qutida boshqa son bo'lsa-chi? Tenglik belgisining o'ng tomonida qutining o'zini yozing: coins plyus o'n.", 'В консоли тридцать, но число ты посчитал сам. А если в коробке будет другое число? Справа от знака равно напиши саму коробку: coins плюс десять.', 'The console shows thirty, but you worked out the number yourself. What if the box held a different number? On the right of the equals sign, write the box itself: coins plus ten.'),
+      notThirty: L3("Qutida o'ttiz emas. Qutidagi yigirmaga aynan o'nni qo'shing.", 'В коробке не тридцать. Прибавь к двадцати из коробки ровно десять.', 'The box doesn’t hold thirty. Add exactly ten to the twenty in the box.'),
+      quoted: L3("Qutida qo'shtirnoqli matn paydo bo'ldi: son matnga yopishib qoldi. Son qo'shtirnoqsiz yoziladi.", 'В коробке появился текст в кавычках: число приклеилось к тексту. Число пишут без кавычек.', 'Text in quotes appeared in the box: the number got glued on as text. A number is written without quotes.'),
+      syntax: L3("JavaScript bu qatorni tushunmadi. Shakl: coins, tenglik belgisi, coins, plyus, o'n va nuqtali vergul.", 'JavaScript не понял строку. Форма: coins, знак равно, coins, плюс, десять и точка с запятой.', 'JavaScript didn’t understand the line. The shape: coins, equals sign, coins, plus, ten and a semicolon.')
+    },
+    hints2: [
+      L3("Qutida yigirma bor. Unga o'nni qo'shish kerak, eskisini yo'qotmasdan.", 'В коробке двадцать. Нужно прибавить десять, не потеряв старое.', 'The box holds twenty. You need to add ten without losing the old value.'),
+      L3("Tenglik belgisining chap tomonida coins, o'ng tomonida esa yana coins, plyus va o'n turadi.", 'Слева от знака равно — coins, а справа — снова coins, плюс и десять.', 'On the left of the equals sign goes coins, and on the right, coins again, plus and ten.'),
+      L3("Namunani ko'chirib yozing.", 'Перепиши образец.', 'Copy the example.')
+    ],
+    ok2: L3("Qoyil! JavaScript qutidan yigirmani oldi, o'nni qo'shdi va o'ttizni qaytarib soldi. Endi qiymatni ham almashtira olasiz, ham ko'paytira olasiz.", 'Здорово! JavaScript взял из коробки двадцать, прибавил десять и положил обратно тридцать. Теперь ты умеешь и заменять значение, и увеличивать его.', 'Brilliant! JavaScript took twenty from the box, added ten and put thirty back. Now you can both replace a value and increase it.')
   },
   s8: {
     eyebrow: L3('Qutida nima?', 'Что в коробке?', 'What’s in the box?'),
@@ -7026,24 +7067,24 @@ const C = {
         why: L3("Ikkinchi qator nolni chiqarib, o'nni soldi.", 'Вторая строка выкинула ноль и положила десять.', 'The second line threw out zero and put in ten.') },
       { code: ['let score = 10;', 'score = score + 5;', 'console.log(score);'], opts: ['10', '15', 'score + 5'], a: 1,
         why: L3("Qutidan o'nni oldi, beshni qo'shdi va o'n beshni qaytardi.", 'Взяли из коробки десять, прибавили пять и положили обратно пятнадцать.', 'It took ten from the box, added five, and put fifteen back.') },
-      { code: ['let coins = 3;', 'coins = coins * 2;', 'coins = coins - 1;', 'console.log(coins);'], opts: ['6', '3', '5'], a: 2,
-        why: L3("Oldin uchni ikkiga ko'paytirdi: olti. Keyin birni ayirdi: besh.", 'Сначала три умножили на два: шесть. Потом вычли один: пять.', 'First three times two: six. Then minus one: five.') }
+      { code: ['let coins = 3;', 'coins = coins + 2;', 'coins = coins - 1;', 'console.log(coins);'], opts: ['5', '3', '4'], a: 2,
+        why: L3("Oldin uchga ikkini qo'shdi: besh. Keyin birni ayirdi: to'rt.", 'Сначала к трём прибавили два: пять. Потом вычли один: четыре.', 'First three plus two: five. Then minus one: four.') }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
+    right: [L3('Ajoyib!', 'Отлично!', 'Excellent!'), L3("To'ppa-to'g'ri!", 'В точку!', 'Spot on!')],
     hint1: L3("Har bir qatordan keyin qutida nima borligini yozib boring.", 'Записывай для себя, что лежит в коробке после каждой строки.', 'Keep track of what’s in the box after each line.'),
     hint2: L3("Yangi qiymat eskisini almashtiradi. O'ng tomonni oldin hisoblang.", 'Новое значение вытесняет старое. Правую часть считай первой.', 'A new value replaces the old one. Work out the right side first.'),
-    ok: L3("Barakalla! Siz kodni JavaScript'dek o'qiysiz: qatorma-qator.", 'Молодец! Ты читаешь код как JavaScript — строка за строкой.', 'Well done! You read code like JavaScript does: line by line.')
+    ok: L3("Barakalla! Siz kodni xuddi JavaScript kabi o'qiysiz: qatorma-qator.", 'Молодец! Ты читаешь код как JavaScript — строка за строкой.', 'Well done! You read code like JavaScript does: line by line.')
   },
   s9: {
     eyebrow: L3('Qulfli quti', 'Коробка с замком', 'A locked box'),
-    say: L3("Ba'zi narsalar hech qachon o'zgarmaydi. Masalan, o'yin nomi. Ular uchun boshqa so'z bor: const. Kuzating.",
-      'Некоторые вещи никогда не меняются. Например, название игры. Для них есть другое слово — const. Смотри.',
-      'Some things never change. For example, the game’s name. There’s another word for them: const. Watch.'),
+    say: L3("Ba'zi narsalar hech qachon o'zgarmaydi. Masalan, o'yin nomi. Ular uchun boshqa so'z bor: const. Bu qutida bitta sir bor, qani, ko'rib olamiz!",
+      'Некоторые вещи никогда не меняются. Например, название игры. Для них есть другое слово — const. У этой коробки есть секрет, давай посмотрим!',
+      'Some things never change. For example, the game’s name. There’s another word for them: const. This box has a secret, let’s see!'),
     steps: [
       L3("const ham quti ochadi, lekin qulf bilan. Qiymat bir marta solinadi.", 'const тоже открывает коробку, но с замком. Значение кладут один раз.', 'const also opens a box, but with a lock. The value goes in once.'),
       L3("console.log qulfli qutidan ham bemalol o'qiydi: Kodi Run.", 'Читать из коробки с замком console.log может спокойно: Kodi Run.', 'console.log can read from a locked box just fine: Kodi Run.'),
       L3("Endi yangi nom yozishga urinamiz. Konsol qizil: Assignment to constant variable, ya'ni o'zgarmas qutiga yozib bo'lmaydi degani.", 'А теперь пробуем записать новое название. Консоль красная: Assignment to constant variable — в коробку с замком писать нельзя.', 'Now we try to write a new name. The console is red: Assignment to constant variable, you can’t write into a locked box.'),
-      L3("Qoida oddiy. O'zgaradigan narsalar, masalan ochko, hayot, daraja, let bilan. O'zgarmaydiganlar, masalan o'yin nomi yoki tug'ilgan yil, const bilan.", 'Правило простое. То, что меняется — очки, жизни, уровень, — через let. То, что не меняется — название игры или год рождения, — через const.', 'The rule is simple. Things that change, like score, lives or level, use let. Things that don’t, like the game’s name or a birth year, use const.')
+      L3("Qoida oddiy. O'zgaradigan narsalar, masalan ochko, hayot va daraja qutilari let bilan ochiladi. O'zgarmaydiganlari, masalan o'yin nomi yoki tug'ilgan yil, const bilan ochiladi.", 'Правило простое. То, что меняется — очки, жизни, уровень, — через let. То, что не меняется — название игры или год рождения, — через const.', 'The rule is simple. Things that change, like score, lives or level, use let. Things that don’t, like the game’s name or a birth year, use const.')
     ],
     help: [
       L3("Xotiradagi qutiga qarang: const qutisida qulf bor.", 'Смотри на коробку в памяти: у const есть замок.', 'Look at the box in memory: the const box has a lock.'),
@@ -7060,20 +7101,23 @@ const C = {
       'Pick a word for each thing in the game: if it changes, let; if it never changes, const.'),
     ask: L3("Qaysi so'z mos?", 'Какое слово подходит?', 'Which word fits?'),
     rounds: [
-      { q: L3("O'yindagi ochkolar", 'Очки в игре', 'The game score'), a: 'let', why: L3("Ochko o'yin davomida o'sadi, demak let.", 'Очки растут по ходу игры — значит let.', 'The score grows during the game, so let.') },
-      { q: L3("O'yinning nomi", 'Название игры', 'The game’s name'), a: 'const', why: L3("O'yin nomi o'zgarmaydi, demak const.", 'Название игры не меняется — значит const.', 'The game’s name doesn’t change, so const.') },
-      { q: L3("Qahramonning hayotlari", 'Жизни героя', 'The hero’s lives'), a: 'let', why: L3("Hayotlar kamayadi, demak let.", 'Жизни уменьшаются — значит let.', 'Lives go down, so let.') },
-      { q: L3("Sizning tug'ilgan yilingiz", 'Твой год рождения', 'Your birth year'), a: 'const', why: L3("Tug'ilgan yil hech qachon o'zgarmaydi.", 'Год рождения никогда не меняется.', 'A birth year never changes.') },
-      { q: L3("Hozirgi daraja", 'Текущий уровень', 'The current level'), a: 'let', why: L3("Daraja oshib boradi, demak let.", 'Уровень растёт — значит let.', 'The level goes up, so let.') }
+      // Три раунда с близнецами (решение 02.12.2026): промах — похожий раунд того же слова (useTwins). Близнец let один на оба
+      // раунда let — вставляется один раз.
+      { q: L3("O'yindagi ochkolar", 'Очки в игре', 'The game score'), a: 'let', why: L3("Ochko o'yin davomida o'sadi, demak let.", 'Очки растут по ходу игры — значит let.', 'The score grows during the game, so let.'),
+        twin: { q: L3("Jangdagi taymer", 'Таймер боя', 'The battle timer'), a: 'let', why: L3("Taymer har soniyada kamayadi, demak let.", 'Таймер уменьшается каждую секунду — значит let.', 'The timer goes down every second, so let.') } },
+      { q: L3("Sizning tug'ilgan yilingiz", 'Твой год рождения', 'Your birth year'), a: 'const', why: L3("Tug'ilgan yil hech qachon o'zgarmaydi.", 'Год рождения никогда не меняется.', 'A birth year never changes.'),
+        twin: { q: L3("O'yinni yaratgan odamning ismi", 'Имя создателя игры', 'The game creator’s name'), a: 'const', why: L3("Yaratuvchining ismi o'zgarmaydi, demak const.", 'Имя создателя не меняется — значит const.', 'The creator’s name doesn’t change, so const.') } },
+      { q: L3("Hozirgi daraja", 'Текущий уровень', 'The current level'), a: 'let', why: L3("Daraja oshib boradi, demak let.", 'Уровень растёт — значит let.', 'The level goes up, so let.'),
+        twin: { q: L3("Jangdagi taymer", 'Таймер боя', 'The battle timer'), a: 'let', why: L3("Taymer har soniyada kamayadi, demak let.", 'Таймер уменьшается каждую секунду — значит let.', 'The timer goes down every second, so let.') } }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3('Xuddi shunday!', 'Точно!', 'Exactly!'), L3('Topdingiz!', 'Угадал!', 'You got it!'), L3("Zo'r!", 'Супер!', 'Great!')],
     hint1: L3("O'ylang: o'yin davomida bu narsa o'zgaradimi?", 'Подумай: эта вещь меняется по ходу игры?', 'Think: does this thing change during the game?'),
-    hint2: L3("O'zgarsa — let. Hech qachon o'zgarmasa — const.", 'Меняется — let. Никогда не меняется — const.', 'If it changes, let. If it never changes, const.'),
-    ok: L3("Ajoyib! Siz let va const ni to'g'ri tanlaysiz.", 'Отлично! Ты правильно выбираешь между let и const.', 'Excellent! You pick let and const correctly.')
+    hint2: L3("O'zgarsa, let kerak. Hech qachon o'zgarmasa, const kerak.", 'Меняется — let. Никогда не меняется — const.', 'If it changes, let. If it never changes, const.'),
+    ok: L3("Ajoyib! Siz let bilan const so'zlarini to'g'ri tanlaysiz.", 'Отлично! Ты правильно выбираешь между let и const.', 'Excellent! You pick let and const correctly.')
   },
   s11: {
     eyebrow: L3('Tuzating', 'Исправь', 'Fix it'),
-    say: L3("Kodi tangalar uchun const yozib qo'ydi va konsol qizil bo'ldi. Birinchi qatordagi so'zni almashtiring va ishga tushiring.",
+    say: L3("Men tangalar uchun const yozib qo'yibman, konsol qizarib ketdi! Birinchi qatordagi so'zni almashtiring va ishga tushiring.",
       'Коди написал для монет const, и консоль стала красной. Поменяй слово в первой строке и запусти.',
       'Kodi used const for the coins, and the console turned red. Change the word on the first line and run.'),
     ask: L3("Birinchi qatordagi so'zni almashtiring", 'Поменяй слово в первой строке', 'Change the word on the first line'),
@@ -7096,17 +7140,17 @@ const C = {
       'И с переменными консоль может стать красной. Посмотрим три частые ошибки.',
       'The console can turn red with variables too. Let’s look at three common mistakes.'),
     steps: [
-      L3("Quti nomi score, lekin chaqirishda Score bosh harf bilan. JavaScript uchun bular ikki xil nom, shuning uchun Score is not defined.", 'Коробка называется score, а зовут её Score — с большой буквы. Для JavaScript это два разных имени, поэтому Score is not defined.', 'The box is called score, but it’s called as Score, with a capital letter. To JavaScript those are two different names, so Score is not defined.'),
-      L3("Bu yerda qutidan oldin foydalanildi. Kod tepadan pastga ishlaydi: birinchi qatorda lives qutisi hali ochilmagan. Xabar: Cannot access before initialization, ya'ni hali tayyor emas degani.", 'Здесь коробкой воспользовались раньше, чем её открыли. Код идёт сверху вниз: в первой строке коробки lives ещё нет. Сообщение: Cannot access before initialization — ещё не готова.', 'Here the box is used before it’s opened. Code runs top to bottom: on the first line the lives box isn’t open yet. The message: Cannot access before initialization, it isn’t ready yet.'),
-      L3("Bu yerda let ikki marta bitta nom bilan. Bitta nomda ikkita quti bo'lmaydi: already been declared. Bunday xatoda kod umuman ishlamaydi.", 'Здесь let дважды с одним именем. Двух коробок с одним именем не бывает: already been declared. С такой ошибкой код не запускается совсем.', 'Here let is used twice with one name. There can’t be two boxes with one name: already been declared. With this mistake the code doesn’t run at all.')
+      L3("Quti nomi score, lekin keyingi qatorda Score bosh harf bilan yozilgan. JavaScript uchun bular ikki xil nom, shuning uchun konsolda Score is not defined chiqdi.", 'Коробка называется score, а зовут её Score — с большой буквы. Для JavaScript это два разных имени, поэтому Score is not defined.', 'The box is called score, but it’s called as Score, with a capital letter. To JavaScript those are two different names, so Score is not defined.'),
+      L3("Bu yerda qutini ochmasdan turib ishlatib yubordik. Kod tepadan pastga ishlaydi: birinchi qatorda lives qutisi hali ochilmagan. Xabar: Cannot access before initialization, ya'ni hali tayyor emas degani.", 'Здесь коробкой воспользовались раньше, чем её открыли. Код идёт сверху вниз: в первой строке коробки lives ещё нет. Сообщение: Cannot access before initialization — ещё не готова.', 'Here the box is used before it’s opened. Code runs top to bottom: on the first line the lives box isn’t open yet. The message: Cannot access before initialization, it isn’t ready yet.'),
+      L3("Bu yerda const qutisi bo'sh ochilgan. Qulfli qutiga keyin hech narsa solib bo'lmaydi, shuning uchun qiymat shu qatorning o'zida solinadi. Xabar: Missing initializer, ya'ni qiymat berilmagan degani.", 'Здесь коробку const открыли пустой. В коробку с замком потом ничего не положишь, поэтому значение кладут в этой же строке. Сообщение: Missing initializer — значение не дали.', 'Here the const box is opened empty. You can’t put anything into a locked box later, so the value goes in on the same line. The message: Missing initializer.')
     ],
     help: [
       L3("Har bir misolda kodga va qizil xabarga qarang.", 'В каждом примере смотри на код и красное сообщение.', 'In each example, look at the code and the red message.'),
-      L3("Nom aynan bir xil bo'lsin, quti oldin ochilsin, let esa bir marta yozilsin.", 'Имя должно совпадать точь-в-точь, коробку открывают раньше, а let пишут один раз.', 'The name must match exactly, the box is opened first, and let is written once.'),
+      L3("Nom aynan bir xil bo'lsin, quti oldin ochilsin, const qutisiga esa qiymat darrov solinsin.", 'Имя совпадает точь-в-точь, коробку открывают раньше, а в const значение кладут сразу.', 'The name must match exactly, the box opens first, and a const gets its value right away.'),
       L3("Xuddi telefondagi kontakt kabi: bitta harf xato bo'lsa, qo'ng'iroq boshqa odamga ketadi yoki hech kimga.", 'Как контакт в телефоне: ошибёшься в одной букве — звонок уйдёт не туда или никуда.', 'Like a contact on your phone: one wrong letter and the call goes to someone else, or nowhere.')
     ],
     ask: L3("Qizil xabarlarni kuzating", 'Смотри на красные сообщения', 'Watch the red messages'),
-    askDone: L3("Nom aynan bir xil, oldin let, let bir marta", 'Имя точь-в-точь, сначала let, let один раз', 'Exact name, let first, let once')
+    askDone: L3("Nom aynan bir xil · quti oldin · const darrov qiymat bilan", 'Имя точь-в-точь · коробка раньше · const сразу со значением', 'Exact name · box first · const with a value at once')
   },
   s13: {
     eyebrow: L3('Buzilgan qator', 'Сломанная строка', 'The broken line'),
@@ -7115,31 +7159,46 @@ const C = {
       'Look at the red message and the number on the right, then tap the broken line.'),
     ask: L3("Buzilgan qatorni bosing", 'Нажми сломанную строку', 'Tap the broken line'),
     rounds: [
-      { lines: ['let coins = 5;', 'coins = coins + 1;', 'console.log(coin);'], bad: 2, why: L3("Uchinchi qatorda nom xato: coin, oxirida s harfi yo'q.", 'В третьей строке ошибка в имени: coin, в конце нет буквы s.', 'On the third line the name is wrong: coin, the s at the end is missing.') },
-      { lines: ['const lives = 3;', 'console.log(lives);', 'lives = 2;'], bad: 2, why: L3("Uchinchi qatorda qulfli qutiga yangi qiymat yozilyapti.", 'В третьей строке в коробку с замком пишут новое значение.', 'On the third line a new value is written into a locked box.') }
+      // Буква другого регистра в имени (решение 02.12.2026): на слух имена одинаковы — причина называет саму букву.
+      { lines: ['const gameName = "Kodi Run";', 'console.log(gamename);'], bad: 1, why: L3("Ikkinchi qatorda N harfi kichik yozilgan, quti nomida esa u katta. JavaScript uchun bu ikki xil nom.", 'Во второй строке буква N маленькая, а в имени коробки — большая. Для JavaScript это два разных имени.', 'On line two the N is lowercase, but in the box name it’s a capital. To JavaScript those are two different names.') },
+      // Коробка до своей строки let (методический разбор 02.12.2026: ошибку из показа s12 ученик находит сам).
+      { lines: ['let coins = 5;', 'console.log(lives);', 'let lives = 3;'], bad: 1, why: L3("Ikkinchi qatorda lives qutisi hali ochilmagan: u faqat uchinchi qatorda ochiladi. Oldin qutini oching, keyin ishlating.", 'Во второй строке коробки lives ещё нет: её открывают только в третьей строке. Сначала открой коробку, потом пользуйся.', 'On the second line the lives box isn’t open yet: it only opens on the third line. Open the box first, then use it.') },
+      { lines: ['const lives = 3;', 'lives = 2;', 'console.log(lives);'], bad: 1, why: L3("Ikkinchi qatorda qulfli qutiga yangi qiymat yozilyapti. Uchinchi qator esa ishlamadi.", 'Во второй строке в коробку с замком пишут новое значение. А третья строка уже не выполнилась.', 'On the second line a new value is written into a locked box. And the third line never ran.') }
     ],
     wrong: L3("Bu qator xatosiz ishladi. Qizil xabar yonidagi raqamga qarang.", 'Эта строка сработала без ошибки. Посмотри на номер у красного сообщения.', 'This line ran without a mistake. Look at the number next to the red message.'),
-    right: L3("Topildi!", 'Есть!', 'Found it!'),
+    below: L3("Bu qator umuman ishlamadi: xatodan keyin JavaScript to'xtaydi. Qizil xabar yonidagi raqamga qarang.", 'Эта строка даже не запустилась: после ошибки JavaScript останавливается. Посмотри на номер у красного сообщения.', 'This line didn’t even run: after a mistake JavaScript stops. Look at the number next to the red message.'),
+    right: [L3('Topildi!', 'Есть!', 'Found it!'), L3('Ana, shu yerda!', 'Вот она!', 'There it is!')],
     hint1: L3("Qizil xabarning o'ng tomonida raqam bor. U qator raqami.", 'Справа у красного сообщения есть число. Это номер строки.', 'There’s a number on the right of the red message. It’s the line number.'),
     hint2: L3("Raqamni toping va koddagi o'sha qatorni bosing.", 'Найди число и нажми эту строку в коде.', 'Find the number and tap that line in the code.'),
     ok: L3("Ajoyib! Endi o'zgaruvchi xatolarini ham topa olasiz.", 'Здорово! Теперь ты находишь и ошибки переменных.', 'Awesome! Now you can find variable mistakes too.')
   },
   s14: {
-    eyebrow: L3("Qo'shtirnoq yoki nom?", 'Кавычки или имя?', 'Quotes or a name?'),
-    say: L3("Muhim farq. Qutida o'n bor. Ikki qatorda konsolga nima chiqadi? Taxmin qiling.",
-      'Важная разница. В коробке десять. Что выведут в консоль две строки? Угадай.',
-      'An important difference. The box holds ten. What will these two lines show in the console? Guess.'),
-    ask: L3("Konsolda nima chiqadi?", 'Что появится в консоли?', 'What will the console show?'),
-    rounds: [
-      { code: ['let score = 10;', 'console.log("score");'], opts: ['score', '10', 'err'], a: 0,
-        why: L3("Qo'shtirnoq ichida bu oddiy matn. Konsolga score so'zining o'zi chiqadi.", 'В кавычках это просто текст. В консоль выходит само слово score.', 'In quotes it’s just text. The console shows the word score itself.') },
-      { code: ['let score = 10;', 'console.log(score);'], opts: ['score', '10', 'err'], a: 1,
-        why: L3("Qo'shtirnoqsiz bu qutining nomi. Konsolga qutidagi o'n chiqadi.", 'Без кавычек это имя коробки. В консоль выходит десять из коробки.', 'Without quotes it’s the box’s name. The console shows the ten from the box.') }
+    // Методический разбор 02.12.2026: вместо «кавычки или имя» (разгадано в теме 3) — целая строка const, по образцу s15.
+    eyebrow: L3("Qulfli nom", 'Под замком', 'Under lock'),
+    say: L3("Endi butun qatorni o'zingiz yozing! O'yiningizga nom o'ylab toping va uni qulfli qutiga soling. Qutining nomi gameName bo'lsin. Pastdagi qator nomni konsolga chiqaradi.",
+      'Теперь напиши всю строку сам! Придумай название своей игры и положи его в коробку с замком. Пусть коробка называется gameName. Строка ниже выведет название в консоль.',
+      'Now write the whole line yourself! Think of a name for your game and put it into a locked box. Call the box gameName. The line below will show the name in the console.'),
+    ask: L3("gameName qutisini const bilan oching va o'yin nomini soling", 'Открой коробку gameName через const и положи название игры', 'Open the gameName box with const and put the game’s name in it'),
+    msgs: {
+      empty: L3("Qator bo'sh. Qulfli quti qaysi so'z bilan ochiladi? Shundan boshlang.", 'Строка пустая. Каким словом открывают коробку с замком? С него и начни.', 'The line is empty. Which word opens a locked box? Start with it.'),
+      letKw: L3("Kod ishladi, lekin quti qulfsiz qoldi: let qutisiga istalgan payt yangi qiymat solsa bo'ladi. O'yin nomi o'zgarmaydi, demak const kerak.", 'Код сработал, но коробка осталась без замка: в коробку let можно положить новое значение в любой момент. Название игры не меняется — значит, нужен const.', 'The code ran, but the box has no lock: a let box can take a new value at any moment. The game’s name never changes, so you need const.'),
+      noKw: L3("Kod ishladi, lekin qutini hech qaysi so'z bilan ochmadingiz. Qator const so'zi bilan boshlansin.", 'Код сработал, но коробку ты не открыл никаким словом. Пусть строка начинается со слова const.', 'The code ran, but you didn’t open the box with any word. Start the line with the word const.'),
+      old: L3("var eski usul, u qutini qulflamaydi. const yozing.", 'var — старый способ, он не запирает коробку. Напиши const.', 'var is the old way, and it doesn’t lock the box. Write const.'),
+      name: L3("Konsol qizil: pastdagi qator gameName qutisini qidiradi, lekin bunday quti yo'q. Nom aynan gameName bo'lsin, o'rtasida katta N harfi bilan.", 'Консоль красная: строка ниже ищет коробку gameName, а такой нет. Имя должно быть точно gameName, с большой N в середине.', 'The console is red: the line below looks for the gameName box, but there isn’t one. The name must be exactly gameName, with a capital N in the middle.'),
+      noQuotes: L3("Konsol qizil: o'yin nomi qo'shtirnoqsiz yozilgan, JavaScript esa uni quti nomi deb qidirdi. Matnni qo'shtirnoq ichiga oling.", 'Консоль красная: название игры написано без кавычек, и JavaScript искал коробку с таким именем. Возьми текст в кавычки.', 'The console is red: the game’s name has no quotes, so JavaScript looked for a box with that name. Put the text in quotes.'),
+      notText: L3("Qutida son turibdi. O'yin nomi matn bo'ladi: uni qo'shtirnoq ichida yozing.", 'В коробке число. Название игры — это текст: напиши его в кавычках.', 'The box holds a number. A game’s name is text: write it in quotes.'),
+      blank: L3("Qo'shtirnoq ichi bo'sh. O'yiningizga nom bering.", 'В кавычках пусто. Дай своей игре название.', 'The quotes are empty. Give your game a name.'),
+      init: L3("Konsol qizil: const qutisi bo'sh ochilmaydi. Tenglik belgisidan keyin qiymatni shu qatorning o'zida soling.", 'Консоль красная: коробку const не открывают пустой. Положи значение после знака равно в этой же строке.', 'The console is red: a const box can’t be opened empty. Put the value after the equals sign on this same line.'),
+      space: L3("Nomda bo'sh joy bo'lmaydi. Qutining nomini bitta so'z qilib yozing: gameName.", 'В имени не бывает пробелов. Напиши имя коробки одним словом: gameName.', 'A name can’t have spaces. Write the box’s name as one word: gameName.'),
+      syntax: L3("JavaScript bu qatorni tushunmadi. Shakl: const, nom, tenglik belgisi, qo'shtirnoq ichida matn, nuqtali vergul.", 'JavaScript не понял строку. Форма: const, имя, знак равно, текст в кавычках, точка с запятой.', 'JavaScript didn’t understand the line. The shape: const, name, equals sign, text in quotes, semicolon.')
+    },
+    hints: [
+      L3("O'yin nomi o'zgarmaydi, shuning uchun qator const bilan boshlanadi.", 'Название игры не меняется, поэтому строка начинается с const.', 'The game’s name never changes, so the line starts with const.'),
+      L3("Keyin nom gameName, tenglik belgisi va qo'shtirnoq ichida o'yiningiz nomi.", 'Потом имя gameName, знак равно и название твоей игры в кавычках.', 'Then the name gameName, the equals sign and your game’s name in quotes.'),
+      L3("Namunani ko'chirib yozing, o'yin nomini o'zingiznikiga almashtirsangiz ham bo'ladi.", 'Перепиши образец, название игры можно поменять на своё.', 'Copy the example; you can swap in your own game’s name.')
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
-    hint1: L3("Qo'shtirnoqqa qarang: ular bormi yoki yo'qmi?", 'Посмотри на кавычки: они есть или нет?', 'Look at the quotes: are they there or not?'),
-    hint2: L3("Qo'shtirnoqda — matnning o'zi. Qo'shtirnoqsiz — qutidagi qiymat.", 'В кавычках — сам текст. Без кавычек — значение из коробки.', 'In quotes: the text itself. Without quotes: the value from the box.'),
-    ok: L3("Barakalla! Matn va qutining nomini endi adashtirmaysiz.", 'Молодец! Теперь текст и имя коробки не перепутать.', 'Well done! You won’t mix up text and a box’s name anymore.')
+    sample: 'const gameName = "Kodi Run";',
+    ok: L3("Zo'r! O'yin nomi qulfli qutida. Endi uni hech kim tasodifan almashtira olmaydi.", 'Супер! Название игры в коробке с замком. Теперь никто не заменит его случайно.', 'Awesome! The game’s name is in a locked box. Now nobody can replace it by accident.')
   },
   s15: {
     eyebrow: L3("Butun qator", 'Целая строка', 'A whole line'),
@@ -7148,54 +7207,57 @@ const C = {
       'Now write the whole line yourself: open a box named coins and put fifty in it. The line below will show it in the console.'),
     ask: L3("coins qutisini oching va unga 50 soling", 'Открой коробку coins и положи в неё 50', 'Open the coins box and put 50 in it'),
     msgs: {
-      empty: L3("Qator bo'sh. let dan boshlang.", 'Строка пустая. Начни с let.', 'The line is empty. Start with let.'),
+      empty: L3("Qator bo'sh. let so'zidan boshlang.", 'Строка пустая. Начни с let.', 'The line is empty. Start with let.'),
       noKw: L3("Kod ishladi, lekin qutini let bilan oching: qator let so'zi bilan boshlansin.", 'Код сработал, но открой коробку через let: пусть строка начинается со слова let.', 'The code ran, but open the box with let: start the line with the word let.'),
       name: L3("Konsol qizil: pastdagi qator coins qutisini qidiradi, lekin bunday quti yo'q. Nom aynan coins bo'lsin.", 'Консоль красная: строка ниже ищет коробку coins, а такой нет. Имя должно быть точно coins.', 'The console is red: the line below looks for the coins box, but there isn’t one. The name must be exactly coins.'),
-      value: L3("Quti bor, lekin ichida ellik emas. Teng belgisidan keyin ellik yozing.", 'Коробка есть, но в ней не пятьдесят. После знака равно напиши пятьдесят.', 'The box is there, but it doesn’t hold fifty. Write fifty after the equals sign.'),
+      value: L3("Quti bor, lekin ichida ellik emas. Tenglik belgisidan keyin ellik yozing.", 'Коробка есть, но в ней не пятьдесят. После знака равно напиши пятьдесят.', 'The box is there, but it doesn’t hold fifty. Write fifty after the equals sign.'),
       quoted: L3("Qutida qo'shtirnoqli matn. Son qo'shtirnoqsiz yoziladi.", 'В коробке текст в кавычках. Число пишут без кавычек.', 'The box holds text in quotes. A number is written without quotes.'),
       space: L3("Nomda bo'sh joy bo'lmaydi. Nomni bitta so'z qilib yozing.", 'В имени не бывает пробелов. Напиши имя одним словом.', 'A name can’t have spaces. Write the name as one word.'),
-      syntax: L3("JavaScript bu qatorni tushunmadi. Shakl: let, nom, teng belgisi, qiymat, nuqtali vergul.", 'JavaScript не понял строку. Форма: let, имя, знак равно, значение, точка с запятой.', 'JavaScript didn’t understand the line. The shape: let, name, equals sign, value, semicolon.')
+      syntax: L3("JavaScript bu qatorni tushunmadi. Shakl: let, nom, tenglik belgisi, qiymat, nuqtali vergul.", 'JavaScript не понял строку. Форма: let, имя, знак равно, значение, точка с запятой.', 'JavaScript didn’t understand the line. The shape: let, name, equals sign, value, semicolon.')
     },
     hints: [
       L3("Qator let bilan boshlanadi.", 'Строка начинается с let.', 'The line starts with let.'),
-      L3("Keyin nom coins, teng belgisi, ellik va nuqtali vergul.", 'Потом имя coins, знак равно, пятьдесят и точка с запятой.', 'Then the name coins, the equals sign, fifty and a semicolon.'),
+      L3("Keyin nom coins, tenglik belgisi, ellik va nuqtali vergul.", 'Потом имя coins, знак равно, пятьдесят и точка с запятой.', 'Then the name coins, the equals sign, fifty and a semicolon.'),
       L3("Namunani ko'chirib yozing va ishga tushiring.", 'Перепиши образец и запусти.', 'Copy the example and run it.')
     ],
     ok: L3("Ajoyib! Butun qatorni o'zingiz yozdingiz: xotirada coins qutisi, ichida ellik.", 'Отлично! Вся строка написана тобой: в памяти коробка coins, в ней пятьдесят.', 'Excellent! You wrote the whole line: the coins box is in memory with fifty inside.')
   },
   s16: {
     eyebrow: L3('Qahramon kartasi', 'Карточка героя', 'Hero card'),
-    say: L3("Endi o'z qahramoningizning kartasi. Uchta bo'sh joyni to'ldiring: qahramon ismi, boshlang'ich ochko va bonus. Ochko va bonus raqam, qo'shtirnoqsiz. JavaScript yangi ochkoni o'zi hisoblaydi!",
-      'Теперь карточка твоего героя. Заполни три пропуска: имя героя, начальные очки и бонус. Очки и бонус — числа, без кавычек. JavaScript сам посчитает новые очки!',
-      'Now your own hero’s card. Fill in three gaps: the hero’s name, the starting score and a bonus. The score and bonus are numbers, without quotes. JavaScript will work out the new score by itself!'),
-    ask: L3("Uchta bo'sh joyni to'ldiring va ishga tushiring", 'Заполни три пропуска и запусти', 'Fill in the three gaps and run'),
+    say: L3("Endi o'z qahramoningizning kartasini yasaymiz. To'rtta bo'sh joyni to'ldiring: qahramon qutisi uchun so'z, uning ismi, boshlang'ich ochko va bonus. Qahramon ismi o'zgarmaydi, demak qutisi qulfli bo'lsin. JavaScript yangi ochkoni o'zi hisoblaydi!",
+      'Теперь карточка твоего героя. Заполни четыре пропуска: слово для коробки героя, его имя, начальные очки и бонус. Имя героя не меняется — значит, коробка с замком. JavaScript сам посчитает новые очки!',
+      'Now your own hero’s card. Fill in four gaps: the word for the hero’s box, the name, the starting score and a bonus. The hero’s name never changes, so its box should be locked. JavaScript will work out the new score by itself!'),
+    ask: L3("To'rtta bo'sh joyni to'ldiring va ishga tushiring", 'Заполни четыре пропуска и запусти', 'Fill in the four gaps and run'),
     ph: [L3('ism', 'имя', 'name'), L3('son', 'число', 'number'), L3('son', 'число', 'number')],
+    ph0: L3("so'z", 'слово', 'word'),
     msgs: {
       empty: L3("Hamma bo'sh joylarni to'ldiring.", 'Заполни все пропуски.', 'Fill in all the gaps.'),
       quote: L3("Qo'shtirnoqlar allaqachon bor. Birinchi joyga faqat ism yozing.", 'Кавычки уже есть. В первый пропуск пиши только имя.', 'The quotes are already there. Just type a name in the first gap.'),
-      num: L3("Ikkinchi va uchinchi joyga faqat raqam yozing, qo'shtirnoqsiz.", 'Во второй и третий пропуск пиши только цифры, без кавычек.', 'Type only digits in the second and third gaps, without quotes.')
+      num: L3("Ochko va bonusga faqat son yozing, qo'shtirnoqsiz.", 'В очки и бонус пиши только цифры, без кавычек.', 'Type only digits for the score and the bonus, without quotes.'),
+      kwLet: L3("Qahramon ismi o'zgarmaydi. Qulfli quti qaysi so'z bilan ochiladi?", 'Имя героя не меняется. Каким словом открывают коробку с замком?', 'The hero’s name never changes. Which word opens a locked box?'),
+      kw: L3("Birinchi joyga quti ochadigan so'zni yozing: qulfli quti uchun.", 'В первый пропуск — слово, которое открывает коробку с замком.', 'In the first gap, type the word that opens a locked box.')
     },
     hints: [
-      L3("Birinchi joyga ism, qolgan ikkitasiga raqam yozing.", 'В первый пропуск — имя, в два других — цифры.', 'A name in the first gap, digits in the other two.'),
+      L3("Oldin qulfli quti so'zi, keyin ism, keyin ikkita son.", 'Сначала слово коробки с замком, потом имя, потом два числа.', 'First the locked-box word, then the name, then two numbers.'),
       L3("Raqamni qo'shtirnoqsiz yozamiz, shunda JavaScript uni hisoblaydi.", 'Число пишем без кавычек — тогда JavaScript его считает.', 'We write numbers without quotes, so JavaScript can calculate them.'),
-      L3("Masalan: Robo, keyin yuz, keyin ellik.", 'Например: Robo, потом сто, потом пятьдесят.', 'For example: Robo, then a hundred, then fifty.')
+      L3("Masalan: const, Robo, 100 va 50.", 'Например: const, Robo, 100 и 50.', 'For example: const, Robo, 100 and 50.')
     ],
-    ok: L3("Zo'r! Qahramoningiz tayyor. Xotirada ikkita quti: ism qulf bilan, ochko esa o'sdi!", 'Супер! Твой герой готов. В памяти две коробки: имя под замком, а очки выросли!', 'Awesome! Your hero is ready. Memory has two boxes: the name under a lock, and the score went up!')
+    ok: L3("Qoyil! Qahramoningiz tayyor. Xotirada ikkita quti: ism qulf bilan, ochko esa o'sdi!", 'Супер! Твой герой готов. В памяти две коробки: имя под замком, а очки выросли!', 'Awesome! Your hero is ready. Memory has two boxes: the name under a lock, and the score went up!')
   },
   s17: {
     eyebrow: L3('Tekshiruv', 'Проверка', 'Check'),
-    say: L3("Kichik tekshiruv. Har bir gap to'g'rimi yoki noto'g'rimi? Bosing.",
-      'Маленькая проверка. Каждое утверждение верно или нет? Нажимай.',
-      'A little check. Is each statement true or false? Tap.'),
+    say: L3("Endi o'zingizni sinab ko'ring! Men bitta gap aytaman, siz esa topasiz: bu gap to'g'rimi yoki yo'qmi?",
+      'А теперь проверь себя! Я говорю утверждение, а ты решаешь: верно оно или нет?',
+      'Now test yourself! I say a statement, and you decide: is it true or not?'),
     ask: L3("To'g'rimi yoki noto'g'rimi?", 'Верно или нет?', 'True or false?'),
     rounds: [
       { q: L3("let bilan ochilgan qutining qiymatini o'zgartirsa bo'ladi.", 'Значение в коробке, открытой через let, можно поменять.', 'You can change the value in a box opened with let.'), a: true, why: L3("Ha, let qutisi o'zgaradi.", 'Да, коробка let меняется.', 'Yes, a let box can change.') },
       { q: L3("const qutisiga keyin yangi qiymat yozsa bo'ladi.", 'В коробку const потом можно записать новое значение.', 'You can later write a new value into a const box.'), a: false, why: L3("Yo'q, const qulfli: konsol qizil bo'ladi.", 'Нет, const под замком: консоль станет красной.', 'No, const is locked: the console turns red.') },
       { q: L3('console.log("score") score qutisidagi qiymatni chiqaradi.', 'console.log("score") выводит значение из коробки score.', 'console.log("score") shows the value from the score box.'), a: false, why: L3("Yo'q, qo'shtirnoqda bu matn: score so'zi chiqadi.", 'Нет, в кавычках это текст: выйдет слово score.', 'No, in quotes it’s text: the word score comes out.') },
-      { q: L3("Qiymatni o'zgartirganda let ni yana yozish kerak.", 'Чтобы поменять значение, let нужно написать ещё раз.', 'To change the value you must write let again.'), a: false, why: L3("Yo'q, let faqat yangi quti uchun.", 'Нет, let — только для новой коробки.', 'No, let is only for a new box.') },
+      { q: L3("Qiymatni o'zgartirganda let so'zini yana yozish kerak.", 'Чтобы поменять значение, let нужно написать ещё раз.', 'To change the value you must write let again.'), a: false, why: L3("Yo'q, let faqat yangi quti ochish uchun kerak.", 'Нет, let — только для новой коробки.', 'No, let is only for a new box.') },
       { q: L3("score va Score ikki xil nom.", 'score и Score — два разных имени.', 'score and Score are two different names.'), a: true, why: L3("Ha, JavaScript katta va kichik harfni farqlaydi.", 'Да, JavaScript различает большие и маленькие буквы.', 'Yes, JavaScript tells capital and small letters apart.') }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
+    right: [L3("To'ppa-to'g'ri!", 'В точку!', 'Spot on!'), L3('Xuddi shunday!', 'Точно!', 'Exactly!'), L3('Ha, topdingiz!', 'Да, угадал!', 'Yes, you got it!'), L3("Zo'r!", 'Супер!', 'Great!')],
     hint1: L3("Darsda ko'rganlaringiz esingizdami?", 'Вспомни, что было на уроке.', 'Remember what you saw in the lesson.'),
     hint2: L3("let o'zgaradi, const qulfli, qo'shtirnoqda matn, harflar muhim.", 'let меняется, const под замком, в кавычках текст, буквы важны.', 'let changes, const is locked, quotes mean text, letters matter.'),
     ok: L3("Ajoyib! Siz o'zgaruvchilar qoidalarini bilasiz.", 'Отлично! Ты знаешь правила переменных.', 'Excellent! You know the rules of variables.')
@@ -7206,16 +7268,16 @@ const C = {
       { k: 'riddle', text: L3("Esingizdami, men console.log ichida qo'shtirnoqdagi coins uchni chiqaradi degandim? Xato qilibman! Qo'shtirnoqda bu oddiy matn, konsolga coins so'zi chiqadi. Qutidagi qiymat uchun nom qo'shtirnoqsiz yoziladi.",
         'Помнишь, я говорил, что console.log с coins в кавычках покажет три? Я ошибся! В кавычках это просто текст — в консоль выйдет слово coins. Чтобы достать значение из коробки, имя пишут без кавычек.',
         'Remember when I said console.log with coins in quotes would show three? I was wrong! In quotes it’s just text, so the word coins comes out. To get the value from a box, write its name without quotes.') },
-      { k: 'box', text: L3("O'zgaruvchi xotiradagi quti: let uni ochadi, nom yorliq bo'ladi, teng belgisi qiymatni soladi.", 'Переменная — коробка в памяти: let её открывает, имя становится ярлыком, знак равно кладёт значение.', 'A variable is a box in memory: let opens it, the name becomes its label, the equals sign puts the value in.') },
-      { k: 'change', text: L3("Qiymatni o'zgartirish uchun let yozilmaydi: nom, teng belgisi va yangi qiymat.", 'Чтобы поменять значение, let не пишут: имя, знак равно и новое значение.', 'To change a value you don’t write let: the name, the equals sign and the new value.') },
+      { k: 'box', text: L3("O'zgaruvchi xotiradagi quti: let uni ochadi, nom yorliq bo'ladi, tenglik belgisi qiymatni soladi.", 'Переменная — коробка в памяти: let её открывает, имя становится ярлыком, знак равно кладёт значение.', 'A variable is a box in memory: let opens it, the name becomes its label, the equals sign puts the value in.') },
+      { k: 'change', text: L3("Qiymatni o'zgartirish uchun let yozilmaydi: nom, tenglik belgisi va yangi qiymat yetadi.", 'Чтобы поменять значение, let не пишут: имя, знак равно и новое значение.', 'To change a value you don’t write let: the name, the equals sign and the new value.') },
       { k: 'const', text: L3("O'zgarmaydigan narsalar uchun const: qutisi qulfli.", 'Для того, что не меняется, — const: коробка под замком.', 'For things that never change, const: the box is locked.') },
-      { k: null, text: L3("Barakalla! Endi JavaScript siz uchun ma'lumotni eslab qoladi. Keyingi darsda ma'lumot turlari: qutiga matn, son yoki ha va yo'q qanday solinadi!",
+      { k: null, text: L3("Barakalla! Endi JavaScript siz uchun ma'lumotni eslab qoladi. Keyingi darsda ma'lumot turlari bilan tanishamiz: qutiga matn, son yoki ha va yo'q qanday solinadi!",
         'Ура! Теперь JavaScript запоминает данные для тебя. На следующем уроке — типы данных: как в коробку кладут текст, число или «да» и «нет»!',
         'Hooray! Now JavaScript remembers data for you. Next lesson: data types, how text, numbers, or yes and no go into a box!') }
     ],
     ask: L3("O'zgaruvchilar — xotiradagi qutilar", 'Переменные — коробки в памяти', 'Variables are boxes in memory'),
     roles: { riddle: L3("Nom — qo'shtirnoqsiz", 'Имя — без кавычек', 'A name has no quotes'), box: L3("let — yangi quti", 'let — новая коробка', 'let is a new box'),
-      change: L3("Teng belgisi — qutiga sol", 'Знак равно — «положи»', 'Equals means “put in”'), const: L3("const — qulfli quti", 'const — коробка с замком', 'const is a locked box') }
+      change: L3("Yangi qiymat: let so'zisiz", 'Новое значение — без let', 'A new value: no let'), const: L3("const — qulfli quti", 'const — коробка с замком', 'const is a locked box') }
   }
 };
 
@@ -7925,7 +7987,7 @@ function GoalCard({ goal, n, total, done, doneText }) {
 }
 
 // Ключи реплик урока — для прогрева озвучки (heroLines).
-Object.assign(SPOKEN, { steps: 1, help: 1, hint1: 1, hint2: 1, hints: 1, why: 1, right: 1, rounds: 1, ok: 1, wrong: 1, msgs: 1, more: 1, works: 1, riddle: 1, piece: 1 });
+Object.assign(SPOKEN, { ok2: 1, msgs2: 1, steps: 1, help: 1, hint1: 1, hint2: 1, hints: 1, why: 1, right: 1, rounds: 1, ok: 1, wrong: 1, below: 1, msgs: 1, more: 1, works: 1, riddle: 1, piece: 1 });
 Object.assign(NOT_SPOKEN_IN, { rounds: { q: 1, a: 1, code: 1, opts: 1, lines: 1, bad: 1 } });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -8978,7 +9040,9 @@ function useKzLadder(active) {
   }, [pulse]);
   const bump = useCallback(() => setLv((l) => Math.min(3, l + 1)), []);
   const reset = useCallback(() => { setLv(0); asked.current = 0; }, []);
-  return { lv, bump, reset, asked };
+  // clear — новая ступень с нуля (следующий раунд), счёт подсказок для журнала остаётся
+  const clear = useCallback(() => setLv(0), []);
+  return { lv, bump, reset, clear, asked };
 }
 const hintAt = (lv, hints) => (lv > 0 && hints && hints[lv - 1] ? hints[lv - 1] : null);
 const navOf = (p, canGo) => <><BackBtn onPrev={p.prev} /><NextBtn disabled={!canGo} onClick={p.next} /></>;
@@ -9463,6 +9527,8 @@ function jsLex(src, tolerant) {
   return out;
 }
 const tokDesc = (k) => (!k ? null : k.t === 'id' ? "Unexpected identifier '" + k.v + "'" : k.t === 'str' ? 'Unexpected string' : k.t === 'num' ? 'Unexpected number' : "Unexpected token '" + k.v + "'");
+// Короткое последнее слово ошибки ('x', ===) не отрывается на новую строку консоли (UX-прогон 02.12.2026).
+const noOrphan = (t) => String(t).replace(/ (?=\S{1,8}$)/, '\u00a0');
 // Разбор строки в список операторов. Бросает { syn } при синтаксической ошибке.
 function jsParseLine(src) {
   const ts = jsLex(src).filter((k) => k.t !== 'cm');
@@ -9667,7 +9733,7 @@ function JsConsole({ items, hl, empty, cls }) {
         {list.map((x, i) => (
           <div key={i} className={'j1-con-row is-' + x.type + (hl === i ? ' is-hl' : '') + ' kz-a-drop'} style={{ '--dl': (i * 0.12) + 's' }}>
             {x.type === 'err' ? <i className="j1-con-x" aria-hidden="true">×</i> : null}
-            <span className={'j1-con-t' + (x.num ? ' is-num' : '')}>{x.type === 'alert' ? 'alert: ' + x.text : x.text}</span>
+            <span className={'j1-con-t' + (x.num ? ' is-num' : '')}>{x.type === 'alert' ? 'alert: ' + x.text : x.type === 'err' ? noOrphan(x.text) : x.text}</span>
             <em>{(x.file || 'script.js') + ':' + x.line}</em>
           </div>
         ))}
@@ -9770,6 +9836,26 @@ function useShowHelp(help) {
 }
 const shake = (set, k) => { set(k); setTimeout(() => set(null), 700); };
 const arrOf = (pick, x) => (Array.isArray(x) ? x : pick(x));
+// Похвала раунда: одна фраза или список — по номеру раунда, чтобы «To'g'ri!» не повторялось подряд (02.12.2026).
+const rightAt = (x, r) => (Array.isArray(x) ? x[r % x.length] : x);
+// Раунды с близнецом (s10) — из урока 4 (tools/js4/j4-screens.jsx, решение 02.12.2026): промах в раунде с полем twin вставляет
+// после него похожий раунд — засчитывается, только если ответить и на него (перебором не пройти). q — текущий список раундов,
+// add(r) → true, если близнец добавлен. Отличие от урока 4: один и тот же близнец (у двух раундов let) вставляется один раз.
+function useTwins(rounds) {
+  const [q, setQ] = useState(rounds);
+  const added = useRef({});
+  const seen = useRef({});
+  const add = (r) => {
+    const R = q[r];
+    if (!R || !R.twin || added.current[r]) return false;
+    const key = JSON.stringify(R.twin.q);
+    if (seen.current[key]) return false;
+    added.current[r] = true; seen.current[key] = true;
+    setQ((x) => x.slice(0, r + 1).concat([Object.assign({ isTwin: true }, R.twin)], x.slice(r + 1)));
+    return true;
+  };
+  return { q, add };
+}
 // Кнопка «Запустить» (без клавиш символов).
 function RunBar({ onRun, ready, canTap, label }) {
   const pick = usePick();
@@ -9779,6 +9865,9 @@ function RunBar({ onRun, ready, canTap, label }) {
     </div>
   );
 }
+// Та же причина ещё раз: панель рамки закрыта на этом тексте («Попробовать ещё») —
+// через раз к тексту дописывается невидимый U+200B, и панель открывается снова.
+const zwOdd = (m, n) => { if (!m || typeof m !== 'object' || n % 2 === 0) return m; const o = {}; for (const k in m) o[k] = m[k] + '\u200B'; return o; };
 // Общий ход задания с запуском кода: попытки, ступени помощи, сообщение.
 function useRunTask(hints) {
   const lad = useKzLadder(true);
@@ -9786,7 +9875,7 @@ function useRunTask(hints) {
   const st = useRef({ tries: 0, misses: 0 });
   return {
     lad, msg, setMsg, st,
-    miss: (m, sayNow) => { st.current.tries += 1; st.current.misses += 1; sfx('soft', true); setMsg(m); sayNow(m, 'think'); if (st.current.misses >= 2) lad.bump(); },
+    miss: (m, sayNow) => { st.current.tries += 1; st.current.misses += 1; sfx('soft', true); setMsg(zwOdd(m, st.current.misses)); sayNow(m, 'think'); if (st.current.misses >= 2) lad.bump(); },
     hit: () => { st.current.tries += 1; setMsg(null); },
     now: () => msg || hintAt(lad.lv, hints),
     next: () => hintAt(Math.min(3, lad.lv + 1), hints),
@@ -9956,7 +10045,7 @@ function S3({ p }) {
 }
 
 // =============================================================================
-// ПРЕДСКАЗАНИЕ (s4, s8, s14) — раунды: код, варианты; после верного ответа код выполняется по строкам.
+// ПРЕДСКАЗАНИЕ (s4, s8) — раунды: код, варианты; после верного ответа код выполняется по строкам.
 // =============================================================================
 function Predict({ p, id, type }) {
   const pick = usePick();
@@ -9969,6 +10058,7 @@ function Predict({ p, id, type }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -9990,7 +10080,7 @@ function Predict({ p, id, type }) {
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(joinL(rightAt(c.right, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkK(null); }, reduceMotion() ? 300 : 2300 + code.length * 500);
   };
   return (
@@ -10017,49 +10107,80 @@ function Predict({ p, id, type }) {
 }
 const S4 = ({ p }) => <Predict p={p} id="s4" type="predict-var" />;
 const S8 = ({ p }) => <Predict p={p} id="s8" type="trace-var" />;
-const S14 = ({ p }) => <Predict p={p} id="s14" type="quotes-or-name" />;
 
 // =============================================================================
-// S5. ЗАДАНИЕ «ТВОЙ ГЕРОЙ» — let hero = "…"; console.log(hero);
+// S5. ЗАДАНИЕ «ТВОЙ ГЕРОЙ» — let hero = "…"; вторую строку console.log(hero); ученик пишет сам
+// (методический разбор 02.12.2026: раньше только имя в кавычках — повтор урока 1).
 // =============================================================================
+const S5_LOG = 'console.log(hero);';
+const s5Code = (v, line) => ['let hero = "' + v + '";', line];
 function S5({ p }) {
   const c = C.s5;
   const log = useLog();
   const [rec, put] = useRec('s5');
   const solved = !!(rec && rec.done);
-  const ty = useTagTyping({ max: 20 });
+  const tN = useTagTyping({ max: 20 });
+  const tL = useTagTyping({ max: 40 });
   const [ok, setOk] = useState(solved);
   const [runN, setRunN] = useState(0);
-  const codeOf = (v) => ['let hero = "' + v + '";', 'console.log(hero);'];
-  const [tr, setTr] = useState(solved ? jsTrace(codeOf(rec.v || 'Robo')) : null);
+  const [tr, setTr] = useState(solved ? jsTrace(s5Code(rec.v || 'Robo', rec.line || S5_LOG)) : null);
   const A = useTraceAnim(tr, runN);
   const T = useRunTask(c.hints);
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved || ok, spoken);
-  const led = useIdleLed(canTap && !ok && !ty.val, 0);
+  const led = useIdleLed(canTap && !ok && !tN.val, 0);
+  const led2 = useIdleLed(canTap && !ok && !!tN.val.trim() && !tL.val, 1);
   const run = () => {
     if (!canTap || ok) return;
-    const v = JS_Q(ty.val);
-    if (!v.trim()) { T.miss(c.msgs.empty, sayNow); return; }
+    const v = JS_Q(tN.val).trim();
+    const line = JS_Q(tL.val).trim();
+    if (!v) { T.miss(c.msgs.empty, sayNow); return; }
     if (/["'`]/.test(v)) { T.miss(c.msgs.quote, sayNow); return; }
-    T.hit(); setTr(jsTrace(codeOf(v))); setRunN((x) => x + 1);
-    sfx('win', true); setOk(true); put({ done: true, v: v });
-    log(T.logRec('s5', 'own-var'));
+    if (!line) { T.miss(c.msgs.line, sayNow); return; }
+    const t = jsTrace(s5Code(v, line));
+    setTr(t); setRunN((x) => x + 1);
+    if (hasCyr(line)) { T.miss(CYR_JS, sayNow); return; }
+    const e = jsErr(t.items);
+    if (e) {
+      const nm = (/ReferenceError: (\S+) is not defined/.exec(e.text) || [])[1] || '';
+      T.miss(/Console is not defined/.test(e.text) ? c.msgs.cap
+        : nm && nm === v ? c.msgs.value
+        : nm ? c.msgs.name
+        : c.msgs.shape, sayNow);
+      return;
+    }
+    const out = jsLogs(t.items);
+    if (!out.length) { T.miss(c.msgs.noLog, sayNow); return; }
+    if (/["'`]/.test(line)) { T.miss(out[0] === 'hero' ? c.msgs.text : c.msgs.retype, sayNow); return; }
+    if (out.length !== 1 || out[0] !== v || !/^console\.log\(\s*hero\s*\)\s*;?$/.test(line)) { T.miss(c.msgs.only, sayNow); return; }
+    T.hit(); sfx('win', true); setOk(true); put({ done: true, v: v, line: line });
+    log(T.logRec('s5', 'own-var-log'));
     sayNow(c.ok, 'cheer');
   };
-  const parts = [P_('k', 'j2-kw', 'let'), ' ', P_('n', 'j2-var', 'hero'), ' ', P_('e', 'j1-punc', '='), ' ', P_('q', 'j1-str', '"'),
-    gapOf('g', ty, T.setMsg, run, L3('…', '…', '…'), c.ask, 20, led), P_('q2', 'j1-str', '"'), P_('s', 'j1-punc', ';')];
-  const lines = ok ? traceLines(codeOf(rec && rec.v ? rec.v : JS_Q(ty.val)), A) : [codeLine('l0', parts, { cls: 'is-hl' }), jsL('l1', 0, 'console.log(hero);', { cls: ' j2-dim' })];
+  const gap = (k, ty, ph, max, wide, isLed) => (
+    <span key={k} className={'kz-gap c1-slot' + (wide ? ' j1-wide' : '') + (isLed ? ' kz-gap-led' : '')}>
+      <InlineInput value={ty.val} onChange={(x) => { ty.setVal(x); T.setMsg(null); }} inputRef={ty.inputRef} onEnter={run} placeholder={ph} label={c.ask} max={max} />
+    </span>
+  );
+  const parts0 = [P_('k', 'j2-kw', 'let'), ' ', P_('n', 'j2-var', 'hero'), ' ', P_('e', 'j1-punc', '='), ' ', P_('q', 'j1-str', '"'),
+    gap('g0', tN, L3('…', '…', '…'), 20, false, led), P_('q2', 'j1-str', '"'), P_('s', 'j1-punc', ';')];
+  const done = ok ? (rec && rec.done ? rec : { v: JS_Q(tN.val).trim(), line: JS_Q(tL.val).trim() }) : null;
+  const lines = ok ? traceLines(s5Code(done.v || 'Robo', done.line || S5_LOG), A)
+    : [codeLine('l0', parts0, { cls: 'is-hl' + execCls(tr ? A : null, 1) }),
+      codeLine('l1', [gap('g1', tL, L3('console.log(…)', 'console.log(…)', 'console.log(…)'), 40, true, led2)], { cls: 'is-hl j1-line' + execCls(tr ? A : null, 2) })];
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
         <KzAsk text={ok ? c.ok : c.ask} hint={ok ? null : T.now()} err={!!T.msg} />
         <div className="kz-scene j1-scene j1-pair">
-          <div className="kz-col"><KzCode lines={lines} cls="kz-code-sm j1-js j1-num" /></div>
+          <div className="kz-col">
+            <KzCode lines={lines} cls="kz-code-sm j1-js j1-num" />
+            {!ok && T.lad.lv >= 3 ? <HelpCode code={S5_LOG} /> : null}
+          </div>
           <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} /></div>
         </div>
-        {!ok ? <RunBar onRun={run} ready={ty.val.trim().length > 0} canTap={canTap} /> : null}
+        {!ok ? <KeyRow keys={['.', '(', ')', ';']} ty={tL} canTap={canTap} onCheck={run} ready={!!(tN.val.trim() && tL.val.trim().length > 8)} label={UI.run} /> : null}
       </Sheet>
     </StageB>
   );
@@ -10109,65 +10230,97 @@ const S9_CODE = ['const gameName = "Kodi Run";', 'console.log(gameName);', 'game
 const S9 = ({ p }) => <StepShow p={p} id="s9" code={S9_CODE} plan={[{ lines: [1], pose: 'point' }, { lines: [2], pose: 'smile' }, { lines: [3], pose: 'think', err: true }, { lines: [], pose: 'explain' }]} />;
 
 // =============================================================================
-// S7. ЗАДАНИЕ «НОВЫЙ УРОВЕНЬ» — третья строка целиком: level = 5;
+// S7. ЗАДАНИЕ «НОВЫЙ УРОВЕНЬ» — два раунда, третья строка целиком:
+//   1) level = 5;  2) coins = coins + 10; (новое значение из самой коробки; методический разбор 02.12.2026).
 // =============================================================================
+const S7_ROUNDS = [
+  { box: 'level', base: ['let level = 1;', 'console.log(level);'], init: 1, want: 5, ph: 'level = …', sample: 'level = 5;' },
+  { box: 'coins', base: ['let coins = 20;', 'console.log(coins);'], init: 20, want: 30, ph: 'coins = …', sample: 'coins = coins + 10;' }
+];
+const s7Code = (R, v) => R.base.concat([v, 'console.log(' + R.box + ');']);
 function S7({ p }) {
   const c = C.s7;
   const log = useLog();
   const [rec, put] = useRec('s7');
   const solved = !!(rec && rec.done);
   const ty = useTagTyping({ max: 30 });
+  const [r, setR] = useState(solved ? 1 : 0);
+  const [ok1, setOk1] = useState(false);
   const [ok, setOk] = useState(solved);
   const [runN, setRunN] = useState(0);
-  const codeOf = (v) => ['let level = 1;', 'console.log(level);', v, 'console.log(level);'];
-  const [tr, setTr] = useState(solved ? jsTrace(codeOf('level = 5;')) : null);
+  const R = S7_ROUNDS[r];
+  const msgs = r ? c.msgs2 : c.msgs;
+  const [tr, setTr] = useState(solved ? jsTrace(s7Code(S7_ROUNDS[1], rec.v || S7_ROUNDS[1].sample)) : null);
   const A = useTraceAnim(tr, runN);
-  const T = useRunTask(c.hints);
-  const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
+  const T = useRunTask(r ? c.hints2 : c.hints);
+  const tot = useRef({ misses: 0, tries: 0, asked: 0 });
+  const tm = useRef(null);
+  useEffect(() => () => clearTimeout(tm.current), []);
+  const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok2 : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved || ok, spoken);
-  const led = useIdleLed(canTap && !ok && !ty.val, 0);
+  const led = useIdleLed(canTap && !ok && !ok1 && !ty.val, r);
   const run = () => {
-    if (!canTap || ok) return;
+    if (!canTap || ok || ok1) return;
     const v = JS_Q(ty.val).trim();
-    if (!v) { T.miss(c.msgs.empty, sayNow); return; }
-    const t = jsTrace(codeOf(v));
+    if (!v) { T.miss(msgs.empty, sayNow); return; }
+    const t = jsTrace(s7Code(R, v));
     setTr(t); setRunN((x) => x + 1);
     if (hasCyr(v)) { T.miss(CYR_JS, sayNow); return; }
     const e = jsErr(t.items);
-    if (e) { T.miss(/already been declared/.test(e.text) ? c.msgs.redeclare : /is not defined/.test(e.text) ? c.msgs.notFive : c.msgs.syntax, sayNow); return; }
-    const b = memVal(t, 'level');
-    if (b && b.val === 5) {
-      T.hit(); sfx('win', true); setOk(true); put({ done: true, v: v });
-      log(T.logRec('s7', 'reassign'));
-      sayNow(c.ok, 'cheer'); return;
+    if (e) { T.miss(/already been declared/.test(e.text) ? msgs.redeclare : /is not defined/.test(e.text) ? (r ? msgs.name : msgs.notFive) : msgs.syntax, sayNow); return; }
+    const b = memVal(t, R.box);
+    const other = (t.mem[t.mem.length - 1] || []).some((x) => x.name !== R.box);
+    const self = !r || new RegExp('(^|[^\\w$])' + R.box + '\\s*(\\+=|=\\s*' + R.box + '\\b|=.*[^\\w$]' + R.box + '\\b)').test(v);
+    if (b && b.val === R.want && self) {
+      T.hit(); sfx('win', true);
+      if (!r) {
+        setOk1(true);
+        tot.current = { misses: T.st.current.misses, tries: T.st.current.tries, asked: T.lad.asked.current };
+        sayNow(joinL(c.ok, c.say2), 'cheer');
+        tm.current = setTimeout(() => {
+          T.lad.reset(); T.st.current.misses = 0; T.st.current.tries = 0; T.setMsg(null);
+          ty.setVal(''); setTr(null); setOk1(false); setR(1);
+        }, reduceMotion() ? 300 : 3200);
+        return;
+      }
+      setOk(true); put({ done: true, v: v });
+      const m = tot.current.misses + T.st.current.misses;
+      log({ screenId: 's7', type: 'reassign', correct: true, firstTry: m === 0, attempts: tot.current.tries + T.st.current.tries, hints: tot.current.asked + T.lad.asked.current, depth: T.lad.lv });
+      sayNow(c.ok2, 'cheer'); return;
     }
-    if (b && b.val === '5') { T.miss(c.msgs.quoted, sayNow); return; }
-    const other = (t.mem[t.mem.length - 1] || []).some((x) => x.name !== 'level');
-    T.miss(b && b.val === 1 && other ? c.msgs.otherBox : c.msgs.notFive, sayNow);
+    if (b && typeof b.val === 'string') { T.miss(msgs.quoted, sayNow); return; }
+    if (b && b.val === R.want) { T.miss(msgs.fixed, sayNow); return; }
+    if (b && b.val === R.init && other) { T.miss(msgs.otherBox, sayNow); return; }
+    if (r && b && b.val === 10) { T.miss(msgs.ten, sayNow); return; }
+    T.miss(r ? msgs.notThirty : msgs.notFive, sayNow);
   };
-  const lines = ok ? traceLines(codeOf(rec && rec.v ? rec.v : JS_Q(ty.val).trim()), A)
-    : codeOf('').map((t, i) => (i === 2 ? codeLine('l2', [gapOf('g', ty, T.setMsg, run, L3('level = …', 'level = …', 'level = …'), c.ask, 30, led, true)], { cls: 'is-hl j1-line' })
+  const done = ok || ok1;
+  const cur = done ? (ok && rec && rec.done && rec.v ? rec.v : JS_Q(ty.val).trim()) : '';
+  const lines = done ? traceLines(s7Code(R, cur), A)
+    : s7Code(R, '').map((t, i) => (i === 2 ? codeLine('l2', [gapOf('g', ty, T.setMsg, run, L3(R.ph, R.ph, R.ph), r ? c.ask2 : c.ask, 30, led, true)], { cls: 'is-hl j1-line' + execCls(tr ? A : null, 3) })
       : jsL('l' + i, 0, t, { cls: tr ? execCls(A, i + 1) : '' })));
+  const ask = ok ? c.ok2 : ok1 ? c.ok : r ? c.ask2 : c.ask;
   return (
-    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
+    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={done ? null : (T.next() || (r ? c.ask2 : c.ask))} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
-        <KzAsk text={ok ? c.ok : c.ask} hint={ok ? null : T.now()} err={!!T.msg} />
+        <KzAsk text={ask} hint={done ? null : T.now()} err={!!T.msg} />
         <div className="kz-scene j1-scene j1-pair">
           <div className="kz-col">
-            <KzCode lines={lines} cls="kz-code-sm j1-js j1-num" />
-            {!ok && T.lad.lv >= 3 ? <HelpCode code="level = 5;" /> : null}
+            <span className="j1-dots">{S7_ROUNDS.map((x, i) => <i key={i} className={i < r || (i === r && done) ? 'is-done' : i === r ? 'is-now' : ''} />)}</span>
+            <KzCode key={r} lines={lines} cls="kz-code-sm j1-js j1-num" />
+            {!done && T.lad.lv >= 3 ? <HelpCode code={R.sample} /> : null}
           </div>
           <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} /></div>
         </div>
-        {!ok ? <KeyRow keys={['=', ';']} ty={ty} canTap={canTap} onCheck={run} ready={ty.val.trim().length > 4} label={UI.run} /> : null}
+        {!done ? <KeyRow keys={r ? ['=', '+', ';'] : ['=', ';']} ty={ty} canTap={canTap} onCheck={run} ready={ty.val.trim().length > 4} label={UI.run} /> : null}
       </Sheet>
     </StageB>
   );
 }
 
 // =============================================================================
-// S10. ЗАДАНИЕ «let ИЛИ const?» — 5 раундов.
+// S10. ЗАДАНИЕ «let ИЛИ const?» — 3 раунда + близнецы после промаха (useTwins).
 // =============================================================================
 function S10({ p }) {
   const pick = usePick();
@@ -10175,29 +10328,36 @@ function S10({ p }) {
   const log = useLog();
   const [rec, put] = useRec('s10');
   const solved = !!(rec && rec.done);
+  const tw = useTwins(c.rounds);
+  const RS = tw.q;
   const [r, setR] = useState(solved ? c.rounds.length - 1 : 0);
   const [okK, setOkK] = useState(solved ? c.rounds[c.rounds.length - 1].a : null);
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
-  const R = c.rounds[r];
+  const R = RS[r];
   const tm = useRef(null);
   useEffect(() => () => clearTimeout(tm.current), []);
   const hints = [c.hint1, c.hint2, R.why];
   const tap = (k) => {
     if (!canTap || solved || okK) return;
-    if (k !== R.a) { misses.current += 1; shake(setBad, k); sfx('soft', true); sayNow(misses.current >= 2 ? c.hint2 : c.hint1, 'think'); if (misses.current >= 2) lad.bump(); return; }
+    if (k !== R.a) {
+      misses.current += 1; shake(setBad, k); sfx('soft', true);
+      const more = tw.add(r);
+      sayNow(more ? joinL(misses.current >= 2 ? c.hint2 : c.hint1, UI.twinMore) : misses.current >= 2 ? c.hint2 : c.hint1, 'think'); if (misses.current >= 2) lad.bump(); return;
+    }
     sfx('ok', true); setOkK(k);
-    if (r === c.rounds.length - 1) {
+    if (r === RS.length - 1) {
       put({ done: true });
-      log({ screenId: 's10', type: 'let-or-const', correct: true, firstTry: misses.current === 0, attempts: c.rounds.length + misses.current, hints: lad.asked.current, depth: lad.lv });
+      log({ screenId: 's10', type: 'let-or-const', correct: true, firstTry: misses.current === 0, attempts: RS.length + misses.current, hints: lad.asked.current, depth: lad.lv });
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(RS[r + 1] && RS[r + 1].isTwin ? joinL(joinL(rightAt(c.right, r), R.why), UI.twinNext) : joinL(rightAt(c.right, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkK(null); }, reduceMotion() ? 300 : 1500);
   };
   return (
@@ -10206,7 +10366,7 @@ function S10({ p }) {
         <KzAsk text={c.ask} hint={solved ? null : hintAt(lad.lv, hints)} />
         <div className="kz-scene j1-scene j1-quiz">
           <div className="j1-qcard">
-            <span className="j1-dots">{c.rounds.map((x, i) => <i key={i} className={i < r || (i === r && okK) ? 'is-done' : i === r ? 'is-now' : ''} />)}</span>
+            <span className="j1-dots">{RS.map((x, i) => <i key={i} className={(i < r || (i === r && okK) ? 'is-done' : i === r ? 'is-now' : '') + (x.isTwin ? ' j2y-twin' : '')} />)}</span>
             <b key={r} className="kz-a-drop">{pick(R.q)}</b>
           </div>
           <div className="j1-tf j2-lc">
@@ -10276,9 +10436,9 @@ function S11({ p }) {
 }
 
 // =============================================================================
-// S12. ПОКАЗ «ОШИБКИ ПЕРЕМЕННЫХ» — Score вместо score; переменная до let; второй let.
+// S12. ПОКАЗ «ОШИБКИ ПЕРЕМЕННЫХ» — Score вместо score; переменная до let; const без значения (решение 02.12.2026).
 // =============================================================================
-const S12_EX = [['let score = 5;', 'console.log(Score);'], ['console.log(lives);', 'let lives = 3;'], ['let hero = "Kodi";', 'let hero = "Robo";']];
+const S12_EX = [['let score = 5;', 'console.log(Score);'], ['console.log(lives);', 'let lives = 3;'], ['const level;']];
 function S12({ p }) {
   const c = C.s12;
   const [rec, put] = useRec('s12');
@@ -10326,6 +10486,7 @@ function S13({ p }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -10335,7 +10496,7 @@ function S13({ p }) {
   const hints = [c.hint1, c.hint2, R.why];
   const tap = (i) => {
     if (!canTap || solved || okR) return;
-    if (i !== R.bad) { misses.current += 1; shake(setBad, i); sfx('soft', true); sayNow(misses.current >= 2 ? joinL(c.wrong, c.hint2) : c.wrong, 'think'); if (misses.current >= 2) lad.bump(); return; }
+    if (i !== R.bad) { misses.current += 1; shake(setBad, i); sfx('soft', true); const w = i > R.bad && c.below ? c.below : c.wrong; sayNow(misses.current >= 2 ? joinL(w, c.hint2) : w, 'think'); if (misses.current >= 2) lad.bump(); return; }
     sfx('ok', true); setOkR(true);
     if (r === c.rounds.length - 1) {
       put({ done: true });
@@ -10343,7 +10504,7 @@ function S13({ p }) {
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(joinL(rightAt(c.right, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkR(false); }, reduceMotion() ? 300 : 1900);
   };
   const tr = useMemo(() => jsTrace(R.lines), [r]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -10361,6 +10522,75 @@ function S13({ p }) {
           </div>
           <div className="kz-col"><JsSide anim={A} /></div>
         </div>
+      </Sheet>
+    </StageB>
+  );
+}
+
+// =============================================================================
+// S14. ЗАДАНИЕ «СТРОКА const ЦЕЛИКОМ» — const gameName = "…"; (ниже готовая console.log(gameName);)
+// Методический разбор 02.12.2026: вместо «кавычки или имя» (загадка разгадана в теме 3).
+// =============================================================================
+function S14({ p }) {
+  const c = C.s14;
+  const log = useLog();
+  const [rec, put] = useRec('s14');
+  const solved = !!(rec && rec.done);
+  const ty = useTagTyping({ max: 50 });
+  const [ok, setOk] = useState(solved);
+  const [runN, setRunN] = useState(0);
+  const codeOf = (v) => [v, 'console.log(gameName);'];
+  const [tr, setTr] = useState(solved ? jsTrace(codeOf(rec.v || c.sample)) : null);
+  const A = useTraceAnim(tr, runN);
+  const T = useRunTask(c.hints);
+  const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
+  const canTap = useCanAnswer(spoken);
+  const canGo = useAdvanceGate(solved || ok, spoken);
+  const led = useIdleLed(canTap && !ok && !ty.val, 0);
+  const run = () => {
+    if (!canTap || ok) return;
+    const v = JS_Q(ty.val).trim();
+    if (!v) { T.miss(c.msgs.empty, sayNow); return; }
+    const t = jsTrace(codeOf(v));
+    setTr(t); setRunN((x) => x + 1);
+    if (hasCyr(v)) { T.miss(CYR_JS, sayNow); return; }
+    const e = jsErr(t.items);
+    if (e) {
+      const nm = (/ReferenceError: (\S+) is not defined/.exec(e.text) || [])[1] || '';
+      const quoted = /["'`]/.test(v);
+      const m = /Missing initializer/.test(e.text) ? c.msgs.init
+        : /Unexpected identifier/.test(e.text) && /^(let|const|var)\s+[\p{L}_$][\p{L}\p{N}_$]*\s+[\p{L}_$]/u.test(v) ? c.msgs.space
+        : nm === 'gameName' ? c.msgs.name
+        : !quoted && /=/.test(v) && (nm || /Unexpected identifier/.test(e.text)) ? c.msgs.noQuotes
+        : nm ? c.msgs.name
+        : c.msgs.syntax;
+      T.miss(m, sayNow); return;
+    }
+    const b = memVal(t, 'gameName');
+    if (!b) { T.miss(c.msgs.name, sayNow); return; }
+    if (b.kind === 'let') { T.miss(c.msgs.letKw, sayNow); return; }
+    if (b.kind === 'var') { T.miss(c.msgs.old, sayNow); return; }
+    if (b.kind === 'global') { T.miss(c.msgs.noKw, sayNow); return; }
+    if (typeof b.val !== 'string') { T.miss(c.msgs.notText, sayNow); return; }
+    if (!b.val.trim()) { T.miss(c.msgs.blank, sayNow); return; }
+    T.hit(); sfx('win', true); setOk(true); put({ done: true, v: v });
+    log(T.logRec('s14', 'write-const'));
+    sayNow(c.ok, 'cheer');
+  };
+  const lines = ok ? traceLines(codeOf(rec && rec.v ? rec.v : JS_Q(ty.val).trim()), A)
+    : [codeLine('l0', [gapOf('g', ty, T.setMsg, run, L3('const …', 'const …', 'const …'), c.ask, 50, led, true)], { cls: 'is-hl j1-line' + execCls(tr ? A : null, 1) }), jsL('l1', 0, 'console.log(gameName);', { cls: tr ? execCls(A, 2) : ' j2-dim' })];
+  return (
+    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
+      <Sheet cls="j1-sheet">
+        <KzAsk text={ok ? c.ok : c.ask} hint={ok ? null : T.now()} err={!!T.msg} />
+        <div className="kz-scene j1-scene j1-pair">
+          <div className="kz-col">
+            <KzCode lines={lines} cls="kz-code-sm j1-js j1-num" />
+            {!ok && T.lad.lv >= 3 ? <HelpCode code={c.sample} /> : null}
+          </div>
+          <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} /></div>
+        </div>
+        {!ok ? <KeyRow keys={['=', '"', ';']} ty={ty} canTap={canTap} onCheck={run} ready={ty.val.trim().length > 12} label={UI.run} /> : null}
       </Sheet>
     </StageB>
   );
@@ -10436,7 +10666,7 @@ function S16({ p }) {
   const store = useStore();
   const [rec, put] = useRec('s16');
   const solved = !!(rec && rec.done);
-  const t1 = useTagTyping({ max: 16 }), t2 = useTagTyping({ max: 5 }), t3 = useTagTyping({ max: 5 });
+  const t0 = useTagTyping({ max: 6 }), t1 = useTagTyping({ max: 16 }), t2 = useTagTyping({ max: 5 }), t3 = useTagTyping({ max: 5 });
   const [ok, setOk] = useState(solved);
   const [runN, setRunN] = useState(0);
   const [tr, setTr] = useState(solved ? jsTrace(s16Code(rec.v)) : null);
@@ -10448,7 +10678,10 @@ function S16({ p }) {
   const run = () => {
     if (!canTap || ok) return;
     const v = [t1.val.trim(), t2.val.trim(), t3.val.trim()];
-    if (v.some((x) => !x)) { T.miss(c.msgs.empty, sayNow); return; }
+    const kw = t0.val.trim();
+    if (!kw || v.some((x) => !x)) { T.miss(c.msgs.empty, sayNow); return; }
+    if (kw === 'let' || kw === 'var') { T.miss(c.msgs.kwLet, sayNow); return; }
+    if (kw !== 'const') { T.miss(c.msgs.kw, sayNow); return; }
     if (/["'`“”«»]/.test(v[0])) { T.miss(c.msgs.quote, sayNow); return; }
     if (!/^\d{1,5}$/.test(v[1]) || !/^\d{1,5}$/.test(v[2])) { T.miss(c.msgs.num, sayNow); return; }
     T.hit(); setTr(jsTrace(s16Code(v))); setRunN((x) => x + 1); sfx('win', true); setOk(true); put({ done: true, v: v });
@@ -10458,7 +10691,7 @@ function S16({ p }) {
   };
   const f = (ty, k, ph, max) => gapOf(k, ty, T.setMsg, run, ph, c.ask, max, false);
   const lines = ok ? traceLines(s16Code(solved ? rec.v : [t1.val.trim(), t2.val.trim(), t3.val.trim()]), A) : [
-    codeLine('l0', [P_('k', 'j2-kw', 'const'), ' ', P_('n', 'j2-var', 'hero'), ' ', P_('e', 'j1-punc', '='), ' ', P_('q', 'j1-str', '"'), f(t1, 'f1', c.ph[0], 16), P_('q2', 'j1-str', '"'), P_('s', 'j1-punc', ';')], { cls: 'is-hl j1-line' }),
+    codeLine('l0', [f(t0, 'f0', c.ph0, 6), ' ', P_('n', 'j2-var', 'hero'), ' ', P_('e', 'j1-punc', '='), ' ', P_('q', 'j1-str', '"'), f(t1, 'f1', c.ph[0], 16), P_('q2', 'j1-str', '"'), P_('s', 'j1-punc', ';')], { cls: 'is-hl j1-line' }),
     codeLine('l1', [P_('k', 'j2-kw', 'let'), ' ', P_('n', 'j2-var', 'score'), ' ', P_('e', 'j1-punc', '='), ' ', f(t2, 'f2', c.ph[1], 5), P_('s', 'j1-punc', ';')], { cls: 'is-hl j1-line' }),
     codeLine('l2', [P_('n', 'j2-var', 'score'), ' ', P_('e', 'j1-punc', '='), ' ', P_('n2', 'j2-var', 'score'), ' ', P_('pl', 'j1-punc', '+'), ' ', f(t3, 'f3', c.ph[2], 5), P_('s', 'j1-punc', ';')], { cls: 'is-hl j1-line' }),
     jsL('l3', 0, 'console.log(hero);', { cls: ' j2-dim' }), jsL('l4', 0, 'console.log(score);', { cls: ' j2-dim' })
@@ -10471,7 +10704,7 @@ function S16({ p }) {
           <div className="kz-col"><KzCode lines={lines} cls="kz-code-sm j1-js j1-num" /></div>
           <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} /></div>
         </div>
-        {!ok ? <RunBar onRun={run} ready={!!(t1.val.trim() && t2.val.trim() && t3.val.trim())} canTap={canTap} /> : null}
+        {!ok ? <RunBar onRun={run} ready={!!(t0.val.trim() && t1.val.trim() && t2.val.trim() && t3.val.trim())} canTap={canTap} /> : null}
       </Sheet>
     </StageB>
   );
@@ -10491,6 +10724,7 @@ function S17({ p }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -10508,7 +10742,7 @@ function S17({ p }) {
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(joinL(rightAt(c.right, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkK(null); }, reduceMotion() ? 300 : 1600);
   };
   return (
@@ -10558,7 +10792,7 @@ function S18({ p }) {
           </div>
           <div className="kz-roles j1-endroles">
             {['riddle', 'box', 'change', 'const'].map((k) => (
-              <span key={k} className={'kz-role' + (curK === k ? ' is-on' : '')} style={{ '--c': k === 'riddle' ? '#FA4F28' : k === 'box' ? '#E5B800' : k === 'change' ? '#0FA38E' : '#7C3AED' }}>
+              <span key={k} className={'kz-role' + (curK === k ? ' is-on' : '')} style={{ '--jc': k === 'riddle' ? '#FA4F28' : k === 'box' ? '#E5B800' : k === 'change' ? '#0FA38E' : '#7C3AED' }}>
                 <i aria-hidden="true" />{pick(c.roles[k])}
               </span>
             ))}
@@ -10579,7 +10813,7 @@ const SCREENS = [
   { id: 's5', code: 'LEVEL-2', Comp: S5 }, { id: 's6', code: 'SHOW', Comp: S6 }, { id: 's7', code: 'LEVEL-2', Comp: S7 },
   { id: 's8', code: 'CHECK', Comp: S8 }, { id: 's9', code: 'SHOW', Comp: S9 }, { id: 's10', code: 'LEVEL-1', Comp: S10 },
   { id: 's11', code: 'LEVEL-2', Comp: S11 }, { id: 's12', code: 'SHOW', Comp: S12 }, { id: 's13', code: 'LEVEL-2', Comp: S13 },
-  { id: 's14', code: 'CHECK', Comp: S14 }, { id: 's15', code: 'LEVEL-3', Comp: S15 }, { id: 's16', code: 'LEVEL-3', Comp: S16 },
+  { id: 's14', code: 'LEVEL-3', Comp: S14 }, { id: 's15', code: 'LEVEL-3', Comp: S15 }, { id: 's16', code: 'LEVEL-3', Comp: S16 },
   { id: 's17', code: 'CHECK', Comp: S17 }, { id: 's18', code: 'ACHIEVEMENT', Comp: S18 }
 ];
 const SCREEN_RESET = Object.fromEntries(SCREENS.map((s) => [s.id, [s.id]]));
@@ -13719,6 +13953,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .kz-s15 .kz-s15-left:has(> .kz-br) { display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
   .r28 .kz-s15 .kz-s15-left > .kz-br { flex: 1 0 auto; height: auto; max-height: none; aspect-ratio: 16 / 9.5; max-width: 100%; width: 100%; }
 }
+/* Область нажатия не меньше 44 px (аудит CSS, 01.12.2026): «Yordam», «Pauza» 34 × 34 и символьные кнопки шириной 34 px —
+   невидимое поле вокруг, внешне кнопки прежние. */
+.r28.b-stage .cc-row2 .ctl-btn { position: relative; }
+.r28.b-stage .cc-row2 .ctl-btn::before { content: ''; position: absolute; inset: -5px; }
+.r28 .keys .key-b { position: relative; }
+.r28 .keys .key-b::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: -5px; right: -5px; }
 /* ── УРОК 4 «Ссылки и атрибуты» — свои части в облике «Редактор» (классы c1-*) ─────────────
    Весь CSS урока — здесь (основа — CSS уроков 2–3), поверх r28.css эталона. Бумаги нет нигде.
    Страница в Chrome — как браузер по умолчанию: шрифт с засечками, ссылка — синяя с подчёркиванием
@@ -14454,6 +14694,13 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j1-br .j1-pagearea { display: flex; flex-direction: column; }
 .r28 .j1-br .j1-pagearea > .j1-page { flex: 1 1 auto; min-height: 100%; }
 .r28 .j1-br.has-con .j1-con { flex: 1 1 auto; border-top: 1px solid #CACACA; }
+/* Урок 1, экран s7 (02.12.2026): клавиша F12 на кнопке «Открыть консоль» — светлая плашка на оранжевой кнопке */
+.r28 .j1x-key { display: inline-block; margin-right: 8px; padding: 2px 6px; border-radius: 4px; background: #fff; color: var(--r-pri, #FA4F28); font: 700 12px/1.2 var(--r-mono); vertical-align: .05em; }
+/* Урок 1, s6 и s7 (02.12.2026): картинка kodi.png в полосе файлов; две кнопки предсказания до «Запустить». */
+.r28 .j1-files .j1-file.j1y-png i { background: #0EA5E9; }
+.r28 .j1y-pred { margin-top: 10px; }
+/* Урок 1, часть 1 (02.12.2026): в s7, s7b и E1 код — в файле kodi.js (s6), вкладка редактора с тем же именем. */
+.r28 .kz-code.j1-js.j1y-kodi::before { content: 'kodi.js'; }
 /* ── Урок 2 JavaScript «Переменные»: «Память» с коробками, монета, кусочки строки (поверх c1.css и j1.css) ── */
 .r28 .j2-kw { color: #569CD6; }
 .r28 .j2-var { color: #9CDCFE; }
@@ -14540,5 +14787,131 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j1-endpair .j2-side .j1-concard .j1-con { min-height: 78px; }
   .r28 .j1-end { gap: 6px; }
   .r28 .j1-endroles .kz-role { padding: 4px 10px; }
+}
+/* Близнецы s10 (решение 02.12.2026) — как .j4x-twin урока 4: точка вставленного похожего раунда. */
+.r28 .j1-dots i.j2y-twin { box-shadow: inset 0 0 0 1.5px #FA4F28; animation: j2y-pop .35s ease-out; }
+.r28 .j1-dots i.j2y-twin.is-done { box-shadow: none; }
+@keyframes j2y-pop { from { transform: scaleX(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .r28 .j1-dots i.j2y-twin { animation: none; } }
+/* ══ JavaScript: правки раскладки по UX-прогону 02.12.2026 (заказчик: «да, всё») — для всех уроков курса, подключается
+   последним (после j1.css … j5.css). Телефон, планшет, ноутбук, открытая клавиатура; uz, ru, en. ══ */
+
+/* ── 1. Строки кода не рвутся посреди выражения: окно кода листается вбок (как в Bootstrap, заказчик 23.11.2026).
+   Строка с полем ввода не переносится: поле ужимается, хвост «");» не отрывается от строки. ── */
+.r28 .j1-sheet .kz-code { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #5B6478 transparent; overscroll-behavior-x: contain; }
+.r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)), .r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { flex-wrap: nowrap; }
+.r28 .j1-sheet .kz-line .kz-gap { flex: 0 1 auto; min-width: 3.4em; }
+.r28 .j1-sheet .kz-line .kz-gap .tk-input { max-width: 100%; }
+.r28 .j1-sheet .kz-line .kz-gap:not(.j1-wide) .tk-input { min-width: 0; }
+.r28 .j1-sheet .kz-line .kz-gap.j1-wide .tk-input { min-width: min(12em, 100%); }
+/* Поле — тем же шрифтом, что код (размер 16 px остаётся: iPhone иначе увеличивает страницу); в фокусе — оранжевая черта. */
+.r28 .j1-sheet .kz-line .kz-gap .tk-input { font-family: var(--r-mono); }
+.r28 .j1-sheet .kz-line .kz-gap .tk-input:focus { box-shadow: inset 0 -2px 0 #FA4F28; }
+/* Поле стоит на линии строки, а не выше неё */
+.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { align-items: center; }
+
+/* ── 2. Строки задания, плашки и подсказки без одинокого последнего слова ── */
+.r28 .j1-sheet .kz-ask, .r28 .j1-sheet .kz-role, .r28 .j1-sheet .kz-next span, .r28 .j1-sheet .j5-rule { text-wrap: balance; }
+.r28:has(.j1-sheet) .b-sheet-tx { text-wrap: pretty; }
+
+/* ── 3. Плашки итога: точка — цвет своей вещи (string оранжевая, number зелёная, boolean синяя…); общий набор облика
+   красил их по номеру (html, head, body урока 1 HTML). ── */
+.r28 .j1-endroles .kz-role { --c: var(--jc, #9CA3AF) !important; }
+/* «Следующий урок» — светлая плашка (оформление слайдов только светлое, заказчик 17.11.2026) */
+.r28 .j1-sheet .kz-next { background: #FFF1EC; color: #7C2D12; border: 1px solid #FDBA74; }
+.r28 .j1-sheet .kz-next b { color: #C2410C; }
+.r28 .j1-sheet .kz-next svg { color: #FA4F28; }
+/* Итог и крючок части: сцена — сразу под заданием, как на остальных экранах */
+.r28 .j1-scene.j1-end { justify-content: flex-start; }
+
+/* ── 4. Ноутбук и планшет лёжа: код и правая колонка — по верху; сцена по высоте содержимого, кнопка запуска — сразу под ней ── */
+@media (min-width: 760px) {
+  .r28 .j1-pair > .kz-col { justify-content: flex-start; }
+  .r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) { flex: 0 1 auto; }
+}
+@media (min-width: 1024px) {
+  .r28 .j1-endpair { width: min(100%, 980px); }
+}
+
+/* ── 5. Планшет стоя (768×1024): код во всю ширину, «Память» и консоль под ним — как на телефоне ── */
+@media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
+  .r28 .j1-pair:not(.j1-solo), .r28 .j1-endpair { flex-direction: column; align-items: stretch; }
+  .r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) { flex: 1 1 auto; }
+  .r28 .j1-pair:not(.j1-solo) > .kz-col { flex: none; max-width: none; }
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child { flex: 1 1 auto; min-height: 0; }
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .j2-side,
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .j1-concard,
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .kz-br.j1-br.has-con { flex: 1 1 auto; height: auto; min-height: 220px; }
+  .r28 .j1-pair:not(.j1-solo) .j2-side .j1-concard { flex: 1 1 auto; height: auto; min-height: 160px; }
+  .r28 .j1-endpair { width: 100%; }
+  .r28 .j1-endpair > * { flex: none; }
+}
+
+/* ── 6. Стрелки «выше / ниже» (урок 1, порядок строк): своя колонка у правого края кода, кнопки под палец ── */
+.r28 .j1-sheet .kz-code > .kz-line-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 6px; width: 100%; min-width: 0; padding-right: 8px; }
+.r28 .j1-sheet .kz-line-row > .kz-line { min-width: 0; overflow: hidden; padding-right: 2px !important; }
+.r28 .j1-sheet .kz-line-row .kz-move { position: static; translate: none; }
+.r28 .j1-sheet .kz-move-b { position: relative; width: 36px; height: 28px; }
+.r28 .j1-sheet .kz-move-b::before { content: ""; position: absolute; inset: -8px -3px; }
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-code.j1-order { font-size: 11.5px; }
+  .r28 .j1-sheet .kz-code.j1-order .kz-line { padding-left: 2.6em; }
+  .r28 .j1-sheet .kz-code.j1-order > .kz-line-row { min-height: 50px; }
+  .r28 .j1-sheet .kz-line-row .kz-move { flex-direction: column; gap: 4px; }
+  .r28 .j1-sheet .kz-move-b { width: 38px; height: 22px; }
+  .r28 .j1-sheet .kz-move-b::before { inset: -2px -4px; }
+}
+
+/* ── 7. Места «+ script» (урок 1): строка-место выше — легче попасть пальцем ── */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-line.j1-slotline { min-height: 34px; align-items: center; }
+}
+
+/* ── 8. Кнопки ответа во всю ширину: две — пополам; на телефоне — по ширине текста: короткие в один ряд,
+   длинные («The sword is yours!», «Not enough coins») — в два ряда, без переносов внутри кнопки ── */
+.r28 .j1-opts:has(> :last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 759px) {
+  .r28 .j1-opts:not(.j5-optc):not(.j4-ops) { display: flex; flex-wrap: wrap; }
+  .r28 .j1-opts:not(.j5-optc):not(.j4-ops) > .j1-opt { flex: 1 1 auto; min-width: calc(33.3% - 6px); }
+}
+
+/* ── 9. «Расчёт»: стрелка держится со следующим шагом, итог не отрывается от цепочки ── */
+.r28 .j4-calc-g { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+/* ── 10. Маленький телефон: у «Расчёта» есть подпись (пустой «Расчёт» не похож на поле ввода); «Память» без подписи —
+   пустая пишет «Коробок пока нет», полная — коробки с именами; консоль ниже, чтобы кнопка запуска не ложилась на неё ── */
+@media (max-width: 759px) and (max-height: 680px) {
+  .r28 .j4-calc-h { display: inline; font-size: 9px; }
+  .r28 .j1-scene .j1-con { min-height: 70px; }
+  .r28 .j2-side .j1-concard { min-height: 72px; }
+}
+
+/* ── 11. Подписи «три языка» (урок 1) на узком телефоне — в одну строку ── */
+@media (max-width: 380px) {
+  .r28 .j1-roles { gap: 6px; }
+  .r28 .j1-role { padding: 6px 9px; font-size: 12px; }
+}
+
+/* ── 12. Итог на телефоне: плашки «что умеем» — одной колонкой; на маленьком (360×640) — в две, иначе итог не помещается ── */
+@media (max-width: 759px) and (min-height: 681px) {
+  .r28 .j1-endroles { grid-template-columns: 1fr; }
+}
+@media (max-width: 759px) and (max-height: 680px) {
+  .r28 .j1-endroles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .r28 .j1-endroles .kz-role { justify-content: flex-start; min-width: 0; padding: 5px 8px; font-size: 12.5px; line-height: 1.2; text-align: left; }
+}
+
+/* ── 13. Шапка на телефоне: название экрана читается дальше (без значка карандаша, чуть мельче) ── */
+@media (max-width: 420px) {
+  .r28:has(.j1-sheet) .cc-row2 > .b-chip { flex: 1 1 auto; min-width: 0; padding-left: 9px; padding-right: 9px; gap: 0; }
+  .r28:has(.j1-sheet) .cc-row2 > .b-chip > svg { display: none; }
+  .r28:has(.j1-sheet) .cc-row2 > .b-chip .b-chip-t { font-size: 13px; }
+}
+
+/* ── 14. Телефон с открытой панелью «Молодец» / ошибки: строка задания прячется (её смысл — в самой панели), иначе
+   консоль и «Расчёт» уходят под панель (360×640, оценка 02.12.2026). ── */
+@media (max-width: 759px) and (max-height: 760px) {
+  .r28.has-sheet .j1-sheet .kz-ask-wrap { display: none; }
 }
 `;

@@ -1,0 +1,103 @@
+/* ── Урок 11 JavaScript «else if: много веток» (поверх j1.css … j5.css; ../js1/jfix.css — после) ── */
+/* Строка else if, чей вопрос не задавался: не зачёркнута, чуть тише; серая метка «so'ralmadi» на месте true / false */
+.r28 .kz-line.j6-unasked { opacity: .72; }
+.r28 .kz-line .j6-ulab { margin-left: 10px; padding: 1px 7px; border-radius: 6px; background: rgba(156, 163, 175, .22); color: #D1D5DB; font: 700 11.5px/1.5 var(--r-font); white-space: nowrap; animation: r28Pop .2s ease-out; }
+/* Таблица прогонов: значение · нужно · вышло */
+.r28 .j6-tbl { display: grid; gap: 3px; padding: 6px; border-radius: 12px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .08); font: 600 13px/1.25 var(--r-font); color: #1F2937; }
+.r28 .j6-tbl-h, .r28 .j6-tbl-r { display: grid; grid-template-columns: 3.4em minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; padding: 3px 8px; border-radius: 8px; }
+.r28 .j6-tbl-h { color: #6B7280; font-size: 11.5px; font-weight: 700; }
+.r28 .j6-tbl-r b { font: 700 13px/1.2 var(--r-mono); color: #15803D; }
+.r28 .j6-tbl-r span { min-width: 0; overflow-wrap: anywhere; }
+.r28 .j6-tbl-r.is-ok { background: #ECFDF3; box-shadow: inset 3px 0 0 #16A34A; }
+.r28 .j6-tbl-r.is-bad { background: #FEF2F2; box-shadow: inset 3px 0 0 #EF4444; }
+.r28 .j6-tbl-r.is-bad span:last-child { color: #B91C1C; }
+/* Варианты ответа S3 — 2 × 2 */
+.r28 .j1-opts.j6-opts4 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.r28 .j1-opts.j6-opts4 > .j1-opt { min-width: 0 !important; font-family: var(--r-font); }
+/* Карточки сундуков S5: условие → сундук */
+.r28 .j6-cards { display: flex; flex-direction: column; gap: 7px; }
+.r28 .j6-card { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 7px 12px; border: 2px solid #E5E7EB; border-radius: 12px; background: #fff; text-align: left; font: 700 15px/1.2 var(--r-font); color: #111; cursor: pointer; transition: transform .15s, border-color .15s; }
+.r28 .j6-card code { padding: 3px 8px; border-radius: 7px; background: #1E1E1E; font: 600 14px/1.3 var(--r-mono); color: #D4D4D4; white-space: nowrap; }
+.r28 .j6-card i { font-style: normal; color: #9CA3AF; }
+.r28 .j6-card:not(:disabled):hover { border-color: #FA4F28; transform: translateY(-1px); }
+.r28 .j6-card.is-used { opacity: .25; }
+.r28 .j6-card.is-bad { animation: kzShake .45s ease-in-out; border-color: #F59E0B; }
+.r28 .j6-card.is-led { border-color: #FA4F28; box-shadow: 0 0 0 3px rgba(250, 79, 40, .3); }
+/* Почини код S7: выбранная строка и исправления под кодом */
+.r28 .kz-line.j6-picked { background: rgba(250, 79, 40, .22); box-shadow: inset 3px 0 0 #FA4F28; }
+.r28 .j6-fixes { display: flex; flex-direction: column; gap: 6px; }
+/* Три пути для жизней S8: строки карточки правила — плашки веток; горит та, что сработала */
+.r28 .j6-goal { display: grid; gap: 4px; padding: 6px; border-left: 3px solid #FA4F28; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
+.r28 .j6-plate { display: block; padding: 3px 9px; border-radius: 7px; background: #F3F4F6; font: 600 14px/1.3 var(--r-font); color: #374151; transition: background .25s, color .25s, box-shadow .25s; }
+.r28 .j6-plate.is-lit { color: #fff; animation: r28Pop .3s ease-out; }
+.r28 .j6-plate.is-top.is-lit { background: #16A34A; }
+.r28 .j6-plate.is-mid.is-lit { background: #D97706; }
+.r28 .j6-plate.is-low.is-lit { background: #DC2626; }
+.r28 .j6-livesbar { gap: 8px; align-items: center; }
+.r28 .j6-livesbar .key-go { flex: 0 0 auto; min-width: 52px; font-family: var(--r-mono); }
+.r28 .j6-livesl { font: 700 14px/1.2 var(--r-font); color: #374151; }
+.r28 .j6-tblscene .kz-col:last-child, .r28 .j6-s8 .kz-col:last-child { gap: 8px; }
+
+@media (max-width: 759px) {
+  .r28 .kz-line .j6-ulab { margin-left: 6px; font-size: 10.5px; }
+  .r28 .j6-tbl { padding: 4px; font-size: 12px; }
+  .r28 .j6-tbl-h, .r28 .j6-tbl-r { padding: 2px 6px; gap: 6px; }
+  .r28 .j6-card { min-height: 38px; padding: 5px 10px; font-size: 13.5px; }
+  .r28 .j6-card code { font-size: 13px; }
+  .r28 .j6-cards { gap: 5px; }
+  .r28 .j6-plate { font-size: 12.5px; padding: 2px 8px; }
+  .r28 .j6-goal { gap: 3px; padding: 4px; }
+  .r28 .j6-livesl { font-size: 12.5px; }
+  .r28 .j6-livesbar .key-go { min-width: 46px; }
+}
+/* Маленький телефон: без «Расчёта» на экранах с таблицей и в S8 (true / false видно у строк) */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j6-tblscene .j4-calc, .r28 .j6-s8 .j4-calc, .r28 .j6-s7 .j4-calc { display: none; }
+  .r28 .j6-tbl-h { display: none; }
+}
+
+/* Телефон до 760 px высотой: код плотнее, «Память» спрятана, консоль ниже, кнопки ( ) > и запуск — одной строкой;
+   колонки не сжимаются под содержимое (иначе консоль ложилась на кнопки, 360×640). На 700 px и ниже при таблице прогонов консоль
+   прячется: вывод каждого прогона виден в таблице. */
+@media (max-width: 759px) and (max-height: 760px) {
+  .r28 .j6-tbl { gap: 1px; font-size: 11.5px; }
+  .r28 .j6-tbl-r b { font-size: 12px; }
+  .r28 .j1-sheet .kz-scene.j1-pair { justify-content: flex-start; flex-shrink: 0; }
+  .r28 .j1-sheet .kz-scene.j1-pair .kz-code.kz-code-sm { font-size: 13px; }
+  .r28 .j1-sheet .kz-scene.j1-pair .kz-code.kz-code-sm > .kz-line { min-height: 0; padding-top: 0; padding-bottom: 0; }
+  .r28 .j1-sheet .kz-scene.j1-pair .kz-code.kz-code-sm > .kz-line:has(.kz-gap) { min-height: 27px; }
+  .r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) > .kz-col:last-child { flex: 0 0 auto; min-height: auto; }
+  .r28 .j1-sheet .kz-scene.j1-pair .j1-concard { flex: none !important; height: 62px !important; min-height: 0 !important; }
+  .r28 .j1-sheet .kz-scene.j1-pair .j2-side .j2-mem { display: none; }
+  .r28 .j6-tbl-r { padding-top: 1px; padding-bottom: 1px; }
+  .r28 .j1-sheet .j5-rule { padding: 5px 10px; font-size: 13px; }
+  .r28 .j6-goal { gap: 2px; padding: 3px; }
+  .r28 .j6-plate { padding: 1px 8px; font-size: 12px; }
+  .r28 .j1-sheet .keys:has(.key-b.mono) { flex-wrap: nowrap; }
+  .r28 .j1-sheet .keys:has(.key-b.mono) > .key-b:not(.key-go) { flex: 0 0 40px; min-width: 40px; padding-left: 0; padding-right: 0; }
+  .r28 .j1-sheet .keys:has(.key-b.mono) > .key-go { flex: 1 1 auto; min-width: 0; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j6-tblscene > .kz-col:last-child:has(.j6-tbl) .j1-concard { display: none; }
+}
+/* Телефон: метка true / false на строке с полем — поверх правого края, иначе поле переносит ответ на вторую строку */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { position: relative; }
+  .r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap).j5-ct::after, .r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap).j5-cf::after { position: absolute; right: 6px; top: 50%; translate: 0 -50%; margin: 0; }
+}
+/* S8, этап 2: плашки — кнопки пути; выбранная обведена оранжевым */
+.r28 .j6-platebtn { width: 100%; border: 2px solid transparent; text-align: left; cursor: pointer; }
+.r28 .j6-platebtn:not(:disabled):hover { border-color: rgba(250, 79, 40, .45); }
+.r28 .j6-platebtn.is-sel { border-color: #FA4F28; box-shadow: 0 0 0 3px rgba(250, 79, 40, .25); background: #FFF4EF; }
+.r28 .j6-platebtn.is-lit:disabled { opacity: 1; }
+/* Маленький телефон (360×640): в выводе без «Памяти» (значение видно в строке let), карточки сундуков S5 ниже */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j1-end .j2-side .j2-mem { display: none; }
+  .r28 .j6-s5 .j6-card { min-height: 34px; padding-top: 4px; padding-bottom: 4px; }
+}
+/* Маленький телефон с открытым образцом (третья ступень): консоль и образец ниже, чтобы кнопки остались над нижней полосой */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j1-sheet .kz-scene.j1-pair:has(.kz-helpcode) .j1-concard { height: 40px !important; }
+  .r28 .j1-sheet .kz-scene.j1-pair .kz-helpcode { padding-top: 3px; padding-bottom: 3px; }
+  .r28 .j6-s8:has(.kz-helpcode) .j6-plate { padding-top: 0; padding-bottom: 0; line-height: 1.25; }
+}

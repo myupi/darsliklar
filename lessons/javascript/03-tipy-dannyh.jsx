@@ -6832,9 +6832,9 @@ const CANON_SCREEN_CSS = CANON_SCREEN_CSS_BASE + CANON_MECH_CSS + CANON_DZ_CSS +
 // ЗАМЫСЕЛ. Коди сохраняет игру «Kodi Run»: имя героя, монеты, есть ли ключ — три вида данных: string (текст в кавычках),
 // number (число, считается), boolean (true / false). В «Памяти» коробки окрашены по типу; typeof называет тип.
 // Загадка: Коди уверен, что "10" плюс 5 — пятнадцать; разгадка — текст и число склеиваются: 105.
-// Дуга (17): крючок → показ string → какой тип → показ number → что в консоли → показ boolean → положи true →
-// показ typeof → что скажет typeof → показ «плюс склеивает» → исправь 5010 → что в консоли → найди строку →
-// строка целиком → сохранение игры → верно или нет → вывод.
+// Дуга (02.12.2026, по методическому разбору): крючок «какая коробка с числом?» → показы string, number, boolean →
+// какой тип → положи в коробки текст, число, «да» → показ typeof → что скажет typeof → строка целиком → показ «плюс» →
+// что в консоли → исправь 5010 → сложит или склеит → где склеилось → собери сообщение → своё сохранение → верно или нет → вывод.
 // ОБРАЩЕНИЕ: UZ — Siz, RU — «ты» без рода, EN — «you».
 // =============================================================================
 const META = {
@@ -6880,32 +6880,44 @@ const UI = {
 // ─────────────────────────────────────────────────────────────────────────────
 // ТЕКСТЫ. Звучат: say, steps, ok, msgs, hints, help, why, right, wrong …; печатаются: eyebrow, ask, q, code, opts, v.
 // ─────────────────────────────────────────────────────────────────────────────
+// Похвалы раундов — чередуются (rightOf в экранах).
+const RIGHT4 = [L3("To'g'ri!", 'Верно!', 'Right!'), L3('Xuddi shunday!', 'Точно!', 'Exactly!'), L3("Zo'r!", 'Здорово!', 'Nice!'), L3('Qoyil!', 'Отлично!', 'Great!')];
 const C = {
   s1: {
     eyebrow: L3("O'yinni saqlash", 'Сохранение игры', 'Saving the game'),
-    say: L3("Salom! «Kodi Run» o'yinini saqlashim kerak: qahramon ismi, tangalar soni va kalit bormi, yo'qmi. Kodga qarang va «O'yinni saqlash» tugmasini bosing.",
-      'Привет! Мне нужно сохранить игру «Kodi Run»: имя героя, сколько монет и есть ли ключ. Посмотри на код и нажми «Сохранить игру».',
-      'Hi! I need to save “Kodi Run”: the hero’s name, how many coins, and whether there’s a key. Look at the code and tap “Save the game”.'),
-    works: L3("Saqlandi! Xotirada uchta quti, lekin ular har xil rangda. Ichidagi narsalar ham har xil: matn, son va ha yoki yo'q. Bular ma'lumot turlari.",
-      'Сохранено! В памяти три коробки, но они разного цвета. И внутри разное: текст, число и «да» или «нет». Это типы данных.',
-      'Saved! Memory has three boxes, but they’re different colors. What’s inside is different too: text, a number, and yes or no. These are data types.'),
+    say: L3("Salom! «Kodi Run» o'yinini saqlashim kerak: qahramonning ismi, tangalar soni va kalit bormi, yo'qmi. Sizningcha, kompyuter bularning hammasini bir xil saqlarmikan? Qani, «O'yinni saqlash»ni bosing!",
+      'Привет! Мне нужно сохранить игру «Kodi Run»: имя героя, сколько монет и есть ли ключ. Как думаешь, компьютер хранит всё это одинаково? Нажми «Сохранить игру»!',
+      'Hi! I need to save “Kodi Run”: the hero’s name, how many coins, and whether there’s a key. Do you think the computer stores all of it the same way? Tap “Save the game”!'),
+    works: L3("Voy, qarang! Xotirada uchta quti paydo bo'ldi, lekin hammasi har xil rangda! Nimaga ekan? Keling, tekshirib ko'ramiz: qaysi qutida son turibdi? Shu qutini bosing.",
+      'Ого, смотри! В памяти появились три коробки, и все разного цвета! Почему? Давай проверим: в какой коробке лежит число? Нажми на неё.',
+      'Whoa, look! Three boxes appeared in Memory, and they’re all different colors! Why? Let’s check: which box holds a number? Tap it.'),
+    pickStr: L3("Bu qutida Kodi turibdi: harflar, yana qo'shtirnoq ichida. Bu son emas-ku! Raqamlarni qidiring.",
+      'В этой коробке Kodi: буквы, да ещё в кавычках. Это же не число! Ищи цифры.',
+      'This box holds Kodi: letters, and in quotes too. That’s not a number! Look for digits.'),
+    pickBool: L3("Bu qutida true turibdi. U ha yoki yo'q degani, son emas. Raqamlar qaysi qutida ekan?",
+      'В этой коробке true. Это «да» или «нет», а не число. В какой же коробке цифры?',
+      'This box holds true. It means yes or no, not a number. So which box has digits?'),
+    picked: L3("Topdingiz! coins qutisi yashil, ichida yuz yigirma turibdi. Har bir ma'lumot turining o'z rangi bor: matn to'q sariq, son yashil, ha yoki yo'q esa ko'k. Bular ma'lumot turlari deyiladi.",
+      'Точно! Коробка coins зелёная, в ней сто двадцать. У каждого вида данных свой цвет: текст оранжевый, число зелёное, а «да» или «нет» синее. Это и есть типы данных.',
+      'Found it! The coins box is green, with one hundred twenty inside. Each kind of data has its own color: text is orange, a number is green, and yes or no is blue. These are called data types.'),
     riddle: L3("Bugun ma'lumot turlarini o'rganamiz. Lekin oldin topishmoq. Men ishonaman: qo'shtirnoqdagi o'n plyus besh, bu o'n besh. Men haqmanmi? Dars oxirida bilamiz.",
       'Сегодня изучаем типы данных. Но сначала загадка. Я уверен: десять в кавычках плюс пять — это пятнадцать. Прав ли я? Узнаем в конце урока.',
       'Today we learn data types. But first, a riddle. I’m sure that ten in quotes plus five is fifteen. Am I right? We’ll find out at the end of the lesson.'),
-    ask: L3("«O'yinni saqlash» ni bosing", 'Нажми «Сохранить игру»', 'Tap “Save the game”'),
+    ask: L3("«O'yinni saqlash»ni bosing", 'Нажми «Сохранить игру»', 'Tap “Save the game”'),
+    askPick: L3('Son turgan qutini bosing', 'Нажми коробку с числом', 'Tap the box with a number'),
     askDone: L3("Topishmoq: qo'shtirnoqdagi o'n plyus besh, nechchi?", 'Загадка: десять в кавычках плюс пять — сколько?', 'Riddle: ten in quotes plus five, how much?')
   },
   s2: {
     eyebrow: L3('string — matn', 'string — текст', 'string is text'),
-    say: L3("Birinchi tur: string, ya'ni matn degani. Kuzating.", 'Первый тип — string, то есть текст. Смотри.', 'The first type: string, which means text. Watch.'),
+    say: L3("Birinchi tur: string, ya'ni matn degani. Qani, kodda matn qanday yozilishini ko'rib chiqamiz.", 'Первый тип — string, то есть текст. Давай посмотрим, как текст пишется в коде.', 'The first type: string, which means text. Let’s see how text is written in code.'),
     steps: [
-      L3("Qo'shtirnoq ichidagi hamma narsa matn: so'z, harf, hatto raqam ham. Quti to'q sariq rangda, ostida string yozuvi.", 'Всё, что в кавычках, — текст: слово, буква, даже цифры. Коробка оранжевая, под значением написано string.', 'Everything in quotes is text: a word, a letter, even digits. The box is orange, and string is written under the value.'),
+      L3("Qo'shtirnoq ichidagi hamma narsa matn bo'ladi. hero qutisi to'q sariq, ostida string yozuvi turibdi.", 'Всё, что в кавычках, — текст. Коробка hero оранжевая, под значением написано string.', 'Everything in quotes is text. The hero box is orange, and string is written under the value.'),
       L3("Qo'shtirnoq ikki xil bo'ladi: qo'sh va yakka. Ikkalasi ham matn. Faqat boshida va oxirida bir xil bo'lsin.", 'Кавычки бывают двойные и одинарные. Обе дают текст. Главное — в начале и в конце одинаковые.', 'Quotes can be double or single. Both make text. Just keep the same kind at the start and the end.'),
-      L3("Matnlarni plyus bilan yopishtirsa bo'ladi. O'rtadagi bo'sh joy ham matn, aks holda so'zlar yopishib qoladi.", 'Тексты можно склеить плюсом. Пробел посередине — тоже текст, иначе слова слипнутся.', 'Texts can be glued with a plus. The space in the middle is text too, otherwise the words stick together.')
+      L3("Diqqat qiling: raqamlar ham qo'shtirnoq ichida bo'lsa, matn bo'lib qoladi. code qutisi ham to'q sariq. Bu son emas, shunchaki yozuv.", 'Внимание: цифры в кавычках — тоже текст. Коробка code тоже оранжевая. Это не число, а просто надпись.', 'Careful: digits in quotes are text too. The code box is orange as well. It’s not a number, just writing.')
     ],
     help: [
       L3("Qo'shtirnoqlarga va to'q sariq qutilarga qarang.", 'Смотри на кавычки и оранжевые коробки.', 'Look at the quotes and the orange boxes.'),
-      L3("string bu qo'shtirnoq ichidagi matn. Plyus matnlarni yopishtiradi.", 'string — текст в кавычках. Плюс склеивает тексты.', 'string is text in quotes. A plus glues texts together.'),
+      L3("string bu qo'shtirnoq ichidagi matn. Ichida harf ham, raqam ham bo'lishi mumkin.", 'string — текст в кавычках. Внутри могут быть и буквы, и цифры.', 'string is text in quotes. It can hold letters and digits.'),
       L3("Xuddi telefondagi xabar kabi: harflar, so'zlar va hatto raqamlar ham bitta matn.", 'Как сообщение в телефоне: буквы, слова и даже цифры — всё один текст.', 'Like a message on your phone: letters, words and even digits are all one text.')
     ],
     ask: L3("string qanday ishlashini kuzating", 'Смотри, как работает string', 'Watch how string works'),
@@ -6913,29 +6925,29 @@ const C = {
   },
   s3: {
     eyebrow: L3('Qaysi tur?', 'Какой тип?', 'Which type?'),
-    say: L3("Har bir qiymatning turini toping: matn, son yoki ha-yo'q. Qo'shtirnoqlarga diqqat qiling!",
-      'Найди тип каждого значения: текст, число или «да-нет». Следи за кавычками!',
-      'Find the type of each value: text, number, or yes-no. Watch the quotes!'),
+    say: L3("Endi har bir qiymatning turini toping: matn, son yoki boolean. Qo'shtirnoqlarga diqqat qiling!",
+      'Теперь найди тип каждого значения: текст, число или boolean. Следи за кавычками!',
+      'Now find the type of each value: text, number, or boolean. Watch the quotes!'),
     ask: L3("Bu qiymat qaysi turda?", 'Какого типа это значение?', 'What type is this value?'),
     rounds: [
       { v: '"Kodi"', a: 'string', why: L3("Qo'shtirnoqda, demak matn.", 'В кавычках — значит текст.', 'It’s in quotes, so it’s text.') },
       { v: '42', a: 'number', why: L3("Qo'shtirnoqsiz raqam, demak son.", 'Цифры без кавычек — значит число.', 'Digits without quotes, so it’s a number.') },
-      { v: 'true', a: 'boolean', why: L3("true qo'shtirnoqsiz, demak ha-yo'q turi.", 'true без кавычек — значит тип «да-нет».', 'true without quotes, so it’s the yes-no type.') },
+      { v: 'true', a: 'boolean', why: L3("true qo'shtirnoqsiz yozilgan, demak bu boolean: ha yoki yo'q degani.", 'true без кавычек — значит boolean, «да» или «нет».', 'true without quotes, so it’s a boolean: yes or no.') },
       { v: '"42"', a: 'string', why: L3("Raqam, lekin qo'shtirnoqda. Demak bu matn.", 'Цифры, но в кавычках. Значит, это текст.', 'Digits, but in quotes. So it’s text.') },
       { v: '3.5', a: 'number', why: L3("Kasr son ham son. Nuqta bilan yoziladi.", 'Дробь — тоже число. Пишется через точку.', 'A decimal is a number too. It’s written with a dot.') },
       { v: '"false"', a: 'string', why: L3("false, lekin qo'shtirnoqda. Demak bu matn.", 'false, но в кавычках. Значит, это текст.', 'false, but in quotes. So it’s text.') }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
+    right: RIGHT4,
     hint1: L3("Oldin qo'shtirnoqqa qarang: ular bormi?", 'Сначала посмотри на кавычки: они есть?', 'First look at the quotes: are they there?'),
-    hint2: L3("Qo'shtirnoq bor bo'lsa, matn. Yo'q bo'lsa: raqam bu son, true yoki false bu ha-yo'q.", 'Есть кавычки — текст. Нет: цифры — число, true или false — «да-нет».', 'Quotes mean text. No quotes: digits are a number, true or false is yes-no.'),
-    ok: L3("Barakalla! Siz uchta turni qo'shtirnoqqa qarab ajratasiz.", 'Молодец! Ты различаешь три типа по кавычкам.', 'Well done! You can tell the three types apart by the quotes.')
+    hint2: L3("Qo'shtirnoq bor bo'lsa, matn. Yo'q bo'lsa: raqamlar son bo'ladi, true yoki false esa boolean.", 'Есть кавычки — текст. Нет: цифры — число, а true или false — boolean.', 'Quotes mean text. No quotes: digits are a number, and true or false is a boolean.'),
+    ok: L3("Juda zo'r! Endi uchta turni qo'shtirnoqqa qarab ajrata olasiz.", 'Здорово! Теперь ты различаешь три типа по кавычкам.', 'Great job! Now you can tell the three types apart by the quotes.')
   },
   s4: {
     eyebrow: L3('number — son', 'number — число', 'number is a number'),
-    say: L3("Ikkinchi tur: number, ya'ni son degani. Sonlar bilan JavaScript hisoblaydi. Kuzating.", 'Второй тип — number, то есть число. С числами JavaScript считает. Смотри.', 'The second type: number. JavaScript does math with numbers. Watch.'),
+    say: L3("Ikkinchi tur: number, ya'ni son degani. Sonlar bilan JavaScript hisob-kitob qiladi. Keling, bir hisoblab ko'ramiz!", 'Второй тип — number, то есть число. С числами JavaScript считает. Давай посчитаем!', 'The second type: number. JavaScript does math with numbers. Let’s count something!'),
     steps: [
-      L3("Son qo'shtirnoqsiz yoziladi. Qutilar yashil, ostida number.", 'Число пишут без кавычек. Коробки зелёные, под значением number.', 'A number is written without quotes. The boxes are green, with number under the value.'),
-      L3("Sonlar bilan hisoblash mumkin: bir yuz yigirmadan qirq beshni ayiramiz, qoladi yetmish besh. Konsolda son ko'k rangda.", 'С числами можно считать: из ста двадцати вычитаем сорок пять, остаётся семьдесят пять. В консоли число синее.', 'You can do math with numbers: one hundred twenty minus forty-five leaves seventy-five. In the console the number is blue.'),
+      L3("Son qo'shtirnoqsiz yoziladi. Qutilar yashil, ostida number yozuvi turibdi.", 'Число пишут без кавычек. Коробки зелёные, под значением number.', 'A number is written without quotes. The boxes are green, with number under the value.'),
+      L3("Sonlar bilan hisoblash mumkin: yuz yigirmadan qirq beshni ayiramiz, yetmish besh qoladi. Konsolda son ko'k rangda chiqadi.", 'С числами можно считать: из ста двадцати вычитаем сорок пять, остаётся семьдесят пять. В консоли число синее.', 'You can do math with numbers: one hundred twenty minus forty-five leaves seventy-five. In the console the number is blue.'),
       L3("Kasr son nuqta bilan yoziladi: ikki butun o'ndan besh. Vergul emas, nuqta! Ikkiga ko'paytirsak, besh.", 'Дробное число пишут через точку: два и пять десятых. Не запятая, а точка! Умножим на два — пять.', 'A decimal is written with a dot: two point five. Not a comma, a dot! Times two is five.')
     ],
     help: [
@@ -6948,26 +6960,27 @@ const C = {
   },
   s5: {
     eyebrow: L3('Konsolda nima?', 'Что в консоли?', 'What’s in the console?'),
-    say: L3("Konsolda nima chiqishini taxmin qiling. Qutilarning turiga qarang.", 'Угадай, что появится в консоли. Смотри на типы коробок.', 'Guess what the console will show. Look at the types of the boxes.'),
+    say: L3("Konsolda nima chiqishini taxmin qiling. Koddagi qo'shtirnoqlarga qarang: son yoki matn?", 'Угадай, что появится в консоли. Смотри на кавычки в коде: число или текст?', 'Guess what the console will show. Look at the quotes in the code: a number or text?'),
     ask: L3("Konsolda nima chiqadi?", 'Что появится в консоли?', 'What will the console show?'),
     rounds: [
       { code: ['let a = 7;', 'let b = 3;', 'console.log(a + b);'], opts: ['73', '10', 'a + b'], a: 1,
         why: L3("Ikkalasi ham son, plyus ularni qo'shadi: o'n.", 'Оба — числа, плюс их складывает: десять.', 'Both are numbers, so the plus adds them: ten.') },
-      { code: ['let first = "Kodi";', 'let last = "Run";', 'console.log(first + last);'], opts: ['KodiRun', 'Kodi Run', 'err'], a: 0,
-        why: L3("Ikki matn yopishdi. Bo'sh joyni JavaScript o'zi qo'ymaydi.", 'Два текста склеились. Пробел JavaScript сам не ставит.', 'Two texts got glued. JavaScript doesn’t add a space by itself.') },
-      { code: ['let half = 2.5;', 'console.log(half * 2);'], opts: ['5', '2.52.5', '4'], a: 0,
-        why: L3("Kasr son ham son: ikki butun o'ndan besh ikki marta, besh.", 'Дробь — тоже число: два с половиной дважды — пять.', 'A decimal is a number too: two point five twice is five.') }
+      { code: ['let level = "3";', 'console.log(level + 1);'], opts: ['4', '31', 'err'], a: 1,
+        why: L3("level qutisida qo'shtirnoqdagi uch, ya'ni matn. Plyus unga birni yopishtirdi: uch va bir, o'ttiz bir.", 'В level тройка в кавычках — текст. Плюс приклеил к ней единицу: тридцать один.', 'level holds three in quotes, which is text. Plus glued a one onto it: thirty-one.') },
+      { code: L3(['let level = 3;', 'console.log("Daraja: " + level);'], ['let level = 3;', 'console.log("Уровень: " + level);'], ['let level = 3;', 'console.log("Level: " + level);']),
+        opts: L3(['Daraja: level', 'Daraja: 3', '3'], ['Уровень: level', 'Уровень: 3', '3'], ['Level: level', 'Level: 3', '3']), a: 1,
+        why: L3("Matnga qutidagi uch yopishdi: Daraja, uch.", 'К тексту приклеилась тройка из коробки.', 'The three from the box got glued to the text.') }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
-    hint1: L3("Xotiradagi qutilarning rangiga qarang: son yoki matn?", 'Посмотри на цвет коробок в памяти: число или текст?', 'Look at the box colors in memory: number or text?'),
-    hint2: L3("Son plyus son qo'shiladi. Matn plyus matn yopishadi.", 'Число плюс число — складываются. Текст плюс текст — склеиваются.', 'Number plus number adds up. Text plus text glues together.'),
+    right: RIGHT4,
+    hint1: L3("Koddagi qo'shtirnoqlarga qarang: ular bormi?", 'Посмотри на кавычки в коде: они есть?', 'Look at the quotes in the code: are they there?'),
+    hint2: L3("Faqat sonlar bo'lsa, qo'shadi. Bittasi matn bo'lsa ham, yopishtiradi.", 'Только числа — складывает. Хоть одно текст — склеивает.', 'Only numbers: it adds. Any text: it glues.'),
     ok: L3("Ajoyib! Son hisoblanadi, matn yopishadi.", 'Отлично! Числа считаются, тексты склеиваются.', 'Excellent! Numbers get calculated, texts get glued.')
   },
   s6: {
     eyebrow: L3("boolean — ha yoki yo'q", 'boolean — да или нет', 'boolean is yes or no'),
-    say: L3("Uchinchi tur eng oddiysi: boolean, ya'ni faqat ikki javob, ha yoki yo'q degani. Kuzating.", 'Третий тип самый простой: boolean — всего два ответа, «да» или «нет». Смотри.', 'The third type is the simplest: boolean, just two answers, yes or no. Watch.'),
+    say: L3("Uchinchi tur eng oddiysi: boolean. Unda faqat ikki javob bor: ha yoki yo'q. Kalit bormi? O'yin tugadimi? Mana shunaqa savollarga boolean javob beradi.", 'Третий тип самый простой: boolean. В нём всего два ответа: «да» или «нет». Ключ есть? Игра закончилась? Вот на такие вопросы и отвечает boolean.', 'The third type is the simplest: boolean. It has only two answers: yes or no. Is there a key? Is the game over? That’s the kind of question a boolean answers.'),
     steps: [
-      L3("true bu ha degani. hasKey, ya'ni kalit bormi? Ha. Quti ko'k rangda.", 'true — это «да». hasKey: ключ есть? Да. Коробка синяя.', 'true means yes. hasKey: is there a key? Yes. The box is blue.'),
+      L3("true bu ha degani. hasKey qutisi so'raydi: kalit bormi? Ha. Quti ko'k rangda.", 'true — это «да». hasKey: ключ есть? Да. Коробка синяя.', 'true means yes. hasKey: is there a key? Yes. The box is blue.'),
       L3("false bu yo'q degani. isGameOver: o'yin tugadimi? Yo'q. true va false qo'shtirnoqsiz yoziladi.", 'false — это «нет». isGameOver: игра закончилась? Нет. true и false пишут без кавычек.', 'false means no. isGameOver: is the game over? No. true and false are written without quotes.'),
       L3("Diqqat qiling: qo'shtirnoqdagi true endi boolean emas, oddiy matn. Qutining rangiga qarang: to'q sariq.", 'Внимание: true в кавычках — уже не boolean, а обычный текст. Посмотри на цвет коробки: оранжевая.', 'Careful: true in quotes isn’t a boolean anymore, it’s plain text. Look at the box color: orange.')
     ],
@@ -6980,38 +6993,66 @@ const C = {
     askDone: L3("boolean — true yoki false, qo'shtirnoqsiz", 'boolean — true или false, без кавычек', 'boolean: true or false, no quotes')
   },
   s7: {
-    eyebrow: L3("Ha deb yozing", 'Запиши «да»', 'Write “yes”'),
-    say: L3("Qahramon poygada yutdi! isWinner qutisiga «ha» qiymatini soling. Esingizdami, JavaScript'da ha qanday yoziladi?",
-      'Герой выиграл гонку! Положи в коробку isWinner значение «да». Помнишь, как в JavaScript пишется «да»?',
-      'The hero won the race! Put the value “yes” into the isWinner box. Remember how JavaScript writes yes?'),
-    ask: L3("isWinner qutisiga «ha» soling", 'Положи в isWinner «да»', 'Put “yes” into isWinner'),
+    eyebrow: L3('Qutiga soling', 'Положи в коробку', 'Fill the boxes'),
+    say: L3("Endi navbat sizga! Ikkita quti bor: biriga matn, biriga son solasiz. Natijani Xotiradagi rangdan bilib olasiz. Birinchisi: hero qutisiga qahramonning ismini yozing.", 'Теперь ты! Есть две коробки: в одну положишь текст, в другую число. Результат узнаешь по цвету в «Памяти». Первая: впиши в hero имя героя.', 'Your turn! There are two boxes: text goes in one, a number in the other. You’ll see the result by the color in Memory. First: write the hero’s name into hero.'),
+    rounds: [
+      { name: 'hero', want: 'string', sample: '"Kodi"', ph: L3('…', '…', '…'),
+        ask: L3("hero qutisiga ismni matn qilib soling", 'Положи в hero имя — текстом', 'Put a name into hero as text'),
+        ok: L3("Zo'r! Quti to'q sariq bo'ldi, demak matn. Endi coins qutisi: tangalar sonini yozing.", 'Супер! Коробка оранжевая — значит, текст. Теперь коробка coins: впиши, сколько монет.', 'Awesome! The box turned orange, so it’s text. Now the coins box: write how many coins.'),
+        hints: [
+          L3("Ism bu matn. Matn qanday yozilardi, esingizdami?", 'Имя — это текст. Помнишь, как пишется текст?', 'A name is text. Remember how text is written?'),
+          L3("Matn qo'shtirnoq ichida yoziladi: oldin qo'shtirnoq, keyin ism, oxirida yana qo'shtirnoq.", 'Текст пишут в кавычках: кавычка, имя, снова кавычка.', 'Text goes in quotes: a quote, the name, then another quote.'),
+          L3("Namunadagidek yozing va ishga tushiring.", 'Напиши как в образце и запусти.', 'Write it like the example and run.')
+        ] },
+      { name: 'coins', want: 'number', sample: '50', ph: L3('…', '…', '…'),
+        ask: L3('coins qutisiga tangalar sonini soling', 'Положи в coins количество монет', 'Put the number of coins into coins'),
+        ok: L3("Ajoyib! Quti yashil bo'ldi, demak son. Yana bitta, uchinchi tur ham bor. U bilan hozir tanishamiz.", 'Отлично! Коробка зелёная — значит, число. Есть ещё и третий тип, сейчас познакомимся.', 'Excellent! The box is green, so it’s a number. There’s a third type too, and we’ll meet it now.'),
+        hints: [
+          L3("Tangalar soni bu son. Son qo'shtirnoq bilan yoziladimi?", 'Количество монет — это число. Число пишут в кавычках?', 'The number of coins is a number. Is a number written in quotes?'),
+          L3("Son faqat raqamlar bilan, qo'shtirnoqsiz yoziladi.", 'Число пишут только цифрами, без кавычек.', 'A number is written in digits only, without quotes.'),
+          L3("Masalan, ellikni raqamlar bilan yozing.", 'Например, напиши цифрами пятьдесят.', 'For example, write fifty in digits.')
+        ] },
+      { name: 'isWinner', want: 'boolean', sample: 'true', ph: L3('…', '…', '…'),
+        ask: L3("isWinner qutisiga «ha» soling", 'Положи в isWinner «да»', 'Put “yes” into isWinner'),
+        ok: L3("Qoyil! Quti ko'k, ichida true turibdi.", 'Здорово! Коробка синяя, внутри true.', 'Great! The box is blue, with true inside.'),
+        hints: [
+          L3("Ha va yo'q uchun JavaScript ikkita inglizcha so'zni biladi.", 'Для «да» и «нет» в JavaScript есть два английских слова.', 'JavaScript has two English words for yes and no.'),
+          L3("Ha bu true, yo'q bu false. Qo'shtirnoqsiz va kichik harflar bilan yoziladi.", '«Да» — true, «нет» — false. Без кавычек и маленькими буквами.', 'Yes is true, no is false. No quotes, lowercase.'),
+          L3("true deb yozing va ishga tushiring.", 'Напиши true и запусти.', 'Type true and run.')
+        ] }
+    ].slice(0, 2),   // тема 5 (02.12.2026): две коробки — текст и число; boolean — следующим показом s6
     msgs: {
       empty: L3("Bo'sh joyga qiymat yozing.", 'Впиши значение в пропуск.', 'Type a value into the gap.'),
-      quoted: L3("Qutiga qarang: u to'q sariq, ya'ni matn. Qo'shtirnoqsiz yozing, shunda boolean bo'ladi.", 'Посмотри на коробку: она оранжевая, значит, текст. Напиши без кавычек — тогда будет boolean.', 'Look at the box: it’s orange, so it’s text. Write it without quotes so it becomes a boolean.'),
-      cap: L3("JavaScript katta harfni boshqa so'z deb o'ylaydi. true kichik harflar bilan yoziladi.", 'JavaScript считает большую букву другим словом. true пишут маленькими буквами.', 'JavaScript sees a capital letter as a different word. true is written in lowercase.'),
-      word: L3("JavaScript bu so'zni tanimaydi. U faqat inglizcha ikki so'zni biladi: true va false.", 'JavaScript не знает это слово. Он знает только два английских слова: true и false.', 'JavaScript doesn’t know this word. It only knows two English words: true and false.'),
-      no: L3("false bu yo'q degani. Qahramon yutdi, demak ha kerak.", 'false — это «нет». Герой выиграл, значит нужно «да».', 'false means no. The hero won, so we need yes.'),
-      other: L3("Bu boolean emas. Ha uchun bitta so'z bor, qo'shtirnoqsiz.", 'Это не boolean. Для «да» есть одно слово, без кавычек.', 'That’s not a boolean. There’s one word for yes, without quotes.')
+      strNoQuote: L3("JavaScript bu so'zni quti nomi deb o'yladi va shunday qutini qidirdi. Matn bo'lishi uchun ismni qo'shtirnoq ichiga oling.", 'JavaScript принял это слово за имя коробки и стал её искать. Чтобы был текст, возьми имя в кавычки.', 'JavaScript took this word for a box name and went looking for it. To make it text, put the name in quotes.'),
+      strQuoteEnd: L3("Qo'shtirnoq ochildi, lekin yopilmadi. Matnning boshida ham, oxirida ham bir xil qo'shtirnoq tursin.", 'Кавычка открылась, но не закрылась. В начале и в конце текста — одинаковые кавычки.', 'A quote opened but never closed. Put the same quote at the start and the end of the text.'),
+      strOther: L3("JavaScript buni tushunmadi. Ismni qo'shtirnoq ichiga yozing, boshqa hech narsa qo'shmang.", 'JavaScript этого не понял. Напиши имя в кавычках и больше ничего не добавляй.', 'JavaScript didn’t understand that. Write the name in quotes and add nothing else.'),
+      strIsNum: L3("Quti yashil bo'lib qoldi, demak ichida son. Ism esa matn bo'ladi: uni qo'shtirnoq ichiga yozing.", 'Коробка стала зелёной — значит, внутри число. А имя — это текст: напиши его в кавычках.', 'The box turned green, so there’s a number inside. A name is text: write it in quotes.'),
+      strIsBool: L3("Quti ko'k bo'lib qoldi: bu alohida tur, u bilan hozir tanishamiz. Ism esa matn: uni qo'shtirnoq ichiga yozing.", 'Коробка стала синей: это отдельный тип, с ним познакомимся сейчас. А имя — текст: напиши его в кавычках.', 'The box turned blue: that’s a separate type, we’ll meet it soon. A name is text: write it in quotes.'),
+      strEmpty: L3("Qo'shtirnoq bor, lekin ichi bo'm-bo'sh. Ichiga ism yozing.", 'Кавычки есть, но внутри пусто. Впиши туда имя.', 'The quotes are there, but they’re empty. Write a name inside.'),
+      numWord: L3("JavaScript bu so'zni tanimadi. Son so'z bilan emas, raqamlar bilan yoziladi: masalan, ellik.", 'JavaScript не знает такого слова. Число пишут не словами, а цифрами: например, пятьдесят.', 'JavaScript doesn’t know that word. A number is written in digits, not words: for example, fifty.'),
+      numComma: L3("Son ichida vergul turibdi. Butun sonni vergulsiz yozing, kasr bo'lsa, nuqta qo'ying.", 'В числе стоит запятая. Целое число пиши без запятой, а дробь — через точку.', 'There’s a comma in the number. Write a whole number without a comma, and use a dot for a decimal.'),
+      numQuoted: L3("Quti to'q sariq bo'ldi: qo'shtirnoq ichidagi raqam matn bo'ladi. Qo'shtirnoqlarni olib tashlang.", 'Коробка стала оранжевой: цифры в кавычках — это текст. Убери кавычки.', 'The box turned orange: digits in quotes are text. Remove the quotes.'),
+      numOther: L3("Bu son emas. Tangalar sonini faqat raqamlar bilan yozing.", 'Это не число. Напиши количество монет только цифрами.', 'That’s not a number. Write the number of coins in digits only.'),
+      boolQuoted: L3("Qutiga qarang: u to'q sariq, demak matn. Qo'shtirnoqsiz yozing, shunda boolean bo'ladi.", 'Посмотри на коробку: она оранжевая, значит, текст. Напиши без кавычек — тогда будет boolean.', 'Look at the box: it’s orange, so it’s text. Write it without quotes so it becomes a boolean.'),
+      boolCap: L3("JavaScript katta harfni boshqa so'z deb o'ylaydi. true kichik harflar bilan yoziladi.", 'JavaScript считает большую букву другим словом. true пишут маленькими буквами.', 'JavaScript sees a capital letter as a different word. true is written in lowercase.'),
+      boolWord: L3("JavaScript bu so'zni tanimaydi. U ha va yo'q uchun faqat ikki inglizcha so'zni biladi: true va false.", 'JavaScript не знает это слово. Для «да» и «нет» он знает только два английских слова: true и false.', 'JavaScript doesn’t know this word. For yes and no it only knows two English words: true and false.'),
+      boolNo: L3("false bu yo'q degani. Qahramon yutdi, demak ha kerak.", 'false — это «нет». Герой выиграл, значит, нужно «да».', 'false means no. The hero won, so we need yes.'),
+      boolOther: L3("Bu boolean emas. Ha uchun bitta so'z bor, u qo'shtirnoqsiz yoziladi.", 'Это не boolean. Для «да» есть одно слово, без кавычек.', 'That’s not a boolean. There’s one word for yes, without quotes.')
     },
-    hints: [
-      L3("Ha va yo'q uchun JavaScript'da ikkita inglizcha so'z bor.", 'Для «да» и «нет» в JavaScript есть два английских слова.', 'JavaScript has two English words for yes and no.'),
-      L3("Ha bu true, yo'q bu false. Qo'shtirnoqsiz va kichik harflar bilan.", '«Да» — true, «нет» — false. Без кавычек и маленькими буквами.', 'Yes is true, no is false. No quotes, lowercase.'),
-      L3("true deb yozing va ishga tushiring.", 'Напиши true и запусти.', 'Type true and run.')
-    ],
-    ok: L3("Zo'r! Quti ko'k: isWinner ichida true. Qahramon g'olib!", 'Супер! Коробка синяя: в isWinner лежит true. Герой — победитель!', 'Awesome! The box is blue: isWinner holds true. The hero is a winner!')
+    ok: L3("Ikkala quti tayyor: to'q sariq matn va yashil son. Ikkalasini o'zingiz soldingiz!", 'Обе коробки готовы: оранжевый текст и зелёное число. Обе — твоими руками!', 'Both boxes are ready: orange text and a green number. You filled both yourself!')
   },
   s8: {
     eyebrow: L3('typeof — tur qanday?', 'typeof — какой тип?', 'typeof: which type?'),
-    say: L3("Qutidagi qiymatning turini JavaScript'ning o'zidan so'rash mumkin. Buning uchun typeof so'zi bor. Kuzating.", 'Тип значения в коробке можно спросить у самого JavaScript. Для этого есть слово typeof. Смотри.', 'You can ask JavaScript itself what type a value is. There’s a word for that: typeof. Watch.'),
+    say: L3("Qutidagi qiymatning turini JavaScript tilining o'zidan ham so'rasa bo'ladi. Buning uchun typeof so'zi bor. Qani, u nima javob berarkin?", 'Тип значения в коробке можно спросить у самого JavaScript. Для этого есть слово typeof. Интересно, что он ответит?', 'You can ask JavaScript itself what type a value is. There’s a word for that: typeof. Let’s see what it answers!'),
     steps: [
-      L3("typeof hero, ya'ni hero ning turi qanday degani. Konsol javob beradi: string.", 'typeof hero — «какого типа hero?». Консоль отвечает: string.', 'typeof hero means “what type is hero?”. The console answers: string.'),
-      L3("typeof coins: number. Qutidagi rang bilan bir xil javob.", 'typeof coins — number. Тот же ответ, что и цвет коробки.', 'typeof coins: number. The same answer as the box color.'),
-      L3("typeof hasKey: boolean. typeof dasturchining lupasi: tur noma'lum bo'lsa, tekshirib ko'ramiz.", 'typeof hasKey — boolean. typeof — лупа программиста: не знаешь тип — проверь.', 'typeof hasKey: boolean. typeof is the programmer’s magnifying glass: if you don’t know the type, check it.')
+      L3("typeof hero, ya'ni hero qutisining turi qanaqa degani. Konsol javob beradi: string.", 'typeof hero — «какого типа hero?». Консоль отвечает: string.', 'typeof hero means “what type is hero?”. The console answers: string.'),
+      L3("typeof coins number deb javob beradi: qutining rangi ham shuni aytadi.", 'typeof coins — number. Тот же ответ, что и цвет коробки.', 'typeof coins: number. The same answer as the box color.'),
+      L3("typeof hasKey: boolean. typeof dasturchining lupasi bo'ladi: tur noma'lum bo'lsa, tekshirib ko'ramiz.", 'typeof hasKey — boolean. typeof — лупа программиста: не знаешь тип — проверь.', 'typeof hasKey: boolean. typeof is the programmer’s magnifying glass: if you don’t know the type, check it.')
     ],
     help: [
       L3("Konsoldagi har bir javobni xotiradagi qutining rangi bilan solishtiring.", 'Сравни каждый ответ в консоли с цветом коробки в памяти.', 'Compare each answer in the console with the box color in memory.'),
       L3("typeof qiymatning turini so'z bilan aytadi: string, number yoki boolean.", 'typeof называет тип словом: string, number или boolean.', 'typeof names the type in a word: string, number or boolean.'),
-      L3("Xuddi do'kondagi narx yorlig'i kabi: qaysi bo'limdan ekanini darhol aytadi.", 'Как ярлык в магазине: сразу говорит, из какого отдела вещь.', 'Like a shop label: it tells you straight away which department the item is from.')
+      L3("Xuddi do'kondagi narx yorlig'i kabi: qaysi bo'limdan ekanini darrov aytadi.", 'Как ярлык в магазине: сразу говорит, из какого отдела вещь.', 'Like a shop label: it tells you straight away which department the item is from.')
     ],
     ask: L3("typeof qanday ishlashini kuzating", 'Смотри, как работает typeof', 'Watch how typeof works'),
     askDone: L3("typeof qiymatning turini aytadi", 'typeof называет тип значения', 'typeof names the value’s type')
@@ -7026,18 +7067,18 @@ const C = {
       { code: ['let ok = false;', 'console.log(typeof ok);'], opts: ['false', 'boolean', 'string'], a: 1, why: L3("typeof qiymatni emas, uning turini aytadi: boolean.", 'typeof называет не значение, а его тип: boolean.', 'typeof doesn’t give the value, it gives its type: boolean.') },
       { code: ['console.log(typeof "false");'], opts: ['boolean', 'string', 'false'], a: 1, why: L3("false qo'shtirnoqda, demak bu matn: string.", 'false в кавычках — значит текст: string.', 'false in quotes is text: string.') }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
+    right: RIGHT4,
     hint1: L3("typeof qiymatni emas, uning turini aytadi.", 'typeof называет не значение, а тип.', 'typeof gives the type, not the value.'),
     hint2: L3("Javob har doim uch so'zdan biri: string, number yoki boolean. Qo'shtirnoq bor bo'lsa, string.", 'Ответ всегда одно из трёх слов: string, number или boolean. Есть кавычки — string.', 'The answer is always one of three words: string, number or boolean. Quotes mean string.'),
-    ok: L3("Barakalla! typeof bilan har qanday turni tekshira olasiz.", 'Молодец! С typeof ты проверишь любой тип.', 'Well done! With typeof you can check any type.')
+    ok: L3("Zo'r! Endi typeof bilan har qanday turni tekshira olasiz.", 'Супер! Теперь с typeof ты проверишь любой тип.', 'Awesome! Now you can check any type with typeof.')
   },
   s10: {
     eyebrow: L3('Plyus sirlari', 'Секрет плюса', 'The secret of plus'),
-    say: L3("Endi eng qiziq joy: plyus belgisi turga qarab har xil ishlaydi. Kuzating va konsoldagi rangga qarang.", 'А теперь самое интересное: плюс работает по-разному в зависимости от типа. Смотри и следи за цветом в консоли.', 'Now the most interesting part: plus works differently depending on the type. Watch the colors in the console.'),
+    say: L3("Endi eng qiziq joy: plyus belgisi turga qarab har xil ishlaydi. Konsoldagi ranglarni kuzatib turing-chi!", 'А теперь самое интересное: плюс работает по-разному в зависимости от типа. Следи за цветами в консоли!', 'Now the most interesting part: plus works differently depending on the type. Keep an eye on the colors in the console!'),
     steps: [
-      L3("Son plyus son: o'n plyus besh, o'n besh. Konsolda ko'k, ya'ni son degani.", 'Число плюс число: десять плюс пять — пятнадцать. В консоли синее — значит число.', 'Number plus number: ten plus five is fifteen. Blue in the console, so it’s a number.'),
-      L3("Endi o'n qo'shtirnoqda. Matn plyus son: plyus endi qo'shmaydi, yopishtiradi! Bir, nol va besh: bir yuz besh. Konsolda qora, ya'ni matn.", 'Теперь десять в кавычках. Текст плюс число: плюс уже не складывает, а склеивает! Один, ноль и пять — сто пять. В консоли чёрное — значит текст.', 'Now ten is in quotes. Text plus number: the plus no longer adds, it glues! One, zero and five: one hundred five. Black in the console, so it’s text.'),
-      L3("Yopishtirish foydali ham: matn va sonni birlashtirib, chiroyli xabar chiqaramiz.", 'Склейка бывает и полезной: соединяем текст и число и получаем понятное сообщение.', 'Gluing is useful too: we join text and a number and get a nice message.')
+      L3("Son plyus son: yigirma plyus to'rt, yigirma to'rt. Konsolda ko'k, ya'ni son degani.", 'Число плюс число: двадцать плюс четыре — двадцать четыре. В консоли синее — значит число.', 'Number plus number: twenty plus four is twenty-four. Blue in the console, so it’s a number.'),
+      L3("Endi yigirma qo'shtirnoq ichida. Matn plyus son: plyus endi qo'shmaydi, yopishtiradi! Ikki, nol va to'rt: ikki yuz to'rt. Konsolda qora, demak matn.", 'Теперь двадцать в кавычках. Текст плюс число: плюс уже не складывает, а склеивает! Два, ноль и четыре — двести четыре. В консоли чёрное — значит текст.', 'Now twenty is in quotes. Text plus number: plus glues instead of adding! Two, zero and four: two hundred four. Black in the console, so it’s text.'),
+      L3("Yopishtirishning foydasi ham bor: matn va sonni birlashtirsak, tushunarli xabar chiqadi: Ochko, yigirma to'rt.", 'Склейка бывает полезной: соединяем текст и число — и выходит понятное сообщение: «Очки: 24».', 'Gluing is useful too: join text and a number and you get a clear message: Score, twenty-four.')
     ],
     help: [
       L3("Uchta qatorni va konsoldagi ranglarni solishtiring.", 'Сравни три строки и цвета в консоли.', 'Compare the three lines and the colors in the console.'),
@@ -7049,12 +7090,12 @@ const C = {
   },
   s11: {
     eyebrow: L3('Tuzating', 'Исправь', 'Fix it'),
-    say: L3("Kodi tangalarga o'nta qo'shdi, lekin konsolda besh ming o'n! Tangalar soni qo'shtirnoqda qolib ketgan. Birinchi qatorni tuzating va ishga tushiring.",
+    say: L3("Men tangalarga o'nta qo'shdim, lekin konsolda besh ming o'n! Tangalar soni qo'shtirnoqda qolib ketgan. Birinchi qatorni tuzating va ishga tushiring.",
       'Коди добавил к монетам десять, а в консоли пять тысяч десять! Количество монет осталось в кавычках. Исправь первую строку и запусти.',
       'Kodi added ten to the coins, but the console shows five thousand ten! The coin count was left in quotes. Fix the first line and run.'),
     ask: L3("coins qutisiga son soling", 'Положи в coins число', 'Put a number into coins'),
     msgs: {
-      still: L3("Konsolda yana yopishgan javob: quti to'q sariq, ya'ni matn. Qo'shtirnoqlarni olib tashlang.", 'В консоли снова склейка: коробка оранжевая, значит текст. Убери кавычки.', 'The console glued it again: the box is orange, so it’s text. Remove the quotes.'),
+      still: L3("Konsolda yana yopishgan javob: quti to'q sariq, demak matn. Qo'shtirnoqlarni olib tashlang.", 'В консоли снова склейка: коробка оранжевая, значит текст. Убери кавычки.', 'The console glued it again: the box is orange, so it’s text. Remove the quotes.'),
       value: L3("Endi son, lekin tangalar ellikta edi. Ellikni qoldiring.", 'Теперь это число, но монет было пятьдесят. Оставь пятьдесят.', 'Now it’s a number, but there were fifty coins. Keep fifty.'),
       empty: L3("Qiymat o'chib qoldi. Ellik yozing.", 'Значение стёрто. Впиши пятьдесят.', 'The value is gone. Type fifty.'),
       other: L3("JavaScript buni tushunmadi. Faqat ellik raqamini qoldiring.", 'JavaScript этого не понял. Оставь только цифры пятьдесят.', 'JavaScript didn’t understand that. Leave just the digits fifty.')
@@ -7068,7 +7109,7 @@ const C = {
   },
   s12: {
     eyebrow: L3('Qo\'shadimi, yopishtiradimi?', 'Сложит или склеит?', 'Add or glue?'),
-    say: L3("Plyus qo'shadimi yoki yopishtiradimi? Taxmin qiling.", 'Плюс сложит или склеит? Угадай.', 'Will the plus add or glue? Guess.'),
+    say: L3("Xo'sh, bu safar plyus qo'shadimi yoki yopishtiradimi? Taxmin qilib ko'ring-chi!", 'Ну что, на этот раз плюс сложит или склеит? Попробуй угадать!', 'So, this time will the plus add or glue? Take a guess!'),
     ask: L3("Konsolda nima chiqadi?", 'Что появится в консоли?', 'What will the console show?'),
     rounds: [
       { code: ['console.log("2" + "2");'], opts: ['4', '22', 'err'], a: 1, why: L3("Ikkalasi ham matn: yopishib, ikki-ikki bo'ldi.", 'Оба — текст: склеились, вышло «22».', 'Both are text: they glued into twenty-two.') },
@@ -7077,25 +7118,30 @@ const C = {
         opts: L3(['Daraja: level', 'Daraja: 3', '3'], ['Уровень: level', 'Уровень: 3', '3'], ['Level: level', 'Level: 3', '3']), a: 1,
         why: L3("Matnga qutidagi uch yopishdi.", 'К тексту приклеилась тройка из коробки.', 'The three from the box got glued to the text.') }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
+    right: RIGHT4,
     hint1: L3("Qo'shtirnoqlarni sanang: matn bormi?", 'Посчитай кавычки: есть ли текст?', 'Count the quotes: is there any text?'),
     hint2: L3("Faqat sonlar bo'lsa, qo'shadi. Matn bo'lsa, yopishtiradi.", 'Только числа — складывает. Есть текст — склеивает.', 'Only numbers: it adds. Any text: it glues.'),
-    ok: L3("Ajoyib! Endi plyus sizni aldolmaydi.", 'Отлично! Теперь плюс тебя не обманет.', 'Excellent! Now plus can’t fool you.')
+    ok: L3("Qoyil! Endi plyus sizni aldolmaydi.", 'Отлично! Теперь плюс тебя не обманет.', 'Excellent! Now plus can’t fool you.')
   },
   s13: {
-    eyebrow: L3('Buzilgan qator', 'Сломанная строка', 'The broken line'),
-    say: L3("Qizil xabarga va o'ng tomondagi raqamga qarang, keyin buzilgan qatorni bosing.", 'Посмотри на красное сообщение и номер справа, потом нажми сломанную строку.', 'Look at the red message and the number on the right, then tap the broken line.'),
-    ask: L3("Buzilgan qatorni bosing", 'Нажми сломанную строку', 'Tap the broken line'),
+    eyebrow: L3('Qayerda yopishdi?', 'Где склеилось?', 'Where did it glue?'),
+    say: L3("Men tangalarni hisoblayapman, lekin konsolda bitta javob g'alati chiqdi: plyus qo'shish o'rniga yopishtirib qo'yibdi. Konsoldagi ranglarga qarang-da, o'sha javobni bergan qatorni bosing.",
+      'Коди считает монеты, но один ответ в консоли странный: плюс не сложил, а склеил. Посмотри на цвета в консоли и нажми строку, которая дала этот ответ.',
+      'Kodi is counting coins, but one answer in the console looks odd: the plus glued instead of adding. Look at the colors in the console and tap the line that gave that answer.'),
+    ask: L3('Yopishgan javobni bergan qatorni bosing', 'Нажми строку, где плюс склеил', 'Tap the line where the plus glued'),
     rounds: [
-      { lines: ['let hero = "Kodi";', 'let hasKey = True;', 'console.log(hero);'], bad: 1, why: L3("Ikkinchi qatorda True bosh harf bilan. To'g'risi true.", 'Во второй строке True с большой буквы. Правильно — true.', 'On the second line True has a capital letter. The right way is true.') },
-      { lines: L3(['let coins = 120;', 'let city = Toshkent;', 'console.log(coins);'], ['let coins = 120;', 'let city = Москва;', 'console.log(coins);'], ['let coins = 120;', 'let city = London;', 'console.log(coins);']), bad: 1,
-        why: L3("Ikkinchi qatorda shahar nomi qo'shtirnoqsiz. JavaScript uni quti nomi deb qidirdi.", 'Во второй строке название города без кавычек. JavaScript искал его как имя коробки.', 'On the second line the city name has no quotes. JavaScript looked for it as a box name.') }
+      { lines: ['let a = 10;', 'let b = 5;', 'console.log(a + b);', 'console.log("10" + b);', 'console.log(a + 2);'], bad: 3,
+        why: L3("To'rtinchi qatorda o'n qo'shtirnoq ichida, demak matn. Shuning uchun besh unga yopishdi va yuz besh chiqdi.", 'В четвёртой строке десять в кавычках — значит, текст. Поэтому пятёрка приклеилась, и вышло сто пять.', 'On the fourth line ten is in quotes, so it’s text. That’s why the five got glued on, making one hundred five.') },
+      { lines: ['let coins = 50;', 'let gift = "20";', 'let lives = 3;', 'console.log(coins + lives);', 'console.log(coins + gift);'], bad: 4, cause: 1,
+        why: L3("Beshinchi qatorda coins plyus gift. gift qutisi to'q sariq, ichida matn turibdi. Shuning uchun ellikka yigirma yopishib qoldi.", 'В пятой строке coins плюс gift. Коробка gift оранжевая, внутри текст. Поэтому к пятидесяти приклеилось двадцать.', 'On the fifth line it’s coins plus gift. The gift box is orange, with text inside. That’s why twenty got glued onto fifty.') }
     ],
-    wrong: L3("Bu qator xatosiz ishladi. Qizil xabar yonidagi raqamga qarang.", 'Эта строка сработала без ошибки. Посмотри на номер у красного сообщения.', 'This line ran fine. Look at the number next to the red message.'),
-    right: L3("Topildi!", 'Есть!', 'Found it!'),
-    hint1: L3("Qizil xabarning o'ng tomonida raqam bor. U qator raqami.", 'Справа у красного сообщения есть число. Это номер строки.', 'There’s a number on the right of the red message. It’s the line number.'),
-    hint2: L3("Raqamni toping va koddagi o'sha qatorni bosing.", 'Найди число и нажми эту строку в коде.', 'Find the number and tap that line in the code.'),
-    ok: L3("Ajoyib! Tur xatolarini ham topa olasiz.", 'Здорово! Ты находишь и ошибки с типами.', 'Awesome! You can find type mistakes too.')
+    noOut: L3("Bu qator konsolga hech narsa chiqarmadi: u faqat qutiga qiymat soldi. Konsoldagi javob yonidagi raqamga qarang.", 'Эта строка ничего не вывела в консоль: она только положила значение в коробку. Посмотри на номер рядом с ответом в консоли.', 'This line printed nothing: it only put a value into a box. Look at the number next to the answer in the console.'),
+    added: L3("Bu qator halol qo'shdi: javob ko'k, demak son. Qora rangli javobni qidiring.", 'Эта строка честно сложила: ответ синий, значит, число. Ищи чёрный ответ.', 'This line added properly: the answer is blue, so it’s a number. Look for the black answer.'),
+    cause: L3("Sabab aynan shu qatorda: gift qutisiga matn solingan! Lekin yopishgan javobni boshqa qator chiqardi. Konsoldagi raqamga qarang.", 'Причина как раз здесь: в коробку gift положили текст! Но склеенный ответ вывела другая строка. Посмотри на номер в консоли.', 'The cause is right here: text went into the gift box! But a different line printed the glued answer. Look at the number in the console.'),
+    right: RIGHT4,
+    hint1: L3("Konsolda son ko'k, matn esa qora. Qora javobni toping.", 'В консоли числа синие, а текст чёрный. Найди чёрный ответ.', 'In the console numbers are blue and text is black. Find the black answer.'),
+    hint2: L3("Qora javobning o'ng tomonida qator raqami turibdi. Koddagi o'sha qatorni bosing.", 'Справа от чёрного ответа стоит номер строки. Нажми эту строку в коде.', 'To the right of the black answer is the line number. Tap that line in the code.'),
+    ok: L3("Mana bu zo'r! Endi yopishgan javobni konsoldagi rangidan darrov topasiz.", 'Отлично! Теперь ты сразу находишь склейку по цвету в консоли.', 'Excellent! Now you spot gluing straight away by its color in the console.')
   },
   s14: {
     eyebrow: L3('Butun qator', 'Целая строка', 'A whole line'),
@@ -7104,18 +7150,18 @@ const C = {
       'The hero found the key! Write the whole line yourself: open a box named hasKey and put “yes” in it. The line below checks the type.'),
     ask: L3("hasKey qutisini oching va unga «ha» soling", 'Открой коробку hasKey и положи в неё «да»', 'Open the hasKey box and put “yes” in it'),
     msgs: {
-      empty: L3("Qator bo'sh. let dan boshlang.", 'Строка пустая. Начни с let.', 'The line is empty. Start with let.'),
+      empty: L3("Qator bo'sh. let so'zidan boshlang.", 'Строка пустая. Начни с let.', 'The line is empty. Start with let.'),
       noKw: L3("Kod ishladi, lekin qutini let bilan oching.", 'Код сработал, но открой коробку через let.', 'The code ran, but open the box with let.'),
-      name: L3("Pastdagi qator hasKey qutisini qidiradi, lekin bunday quti yo'q. Nom aynan hasKey bo'lsin: K bosh harf bilan.", 'Строка ниже ищет коробку hasKey, а её нет. Имя должно быть точно hasKey — с большой K.', 'The line below looks for the hasKey box, but there isn’t one. The name must be exactly hasKey, with a capital K.'),
+      name: L3("Pastdagi qator hasKey qutisini qidiradi, lekin bunday quti yo'q. Nom aynan hasKey bo'lsin: K bosh harf bilan yoziladi.", 'Строка ниже ищет коробку hasKey, а её нет. Имя должно быть точно hasKey — с большой K.', 'The line below looks for the hasKey box, but there isn’t one. The name must be exactly hasKey, with a capital K.'),
       quoted: L3("typeof string dedi: qiymat qo'shtirnoqda. Ha qo'shtirnoqsiz yoziladi.", 'typeof сказал string: значение в кавычках. «Да» пишут без кавычек.', 'typeof said string: the value is in quotes. Yes is written without quotes.'),
       no: L3("false bu yo'q degani. Kalit bor, demak ha.", 'false — это «нет». Ключ есть, значит «да».', 'false means no. There is a key, so yes.'),
       cap: L3("true kichik harflar bilan yoziladi.", 'true пишут маленькими буквами.', 'true is written in lowercase.'),
       notBool: L3("Qutida boolean emas. Ha uchun true yozing.", 'В коробке не boolean. Для «да» напиши true.', 'The box doesn’t hold a boolean. Write true for yes.'),
-      syntax: L3("JavaScript bu qatorni tushunmadi. Shakl: let, nom, teng belgisi, qiymat, nuqtali vergul.", 'JavaScript не понял строку. Форма: let, имя, знак равно, значение, точка с запятой.', 'JavaScript didn’t understand the line. The shape: let, name, equals sign, value, semicolon.')
+      syntax: L3("JavaScript bu qatorni tushunmadi. Shakl: let, nom, tenglik belgisi, qiymat, nuqtali vergul.", 'JavaScript не понял строку. Форма: let, имя, знак равно, значение, точка с запятой.', 'JavaScript didn’t understand the line. The shape: let, name, equals sign, value, semicolon.')
     },
     hints: [
       L3("Qator let bilan boshlanadi, keyin nom hasKey.", 'Строка начинается с let, потом имя hasKey.', 'The line starts with let, then the name hasKey.'),
-      L3("Teng belgisidan keyin ha, ya'ni true, qo'shtirnoqsiz.", 'После знака равно — «да», то есть true, без кавычек.', 'After the equals sign comes yes, that is true, without quotes.'),
+      L3("Teng belgisidan keyin ha turadi: qo'shtirnoqsiz true.", 'После знака равно — «да», то есть true, без кавычек.', 'After the equals sign comes yes, that is true, without quotes.'),
       L3("Namunani ko'chirib yozing va ishga tushiring.", 'Перепиши образец и запусти.', 'Copy the example and run it.')
     ],
     ok: L3("Ajoyib! Quti ko'k, typeof boolean dedi. Butun qatorni o'zingiz yozdingiz!", 'Отлично! Коробка синяя, typeof сказал boolean. Вся строка написана тобой!', 'Excellent! The box is blue, typeof said boolean. You wrote the whole line!')
@@ -7143,24 +7189,24 @@ const C = {
   },
   s16: {
     eyebrow: L3('Tekshiruv', 'Проверка', 'Check'),
-    say: L3("Kichik tekshiruv. Har bir gap to'g'rimi yoki noto'g'rimi? Bosing.", 'Маленькая проверка. Каждое утверждение верно или нет? Нажимай.', 'A little check. Is each statement true or false? Tap.'),
+    say: L3("Endi o'zingizni sinab ko'ring! Har bir gapni o'qing-da, to'g'rimi yoki yo'qmi, tanlang.", 'А теперь проверь себя! Читай каждое утверждение и выбирай: верно или нет.', 'Now test yourself! Read each statement and choose: true or false.'),
     ask: L3("To'g'rimi yoki noto'g'rimi?", 'Верно или нет?', 'True or false?'),
     rounds: [
       { q: L3('"25" bu son, ya\'ni number.', '"25" — это число, number.', '"25" is a number.'), a: false, why: L3("Yo'q, qo'shtirnoqda, demak matn.", 'Нет, в кавычках — значит текст.', 'No, it’s in quotes, so it’s text.') },
       { q: L3("Qo'shtirnoqsiz true bu boolean.", 'true без кавычек — это boolean.', 'true without quotes is a boolean.'), a: true, why: L3("Ha, true va false bu boolean.", 'Да, true и false — boolean.', 'Yes, true and false are booleans.') },
-      { q: L3('"10" + 5 konsolda 15 chiqaradi.', '"10" + 5 выведет в консоль 15.', '"10" + 5 shows 15 in the console.'), a: false, why: L3("Yo'q, matn va son yopishadi: bir yuz besh.", 'Нет, текст и число склеятся: сто пять.', 'No, text and a number glue: one hundred five.') },
+      { q: L3('"10" + 5 konsolda 15 chiqaradi.', '"10" + 5 выведет в консоль 15.', '"10" + 5 shows 15 in the console.'), a: false, why: L3("Yo'q, matn va son yopishadi: yuz besh.", 'Нет, текст и число склеятся: сто пять.', 'No, text and a number glue: one hundred five.') },
       { q: L3("typeof qiymatning turini aytadi.", 'typeof называет тип значения.', 'typeof names the value’s type.'), a: true, why: L3("Ha, string, number yoki boolean.", 'Да: string, number или boolean.', 'Yes: string, number or boolean.') },
       { q: L3("Kasr son vergul bilan yoziladi: 2,5.", 'Дробное число пишут через запятую: 2,5.', 'A decimal is written with a comma: 2,5.'), a: false, why: L3("Yo'q, nuqta bilan: ikki nuqta besh.", 'Нет, через точку: 2.5.', 'No, with a dot: 2.5.') }
     ],
-    right: L3("To'g'ri!", 'Верно!', 'Right!'),
+    right: RIGHT4,
     hint1: L3("Darsda ko'rganlaringiz esingizdami?", 'Вспомни, что было на уроке.', 'Remember what you saw in the lesson.'),
     hint2: L3("Qo'shtirnoq bu matn, true va false bu boolean, matn bilan plyus yopishtiradi.", 'Кавычки — текст, true и false — boolean, с текстом плюс склеивает.', 'Quotes mean text, true and false are booleans, plus glues with text.'),
-    ok: L3("Ajoyib! Siz ma'lumot turlarini bilasiz.", 'Отлично! Ты знаешь типы данных.', 'Excellent! You know the data types.')
+    ok: L3("Xuddi shunday! Siz ma'lumot turlarini bilasiz.", 'Отлично! Ты знаешь типы данных.', 'Excellent! You know the data types.')
   },
   s17: {
     eyebrow: L3('Xulosa', 'Итог', 'Summary'),
     say: [
-      { k: 'riddle', text: L3("Esingizdami, men qo'shtirnoqdagi o'n plyus besh o'n besh degandim? Xato qilibman! Qo'shtirnoqdagi o'n bu matn, matn va son esa yopishadi: bir yuz besh.",
+      { k: 'riddle', text: L3("Esingizdami, men qo'shtirnoqdagi o'n plyus besh o'n besh bo'ladi, degandim? Xato qilibman! Qo'shtirnoqdagi o'n matn bo'ladi, matn va son esa yopishadi: yuz besh.",
         'Помнишь, я говорил, что десять в кавычках плюс пять — пятнадцать? Я ошибся! Десять в кавычках — это текст, а текст и число склеиваются: сто пять.',
         'Remember when I said ten in quotes plus five is fifteen? I was wrong! Ten in quotes is text, and text and a number glue together: one hundred five.') },
       { k: 'string', text: L3("string bu qo'shtirnoqdagi matn.", 'string — текст в кавычках.', 'string is text in quotes.') },
@@ -7173,6 +7219,51 @@ const C = {
     ask: L3("Uchta tur: string, number, boolean", 'Три типа: string, number, boolean', 'Three types: string, number, boolean'),
     roles: { riddle: L3('Matn va son yopishadi', 'Текст и число склеиваются', 'Text and a number glue'), string: L3("string: qo'shtirnoqda", 'string: в кавычках', 'string: in quotes'),
       number: L3('number: hisoblanadi', 'number: считается', 'number: gets calculated'), boolean: L3('boolean: true yoki false', 'boolean: true или false', 'boolean: true or false') }
+  },
+  s18: {
+    eyebrow: L3("Xabarni yig'ing", 'Собери сообщение', 'Build the message'),
+    say: L3("Endi plyusni o'zingiz ishlatasiz! Men konsolga tushunarli xabar chiqarmoqchiman. Qavs ichiga matn, plyus va quti nomini yozing: konsolda tepadagi yozuv chiqsin.",
+      'Теперь плюс в твоих руках! Коди хочет вывести в консоль понятное сообщение. Впиши в скобки текст, плюс и имя коробки: пусть в консоли выйдет надпись сверху.',
+      'Now you use the plus! Kodi wants a clear message in the console. Write text, a plus and a box name in the brackets so the console shows the line above.'),
+    goal: L3('Konsolda chiqsin:', 'В консоли должно быть:', 'The console should show:'),
+    rounds: [
+      { pre: ['let coins = 50;'], want: L3('Tangalar: 50', 'Монеты: 50', 'Coins: 50'), uses: ['coins'], ph: L3('…', '…', '…'),
+        sample: L3('"Tangalar: " + coins', '"Монеты: " + coins', '"Coins: " + coins'),
+        ask: L3('Matnga coins qutisini yopishtiring', 'Приклей к тексту коробку coins', 'Glue the coins box to the text'),
+        byHand: L3("Konsolda to'g'ri chiqdi, lekin ellikni qo'lda yozdingiz. Sonni coins qutisidan oling: tangalar o'zgarsa, xabar ham o'zi o'zgaradi.", 'В консоли верно, но пятьдесят вписано руками. Возьми число из коробки coins: монеты изменятся — и сообщение изменится само.', 'The console looks right, but you typed fifty by hand. Take the number from the coins box: if the coins change, the message changes too.'),
+        ok: L3("Zo'r! Matn va son yopishdi. Endi ikkinchi xabar: tangalar va bonusni qo'shamiz.", 'Супер! Текст и число склеились. Теперь второе: сложим монеты и бонус.', 'Awesome! Text and a number glued together. Now the second one: let’s add the coins and the bonus.'),
+        hints: [
+          L3("Xabarning boshi matn, u qo'shtirnoq ichida bo'ladi. Keyin plyus va quti nomi keladi.", 'Начало сообщения — текст, он в кавычках. Потом идут плюс и имя коробки.', 'The start of the message is text, in quotes. Then come a plus and the box name.'),
+          L3("Ikki nuqtadan keyingi bo'sh joy ham qo'shtirnoq ichida tursin, aks holda so'z va son yopishib qoladi.", 'Пробел после двоеточия тоже должен стоять внутри кавычек, иначе слово и число слипнутся.', 'The space after the colon goes inside the quotes too, otherwise the word and the number stick together.'),
+          L3("Namunani ko'chirib yozing va ishga tushiring.", 'Перепиши образец и запусти.', 'Copy the example and run it.')
+        ] },
+      { pre: ['let coins = 50;', 'let bonus = 10;'], want: L3('60', '60', '60'), num: true, uses: ['coins', 'bonus'], ph: L3('…', '…', '…'),
+        sample: L3('coins + bonus', 'coins + bonus', 'coins + bonus'),
+        ask: L3("Tangalar va bonusni qo'shing", 'Сложи монеты и бонус', 'Add the coins and the bonus'),
+        byHand: L3("Javob to'g'ri, lekin sonni qo'lda yozdingiz. Ikkala qutini ham nomi bilan oling: coins va bonus.", 'Ответ верный, но число вписано руками. Возьми обе коробки по имени: coins и bonus.', 'The answer is right, but you typed the number by hand. Take both boxes by name: coins and bonus.'),
+        ok: L3("Qoyil! Son plyus son qo'shildi: oltmish.", 'Здорово! Число плюс число сложились: шестьдесят.', 'Great! Number plus number added up: sixty.'),
+        hints: [
+          L3("Bu safar matn kerak emas: ikkala qutida ham son turibdi.", 'Текст в этот раз не нужен: в обеих коробках числа.', 'No text this time: both boxes hold numbers.'),
+          L3("Quti nomlarini qo'shtirnoqsiz yozing, o'rtasiga plyus qo'ying.", 'Имена коробок пиши без кавычек, а между ними поставь плюс.', 'Write the box names without quotes and put a plus between them.'),
+          L3("Namunani ko'chirib yozing va ishga tushiring.", 'Перепиши образец и запусти.', 'Copy the example and run it.')
+        ] }
+    ],
+    msgs: {
+      empty: L3("Qavs ichi bo'm-bo'sh. Xabarni yozing.", 'Скобки пустые. Впиши сообщение.', 'The brackets are empty. Write the message.'),
+      textNoQuote: L3("JavaScript matnni quti nomi deb o'yladi. Matn qo'shtirnoq ichida bo'lishi kerak.", 'JavaScript принял текст за имя коробки. Текст должен быть в кавычках.', 'JavaScript took the text for a box name. Text has to be in quotes.'),
+      nameTypo: L3("Bunday quti yo'q. Quti nomini koddagidek, harfma-harf yozing.", 'Такой коробки нет. Напиши имя коробки как в коде, буква в букву.', 'There’s no such box. Write the box name exactly as in the code, letter by letter.'),
+      noPlus: L3("Ikki qism o'rtasida plyus bo'lishi kerak: aynan u ularni birlashtiradi.", 'Между частями нужен плюс: именно он их соединяет.', 'There needs to be a plus between the parts: that’s what joins them.'),
+      syntax: L3("JavaScript bu yozuvni tushunmadi. Oldin qo'shtirnoq ichida matn, keyin plyus, keyin quti nomi bo'lsin.", 'JavaScript не понял запись. Сначала текст в кавычках, потом плюс, потом имя коробки.', 'JavaScript didn’t understand that. First text in quotes, then a plus, then the box name.'),
+      needBox: L3("Xabarda coins qutisi yo'q. Matndan keyin plyus qo'yib, coins qutisining nomini yozing.", 'В сообщении нет коробки coins. После текста поставь плюс и напиши имя коробки coins.', 'The message has no coins box. After the text, put a plus and write the box name coins.'),
+      comma: L3("Vergul ham ishlaydi, lekin bugun plyusni mashq qilamiz. Vergul o'rniga plyus qo'ying.", 'Запятая тоже сработает, но сегодня тренируем плюс. Поставь плюс вместо запятой.', 'A comma works too, but today we’re practising the plus. Put a plus instead of the comma.'),
+      nameQuoted: L3("coins so'zi qo'shtirnoq ichida qolib ketdi, shuning uchun u oddiy matn bo'lib chiqdi. Quti nomini qo'shtirnoqdan tashqarida yozing.", 'Слово coins осталось в кавычках, поэтому вышло обычным текстом. Имя коробки пиши вне кавычек.', 'The word coins ended up inside the quotes, so it came out as plain text. Write the box name outside the quotes.'),
+      space: L3("Oz qoldi! Yopishtirganda bo'sh joy o'zi qo'yilmaydi. Ikki nuqtadan keyin, qo'shtirnoq ichiga bo'sh joy qo'ying.", 'Почти! При склейке пробел сам не ставится. Поставь пробел после двоеточия, внутри кавычек.', 'Almost! Gluing doesn’t add a space by itself. Put a space after the colon, inside the quotes.'),
+      text: L3("Konsoldagi yozuv tepadagi namunaga o'xshamayapti. Matnni xuddi tepadagidek yozing.", 'Надпись в консоли не совпадает с образцом сверху. Напиши текст точно как там.', 'The console line doesn’t match the sample above. Write the text exactly like it.'),
+      glued: L3("Javob yopishib qoldi! Qo'shtirnoq ichidagi son matn bo'ladi. Ikkala qutini qo'shtirnoqsiz qo'shing.", 'Ответ склеился! Число в кавычках — это текст. Сложи обе коробки без кавычек.', 'The answer got glued! A number in quotes is text. Add both boxes without quotes.'),
+      namesQuoted: L3("Quti nomlari qo'shtirnoq ichida qolibdi, shuning uchun ular oddiy matn bo'lib yopishdi. Nomlarni qo'shtirnoqsiz yozing.", 'Имена коробок остались в кавычках, поэтому склеились как обычный текст. Пиши имена без кавычек.', 'The box names stayed inside quotes, so they glued like plain text. Write the names without quotes.'),
+      numOther: L3("Bu oltmish emas. coins va bonus qutilarini qo'shing.", 'Это не шестьдесят. Сложи коробки coins и bonus.', 'That’s not sixty. Add the coins and bonus boxes.')
+    },
+    ok: L3("Mana, endi plyus siz uchun ikki xil ishlaydi: sonlarni qo'shadi, matnga esa yopishtiradi.", 'Вот теперь плюс работает на тебя двумя способами: складывает числа и приклеивает к тексту.', 'Now the plus works for you in two ways: it adds numbers and glues onto text.')
   }
 };
 
@@ -7882,8 +7973,8 @@ function GoalCard({ goal, n, total, done, doneText }) {
 }
 
 // Ключи реплик урока — для прогрева озвучки (heroLines).
-Object.assign(SPOKEN, { steps: 1, help: 1, hint1: 1, hint2: 1, hints: 1, why: 1, right: 1, rounds: 1, ok: 1, wrong: 1, msgs: 1, works: 1, riddle: 1 });
-Object.assign(NOT_SPOKEN_IN, { rounds: { q: 1, a: 1, v: 1, code: 1, opts: 1, lines: 1, bad: 1 } });
+Object.assign(SPOKEN, { steps: 1, help: 1, hint1: 1, hint2: 1, hints: 1, why: 1, right: 1, rounds: 1, ok: 1, wrong: 1, below: 1, msgs: 1, works: 1, riddle: 1, picked: 1, pickStr: 1, pickBool: 1, noOut: 1, added: 1, cause: 1, byHand: 1 });
+Object.assign(NOT_SPOKEN_IN, { rounds: { q: 1, a: 1, v: 1, code: 1, opts: 1, lines: 1, bad: 1, name: 1, want: 1, sample: 1, ph: 1, ask: 1, pre: 1, uses: 1, num: 1, cause: 1 } });
 
 // ─────────────────────────────────────────────────────────────────────────────
 // РАМКА «B · O'YIN» (тестовый урок 16, 28.10.2026; заказчик: «оставив стилистику
@@ -8935,7 +9026,9 @@ function useKzLadder(active) {
   }, [pulse]);
   const bump = useCallback(() => setLv((l) => Math.min(3, l + 1)), []);
   const reset = useCallback(() => { setLv(0); asked.current = 0; }, []);
-  return { lv, bump, reset, asked };
+  // clear — новая ступень с нуля (следующий раунд), счёт подсказок для журнала остаётся
+  const clear = useCallback(() => setLv(0), []);
+  return { lv, bump, reset, clear, asked };
 }
 const hintAt = (lv, hints) => (lv > 0 && hints && hints[lv - 1] ? hints[lv - 1] : null);
 const navOf = (p, canGo) => <><BackBtn onPrev={p.prev} /><NextBtn disabled={!canGo} onClick={p.next} /></>;
@@ -9425,6 +9518,8 @@ function jsLex(src, tolerant) {
   return out;
 }
 const tokDesc = (k) => (!k ? null : k.t === 'id' ? "Unexpected identifier '" + k.v + "'" : k.t === 'str' ? 'Unexpected string' : k.t === 'num' ? 'Unexpected number' : "Unexpected token '" + k.v + "'");
+// Короткое последнее слово ошибки ('x', ===) не отрывается на новую строку консоли (UX-прогон 02.12.2026).
+const noOrphan = (t) => String(t).replace(/ (?=\S{1,8}$)/, '\u00a0');
 // Разбор строки в список операторов. Бросает { syn } при синтаксической ошибке.
 function jsParseLine(src) {
   const ts = jsLex(src).filter((k) => k.t !== 'cm');
@@ -9647,7 +9742,7 @@ function JsConsole({ items, hl, empty, cls }) {
         {list.map((x, i) => (
           <div key={i} className={'j1-con-row is-' + x.type + (hl === i ? ' is-hl' : '') + ' kz-a-drop'} style={{ '--dl': (i * 0.12) + 's' }}>
             {x.type === 'err' ? <i className="j1-con-x" aria-hidden="true">×</i> : null}
-            <span className={'j1-con-t' + (x.num ? ' is-num' : '')}>{x.type === 'alert' ? 'alert: ' + x.text : x.text}</span>
+            <span className={'j1-con-t' + (x.num ? ' is-num' : '')}>{x.type === 'alert' ? 'alert: ' + x.text : x.type === 'err' ? noOrphan(x.text) : x.text}</span>
             <em>{(x.file || 'script.js') + ':' + x.line}</em>
           </div>
         ))}
@@ -9695,7 +9790,8 @@ function JsOut({ anim, items, empty }) {
 // замок. Новая коробка выезжает, новое значение падает в коробку, старое — гаснет.
 const J2_LOCK = <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" /><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>;
 const memShow = (v) => (typeof v === 'string' ? '"' + v + '"' : v === undefined ? 'undefined' : String(v));
-function JsMem({ mem, lit, title, empty, cls }) {
+// onPick (крючок урока 3, 02.12.2026) — коробки нажимаются: onPick(имя); pickOk / pickBad — подсветка верной и промаха.
+function JsMem({ mem, lit, title, empty, cls, onPick, pickOk, pickBad }) {
   const pick = usePick();
   const list = mem || [];
   return (
@@ -9703,7 +9799,9 @@ function JsMem({ mem, lit, title, empty, cls }) {
       <div className="j2-mem-h"><i aria-hidden="true" />{pick(title || UI.mem)}</div>
       <div className="j2-mem-row">
         {list.map((b) => (
-          <div key={b.name} className={'j2-box j3-box is-' + b.kind + ' is-t-' + (b.emp ? 'emp' : typeof b.val) + (b.nw ? ' is-new' : '') + (b.ch ? ' is-ch' : '') + (lit === b.name ? ' is-lit' : '')}>
+          <div key={b.name} data-v={'box-' + b.name} role={onPick ? 'button' : undefined} tabIndex={onPick ? 0 : undefined}
+            onClick={onPick ? () => onPick(b.name) : undefined} onKeyDown={onPick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(b.name); } } : undefined}
+            className={'j2-box j3-box is-' + b.kind + ' is-t-' + (b.emp ? 'emp' : typeof b.val) + (b.nw ? ' is-new' : '') + (b.ch ? ' is-ch' : '') + (lit === b.name ? ' is-lit' : '') + (onPick ? ' j3x-pick' : '') + (pickOk === b.name ? ' j3x-ok' : '') + (pickBad === b.name ? ' j3x-bad' : '')}>
             <span className="j2-box-n">{b.kind === 'const' ? J2_LOCK : null}{b.name}</span>
             {b.emp ? <b className="j2-box-v is-emp" aria-hidden="true" /> : <b key={memShow(b.val)} className={'j2-box-v' + (typeof b.val === 'string' ? ' is-str' : typeof b.val === 'number' ? ' is-num' : typeof b.val === 'boolean' ? ' is-bool' : ' is-und')}>{memShow(b.val)}</b>}
             {!b.emp ? <span className="j3-type">{typeof b.val}</span> : null}
@@ -9716,10 +9814,10 @@ function JsMem({ mem, lit, title, empty, cls }) {
   );
 }
 // Правая колонка: «Память» сверху, консоль снизу.
-function JsSide({ anim, items, mem, empty, lit }) {
+function JsSide({ anim, items, mem, empty, lit, onPick, pickOk, pickBad }) {
   return (
     <div className="j2-side">
-      <JsMem mem={anim ? anim.mem : mem} lit={lit} />
+      <JsMem mem={anim ? anim.mem : mem} lit={lit} onPick={onPick} pickOk={pickOk} pickBad={pickBad} />
       <JsOut anim={anim} items={items} empty={empty || UI.conEmpty} />
     </div>
   );
@@ -9749,6 +9847,8 @@ function useShowHelp(help) {
   return { now: lad.lv > 0 ? num(Math.min(lad.lv, help.length)) : null, next: help[Math.min(lad.lv, help.length - 1)] };
 }
 const shake = (set, k) => { set(k); setTimeout(() => set(null), 700); };
+// Похвала раунда: одна строка или список — чередуется по номеру раунда.
+const rightOf = (c, r) => (Array.isArray(c.right) ? c.right[r % c.right.length] : c.right);
 const arrOf = (pick, x) => (Array.isArray(x) ? x : pick(x));
 // Кнопка «Запустить» (без клавиш символов).
 function RunBar({ onRun, ready, canTap, label }) {
@@ -9759,6 +9859,9 @@ function RunBar({ onRun, ready, canTap, label }) {
     </div>
   );
 }
+// Та же причина ещё раз: панель рамки закрыта на этом тексте («Попробовать ещё») —
+// через раз к тексту дописывается невидимый U+200B, и панель открывается снова.
+const zwOdd = (m, n) => { if (!m || typeof m !== 'object' || n % 2 === 0) return m; const o = {}; for (const k in m) o[k] = m[k] + '\u200B'; return o; };
 // Общий ход задания с запуском кода: попытки, ступени помощи, сообщение.
 function useRunTask(hints) {
   const lad = useKzLadder(true);
@@ -9766,7 +9869,7 @@ function useRunTask(hints) {
   const st = useRef({ tries: 0, misses: 0 });
   return {
     lad, msg, setMsg, st,
-    miss: (m, sayNow) => { st.current.tries += 1; st.current.misses += 1; sfx('soft', true); setMsg(m); sayNow(m, 'think'); if (st.current.misses >= 2) lad.bump(); },
+    miss: (m, sayNow) => { st.current.tries += 1; st.current.misses += 1; sfx('soft', true); setMsg(zwOdd(m, st.current.misses)); sayNow(m, 'think'); if (st.current.misses >= 2) lad.bump(); },
     hit: () => { st.current.tries += 1; setMsg(null); },
     now: () => msg || hintAt(lad.lv, hints),
     next: () => hintAt(Math.min(3, lad.lv + 1), hints),
@@ -9799,6 +9902,7 @@ function Predict({ p, id, type }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -9820,7 +9924,7 @@ function Predict({ p, id, type }) {
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(joinL(rightOf(c, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkK(null); }, reduceMotion() ? 300 : 2300 + code.length * 500);
   };
   return (
@@ -9886,14 +9990,20 @@ function StepShow({ p, id, code, plan }) {
 }
 
 // =============================================================================
-// S1. КРЮЧОК — сохранение игры: name, coins, hasKey → три коробки трёх цветов. Загадка.
+// S1. КРЮЧОК — сохранение игры: name, coins, hasKey → три коробки трёх цветов; «какая коробка с числом?» — нажать коробку.
 // =============================================================================
 const S1_CODE = ['let name = "Kodi";', 'let coins = 120;', 'let hasKey = true;'];
 function S1({ p }) {
   const c = C.s1;
+  const log = useLog();
   const [rec, put] = useRec('s1');
   const solved = !!(rec && rec.done);
   const [tr, setTr] = useState(solved ? jsTrace(S1_CODE) : null);
+  const [saved, setSaved] = useState(solved);
+  const [okB, setOkB] = useState(solved ? 'coins' : null);
+  const [bad, setBad] = useState(null);
+  const [msg, setMsg] = useState(null);
+  const misses = useRef(0);
   const A = useTraceAnim(tr, solved ? 0 : 1);
   const [speaker, say, spoken, sayNow] = useVoice([{ text: solved ? c.riddle : c.say, pose: solved ? 'curious' : 'hello' }]);
   const canTap = useCanAnswer(spoken);
@@ -9903,15 +10013,23 @@ function S1({ p }) {
   const save = () => {
     if (!canTap || tr) return;
     sfx('pop', true); setTr(jsTrace(S1_CODE));
-    tm.current = setTimeout(() => { put({ done: true }); sfx('win', true); sayNow(c.works, 'wonder'); say(c.riddle, 'curious'); }, reduceMotion() ? 200 : 2100);
+    tm.current = setTimeout(() => { setSaved(true); sfx('win', true); sayNow(c.works, 'wonder'); }, reduceMotion() ? 200 : 2100);
   };
+  const pickBox = (name) => {
+    if (!saved || solved || okB || !canTap) return;
+    if (name !== 'coins') { const w = name === 'name' ? c.pickStr : c.pickBool; misses.current += 1; shake(setBad, name); sfx('soft', true); setMsg(w); sayNow(w, 'think'); return; }
+    sfx('ok', true); setMsg(null); setOkB('coins'); put({ done: true });
+    log({ screenId: 's1', type: 'hook-pick-type', correct: true, firstTry: misses.current === 0, attempts: misses.current + 1, hints: 0, depth: 0 });
+    sayNow(c.picked, 'smile'); say(c.riddle, 'curious');
+  };
+  const ask = solved ? c.askDone : saved ? c.askPick : c.ask;
   return (
-    <StageB eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={solved ? c.askDone : c.ask} nav={navOf(p, canGo)}>
+    <StageB eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ask} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
-        <KzAsk text={solved ? c.askDone : c.ask} />
+        <KzAsk text={ask} hint={msg} err={!!msg} />
         <div className="kz-scene j1-scene j1-pair">
           <div className="kz-col"><KzCode lines={traceLines(S1_CODE, tr ? A : null)} cls="kz-code-sm j1-js j1-num j2-big" /></div>
-          <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} /></div>
+          <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} onPick={saved && !solved && !okB ? pickBox : null} pickOk={okB} pickBad={bad} /></div>
         </div>
         {!tr ? <RunBar onRun={save} ready canTap={canTap} label={UI.save} /> : null}
       </Sheet>
@@ -9920,7 +10038,7 @@ function S1({ p }) {
 }
 
 // Показы по строкам: string, number, boolean, typeof, плюс.
-const S2_CODE = L3(['let hero = "Kodi";', "let city = 'Toshkent';", 'console.log(hero + " " + city);'], ['let hero = "Kodi";', "let city = 'Москва';", 'console.log(hero + " " + city);'], ['let hero = "Kodi";', "let city = 'London';", 'console.log(hero + " " + city);']);
+const S2_CODE = L3(['let hero = "Kodi";', "let city = 'Toshkent';", 'let code = "2026";'], ['let hero = "Kodi";', "let city = 'Москва';", 'let code = "2026";'], ['let hero = "Kodi";', "let city = 'London';", 'let code = "2026";']);
 const S2 = ({ p }) => { const pick = usePick(); return <StepShow p={p} id="s2" code={pick(S2_CODE)} plan={[{ lines: [1], pose: 'point' }, { lines: [2], pose: 'explain' }, { lines: [3], pose: 'smile' }]} />; };
 const S4_CODE = ['let coins = 120;', 'let price = 45;', 'console.log(coins - price);', 'let speed = 2.5;', 'console.log(speed * 2);'];
 const S4 = ({ p }) => <StepShow p={p} id="s4" code={S4_CODE} plan={[{ lines: [1, 2], pose: 'point' }, { lines: [3], pose: 'explain' }, { lines: [4, 5], pose: 'smile' }]} />;
@@ -9928,7 +10046,8 @@ const S6_CODE = ['let hasKey = true;', 'let isGameOver = false;', 'let answer = 
 const S6 = ({ p }) => <StepShow p={p} id="s6" code={S6_CODE} plan={[{ lines: [1], pose: 'point' }, { lines: [2], pose: 'explain' }, { lines: [3], pose: 'think' }]} />;
 const S8_CODE = ['let hero = "Kodi";', 'let coins = 120;', 'let hasKey = true;', 'console.log(typeof hero);', 'console.log(typeof coins);', 'console.log(typeof hasKey);'];
 const S8 = ({ p }) => <StepShow p={p} id="s8" code={S8_CODE} plan={[{ lines: [1, 2, 3, 4], pose: 'point' }, { lines: [5], pose: 'explain' }, { lines: [6], pose: 'smile' }]} />;
-const S10_CODE = L3(['console.log(10 + 5);', 'console.log("10" + 5);', 'console.log("Ochko: " + 15);'], ['console.log(10 + 5);', 'console.log("10" + 5);', 'console.log("Очки: " + 15);'], ['console.log(10 + 5);', 'console.log("10" + 5);', 'console.log("Score: " + 15);']);
+// Тема 6 (02.12.2026): свои числа, не как в крючке H2 ("10" + 5).
+const S10_CODE = L3(['console.log(20 + 4);', 'console.log("20" + 4);', 'console.log("Ochko: " + 24);'], ['console.log(20 + 4);', 'console.log("20" + 4);', 'console.log("Очки: " + 24);'], ['console.log(20 + 4);', 'console.log("20" + 4);', 'console.log("Score: " + 24);']);
 const S10 = ({ p }) => { const pick = usePick(); return <StepShow p={p} id="s10" code={pick(S10_CODE)} plan={[{ lines: [1], pose: 'point' }, { lines: [2], pose: 'wonder' }, { lines: [3], pose: 'smile' }]} />; };
 const S5 = ({ p }) => <Predict p={p} id="s5" type="predict-types" />;
 const S9 = ({ p }) => <Predict p={p} id="s9" type="predict-typeof" />;
@@ -9949,6 +10068,7 @@ function S3({ p }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -9966,7 +10086,7 @@ function S3({ p }) {
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(joinL(rightOf(c, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkK(null); }, reduceMotion() ? 300 : 1500);
   };
   return (
@@ -9992,55 +10112,94 @@ function S3({ p }) {
 }
 
 // =============================================================================
-// S7. ЗАДАНИЕ «ЗАПИШИ ДА» — let isWinner = …; → true.
+// S7. ЗАДАНИЕ «ПОЛОЖИ В КОРОБКУ» — три раунда: hero — текст, coins — число, isWinner — «да» (true).
+// Проверка — по типу коробки в «Памяти» (её цвету); у каждого промаха своя причина.
 // =============================================================================
+const S7_DONE = ['"Kodi"', '50', 'true'];
+const s7Line = (R, v) => 'let ' + R.name + ' = ' + v + ';';
 function S7({ p }) {
   const c = C.s7;
   const log = useLog();
   const [rec, put] = useRec('s7');
   const solved = !!(rec && rec.done);
-  const ty = useTagTyping({ max: 12 });
-  const [ok, setOk] = useState(solved);
+  const N = c.rounds.length;
+  const [r, setR] = useState(solved ? N - 1 : 0);
+  const [vals, setVals] = useState(solved ? (rec.v || S7_DONE.slice(0, N)) : []);
+  const [okR, setOkR] = useState(solved);
+  const ty = useTagTyping({ max: 16 });
   const [runN, setRunN] = useState(0);
-  const codeOf = (v) => ['let isWinner = ' + v + ';', 'console.log(isWinner);'];
-  const [tr, setTr] = useState(solved ? jsTrace(codeOf('true')) : null);
+  const R = c.rounds[r];
+  const doneLines = (vs) => vs.map((v, i) => s7Line(c.rounds[i], v));
+  const [tr, setTr] = useState(solved ? jsTrace(doneLines(rec.v || S7_DONE.slice(0, N))) : null);
   const A = useTraceAnim(tr, runN);
-  const T = useRunTask(c.hints);
+  const T = useRunTask(R.hints);
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
-  const canGo = useAdvanceGate(solved || ok, spoken);
-  const led = useIdleLed(canTap && !ok && !ty.val, 0);
+  const canGo = useAdvanceGate(solved, spoken);
+  const led = useIdleLed(canTap && !okR && !ty.val, r);
+  const tm = useRef(null);
+  useEffect(() => () => clearTimeout(tm.current), []);
+  const m = c.msgs;
   const run = () => {
-    if (!canTap || ok) return;
-    const v = JS_Q(ty.val).trim().replace(/;$/, '');
-    if (!v) { T.miss(c.msgs.empty, sayNow); return; }
-    const t = jsTrace(codeOf(v));
+    if (!canTap || solved || okR) return;
+    const v = JS_Q(ty.val).trim().replace(/;$/, '').trim();
+    if (!v) { T.miss(m.empty, sayNow); return; }
+    const t = jsTrace(doneLines(vals).concat([s7Line(R, v)]));
     setTr(t); setRunN((x) => x + 1);
-    if (hasCyr(v)) { T.miss(CYR_JS, sayNow); return; }
     const e = jsErr(t.items);
-    if (e) { T.miss(/^(true|false)$/i.test(v) ? c.msgs.cap : /is not defined/.test(e.text) ? c.msgs.word : c.msgs.other, sayNow); return; }
-    const b = memVal(t, 'isWinner');
-    if (b && typeof b.val === 'string') { T.miss(c.msgs.quoted, sayNow); return; }
-    if (b && b.val === false) { T.miss(c.msgs.no, sayNow); return; }
-    if (!b || b.val !== true) { T.miss(c.msgs.other, sayNow); return; }
-    T.hit(); sfx('win', true); setOk(true); put({ done: true });
-    log(T.logRec('s7', 'write-true'));
-    sayNow(c.ok, 'cheer');
+    const want = R.want;
+    if (e) {
+      const notDef = /is not defined/.test(e.text);
+      if (want === 'string') { T.miss(notDef ? m.strNoQuote : /["']/.test(v) ? m.strQuoteEnd : m.strOther, sayNow); return; }
+      if (!notDef && hasCyr(v)) { T.miss(CYR_JS, sayNow); return; }
+      if (want === 'number') { T.miss(notDef ? m.numWord : /\d,\d/.test(v) ? m.numComma : m.numOther, sayNow); return; }
+      T.miss(/^(true|false)$/i.test(v) ? m.boolCap : notDef ? m.boolWord : m.boolOther, sayNow); return;
+    }
+    const b = memVal(t, R.name);
+    const got = b ? typeof b.val : 'undefined';
+    if (want === 'string') {
+      if (got === 'number') { T.miss(m.strIsNum, sayNow); return; }
+      if (got === 'boolean') { T.miss(m.strIsBool, sayNow); return; }
+      if (got !== 'string') { T.miss(m.strOther, sayNow); return; }
+      if (!b.val.trim()) { T.miss(m.strEmpty, sayNow); return; }
+    } else if (want === 'number') {
+      if (got === 'string') { T.miss(m.numQuoted, sayNow); return; }
+      if (got !== 'number') { T.miss(m.numOther, sayNow); return; }
+    } else {
+      if (got === 'string') { T.miss(m.boolQuoted, sayNow); return; }
+      if (b && b.val === false) { T.miss(m.boolNo, sayNow); return; }
+      if (got !== 'boolean') { T.miss(m.boolOther, sayNow); return; }
+    }
+    T.hit(); setOkR(true);
+    const nv = vals.concat([v]);
+    setVals(nv);
+    if (r === N - 1) {
+      sfx('win', true); put({ done: true, v: nv });
+      log(T.logRec('s7', 'put-typed-value', { attempts: T.st.current.tries }));
+      sayNow(joinL(R.ok, c.ok), 'cheer');
+      return;
+    }
+    sfx('ok', true);
+    sayNow(R.ok, 'smile');
+    tm.current = setTimeout(() => { setR((x) => x + 1); setOkR(false); ty.setVal(''); T.setMsg(null); T.lad.reset(); T.st.current.misses = 0; }, reduceMotion() ? 300 : 2600);
   };
-  const parts = [P_('k', 'j2-kw', 'let'), ' ', P_('n', 'j2-var', 'isWinner'), ' ', P_('e', 'j1-punc', '='), ' ', gapOf('g', ty, T.setMsg, run, L3('…', '…', '…'), c.ask, 12, led), P_('s', 'j1-punc', ';')];
-  const lines = ok ? traceLines(codeOf('true'), A) : [codeLine('l0', parts, { cls: 'is-hl j1-line' + execCls(A, 1) }), jsL('l1', 0, 'console.log(isWinner);', { cls: tr ? execCls(A, 2) : ' j2-dim' })];
+  const gapLine = (Ri, i) => codeLine('l' + i, [P_('k', 'j2-kw', 'let'), ' ', P_('n', 'j2-var', Ri.name), ' ', P_('e', 'j1-punc', '='), ' ', gapOf('g' + r, ty, T.setMsg, run, Ri.ph, Ri.ask, 16, led), P_('s', 'j1-punc', ';')], { cls: 'is-hl j1-line' + execCls(A, i + 1) });
+  const waitLine = (Ri, i) => codeLine('l' + i, [P_('k', 'j2-kw', 'let'), ' ', P_('n', 'j2-var', Ri.name), ' ', P_('e', 'j1-punc', '='), ' ', P_('w', 'j3x-dimv', '…'), P_('s', 'j1-punc', ';')], { cls: 'j1-line j2-dim' });
+  const lines = c.rounds.map((Ri, i) => (i < vals.length ? jsL('l' + i, 0, s7Line(Ri, vals[i]), { cls: execCls(A, i + 1) }) : i === r && !okR ? gapLine(Ri, i) : waitLine(Ri, i)));
+  const ask = solved ? c.ok : R.ask;
   return (
-    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
+    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={solved || okR ? null : (T.next() || R.ask)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
-        <KzAsk text={ok ? c.ok : c.ask} hint={ok ? null : T.now()} err={!!T.msg} />
+        <KzAsk text={ask} hint={solved || okR ? null : T.now()} err={!!T.msg} />
         <div className="kz-scene j1-scene j1-pair">
           <div className="kz-col">
+            <span className="j1-dots">{c.rounds.map((x, i) => <i key={i} className={i < r || (i === r && okR) ? 'is-done' : i === r ? 'is-now' : ''} />)}</span>
             <KzCode lines={lines} cls="kz-code-sm j1-js j1-num" />
-            {!ok && T.lad.lv >= 3 ? <HelpCode code="let isWinner = true;" /> : null}
+            {!solved && !okR && T.lad.lv >= 3 ? <HelpCode code={s7Line(R, R.sample)} /> : null}
           </div>
           <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} /></div>
         </div>
-        {!ok ? <RunBar onRun={run} ready={ty.val.trim().length > 2} canTap={canTap} /> : null}
+        {!solved && !okR ? <KeyRow keys={R.want === 'string' ? ['"'] : []} ty={ty} canTap={canTap} onCheck={run} ready={ty.val.trim().length > 0} label={UI.run} /> : null}
       </Sheet>
     </StageB>
   );
@@ -10093,7 +10252,7 @@ function S11({ p }) {
           </div>
           <div className="kz-col"><JsSide anim={A} /></div>
         </div>
-        {!ok ? <KeyRow keys={['"']} ty={ty} canTap={canTap} onCheck={run} ready={!/["']/.test(ty.val) && ty.val.trim().length > 0} label={UI.run} /> : null}
+        {!ok ? <KeyRow keys={[]} ty={ty} canTap={canTap} onCheck={run} ready={ty.val.trim().length > 0} label={UI.run} /> : null}
       </Sheet>
     </StageB>
   );
@@ -10159,7 +10318,7 @@ function S14({ p }) {
 // =============================================================================
 // S15. ЗАДАНИЕ «ТВОЁ СОХРАНЕНИЕ» — const name = "…"; let coins = …; let hasKey = …; три console.log.
 // =============================================================================
-const s15Code = (pre, v) => ['const name = "' + JS_Q(v[0]) + '";', 'let coins = ' + v[1] + ';', 'let hasKey = ' + v[2] + ';', 'console.log("' + pre + '" + name);', 'console.log(coins + 10);', 'console.log(typeof hasKey);'];
+const s15Code = (pre, v) => ['const name = "' + JS_Q(v[0]) + '";', 'let coins = ' + v[1] + ';', 'let hasKey = ' + v[2] + ';', 'console.log(name);', 'console.log(coins + 10);', 'console.log(typeof hasKey);'];
 function S15({ p }) {
   const pick = usePick();
   const c = C.s15;
@@ -10194,7 +10353,7 @@ function S15({ p }) {
     codeLine('l0', [P_('k', 'j2-kw', 'const'), ' ', P_('n', 'j2-var', 'name'), ' ', P_('e', 'j1-punc', '='), ' ', P_('q', 'j1-str', '"'), f(t1, 'f1', c.ph[0], 16), P_('q2', 'j1-str', '"'), P_('s', 'j1-punc', ';')], { cls: 'is-hl j1-line' }),
     codeLine('l1', [P_('k', 'j2-kw', 'let'), ' ', P_('n', 'j2-var', 'coins'), ' ', P_('e', 'j1-punc', '='), ' ', f(t2, 'f2', c.ph[1], 6), P_('s', 'j1-punc', ';')], { cls: 'is-hl j1-line' }),
     codeLine('l2', [P_('k', 'j2-kw', 'let'), ' ', P_('n', 'j2-var', 'hasKey'), ' ', P_('e', 'j1-punc', '='), ' ', f(t3, 'f3', c.ph[2], 6), P_('s', 'j1-punc', ';')], { cls: 'is-hl j1-line' }),
-    jsL('l3', 0, 'console.log("' + pre + '" + name);', { cls: ' j2-dim' }), jsL('l4', 0, 'console.log(coins + 10);', { cls: ' j2-dim' }), jsL('l5', 0, 'console.log(typeof hasKey);', { cls: ' j2-dim' })
+    jsL('l3', 0, 'console.log(name);', { cls: ' j2-dim' }), jsL('l4', 0, 'console.log(coins + 10);', { cls: ' j2-dim' }), jsL('l5', 0, 'console.log(typeof hasKey);', { cls: ' j2-dim' })
   ];
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
@@ -10211,7 +10370,8 @@ function S15({ p }) {
 }
 
 // =============================================================================
-// S13. ЗАДАНИЕ «НАЙДИ СЛОМАННУЮ СТРОКУ» — по консоли; 2 раунда.
+// S13. ЗАДАНИЕ «ГДЕ СКЛЕИЛОСЬ?» — код выполнен, в консоли числа и склейка; нажать строку, чей вывод склеился. 2 раунда.
+// Промах: строка без вывода (в раунде с причиной — своя реплика про коробку с текстом) или строка, которая сложила.
 // =============================================================================
 function S13({ p }) {
   const c = C.s13;
@@ -10221,8 +10381,10 @@ function S13({ p }) {
   const [r, setR] = useState(solved ? c.rounds.length - 1 : 0);
   const [okR, setOkR] = useState(solved);
   const [bad, setBad] = useState(null);
+  const [msg, setMsg] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -10230,28 +10392,34 @@ function S13({ p }) {
   const tm = useRef(null);
   useEffect(() => () => clearTimeout(tm.current), []);
   const hints = [c.hint1, c.hint2, R.why];
-  const tap = (i) => {
-    if (!canTap || solved || okR) return;
-    if (i !== R.bad) { misses.current += 1; shake(setBad, i); sfx('soft', true); sayNow(misses.current >= 2 ? joinL(c.wrong, c.hint2) : c.wrong, 'think'); if (misses.current >= 2) lad.bump(); return; }
-    sfx('ok', true); setOkR(true);
-    if (r === c.rounds.length - 1) {
-      put({ done: true });
-      log({ screenId: 's13', type: 'find-error-line', correct: true, firstTry: misses.current === 0, attempts: c.rounds.length + misses.current, hints: lad.asked.current, depth: lad.lv });
-      sayNow(joinL(R.why, c.ok), 'cheer');
-      return;
-    }
-    sayNow(joinL(c.right, R.why), 'smile');
-    tm.current = setTimeout(() => { setR((x) => x + 1); setOkR(false); }, reduceMotion() ? 300 : 1900);
-  };
   const RL = arrOf(usePick(), R.lines);
   const tr = useMemo(() => jsTrace(RL), [r, RL.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
   const A = useTraceAnim(tr, r);
-  const lines = RL.map((t, i) => jsL('l' + i, 0, t, { cls: execCls(A, i + 1) + (okR && i === R.bad ? ' is-err-line is-found' : '') + (bad === i ? ' is-bad' : '') + (lad.lv >= 3 && !okR && i === R.bad ? ' is-hl' : ''),
+  const tap = (i) => {
+    if (!canTap || solved || okR) return;
+    if (i !== R.bad) {
+      misses.current += 1; shake(setBad, i); sfx('soft', true);
+      const out = tr.items.find((x) => x.line === i + 1);
+      const w = R.cause === i ? c.cause : !out ? c.noOut : c.added;
+      setMsg(w);
+      sayNow(misses.current >= 2 ? joinL(w, c.hint2) : w, 'think'); if (misses.current >= 2) lad.bump(); return;
+    }
+    sfx('ok', true); setOkR(true); setMsg(null);
+    if (r === c.rounds.length - 1) {
+      put({ done: true });
+      log({ screenId: 's13', type: 'find-glued-line', correct: true, firstTry: misses.current === 0, attempts: c.rounds.length + misses.current, hints: lad.asked.current, depth: lad.lv });
+      sayNow(joinL(R.why, c.ok), 'cheer');
+      return;
+    }
+    sayNow(joinL(rightOf(c, r), R.why), 'smile');
+    tm.current = setTimeout(() => { setR((x) => x + 1); setOkR(false); }, reduceMotion() ? 300 : 2600);
+  };
+  const lines = RL.map((t, i) => jsL('l' + i, 0, t, { cls: execCls(A, i + 1) + (okR && i === R.bad ? ' is-hl is-found' : '') + (bad === i ? ' is-bad' : '') + (lad.lv >= 3 && !okR && i === R.bad ? ' is-hl' : ''),
     onTap: canTap && !solved && !okR ? () => tap(i) : null, disabled: !canTap }));
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={solved ? null : (hintAt(Math.min(3, lad.lv + 1), hints) || c.ask)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
-        <KzAsk text={c.ask} hint={solved ? null : hintAt(lad.lv, hints)} />
+        <KzAsk text={c.ask} hint={solved || okR ? null : (msg || hintAt(lad.lv, hints))} err={!!msg} />
         <div className="kz-scene j1-scene j1-pair">
           <div className="kz-col">
             <span className="j1-dots">{c.rounds.map((x, i) => <i key={i} className={i < r || (i === r && okR) ? 'is-done' : i === r ? 'is-now' : ''} />)}</span>
@@ -10259,6 +10427,108 @@ function S13({ p }) {
           </div>
           <div className="kz-col"><JsSide anim={A} /></div>
         </div>
+      </Sheet>
+    </StageB>
+  );
+}
+
+// =============================================================================
+// S18. ЗАДАНИЕ «СОБЕРИ СООБЩЕНИЕ» — console.log(…) целиком в скобках: раунд 1 — текст + коробка («Tangalar: 50»),
+// раунд 2 — коробка + коробка (60). Проверка по консоли; коробки нужно взять по имени, плюсом.
+// =============================================================================
+const s18Code = (R, v) => R.pre.concat(['console.log(' + v + ');']);
+// Программа «Собери сообщение» с ответами-образцами — итог части 2, если S18 ещё не пройден.
+const s18Prog = (pick) => C.s18.rounds[1].pre.concat(C.s18.rounds.map((R) => 'console.log(' + pick(R.sample) + ');'));
+const outside = (v) => String(v).replace(/(["'`]).*?\1/g, '""');
+function S18({ p }) {
+  const pick = usePick();
+  const c = C.s18;
+  const log = useLog();
+  const store = useStore();
+  const [rec, put] = useRec('s18');
+  const solved = !!(rec && rec.done);
+  const N = c.rounds.length;
+  const [r, setR] = useState(solved ? N - 1 : 0);
+  const [okR, setOkR] = useState(solved);
+  const [vals, setVals] = useState(solved ? rec.v || [] : []);
+  const ty = useTagTyping({ max: 40 });
+  const [runN, setRunN] = useState(0);
+  const R = c.rounds[r];
+  const want = pick(R.want);
+  const [tr, setTr] = useState(solved && rec.v ? jsTrace(s18Code(R, rec.v[N - 1])) : null);
+  const A = useTraceAnim(tr, runN);
+  const T = useRunTask(R.hints);
+  const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
+  const canTap = useCanAnswer(spoken);
+  const canGo = useAdvanceGate(solved, spoken);
+  const led = useIdleLed(canTap && !okR && !ty.val, r);
+  const tm = useRef(null);
+  useEffect(() => () => clearTimeout(tm.current), []);
+  const m = c.msgs;
+  const norm = (x) => String(x).toLowerCase().replace(/\s+/g, ' ').trim();
+  const run = () => {
+    if (!canTap || solved || okR) return;
+    const v = JS_Q(ty.val).trim().replace(/;$/, '').replace(/^console\.log\((.*)\)$/, '$1').trim();
+    if (!v) { T.miss(m.empty, sayNow); return; }
+    const t = jsTrace(s18Code(R, v));
+    setTr(t); setRunN((x) => x + 1);
+    const e = jsErr(t.items);
+    const out = outside(v);
+    if (e) {
+      const X = (/ReferenceError: (\S+) is not defined/.exec(e.text) || [])[1];
+      if (X) { T.miss(R.num || R.uses.some((n) => X.toLowerCase().slice(0, 3) === n.slice(0, 3)) ? m.nameTypo : m.textNoQuote, sayNow); return; }
+      if (hasCyr(v)) { T.miss(CYR_JS, sayNow); return; }
+      if (/Unexpected (identifier|string|number)/.test(e.text)) { T.miss(m.noPlus, sayNow); return; }
+      T.miss(m.syntax, sayNow); return;
+    }
+    const logs = t.items.filter((x) => x.type === 'log');
+    const got = logs.length ? logs[logs.length - 1] : null;
+    const txt = got ? got.text : '';
+    if (/,/.test(out)) { T.miss(m.comma, sayNow); return; }
+    if (R.num) {
+      if (got && !got.num && /^\d+$/.test(txt)) { T.miss(m.glued, sayNow); return; }
+      if (got && !got.num) { T.miss(m.namesQuoted, sayNow); return; }
+      if (!R.uses.every((n) => new RegExp('\\b' + n + '\\b').test(out))) { T.miss(norm(txt) === norm(want) ? R.byHand : m.numOther, sayNow); return; }
+      if (norm(txt) !== norm(want)) { T.miss(m.numOther, sayNow); return; }
+    } else {
+      if (!R.uses.every((n) => new RegExp('\\b' + n + '\\b').test(out))) { T.miss(/coins/.test(txt) ? m.nameQuoted : norm(txt) === norm(want) ? R.byHand : m.needBox, sayNow); return; }
+      if (!/\+/.test(out)) { T.miss(m.noPlus, sayNow); return; }
+      if (norm(txt) === norm(want).replace(': ', ':')) { T.miss(m.space, sayNow); return; }
+      if (norm(txt) !== norm(want)) { T.miss(m.text, sayNow); return; }
+    }
+    T.hit(); setOkR(true);
+    const nv = vals.concat([v]);
+    setVals(nv);
+    if (r === N - 1) {
+      sfx('win', true); put({ done: true, v: nv });
+      store.set('j3Msg', c.rounds[N - 1].pre.concat(nv.map((x) => 'console.log(' + x + ');')));
+      log(T.logRec('s18', 'build-message', { attempts: T.st.current.tries }));
+      sayNow(joinL(R.ok, c.ok), 'cheer');
+      return;
+    }
+    sfx('ok', true);
+    sayNow(R.ok, 'smile');
+    tm.current = setTimeout(() => { setR((x) => x + 1); setOkR(false); ty.setVal(''); T.setMsg(null); T.lad.reset(); T.st.current.misses = 0; setTr(null); }, reduceMotion() ? 300 : 2800);
+  };
+  const doneCode = okR || solved ? s18Code(R, solved && rec.v ? rec.v[N - 1] : vals[vals.length - 1]) : null;
+  const lines = doneCode ? traceLines(doneCode, A) : R.pre.map((t, i) => jsL('p' + i, 0, t, { cls: execCls(A, i + 1) }))
+    .concat([codeLine('lg', logHead().concat([gapOf('g' + r, ty, T.setMsg, run, R.ph, pick(R.ask), 40, led, true), P_('c', 'j1-punc', ')'), P_('s', 'j1-punc', ';')]), { cls: 'is-hl j1-line' + execCls(A, R.pre.length + 1) })]);
+  return (
+    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={solved || okR ? null : (T.next() || R.ask)} nav={navOf(p, canGo)}>
+      <Sheet cls="j1-sheet">
+        <KzAsk text={solved ? c.ok : R.ask} hint={solved || okR ? null : T.now()} err={!!T.msg} />
+        <div className="kz-scene j1-scene j1-pair">
+          <div className="kz-col">
+            <div className="j3x-goalrow">
+              <span className="j3x-goal">{pick(c.goal)} <b translate="no">{want}</b></span>
+              <span className="j1-dots">{c.rounds.map((x, i) => <i key={i} className={i < r || (i === r && okR) ? 'is-done' : i === r ? 'is-now' : ''} />)}</span>
+            </div>
+            <KzCode lines={lines} cls="kz-code-sm j1-js j1-num" />
+            {!solved && !okR && T.lad.lv >= 3 ? <HelpCode code={'console.log(' + pick(R.sample) + ');'} /> : null}
+          </div>
+          <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} /></div>
+        </div>
+        {!solved && !okR ? <KeyRow keys={['"', '+']} ty={ty} canTap={canTap} onCheck={run} ready={ty.val.trim().length > 4} label={UI.run} /> : null}
       </Sheet>
     </StageB>
   );
@@ -10278,6 +10548,7 @@ function S16({ p }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -10295,7 +10566,7 @@ function S16({ p }) {
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(joinL(rightOf(c, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkK(null); }, reduceMotion() ? 300 : 1600);
   };
   return (
@@ -10327,7 +10598,7 @@ function S17({ p }) {
   const pick = usePick();
   const c = C.s17;
   const store = useStore();
-  const prog = store.get('j3Prog') || s15Code(pick(C.s15.pre), ['Robo', '100', 'true']);
+  const prog = store.get('j3Prog') || store.get('j3Msg') || s18Prog(pick);
   const [speaker, , spoken] = useVoice(c.say.map((x, i) => ({ text: x.text, pose: i === c.say.length - 1 ? 'celebrate' : i === 0 ? 'shy' : 'point' })));
   const canGo = useAdvanceGate(true, spoken);
   useEffect(() => { const t = setTimeout(() => celebrate(), 900); return () => clearTimeout(t); }, []);
@@ -10345,7 +10616,7 @@ function S17({ p }) {
           </div>
           <div className="kz-roles j1-endroles">
             {['riddle', 'string', 'number', 'boolean'].map((k) => (
-              <span key={k} className={'kz-role' + (curK === k ? ' is-on' : '')} style={{ '--c': k === 'riddle' ? '#FA4F28' : k === 'string' ? '#C2410C' : k === 'number' ? '#16A34A' : '#2563EB' }}>
+              <span key={k} className={'kz-role' + (curK === k ? ' is-on' : '')} style={{ '--jc': k === 'riddle' ? '#9CA3AF' : k === 'string' ? '#EA7A2B' : k === 'number' ? '#16A34A' : '#2563EB' }}>
                 <i aria-hidden="true" />{pick(c.roles[k])}
               </span>
             ))}
@@ -10360,19 +10631,20 @@ function S17({ p }) {
 // =============================================================================
 // РЕЕСТР И КОРЕНЬ
 // =============================================================================
+// Порядок 02.12.2026 (темы 5 и 6): части урока подряд; s12 и s14 в урок не входят (S12, S14 и их тексты остались).
 const SCREENS = [
   { id: 's1', code: 'HOOK', Comp: S1 },
-  { id: 's2', code: 'SHOW', Comp: S2 }, { id: 's3', code: 'LEVEL-1', Comp: S3 }, { id: 's4', code: 'SHOW', Comp: S4 },
-  { id: 's5', code: 'CHECK', Comp: S5 }, { id: 's6', code: 'SHOW', Comp: S6 }, { id: 's7', code: 'LEVEL-2', Comp: S7 },
-  { id: 's8', code: 'SHOW', Comp: S8 }, { id: 's9', code: 'CHECK', Comp: S9 }, { id: 's10', code: 'SHOW', Comp: S10 },
-  { id: 's11', code: 'LEVEL-2', Comp: S11 }, { id: 's12', code: 'CHECK', Comp: S12 }, { id: 's13', code: 'LEVEL-2', Comp: S13 },
-  { id: 's14', code: 'LEVEL-3', Comp: S14 }, { id: 's15', code: 'LEVEL-3', Comp: S15 }, { id: 's16', code: 'CHECK', Comp: S16 },
+  { id: 's2', code: 'SHOW', Comp: S2 }, { id: 's4', code: 'SHOW', Comp: S4 }, { id: 's7', code: 'LEVEL-2', Comp: S7 },
+  { id: 's6', code: 'SHOW', Comp: S6 }, { id: 's3', code: 'LEVEL-1', Comp: S3 },
+  { id: 's8', code: 'SHOW', Comp: S8 }, { id: 's9', code: 'CHECK', Comp: S9 }, { id: 's15', code: 'LEVEL-3', Comp: S15 },
+  { id: 's10', code: 'SHOW', Comp: S10 }, { id: 's5', code: 'CHECK', Comp: S5 }, { id: 's11', code: 'LEVEL-2', Comp: S11 },
+  { id: 's13', code: 'LEVEL-2', Comp: S13 }, { id: 's18', code: 'LEVEL-3', Comp: S18 }, { id: 's16', code: 'CHECK', Comp: S16 },
   { id: 's17', code: 'ACHIEVEMENT', Comp: S17 }
 ];
 const SCREEN_RESET = Object.fromEntries(SCREENS.map((s) => [s.id, [s.id]]));
 
 function lessonJs3Artifact(store) {
-  const prog = store.get('j3Prog');
+  const prog = store.get('j3Prog') || store.get('j3Msg');
   return prog ? { type: 'js-data-types', code: prog.join('\n') } : null;
 }
 
@@ -13506,6 +13778,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .kz-s15 .kz-s15-left:has(> .kz-br) { display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
   .r28 .kz-s15 .kz-s15-left > .kz-br { flex: 1 0 auto; height: auto; max-height: none; aspect-ratio: 16 / 9.5; max-width: 100%; width: 100%; }
 }
+/* Область нажатия не меньше 44 px (аудит CSS, 01.12.2026): «Yordam», «Pauza» 34 × 34 и символьные кнопки шириной 34 px —
+   невидимое поле вокруг, внешне кнопки прежние. */
+.r28.b-stage .cc-row2 .ctl-btn { position: relative; }
+.r28.b-stage .cc-row2 .ctl-btn::before { content: ''; position: absolute; inset: -5px; }
+.r28 .keys .key-b { position: relative; }
+.r28 .keys .key-b::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: -5px; right: -5px; }
 /* ── УРОК 4 «Ссылки и атрибуты» — свои части в облике «Редактор» (классы c1-*) ─────────────
    Весь CSS урока — здесь (основа — CSS уроков 2–3), поверх r28.css эталона. Бумаги нет нигде.
    Страница в Chrome — как браузер по умолчанию: шрифт с засечками, ссылка — синяя с подчёркиванием
@@ -14241,6 +14519,13 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j1-br .j1-pagearea { display: flex; flex-direction: column; }
 .r28 .j1-br .j1-pagearea > .j1-page { flex: 1 1 auto; min-height: 100%; }
 .r28 .j1-br.has-con .j1-con { flex: 1 1 auto; border-top: 1px solid #CACACA; }
+/* Урок 1, экран s7 (02.12.2026): клавиша F12 на кнопке «Открыть консоль» — светлая плашка на оранжевой кнопке */
+.r28 .j1x-key { display: inline-block; margin-right: 8px; padding: 2px 6px; border-radius: 4px; background: #fff; color: var(--r-pri, #FA4F28); font: 700 12px/1.2 var(--r-mono); vertical-align: .05em; }
+/* Урок 1, s6 и s7 (02.12.2026): картинка kodi.png в полосе файлов; две кнопки предсказания до «Запустить». */
+.r28 .j1-files .j1-file.j1y-png i { background: #0EA5E9; }
+.r28 .j1y-pred { margin-top: 10px; }
+/* Урок 1, часть 1 (02.12.2026): в s7, s7b и E1 код — в файле kodi.js (s6), вкладка редактора с тем же именем. */
+.r28 .kz-code.j1-js.j1y-kodi::before { content: 'kodi.js'; }
 /* ── Урок 2 JavaScript «Переменные»: «Память» с коробками, монета, кусочки строки (поверх c1.css и j1.css) ── */
 .r28 .j2-kw { color: #569CD6; }
 .r28 .j2-var { color: #9CDCFE; }
@@ -14328,6 +14613,11 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j1-end { gap: 6px; }
   .r28 .j1-endroles .kz-role { padding: 4px 10px; }
 }
+/* Близнецы s10 (решение 02.12.2026) — как .j4x-twin урока 4: точка вставленного похожего раунда. */
+.r28 .j1-dots i.j2y-twin { box-shadow: inset 0 0 0 1.5px #FA4F28; animation: j2y-pop .35s ease-out; }
+.r28 .j1-dots i.j2y-twin.is-done { box-shadow: none; }
+@keyframes j2y-pop { from { transform: scaleX(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .r28 .j1-dots i.j2y-twin { animation: none; } }
 /* ── Урок 3 JavaScript «Типы данных»: коробки «Памяти» по типу, кнопки типов (поверх j1.css и j2.css) ── */
 /* Цвета типов: string — оранжевый, number — зелёный, boolean — синий, undefined — серый. */
 .r28 .j3-box { --t: #9CA3AF; --tt: #fff; border-color: var(--t); padding-bottom: 14px; }
@@ -14378,5 +14668,142 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (max-width: 759px) and (max-height: 680px) {
   .r28 .j1-endpair .j1-con-row { padding-top: 2px; padding-bottom: 2px; }
   .r28 .j1-endpair .j1-con-prompt { display: none; }
+}
+/* Крючок урока 3 (02.12.2026): коробки «Памяти» нажимаются — «какая коробка с числом?» */
+.r28 .j3x-pick { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.r28 .j3x-pick:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0, 0, 0, .12); }
+.r28 .j3x-pick:focus-visible { outline: 3px solid #FA4F28; outline-offset: 2px; }
+.r28 .j3x-pick.j3x-ok { box-shadow: 0 0 0 3px #16A34A; }
+.r28 .j3x-pick.j3x-bad { animation: j3x-shake .5s ease; box-shadow: 0 0 0 3px #DC2626; }
+@keyframes j3x-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.r28 .j3x-goal { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font: 600 13px/1.3 var(--r-font); color: #4B5563; }
+.r28 .j3x-goal b { font: 700 13px/1.3 var(--r-mono); color: #1F2937; background: #FFF4EC; border: 1px solid #F8C9A8; border-radius: 6px; padding: 2px 7px; }
+.r28 .j3x-dimv { color: #6B7280; }
+.r28 .j3x-goalrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.r28 .j3x-goalrow .j1-dots { flex: none; }
+/* Вывод части 1 (тема 5, 02.12.2026): в коде своё сохранение из s15 (шесть строк) — на маленьком телефоне без вкладок консоли */
+@media (max-width: 759px) and (max-height: 680px) {
+  .r28 .j3y-e1 .j1-con-tabs { display: none; }
+}
+/* ══ JavaScript: правки раскладки по UX-прогону 02.12.2026 (заказчик: «да, всё») — для всех уроков курса, подключается
+   последним (после j1.css … j5.css). Телефон, планшет, ноутбук, открытая клавиатура; uz, ru, en. ══ */
+
+/* ── 1. Строки кода не рвутся посреди выражения: окно кода листается вбок (как в Bootstrap, заказчик 23.11.2026).
+   Строка с полем ввода не переносится: поле ужимается, хвост «");» не отрывается от строки. ── */
+.r28 .j1-sheet .kz-code { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #5B6478 transparent; overscroll-behavior-x: contain; }
+.r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)), .r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { flex-wrap: nowrap; }
+.r28 .j1-sheet .kz-line .kz-gap { flex: 0 1 auto; min-width: 3.4em; }
+.r28 .j1-sheet .kz-line .kz-gap .tk-input { max-width: 100%; }
+.r28 .j1-sheet .kz-line .kz-gap:not(.j1-wide) .tk-input { min-width: 0; }
+.r28 .j1-sheet .kz-line .kz-gap.j1-wide .tk-input { min-width: min(12em, 100%); }
+/* Поле — тем же шрифтом, что код (размер 16 px остаётся: iPhone иначе увеличивает страницу); в фокусе — оранжевая черта. */
+.r28 .j1-sheet .kz-line .kz-gap .tk-input { font-family: var(--r-mono); }
+.r28 .j1-sheet .kz-line .kz-gap .tk-input:focus { box-shadow: inset 0 -2px 0 #FA4F28; }
+/* Поле стоит на линии строки, а не выше неё */
+.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { align-items: center; }
+
+/* ── 2. Строки задания, плашки и подсказки без одинокого последнего слова ── */
+.r28 .j1-sheet .kz-ask, .r28 .j1-sheet .kz-role, .r28 .j1-sheet .kz-next span, .r28 .j1-sheet .j5-rule { text-wrap: balance; }
+.r28:has(.j1-sheet) .b-sheet-tx { text-wrap: pretty; }
+
+/* ── 3. Плашки итога: точка — цвет своей вещи (string оранжевая, number зелёная, boolean синяя…); общий набор облика
+   красил их по номеру (html, head, body урока 1 HTML). ── */
+.r28 .j1-endroles .kz-role { --c: var(--jc, #9CA3AF) !important; }
+/* «Следующий урок» — светлая плашка (оформление слайдов только светлое, заказчик 17.11.2026) */
+.r28 .j1-sheet .kz-next { background: #FFF1EC; color: #7C2D12; border: 1px solid #FDBA74; }
+.r28 .j1-sheet .kz-next b { color: #C2410C; }
+.r28 .j1-sheet .kz-next svg { color: #FA4F28; }
+/* Итог и крючок части: сцена — сразу под заданием, как на остальных экранах */
+.r28 .j1-scene.j1-end { justify-content: flex-start; }
+
+/* ── 4. Ноутбук и планшет лёжа: код и правая колонка — по верху; сцена по высоте содержимого, кнопка запуска — сразу под ней ── */
+@media (min-width: 760px) {
+  .r28 .j1-pair > .kz-col { justify-content: flex-start; }
+  .r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) { flex: 0 1 auto; }
+}
+@media (min-width: 1024px) {
+  .r28 .j1-endpair { width: min(100%, 980px); }
+}
+
+/* ── 5. Планшет стоя (768×1024): код во всю ширину, «Память» и консоль под ним — как на телефоне ── */
+@media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
+  .r28 .j1-pair:not(.j1-solo), .r28 .j1-endpair { flex-direction: column; align-items: stretch; }
+  .r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) { flex: 1 1 auto; }
+  .r28 .j1-pair:not(.j1-solo) > .kz-col { flex: none; max-width: none; }
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child { flex: 1 1 auto; min-height: 0; }
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .j2-side,
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .j1-concard,
+  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .kz-br.j1-br.has-con { flex: 1 1 auto; height: auto; min-height: 220px; }
+  .r28 .j1-pair:not(.j1-solo) .j2-side .j1-concard { flex: 1 1 auto; height: auto; min-height: 160px; }
+  .r28 .j1-endpair { width: 100%; }
+  .r28 .j1-endpair > * { flex: none; }
+}
+
+/* ── 6. Стрелки «выше / ниже» (урок 1, порядок строк): своя колонка у правого края кода, кнопки под палец ── */
+.r28 .j1-sheet .kz-code > .kz-line-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 6px; width: 100%; min-width: 0; padding-right: 8px; }
+.r28 .j1-sheet .kz-line-row > .kz-line { min-width: 0; overflow: hidden; padding-right: 2px !important; }
+.r28 .j1-sheet .kz-line-row .kz-move { position: static; translate: none; }
+.r28 .j1-sheet .kz-move-b { position: relative; width: 36px; height: 28px; }
+.r28 .j1-sheet .kz-move-b::before { content: ""; position: absolute; inset: -8px -3px; }
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-code.j1-order { font-size: 11.5px; }
+  .r28 .j1-sheet .kz-code.j1-order .kz-line { padding-left: 2.6em; }
+  .r28 .j1-sheet .kz-code.j1-order > .kz-line-row { min-height: 50px; }
+  .r28 .j1-sheet .kz-line-row .kz-move { flex-direction: column; gap: 4px; }
+  .r28 .j1-sheet .kz-move-b { width: 38px; height: 22px; }
+  .r28 .j1-sheet .kz-move-b::before { inset: -2px -4px; }
+}
+
+/* ── 7. Места «+ script» (урок 1): строка-место выше — легче попасть пальцем ── */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-line.j1-slotline { min-height: 34px; align-items: center; }
+}
+
+/* ── 8. Кнопки ответа во всю ширину: две — пополам; на телефоне — по ширине текста: короткие в один ряд,
+   длинные («The sword is yours!», «Not enough coins») — в два ряда, без переносов внутри кнопки ── */
+.r28 .j1-opts:has(> :last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 759px) {
+  .r28 .j1-opts:not(.j5-optc):not(.j4-ops) { display: flex; flex-wrap: wrap; }
+  .r28 .j1-opts:not(.j5-optc):not(.j4-ops) > .j1-opt { flex: 1 1 auto; min-width: calc(33.3% - 6px); }
+}
+
+/* ── 9. «Расчёт»: стрелка держится со следующим шагом, итог не отрывается от цепочки ── */
+.r28 .j4-calc-g { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+/* ── 10. Маленький телефон: у «Расчёта» есть подпись (пустой «Расчёт» не похож на поле ввода); «Память» без подписи —
+   пустая пишет «Коробок пока нет», полная — коробки с именами; консоль ниже, чтобы кнопка запуска не ложилась на неё ── */
+@media (max-width: 759px) and (max-height: 680px) {
+  .r28 .j4-calc-h { display: inline; font-size: 9px; }
+  .r28 .j1-scene .j1-con { min-height: 70px; }
+  .r28 .j2-side .j1-concard { min-height: 72px; }
+}
+
+/* ── 11. Подписи «три языка» (урок 1) на узком телефоне — в одну строку ── */
+@media (max-width: 380px) {
+  .r28 .j1-roles { gap: 6px; }
+  .r28 .j1-role { padding: 6px 9px; font-size: 12px; }
+}
+
+/* ── 12. Итог на телефоне: плашки «что умеем» — одной колонкой; на маленьком (360×640) — в две, иначе итог не помещается ── */
+@media (max-width: 759px) and (min-height: 681px) {
+  .r28 .j1-endroles { grid-template-columns: 1fr; }
+}
+@media (max-width: 759px) and (max-height: 680px) {
+  .r28 .j1-endroles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .r28 .j1-endroles .kz-role { justify-content: flex-start; min-width: 0; padding: 5px 8px; font-size: 12.5px; line-height: 1.2; text-align: left; }
+}
+
+/* ── 13. Шапка на телефоне: название экрана читается дальше (без значка карандаша, чуть мельче) ── */
+@media (max-width: 420px) {
+  .r28:has(.j1-sheet) .cc-row2 > .b-chip { flex: 1 1 auto; min-width: 0; padding-left: 9px; padding-right: 9px; gap: 0; }
+  .r28:has(.j1-sheet) .cc-row2 > .b-chip > svg { display: none; }
+  .r28:has(.j1-sheet) .cc-row2 > .b-chip .b-chip-t { font-size: 13px; }
+}
+
+/* ── 14. Телефон с открытой панелью «Молодец» / ошибки: строка задания прячется (её смысл — в самой панели), иначе
+   консоль и «Расчёт» уходят под панель (360×640, оценка 02.12.2026). ── */
+@media (max-width: 759px) and (max-height: 760px) {
+  .r28.has-sheet .j1-sheet .kz-ask-wrap { display: none; }
 }
 `;

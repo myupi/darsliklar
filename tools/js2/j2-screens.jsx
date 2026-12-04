@@ -24,6 +24,26 @@ function useShowHelp(help) {
 }
 const shake = (set, k) => { set(k); setTimeout(() => set(null), 700); };
 const arrOf = (pick, x) => (Array.isArray(x) ? x : pick(x));
+// Похвала раунда: одна фраза или список — по номеру раунда, чтобы «To'g'ri!» не повторялось подряд (02.12.2026).
+const rightAt = (x, r) => (Array.isArray(x) ? x[r % x.length] : x);
+// Раунды с близнецом (s10) — из урока 4 (tools/js4/j4-screens.jsx, решение 02.12.2026): промах в раунде с полем twin вставляет
+// после него похожий раунд — засчитывается, только если ответить и на него (перебором не пройти). q — текущий список раундов,
+// add(r) → true, если близнец добавлен. Отличие от урока 4: один и тот же близнец (у двух раундов let) вставляется один раз.
+function useTwins(rounds) {
+  const [q, setQ] = useState(rounds);
+  const added = useRef({});
+  const seen = useRef({});
+  const add = (r) => {
+    const R = q[r];
+    if (!R || !R.twin || added.current[r]) return false;
+    const key = JSON.stringify(R.twin.q);
+    if (seen.current[key]) return false;
+    added.current[r] = true; seen.current[key] = true;
+    setQ((x) => x.slice(0, r + 1).concat([Object.assign({ isTwin: true }, R.twin)], x.slice(r + 1)));
+    return true;
+  };
+  return { q, add };
+}
 // Кнопка «Запустить» (без клавиш символов).
 function RunBar({ onRun, ready, canTap, label }) {
   const pick = usePick();
@@ -33,6 +53,9 @@ function RunBar({ onRun, ready, canTap, label }) {
     </div>
   );
 }
+// Та же причина ещё раз: панель рамки закрыта на этом тексте («Попробовать ещё») —
+// через раз к тексту дописывается невидимый U+200B, и панель открывается снова.
+const zwOdd = (m, n) => { if (!m || typeof m !== 'object' || n % 2 === 0) return m; const o = {}; for (const k in m) o[k] = m[k] + '\u200B'; return o; };
 // Общий ход задания с запуском кода: попытки, ступени помощи, сообщение.
 function useRunTask(hints) {
   const lad = useKzLadder(true);
@@ -40,7 +63,7 @@ function useRunTask(hints) {
   const st = useRef({ tries: 0, misses: 0 });
   return {
     lad, msg, setMsg, st,
-    miss: (m, sayNow) => { st.current.tries += 1; st.current.misses += 1; sfx('soft', true); setMsg(m); sayNow(m, 'think'); if (st.current.misses >= 2) lad.bump(); },
+    miss: (m, sayNow) => { st.current.tries += 1; st.current.misses += 1; sfx('soft', true); setMsg(zwOdd(m, st.current.misses)); sayNow(m, 'think'); if (st.current.misses >= 2) lad.bump(); },
     hit: () => { st.current.tries += 1; setMsg(null); },
     now: () => msg || hintAt(lad.lv, hints),
     next: () => hintAt(Math.min(3, lad.lv + 1), hints),
@@ -210,7 +233,7 @@ function S3({ p }) {
 }
 
 // =============================================================================
-// ПРЕДСКАЗАНИЕ (s4, s8, s14) — раунды: код, варианты; после верного ответа код выполняется по строкам.
+// ПРЕДСКАЗАНИЕ (s4, s8) — раунды: код, варианты; после верного ответа код выполняется по строкам.
 // =============================================================================
 function Predict({ p, id, type }) {
   const pick = usePick();
@@ -223,6 +246,7 @@ function Predict({ p, id, type }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -244,7 +268,7 @@ function Predict({ p, id, type }) {
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(joinL(rightAt(c.right, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkK(null); }, reduceMotion() ? 300 : 2300 + code.length * 500);
   };
   return (
@@ -271,49 +295,80 @@ function Predict({ p, id, type }) {
 }
 const S4 = ({ p }) => <Predict p={p} id="s4" type="predict-var" />;
 const S8 = ({ p }) => <Predict p={p} id="s8" type="trace-var" />;
-const S14 = ({ p }) => <Predict p={p} id="s14" type="quotes-or-name" />;
 
 // =============================================================================
-// S5. ЗАДАНИЕ «ТВОЙ ГЕРОЙ» — let hero = "…"; console.log(hero);
+// S5. ЗАДАНИЕ «ТВОЙ ГЕРОЙ» — let hero = "…"; вторую строку console.log(hero); ученик пишет сам
+// (методический разбор 02.12.2026: раньше только имя в кавычках — повтор урока 1).
 // =============================================================================
+const S5_LOG = 'console.log(hero);';
+const s5Code = (v, line) => ['let hero = "' + v + '";', line];
 function S5({ p }) {
   const c = C.s5;
   const log = useLog();
   const [rec, put] = useRec('s5');
   const solved = !!(rec && rec.done);
-  const ty = useTagTyping({ max: 20 });
+  const tN = useTagTyping({ max: 20 });
+  const tL = useTagTyping({ max: 40 });
   const [ok, setOk] = useState(solved);
   const [runN, setRunN] = useState(0);
-  const codeOf = (v) => ['let hero = "' + v + '";', 'console.log(hero);'];
-  const [tr, setTr] = useState(solved ? jsTrace(codeOf(rec.v || 'Robo')) : null);
+  const [tr, setTr] = useState(solved ? jsTrace(s5Code(rec.v || 'Robo', rec.line || S5_LOG)) : null);
   const A = useTraceAnim(tr, runN);
   const T = useRunTask(c.hints);
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved || ok, spoken);
-  const led = useIdleLed(canTap && !ok && !ty.val, 0);
+  const led = useIdleLed(canTap && !ok && !tN.val, 0);
+  const led2 = useIdleLed(canTap && !ok && !!tN.val.trim() && !tL.val, 1);
   const run = () => {
     if (!canTap || ok) return;
-    const v = JS_Q(ty.val);
-    if (!v.trim()) { T.miss(c.msgs.empty, sayNow); return; }
+    const v = JS_Q(tN.val).trim();
+    const line = JS_Q(tL.val).trim();
+    if (!v) { T.miss(c.msgs.empty, sayNow); return; }
     if (/["'`]/.test(v)) { T.miss(c.msgs.quote, sayNow); return; }
-    T.hit(); setTr(jsTrace(codeOf(v))); setRunN((x) => x + 1);
-    sfx('win', true); setOk(true); put({ done: true, v: v });
-    log(T.logRec('s5', 'own-var'));
+    if (!line) { T.miss(c.msgs.line, sayNow); return; }
+    const t = jsTrace(s5Code(v, line));
+    setTr(t); setRunN((x) => x + 1);
+    if (hasCyr(line)) { T.miss(CYR_JS, sayNow); return; }
+    const e = jsErr(t.items);
+    if (e) {
+      const nm = (/ReferenceError: (\S+) is not defined/.exec(e.text) || [])[1] || '';
+      T.miss(/Console is not defined/.test(e.text) ? c.msgs.cap
+        : nm && nm === v ? c.msgs.value
+        : nm ? c.msgs.name
+        : c.msgs.shape, sayNow);
+      return;
+    }
+    const out = jsLogs(t.items);
+    if (!out.length) { T.miss(c.msgs.noLog, sayNow); return; }
+    if (/["'`]/.test(line)) { T.miss(out[0] === 'hero' ? c.msgs.text : c.msgs.retype, sayNow); return; }
+    if (out.length !== 1 || out[0] !== v || !/^console\.log\(\s*hero\s*\)\s*;?$/.test(line)) { T.miss(c.msgs.only, sayNow); return; }
+    T.hit(); sfx('win', true); setOk(true); put({ done: true, v: v, line: line });
+    log(T.logRec('s5', 'own-var-log'));
     sayNow(c.ok, 'cheer');
   };
-  const parts = [P_('k', 'j2-kw', 'let'), ' ', P_('n', 'j2-var', 'hero'), ' ', P_('e', 'j1-punc', '='), ' ', P_('q', 'j1-str', '"'),
-    gapOf('g', ty, T.setMsg, run, L3('…', '…', '…'), c.ask, 20, led), P_('q2', 'j1-str', '"'), P_('s', 'j1-punc', ';')];
-  const lines = ok ? traceLines(codeOf(rec && rec.v ? rec.v : JS_Q(ty.val)), A) : [codeLine('l0', parts, { cls: 'is-hl' }), jsL('l1', 0, 'console.log(hero);', { cls: ' j2-dim' })];
+  const gap = (k, ty, ph, max, wide, isLed) => (
+    <span key={k} className={'kz-gap c1-slot' + (wide ? ' j1-wide' : '') + (isLed ? ' kz-gap-led' : '')}>
+      <InlineInput value={ty.val} onChange={(x) => { ty.setVal(x); T.setMsg(null); }} inputRef={ty.inputRef} onEnter={run} placeholder={ph} label={c.ask} max={max} />
+    </span>
+  );
+  const parts0 = [P_('k', 'j2-kw', 'let'), ' ', P_('n', 'j2-var', 'hero'), ' ', P_('e', 'j1-punc', '='), ' ', P_('q', 'j1-str', '"'),
+    gap('g0', tN, L3('…', '…', '…'), 20, false, led), P_('q2', 'j1-str', '"'), P_('s', 'j1-punc', ';')];
+  const done = ok ? (rec && rec.done ? rec : { v: JS_Q(tN.val).trim(), line: JS_Q(tL.val).trim() }) : null;
+  const lines = ok ? traceLines(s5Code(done.v || 'Robo', done.line || S5_LOG), A)
+    : [codeLine('l0', parts0, { cls: 'is-hl' + execCls(tr ? A : null, 1) }),
+      codeLine('l1', [gap('g1', tL, L3('console.log(…)', 'console.log(…)', 'console.log(…)'), 40, true, led2)], { cls: 'is-hl j1-line' + execCls(tr ? A : null, 2) })];
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
         <KzAsk text={ok ? c.ok : c.ask} hint={ok ? null : T.now()} err={!!T.msg} />
         <div className="kz-scene j1-scene j1-pair">
-          <div className="kz-col"><KzCode lines={lines} cls="kz-code-sm j1-js j1-num" /></div>
+          <div className="kz-col">
+            <KzCode lines={lines} cls="kz-code-sm j1-js j1-num" />
+            {!ok && T.lad.lv >= 3 ? <HelpCode code={S5_LOG} /> : null}
+          </div>
           <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} /></div>
         </div>
-        {!ok ? <RunBar onRun={run} ready={ty.val.trim().length > 0} canTap={canTap} /> : null}
+        {!ok ? <KeyRow keys={['.', '(', ')', ';']} ty={tL} canTap={canTap} onCheck={run} ready={!!(tN.val.trim() && tL.val.trim().length > 8)} label={UI.run} /> : null}
       </Sheet>
     </StageB>
   );
@@ -363,65 +418,97 @@ const S9_CODE = ['const gameName = "Kodi Run";', 'console.log(gameName);', 'game
 const S9 = ({ p }) => <StepShow p={p} id="s9" code={S9_CODE} plan={[{ lines: [1], pose: 'point' }, { lines: [2], pose: 'smile' }, { lines: [3], pose: 'think', err: true }, { lines: [], pose: 'explain' }]} />;
 
 // =============================================================================
-// S7. ЗАДАНИЕ «НОВЫЙ УРОВЕНЬ» — третья строка целиком: level = 5;
+// S7. ЗАДАНИЕ «НОВЫЙ УРОВЕНЬ» — два раунда, третья строка целиком:
+//   1) level = 5;  2) coins = coins + 10; (новое значение из самой коробки; методический разбор 02.12.2026).
 // =============================================================================
+const S7_ROUNDS = [
+  { box: 'level', base: ['let level = 1;', 'console.log(level);'], init: 1, want: 5, ph: 'level = …', sample: 'level = 5;' },
+  { box: 'coins', base: ['let coins = 20;', 'console.log(coins);'], init: 20, want: 30, ph: 'coins = …', sample: 'coins = coins + 10;' }
+];
+const s7Code = (R, v) => R.base.concat([v, 'console.log(' + R.box + ');']);
 function S7({ p }) {
   const c = C.s7;
   const log = useLog();
   const [rec, put] = useRec('s7');
   const solved = !!(rec && rec.done);
   const ty = useTagTyping({ max: 30 });
+  const [r, setR] = useState(solved ? 1 : 0);
+  const [ok1, setOk1] = useState(false);
   const [ok, setOk] = useState(solved);
   const [runN, setRunN] = useState(0);
-  const codeOf = (v) => ['let level = 1;', 'console.log(level);', v, 'console.log(level);'];
-  const [tr, setTr] = useState(solved ? jsTrace(codeOf('level = 5;')) : null);
+  const R = S7_ROUNDS[r];
+  const msgs = r ? c.msgs2 : c.msgs;
+  const [tr, setTr] = useState(solved ? jsTrace(s7Code(S7_ROUNDS[1], rec.v || S7_ROUNDS[1].sample)) : null);
   const A = useTraceAnim(tr, runN);
-  const T = useRunTask(c.hints);
-  const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
+  const T = useRunTask(r ? c.hints2 : c.hints);
+  const tot = useRef({ misses: 0, tries: 0, asked: 0 });
+  const tm = useRef(null);
+  useEffect(() => () => clearTimeout(tm.current), []);
+  const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok2 : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved || ok, spoken);
-  const led = useIdleLed(canTap && !ok && !ty.val, 0);
+  const led = useIdleLed(canTap && !ok && !ok1 && !ty.val, r);
   const run = () => {
-    if (!canTap || ok) return;
+    if (!canTap || ok || ok1) return;
     const v = JS_Q(ty.val).trim();
-    if (!v) { T.miss(c.msgs.empty, sayNow); return; }
-    const t = jsTrace(codeOf(v));
+    if (!v) { T.miss(msgs.empty, sayNow); return; }
+    const t = jsTrace(s7Code(R, v));
     setTr(t); setRunN((x) => x + 1);
     if (hasCyr(v)) { T.miss(CYR_JS, sayNow); return; }
     const e = jsErr(t.items);
-    if (e) { T.miss(/already been declared/.test(e.text) ? c.msgs.redeclare : /is not defined/.test(e.text) ? c.msgs.notFive : c.msgs.syntax, sayNow); return; }
-    const b = memVal(t, 'level');
-    if (b && b.val === 5) {
-      T.hit(); sfx('win', true); setOk(true); put({ done: true, v: v });
-      log(T.logRec('s7', 'reassign'));
-      sayNow(c.ok, 'cheer'); return;
+    if (e) { T.miss(/already been declared/.test(e.text) ? msgs.redeclare : /is not defined/.test(e.text) ? (r ? msgs.name : msgs.notFive) : msgs.syntax, sayNow); return; }
+    const b = memVal(t, R.box);
+    const other = (t.mem[t.mem.length - 1] || []).some((x) => x.name !== R.box);
+    const self = !r || new RegExp('(^|[^\\w$])' + R.box + '\\s*(\\+=|=\\s*' + R.box + '\\b|=.*[^\\w$]' + R.box + '\\b)').test(v);
+    if (b && b.val === R.want && self) {
+      T.hit(); sfx('win', true);
+      if (!r) {
+        setOk1(true);
+        tot.current = { misses: T.st.current.misses, tries: T.st.current.tries, asked: T.lad.asked.current };
+        sayNow(joinL(c.ok, c.say2), 'cheer');
+        tm.current = setTimeout(() => {
+          T.lad.reset(); T.st.current.misses = 0; T.st.current.tries = 0; T.setMsg(null);
+          ty.setVal(''); setTr(null); setOk1(false); setR(1);
+        }, reduceMotion() ? 300 : 3200);
+        return;
+      }
+      setOk(true); put({ done: true, v: v });
+      const m = tot.current.misses + T.st.current.misses;
+      log({ screenId: 's7', type: 'reassign', correct: true, firstTry: m === 0, attempts: tot.current.tries + T.st.current.tries, hints: tot.current.asked + T.lad.asked.current, depth: T.lad.lv });
+      sayNow(c.ok2, 'cheer'); return;
     }
-    if (b && b.val === '5') { T.miss(c.msgs.quoted, sayNow); return; }
-    const other = (t.mem[t.mem.length - 1] || []).some((x) => x.name !== 'level');
-    T.miss(b && b.val === 1 && other ? c.msgs.otherBox : c.msgs.notFive, sayNow);
+    if (b && typeof b.val === 'string') { T.miss(msgs.quoted, sayNow); return; }
+    if (b && b.val === R.want) { T.miss(msgs.fixed, sayNow); return; }
+    if (b && b.val === R.init && other) { T.miss(msgs.otherBox, sayNow); return; }
+    if (r && b && b.val === 10) { T.miss(msgs.ten, sayNow); return; }
+    T.miss(r ? msgs.notThirty : msgs.notFive, sayNow);
   };
-  const lines = ok ? traceLines(codeOf(rec && rec.v ? rec.v : JS_Q(ty.val).trim()), A)
-    : codeOf('').map((t, i) => (i === 2 ? codeLine('l2', [gapOf('g', ty, T.setMsg, run, L3('level = …', 'level = …', 'level = …'), c.ask, 30, led, true)], { cls: 'is-hl j1-line' })
+  const done = ok || ok1;
+  const cur = done ? (ok && rec && rec.done && rec.v ? rec.v : JS_Q(ty.val).trim()) : '';
+  const lines = done ? traceLines(s7Code(R, cur), A)
+    : s7Code(R, '').map((t, i) => (i === 2 ? codeLine('l2', [gapOf('g', ty, T.setMsg, run, L3(R.ph, R.ph, R.ph), r ? c.ask2 : c.ask, 30, led, true)], { cls: 'is-hl j1-line' + execCls(tr ? A : null, 3) })
       : jsL('l' + i, 0, t, { cls: tr ? execCls(A, i + 1) : '' })));
+  const ask = ok ? c.ok2 : ok1 ? c.ok : r ? c.ask2 : c.ask;
   return (
-    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
+    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={done ? null : (T.next() || (r ? c.ask2 : c.ask))} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
-        <KzAsk text={ok ? c.ok : c.ask} hint={ok ? null : T.now()} err={!!T.msg} />
+        <KzAsk text={ask} hint={done ? null : T.now()} err={!!T.msg} />
         <div className="kz-scene j1-scene j1-pair">
           <div className="kz-col">
-            <KzCode lines={lines} cls="kz-code-sm j1-js j1-num" />
-            {!ok && T.lad.lv >= 3 ? <HelpCode code="level = 5;" /> : null}
+            <span className="j1-dots">{S7_ROUNDS.map((x, i) => <i key={i} className={i < r || (i === r && done) ? 'is-done' : i === r ? 'is-now' : ''} />)}</span>
+            <KzCode key={r} lines={lines} cls="kz-code-sm j1-js j1-num" />
+            {!done && T.lad.lv >= 3 ? <HelpCode code={R.sample} /> : null}
           </div>
           <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} /></div>
         </div>
-        {!ok ? <KeyRow keys={['=', ';']} ty={ty} canTap={canTap} onCheck={run} ready={ty.val.trim().length > 4} label={UI.run} /> : null}
+        {!done ? <KeyRow keys={r ? ['=', '+', ';'] : ['=', ';']} ty={ty} canTap={canTap} onCheck={run} ready={ty.val.trim().length > 4} label={UI.run} /> : null}
       </Sheet>
     </StageB>
   );
 }
 
 // =============================================================================
-// S10. ЗАДАНИЕ «let ИЛИ const?» — 5 раундов.
+// S10. ЗАДАНИЕ «let ИЛИ const?» — 3 раунда + близнецы после промаха (useTwins).
 // =============================================================================
 function S10({ p }) {
   const pick = usePick();
@@ -429,29 +516,36 @@ function S10({ p }) {
   const log = useLog();
   const [rec, put] = useRec('s10');
   const solved = !!(rec && rec.done);
+  const tw = useTwins(c.rounds);
+  const RS = tw.q;
   const [r, setR] = useState(solved ? c.rounds.length - 1 : 0);
   const [okK, setOkK] = useState(solved ? c.rounds[c.rounds.length - 1].a : null);
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
-  const R = c.rounds[r];
+  const R = RS[r];
   const tm = useRef(null);
   useEffect(() => () => clearTimeout(tm.current), []);
   const hints = [c.hint1, c.hint2, R.why];
   const tap = (k) => {
     if (!canTap || solved || okK) return;
-    if (k !== R.a) { misses.current += 1; shake(setBad, k); sfx('soft', true); sayNow(misses.current >= 2 ? c.hint2 : c.hint1, 'think'); if (misses.current >= 2) lad.bump(); return; }
+    if (k !== R.a) {
+      misses.current += 1; shake(setBad, k); sfx('soft', true);
+      const more = tw.add(r);
+      sayNow(more ? joinL(misses.current >= 2 ? c.hint2 : c.hint1, UI.twinMore) : misses.current >= 2 ? c.hint2 : c.hint1, 'think'); if (misses.current >= 2) lad.bump(); return;
+    }
     sfx('ok', true); setOkK(k);
-    if (r === c.rounds.length - 1) {
+    if (r === RS.length - 1) {
       put({ done: true });
-      log({ screenId: 's10', type: 'let-or-const', correct: true, firstTry: misses.current === 0, attempts: c.rounds.length + misses.current, hints: lad.asked.current, depth: lad.lv });
+      log({ screenId: 's10', type: 'let-or-const', correct: true, firstTry: misses.current === 0, attempts: RS.length + misses.current, hints: lad.asked.current, depth: lad.lv });
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(RS[r + 1] && RS[r + 1].isTwin ? joinL(joinL(rightAt(c.right, r), R.why), UI.twinNext) : joinL(rightAt(c.right, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkK(null); }, reduceMotion() ? 300 : 1500);
   };
   return (
@@ -460,7 +554,7 @@ function S10({ p }) {
         <KzAsk text={c.ask} hint={solved ? null : hintAt(lad.lv, hints)} />
         <div className="kz-scene j1-scene j1-quiz">
           <div className="j1-qcard">
-            <span className="j1-dots">{c.rounds.map((x, i) => <i key={i} className={i < r || (i === r && okK) ? 'is-done' : i === r ? 'is-now' : ''} />)}</span>
+            <span className="j1-dots">{RS.map((x, i) => <i key={i} className={(i < r || (i === r && okK) ? 'is-done' : i === r ? 'is-now' : '') + (x.isTwin ? ' j2y-twin' : '')} />)}</span>
             <b key={r} className="kz-a-drop">{pick(R.q)}</b>
           </div>
           <div className="j1-tf j2-lc">
@@ -530,9 +624,9 @@ function S11({ p }) {
 }
 
 // =============================================================================
-// S12. ПОКАЗ «ОШИБКИ ПЕРЕМЕННЫХ» — Score вместо score; переменная до let; второй let.
+// S12. ПОКАЗ «ОШИБКИ ПЕРЕМЕННЫХ» — Score вместо score; переменная до let; const без значения (решение 02.12.2026).
 // =============================================================================
-const S12_EX = [['let score = 5;', 'console.log(Score);'], ['console.log(lives);', 'let lives = 3;'], ['let hero = "Kodi";', 'let hero = "Robo";']];
+const S12_EX = [['let score = 5;', 'console.log(Score);'], ['console.log(lives);', 'let lives = 3;'], ['const level;']];
 function S12({ p }) {
   const c = C.s12;
   const [rec, put] = useRec('s12');
@@ -580,6 +674,7 @@ function S13({ p }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -589,7 +684,7 @@ function S13({ p }) {
   const hints = [c.hint1, c.hint2, R.why];
   const tap = (i) => {
     if (!canTap || solved || okR) return;
-    if (i !== R.bad) { misses.current += 1; shake(setBad, i); sfx('soft', true); sayNow(misses.current >= 2 ? joinL(c.wrong, c.hint2) : c.wrong, 'think'); if (misses.current >= 2) lad.bump(); return; }
+    if (i !== R.bad) { misses.current += 1; shake(setBad, i); sfx('soft', true); const w = i > R.bad && c.below ? c.below : c.wrong; sayNow(misses.current >= 2 ? joinL(w, c.hint2) : w, 'think'); if (misses.current >= 2) lad.bump(); return; }
     sfx('ok', true); setOkR(true);
     if (r === c.rounds.length - 1) {
       put({ done: true });
@@ -597,7 +692,7 @@ function S13({ p }) {
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(joinL(rightAt(c.right, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkR(false); }, reduceMotion() ? 300 : 1900);
   };
   const tr = useMemo(() => jsTrace(R.lines), [r]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -615,6 +710,75 @@ function S13({ p }) {
           </div>
           <div className="kz-col"><JsSide anim={A} /></div>
         </div>
+      </Sheet>
+    </StageB>
+  );
+}
+
+// =============================================================================
+// S14. ЗАДАНИЕ «СТРОКА const ЦЕЛИКОМ» — const gameName = "…"; (ниже готовая console.log(gameName);)
+// Методический разбор 02.12.2026: вместо «кавычки или имя» (загадка разгадана в теме 3).
+// =============================================================================
+function S14({ p }) {
+  const c = C.s14;
+  const log = useLog();
+  const [rec, put] = useRec('s14');
+  const solved = !!(rec && rec.done);
+  const ty = useTagTyping({ max: 50 });
+  const [ok, setOk] = useState(solved);
+  const [runN, setRunN] = useState(0);
+  const codeOf = (v) => [v, 'console.log(gameName);'];
+  const [tr, setTr] = useState(solved ? jsTrace(codeOf(rec.v || c.sample)) : null);
+  const A = useTraceAnim(tr, runN);
+  const T = useRunTask(c.hints);
+  const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
+  const canTap = useCanAnswer(spoken);
+  const canGo = useAdvanceGate(solved || ok, spoken);
+  const led = useIdleLed(canTap && !ok && !ty.val, 0);
+  const run = () => {
+    if (!canTap || ok) return;
+    const v = JS_Q(ty.val).trim();
+    if (!v) { T.miss(c.msgs.empty, sayNow); return; }
+    const t = jsTrace(codeOf(v));
+    setTr(t); setRunN((x) => x + 1);
+    if (hasCyr(v)) { T.miss(CYR_JS, sayNow); return; }
+    const e = jsErr(t.items);
+    if (e) {
+      const nm = (/ReferenceError: (\S+) is not defined/.exec(e.text) || [])[1] || '';
+      const quoted = /["'`]/.test(v);
+      const m = /Missing initializer/.test(e.text) ? c.msgs.init
+        : /Unexpected identifier/.test(e.text) && /^(let|const|var)\s+[\p{L}_$][\p{L}\p{N}_$]*\s+[\p{L}_$]/u.test(v) ? c.msgs.space
+        : nm === 'gameName' ? c.msgs.name
+        : !quoted && /=/.test(v) && (nm || /Unexpected identifier/.test(e.text)) ? c.msgs.noQuotes
+        : nm ? c.msgs.name
+        : c.msgs.syntax;
+      T.miss(m, sayNow); return;
+    }
+    const b = memVal(t, 'gameName');
+    if (!b) { T.miss(c.msgs.name, sayNow); return; }
+    if (b.kind === 'let') { T.miss(c.msgs.letKw, sayNow); return; }
+    if (b.kind === 'var') { T.miss(c.msgs.old, sayNow); return; }
+    if (b.kind === 'global') { T.miss(c.msgs.noKw, sayNow); return; }
+    if (typeof b.val !== 'string') { T.miss(c.msgs.notText, sayNow); return; }
+    if (!b.val.trim()) { T.miss(c.msgs.blank, sayNow); return; }
+    T.hit(); sfx('win', true); setOk(true); put({ done: true, v: v });
+    log(T.logRec('s14', 'write-const'));
+    sayNow(c.ok, 'cheer');
+  };
+  const lines = ok ? traceLines(codeOf(rec && rec.v ? rec.v : JS_Q(ty.val).trim()), A)
+    : [codeLine('l0', [gapOf('g', ty, T.setMsg, run, L3('const …', 'const …', 'const …'), c.ask, 50, led, true)], { cls: 'is-hl j1-line' + execCls(tr ? A : null, 1) }), jsL('l1', 0, 'console.log(gameName);', { cls: tr ? execCls(A, 2) : ' j2-dim' })];
+  return (
+    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
+      <Sheet cls="j1-sheet">
+        <KzAsk text={ok ? c.ok : c.ask} hint={ok ? null : T.now()} err={!!T.msg} />
+        <div className="kz-scene j1-scene j1-pair">
+          <div className="kz-col">
+            <KzCode lines={lines} cls="kz-code-sm j1-js j1-num" />
+            {!ok && T.lad.lv >= 3 ? <HelpCode code={c.sample} /> : null}
+          </div>
+          <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} /></div>
+        </div>
+        {!ok ? <KeyRow keys={['=', '"', ';']} ty={ty} canTap={canTap} onCheck={run} ready={ty.val.trim().length > 12} label={UI.run} /> : null}
       </Sheet>
     </StageB>
   );
@@ -690,7 +854,7 @@ function S16({ p }) {
   const store = useStore();
   const [rec, put] = useRec('s16');
   const solved = !!(rec && rec.done);
-  const t1 = useTagTyping({ max: 16 }), t2 = useTagTyping({ max: 5 }), t3 = useTagTyping({ max: 5 });
+  const t0 = useTagTyping({ max: 6 }), t1 = useTagTyping({ max: 16 }), t2 = useTagTyping({ max: 5 }), t3 = useTagTyping({ max: 5 });
   const [ok, setOk] = useState(solved);
   const [runN, setRunN] = useState(0);
   const [tr, setTr] = useState(solved ? jsTrace(s16Code(rec.v)) : null);
@@ -702,7 +866,10 @@ function S16({ p }) {
   const run = () => {
     if (!canTap || ok) return;
     const v = [t1.val.trim(), t2.val.trim(), t3.val.trim()];
-    if (v.some((x) => !x)) { T.miss(c.msgs.empty, sayNow); return; }
+    const kw = t0.val.trim();
+    if (!kw || v.some((x) => !x)) { T.miss(c.msgs.empty, sayNow); return; }
+    if (kw === 'let' || kw === 'var') { T.miss(c.msgs.kwLet, sayNow); return; }
+    if (kw !== 'const') { T.miss(c.msgs.kw, sayNow); return; }
     if (/["'`“”«»]/.test(v[0])) { T.miss(c.msgs.quote, sayNow); return; }
     if (!/^\d{1,5}$/.test(v[1]) || !/^\d{1,5}$/.test(v[2])) { T.miss(c.msgs.num, sayNow); return; }
     T.hit(); setTr(jsTrace(s16Code(v))); setRunN((x) => x + 1); sfx('win', true); setOk(true); put({ done: true, v: v });
@@ -712,7 +879,7 @@ function S16({ p }) {
   };
   const f = (ty, k, ph, max) => gapOf(k, ty, T.setMsg, run, ph, c.ask, max, false);
   const lines = ok ? traceLines(s16Code(solved ? rec.v : [t1.val.trim(), t2.val.trim(), t3.val.trim()]), A) : [
-    codeLine('l0', [P_('k', 'j2-kw', 'const'), ' ', P_('n', 'j2-var', 'hero'), ' ', P_('e', 'j1-punc', '='), ' ', P_('q', 'j1-str', '"'), f(t1, 'f1', c.ph[0], 16), P_('q2', 'j1-str', '"'), P_('s', 'j1-punc', ';')], { cls: 'is-hl j1-line' }),
+    codeLine('l0', [f(t0, 'f0', c.ph0, 6), ' ', P_('n', 'j2-var', 'hero'), ' ', P_('e', 'j1-punc', '='), ' ', P_('q', 'j1-str', '"'), f(t1, 'f1', c.ph[0], 16), P_('q2', 'j1-str', '"'), P_('s', 'j1-punc', ';')], { cls: 'is-hl j1-line' }),
     codeLine('l1', [P_('k', 'j2-kw', 'let'), ' ', P_('n', 'j2-var', 'score'), ' ', P_('e', 'j1-punc', '='), ' ', f(t2, 'f2', c.ph[1], 5), P_('s', 'j1-punc', ';')], { cls: 'is-hl j1-line' }),
     codeLine('l2', [P_('n', 'j2-var', 'score'), ' ', P_('e', 'j1-punc', '='), ' ', P_('n2', 'j2-var', 'score'), ' ', P_('pl', 'j1-punc', '+'), ' ', f(t3, 'f3', c.ph[2], 5), P_('s', 'j1-punc', ';')], { cls: 'is-hl j1-line' }),
     jsL('l3', 0, 'console.log(hero);', { cls: ' j2-dim' }), jsL('l4', 0, 'console.log(score);', { cls: ' j2-dim' })
@@ -725,7 +892,7 @@ function S16({ p }) {
           <div className="kz-col"><KzCode lines={lines} cls="kz-code-sm j1-js j1-num" /></div>
           <div className="kz-col"><JsSide anim={tr ? A : null} mem={[]} items={[]} /></div>
         </div>
-        {!ok ? <RunBar onRun={run} ready={!!(t1.val.trim() && t2.val.trim() && t3.val.trim())} canTap={canTap} /> : null}
+        {!ok ? <RunBar onRun={run} ready={!!(t0.val.trim() && t1.val.trim() && t2.val.trim() && t3.val.trim())} canTap={canTap} /> : null}
       </Sheet>
     </StageB>
   );
@@ -745,6 +912,7 @@ function S17({ p }) {
   const [bad, setBad] = useState(null);
   const misses = useRef(0);
   const lad = useKzLadder(!solved);
+  useEffect(() => { lad.clear(); }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -762,7 +930,7 @@ function S17({ p }) {
       sayNow(joinL(R.why, c.ok), 'cheer');
       return;
     }
-    sayNow(joinL(c.right, R.why), 'smile');
+    sayNow(joinL(rightAt(c.right, r), R.why), 'smile');
     tm.current = setTimeout(() => { setR((x) => x + 1); setOkK(null); }, reduceMotion() ? 300 : 1600);
   };
   return (
@@ -812,7 +980,7 @@ function S18({ p }) {
           </div>
           <div className="kz-roles j1-endroles">
             {['riddle', 'box', 'change', 'const'].map((k) => (
-              <span key={k} className={'kz-role' + (curK === k ? ' is-on' : '')} style={{ '--c': k === 'riddle' ? '#FA4F28' : k === 'box' ? '#E5B800' : k === 'change' ? '#0FA38E' : '#7C3AED' }}>
+              <span key={k} className={'kz-role' + (curK === k ? ' is-on' : '')} style={{ '--jc': k === 'riddle' ? '#FA4F28' : k === 'box' ? '#E5B800' : k === 'change' ? '#0FA38E' : '#7C3AED' }}>
                 <i aria-hidden="true" />{pick(c.roles[k])}
               </span>
             ))}
@@ -833,7 +1001,7 @@ const SCREENS = [
   { id: 's5', code: 'LEVEL-2', Comp: S5 }, { id: 's6', code: 'SHOW', Comp: S6 }, { id: 's7', code: 'LEVEL-2', Comp: S7 },
   { id: 's8', code: 'CHECK', Comp: S8 }, { id: 's9', code: 'SHOW', Comp: S9 }, { id: 's10', code: 'LEVEL-1', Comp: S10 },
   { id: 's11', code: 'LEVEL-2', Comp: S11 }, { id: 's12', code: 'SHOW', Comp: S12 }, { id: 's13', code: 'LEVEL-2', Comp: S13 },
-  { id: 's14', code: 'CHECK', Comp: S14 }, { id: 's15', code: 'LEVEL-3', Comp: S15 }, { id: 's16', code: 'LEVEL-3', Comp: S16 },
+  { id: 's14', code: 'LEVEL-3', Comp: S14 }, { id: 's15', code: 'LEVEL-3', Comp: S15 }, { id: 's16', code: 'LEVEL-3', Comp: S16 },
   { id: 's17', code: 'CHECK', Comp: S17 }, { id: 's18', code: 'ACHIEVEMENT', Comp: S18 }
 ];
 const SCREEN_RESET = Object.fromEntries(SCREENS.map((s) => [s.id, [s.id]]));

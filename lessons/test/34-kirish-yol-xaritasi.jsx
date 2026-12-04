@@ -972,9 +972,9 @@ const markLang = (text, lang) => {
 let LMS_VOICE = null;
 // КУРС HTML (14.11.2026, как Dars001): голос курса и данные LMS для адреса озвучки. TTS_AUTH ставит корень урока
 // при каждом рендере (useLessonRoot → setTtsAuth) — значение не остаётся от прошлого открытия.
-const TTS_VOICE_ID = 'agoC45V78njTIxYzwmSb';
+const TTS_VOICE_ID = 'voice_Pqif71JvXpr-ERb7IlM9y7JT';   // урок 34: свои голоса (заказчик, 02.12.2026)
 // Голос по языку урока (Bootstrap — 23.11.2026, HTML, CSS, «ИИ» — 24.11.2026): uz Davronbek, ru и en — свои; язык не распознан — узбекский.
-const TTS_VOICE_BY_LANG = { uz: 'agoC45V78njTIxYzwmSb', ru: 'TQ8rsxkw0HvhV0iDpqG5', en: '8IbUB2LiiCZ85IJAHNnZ' };
+const TTS_VOICE_BY_LANG = { uz: 'voice_Pqif71JvXpr-ERb7IlM9y7JT', ru: 'voice_qcq_3MDP8UrYpUA0YZxzirsz', en: 'voice_ba626fc6-18c5-408f-8376-d49b95047bd7' };
 const ttsVoiceFor = (lang) => TTS_VOICE_BY_LANG[lang] || TTS_VOICE_ID;
 const TTS_RATE = 1;   // 25.11.2026 (v4 turbo): обычный темп; 0,9 (16.11.2026) было поправкой на быстрый v3
 let TTS_AUTH = { k: '', uuid: '' };   // jsx-tekshir: ataylab — har renderda yangilanadi (props'dan)
