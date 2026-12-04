@@ -165,8 +165,9 @@ export function buildCatalog() {
       let seq = 0;
       c.lessons.forEach((l) => { if (l.kind === 'lesson' && l.status !== 'extra') l.seq = ++seq; });
     }
-    // Счётчики курса — по урокам; практика и тесты считаются отдельно.
-    const lessons = c.lessons.filter((l) => l.kind !== 'practice' && l.kind !== 'test' && !(l.qk > 1));   // урок частями — один урок
+    // Счётчики курса — по темам (заказчик, 04.12.2026: «считай по темам»): каждая часть урока — своя тема;
+    // практика и тесты считаются отдельно.
+    const lessons = c.lessons.filter((l) => l.kind !== 'practice' && l.kind !== 'test');
     const tests = c.lessons.filter((l) => l.kind === 'test');
     c.testReady = tests.filter((l) => l.status !== 'planned').length;
     c.testPlanned = tests.filter((l) => l.status !== 'extra').length;
