@@ -83,7 +83,7 @@ function jsLex(src, tolerant) {
   }
   return out;
 }
-const tokDesc = (k) => (!k ? null : k.t === 'id' ? "Unexpected identifier '" + k.v + "'" : k.t === 'str' ? 'Unexpected string' : k.t === 'tpl' ? 'Unexpected template string' : k.t === 'num' ? 'Unexpected number' : (k.t === 'rsv' || k.t === 'kw' || k.t === 'ctl' || k.t === 'loop' || k.t === 'jump' || k.t === 'fn' || k.t === 'ret' || k.t === 'bool' || k.t === 'null' || k.t === 'tof') && k.v !== 'let' ? "Unexpected token '" + k.v + "'" : "Unexpected token '" + k.v + "'");
+const tokDesc = (k) => (!k ? null : k.t === 'id' || k.v === 'let' ? "Unexpected identifier '" + k.v + "'" : k.t === 'str' ? 'Unexpected string' : k.t === 'tpl' ? 'Unexpected template string' : k.t === 'num' ? 'Unexpected number' : (k.t === 'rsv' || k.t === 'kw' || k.t === 'ctl' || k.t === 'loop' || k.t === 'jump' || k.t === 'fn' || k.t === 'ret' || k.t === 'bool' || k.t === 'null' || k.t === 'tof') && k.v !== 'let' ? "Unexpected token '" + k.v + "'" : "Unexpected token '" + k.v + "'");
 // Короткое последнее слово ошибки ('x', ===) не отрывается на новую строку консоли (UX-прогон 02.12.2026).
 const noOrphan = (t) => String(t).replace(/ (?=\S{1,8}$)/, ' ');
 const isNameTok = (k) => !!k && (k.t === 'id' || k.t === 'kw' || k.t === 'ctl' || k.t === 'loop' || k.t === 'jump' || k.t === 'fn' || k.t === 'ret' || k.t === 'bool' || k.t === 'null' || k.t === 'tof' || k.t === 'rsv');
@@ -901,6 +901,7 @@ function memSnap(ctx) {
     let cells = null;
     let outs = null;
     let lenCh = false;
+    let nks = null;
     if ((Array.isArray(val) || isObjV(val)) && old && (Array.isArray(old.val) || isObjV(old.val))) {
       cells = [];
       const keys = Array.isArray(val) ? val.map((x, j) => j) : Object.keys(val);
@@ -910,10 +911,12 @@ function memSnap(ctx) {
       if (Array.isArray(val) && Array.isArray(old.val) && old.val.length > val.length) { cells.push('len'); outs = old.val.slice(val.length).map((v, j) => ({ i: val.length + j, v })); }
       if (Array.isArray(val) && Array.isArray(old.val) && old.val.length !== val.length) lenCh = true;
       if ((cells.length || lenCh) && !nw) ch = true;
+      // объект: ключи, которых раньше не было, — новые пары (вид: въезжают в конец коробки, а не мигают как изменённые)
+      if (isObjV(val) && isObjV(old.val)) { nks = Object.keys(val).filter((k) => !Object.prototype.hasOwnProperty.call(old.val, k)); if (!nks.length) nks = null; }
       if (!cells.length) cells = null;
     }
     if (!old && fr > 0) nw = true;
-    out.push({ name: nm, kind: b.kind, val, ch, nw, cells, outs, lenCh, on: !!(ctx.callStack || []).some((f) => f.box === b), fr, fn: fnm || '' });
+    out.push({ name: nm, kind: b.kind, val, ch, nw, cells, outs, lenCh, nks, on: !!(ctx.callStack || []).some((f) => f.box === b), fr, fn: fnm || '' });
   };
   const frames = ctx.frames || [];
   frames.forEach((f, fi) => f.scopes.forEach((sc) => sc.order.forEach((nm) => add(sc, nm, fi, f.name))));
@@ -1656,7 +1659,7 @@ function JsOut({ anim, items, empty }) {
 // Коробки кадра вызова (параметры, let внутри функции) — группой «add ichida» под общими; группа исчезает после return.
 const J2_LOCK = <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" /><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>;
 const jeCls = (v) => (typeof v === 'string' ? ' is-str' : typeof v === 'number' ? ' is-num' : typeof v === 'boolean' ? ' is-bool' : ' is-und');
-function JeVal({ v, cells, rd, count, outs, lenCh }) {
+function JeVal({ v, cells, rd, count, outs, lenCh, nks }) {
   const pick = usePick();
   const has = (k) => !!cells && cells.indexOf(k) >= 0;
   const rds = rd || [];
@@ -1685,7 +1688,7 @@ function JeVal({ v, cells, rd, count, outs, lenCh }) {
     return (
       <span className="je-obj">
         {Object.keys(v).map((k2) => (
-          <span key={k2} className={'je-kv' + (has(k2) ? ' is-ch' : '')}><i>{k2}</i><b key={memShow(v[k2])} className={'je-cv' + jeCls(v[k2])}>{memShow(v[k2])}</b></span>
+          <span key={k2} className={'je-kv' + (nks && nks.indexOf(k2) >= 0 ? ' is-new' : has(k2) ? ' is-ch' : '') + (rds.indexOf(k2) >= 0 ? ' is-rd' : '')}><i>{k2}</i><b key={memShow(v[k2])} className={'je-cv' + jeCls(v[k2])}>{memShow(v[k2])}</b></span>
         ))}
         {!Object.keys(v).length ? <span className="je-kv is-empty"><b>{pick(JE_UI.empty)}</b></span> : null}
       </span>
@@ -1709,8 +1712,8 @@ function JeBox({ b, lit, reads, count, land }) {
   return (
     <div className={'j2-box j3-box is-' + b.kind + ' is-t-' + (b.emp ? 'emp' : tp) + (big ? ' je-big' : '') + (b.nw ? ' is-new' : '') + (b.ch ? ' is-ch' : '') + (lit === b.name ? ' is-lit' : '') + (b.nw && !big && land && land.indexOf(memShow(b.val)) >= 0 ? ' je-land' : '')}>
       <span className="j2-box-n">{b.kind === 'const' ? J2_LOCK : null}{b.name}</span>
-      {b.emp ? <b className="j2-box-v is-emp" aria-hidden="true" /> : big ? <JeVal v={b.val} cells={b.cells} outs={b.outs} lenCh={b.lenCh} count={count} rd={reads ? reads.filter((x) => x.name === b.name).map((x) => x.i) : null} /> : <b key={memShow(b.val)} className={'j2-box-v' + jeCls(b.val)}>{memShow(b.val)}</b>}
-      {!b.emp ? <span className="j3-type">{Array.isArray(b.val) ? (JE_UI.arrType ? pick(JE_UI.arrType) : 'object · array') : b.val === null ? 'object' : typeof b.val}</span> : null}
+      {b.emp ? <b className="j2-box-v is-emp" aria-hidden="true" /> : big ? <JeVal v={b.val} cells={b.cells} outs={b.outs} lenCh={b.lenCh} nks={b.nks} count={count} rd={reads ? reads.filter((x) => x.name === b.name).map((x) => x.i) : null} /> : <b key={memShow(b.val)} className={'j2-box-v' + jeCls(b.val)}>{memShow(b.val)}</b>}
+      {!b.emp ? <span className="j3-type">{Array.isArray(b.val) ? (JE_UI.arrType ? pick(JE_UI.arrType) : 'object · array') : isObjV(b.val) && JE_UI.objType ? pick(JE_UI.objType) : b.val === null ? 'object' : typeof b.val}</span> : null}
       {b.kind !== 'global' ? <em>{b.kind === 'param' ? pick(JE_UI.param) : b.kind}</em> : null}
     </div>
   );

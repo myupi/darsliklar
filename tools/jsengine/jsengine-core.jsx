@@ -82,7 +82,7 @@ function jsLex(src, tolerant) {
   }
   return out;
 }
-const tokDesc = (k) => (!k ? null : k.t === 'id' ? "Unexpected identifier '" + k.v + "'" : k.t === 'str' ? 'Unexpected string' : k.t === 'tpl' ? 'Unexpected template string' : k.t === 'num' ? 'Unexpected number' : (k.t === 'rsv' || k.t === 'kw' || k.t === 'ctl' || k.t === 'loop' || k.t === 'jump' || k.t === 'fn' || k.t === 'ret' || k.t === 'bool' || k.t === 'null' || k.t === 'tof') && k.v !== 'let' ? "Unexpected token '" + k.v + "'" : "Unexpected token '" + k.v + "'");
+const tokDesc = (k) => (!k ? null : k.t === 'id' || k.v === 'let' ? "Unexpected identifier '" + k.v + "'" : k.t === 'str' ? 'Unexpected string' : k.t === 'tpl' ? 'Unexpected template string' : k.t === 'num' ? 'Unexpected number' : (k.t === 'rsv' || k.t === 'kw' || k.t === 'ctl' || k.t === 'loop' || k.t === 'jump' || k.t === 'fn' || k.t === 'ret' || k.t === 'bool' || k.t === 'null' || k.t === 'tof') && k.v !== 'let' ? "Unexpected token '" + k.v + "'" : "Unexpected token '" + k.v + "'");
 // Короткое последнее слово ошибки ('x', ===) не отрывается на новую строку консоли (UX-прогон 02.12.2026).
 const noOrphan = (t) => String(t).replace(/ (?=\S{1,8}$)/, ' ');
 const isNameTok = (k) => !!k && (k.t === 'id' || k.t === 'kw' || k.t === 'ctl' || k.t === 'loop' || k.t === 'jump' || k.t === 'fn' || k.t === 'ret' || k.t === 'bool' || k.t === 'null' || k.t === 'tof' || k.t === 'rsv');
@@ -900,6 +900,7 @@ function memSnap(ctx) {
     let cells = null;
     let outs = null;
     let lenCh = false;
+    let nks = null;
     if ((Array.isArray(val) || isObjV(val)) && old && (Array.isArray(old.val) || isObjV(old.val))) {
       cells = [];
       const keys = Array.isArray(val) ? val.map((x, j) => j) : Object.keys(val);
@@ -909,10 +910,12 @@ function memSnap(ctx) {
       if (Array.isArray(val) && Array.isArray(old.val) && old.val.length > val.length) { cells.push('len'); outs = old.val.slice(val.length).map((v, j) => ({ i: val.length + j, v })); }
       if (Array.isArray(val) && Array.isArray(old.val) && old.val.length !== val.length) lenCh = true;
       if ((cells.length || lenCh) && !nw) ch = true;
+      // объект: ключи, которых раньше не было, — новые пары (вид: въезжают в конец коробки, а не мигают как изменённые)
+      if (isObjV(val) && isObjV(old.val)) { nks = Object.keys(val).filter((k) => !Object.prototype.hasOwnProperty.call(old.val, k)); if (!nks.length) nks = null; }
       if (!cells.length) cells = null;
     }
     if (!old && fr > 0) nw = true;
-    out.push({ name: nm, kind: b.kind, val, ch, nw, cells, outs, lenCh, on: !!(ctx.callStack || []).some((f) => f.box === b), fr, fn: fnm || '' });
+    out.push({ name: nm, kind: b.kind, val, ch, nw, cells, outs, lenCh, nks, on: !!(ctx.callStack || []).some((f) => f.box === b), fr, fn: fnm || '' });
   };
   const frames = ctx.frames || [];
   frames.forEach((f, fi) => f.scopes.forEach((sc) => sc.order.forEach((nm) => add(sc, nm, fi, f.name))));

@@ -37,6 +37,17 @@ export function run() {
     delete M.JE_UI.arrType;
     return h0.includes('object · array') && h1.includes('массив') && h1.includes('je-cell is-rd') && !h1.includes('is-ghost') && h2.includes('is-ghost') && h2.includes('<i>5</i>');
   });
+  t('объект: подпись типа из JE_UI.objType, читаемая пара горит, новая пара въезжает, изменённая мигает', () => {
+    const tr3 = M.jsTrace(['let hero = { name: "Kodi", coins: 50 };', 'hero.coins += 10;', 'hero.level = 2;']);
+    const m0 = tr3.steps[0].mem, m1 = tr3.steps[1].mem, m2 = tr3.steps[2].mem;
+    const h0 = renderToStaticMarkup(React.createElement(M.JsMem, { mem: m0 }));
+    M.JE_UI.objType = { uz: 'obyekt', ru: 'объект', en: 'object' };
+    const h1 = renderToStaticMarkup(React.createElement(M.JsMem, { mem: m0, reads: [{ name: 'hero', i: 'coins' }] }));
+    const h2 = renderToStaticMarkup(React.createElement(M.JsMem, { mem: m1 }));
+    const h3 = renderToStaticMarkup(React.createElement(M.JsMem, { mem: m2 }));
+    delete M.JE_UI.objType;
+    return h0.includes('>object<') && h1.includes('объект') && h1.includes('je-kv is-rd') && !h0.includes('is-rd') && h2.includes('je-kv is-ch') && h3.includes('je-kv is-new') && !h3.includes('je-kv is-ch');
+  });
   t('jsL раскрашивает строку цикла', () => renderToStaticMarkup(M.jsL(1, 0, 'for (let i = 0; i < 3; i++) {')).includes('j2-kw'));
   return [{ theme: 'вид (React): «Память», консоль, «Расчёт»', pass: checks.filter((x) => x.ok).length, fails: checks.filter((x) => !x.ok).map((x) => ({ name: x.name, why: 'не прошло' })) }];
 }

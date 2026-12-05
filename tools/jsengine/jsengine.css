@@ -43,3 +43,7 @@
 }
 .r28 .j2-box.je-land { animation: jeLand .8s cubic-bezier(.2, .8, .2, 1.2) .6s backwards; }
 @keyframes jeLand { from { opacity: 0; transform: translate(-30px, -26px) scale(1.15); box-shadow: 0 0 0 4px rgba(250, 79, 40, .45); } 60% { opacity: 1; } to { opacity: 1; transform: none; box-shadow: 0 0 0 0 rgba(250, 79, 40, 0); } }
+/* Объекты (Урок 21): читаемое свойство горит фиолетовым, как читаемая ячейка массива; новая пара въезжает в конец коробки */
+.r28 .je-kv.is-rd { background: #F5F0FF; box-shadow: inset 3px 0 0 #7C3AED, 0 0 0 2px rgba(124, 58, 237, .25); }
+.r28 .je-kv.is-new { background: #E8F8F4; box-shadow: inset 3px 0 0 #0FA38E; animation: jeKvIn .55s cubic-bezier(.2, .8, .2, 1.2) backwards; }
+@keyframes jeKvIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }

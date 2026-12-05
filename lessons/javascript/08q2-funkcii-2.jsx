@@ -9574,7 +9574,7 @@ function jsLex(src, tolerant) {
   }
   return out;
 }
-const tokDesc = (k) => (!k ? null : k.t === 'id' ? "Unexpected identifier '" + k.v + "'" : k.t === 'str' ? 'Unexpected string' : k.t === 'tpl' ? 'Unexpected template string' : k.t === 'num' ? 'Unexpected number' : (k.t === 'rsv' || k.t === 'kw' || k.t === 'ctl' || k.t === 'loop' || k.t === 'jump' || k.t === 'fn' || k.t === 'ret' || k.t === 'bool' || k.t === 'null' || k.t === 'tof') && k.v !== 'let' ? "Unexpected token '" + k.v + "'" : "Unexpected token '" + k.v + "'");
+const tokDesc = (k) => (!k ? null : k.t === 'id' || k.v === 'let' ? "Unexpected identifier '" + k.v + "'" : k.t === 'str' ? 'Unexpected string' : k.t === 'tpl' ? 'Unexpected template string' : k.t === 'num' ? 'Unexpected number' : (k.t === 'rsv' || k.t === 'kw' || k.t === 'ctl' || k.t === 'loop' || k.t === 'jump' || k.t === 'fn' || k.t === 'ret' || k.t === 'bool' || k.t === 'null' || k.t === 'tof') && k.v !== 'let' ? "Unexpected token '" + k.v + "'" : "Unexpected token '" + k.v + "'");
 // Короткое последнее слово ошибки ('x', ===) не отрывается на новую строку консоли (UX-прогон 02.12.2026).
 const noOrphan = (t) => String(t).replace(/ (?=\S{1,8}$)/, ' ');
 const isNameTok = (k) => !!k && (k.t === 'id' || k.t === 'kw' || k.t === 'ctl' || k.t === 'loop' || k.t === 'jump' || k.t === 'fn' || k.t === 'ret' || k.t === 'bool' || k.t === 'null' || k.t === 'tof' || k.t === 'rsv');
@@ -10166,8 +10166,8 @@ function setProp(ctx, o, key, v) {
   if (isObjV(o)) { o[key] = v; return; }
   // Строки и числа: присваивание молча не действует (как в JS без strict).
 }
-const ARR_M = { push: 1, pop: 1, includes: 1, indexOf: 1, lastIndexOf: 1, join: 1, forEach: 1, find: 1, filter: 1, map: 1, shift: 1, unshift: 1, slice: 1, findIndex: 1, some: 1, every: 1, sort: 1, reverse: 1, concat: 1, toString: 1 };
-const STR_M = { toUpperCase: 1, toLowerCase: 1, trim: 1, includes: 1, indexOf: 1, lastIndexOf: 1, slice: 1, split: 1, repeat: 1, startsWith: 1, endsWith: 1, replace: 1, replaceAll: 1, padStart: 1, toString: 1 };
+const ARR_M = { at: 1, push: 1, pop: 1, includes: 1, indexOf: 1, lastIndexOf: 1, join: 1, forEach: 1, find: 1, filter: 1, map: 1, shift: 1, unshift: 1, slice: 1, findIndex: 1, some: 1, every: 1, sort: 1, reverse: 1, concat: 1, toString: 1 };
+const STR_M = { at: 1, toUpperCase: 1, toLowerCase: 1, trim: 1, includes: 1, indexOf: 1, lastIndexOf: 1, slice: 1, split: 1, repeat: 1, startsWith: 1, endsWith: 1, replace: 1, replaceAll: 1, padStart: 1, toString: 1 };
 const MATH_M = { random: 1, floor: 1, round: 1, ceil: 1, abs: 1, max: 1, min: 1, sqrt: 1, pow: 1, trunc: 1 };
 const CB_M = { forEach: 1, find: 1, filter: 1, map: 1, findIndex: 1, some: 1, every: 1 };
 // Зерно случайных чисел (mulberry32): одинаковое зерно — одинаковые числа в показе и в тестах.
@@ -10243,7 +10243,7 @@ function callBuiltin(ctx, f, vals, line, nodeSrc) {
       return out;
     }
     const r = Array.prototype[nm].apply(o, vals);
-    ctx.mut = true;
+    if (nm !== 'at') ctx.mut = true;
     ctx.rec(r);
     return r;
   }
@@ -10264,6 +10264,7 @@ function refBase(ctx, name) {
   if (name === 'Math') return { $math: 1 };
   if (name === 'undefined') return undefined;
   if (name === 'NaN') return NaN;
+  if (name === 'length') return 0;   // как в Chrome: window.length (окон-фреймов нет)
   if (name === 'alert' || name === 'setTimeout' || name === 'setInterval' || name === 'clearTimeout' || name === 'clearInterval' || name === 'String' || name === 'Number' || name === 'parseInt' || name === 'isNaN') return { $fn: name };
   throw rtErr('ReferenceError: ' + name + ' is not defined');
 }
@@ -10389,16 +10390,24 @@ function memSnap(ctx) {
     const old = pv[fr + ':' + nm];
     let ch = ctx.ch[nm] === 'ch', nw = ctx.ch[nm] === 'nw';
     let cells = null;
+    let outs = null;
+    let lenCh = false;
+    let nks = null;
     if ((Array.isArray(val) || isObjV(val)) && old && (Array.isArray(old.val) || isObjV(old.val))) {
       cells = [];
       const keys = Array.isArray(val) ? val.map((x, j) => j) : Object.keys(val);
       keys.forEach((k) => { if (sameKey(old.val[k]) !== sameKey(val[k])) cells.push(k); });
-      if (Array.isArray(val) && Array.isArray(old.val) && old.val.length > val.length) cells.push('len');
-      if (cells.length && !nw) ch = true;
+      // pop и укорочение: 'len' в cells (как раньше); любое изменение длины — lenCh (подпись «length: N» мигает и при push);
+      // уходящие ячейки — outs [{ i, v }] (вид: ячейка поднимается и тает)
+      if (Array.isArray(val) && Array.isArray(old.val) && old.val.length > val.length) { cells.push('len'); outs = old.val.slice(val.length).map((v, j) => ({ i: val.length + j, v })); }
+      if (Array.isArray(val) && Array.isArray(old.val) && old.val.length !== val.length) lenCh = true;
+      if ((cells.length || lenCh) && !nw) ch = true;
+      // объект: ключи, которых раньше не было, — новые пары (вид: въезжают в конец коробки, а не мигают как изменённые)
+      if (isObjV(val) && isObjV(old.val)) { nks = Object.keys(val).filter((k) => !Object.prototype.hasOwnProperty.call(old.val, k)); if (!nks.length) nks = null; }
       if (!cells.length) cells = null;
     }
     if (!old && fr > 0) nw = true;
-    out.push({ name: nm, kind: b.kind, val, ch, nw, cells, on: !!(ctx.callStack || []).some((f) => f.box === b), fr, fn: fnm || '' });
+    out.push({ name: nm, kind: b.kind, val, ch, nw, cells, outs, lenCh, nks, on: !!(ctx.callStack || []).some((f) => f.box === b), fr, fn: fnm || '' });
   };
   const frames = ctx.frames || [];
   frames.forEach((f, fi) => f.scopes.forEach((sc) => sc.order.forEach((nm) => add(sc, nm, fi, f.name))));
@@ -11141,19 +11150,28 @@ function JsOut({ anim, items, empty }) {
 // Коробки кадра вызова (параметры, let внутри функции) — группой «add ichida» под общими; группа исчезает после return.
 const J2_LOCK = <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" /><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>;
 const jeCls = (v) => (typeof v === 'string' ? ' is-str' : typeof v === 'number' ? ' is-num' : typeof v === 'boolean' ? ' is-bool' : ' is-und');
-function JeVal({ v, cells }) {
+function JeVal({ v, cells, rd, count, outs, lenCh, nks }) {
   const pick = usePick();
   const has = (k) => !!cells && cells.indexOf(k) >= 0;
+  const rds = rd || [];
   if (Array.isArray(v)) {
+    // rd — индексы, которые читает шаг: ячейка горит своим цветом; индекс за краем — пунктирная ячейка-призрак «undefined».
+    const ghost = rds.filter((j) => j >= v.length && j === Math.floor(j)).sort((a, b) => a - b)[0];
+    // новые ячейки (push) въезжают по очереди: у изменённой ячейки задержка по порядку среди изменённых
+    const chs = (cells || []).filter((x) => typeof x === 'number');
     return (
       <span className="je-arr">
         {v.map((x, j) => (
-          <span key={j} className={'je-cell' + (has(j) ? ' is-ch' : '')}>
-            <b key={memShow(x)} className={'je-cv' + jeCls(x)}>{memShow(x)}</b><i>{j}</i>
+          <span key={j} className={'je-cell' + (has(j) ? ' is-ch' : '') + (rds.indexOf(j) >= 0 ? ' is-rd' : '')} style={chs.length > 1 && chs.indexOf(j) > 0 ? { '--cd': (chs.indexOf(j) * 0.4) + 's' } : undefined}>
+            {count ? <u className="je-cn">{j + 1}</u> : null}<b key={memShow(x)} className={'je-cv' + jeCls(x)}>{memShow(x)}</b><i>{j}</i>
           </span>
         ))}
-        {!v.length ? <span className="je-cell is-empty"><b>{pick(JE_UI.empty)}</b></span> : null}
-        <em className={'je-len' + (has('len') ? ' is-ch' : '')}>{pick(JE_UI.len)}: {v.length}</em>
+        {outs ? outs.map((o) => (
+          <span key={'out' + o.i} className="je-cell is-out" aria-hidden="true"><b className={'je-cv' + jeCls(o.v)}>{memShow(o.v)}</b><i>{o.i}</i></span>
+        )) : null}
+        {ghost != null ? <span key={'gh' + ghost} className="je-cell is-ghost is-rd"><b className="je-cv is-und">undefined</b><i>{ghost}</i></span> : null}
+        {!v.length && ghost == null ? <span className="je-cell is-empty"><b>{pick(JE_UI.empty)}</b></span> : null}
+        <em key={'len' + v.length} className={'je-len' + (has('len') || lenCh ? ' is-ch' : '') + (rds.indexOf('len') >= 0 ? ' is-rd' : '')}>{pick(JE_UI.len)}: {v.length}</em>
       </span>
     );
   }
@@ -11161,7 +11179,7 @@ function JeVal({ v, cells }) {
     return (
       <span className="je-obj">
         {Object.keys(v).map((k2) => (
-          <span key={k2} className={'je-kv' + (has(k2) ? ' is-ch' : '')}><i>{k2}</i><b key={memShow(v[k2])} className={'je-cv' + jeCls(v[k2])}>{memShow(v[k2])}</b></span>
+          <span key={k2} className={'je-kv' + (nks && nks.indexOf(k2) >= 0 ? ' is-new' : has(k2) ? ' is-ch' : '') + (rds.indexOf(k2) >= 0 ? ' is-rd' : '')}><i>{k2}</i><b key={memShow(v[k2])} className={'je-cv' + jeCls(v[k2])}>{memShow(v[k2])}</b></span>
         ))}
         {!Object.keys(v).length ? <span className="je-kv is-empty"><b>{pick(JE_UI.empty)}</b></span> : null}
       </span>
@@ -11169,7 +11187,7 @@ function JeVal({ v, cells }) {
   }
   return null;
 }
-function JeBox({ b, lit }) {
+function JeBox({ b, lit, reads, count, land }) {
   const pick = usePick();
   if (b.kind === 'function' || isFnV(b.val)) {
     return (
@@ -11183,25 +11201,28 @@ function JeBox({ b, lit }) {
   const big = Array.isArray(b.val) || isObjV(b.val);
   const tp = b.val === null ? 'null' : Array.isArray(b.val) ? 'array' : typeof b.val;
   return (
-    <div className={'j2-box j3-box is-' + b.kind + ' is-t-' + (b.emp ? 'emp' : tp) + (big ? ' je-big' : '') + (b.nw ? ' is-new' : '') + (b.ch ? ' is-ch' : '') + (lit === b.name ? ' is-lit' : '')}>
+    <div className={'j2-box j3-box is-' + b.kind + ' is-t-' + (b.emp ? 'emp' : tp) + (big ? ' je-big' : '') + (b.nw ? ' is-new' : '') + (b.ch ? ' is-ch' : '') + (lit === b.name ? ' is-lit' : '') + (b.nw && !big && land && land.indexOf(memShow(b.val)) >= 0 ? ' je-land' : '')}>
       <span className="j2-box-n">{b.kind === 'const' ? J2_LOCK : null}{b.name}</span>
-      {b.emp ? <b className="j2-box-v is-emp" aria-hidden="true" /> : big ? <JeVal v={b.val} cells={b.cells} /> : <b key={memShow(b.val)} className={'j2-box-v' + jeCls(b.val)}>{memShow(b.val)}</b>}
-      {!b.emp ? <span className="j3-type">{Array.isArray(b.val) ? 'object · array' : b.val === null ? 'object' : typeof b.val}</span> : null}
+      {b.emp ? <b className="j2-box-v is-emp" aria-hidden="true" /> : big ? <JeVal v={b.val} cells={b.cells} outs={b.outs} lenCh={b.lenCh} nks={b.nks} count={count} rd={reads ? reads.filter((x) => x.name === b.name).map((x) => x.i) : null} /> : <b key={memShow(b.val)} className={'j2-box-v' + jeCls(b.val)}>{memShow(b.val)}</b>}
+      {!b.emp ? <span className="j3-type">{Array.isArray(b.val) ? (JE_UI.arrType ? pick(JE_UI.arrType) : 'object · array') : isObjV(b.val) && JE_UI.objType ? pick(JE_UI.objType) : b.val === null ? 'object' : typeof b.val}</span> : null}
       {b.kind !== 'global' ? <em>{b.kind === 'param' ? pick(JE_UI.param) : b.kind}</em> : null}
     </div>
   );
 }
-function JsMem({ mem, lit, title, empty, cls }) {
+function JsMem({ mem, lit, title, empty, cls, reads, count }) {
   const pick = usePick();
   const list = mem || [];
   const top = list.filter((b) => !b.fr);
+  // вещь, ушедшая из массива на этом шаге (pop): новая коробка с тем же значением «прилетает» (je-land)
+  const land = [];
+  list.forEach((b) => { if (b.outs) b.outs.forEach((o) => land.push(memShow(o.v))); });
   const frs = [];
   list.filter((b) => b.fr).forEach((b) => { let g = frs.find((x) => x.fr === b.fr); if (!g) { g = { fr: b.fr, fn: b.fn, boxes: [] }; frs.push(g); } g.boxes.push(b); });
   return (
     <div className={'j2-mem' + (cls ? ' ' + cls : '')} translate="no">
       <div className="j2-mem-h"><i aria-hidden="true" />{pick(title || UI.mem)}</div>
       <div className="j2-mem-row">
-        {top.map((b) => <JeBox key={b.name} b={b} lit={lit} />)}
+        {top.map((b) => <JeBox key={b.name} b={b} lit={lit} reads={reads} count={count} land={land} />)}
         {!list.length ? <span className="j2-mem-empty">{pick(empty || UI.memEmpty)}</span> : null}
       </div>
       {frs.map((g) => (
@@ -11234,7 +11255,7 @@ function calcPieces(t, pick) {
 }
 // Небулев итог условия (число, текст) — пометка «true kabi» / «false kabi»: так его видит if.
 const truthLab = (t) => (/^-?\d+(\.\d+)?$/.test(t) ? (Number(t) ? UI.truthy : UI.falsy) : /^".*"$/.test(t) ? (t.length > 2 ? UI.truthy : UI.falsy) : t === 'undefined' || t === 'null' ? UI.falsy : null);
-function JsCalc({ steps, cls, still }) {
+function JsCalc({ steps, cls, still, noTruthy }) {
   const pick = usePick();
   const list = steps || [];
   const sig = list.join('|');
@@ -11256,7 +11277,7 @@ function JsCalc({ steps, cls, still }) {
           <span key={i + ':' + t} className="j4-calc-g">
             {i > 0 ? <i className="j4-calc-arr" aria-hidden="true">→</i> : null}
             <code className={'j4-calc-st kz-a-drop' + (i === list.length - 1 ? ' is-res' : '') + (i === k - 1 ? ' is-cur' : '')}>{calcPieces(t, pick)}</code>
-            {i === list.length - 1 && i > 0 && truthLab(t) ? <span className="j6b-truthy">{pick(truthLab(t))}</span> : null}
+            {!noTruthy && i === list.length - 1 && i > 0 && truthLab(t) ? <span className="j6b-truthy">{pick(truthLab(t))}</span> : null}
           </span>
         ))}
         {!list.length ? <span className="j4-calc-empty">…</span> : null}
@@ -17587,9 +17608,14 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .je-cell b { padding: 2px 6px 0; font: 700 15px/1.2 var(--r-mono); white-space: nowrap; animation: j2Drop .45s cubic-bezier(.2, .8, .2, 1.3) both; }
 .r28 .je-cell i { font: 600 10px/1.3 var(--r-mono); font-style: normal; color: #0E7490; }
 .r28 .je-cell.is-ch { border-color: #FA4F28; background: #FFF1EC; box-shadow: 0 0 0 2px rgba(250, 79, 40, .25); }
+.r28 .je-cell.is-rd { border-color: #7C3AED; background: #F5F0FF; box-shadow: 0 0 0 2px rgba(124, 58, 237, .25); }
+.r28 .je-cell.is-ghost { border-style: dashed; background: transparent; box-shadow: none; }
+.r28 .je-cell.is-ghost b { font-weight: 500; font-size: 12px; padding: 4px 6px 0; animation: none; }
 .r28 .je-cell.is-empty b { color: #9CA3AF; font-weight: 500; font-size: 12px; padding-bottom: 3px; }
 .r28 .je-len { margin-left: 4px; font: 600 10px/1.2 var(--r-mono); font-style: normal; color: #6B7280; white-space: nowrap; }
 .r28 .je-len.is-ch { color: #FA4F28; }
+.r28 .je-len.is-rd { color: #7C3AED; background: #F5F0FF; border-radius: 4px; padding: 1px 4px; box-shadow: 0 0 0 2px rgba(124, 58, 237, .25); }
+.r28 .je-cn { order: -1; font: 600 9px/1.2 var(--r-mono); font-style: normal; text-decoration: none; color: #9CA3AF; padding-top: 1px; animation: j2Drop .45s cubic-bezier(.2, .8, .2, 1.3) both; }
 .r28 .je-obj { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; min-width: 0; }
 .r28 .je-kv { display: flex; align-items: baseline; gap: 6px; padding: 1px 6px; border-radius: 4px; background: #F0FAFD; }
 .r28 .je-kv i { font: 600 12px/1.3 var(--r-mono); font-style: normal; color: #0E7490; }
@@ -17601,6 +17627,26 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .je-frame-h { margin-bottom: 4px; font: 700 12px/1.3 var(--r-sans, inherit); color: #6D28D9; }
 .r28 .je-frame .j2-mem-row { min-height: 0; }
 .r28 .j1-con-row.je-late .j1-con-t::before { content: none; }
+/* push и pop (Урок 18): подпись «length: N» мигает при изменении длины; новые ячейки въезжают по очереди (--cd);
+   уходящая при pop ячейка поднимается и тает (is-out — только на шаге pop); вещь, ушедшая в новую коробку, прилетает (je-land) */
+.r28 .je-len.is-ch { display: inline-block; border-radius: 4px; padding: 1px 4px; animation: jeLen .9s ease-out; }
+@keyframes jeLen { 0% { transform: scale(1.7); background: #FFD9CC; box-shadow: 0 0 0 3px rgba(250, 79, 40, .35); } 100% { transform: none; background: transparent; box-shadow: 0 0 0 0 rgba(250, 79, 40, 0); } }
+.r28 .je-cell[style*="--cd"] { animation: jeCellIn .3s var(--cd) backwards; }
+@keyframes jeCellIn { from { opacity: 0; } to { opacity: 1; } }
+.r28 .je-cell.is-ch b { animation-delay: var(--cd, 0s); }
+.r28 .je-cell.is-out { min-width: 0; max-width: 0; padding: 0; border-width: 0; opacity: 0; overflow: hidden; border-color: #FA4F28; background: #FFF1EC; animation: jeOut 1.3s ease-out backwards; pointer-events: none; }
+@keyframes jeOut {
+  0% { min-width: 30px; max-width: 90px; border-width: 1.5px; opacity: 1; transform: none; }
+  55% { min-width: 30px; max-width: 90px; border-width: 1.5px; opacity: 1; transform: translateY(-14px); }
+  99% { min-width: 30px; max-width: 90px; border-width: 1.5px; opacity: 0; transform: translateY(-26px) scale(.9); }
+  100% { min-width: 0; max-width: 0; border-width: 0; opacity: 0; transform: none; }
+}
+.r28 .j2-box.je-land { animation: jeLand .8s cubic-bezier(.2, .8, .2, 1.2) .6s backwards; }
+@keyframes jeLand { from { opacity: 0; transform: translate(-30px, -26px) scale(1.15); box-shadow: 0 0 0 4px rgba(250, 79, 40, .45); } 60% { opacity: 1; } to { opacity: 1; transform: none; box-shadow: 0 0 0 0 rgba(250, 79, 40, 0); } }
+/* Объекты (Урок 21): читаемое свойство горит фиолетовым, как читаемая ячейка массива; новая пара въезжает в конец коробки */
+.r28 .je-kv.is-rd { background: #F5F0FF; box-shadow: inset 3px 0 0 #7C3AED, 0 0 0 2px rgba(124, 58, 237, .25); }
+.r28 .je-kv.is-new { background: #E8F8F4; box-shadow: inset 3px 0 0 #0FA38E; animation: jeKvIn .55s cubic-bezier(.2, .8, .2, 1.2) backwards; }
+@keyframes jeKvIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 /* БИБЛИОТЕКА ЭКРАНОВ JS — стили экранов уроков 11–12 (копия tools/js6/j6.css + tools/js6b/j6b.css, 04.12.2026): таблица прогонов, карточки, знаки, чек-лист, «почини код». Подключать после ../js5/j5.css и ../jsengine/jsengine.css, перед ../js1/jfix.css. */
 /* ── Урок 11 JavaScript «else if: много веток» (поверх j1.css … j5.css; ../js1/jfix.css — после) ── */
 /* Строка else if, чей вопрос не задавался: не зачёркнута, чуть тише; серая метка «so'ralmadi» на месте true / false */
