@@ -10604,7 +10604,10 @@ function jsTrace(lines, file, opts) {
     throw e;
   };
   // Ошибка основного кода останавливает его, но уже поставленные таймеры в Chrome всё равно срабатывают.
-  try { run(prog); } catch (e) { if (fail(e) && (e.inf || !ctx.timers.length)) return result(); ctx.callStack.length = 0; ctx.frames.length = 1; ctx.frames[0].scopes.length = 1; ctx.sc = global; }
+  const resetStack = () => { ctx.callStack.length = 0; ctx.frames.length = 1; ctx.frames[0].scopes.length = 1; ctx.sc = global; ctx.inTimer = null; };
+  // События (Урок 27): JE_EXT.evOn — прогон со слушателями (dom5.part.jsx); после основного кода (даже с ошибкой) слушатели живут и ждут нажатий.
+  try { run(prog); } catch (e) { if (fail(e) && (e.inf || (!ctx.timers.length && !(JE_EXT.evOn && JE_EXT.evOn())))) return result(); resetStack(); }
+  if (JE_EXT.after && JE_EXT.evOn && JE_EXT.evOn() && JE_EXT.after(ctx, fail, resetStack, f)) return result(); // «События (Урок 27)»
   // Таймеры: после основного кода — по виртуальному времени (раньше — раньше; одно время — по порядку создания).
   ctx.timerLog = [];
   let fired = 0;
@@ -12802,6 +12805,7 @@ function dom4PageHtml(page, S, V) {
     const a = dom4AttrsOf(n, S).map(([k, x]) => ' ' + k + (x == null ? '' : '="' + dom4EscA(x) + '"')).join('');
     const f = has(v.found, n.ix);
     let o = '';
+    if (v.ids) o += ' data-ji="' + n.ix + '"'; // Урок 27: номер узла — для нажатий на странице
     if (f) o += ' data-jf';
     if (f && v.fidx && v.fidx[n.ix] != null) o += ' data-jn="' + v.fidx[n.ix] + '"';
     if (f && v.hot === n.ix) o += ' data-jh';

@@ -1,0 +1,55 @@
+// Тексты Урока 27 — дополнение: страницы, подписи, заголовки экранов, образцы, плейсхолдеры (придуманы исполнителем, помечены в отчёте).
+tx(UI, 'next', L3('28-dars. Kiritish: .value va input hodisasi', 'Урок 28. Ввод: .value и событие input', 'Lesson 28. Input: .value and the input event'));
+tx(UI, 'elements', L3('Elements', 'Elements', 'Elements'));
+tx(UI, 'runs', L3('{n} ta element', '{n} элем.', '{n} items'));
+tx(UI, 'target', L3('Kerak', 'Нужно', 'Goal'));
+tx(UI, 'lenLabel', L3('length', 'length', 'length'));
+tx(JEX, 'styleIgnored', L3('brauzer qabul qilmadi', 'браузер не принял', 'not accepted by the browser'));
+tx(JEX, 'iter', L3('{n}-aylanish', 'круг {n}', 'round {n}'));
+tx(JEX, 'loopStop', L3("Sikl to'xtatildi: mingdan ortiq aylanish", 'Цикл остановлен: больше тысячи кругов', 'Loop stopped: more than a thousand rounds'));
+tx(JEX, 'more', L3('… yana {n} qator', '… ещё строк: {n}', '… {n} more lines'));
+tx(OUT, 'title', L3('Kodi Run', 'Kodi Run', 'Kodi Run'));
+tx(OUT, 'score', L3('Ochko: 0', 'Очки: 0', 'Score: 0'));
+tx(OUT, 'hint', L3('Darajani tanlang', 'Выбери уровень', 'Choose a level'));
+tx(OUT, 'level1', L3('1-daraja', 'Уровень 1', 'Level 1'));
+tx(OUT, 'level2', L3('2-daraja', 'Уровень 2', 'Level 2'));
+tx(OUT, 'level3', L3('3-daraja', 'Уровень 3', 'Level 3'));
+tx(OUT, 'level4', L3('4-daraja', 'Уровень 4', 'Level 4'));
+tx(OUT, 'level5', L3('5-daraja', 'Уровень 5', 'Level 5'));
+tx(OUT, 'start', L3('Boshlash', 'Старт', 'Start'));
+['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'].forEach((k, i) => tx(C, k + '.eyebrow', [
+  L3("O'lik tugma", 'Мёртвая кнопка', 'A dead button'), L3('Tugma kutadi', 'Кнопка ждёт', 'The button waits'), L3('Nima chiqadi?', 'Что выйдет?', 'What will print?'),
+  L3("Hisoblagich va yoqib-o'chirgich", 'Счётчик и переключатель', 'Counter and switch'), L3('Tugmani jonlantiring', 'Оживи кнопку', 'Bring the button to life'),
+  L3("Har biri quloq solsin", 'Пусть слушает каждая', 'Let each one listen'), L3('Topib tuzating', 'Найди и почини', 'Find and fix'), L3('Tugmaning javobi', 'Ответ кнопки', 'The button’s reply')][i]));
+tx(C, 's2.ask', L3("Kod tugagach nima bo'lishini kuzating", 'Смотри, что будет, когда код закончится', 'Watch what happens when the code finishes'));
+tx(C, 's2.askDone', L3('Tushunarli! Endi oldindan ayting.', 'Понятно! Теперь скажи заранее.', 'Got it! Now say it ahead of time.'));
+tx(C, 's4.ask', L3('Hisobni kuzating', 'Следи за счётом', 'Watch the score'));
+tx(C, 's4.askDone', L3("Tushunarli! Endi o'zingiz yozing.", 'Понятно! Теперь пиши сам.', 'Got it! Now write it yourself.'));
+tx(C, 's5.rounds[0].ph', L3('hodisa', 'событие', 'event'));
+tx(C, 's5.rounds[1].ph', L3('funksiya', 'функция', 'function'));
+tx(C, 's5.rounds[2].ph', L3('buyruq', 'команда', 'command'));
+tx(C, 's5.rounds[0].empty', L3("Qo'shtirnoq ichiga hodisa nomini yozing.", 'Впиши имя события в кавычки.', 'Type the event name in the quotes.'));
+tx(C, 's5.rounds[1].empty', L3('Funksiya nomini yozing.', 'Впиши имя функции.', 'Type the function name.'));
+tx(C, 's5.rounds[2].empty', L3('Buyruq nomini yozing.', 'Впиши имя команды.', 'Type the command name.'));
+tx(C, 's5.rounds[0].example', L3('box.addEventListener("dblclick", open);', 'box.addEventListener("dblclick", open);', 'box.addEventListener("dblclick", open);'));
+tx(C, 's5.rounds[1].example', L3('let go = document.querySelector("#go");\ngo.addEventListener("click", run);', 'let go = document.querySelector("#go");\ngo.addEventListener("click", run);', 'let go = document.querySelector("#go");\ngo.addEventListener("click", run);'));
+tx(C, 's5.rounds[2].example', L3('function paint() {\n  card.classList.toggle("big");\n}', 'function paint() {\n  card.classList.toggle("big");\n}', 'function paint() {\n  card.classList.toggle("big");\n}'));
+tx(C, 's5.msgs.other', L3("Bu natija kartochkadagidek emas. Konsolga va Bosishlar bo'limiga qarang.", 'Получилось не как нужно. Посмотри на консоль и на раздел «Нажатия».', 'That’s not what we need. Look at the console and the Clicks section.'));
+tx(C, 's6.example', L3('for (let i = 0; i < cards.length; i++) {\n  cards[i].addEventListener("click", open);\n}', 'for (let i = 0; i < cards.length; i++) {\n  cards[i].addEventListener("click", open);\n}', 'for (let i = 0; i < cards.length; i++) {\n  cards[i].addEventListener("click", open);\n}'));
+tx(C, 's6.msgs.other', L3("Natija kutilganidek emas. Jadvalga qarang.", 'Результат не тот, что нужен. Посмотри на таблицу.', 'The result isn’t what we need. Look at the table.'));
+tx(C, 's6.msgs.table', L3("Ba'zi darajalar bosishga javob bermadi. Jadvalga qarang.", 'Некоторые уровни не откликнулись на нажатие. Посмотри на таблицу.', 'Some levels did not answer a tap. Look at the table.'));
+tx(C, 's7.ask', L3('Buzuq qatorni bosing, keyin tuzatishni tanlang', 'Нажми сломанную строку, потом выбери исправление', 'Tap the broken line, then pick the fix'));
+tx(C, 's7.askFix', L3("To'g'ri tuzatishni tanlang", 'Выбери верное исправление', 'Pick the right fix'));
+tx(C, 's7.hint3', L3('Yonib turgan tuzatishni tanlang.', 'Выбери подсвеченное исправление.', 'Pick the highlighted fix.'));
+tx(C, 's7.hint3Line', L3('Yonib turgan qatorni bosing.', 'Нажми подсвеченную строку.', 'Tap the highlighted line.'));
+tx(C, 's8.cards[0]', L3('Hisoblagich', 'Счётчик', 'Counter'));
+tx(C, 's8.cards[1]', L3('Chiroq', 'Лампа', 'Light'));
+tx(C, 's8.cards[2]', L3('Maslahat', 'Подсказка', 'Tip'));
+tx(C, 's8.goal[0]', L3("Kerak: har bosishda «Bosildi: 1», «Bosildi: 2»… chiqsin", 'Нужно: с каждым нажатием «Нажатия: 1», «Нажатия: 2»…', 'Goal: each tap shows “Taps: 1”, “Taps: 2”…'));
+tx(C, 's8.goal[1]', L3("Kerak: har bosishda tugma oltin, keyin yana oddiy bo'lsin", 'Нужно: с каждым нажатием кнопка то золотая, то обычная', 'Goal: each tap makes the button gold, then plain again'));
+tx(C, 's8.goal[2]', L3("Kerak: har bosishda maslahat o'rnida «O'yin boshlandi!» chiqsin", 'Нужно: с каждым нажатием в подсказке — «Игра началась!»', 'Goal: each tap puts “Game started!” in the tip'));
+tx(C, 's8.ph[0]', L3('quti', 'коробка', 'box'));
+tx(C, 's8.ph[1]', L3('nom', 'имя', 'name'));
+tx(C, 's8.ph[2]', L3('buyruq', 'что делать', 'what to do'));
+tx(C, 's8.ph[3]', L3('quloq solish', 'ждать нажатия', 'listen'));
+tx(C, 's8.cm', L3('', '', ''));

@@ -11,6 +11,7 @@ groups.push(...(await import('./dom.mjs')).run()); // DOM (Урок 23)
 groups.push(...(await import('./dom2.mjs')).run()); // DOM, querySelectorAll (Урок 24)
 groups.push(...(await import('./dom3.mjs')).run()); // DOM, текст элемента (Урок 25)
 groups.push(...(await import('./dom4.mjs')).run()); // Урок 26
+groups.push(...(await import('./dom5.mjs')).run()); // Урок 27
 let ok = 0, bad = 0;
 for (const g of groups) {
   ok += g.pass; bad += g.fails.length;

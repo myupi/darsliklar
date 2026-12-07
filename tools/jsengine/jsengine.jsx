@@ -1166,7 +1166,11 @@ function jsTrace(lines, file, opts) {
     throw e;
   };
   // Ошибка основного кода останавливает его, но уже поставленные таймеры в Chrome всё равно срабатывают.
-  try { run(prog); } catch (e) { if (fail(e) && (e.inf || !ctx.timers.length)) return result(); ctx.callStack.length = 0; ctx.frames.length = 1; ctx.frames[0].scopes.length = 1; ctx.sc = global; }
+  const resetStack = () => { ctx.callStack.length = 0; ctx.frames.length = 1; ctx.frames[0].scopes.length = 1; ctx.sc = global; ctx.inTimer = null; };
+  // События (Урок 27): JE_EXT.evOn — прогон со слушателями (dom5.part.jsx); после основного кода (даже с ошибкой) слушатели живут и ждут нажатий.
+  const ev = JE_EXT.evOn && JE_EXT.evOn();
+  try { run(prog); } catch (e) { if (fail(e) && (e.inf || (!ctx.timers.length && !ev))) return result(); resetStack(); }
+  if (ev && JE_EXT.after(ctx, fail, resetStack, f)) return result(); // «События (Урок 27)»
   // Таймеры: после основного кода — по виртуальному времени (раньше — раньше; одно время — по порядку создания).
   ctx.timerLog = [];
   let fired = 0;

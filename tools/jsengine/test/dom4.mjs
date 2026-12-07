@@ -81,7 +81,7 @@ function mkStyle(owner) {
   });
   return { st, load };
 }
-function styleDoc() {
+export function styleDoc() {
   return {
     createElement: () => {
       const el = { attr: null };

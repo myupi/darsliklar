@@ -10560,7 +10560,11 @@ function jsTrace(lines, file, opts) {
     throw e;
   };
   // Ошибка основного кода останавливает его, но уже поставленные таймеры в Chrome всё равно срабатывают.
-  try { run(prog); } catch (e) { if (fail(e) && (e.inf || !ctx.timers.length)) return result(); ctx.callStack.length = 0; ctx.frames.length = 1; ctx.frames[0].scopes.length = 1; ctx.sc = global; }
+  const resetStack = () => { ctx.callStack.length = 0; ctx.frames.length = 1; ctx.frames[0].scopes.length = 1; ctx.sc = global; ctx.inTimer = null; };
+  // События (Урок 27): JE_EXT.evOn — прогон со слушателями (dom5.part.jsx); после основного кода (даже с ошибкой) слушатели живут и ждут нажатий.
+  const ev = JE_EXT.evOn && JE_EXT.evOn();
+  try { run(prog); } catch (e) { if (fail(e) && (e.inf || (!ctx.timers.length && !ev))) return result(); resetStack(); }
+  if (ev && JE_EXT.after(ctx, fail, resetStack, f)) return result(); // «События (Урок 27)»
   // Таймеры: после основного кода — по виртуальному времени (раньше — раньше; одно время — по порядку создания).
   ctx.timerLog = [];
   let fired = 0;
@@ -14637,28 +14641,24 @@ const lessonArtifact = (store) => { const pr = store.get('j13bProg'); return pr 
 
 const LESSON_CSS = CANON_SCREEN_CSS + `
 .lesson-root { --ind: 1.2em; --gut: 2.3em; --cv-fs: clamp(12px, 3.3vw, 15px); }
-
-/* ══ КОД ═══════════════════════════════════════════════════════════
-   Светлая панель: цвета тегов подобраны тёмными, чтобы читались на белом
-   (контраст от 4.9:1). Слева — номера строк и цветные скобки вложенности. */
 .cv { position: relative; width: 100%; min-width: 0; text-align: left;
-  font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: var(--cv-fs); line-height: 1.5;
-  background: ${T.paper}; color: ${T.ink}; border-radius: 14px; padding: 6px 8px 6px 0;
-  box-shadow: 0 2px 0 rgba(${T.shadowBase},0.05), 0 12px 26px -16px rgba(${T.shadowBase},0.5),
-    inset 0 0 0 1.5px rgba(${T.shadowBase},0.08); }
+font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: var(--cv-fs); line-height: 1.5;
+background: ${T.paper}; color: ${T.ink}; border-radius: 14px; padding: 6px 8px 6px 0;
+box-shadow: 0 2px 0 rgba(${T.shadowBase},0.05), 0 12px 26px -16px rgba(${T.shadowBase},0.5),
+inset 0 0 0 1.5px rgba(${T.shadowBase},0.08); }
 .cv-line { position: relative; display: flex; align-items: center; min-height: 1.5em; width: 100%;
-  padding-left: calc(var(--gut) + var(--d) * var(--ind)); padding-right: 4px; white-space: nowrap;
-  border-radius: 6px; transition: opacity .3s, background .3s; }
+padding-left: calc(var(--gut) + var(--d) * var(--ind)); padding-right: 4px; white-space: nowrap;
+border-radius: 6px; transition: opacity .3s, background .3s; }
 .cv-line:has(.tk-btn) { min-height: 30px; }
 .cv-n { position: absolute; left: 0; width: 1.9em; text-align: right; color: ${T.ink3}; font-size: .78em; }
 .cv-bar { position: absolute; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--c); opacity: .5;
-  left: calc(var(--gut) - .55em + var(--lv) * var(--ind)); }
+left: calc(var(--gut) - .55em + var(--lv) * var(--ind)); }
 .cv-bar.is-first { top: 50%; } .cv-bar.is-last { bottom: 50%; } .cv-bar.is-first.is-last { display: none; }
 .cv-code { display: flex; align-items: center; flex-wrap: nowrap; min-width: 0; flex: 1 1 auto; gap: 0; }
 .cv-line.is-out { opacity: .32; }
 .cv-line.is-in { background: color-mix(in srgb, var(--hc) 8%, transparent); }
 .cv-note { margin-left: 10px; font: 700 11px/1 'Manrope', sans-serif; color: ${T.ink3}; white-space: nowrap;
-  text-transform: uppercase; letter-spacing: .05em; }
+text-transform: uppercase; letter-spacing: .05em; }
 .cv-line.is-new { animation: lineIn .55s cubic-bezier(.34,1.3,.5,1) both; }
 @keyframes lineIn { from { transform: translateX(-12px); background: rgba(255,79,40,.13); } to { transform: none; } }
 .cv-reveal .cv-line { animation: lineIn .45s cubic-bezier(.34,1.3,.5,1) both; }
@@ -14666,67 +14666,51 @@ const LESSON_CSS = CANON_SCREEN_CSS + `
 .cv-reveal .cv-line:nth-child(4) { animation-delay: .21s; } .cv-reveal .cv-line:nth-child(5) { animation-delay: .28s; }
 .cv-reveal .cv-line:nth-child(6) { animation-delay: .35s; } .cv-reveal .cv-line:nth-child(7) { animation-delay: .42s; }
 .cv-reveal .cv-line:nth-child(8) { animation-delay: .49s; } .cv-reveal .cv-line:nth-child(9) { animation-delay: .56s; }
-
 .tk { display: inline-flex; align-items: center; min-width: 0; border-radius: 6px; }
 .tk-tag { color: var(--c); font-weight: 700; white-space: nowrap; }
 .tk-br { opacity: .72; }
 .tk-sl { display: inline-block; border-radius: 4px; }
 .tk-doc { color: ${T.ink2}; }
 .tk-text { color: ${T.ink}; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
-  font-family: 'Manrope', sans-serif; font-size: 1.02em; padding: 0 2px; border-radius: 5px; }
+font-family: 'Manrope', sans-serif; font-size: 1.02em; padding: 0 2px; border-radius: 5px; }
 .tk-slot { color: ${T.ink3}; }
 .tk.is-changed .tk-text, .tk-btn.is-changed .tk-text { background: ${T.hintSoft}; }
 .tk.is-pair { background: color-mix(in srgb, var(--c) 15%, #fff); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 45%, #fff); }
 .cv-line.is-title-pair { background: color-mix(in srgb, ${'#9F4471'} 7%, transparent); }
-
-/* Нажимаемый участок кода: подчёркнут цветом интерфейса — «сюда можно нажать». */
 .tk-btn { position: relative; font: inherit; color: inherit; border: none; cursor: pointer; margin: 1px 1px;
-  padding: 3px 5px; min-height: 26px; border-radius: 8px; background: rgba(255,79,40,.04);
-  box-shadow: inset 0 -2px 0 rgba(255,79,40,.25);
-  transition: background .2s, box-shadow .2s, transform .12s; }
+padding: 3px 5px; min-height: 26px; border-radius: 8px; background: rgba(255,79,40,.04);
+box-shadow: inset 0 -2px 0 rgba(255,79,40,.25);
+transition: background .2s, box-shadow .2s, transform .12s; }
 .tk-btn:hover:not(:disabled) { background: ${T.uiSoft}; }
 .tk-btn:active:not(:disabled) { transform: scale(.95); }
 .tk-btn:focus-visible { outline: 3px solid ${T.ui}; outline-offset: 1px; }
 .tk-btn.is-sel { background: color-mix(in srgb, var(--c) 18%, #fff); box-shadow: 0 0 0 2.5px var(--c); }
 .tk-btn:disabled { cursor: default; }
-/* Светодиод «нажми сюда» на коротком теге — в углу над токеном, не на тексте. */
 .tk-btn .led > i { top: -3px; right: -3px; width: 7px; height: 7px; }
 .chip-opt .led > i, .pool-chip .led > i, .nest-piece .led > i { top: 4px; right: 4px; width: 7px; height: 7px; }
-
-/* Поле прямо в строке кода. 16 px — меньше нельзя: iOS увеличит страницу. */
 .tk-input { flex: 1 1 0; min-width: 4.5ch; width: 100%; font: 600 16px/1.25 'Manrope', sans-serif; color: ${T.ink};
-  border: none; border-radius: 7px 7px 3px 3px; padding: 3px 7px; margin: 2px 2px; outline: none;
-  background: ${T.uiSoft}; box-shadow: inset 0 -2px 0 ${T.ui}; }
+border: none; border-radius: 7px 7px 3px 3px; padding: 3px 7px; margin: 2px 2px; outline: none;
+background: ${T.uiSoft}; box-shadow: inset 0 -2px 0 ${T.ui}; }
 .tk-input:focus { background: #fff; box-shadow: inset 0 0 0 2px ${T.ui}; }
-/* Поле растёт по тексту: перенос внутри, высота — по содержимому (InlineInput). */
 .tk-grow { display: block; resize: none; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere;
-  word-break: normal; min-height: 0; align-self: center; flex: 0 1 auto; width: auto; max-width: 100%; }
-/* В строке кода теги не сжимаются — сжимается (и переносит текст) только поле. */
+word-break: normal; min-height: 0; align-self: center; flex: 0 1 auto; width: auto; max-width: 100%; }
 .cv-code > .tk:has(.tk-tag) { flex-shrink: 0; }
 .cv-code > .tk:has(.tk-grow) { flex: 0 1 auto; min-width: 4.5ch; }
 .tk-input::placeholder { color: ${T.ink3}; font-weight: 500; }
 .tk-input-tag { font-family: 'JetBrains Mono', ui-monospace, monospace; flex: 0 1 12ch; }
 .tk-input.is-led-in { animation: ledFrame 1.15s ease-in-out infinite; }
-
 .tt-caret { display: inline-block; width: 2px; height: 1em; margin-left: 1px; vertical-align: -.14em;
-  background: currentColor; animation: ttBlink .8s steps(2) infinite; }
+background: currentColor; animation: ttBlink .8s steps(2) infinite; }
 @keyframes ttBlink { 50% { opacity: 0; } }
-
-/* ══ МИНИ-БРАУЗЕР ════════════════════════════════════════════════
-   Рамка — интерфейс урока; страница внутри — HTML без CSS, как его рисует
-   браузер по умолчанию: шрифт с засечками, 16 px, чёрный на белом. */
 .mb { position: relative; width: 100%; background: #fff; border-radius: 14px; overflow: hidden;
-  box-shadow: 0 2px 0 rgba(${T.shadowBase},0.06), 0 14px 30px -18px rgba(${T.shadowBase},0.6),
-    inset 0 0 0 1.5px rgba(${T.shadowBase},0.10);
-  transition: box-shadow .3s; }
+box-shadow: 0 2px 0 rgba(${T.shadowBase},0.06), 0 14px 30px -18px rgba(${T.shadowBase},0.6),
+inset 0 0 0 1.5px rgba(${T.shadowBase},0.10);
+transition: box-shadow .3s; }
 .mb-top { position: relative; display: flex; align-items: flex-end; gap: 8px; height: clamp(30px, 4.6dvh, 40px);
-  padding: 0 10px; background: ${T.uiBar}; transition: background .3s, box-shadow .3s; }
-/* ВИД CHROME В WINDOWS (заказчик, 15.10.2026): вкладка от левого края с
-   крестиком, за ней «+», справа кнопки окна «— ▢ ✕» (у macOS — три точки
-   слева). Значки нарисованы линиями CSS, без картинок. */
+padding: 0 10px; background: ${T.uiBar}; transition: background .3s, box-shadow .3s; }
 .mb-x { position: relative; width: 14px; height: 14px; flex: 0 0 auto; margin-left: 2px; border-radius: 50%; color: ${T.ink3}; }
 .mb-x::before, .mb-x::after, .mb-new::before, .mb-new::after, .mb-w-x::before, .mb-w-x::after {
-  content: ''; position: absolute; left: 50%; top: 50%; height: 1.5px; border-radius: 1px; background: currentColor; }
+content: ''; position: absolute; left: 50%; top: 50%; height: 1.5px; border-radius: 1px; background: currentColor; }
 .mb-x::before, .mb-x::after { width: 8px; margin: -0.75px 0 0 -4px; }
 .mb-x::before, .mb-w-x::before { transform: rotate(45deg); }
 .mb-x::after, .mb-w-x::after { transform: rotate(-45deg); }
@@ -14738,18 +14722,18 @@ const LESSON_CSS = CANON_SCREEN_CSS + `
 .mb-win i { position: relative; width: 26px; }
 .mb-w-min::before { content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 1.5px; margin-left: -4.5px; background: currentColor; }
 .mb-w-max::before { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px;
-  border: 1.5px solid currentColor; border-radius: 1px; box-sizing: border-box; }
+border: 1.5px solid currentColor; border-radius: 1px; box-sizing: border-box; }
 .mb-w-x::before, .mb-w-x::after { width: 11px; margin: -0.75px 0 0 -5.5px; }
 @media (max-width: 380px) { .mb-win i { width: 22px; } .mb-new { width: 16px; } }
 .mb-tab { position: relative; display: flex; align-items: center; gap: 6px; max-width: 64%; min-width: 0; height: 78%;
-  padding: 0 12px; background: #fff; border-radius: 10px 10px 0 0;
-  font: 700 clamp(12px, 3.2vw, 14px)/1 'Manrope', sans-serif; color: ${T.ink}; transition: box-shadow .3s; }
+padding: 0 12px; background: #fff; border-radius: 10px 10px 0 0;
+font: 700 clamp(12px, 3.2vw, 14px)/1 'Manrope', sans-serif; color: ${T.ink}; transition: box-shadow .3s; }
 .mb-fav { width: 12px; height: 12px; border-radius: 3px; background: ${T.ui}; flex: 0 0 auto; }
 .mb-tab-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .mb-tab-t.is-file { color: ${T.ink3}; font-weight: 600; font-style: italic; }
 .mb-page { position: relative; min-height: clamp(52px, 10dvh, 150px); padding: 8px 10px; background: #fff; transition: box-shadow .3s, background .3s; }
 .mb-doc { font-family: 'Times New Roman', Times, serif; font-size: 16px; line-height: 1.25; color: #000;
-  word-break: break-word; text-align: left; }
+word-break: break-word; text-align: left; }
 .mb-compact .mb-page { min-height: clamp(40px, 7dvh, 96px); }
 .mb-tab.is-flash { animation: tabFlash 1s ease-out; }
 .mb-page.is-flash { animation: pageFlash 1s ease-out; }
@@ -14760,37 +14744,31 @@ const LESSON_CSS = CANON_SCREEN_CSS + `
 .mb-hl-title .mb-tab { box-shadow: inset 0 0 0 2.5px #9F4471; }
 .mb-hl-body .mb-page { box-shadow: inset 0 0 0 2.5px #1171A0; background: #EEF7FF; }
 .mb-pin { position: absolute; z-index: 2; padding: 4px 8px; border-radius: 99px; background: ${T.ink}; color: #fff;
-  font: 800 10.5px/1 'Manrope', sans-serif; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
-  font-style: normal; }
+font: 800 10.5px/1 'Manrope', sans-serif; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+font-style: normal; }
 .mb-pin-tab { left: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
 .mb-pin-page { right: 8px; bottom: 8px; background: rgba(14,14,16,.78); }
 .mb-info { position: absolute; z-index: 2; left: 10px; top: calc(clamp(30px, 4.6dvh, 40px) + 8px); display: flex; align-items: center;
-  gap: 6px; padding: 5px 9px; border-radius: 9px; background: #F2EFFF; color: #6F57AB;
-  font: 800 12px/1.2 'Manrope', sans-serif; box-shadow: 0 6px 14px -8px rgba(${T.shadowBase},.6); }
-
-/* ══ РАБОЧАЯ ОБЛАСТЬ: браузер + код ═══════════════════════════════ */
+gap: 6px; padding: 5px 9px; border-radius: 9px; background: #F2EFFF; color: #6F57AB;
+font: 800 12px/1.2 'Manrope', sans-serif; box-shadow: 0 6px 14px -8px rgba(${T.shadowBase},.6); }
 .work { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(8px, 1.4dvh, 14px); width: 100%; }
 @media (min-width: 720px) { .work { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 22px; } }
 .wire { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; overflow: visible; }
 .wire-path { fill: none; stroke: var(--c); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 100;
-  stroke-dashoffset: 100; animation: wireDraw .7s ease-out forwards, wireRest .8s ease 1.8s forwards; }
+stroke-dashoffset: 100; animation: wireDraw .7s ease-out forwards, wireRest .8s ease 1.8s forwards; }
 .wire-dot { fill: var(--c); }
 .wire-end { animation: wireEnd .7s ease-out; transform-box: fill-box; transform-origin: center; }
 @keyframes wireDraw { to { stroke-dashoffset: 0; } }
 @keyframes wireRest { to { opacity: .35; } }
 @keyframes wireEnd { 0% { transform: scale(.2); } 60% { transform: scale(1.5); } 100% { transform: scale(1); } }
-
-/* ══ РУКА-ПОДСКАЗКА ════════════════════════════════════════════ */
 .demo-hand { position: absolute; left: 0; top: 0; z-index: 30; margin: -4px 0 0 -16px; pointer-events: none;
-  transition: transform .7s cubic-bezier(.4,0,.2,1); filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+transition: transform .7s cubic-bezier(.4,0,.2,1); filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
 .demo-hand svg { display: block; transition: transform .18s; transform-origin: 40% 10%; }
 .demo-hand.is-tap svg { transform: scale(.86) translateY(3px); }
 .dh-ring { position: absolute; left: 16px; top: 4px; }
 .demo-hand.is-tap .dh-ring::after { content: ''; position: absolute; left: -17px; top: -17px; width: 34px; height: 34px;
-  border-radius: 50%; border: 3px solid ${T.ui}; animation: dhRing .6s ease-out both; }
+border-radius: 50%; border: 3px solid ${T.ui}; animation: dhRing .6s ease-out both; }
 @keyframes dhRing { from { transform: scale(.3); } to { transform: scale(1.3); border-color: rgba(255,79,40,.0); } }
-
-/* ══ ОБЩЕЕ ═════════════════════════════════════════════════════ */
 .note-one { padding: 9px 13px; }
 .note-one .note-body { font-size: clamp(15px, 2vw, 18px); line-height: 1.35; }
 .note-one .note-lbl { margin-bottom: 3px; }
@@ -14798,41 +14776,37 @@ const LESSON_CSS = CANON_SCREEN_CSS + `
 @media (min-width: 720px) { .only-narrow { display: none !important; } }
 .seg2 { display: inline-flex; align-self: center; padding: 3px; border-radius: 99px; background: rgba(${T.shadowBase},0.08); }
 .seg2-b { min-height: 38px; padding: 0 16px; border: none; border-radius: 99px; background: transparent; cursor: pointer;
-  font: 700 14px 'Manrope', sans-serif; color: ${T.ink2}; transition: background .2s, color .2s; }
+font: 700 14px 'Manrope', sans-serif; color: ${T.ink2}; transition: background .2s, color .2s; }
 .seg2-b.is-on { background: ${T.paper}; color: ${T.uiDk}; box-shadow: 0 1px 4px rgba(${T.shadowBase},0.18); }
 .seg2-b:focus-visible { outline: 3px solid ${T.ui}; outline-offset: 2px; }
 .key-b { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-width: 46px; min-height: 44px; padding: 0 12px; border: none; border-radius: 12px; cursor: pointer;
-  background: ${T.paper}; color: ${T.ink}; font: 800 20px/1 'JetBrains Mono', ui-monospace, monospace;
-  box-shadow: 0 2px 6px rgba(80,65,45,.1), inset 0 0 0 2px ${T.uiSoft}; transition: transform .12s; }
+min-width: 46px; min-height: 44px; padding: 0 12px; border: none; border-radius: 12px; cursor: pointer;
+background: ${T.paper}; color: ${T.ink}; font: 800 20px/1 'JetBrains Mono', ui-monospace, monospace;
+box-shadow: 0 2px 6px rgba(80,65,45,.1), inset 0 0 0 2px ${T.uiSoft}; transition: transform .12s; }
 .key-b:active:not(:disabled) { transform: scale(.94); }
 .key-b:disabled { opacity: .5; cursor: default; }
 .key-go { font: 800 15px/1 'Manrope', sans-serif; padding: 0 18px; color: ${T.uiDk}; }
 .key-go.is-ready { background: ${T.ui}; color: #fff; box-shadow: 0 3px 0 ${T.uiDk}; }
-
-/* ══ 1. КРЮЧОК ═════════════════════════════════════════════════ */
 .hook { position: relative; width: 100%; max-width: 520px; align-self: center; border-radius: 16px; cursor: default; }
 .hook .mb { pointer-events: none; }
 .hook.is-live { cursor: pointer; animation: hookBob 2.6s ease-in-out infinite; }
 .hook.is-live .mb { box-shadow: 0 0 0 3px ${T.uiSoft}, 0 18px 34px -16px rgba(255,79,40,.33); }
 @keyframes hookBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 .hook-play { position: absolute; left: 50%; top: 62%; transform: translate(-50%, -50%); width: 58px; height: 58px;
-  border-radius: 50%; display: grid; place-items: center; background: ${T.ui}; color: #fff;
-  box-shadow: 0 4px 0 ${T.uiDk}, 0 14px 26px -10px rgba(255,79,40,.45); }
+border-radius: 50%; display: grid; place-items: center; background: ${T.ui}; color: #fff;
+box-shadow: 0 4px 0 ${T.uiDk}, 0 14px 26px -10px rgba(255,79,40,.45); }
 .hook .mb-page { min-height: clamp(70px, 16dvh, 190px); }
 .hook .mb-doc { font-size: 18px; }
 .hook:focus-visible { outline: 3px solid ${T.ui}; outline-offset: 4px; }
-
-/* ══ 3. ЧТО ТАКОЕ ТЕГ ══════════════════════════════════════════ */
 .s3 { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.8dvh, 16px); width: 100%; }
 .s3 .mb { max-width: 420px; }
 .tp { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
 .tp-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 6px; padding: 10px;
-  background: ${T.paper}; border-radius: 18px; font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: clamp(17px, 4.6vw, 26px); box-shadow: 0 2px 0 rgba(${T.shadowBase},0.05), 0 12px 26px -16px rgba(${T.shadowBase},0.5); }
+background: ${T.paper}; border-radius: 18px; font-family: 'JetBrains Mono', ui-monospace, monospace;
+font-size: clamp(17px, 4.6vw, 26px); box-shadow: 0 2px 0 rgba(${T.shadowBase},0.05), 0 12px 26px -16px rgba(${T.shadowBase},0.5); }
 .tp-part { position: relative; display: inline-flex; align-items: center; min-height: 50px; padding: 6px 10px;
-  border: none; border-radius: 12px; background: ${T.bg}; font: inherit; color: ${T.ink};
-  transition: background .3s, box-shadow .3s, transform .2s, opacity .3s; }
+border: none; border-radius: 12px; background: ${T.bg}; font: inherit; color: ${T.ink};
+transition: background .3s, box-shadow .3s, transform .2s, opacity .3s; }
 button.tp-part { cursor: pointer; }
 button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .tp-content { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: .82em; }
@@ -14842,23 +14816,21 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .tp-line.is-ghost .tp-open, .tp-line.is-ghost .tp-close { opacity: .3; }
 .tp-labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .tp-lbl { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 99px;
-  background: rgba(${T.shadowBase},0.07); color: ${T.ink2}; font: 700 12.5px/1.1 'Manrope', sans-serif; }
+background: rgba(${T.shadowBase},0.07); color: ${T.ink2}; font: 700 12.5px/1.1 'Manrope', sans-serif; }
 .tp-lbl b { font-size: 11px; }
 .tp-lbl.is-on { background: ${T.uiSoft}; color: ${T.uiDk}; box-shadow: inset 0 0 0 1.5px ${T.ui}; }
 .tp-lbl.is-done { background: ${T.successSoft}; color: ${T.success}; }
-
-/* ══ 4. СТРУКТУРА ══════════════════════════════════════════════ */
 .s4 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px; align-items: center; width: 100%; }
 .nb { width: 100%; }
 .nb-wait { min-height: 96px; border-radius: 14px; border: 2px dashed rgba(${T.shadowBase},0.14); }
 .nb-box { position: relative; border-radius: 14px; padding: 24px 8px 8px; transform-origin: top center;
-  background: color-mix(in srgb, var(--c) 8%, #fff); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 50%, #fff);
-  animation: boxIn .55s cubic-bezier(.34,1.4,.5,1) both; transition: box-shadow .25s, transform .2s; }
+background: color-mix(in srgb, var(--c) 8%, #fff); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 50%, #fff);
+animation: boxIn .55s cubic-bezier(.34,1.4,.5,1) both; transition: box-shadow .25s, transform .2s; }
 @keyframes boxIn { from { transform: scale(.55); } to { transform: none; } }
 .nb-in { display: flex; flex-direction: column; gap: 8px; }
 .nb-head, .nb-body { min-height: 50px; }
 .nb-lbl { position: absolute; top: 5px; left: 9px; display: inline-flex; align-items: center; gap: 4px;
-  font-size: 13px; font-weight: 800; color: var(--c); }
+font-size: 13px; font-weight: 800; color: var(--c); }
 .nb-sub { display: block; margin-top: 2px; font: 600 11.5px/1.2 'Manrope', sans-serif; color: ${T.ink2}; }
 .nb-box.is-tap { cursor: pointer; }
 .nb-box.is-tap:hover { transform: translateY(-1px); }
@@ -14866,46 +14838,35 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .nb-box:focus-visible { outline: 3px solid ${T.ui}; outline-offset: 2px; }
 .cv-s4 { align-self: center; }
 @media (max-width: 560px) { .cv-s4 .cv-note { display: none; } .cv-s4 { --gut: 1.9em; } }
-
-/* ══ 5–6. ВЫБОР И СВОЁ ПРИВЕТСТВИЕ ════════════════════════════ */
 .choice-row, .word-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .chip-opt, .word-b { position: relative; min-height: 44px; padding: 0 16px; border: none; border-radius: 14px; cursor: pointer;
-  background: ${T.paper}; color: ${T.ink}; font: 700 15px/1.15 'Manrope', sans-serif;
-  box-shadow: 0 2px 8px rgba(80,65,45,.08), inset 0 0 0 2px ${T.uiSoft}; transition: box-shadow .2s, transform .12s; }
+background: ${T.paper}; color: ${T.ink}; font: 700 15px/1.15 'Manrope', sans-serif;
+box-shadow: 0 2px 8px rgba(80,65,45,.08), inset 0 0 0 2px ${T.uiSoft}; transition: box-shadow .2s, transform .12s; }
 .chip-opt:hover:not(:disabled), .word-b:hover:not(:disabled) { box-shadow: 0 2px 8px rgba(80,65,45,.08), inset 0 0 0 2px ${T.ui}; }
 .chip-opt:active:not(:disabled), .word-b:active:not(:disabled) { transform: scale(.95); }
 .chip-opt.is-on { background: #FEEBF3; box-shadow: inset 0 0 0 2.5px #9F4471; }
-/* Три варианта названия — одной строкой из трёх колонок: в два ряда они
-   выталкивали третий вариант за нижний край телефона. */
 .choice-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 560px; align-self: center; }
 .choice-row .chip-opt { padding: 4px 8px; font-size: 14px; }
 @media (max-height: 700px) {
-  /* Без голоса реплика печатается в облаке. Облако невысокое, длинная
-     реплика листается внутри него — иначе задание уехало бы под кнопки.
-     (Размер Коди здесь больше не уменьшается: с 17.10.2026 он — кружок с
-     головой, и канон уже держит его маленьким.) */
-  .lesson-root .speaker-bubble { max-height: 92px; font-size: 15px; line-height: 1.35; }
-  .own-line { display: none; }
-  .nest .nest-tray-h { display: none; }
-  .nest .nest-slot { min-height: 40px; }
-  .nest .nest-inner .nest-slot { min-height: 36px; }
-  .nest .nest-piece { min-height: 44px; }
+.lesson-root .speaker-bubble { max-height: 92px; font-size: 15px; line-height: 1.35; }
+.own-line { display: none; }
+.nest .nest-tray-h { display: none; }
+.nest .nest-slot { min-height: 40px; }
+.nest .nest-inner .nest-slot { min-height: 36px; }
+.nest .nest-piece { min-height: 44px; }
 }
-/* Невысокий телефон: в проверке видно только правило, над которым работаем;
-   выполненные правила возвращаются, когда структура готова целиком. */
 @media (max-width: 719px) and (max-height: 760px) {
-  .insp .insp-h { display: none; }
-  .insp:not(.insp-all) .insp-r.is-ok { display: none; }
-  /* Подсказка на экране — строка задания уступает ей место. */
-  .ask-sub { display: none; }
-  .cv.cv-build .cv-line { min-height: 21px; }
-  .cv.cv-build .cv-slot { min-height: 17px; }
-  .pool .nest-tray-h { display: none; }
-  .pool-chips .pool-chip { min-height: 34px; padding: 0 7px; font-size: 12px; }
-  .pool .pool-chips { gap: 5px; }
-  .lesson-root .s12 { gap: 7px; }
-  .lesson-root .s12.is-fill .mb-page { min-height: 30px; padding-block: 5px; }
-  .word-row .word-b { min-height: 36px; padding: 0 10px; font-size: 13.5px; }
+.insp .insp-h { display: none; }
+.insp:not(.insp-all) .insp-r.is-ok { display: none; }
+.ask-sub { display: none; }
+.cv.cv-build .cv-line { min-height: 21px; }
+.cv.cv-build .cv-slot { min-height: 17px; }
+.pool .nest-tray-h { display: none; }
+.pool-chips .pool-chip { min-height: 34px; padding: 0 7px; font-size: 12px; }
+.pool .pool-chips { gap: 5px; }
+.lesson-root .s12 { gap: 7px; }
+.lesson-root .s12.is-fill .mb-page { min-height: 30px; padding-block: 5px; }
+.word-row .word-b { min-height: 36px; padding: 0 10px; font-size: 13.5px; }
 }
 .word-row { gap: 6px; }
 .word-b { min-height: 40px; padding: 0 12px; font-size: 14.5px; }
@@ -14913,12 +14874,10 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .word-ok { color: ${T.uiDk}; }
 .word-ok.is-ready { background: ${T.ui}; color: #fff; box-shadow: 0 3px 0 ${T.uiDk}; }
 .chip-opt:disabled, .word-b:disabled { cursor: default; }
-
-/* ══ 7. ЦЕЛЬ ════════════════════════════════════════════════════ */
 .goal { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: ${T.paper};
-  box-shadow: inset 3px 0 0 ${T.ui}, 0 2px 8px rgba(80,65,45,.07); animation: noteIn .25s ease-out both; text-align: left; }
+box-shadow: inset 3px 0 0 ${T.ui}, 0 2px 8px rgba(80,65,45,.07); animation: noteIn .25s ease-out both; text-align: left; }
 .goal-ic { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
-  background: ${T.uiSoft}; color: ${T.uiDk}; }
+background: ${T.uiSoft}; color: ${T.uiDk}; }
 .goal-t { display: flex; flex-direction: column; min-width: 0; }
 .goal-l { font: 800 11px/1.2 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: ${T.ink2}; }
 .goal-t b { font-size: clamp(14.5px, 2.2vw, 18px); line-height: 1.3; }
@@ -14926,80 +14885,70 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .goal.is-done { box-shadow: inset 3px 0 0 ${T.success}, 0 2px 8px rgba(80,65,45,.07); }
 .goal.is-done .goal-ic { background: ${T.successSoft}; color: ${T.success}; }
 @media (max-width: 719px) {
-  .goal { padding: 7px 11px; gap: 8px; }
-  .goal-ic { display: none; }
-  .goal-t { display: block; }
-  .goal-l { display: inline; margin-right: 6px; }
-  .goal-t b { font-size: 15px; }
+.goal { padding: 7px 11px; gap: 8px; }
+.goal-ic { display: none; }
+.goal-t { display: block; }
+.goal-l { display: inline; margin-right: 6px; }
+.goal-t b { font-size: 15px; }
 }
-
-/* Пока видна подсказка, у браузера остаётся полоска вкладки: после неверной
-   попытки страница не менялась, а подсказке нужно место на телефоне. */
 @media (max-width: 719px) {
-  .work.has-note .work-b .mb { display: none; }
-  .note-wide { display: none; }
+.work.has-note .work-b .mb { display: none; }
+.note-wide { display: none; }
 }
 @media (min-width: 720px) { .note-narrow { display: none; } }
-
-/* ══ 8. СБОРКА ══════════════════════════════════════════════════ */
 .nest { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; width: 100%; }
 @media (min-width: 720px) { .nest { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: 22px; } }
 .nest-html { border-radius: 16px; padding: 6px 10px; text-align: left;
-  background: color-mix(in srgb, var(--c) 6%, #fff); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 45%, #fff); }
+background: color-mix(in srgb, var(--c) 6%, #fff); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 45%, #fff); }
 .nest-tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: var(--cv-fs); padding: 2px 0; }
 .nest-in { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 4px 14px; }
 .nest-slot { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
-  min-height: 46px; border-radius: 12px; border: 2px dashed rgba(${T.shadowBase},0.26); background: rgba(255,255,255,.75);
-  font: 700 14px 'Manrope', sans-serif; color: ${T.ink3}; cursor: pointer; transition: border-color .2s, background .2s; }
+min-height: 46px; border-radius: 12px; border: 2px dashed rgba(${T.shadowBase},0.26); background: rgba(255,255,255,.75);
+font: 700 14px 'Manrope', sans-serif; color: ${T.ink3}; cursor: pointer; transition: border-color .2s, background .2s; }
 .nest-slot.is-open { border-color: ${T.ui}; color: ${T.uiDk}; background: ${T.uiSoft}; }
 .nest-plus { font-size: 20px; line-height: 1; }
 .nest-block { position: relative; border-radius: 12px; padding: 3px 8px; animation: boxIn .45s cubic-bezier(.34,1.4,.5,1) both;
-  background: color-mix(in srgb, var(--c) 9%, #fff); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 52%, #fff); }
+background: color-mix(in srgb, var(--c) 9%, #fff); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 52%, #fff); }
 .nest-inner { padding: 3px 0 3px 14px; min-width: 0; }
 .nest-inner .nest-slot { min-height: 40px; }
 .nest-title { display: flex; align-items: center; min-width: 0; padding: 5px 8px; border-radius: 9px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: var(--cv-fs);
-  background: color-mix(in srgb, var(--c) 12%, #fff); }
+font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: var(--cv-fs);
+background: color-mix(in srgb, var(--c) 12%, #fff); }
 .nest-txt { min-width: 0; padding: 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  font: 600 1em 'Manrope', sans-serif; font-size: calc(var(--cv-fs) * 1.02); color: ${T.ink}; }
+font: 600 1em 'Manrope', sans-serif; font-size: calc(var(--cv-fs) * 1.02); color: ${T.ink}; }
 .nest-dots { color: ${T.ink3}; padding: 0 2px; }
 .nest-body.is-target { cursor: pointer; box-shadow: inset 0 0 0 2px var(--c), 0 0 0 4px rgba(255,79,40,.14); }
 .nest-tray { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .nest-tray-h { font: 800 11.5px/1 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: ${T.ink2}; }
 .nest-pieces { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .nest-piece, .nest-ghost { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px;
-  border: none; border-radius: 14px; background: ${T.paper}; font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: var(--cv-fs); color: ${T.ink};
-  box-shadow: 0 2px 8px rgba(80,65,45,.1), inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, #fff); }
+border: none; border-radius: 14px; background: ${T.paper}; font-family: 'JetBrains Mono', ui-monospace, monospace;
+font-size: var(--cv-fs); color: ${T.ink};
+box-shadow: 0 2px 8px rgba(80,65,45,.1), inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, #fff); }
 .nest-piece { cursor: grab; touch-action: none; transition: transform .15s, box-shadow .2s; }
 .nest-piece.is-sel { transform: translateY(-3px); box-shadow: 0 0 0 3px var(--c), 0 10px 20px -10px var(--c); }
 .nest-ghost { position: fixed; z-index: 90; pointer-events: none; transform: translate(-50%, -70%) rotate(-3deg);
-  box-shadow: 0 16px 30px -12px rgba(${T.shadowBase},.7), inset 0 0 0 2px var(--c); }
+box-shadow: 0 16px 30px -12px rgba(${T.shadowBase},.7), inset 0 0 0 2px var(--c); }
 .nest-code { min-width: 0; }
 @media (max-width: 719px) {
-  .nest.is-done.view-code .nest-scheme { display: none; }
-  .nest.is-done.view-scheme .nest-code { display: none; }
+.nest.is-done.view-code .nest-scheme { display: none; }
+.nest.is-done.view-scheme .nest-code { display: none; }
 }
-
-/* ══ 9. ПАРЫ ════════════════════════════════════════════════════ */
 .pairs-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .pair-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 99px;
-  font: 700 12.5px/1 'JetBrains Mono', ui-monospace, monospace; color: var(--c);
-  background: color-mix(in srgb, var(--c) 8%, #fff); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 40%, #fff); }
-/* Найденная пара — мягкая плашка в цвет тега, а не сплошная тёмная заливка. */
+font: 700 12.5px/1 'JetBrains Mono', ui-monospace, monospace; color: var(--c);
+background: color-mix(in srgb, var(--c) 8%, #fff); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 40%, #fff); }
 .pair-chip.is-done { background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c);
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 60%, #fff); }
+box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 60%, #fff); }
 .pairs { position: relative; width: 100%; }
-
-/* ══ 10. ПОЧИНКА ════════════════════════════════════════════════ */
 .insp { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px 6px; }
 .insp-h { display: inline-flex; align-items: center; gap: 5px; width: 100%; justify-content: center;
-  font: 800 11px/1 'Manrope', sans-serif; letter-spacing: .07em; text-transform: uppercase; color: ${T.ink2}; }
+font: 800 11px/1 'Manrope', sans-serif; letter-spacing: .07em; text-transform: uppercase; color: ${T.ink2}; }
 .insp-r { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 5px; border-radius: 99px;
-  background: ${T.paper}; color: ${T.ink2}; font: 700 12.5px/1.15 'Manrope', sans-serif;
-  box-shadow: inset 0 0 0 1.5px rgba(${T.shadowBase},0.12); transition: background .3s, color .3s; }
+background: ${T.paper}; color: ${T.ink2}; font: 700 12.5px/1.15 'Manrope', sans-serif;
+box-shadow: inset 0 0 0 1.5px rgba(${T.shadowBase},0.12); transition: background .3s, color .3s; }
 .insp-ic { width: 18px; height: 18px; flex: 0 0 auto; border-radius: 50%; display: grid; place-items: center;
-  box-shadow: inset 0 0 0 2px rgba(${T.shadowBase},0.25); }
+box-shadow: inset 0 0 0 2px rgba(${T.shadowBase},0.25); }
 .insp-r.is-ok { color: ${T.success}; }
 .insp-r.is-ok .insp-ic { background: ${T.success}; color: #fff; box-shadow: none; }
 .insp-r.is-now { background: ${T.hintSoft}; color: #7A5600; box-shadow: inset 0 0 0 1.5px ${T.hint}; }
@@ -15011,19 +14960,15 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .cv-fix.is-picking .cv-line.is-drop { box-shadow: inset 0 -2px 0 rgba(255,79,40,.29); }
 .cv-line.is-typing { background: ${T.uiSoft}; min-height: 34px; }
 .keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-
-/* ══ 11. ПЕСОЧНИЦА ═════════════════════════════════════════════ */
 .sand-b { position: relative; }
 .sand-was { position: absolute; z-index: 3; top: 6px; right: 8px; padding: 4px 9px; border-radius: 99px;
-  background: ${T.ink}; color: #fff; font: 800 11px/1 'Manrope', sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+background: ${T.ink}; color: #fff; font: 800 11px/1 'Manrope', sans-serif; letter-spacing: .05em; text-transform: uppercase; }
 .sand-tools { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 8px; }
 .sand-tools .btn-soft { padding: 0 14px; white-space: nowrap; }
 .sand-tools .seg2-b { padding: 0 13px; }
-
-/* ══ 12. САМ ════════════════════════════════════════════════════ */
 .s12 { display: flex; flex-direction: column; gap: 10px; width: 100%; }
 .cv-slot { display: inline-flex; align-items: center; width: 100%; min-height: 22px; padding-left: 8px; border-radius: 7px;
-  border: 1.5px dashed rgba(${T.shadowBase},0.26); color: ${T.ink3}; font-size: 11px; }
+border: 1.5px dashed rgba(${T.shadowBase},0.26); color: ${T.ink3}; font-size: 11px; }
 .cv-line.is-next .cv-slot { border-color: ${T.ui}; background: ${T.uiSoft}; color: ${T.uiDk}; }
 .cv-line.is-bad { background: ${T.hintSoft}; box-shadow: inset 3px 0 0 ${T.hint}; }
 .cv-build .cv-line { min-height: 26px; }
@@ -15031,99 +14976,79 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .pool { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .pool-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .pool-chip { position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 0 10px; border: none;
-  border-radius: 12px; background: ${T.paper}; color: ${T.ink}; cursor: pointer;
-  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: var(--cv-fs);
-  box-shadow: 0 2px 6px rgba(80,65,45,.1), inset 0 0 0 2px color-mix(in srgb, var(--c) 35%, #fff); transition: transform .12s; }
+border-radius: 12px; background: ${T.paper}; color: ${T.ink}; cursor: pointer;
+font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: var(--cv-fs);
+box-shadow: 0 2px 6px rgba(80,65,45,.1), inset 0 0 0 2px color-mix(in srgb, var(--c) 35%, #fff); transition: transform .12s; }
 .pool-chip:active:not(:disabled) { transform: scale(.95); }
 .s12-go { align-self: center; }
-
-/* ══ 13. МОЙ САЙТ ═══════════════════════════════════════════════ */
 .site-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .site-author { font-size: 14px; color: ${T.ink2}; }
 .site { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; width: 100%; }
 @media (min-width: 720px) { .site { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } }
 @media (max-width: 719px) {
-  .site.view-result .site-c { display: none; }
-  .site.view-code .site-b { display: none; }
+.site.view-result .site-c { display: none; }
+.site.view-code .site-b { display: none; }
 }
 .site .mb-page { min-height: clamp(70px, 14dvh, 180px); }
 .bigbtn { position: relative; }
 .bigbtn-in { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .saved-stamp { align-self: center; display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 99px;
-  background: ${T.successSoft}; color: ${T.success}; font-weight: 800; font-size: 16px; }
-
-/* ══ 14. ИТОГ ═══════════════════════════════════════════════════ */
+background: ${T.successSoft}; color: ${T.success}; font-weight: 800; font-size: 16px; }
 .recap { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.6dvh, 16px); width: 100%; }
 .recap-tree { width: min(100%, 300px); }
-/* Широкий экран: схема страницы и список умений — рядом, карточка следующего
-   урока под ними. В столбик итог не влезал в невысокий ноутбук (1280×720). */
 @media (min-width: 900px) {
-  .recap { flex-flow: row wrap; justify-content: center; column-gap: clamp(16px, 2.4vw, 32px); }
-  .recap .skills { flex: 0 1 480px; }
-  .recap .bye-next { flex-basis: 100%; }
+.recap { flex-flow: row wrap; justify-content: center; column-gap: clamp(16px, 2.4vw, 32px); }
+.recap .skills { flex: 0 1 480px; }
+.recap .bye-next { flex-basis: 100%; }
 }
 .rt { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 22px 8px 8px; border-radius: 12px;
-  background: color-mix(in srgb, var(--c) 8%, #fff); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 50%, #fff); }
+background: color-mix(in srgb, var(--c) 8%, #fff); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 50%, #fff); }
 .rt-title, .rt-body { padding: 0; min-height: 26px; }
 .rt-l { position: absolute; top: 4px; left: 9px; font-size: 12px; font-weight: 800; color: var(--c); }
 .rt-title .rt-l, .rt-body .rt-l { top: 50%; transform: translateY(-50%); }
-/* Карточка следующего урока — светлая, как остальные карточки урока:
-   тёмная плашка канона была самым тёмным пятном экрана. */
 .bye-next.next-card { width: 100%; max-width: 420px; align-self: center; background: ${T.paper}; color: ${T.ink};
-  box-shadow: 0 2px 0 rgba(${T.shadowBase},0.05), 0 12px 26px -16px rgba(${T.shadowBase},0.5), inset 0 0 0 1.5px ${T.uiSoft}; }
+box-shadow: 0 2px 0 rgba(${T.shadowBase},0.05), 0 12px 26px -16px rgba(${T.shadowBase},0.5), inset 0 0 0 1.5px ${T.uiSoft}; }
 .next-card .bye-next-ic { background: ${T.uiSoft}; color: ${T.uiDk}; border: none; }
 .next-card .bye-next-t span { color: ${T.ink2}; }
 .next-card .bye-next-t b { color: ${T.ink}; }
 .next-tags { margin-left: auto; padding-left: 8px; color: ${T.uiDk}; font-size: 14px; font-weight: 700; }
-
-/* ══ ВЫСОТА И ШИРИНА ════════════════════════════════════════════ */
 @media (max-height: 700px) {
-  .lesson-root { --cv-fs: clamp(11.5px, 3.2vw, 13.5px); }
-  .cv { line-height: 1.42; }
-  .cv-line:has(.tk-btn) { min-height: 27px; }
-  .tk-btn { min-height: 24px; padding: 2px 4px; }
-  .mb-page { min-height: 40px; }
-  .hook .mb-page { min-height: 64px; }
-  .tp-part { min-height: 44px; }
+.lesson-root { --cv-fs: clamp(11.5px, 3.2vw, 13.5px); }
+.cv { line-height: 1.42; }
+.cv-line:has(.tk-btn) { min-height: 27px; }
+.tk-btn { min-height: 24px; padding: 2px 4px; }
+.mb-page { min-height: 40px; }
+.hook .mb-page { min-height: 64px; }
+.tp-part { min-height: 44px; }
 }
 @media (min-width: 760px) and (min-height: 700px) {
-  .lesson-root { --cv-fs: clamp(14px, 1.45vw, 17px); }
-  .mb-top { height: 42px; }
-  .mb-tab { font-size: 15px; }
-  .mb-doc { font-size: 18px; }
-  .tp-line { font-size: 28px; }
-  .chip-opt { min-height: 50px; font-size: 17px; }
-  .word-b { min-height: 46px; font-size: 16px; }
-  .insp-r { font-size: 14px; }
+.lesson-root { --cv-fs: clamp(14px, 1.45vw, 17px); }
+.mb-top { height: 42px; }
+.mb-tab { font-size: 15px; }
+.mb-doc { font-size: 18px; }
+.tp-line { font-size: 28px; }
+.chip-opt { min-height: 50px; font-size: 17px; }
+.word-b { min-height: 46px; font-size: 16px; }
+.insp-r { font-size: 14px; }
 }
-
-/* Совсем маленький телефон (320×568 и ниже): герой и код компактнее, чтобы
-   плотные экраны — проверка, починка, песочница — укладывались без прокрутки. */
 @media (max-height: 600px) {
-  .lesson-root { --cv-fs: 11px; }
-  .lesson-root .cv { line-height: 1.32; padding-block: 4px; }
-  .lesson-root .cv-line:has(.tk-btn) { min-height: 24px; }
-  .lesson-root .tk-btn { min-height: 22px; padding: 1px 4px; }
-  .lesson-root .tk-input { font-size: 16px; padding-block: 1px; }
-  .lesson-root .mb-top { height: 28px; }
-  .lesson-root .mb-page { min-height: 30px; padding: 5px 8px; }
-  .lesson-root .mb-doc { font-size: 15px; }
-  .lesson-root .goal { padding: 5px 10px; }
-  .lesson-root .goal-ic { width: 26px; height: 26px; }
-  .lesson-root .ask { font-size: 15px; }
-  .lesson-root .word-row .word-b { min-height: 32px; }
-  .lesson-root .key-b { min-height: 40px; }
-  .lesson-root .insp-r { padding-block: 2px; font-size: 11.5px; }
-  .lesson-root .cv.cv-build .cv-line { min-height: 18px; }
-  .lesson-root .work { gap: 6px; }
+.lesson-root { --cv-fs: 11px; }
+.lesson-root .cv { line-height: 1.32; padding-block: 4px; }
+.lesson-root .cv-line:has(.tk-btn) { min-height: 24px; }
+.lesson-root .tk-btn { min-height: 22px; padding: 1px 4px; }
+.lesson-root .tk-input { font-size: 16px; padding-block: 1px; }
+.lesson-root .mb-top { height: 28px; }
+.lesson-root .mb-page { min-height: 30px; padding: 5px 8px; }
+.lesson-root .mb-doc { font-size: 15px; }
+.lesson-root .goal { padding: 5px 10px; }
+.lesson-root .goal-ic { width: 26px; height: 26px; }
+.lesson-root .ask { font-size: 15px; }
+.lesson-root .word-row .word-b { min-height: 32px; }
+.lesson-root .key-b { min-height: 40px; }
+.lesson-root .insp-r { padding-block: 2px; font-size: 11.5px; }
+.lesson-root .cv.cv-build .cv-line { min-height: 18px; }
+.lesson-root .work { gap: 6px; }
 }
-
-/* ══ КЛАВИАТУРА ТЕЛЕФОНА ОТКРЫТА ══════════════════════════════════
-   Видимой высоты остаётся около половины экрана. Пока ребёнок печатает, на
-   экране только то, что нужно для набора: код с полем, браузер с результатом
-   и кнопка проверки. Полоса героя и кнопки «Назад / Дальше» на это время
-   уходят (голос продолжает звучать), строки кода становятся плотнее.
-   Отправить можно клавишей Enter или кнопкой «Проверить» / «Готово». */
 .is-kbd .speaker-wrap { display: none; }
 .is-kbd .stage-nav { display: none; }
 .is-kbd .stage-content::before, .is-kbd .stage-content::after { max-height: 4px; }
@@ -15140,37 +15065,27 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .is-kbd .note-one .note-lbl { display: none; }
 .is-kbd .demo-hand { display: none; }
 .is-kbd .stage-content { padding-bottom: 2px; }
-
-/* Меньше движения: смысл остаётся, движение уходит. */
 @media (prefers-reduced-motion: reduce) {
-  .demo-hand { transition: none; }
-  .wire-path { stroke-dashoffset: 0 !important; animation: none !important; opacity: .7; }
-  .hook.is-live, .nb-box, .nest-block, .cv-line.is-new, .cv-reveal .cv-line, .tk-input.is-led-in { animation: none !important; }
-  .tt-caret { animation: none !important; }
+.demo-hand { transition: none; }
+.wire-path { stroke-dashoffset: 0 !important; animation: none !important; opacity: .7; }
+.hook.is-live, .nb-box, .nest-block, .cv-line.is-new, .cv-reveal .cv-line, .tk-input.is-led-in { animation: none !important; }
+.tt-caret { animation: none !important; }
 }
-
-/* ═════════════════════════════════════════════════════════════════
-   УРОК 2. Ниже — только то, чего не было в уроке 1.
-   ═════════════════════════════════════════════════════════════════ */
-
-/* ══ КОД С ПЕРЕНОСОМ СТРОК ══════════════════════════════════════════
-   Строка с длинным абзацем переносится с висячим отступом; слева у блока —
-   тонкая полоска цвета его тега. Токены — строчные, чтобы текст тёк. */
 .src { position: relative; width: 100%; min-width: 0; text-align: left;
-  font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: var(--cv-fs); line-height: 1.55;
-  background: ${T.paper}; color: ${T.ink}; border-radius: 14px; padding: 6px 8px 6px 0;
-  box-shadow: 0 2px 0 rgba(${T.shadowBase},0.05), 0 12px 26px -16px rgba(${T.shadowBase},0.5),
-    inset 0 0 0 1.5px rgba(${T.shadowBase},0.08); }
+font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: var(--cv-fs); line-height: 1.55;
+background: ${T.paper}; color: ${T.ink}; border-radius: 14px; padding: 6px 8px 6px 0;
+box-shadow: 0 2px 0 rgba(${T.shadowBase},0.05), 0 12px 26px -16px rgba(${T.shadowBase},0.5),
+inset 0 0 0 1.5px rgba(${T.shadowBase},0.08); }
 .src-line { position: relative; display: block; width: 100%; min-height: 1.55em; border-radius: 6px;
-  padding: 1px 4px 1px calc(var(--gut) + var(--d) * var(--ind)); transition: background .3s, opacity .3s; }
+padding: 1px 4px 1px calc(var(--gut) + var(--d) * var(--ind)); transition: background .3s, opacity .3s; }
 .src-line.is-block::before { content: ''; position: absolute; top: 4px; bottom: 4px; width: 3px; border-radius: 2px;
-  left: calc(var(--gut) - .55em + var(--d) * var(--ind)); background: var(--c); opacity: .5; }
+left: calc(var(--gut) - .55em + var(--d) * var(--ind)); background: var(--c); opacity: .5; }
 .src-n { position: absolute; left: 0; top: 1px; width: 1.9em; text-align: right; color: ${T.ink3}; font-size: .78em; line-height: 2; }
 .src-code { display: inline; }
 .src .tk { display: inline; border-radius: 6px; }
 .src .tk-btn { display: inline-flex; vertical-align: middle; max-width: 100%; white-space: normal; text-align: left; }
 .tk-tx { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 1.02em; color: ${T.ink};
-  white-space: normal; overflow-wrap: anywhere; padding: 0 2px; }
+white-space: normal; overflow-wrap: anywhere; padding: 0 2px; }
 .tk-tx.is-dim { color: ${T.ink3}; font-weight: 500; }
 .tk.is-changed .tk-tx, .tk-btn.is-changed .tk-tx { background: ${T.hintSoft}; border-radius: 5px; }
 .src-tap { border: none; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; }
@@ -15182,11 +15097,6 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .src-one { padding: 10px 12px; font-size: calc(var(--cv-fs) * 1.12); }
 .src-one .src-line { padding-left: 4px; }
 .src-one .src-line.is-block::before { display: none; }
-
-/* ══ СТРАНИЦА В БРАУЗЕРЕ ═════════════════════════════════════════
-   Размеры заголовков — как у браузера по умолчанию (2, 1.5, 1.17, 1, .83,
-   .67 em, все жирные). Отступы вдвое меньше настоящих — иначе страница не
-   помещается в окно телефона. b — жирный, i — курсив. */
 .pg { display: flow-root; }
 .pg-b { position: relative; border-radius: 5px; transition: background .4s; }
 .pg-h1, .pg-h2, .pg-h3, .pg-h4, .pg-h5, .pg-h6 { font-weight: bold; line-height: 1.18; }
@@ -15212,79 +15122,64 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .pg-wait { display: grid; place-items: center; min-height: 54px; font: 800 34px/1 'Manrope', sans-serif; color: ${T.ink3}; }
 .mb-doc { font-size: 15px; }
 @media (min-width: 760px) and (min-height: 700px) { .mb-doc { font-size: 17px; } }
-
-/* ══ 1. КРЮЧОК ══════════════════════════════════════════════════ */
 .hook2 { width: 100%; max-width: 640px; align-self: center; }
 .mb-tall .mb-page { min-height: clamp(110px, 26dvh, 300px); }
-/* ПРЕДЛОЖЕНИЕ-КНОПКА (15.10.2026). Раньше предложение выделялось только
-   наведением мыши — на телефоне границ не было видно вовсе, а свечение при
-   бездействии (7 %) терялось. Теперь каждое предложение — своя плашка с
-   подчёркиванием: видно, где оно кончается и что на него можно нажать.
-   Соседние плашки чередуют оттенок, чтобы граница читалась и без пробела. */
 .wall-txt { line-height: 1.62; }
 .snt { cursor: pointer; border-radius: 5px; padding: 1px 3px; margin: 0 1px;
-  background: rgba(${T.shadowBase},.055); box-shadow: inset 0 -2px 0 rgba(255,79,40,.3);
-  transition: background .2s, box-shadow .2s;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+background: rgba(${T.shadowBase},.055); box-shadow: inset 0 -2px 0 rgba(255,79,40,.3);
+transition: background .2s, box-shadow .2s;
+-webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .wall-txt .snt:nth-of-type(even) { background: rgba(255,79,40,.07); }
 .snt:hover, .snt:active { background: ${T.uiSoft}; box-shadow: inset 0 -2px 0 ${T.ui}; }
 .snt:focus-visible { outline: 2px solid ${T.ui}; outline-offset: 1px; }
 .snt[aria-disabled="true"] { cursor: default; }
 .snt.is-led, .wall-txt .snt.is-led { background: rgba(255,79,40,.15); box-shadow: inset 0 -2px 0 ${T.ui};
-  animation: sntLed 1.6s ease-in-out infinite; }
+animation: sntLed 1.6s ease-in-out infinite; }
 @keyframes sntLed { 0%, 100% { background: rgba(255,79,40,.1); } 50% { background: rgba(255,79,40,.24); } }
 .snt.is-hit, .wall-txt .snt.is-hit { background: ${T.successSoft}; box-shadow: inset 0 -2px 0 ${T.success}; animation: none; }
 .snt.is-tip, .wall-txt .snt.is-tip { background: ${T.hintSoft}; box-shadow: inset 0 -2px 0 ${T.hint}; animation: none; }
 .snt.fx-no, .wall-txt .snt.fx-no { background: #FFD9CF; animation: none; }
 @media (prefers-reduced-motion: reduce) { .snt.is-led { animation: none; } }
 .hook2.is-clear .pg-h1 .snt, .hook2.is-clear .pg-h2 .snt, .hook2.is-clear .pg-h3 .snt { padding: 0 2px; }
-
-/* ══ 4. СБОРКА СТРОКИ ═══════════════════════════════════════════ */
 .build-line { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; vertical-align: middle; padding: 2px 0; }
 .bslot { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; min-height: 32px; padding: 0 6px;
-  border: 1.5px dashed rgba(${T.shadowBase},0.28); border-radius: 9px; color: ${T.ink3};
-  font: 700 11px 'Manrope', sans-serif; background: rgba(255,255,255,.7); }
+border: 1.5px dashed rgba(${T.shadowBase},0.28); border-radius: 9px; color: ${T.ink3};
+font: 700 11px 'Manrope', sans-serif; background: rgba(255,255,255,.7); }
 .bslot.is-next { border-color: ${T.ui}; background: ${T.uiSoft}; color: ${T.uiDk}; }
 .bslot.is-full { border: none; cursor: pointer; background: ${T.paper}; font: inherit;
-  box-shadow: inset 0 0 0 1.5px rgba(${T.shadowBase},0.16), 0 2px 6px rgba(80,65,45,.08); animation: boxIn .35s cubic-bezier(.34,1.4,.5,1) both; }
+box-shadow: inset 0 0 0 1.5px rgba(${T.shadowBase},0.16), 0 2px 6px rgba(80,65,45,.08); animation: boxIn .35s cubic-bezier(.34,1.4,.5,1) both; }
 .bslot.is-fixed { cursor: default; box-shadow: inset 0 0 0 1.5px ${T.success}; }
 .build-line.fx-no .bslot { background: #FFF1EC; }
 .src-s4 .tk-tx.is-dim { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-
-/* ══ 5. ШЕСТЬ УРОВНЕЙ ═══════════════════════════════════════════ */
 .s5 { position: relative; display: flex; flex-direction: column; gap: clamp(8px, 1.4dvh, 14px); width: 100%; }
 .s5-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 10px; align-items: start; }
 .s5-left { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .s5 .mb-page { min-height: clamp(92px, 17dvh, 180px); }
 .lvl-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 6px; width: 100%; max-width: 560px; align-self: center; }
 .lvl-b { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 44px;
-  border: none; border-radius: 12px; cursor: pointer; background: ${T.paper}; color: ${TAGC.h};
-  font: 800 15px/1 'JetBrains Mono', ui-monospace, monospace;
-  box-shadow: 0 2px 6px rgba(80,65,45,.08), inset 0 0 0 2px color-mix(in srgb, ${TAGC.h} 18%, #fff);
-  transition: background .2s, color .2s, transform .12s; }
+border: none; border-radius: 12px; cursor: pointer; background: ${T.paper}; color: ${TAGC.h};
+font: 800 15px/1 'JetBrains Mono', ui-monospace, monospace;
+box-shadow: 0 2px 6px rgba(80,65,45,.08), inset 0 0 0 2px color-mix(in srgb, ${TAGC.h} 18%, #fff);
+transition: background .2s, color .2s, transform .12s; }
 .lvl-b:active:not(:disabled) { transform: scale(.94); }
 .lvl-b.is-seen { box-shadow: 0 2px 6px rgba(80,65,45,.08), inset 0 0 0 2px color-mix(in srgb, ${TAGC.h} 45%, #fff); }
 .lvl-b.is-on { background: ${TAGC.h}; color: #fff; box-shadow: 0 3px 0 color-mix(in srgb, ${TAGC.h} 70%, #000); }
 .lvl-b:disabled { cursor: default; }
 .lvl-b .led > i { top: 4px; right: 4px; width: 7px; height: 7px; }
 .lad { display: flex; flex-direction: column; gap: 3px; padding: 8px; border-radius: 14px; background: ${T.paper};
-  box-shadow: inset 0 0 0 1.5px rgba(${T.shadowBase},0.08); }
+box-shadow: inset 0 0 0 1.5px rgba(${T.shadowBase},0.08); }
 .lad-h { font: 800 11px/1.2 'Manrope', sans-serif; letter-spacing: .07em; text-transform: uppercase; color: ${T.ink2}; margin-bottom: 2px; }
 .lad-r { display: flex; align-items: center; gap: 6px; padding: 3px 6px 3px calc(6px + var(--n) * 7px); border-radius: 8px;
-  font: 600 12px/1.2 'Manrope', sans-serif; color: ${T.ink3}; transition: background .25s, color .25s, box-shadow .25s; }
+font: 600 12px/1.2 'Manrope', sans-serif; color: ${T.ink3}; transition: background .25s, color .25s, box-shadow .25s; }
 .lad-r.is-seen { color: ${T.ink2}; }
 .lad-r.is-on { background: color-mix(in srgb, ${TAGC.h} 12%, #fff); color: ${T.ink}; box-shadow: inset 3px 0 0 ${TAGC.h}; }
 .lad-tag { flex: 0 0 auto; min-width: 1.9em; font-size: 11px; font-weight: 800; color: ${TAGC.h}; }
-
-/* ══ ЛЕСЕНКА ЗАГОЛОВКОВ (экраны 6–8) ═══════════════════════════════
-   Ступенька = уровень: каждая следующая строка сдвинута вправо, полоска
-   слева светлеет с уровнем. Цвет тега — синий заголовков. */
 .stairs { display: flex; flex-direction: column; gap: 5px; }
 .st-r { position: relative; display: flex; align-items: center; gap: 8px; min-height: 40px;
-  margin-left: calc(var(--n) * clamp(18px, 6vw, 30px)); padding: 4px 12px 4px 6px; border: none; border-radius: 11px;
-  background: #fff; text-align: left; font: inherit; color: ${T.ink};
-  box-shadow: 0 1px 0 rgba(${T.shadowBase},0.05), inset 0 0 0 1.5px rgba(${T.shadowBase},0.10);
-  transition: background .25s, box-shadow .25s, transform .15s; }
+margin-left: calc(var(--n) * clamp(18px, 6vw, 30px)); padding: 4px 12px 4px 6px; border: none; border-radius: 11px;
+background: #fff; text-align: left; font: inherit; color: ${T.ink};
+box-shadow: 0 1px 0 rgba(${T.shadowBase},0.05), inset 0 0 0 1.5px rgba(${T.shadowBase},0.10);
+transition: background .25s, box-shadow .25s, transform .15s; }
 .st-tap { cursor: pointer; }
 .st-tap:active:not(:disabled) { transform: scale(.98); }
 .st-tap:disabled { cursor: default; }
@@ -15300,36 +15195,26 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .stairs.is-compact { gap: 3px; }
 .stairs.is-compact .st-r { min-height: 30px; padding-block: 2px; }
 .stairs.is-compact .st-t { font-size: 13.5px; }
-
-/* Подсказка на месте строки задания: экран не растёт от плашки. */
 .ask.ask-hint { padding: 6px 12px; border-radius: 12px; background: ${T.hintSoft}; color: ${T.hint}; font-size: clamp(14.5px, 2vw, 17px); }
-
-/* ══ 6. ЛЕСЕНКА + КОД ═══════════════════════════════════════════ */
 .s6 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; width: 100%; }
 @media (min-width: 720px) { .s6 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 20px; } }
 .s6-map, .s6-code, .s7b-plan, .s7b-code { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .src-s6 .src-line.is-p { opacity: .55; min-height: 0; line-height: 1.3; font-size: .9em; }
 .src-s6 .src-line.is-hl { background: ${T.successSoft}; }
-
-/* ══ 7. КАКАЯ ЦИФРА? ════════════════════════════════════════════ */
 .s7q { width: 100%; max-width: 520px; align-self: center; animation: s7qIn .35s ease-out both; }
 @keyframes s7qIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
 .s7q-n { display: inline-block; padding: 2px 8px; margin-right: 4px; border-radius: 99px; background: ${T.uiSoft};
-  color: ${T.uiDk}; font-size: 12.5px; vertical-align: 2px; }
+color: ${T.uiDk}; font-size: 12.5px; vertical-align: 2px; }
 .s7q-lv, .s7b-lv { max-width: 420px; }
 .lvl-b.is-off { opacity: .35; }
 .lvl-b.is-tip { box-shadow: 0 0 0 3px ${T.hint}; }
-
-/* ══ 8. РАССТАВЬ САМ ════════════════════════════════════════════ */
-/* Готово: на телефоне — только страница (строки кода уже не нужны и не
-   влезали), на компьютере — страница и код рядом. */
 @media (max-width: 719px) { .s7b.is-done .s7b-code { display: none; } }
 .s7b { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; width: 100%; }
 @media (min-width: 720px) { .s7b { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 20px; } }
 .arch { display: flex; flex-direction: column; gap: 5px; }
 .arch-r { position: relative; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 42px; padding: 4px 10px;
-  border: none; border-radius: 11px; background: ${T.paper}; text-align: left; cursor: pointer; font: inherit; color: inherit;
-  box-shadow: inset 0 0 0 1.5px rgba(${T.shadowBase},0.12); transition: box-shadow .2s, background .2s; }
+border: none; border-radius: 11px; background: ${T.paper}; text-align: left; cursor: pointer; font: inherit; color: inherit;
+box-shadow: inset 0 0 0 1.5px rgba(${T.shadowBase},0.12); transition: box-shadow .2s, background .2s; }
 .arch-r:disabled { cursor: default; }
 .arch-r.is-sel { box-shadow: inset 0 0 0 2.5px ${TAGC.h}, 0 6px 14px -8px ${TAGC.h}; }
 .arch-r.is-ok { background: ${T.successSoft}; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, ${T.success} 40%, #fff); }
@@ -15337,24 +15222,20 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .arch-tag.is-empty { color: ${T.ink3}; }
 .arch-t { min-width: 0; flex: 1 1 auto; font: 700 14.5px/1.2 'Manrope', sans-serif; color: ${T.ink}; }
 .arch-ok { flex: 0 0 auto; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
-  background: ${T.success}; color: #fff; }
+background: ${T.success}; color: #fff; }
 .arch-p { display: none; }
-
-/* ══ ПЕРЕКЛЮЧЕНИЕ «КОД / РЕЗУЛЬТАТ» НА ТЕЛЕФОНЕ ════════════════════ */
 @media (max-width: 719px) {
-  .work-v-code .work-b { display: none; }
-  .work-v-result .work-c { display: none; }
+.work-v-code .work-b { display: none; }
+.work-v-result .work-c { display: none; }
 }
 .only-narrow { position: relative; }
 .fresh-dot { position: absolute; top: 2px; right: calc(50% - 86px); width: 9px; height: 9px; border-radius: 50%;
-  background: ${T.ui}; box-shadow: 0 0 0 3px ${T.uiSoft}; }
-
-/* ══ 8. ПРОГНОЗ ═════════════════════════════════════════════════ */
+background: ${T.ui}; box-shadow: 0 0 0 3px ${T.uiSoft}; }
 .guess-row { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 8px; }
 .guess-b { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px;
-  border: none; border-radius: 14px; cursor: pointer; background: ${T.paper}; color: ${T.ink};
-  font: 700 14.5px/1.2 'Manrope', sans-serif; box-shadow: 0 2px 8px rgba(80,65,45,.08), inset 0 0 0 2px ${T.uiSoft};
-  transition: box-shadow .2s, transform .12s; }
+border: none; border-radius: 14px; cursor: pointer; background: ${T.paper}; color: ${T.ink};
+font: 700 14.5px/1.2 'Manrope', sans-serif; box-shadow: 0 2px 8px rgba(80,65,45,.08), inset 0 0 0 2px ${T.uiSoft};
+transition: box-shadow .2s, transform .12s; }
 .guess-b:active:not(:disabled) { transform: scale(.96); }
 .guess-b.is-on { background: ${T.uiSoft}; box-shadow: inset 0 0 0 2.5px ${T.ui}; }
 .guess-art { display: inline-flex; flex-direction: column; gap: 4px; width: 34px; flex: 0 0 auto; }
@@ -15364,22 +15245,17 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .guess-row .key-go { min-height: 52px; gap: 6px; }
 .cmp-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .cmp-chip { padding: 6px 12px; border-radius: 99px; background: ${T.paper}; color: ${T.ink};
-  font: 600 13px/1.2 'Manrope', sans-serif; box-shadow: inset 0 0 0 1.5px rgba(${T.shadowBase},0.14); }
+font: 600 13px/1.2 'Manrope', sans-serif; box-shadow: inset 0 0 0 1.5px rgba(${T.shadowBase},0.14); }
 .cmp-chip.is-ok, .cmp-chip.is-real { background: ${T.successSoft}; box-shadow: inset 0 0 0 1.5px ${T.success}; }
 .src-tap.is-wrap::after { content: '+ <p>'; margin-left: 8px; padding: 1px 6px; border-radius: 6px; font-size: .82em; font-weight: 700;
-  color: ${TAGC.p}; background: color-mix(in srgb, ${TAGC.p} 10%, #fff); white-space: nowrap; }
-
-/* ══ 9. РАЗЛОЖИ ПО АБЗАЦАМ ═══════════════════════════════════════
-   Абзац-коробка под заголовком: в неё нажимают после предложения. Пока
-   предложение выбрано, коробки зовут (пунктир), страница справа живая. */
+color: ${TAGC.p}; background: color-mix(in srgb, ${TAGC.p} 10%, #fff); white-space: nowrap; }
 .s9b { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; width: 100%; }
 @media (min-width: 720px) { .s9b { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: start; gap: 20px; } }
-/* Телефон: живая страница видна всё время; когда всё разложено — только она. */
 @media (max-width: 719px) { .s9b.is-done .s9b-code { display: none; } .s9b-page .mb-page { max-height: 150px; overflow-y: auto; } }
 .s9b-code { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .pbox { position: relative; display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 8px 10px; border: none;
-  border-radius: 14px; background: ${T.paper}; text-align: left; font: 500 14px/1.35 'Manrope', sans-serif; color: ${T.ink};
-  box-shadow: inset 0 0 0 1.5px rgba(${T.shadowBase},0.12); cursor: pointer; transition: box-shadow .2s, background .2s; }
+border-radius: 14px; background: ${T.paper}; text-align: left; font: 500 14px/1.35 'Manrope', sans-serif; color: ${T.ink};
+box-shadow: inset 0 0 0 1.5px rgba(${T.shadowBase},0.12); cursor: pointer; transition: box-shadow .2s, background .2s; }
 .pbox:disabled { cursor: default; }
 .pbox.is-target { box-shadow: inset 0 0 0 2px ${TAGC.p}; background: color-mix(in srgb, ${TAGC.p} 6%, #fff); }
 .pbox-h { display: flex; align-items: center; gap: 4px; font-weight: 800; }
@@ -15390,33 +15266,25 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .pbox.is-target .pbox-slot { border-color: ${TAGC.p}; color: ${TAGC.p}; }
 .s9b-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; max-width: 560px; align-self: center; }
 .s9b-chip { position: relative; padding: 8px 12px; border: none; border-radius: 12px; background: #fff; cursor: pointer;
-  font: 700 14px/1.25 'Manrope', sans-serif; color: ${T.ink}; text-align: left;
-  box-shadow: 0 2px 0 rgba(${T.shadowBase},0.06), inset 0 0 0 1.5px rgba(${T.shadowBase},0.14); transition: box-shadow .2s, transform .12s; }
+font: 700 14px/1.25 'Manrope', sans-serif; color: ${T.ink}; text-align: left;
+box-shadow: 0 2px 0 rgba(${T.shadowBase},0.06), inset 0 0 0 1.5px rgba(${T.shadowBase},0.14); transition: box-shadow .2s, transform .12s; }
 .s9b-chip:active:not(:disabled) { transform: scale(.97); }
 .s9b-chip.is-sel { box-shadow: inset 0 0 0 2.5px ${T.ui}, 0 6px 14px -8px ${T.ui}; }
-/* Новая задача: на телефоне страница — когда афиша готова; строки с верным
-   тегом зеленеют. */
 @media (max-width: 719px) { .work-s16.is-done .work-c { display: none; } }
 .tr-r.is-ok { background: ${T.successSoft}; }
-/* Поле с подсказкой-образцом шире своего текста: образец виден целиком. */
 .tk-input.is-wide { min-width: min(13em, 100%); }
-/* Свой проект: строка, которую правят сейчас, — в рамке; пустые — образцом. */
 .prj-r.is-now { border-radius: 10px; background: color-mix(in srgb, ${T.ui} 6%, #fff); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, ${T.ui} 35%, #fff); }
 .prj-ph { color: ${T.ink3}; font-style: italic; }
-/* Телефон: страница проекта — окошко с прокруткой (видна её нижняя часть,
-   где идёт работа), строки кода плотнее, рамки body не нужны. */
 @media (max-width: 719px) {
-  .work-prj .mb-prj .mb-page { max-height: 150px; min-height: 0; }
-  .work-prj .prj-body { display: none; }
-  .work-prj .prj-r { min-height: 30px; padding-block: 1px; }
+.work-prj .mb-prj .mb-page { max-height: 150px; min-height: 0; }
+.work-prj .prj-body { display: none; }
+.work-prj .prj-r { min-height: 30px; padding-block: 1px; }
 }
 @media (max-width: 719px) and (max-height: 700px) { .work-prj .mb-prj .mb-page { max-height: 120px; } }
-
-/* ══ СЛОВА И ВЫДЕЛЕНИЕ ══════════════════════════════════════════ */
 .wl, .wl-line { display: inline; }
 .wl-w { display: inline-block; margin: 1px 0; padding: 2px 3px; border: none; border-radius: 6px; cursor: pointer;
-  background: transparent; color: ${T.ink}; font: 600 1.02em/1.3 'Manrope', sans-serif;
-  box-shadow: inset 0 -2px 0 rgba(255,79,40,.22); transition: background .15s, box-shadow .15s; }
+background: transparent; color: ${T.ink}; font: 600 1.02em/1.3 'Manrope', sans-serif;
+box-shadow: inset 0 -2px 0 rgba(255,79,40,.22); transition: background .15s, box-shadow .15s; }
 .wl-w:hover:not(:disabled) { background: ${T.uiSoft}; }
 .wl-w:disabled { cursor: default; box-shadow: none; }
 .wl-w.is-led { box-shadow: inset 0 -2px 0 ${T.ui}; }
@@ -15429,45 +15297,39 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .wl-sp { font: 600 1.02em/1.3 'Manrope', sans-serif; white-space: pre-wrap; }
 .mark-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .mark-b { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; border: none;
-  border-radius: 14px; cursor: pointer; background: ${T.paper}; color: ${T.ink}; font: 600 15px/1 'Manrope', sans-serif;
-  box-shadow: 0 2px 8px rgba(80,65,45,.08), inset 0 0 0 2px color-mix(in srgb, ${TAGC.em} 18%, #fff); transition: transform .12s, box-shadow .2s; }
+border-radius: 14px; cursor: pointer; background: ${T.paper}; color: ${T.ink}; font: 600 15px/1 'Manrope', sans-serif;
+box-shadow: 0 2px 8px rgba(80,65,45,.08), inset 0 0 0 2px color-mix(in srgb, ${TAGC.em} 18%, #fff); transition: transform .12s, box-shadow .2s; }
 .mark-b:active:not(:disabled) { transform: scale(.95); }
 .mark-b.is-ready { box-shadow: 0 2px 8px rgba(80,65,45,.08), inset 0 0 0 2.5px ${TAGC.em}; }
 .mark-b .tk-tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; }
 .mark-b b, .mark-b i { font-family: 'Times New Roman', Times, serif; font-size: 17px; }
 .mark-b:disabled { opacity: .55; cursor: default; }
 .src-words { line-height: 1.9; }
-
-/* ══ 11. СРАВНЕНИЕ И ВОПРОС ═════════════════════════════════════ */
 .cmp-card { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 12px; background: ${T.paper};
-  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; opacity: .5; transition: opacity .3s;
-  box-shadow: inset 0 0 0 1.5px rgba(${T.shadowBase},0.1); }
+font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; opacity: .5; transition: opacity .3s;
+box-shadow: inset 0 0 0 1.5px rgba(${T.shadowBase},0.1); }
 .cmp-card.is-seen { opacity: 1; }
 .cmp-arrow { color: ${T.ink3}; }
 .cmp-s { font-family: 'Times New Roman', Times, serif; font-size: 17px; color: #000; }
 .cmp-q { color: ${T.ink3}; font-weight: 800; }
 .quiz-col { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 560px; align-self: center; }
 .quiz-b { position: relative; min-height: 46px; padding: 8px 14px; border: none; border-radius: 14px; cursor: pointer; text-align: left;
-  background: ${T.paper}; color: ${T.ink}; font: 700 14.5px/1.3 'Manrope', sans-serif;
-  box-shadow: 0 2px 8px rgba(80,65,45,.08), inset 0 0 0 2px ${T.uiSoft}; transition: box-shadow .2s, transform .12s; }
+background: ${T.paper}; color: ${T.ink}; font: 700 14.5px/1.3 'Manrope', sans-serif;
+box-shadow: 0 2px 8px rgba(80,65,45,.08), inset 0 0 0 2px ${T.uiSoft}; transition: box-shadow .2s, transform .12s; }
 .quiz-b:hover:not(:disabled) { box-shadow: 0 2px 8px rgba(80,65,45,.08), inset 0 0 0 2px ${T.ui}; }
 .quiz-b.is-wrong { background: ${T.hintSoft}; }
 .quiz-b .led > i { top: 6px; right: 6px; width: 7px; height: 7px; }
-
-/* ══ 13. ДЕТЕКТИВ ═══════════════════════════════════════════════ */
 .case-top { display: flex; align-items: center; gap: 8px; width: 100%; }
 .case-top .goal { flex: 1 1 auto; min-width: 0; }
 .case-n { flex: 0 0 auto; padding: 6px 10px; border-radius: 99px; background: ${T.paper}; font-size: 12px; font-weight: 800; color: ${T.ink2};
-  box-shadow: inset 0 0 0 1.5px rgba(${T.shadowBase},0.1); }
+box-shadow: inset 0 0 0 1.5px rgba(${T.shadowBase},0.1); }
 .gap-b { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 24px; vertical-align: middle;
-  padding: 0; border: none; border-radius: 6px; cursor: pointer; background: transparent; color: ${T.ui}; font-size: 12px; }
+padding: 0; border: none; border-radius: 6px; cursor: pointer; background: transparent; color: ${T.ui}; font-size: 12px; }
 .gap-b:hover:not(:disabled), .gap-b.is-led { background: ${T.uiSoft}; }
 .src-s13.is-ok { box-shadow: 0 2px 0 rgba(${T.shadowBase},0.05), inset 0 0 0 2px ${T.success}; }
 .case-done { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-
-/* ══ 14. ПЕСОЧНИЦА ══════════════════════════════════════════════ */
 .tag-cycle { position: relative; display: inline-flex; align-items: center; padding: 2px 4px; border: none; border-radius: 7px; cursor: pointer;
-  background: color-mix(in srgb, ${TAGC.h} 7%, #fff); font: inherit; box-shadow: inset 0 -2px 0 rgba(255,79,40,.3); vertical-align: middle; }
+background: color-mix(in srgb, ${TAGC.h} 7%, #fff); font: inherit; box-shadow: inset 0 -2px 0 rgba(255,79,40,.3); vertical-align: middle; }
 .tag-cycle:hover:not(:disabled) { background: ${T.uiSoft}; }
 .tag-cycle:active:not(:disabled) { transform: scale(.94); }
 .tag-cycle .led > i { top: -3px; right: -3px; width: 7px; height: 7px; }
@@ -15475,13 +15337,11 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .lesson-root .sand-tools { flex-wrap: wrap; }
 @media (max-width: 719px) { .sand-reset-t { display: none; } }
 .src-sand .src-line { padding-top: 2px; padding-bottom: 2px; }
-
-/* ══ 15. ПРОЕКТ ═════════════════════════════════════════════════ */
 .topic-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 480px; align-self: center; }
 .topic-b { min-height: 58px; font-size: 16px; }
 .prj { padding: 6px 8px; }
 .prj-r { position: relative; display: flex; align-items: center; gap: 4px; min-height: 36px; padding: 2px 2px 2px 14px; border-radius: 9px;
-  transition: background .25s; }
+transition: background .25s; }
 .prj-r::before { content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: var(--c); opacity: .5; }
 .prj-r .tk-input { flex: 1 1 auto; min-width: 0; width: 100%; max-width: none; }
 .prj-r.is-bad { background: ${T.hintSoft}; }
@@ -15491,128 +15351,107 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .prj-body { padding: 1px 4px; }
 .prj-rows { display: flex; flex-direction: column; gap: 3px; padding-left: 10px; max-height: 40dvh; overflow-y: auto; }
 .prj-mark { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px; min-width: 38px; min-height: 32px; padding: 0 6px;
-  border: none; border-radius: 9px; cursor: pointer; background: ${T.paper}; color: ${TAGC.em};
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, ${TAGC.em} 40%, #fff); font: 16px/1 'Times New Roman', serif; }
+border: none; border-radius: 9px; cursor: pointer; background: ${T.paper}; color: ${TAGC.em};
+box-shadow: inset 0 0 0 1.5px color-mix(in srgb, ${TAGC.em} 40%, #fff); font: 16px/1 'Times New Roman', serif; }
 .prj-mark.is-led { animation: ledFrame 1.15s ease-in-out infinite; }
 .prj-x { flex: 0 0 auto; width: 30px; height: 32px; border: none; border-radius: 8px; cursor: pointer; background: transparent;
-  color: ${T.ink3}; font: 400 22px/1 'Manrope', sans-serif; }
+color: ${T.ink3}; font: 400 22px/1 'Manrope', sans-serif; }
 .prj-x:hover:not(:disabled) { background: rgba(${T.shadowBase},0.06); color: ${T.ink}; }
 .prj-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
 .mb-prj .mb-page { min-height: clamp(90px, 20dvh, 240px); }
-
-/* ══ 16. АФИША ══════════════════════════════════════════════════ */
 .tr { padding: 6px; }
 .tr-r { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px;
-  padding: 5px 6px; border-radius: 10px; transition: background .25s; }
+padding: 5px 6px; border-radius: 10px; transition: background .25s; }
 .tr-r + .tr-r { box-shadow: 0 -1px 0 rgba(${T.shadowBase},0.06); }
 .tr-r.is-bad { background: ${T.hintSoft}; }
 .tr-tag { min-width: 3.3em; font: 800 var(--cv-fs)/1 'JetBrains Mono', ui-monospace, monospace; color: var(--c); }
 .tr-t { min-width: 0; font: 600 14px/1.3 'Manrope', sans-serif; color: ${T.ink}; }
 .tr-seg { display: inline-flex; gap: 3px; }
 .tr-b { position: relative; min-width: 36px; min-height: 36px; padding: 0 4px; border: none; border-radius: 9px; cursor: pointer;
-  background: ${T.bg}; color: ${T.ink2}; font: 800 12px/1 'JetBrains Mono', ui-monospace, monospace; transition: background .2s, color .2s; }
+background: ${T.bg}; color: ${T.ink2}; font: 800 12px/1 'JetBrains Mono', ui-monospace, monospace; transition: background .2s, color .2s; }
 .tr-b.is-on { background: var(--c); color: #fff; }
 .tr-b.is-led { box-shadow: inset 0 0 0 1.5px ${T.ui}; }
-
-/* ══ 17–18 ══════════════════════════════════════════════════════ */
 .mb-site .mb-page { min-height: clamp(90px, 20dvh, 240px); }
 .recap-ol { display: flex; flex-direction: column; gap: 7px; width: min(100%, 300px); padding: 12px; border-radius: 14px; background: ${T.paper};
-  box-shadow: 0 2px 0 rgba(${T.shadowBase},0.05), 0 12px 26px -16px rgba(${T.shadowBase},0.5); }
+box-shadow: 0 2px 0 rgba(${T.shadowBase},0.05), 0 12px 26px -16px rgba(${T.shadowBase},0.5); }
 .ro-r { display: flex; align-items: center; gap: 8px; padding-left: calc(var(--n) * 16px); animation: pgIn .5s cubic-bezier(.34,1.3,.5,1) both; }
 .ro-r span { flex: 0 0 1.8em; font-size: 11px; font-weight: 800; color: var(--c); }
 .ro-r i { display: block; height: 10px; border-radius: 5px; background: var(--c); opacity: .75; }
 .ro-r.is-p i { height: 6px; opacity: .28; }
 .ro-r.w90 i { width: 90%; } .ro-r.w80 i { width: 80%; } .ro-r.w70 i { width: 70%; } .ro-r.w60 i { width: 60%; } .ro-r.w50 i { width: 50%; }
-
-/* ══ ВЫСОТА: невысокий телефон ══════════════════════════════════ */
 @media (max-height: 700px) {
-  .mb-doc { font-size: 14px; }
-  .lad-r { padding-block: 2px; font-size: 11.5px; }
-  .lvl-b { min-height: 40px; }
-  .arch-r { min-height: 36px; }
-  .arch-p { display: none; }
-  .tr-b { min-width: 32px; min-height: 32px; }
-  .mark-b { min-height: 42px; }
-  .guess-b { min-height: 46px; }
-  .prj-rows { max-height: 34dvh; }
+.mb-doc { font-size: 14px; }
+.lad-r { padding-block: 2px; font-size: 11.5px; }
+.lvl-b { min-height: 40px; }
+.arch-r { min-height: 36px; }
+.arch-p { display: none; }
+.tr-b { min-width: 32px; min-height: 32px; }
+.mark-b { min-height: 42px; }
+.guess-b { min-height: 46px; }
+.prj-rows { max-height: 34dvh; }
 }
 @media (max-width: 719px) and (max-height: 760px) {
-  .lesson-root .s5 .mb-page { min-height: 70px; }
-  .lesson-root .mb-tall .mb-page { min-height: 90px; }
+.lesson-root .s5 .mb-page { min-height: 70px; }
+.lesson-root .mb-tall .mb-page { min-height: 90px; }
 }
 @media (max-width: 400px) {
-  .s5-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 6px; }
-  .lad-t { font-size: 11px; }
-  .tr-r { grid-template-columns: auto minmax(0, 1fr); }
-  .tr-seg { grid-column: 1 / -1; justify-content: flex-end; }
+.s5-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 6px; }
+.lad-t { font-size: 11px; }
+.tr-r { grid-template-columns: auto minmax(0, 1fr); }
+.tr-seg { grid-column: 1 / -1; justify-content: flex-end; }
 }
-
-/* ══ КЛАВИАТУРА ТЕЛЕФОНА ОТКРЫТА ═════════════════════════════════ */
 .is-kbd .mark-row, .is-kbd .guess-row, .is-kbd .lvl-row, .is-kbd .cmp-row, .is-kbd .insp, .is-kbd .only-narrow { display: none; }
 .is-kbd .prj-rows { max-height: 30dvh; }
 .is-kbd .work-v-code .work-b { display: none; }
-
-/* Меньше движения: смысл остаётся, движение уходит. */
 @media (prefers-reduced-motion: reduce) {
-  .pg-b.is-new, .pg-b.is-flash, .bslot.is-full, .ro-r, .prj-mark.is-led { animation: none !important; }
+.pg-b.is-new, .pg-b.is-flash, .bslot.is-full, .ro-r, .prj-mark.is-led { animation: none !important; }
 }
-
-/* Экран 3: браузер виден и при подсказке — ошибка «правлю h1 ради вкладки»
-   объясняется подсветкой вкладки и страницы сразу. Подсказка — под кодом. */
 @media (max-width: 719px) and (max-height: 760px) {
-  .work-s3 .mb-page { min-height: 0; padding-block: 4px; }
-  .work-s3 .mb-doc { font-size: 12px; }
-  .src-s3 .src-line { min-height: 0; line-height: 1.38; }
+.work-s3 .mb-page { min-height: 0; padding-block: 4px; }
+.work-s3 .mb-doc { font-size: 12px; }
+.src-s3 .src-line { min-height: 0; line-height: 1.38; }
 }
-
-/* Экран 4: стена текста — фон для нового заголовка, читать её не нужно.
-   В браузере — три строки, в коде — одна. */
 .work-s4 .pg-raw { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: #444; }
 @media (max-width: 719px) {
-  .work-s4 .pg-raw { -webkit-line-clamp: 2; }
-  .src-s4 .tk-tx.is-dim { -webkit-line-clamp: 1; }
+.work-s4 .pg-raw { -webkit-line-clamp: 2; }
+.src-s4 .tk-tx.is-dim { -webkit-line-clamp: 1; }
 }
 @media (max-height: 700px) {
-  .bslot { min-height: 28px; }
-  .src-s4 .src-line { min-height: 0; line-height: 1.4; }
-  .work-s4 .mb-top { height: 28px; }
+.bslot { min-height: 28px; }
+.src-s4 .src-line { min-height: 0; line-height: 1.4; }
+.work-s4 .mb-top { height: 28px; }
 }
-/* Экраны 6–8 на невысоком телефоне: лесенка и свёрнутые абзацы плотнее. */
 @media (max-height: 700px) {
-  .s6, .s7b { gap: 4px; }
-  .s6-map, .s6-code, .s7b-plan, .s7b-code { gap: 3px; }
-  .st-r { min-height: 32px; padding-block: 2px; }
-  .stairs.is-compact { gap: 2px; }
-  .stairs.is-compact .st-r { min-height: 24px; }
-  .arch { gap: 4px; }
-  .arch-r { min-height: 34px; padding-block: 2px; }
-  .ask.ask-hint { padding: 4px 10px; font-size: 14px; line-height: 1.3; }
-  .src-s6 .src-line { min-height: 0; line-height: 1.35; }
-  .src-s6 .src-line.is-p { line-height: 1.05; font-size: .8em; }
+.s6, .s7b { gap: 4px; }
+.s6-map, .s6-code, .s7b-plan, .s7b-code { gap: 3px; }
+.st-r { min-height: 32px; padding-block: 2px; }
+.stairs.is-compact { gap: 2px; }
+.stairs.is-compact .st-r { min-height: 24px; }
+.arch { gap: 4px; }
+.arch-r { min-height: 34px; padding-block: 2px; }
+.ask.ask-hint { padding: 4px 10px; font-size: 14px; line-height: 1.3; }
+.src-s6 .src-line { min-height: 0; line-height: 1.35; }
+.src-s6 .src-line.is-p { line-height: 1.05; font-size: .8em; }
 }
-/* Экран 8: два варианта прогноза — в два столбца, «Запустить» — под ними. */
 .guess-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; max-width: 520px; align-self: center; }
 .guess-row .guess-b { padding: 6px 10px; gap: 8px; font-size: 14px; }
 .guess-row .key-go { grid-column: 1 / -1; justify-self: center; min-height: 46px; }
-/* Экран 16: строки выбираются касанием, как у архитектора. */
 .tr-r { grid-template-columns: auto minmax(0, 1fr); }
 .tr-r.is-tap { cursor: pointer; }
 .tr-r.is-tap:hover { background: ${T.uiSoft}; }
 .tr-r.is-sel { box-shadow: inset 0 0 0 2.5px ${T.ui}; background: #fff; }
 .tr-r .led > i { top: 6px; right: 6px; width: 7px; height: 7px; }
 @media (max-width: 400px) { .tr-r { grid-template-columns: auto minmax(0, 1fr); } }
-/* Экраны 9–10 на невысоком телефоне: на UZ и EN предложения длиннее. */
 @media (max-width: 719px) and (max-height: 700px) {
-  .work-s10 .mb-doc { font-size: 13px; }
-  .work-s10 .mb-page { min-height: 0; padding-block: 5px; }
-  .src-s10 { line-height: 1.42; }
-  .src-s10 .src-line { min-height: 0; }
-  .work-s10 .mb-top { height: 28px; }
+.work-s10 .mb-doc { font-size: 13px; }
+.work-s10 .mb-page { min-height: 0; padding-block: 5px; }
+.src-s10 { line-height: 1.42; }
+.src-s10 .src-line { min-height: 0; }
+.work-s10 .mb-top { height: 28px; }
 }
 @media (max-width: 719px) and (max-height: 700px) {
-  .insp:not(.insp-all) .insp-r:not(.is-now) { display: none; }
+.insp:not(.insp-all) .insp-r:not(.is-now) { display: none; }
 }
-/* Клавиатура открыта: кнопки символов и браузер плотнее. */
 .is-kbd .key-b { min-height: 36px; }
 .is-kbd .mb-doc { font-size: 13px; }
 .is-kbd .pg-p { margin: .2em 0; }
@@ -15621,118 +15460,95 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .is-kbd .lesson-root .work { gap: 4px; }
 .is-kbd .keys { gap: 4px; }
 .is-kbd .work-s10 .mb-page { padding-block: 3px; }
-/* Экран 10: пока печатают, страница не меняется — при клавиатуре её убираем. */
 .is-kbd .work-s10 .work-b { display: none; }
-/* Компьютер: подписи схем и механик крупнее — на широком экране мелкий
-   кегль терялся рядом с кодом и браузером. */
 @media (min-width: 760px) and (min-height: 700px) {
-  .lad { padding: 12px; gap: 5px; }
-  .lad-h { font-size: 12.5px; }
-  .lad-r { font-size: 15px; padding-block: 6px; padding-left: calc(8px + var(--n) * 12px); }
-  .lad-tag { font-size: 13px; }
-  .st-r { min-height: 46px; }
-  .st-t { font-size: 17px; }
-  .st-tag { font-size: 15px; }
-  .arch-t { font-size: 17px; }
-  .tr-t { font-size: 17px; }
-  .lvl-b { min-height: 50px; font-size: 17px; }
-  .mark-b, .quiz-b, .guess-b { font-size: 16.5px; }
-  .cmp-card, .cmp-chip { font-size: 15px; }
-  .wl-w, .wl-sp { font-size: 1.08em; }
-}
-/* Совсем маленький телефон (320×568 и ниже). */
-@media (max-height: 600px) {
-  .recap-ol { display: none; }
-  .mb-site .mb-page, .mb-prj .mb-page { min-height: 54px; }
-  .lad { padding: 5px; gap: 1px; }
-  .lad-r { padding-block: 1px; font-size: 10.5px; }
-  .lad-h { display: none; }
-  .s5 .mb-page { min-height: 48px; }
-  .lvl-b { min-height: 36px; font-size: 13px; }
-  .pg-wait { min-height: 36px; font-size: 26px; }
-  .guess-row .guess-b { min-height: 40px; padding: 4px 8px; font-size: 13px; }
-  .guess-row .key-go { min-height: 40px; }
-  .work-s10 .mb-doc { font-size: 12.5px; }
-  .src-sand .tk-input { padding-block: 1px; }
-  .add-b { min-height: 34px; }
-  .lesson-root .sand-tools .seg2-b { min-height: 34px; }
-  .mark-b, .quiz-b { min-height: 38px; }
-  .tr-r { padding-block: 3px; }
+.lad { padding: 12px; gap: 5px; }
+.lad-h { font-size: 12.5px; }
+.lad-r { font-size: 15px; padding-block: 6px; padding-left: calc(8px + var(--n) * 12px); }
+.lad-tag { font-size: 13px; }
+.st-r { min-height: 46px; }
+.st-t { font-size: 17px; }
+.st-tag { font-size: 15px; }
+.arch-t { font-size: 17px; }
+.tr-t { font-size: 17px; }
+.lvl-b { min-height: 50px; font-size: 17px; }
+.mark-b, .quiz-b, .guess-b { font-size: 16.5px; }
+.cmp-card, .cmp-chip { font-size: 15px; }
+.wl-w, .wl-sp { font-size: 1.08em; }
 }
 @media (max-height: 600px) {
-  .lesson-root { --cv-fs: 10.5px; }
-  .lesson-root .mb-top { height: 24px; }
-  .s5-grid { gap: 5px; }
-  .s5 .src-one { padding: 4px 8px; }
-  .s5 .pg-p { margin: .2em 0; }
-  .lesson-root .bigbtn { min-height: 46px; padding-top: 6px; padding-bottom: 6px; }
-  .mb-site .mb-page { min-height: 40px; }
-  .lesson-root .key-b { min-height: 36px; }
-  .work-s10 .mb-page { padding-block: 3px; }
-  .lesson-root .sand-tools { flex-wrap: nowrap; gap: 4px; }
-  .lesson-root .sand-tools .add-b { padding: 0 7px; }
-  .lesson-root .sand-tools .seg2-b { padding: 0 8px; font-size: 13px; }
-  .lesson-root .sand-tools .btn-soft { padding: 0 8px; }
-  .src-sand .src-line { padding-top: 0; padding-bottom: 0; }
+.recap-ol { display: none; }
+.mb-site .mb-page, .mb-prj .mb-page { min-height: 54px; }
+.lad { padding: 5px; gap: 1px; }
+.lad-r { padding-block: 1px; font-size: 10.5px; }
+.lad-h { display: none; }
+.s5 .mb-page { min-height: 48px; }
+.lvl-b { min-height: 36px; font-size: 13px; }
+.pg-wait { min-height: 36px; font-size: 26px; }
+.guess-row .guess-b { min-height: 40px; padding: 4px 8px; font-size: 13px; }
+.guess-row .key-go { min-height: 40px; }
+.work-s10 .mb-doc { font-size: 12.5px; }
+.src-sand .tk-input { padding-block: 1px; }
+.add-b { min-height: 34px; }
+.lesson-root .sand-tools .seg2-b { min-height: 34px; }
+.mark-b, .quiz-b { min-height: 38px; }
+.tr-r { padding-block: 3px; }
+}
+@media (max-height: 600px) {
+.lesson-root { --cv-fs: 10.5px; }
+.lesson-root .mb-top { height: 24px; }
+.s5-grid { gap: 5px; }
+.s5 .src-one { padding: 4px 8px; }
+.s5 .pg-p { margin: .2em 0; }
+.lesson-root .bigbtn { min-height: 46px; padding-top: 6px; padding-bottom: 6px; }
+.mb-site .mb-page { min-height: 40px; }
+.lesson-root .key-b { min-height: 36px; }
+.work-s10 .mb-page { padding-block: 3px; }
+.lesson-root .sand-tools { flex-wrap: nowrap; gap: 4px; }
+.lesson-root .sand-tools .add-b { padding: 0 7px; }
+.lesson-root .sand-tools .seg2-b { padding: 0 8px; font-size: 13px; }
+.lesson-root .sand-tools .btn-soft { padding: 0 8px; }
+.src-sand .src-line { padding-top: 0; padding-bottom: 0; }
 }
 @media (max-height: 600px) and (max-width: 380px) { .site-author { display: none; } }
-/* Страница ученика бывает любой длины: как в настоящем браузере, длинная
-   страница прокручивается внутри окна, а не раздвигает экран урока. */
 .mb-site .mb-page, .mb-prj .mb-page { max-height: 44dvh; overflow-y: auto; overscroll-behavior: contain; }
 @media (max-width: 719px) { .mb-site .mb-page, .mb-prj .mb-page { max-height: 34dvh; } }
 .src-site { max-height: 34dvh; overflow-y: auto; overscroll-behavior: contain; }
 @media (max-width: 719px) { .src-site { max-height: 40dvh; } }
-/* Проект: режим выделения — закрывающий тег после слов, кнопки в один ряд. */
 .prj-r.is-marking .prj-close { order: 3; }
 .prj-tools .mark-row.is-compact { flex-wrap: nowrap; gap: 6px; }
 .mark-row.is-compact .mark-b { padding: 0 12px; min-height: 42px; }
 .prj-tools:has(.mark-row) { flex-wrap: nowrap; }
-/* ── БУМАЖНЫЙ КОЛЛАЖ (урок 1 курса HTML — эталон, по ролику html.mp4) ─────────────────
-   Стол — фон курса (как в остальных уроках, заказчик 20.10.2026; раньше был
-   крафт #D8C4A1), лист — кремовая бумага с рваным краем, вырезки — цветная
-   бумага с фактурой и мягкой тенью на нижний слой. Движение ступенчатое,
-   как stop-motion: keyframes по кадрам и linear. Префикс kz-. */
-/* Цвет бумажек: теги, строки кода, карточки, страница в браузере, вырезки в лотке
-   (заказчик, 20.10.2026: пробуем горчицу; было #FBF6EA). Меняется здесь одним числом. */
 :root { --kz-piece: #F0B13F; }
 .stage .stage-header, .stage .stage-nav { background: transparent; }
 .stage .stage-content { overflow: visible; }
 .stage-content::before, .stage-content::after { display: none; }
 .stage-content > .limit { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 .stage-content > .limit > .kz-sheet { flex: 1 1 auto; }
-
-/* Фактура бумаги: мелкое зерно + мягкие пятна (одна картинка на всё). */
 .kz-cut-in::after, .kz-sheet-in::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .55;
-  background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .16  0 0 0 .28 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 .18  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");
+content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .55;
+background-image:
+url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .16  0 0 0 .28 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 .18  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");
 }
-
-/* Вырезка: внешний слой — движение (transform) и тень, внутренний — бумага
-   с рваным краем (clip-path) и лёгкая «дрожь» stop-motion (translate). */
 .kz-cut { position: absolute; display: block; rotate: var(--r, 0deg);
-  filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .32)) drop-shadow(0 5px 7px rgba(74, 48, 18, .14)); }
+filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .32)) drop-shadow(0 5px 7px rgba(74, 48, 18, .14)); }
 .kz-cut.kz-flow { position: relative; }
 .kz-cut-in { position: absolute; inset: 0; display: block; overflow: hidden; }
 .kz-cut.is-hl { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--hl, #E0643F)) drop-shadow(0 4px 6px rgba(74, 48, 18, .2)); }
 .kz-cut.is-tap { cursor: pointer; }
 .kz-boil > .kz-cut-in { animation: kzBoil 1.26s linear infinite; animation-delay: var(--bd, 0s); }
-
-/* Лист и стол */
 .kz-sheet { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; display: flex; }
-.kz-sheet-in { position: absolute; inset: 0; background: #FBF6EA; }   /* лист (заказчик, 20.10.2026; было #EFE7D6) */
+.kz-sheet-in { position: absolute; inset: 0; background: #FBF6EA; }   
 .kz-sheet-wrap { position: absolute; inset: 0; filter: drop-shadow(0 2px 2px rgba(74, 48, 18, .28)) drop-shadow(0 10px 14px rgba(74, 48, 18, .16)); }
 .kz-sheet-body { position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: clamp(8px, 1.6dvh, 14px);
-  padding: clamp(12px, 2.4dvh, 22px) clamp(12px, 2.4vw, 26px); }
+padding: clamp(12px, 2.4dvh, 22px) clamp(12px, 2.4vw, 26px); }
 .kz-deco { position: absolute; z-index: 2; pointer-events: none;
-  translate: calc(var(--kzx, 0) * var(--dp, 6) * 1px) calc(var(--kzy, 0) * var(--dp, 6) * 1px); }
+translate: calc(var(--kzx, 0) * var(--dp, 6) * 1px) calc(var(--kzy, 0) * var(--dp, 6) * 1px); }
 .kz-deco-tape { left: -14px; top: 4px; width: clamp(54px, 9vw, 110px); height: clamp(14px, 2.2vw, 22px); }
 .kz-deco-scrap { right: -12px; top: 8px; width: clamp(28px, 4.2vw, 50px); height: clamp(26px, 3.9vw, 46px); }
 .kz-deco-dot { left: -16px; bottom: 10px; width: clamp(30px, 4.6vw, 56px); height: clamp(30px, 4.6vw, 56px); }
 .kz-par { translate: calc(var(--kzx, 0) * var(--dp, 3) * 1px) calc(var(--kzy, 0) * var(--dp, 3) * 1px); }
-
-/* Ступенчатые движения (≈12 кадров в секунду). */
 .kz-a-drop { animation: kzDrop .66s linear both; animation-delay: var(--dl, 0s); }
 .kz-a-rise { animation: kzRise .66s linear both; animation-delay: var(--dl, 0s); }
 .kz-a-left { animation: kzLeft .66s linear both; animation-delay: var(--dl, 0s); }
@@ -15742,67 +15558,61 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-a-out { animation: kzOut .58s linear both; animation-delay: var(--dl, 0s); pointer-events: none; }
 .kz-a-shake { animation: kzShake .5s linear both; }
 @keyframes kzDrop {
-  0% { transform: translate(0, -160%) rotate(-16deg); } 13% { transform: translate(0, -112%) rotate(-11deg); }
-  26% { transform: translate(0, -66%) rotate(-7deg); } 39% { transform: translate(0, -28%) rotate(-3deg); }
-  52% { transform: translate(0, 5%) rotate(2deg); } 65% { transform: translate(0, -4%) rotate(-1.2deg); }
-  78% { transform: translate(0, 1.5%) rotate(.6deg); } 100% { transform: none; } }
+0% { transform: translate(0, -160%) rotate(-16deg); } 13% { transform: translate(0, -112%) rotate(-11deg); }
+26% { transform: translate(0, -66%) rotate(-7deg); } 39% { transform: translate(0, -28%) rotate(-3deg); }
+52% { transform: translate(0, 5%) rotate(2deg); } 65% { transform: translate(0, -4%) rotate(-1.2deg); }
+78% { transform: translate(0, 1.5%) rotate(.6deg); } 100% { transform: none; } }
 @keyframes kzRise {
-  0% { transform: translate(0, 170%) rotate(10deg); } 15% { transform: translate(0, 110%) rotate(7deg); }
-  30% { transform: translate(0, 58%) rotate(4deg); } 45% { transform: translate(0, 18%) rotate(1deg); }
-  60% { transform: translate(0, -6%) rotate(-1.5deg); } 75% { transform: translate(0, 2%) rotate(.5deg); } 100% { transform: none; } }
+0% { transform: translate(0, 170%) rotate(10deg); } 15% { transform: translate(0, 110%) rotate(7deg); }
+30% { transform: translate(0, 58%) rotate(4deg); } 45% { transform: translate(0, 18%) rotate(1deg); }
+60% { transform: translate(0, -6%) rotate(-1.5deg); } 75% { transform: translate(0, 2%) rotate(.5deg); } 100% { transform: none; } }
 @keyframes kzLeft {
-  0% { transform: translate(-260%, -10%) rotate(-24deg); } 15% { transform: translate(-170%, -6%) rotate(-16deg); }
-  30% { transform: translate(-90%, -3%) rotate(-9deg); } 45% { transform: translate(-30%, 0) rotate(-3deg); }
-  60% { transform: translate(6%, 0) rotate(2deg); } 75% { transform: translate(-2%, 0) rotate(-.5deg); } 100% { transform: none; } }
+0% { transform: translate(-260%, -10%) rotate(-24deg); } 15% { transform: translate(-170%, -6%) rotate(-16deg); }
+30% { transform: translate(-90%, -3%) rotate(-9deg); } 45% { transform: translate(-30%, 0) rotate(-3deg); }
+60% { transform: translate(6%, 0) rotate(2deg); } 75% { transform: translate(-2%, 0) rotate(-.5deg); } 100% { transform: none; } }
 @keyframes kzRight {
-  0% { transform: translate(260%, -10%) rotate(24deg); } 15% { transform: translate(170%, -6%) rotate(16deg); }
-  30% { transform: translate(90%, -3%) rotate(9deg); } 45% { transform: translate(30%, 0) rotate(3deg); }
-  60% { transform: translate(-6%, 0) rotate(-2deg); } 75% { transform: translate(2%, 0) rotate(.5deg); } 100% { transform: none; } }
+0% { transform: translate(260%, -10%) rotate(24deg); } 15% { transform: translate(170%, -6%) rotate(16deg); }
+30% { transform: translate(90%, -3%) rotate(9deg); } 45% { transform: translate(30%, 0) rotate(3deg); }
+60% { transform: translate(-6%, 0) rotate(-2deg); } 75% { transform: translate(2%, 0) rotate(.5deg); } 100% { transform: none; } }
 @keyframes kzPop {
-  0% { transform: scale(0) rotate(-20deg); } 20% { transform: scale(.55) rotate(-9deg); } 40% { transform: scale(1.14) rotate(4deg); }
-  60% { transform: scale(.95) rotate(-2deg); } 80% { transform: scale(1.03) rotate(.5deg); } 100% { transform: none; } }
+0% { transform: scale(0) rotate(-20deg); } 20% { transform: scale(.55) rotate(-9deg); } 40% { transform: scale(1.14) rotate(4deg); }
+60% { transform: scale(.95) rotate(-2deg); } 80% { transform: scale(1.03) rotate(.5deg); } 100% { transform: none; } }
 @keyframes kzStamp {
-  0% { transform: scale(1.5) rotate(-8deg); opacity: .2; } 25% { transform: scale(1.18) rotate(-4deg); opacity: 1; }
-  50% { transform: scale(.94) rotate(2deg); } 75% { transform: scale(1.02) rotate(-.5deg); } 100% { transform: none; } }
+0% { transform: scale(1.5) rotate(-8deg); opacity: .2; } 25% { transform: scale(1.18) rotate(-4deg); opacity: 1; }
+50% { transform: scale(.94) rotate(2deg); } 75% { transform: scale(1.02) rotate(-.5deg); } 100% { transform: none; } }
 @keyframes kzOut {
-  0% { transform: none; } 20% { transform: translate(4%, -16%) rotate(6deg); } 40% { transform: translate(14%, -60%) rotate(14deg); }
-  60% { transform: translate(26%, -120%) rotate(24deg); } 80% { transform: translate(38%, -190%) rotate(34deg); opacity: .6; }
-  100% { transform: translate(50%, -260%) rotate(44deg); opacity: 0; } }
+0% { transform: none; } 20% { transform: translate(4%, -16%) rotate(6deg); } 40% { transform: translate(14%, -60%) rotate(14deg); }
+60% { transform: translate(26%, -120%) rotate(24deg); } 80% { transform: translate(38%, -190%) rotate(34deg); opacity: .6; }
+100% { transform: translate(50%, -260%) rotate(44deg); opacity: 0; } }
 @keyframes kzShake { 0% { transform: none; } 20% { transform: translateX(-6px) rotate(-2deg); } 40% { transform: translateX(5px) rotate(2deg); }
-  60% { transform: translateX(-3px) rotate(-1deg); } 80% { transform: translateX(2px); } 100% { transform: none; } }
+60% { transform: translateX(-3px) rotate(-1deg); } 80% { transform: translateX(2px); } 100% { transform: none; } }
 @keyframes kzBoil { 0% { translate: 0 0; } 33% { translate: .6px -.5px; } 66% { translate: -.5px .4px; } 100% { translate: 0 0; } }
 @keyframes kzLed { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 79, 40, 0)); } 50% { filter: drop-shadow(0 0 7px rgba(255, 79, 40, .95)); } }
-
-/* Строка задания — бумажная полоска. */
 .kz-ask { position: relative; align-self: center; max-width: 100%; margin: 0; padding: 7px 16px 8px; background: #FBF6EA; color: #1F2A44;
-  font: 700 clamp(15px, 2.1dvh, 18px)/1.3 'Manrope', sans-serif; text-align: center; rotate: -.6deg;
-  clip-path: polygon(0 6%, 4% 0, 30% 5%, 61% 0, 96% 4%, 100% 0, 99% 52%, 100% 100%, 70% 95%, 38% 100%, 3% 96%, 0 100%, 1% 48%);
-  filter: drop-shadow(0 2px 2px rgba(74, 48, 18, .22)); }
+font: 700 clamp(15px, 2.1dvh, 18px)/1.3 'Manrope', sans-serif; text-align: center; rotate: -.6deg;
+clip-path: polygon(0 6%, 4% 0, 30% 5%, 61% 0, 96% 4%, 100% 0, 99% 52%, 100% 100%, 70% 95%, 38% 100%, 3% 96%, 0 100%, 1% 48%);
+filter: drop-shadow(0 2px 2px rgba(74, 48, 18, .22)); }
 .kz-ask-n { display: inline-block; margin-right: 8px; padding: 0 7px; border-radius: 6px; background: #1F2A44; color: #FBF6EA; font: 700 12px/20px 'JetBrains Mono', monospace; vertical-align: 2px; }
 .kz-ask.is-hint { background: #FFF1C9; color: #5B4300; }
 .kz-ask-wrap { display: flex; justify-content: center; filter: drop-shadow(0 2px 2px rgba(74, 48, 18, .2)); }
-
-/* Бирка-тег на скотче */
 .kz-label { position: absolute; display: inline-flex; z-index: 4; }
 .kz-label.kz-flow { position: relative; }
 .kz-label-paper { position: relative; display: inline-block; padding: 4px 12px 5px; background: var(--kz-piece); color: #1F2A44;
-  font: 700 clamp(16px, 2.9dvh, 24px)/1.2 'JetBrains Mono', ui-monospace, monospace; white-space: nowrap;
-  clip-path: polygon(0 8%, 12% 0, 40% 6%, 70% 0, 100% 7%, 97% 50%, 100% 94%, 64% 100%, 30% 93%, 0 100%, 3% 46%);
-  filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .3)); }
+font: 700 clamp(16px, 2.9dvh, 24px)/1.2 'JetBrains Mono', ui-monospace, monospace; white-space: nowrap;
+clip-path: polygon(0 8%, 12% 0, 40% 6%, 70% 0, 100% 7%, 97% 50%, 100% 94%, 64% 100%, 30% 93%, 0 100%, 3% 46%);
+filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .3)); }
 .kz-label-tape { position: absolute; left: -9px; top: -8px; width: 32px; height: 14px; background: rgba(238, 222, 176, .78); rotate: -28deg; z-index: 1;
-  clip-path: polygon(0 10%, 8% 0, 16% 12%, 92% 0, 100% 20%, 93% 50%, 100% 85%, 90% 100%, 10% 90%, 0 100%, 6% 55%); }
+clip-path: polygon(0 10%, 8% 0, 16% 12%, 92% 0, 100% 20%, 93% 50%, 100% 85%, 90% 100%, 10% 90%, 0 100%, 6% 55%); }
 .kz-label.is-tap { cursor: pointer; }
 .kz-label.is-on .kz-label-paper { background: #FFF1C9; }
 .kz-label.is-led .kz-label-paper { animation: kzLed 1.2s ease-in-out infinite; }
 .kz-tk-b { color: #E0643F; }
 .kz-tk-n { color: #1F2A44; }
-
-/* Код — бумажные полоски */
 .kz-code { position: relative; display: flex; flex-direction: column; gap: 5px; min-width: 0; font: 600 clamp(14px, 1.9dvh, 17px)/1.35 'JetBrains Mono', ui-monospace, monospace; }
 .kz-line { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 2px; min-height: 30px; padding: 4px 12px 4px calc(12px + var(--d, 0) * 1.4em);
-  background: var(--kz-piece); color: #1F2A44; rotate: var(--r, 0deg);
-  clip-path: polygon(0 10%, 2% 0, 35% 6%, 68% 0, 99% 8%, 100% 45%, 99% 100%, 66% 94%, 33% 100%, 1% 93%, 0 55%);
-  filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .26)); }
+background: var(--kz-piece); color: #1F2A44; rotate: var(--r, 0deg);
+clip-path: polygon(0 10%, 2% 0, 35% 6%, 68% 0, 99% 8%, 100% 45%, 99% 100%, 66% 94%, 33% 100%, 1% 93%, 0 55%);
+filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .26)); }
 .kz-line.is-read { background: #FFE4D8; }
 .kz-line.is-hl { background: #FFF1C9; }
 .kz-line.is-new { animation: kzDrop .6s linear both; }
@@ -15815,47 +15625,37 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-line.is-cur { background: #FFF6DE; }
 .kz-line .led { position: absolute; }
 .kz-dash { flex: 1 1 auto; height: 14px; border: 1.5px dashed rgba(31, 42, 68, .25); border-radius: 4px; }
-
-/* Поле ввода внутри полоски */
 .kz-line .tk-input { min-width: 4em; padding: 1px 6px; border: none; border-bottom: 2px dashed #E0643F; background: #fff8ec; border-radius: 4px; color: #1F2A44;
-  font: 700 16px 'Manrope', sans-serif; outline: none; resize: none; line-height: 1.3; }
+font: 700 16px 'Manrope', sans-serif; outline: none; resize: none; line-height: 1.3; }
 .kz-line .tk-input.kz-tag-in { font-family: 'JetBrains Mono', monospace; }
 .kz-line .tk-input:focus { background: #fff; border-bottom-color: #1F2A44; }
 .kz-gap-led .tk-input { animation: kzLed 1.2s ease-in-out infinite; }
-/* S4: пустая строка — явное поле для письма: подпись «Пиши здесь» и мигающий
-   текстовый курсор, пока поле пустое и не в фокусе (заказчик, 28.10.2026). */
 .kz-write { position: relative; display: inline-flex; cursor: text; }
 .kz-line .kz-write .tk-input { min-width: 9em; padding: 3px 8px; border: 2px dashed #E0643F; border-radius: 6px; background: #fff; }
 .kz-line .kz-write .tk-input:placeholder-shown { padding-left: 14px; }
 .kz-line .kz-write .tk-input:focus { border-style: solid; border-color: #1F2A44; }
 .kz-line .kz-write .tk-input::placeholder { color: #9A8F7C; font: italic 600 15px 'Manrope', sans-serif; }
 .kz-caret { position: absolute; left: 8px; top: 50%; translate: 0 -50%; width: 2px; height: 1.15em; background: #1F2A44; border-radius: 1px;
-  pointer-events: none; animation: kzCaret 1s steps(1, end) infinite; }
+pointer-events: none; animation: kzCaret 1s steps(1, end) infinite; }
 .kz-write .tk-input:focus ~ .kz-caret { display: none; }
 @keyframes kzCaret { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
-/* Бумажный браузер — Chrome в Windows из бумаги */
 .kz-br { position: relative; width: 100%; aspect-ratio: 16 / 10.5; min-height: 0; flex: none; align-self: center;
-  max-width: min(100%, calc(var(--brh, 34dvh) * 1.52)); display: flex; flex-direction: column; padding: 0 2.2% 2.4%; }
+max-width: min(100%, calc(var(--brh, 34dvh) * 1.52)); display: flex; flex-direction: column; padding: 0 2.2% 2.4%; }
 .kz-br.is-short { aspect-ratio: 16 / 7.4; max-width: min(100%, calc(var(--brh, 24dvh) * 2.16)); }
 .kz-cut.kz-br-frame { inset: 0; }
 .kz-br-bar { position: relative; z-index: 2; flex: 0 0 auto; height: clamp(26px, 4dvh, 36px); display: flex; align-items: flex-end; gap: 6px; padding-left: 2%; }
 .kz-br-tab { position: relative; display: flex; align-items: center; gap: 7px; max-width: 62%; height: 80%; padding: 0 12px 0 10px; background: #E6DCC6;
-  font: 700 clamp(11.5px, 1.7dvh, 14px)/1 'Manrope', sans-serif; color: #1F2A44;
-  clip-path: polygon(0 100%, 3% 30%, 7% 6%, 13% 0, 87% 0, 93% 6%, 97% 30%, 100% 100%); }
+font: 700 clamp(11.5px, 1.7dvh, 14px)/1 'Manrope', sans-serif; color: #1F2A44;
+clip-path: polygon(0 100%, 3% 30%, 7% 6%, 13% 0, 87% 0, 93% 6%, 97% 30%, 100% 100%); }
 .kz-br-tab.is-hl { background: #F0B13F; box-shadow: 0 0 0 2px #FBF6EA, 0 0 10px 2px rgba(240, 177, 63, .9); }
-/* «Прожектор» (заказчик, 26.10.2026: подсветку вкладки и тела было плохо видно): пока Коди
-   говорит о вкладке или окне, вещь растёт, вокруг — круг «от руки», остальное притухает. */
 .kz-br-tool, .kz-br-page, .kz-br-win, .kz-br-plus, .kz-br-bar { transition: opacity .3s cubic-bezier(.34, 1.4, .64, 1), filter .3s cubic-bezier(.34, 1.4, .64, 1); }
 .kz-br-tab { transform-origin: 0 100%; transition: scale .3s cubic-bezier(.34, 1.4, .64, 1); }
 .kz-br.is-spot-tab .kz-br-bar { overflow: visible; z-index: 4; }
 .kz-br.is-spot-tab .kz-br-tab { z-index: 3; scale: 1.3; background: #F0B13F; animation: kzSpotTab .5s cubic-bezier(.34, 1.4, .64, 1) both; }
-/* Притухает содержимое, а не бумага: лист окна остаётся светлым, иначе сквозь него темнеет рамка браузера. */
 .kz-br.is-spot-tab .kz-br-page, .kz-br.is-spot-tab .kz-br-win, .kz-br.is-spot-tab .kz-br-plus { opacity: .25; }
 .kz-br.is-spot-tab .kz-br-tool { filter: saturate(.2) opacity(.45); }
 .kz-br.is-spot-page .kz-br-tab, .kz-br.is-spot-page .kz-br-win, .kz-br.is-spot-page .kz-br-plus { opacity: .3; }
 .kz-br.is-spot-page .kz-br-tool { filter: saturate(.2) opacity(.45); }
-/* Окно в прожекторе: лист приподнимается (крупнее, длинная тень) и светится бирюзой; прямой рамки нет. */
 .kz-br.is-spot-page .kz-br-body { z-index: 3; scale: 1.07; animation: kzSpotPage .5s cubic-bezier(.34, 1.4, .64, 1) both; }
 .kz-br.is-spot-page .kz-cut.kz-br-paper { filter: drop-shadow(0 0 0 #2A8C7E) drop-shadow(0 0 3px #2A8C7E) drop-shadow(0 0 3px #2A8C7E) drop-shadow(0 12px 14px rgba(74, 48, 18, .35)); }
 .kz-br.is-spot-page .kz-cut.kz-br-paper > .kz-cut-in { background: #DDF1EC !important; transition: background .3s cubic-bezier(.34, 1.4, .64, 1); }
@@ -15864,18 +15664,15 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 @keyframes kzSpotPage { 0% { scale: 1; } 60% { scale: 1.11; } 100% { scale: 1.07; } }
 .kz-ring { position: absolute; z-index: 6; overflow: visible; pointer-events: none; }
 .kz-ring path { fill: none; stroke: var(--rc, #E0643F); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke;
-  stroke-dasharray: 100; stroke-dashoffset: 100; animation: kzRingDraw .55s cubic-bezier(.34, 1.4, .64, 1) .1s forwards;
-  filter: drop-shadow(0 1px 0 rgba(74, 48, 18, .25)); }
+stroke-dasharray: 100; stroke-dashoffset: 100; animation: kzRingDraw .55s cubic-bezier(.34, 1.4, .64, 1) .1s forwards;
+filter: drop-shadow(0 1px 0 rgba(74, 48, 18, .25)); }
 @keyframes kzRingDraw { to { stroke-dashoffset: 0; } }
-/* Человечек: часть, о которой речь, крупнее и ярче, остальные притухают. */
 .kz-man > .kz-cut { transition: opacity .3s cubic-bezier(.34, 1.4, .64, 1), scale .3s cubic-bezier(.34, 1.4, .64, 1); }
 .kz-man.is-spot > .kz-cut:not(.is-hl):not(.kz-man-title) { opacity: .3; }
-/* Голова в хуке: внутри видна бумажка с названием страницы. */
 .kz-man-name { position: absolute; left: 5%; right: 5%; top: 12%; height: 24%; filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .4)); }
 .kz-man-name span { position: absolute; inset: 0; display: grid; place-items: center; background: #FBF6EA; rotate: -3deg;
-  font: 800 clamp(8px, 1.35dvh, 14px)/1 'Manrope', sans-serif; color: #1F2A44; white-space: nowrap;
-  clip-path: polygon(0 12%, 6% 0, 50% 8%, 94% 0, 100% 14%, 97% 52%, 100% 88%, 92% 100%, 50% 92%, 6% 100%, 0 86%, 3% 50%); }
-/* Тело в хуке: кусочки страницы, из которых оно собрано (строки, картинка, кнопка). */
+font: 800 clamp(8px, 1.35dvh, 14px)/1 'Manrope', sans-serif; color: #1F2A44; white-space: nowrap;
+clip-path: polygon(0 12%, 6% 0, 50% 8%, 94% 0, 100% 14%, 97% 52%, 100% 88%, 92% 100%, 50% 92%, 6% 100%, 0 86%, 3% 50%); }
 .kz-man-bits { position: absolute; inset: 16% 12% 14%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 10%; row-gap: 7%; }
 .kz-man-bits i { grid-column: 1; height: 7%; min-height: 3px; background: #FBF6EA; border-radius: 1px; opacity: .92; }
 .kz-man-bits i:nth-child(1) { width: 100%; height: 10%; min-height: 5px; } .kz-man-bits i:nth-child(2) { width: 84%; } .kz-man-bits i:nth-child(3) { width: 66%; }
@@ -15883,11 +15680,11 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-man-bits b s { position: absolute; left: 12%; right: 12%; bottom: 14%; height: 45%; background: #1F2A44; clip-path: polygon(0 100%, 35% 20%, 55% 60%, 75% 35%, 100% 100%); }
 .kz-man-bits em { grid-column: 2; grid-row: 4; align-self: end; height: 32%; min-height: 8px; background: #E0643F; border-radius: 2px; }
 .kz-man.is-spot > .kz-cut.is-hl { z-index: 2; scale: 1.12; animation: kzSpotMan .5s cubic-bezier(.34, 1.4, .64, 1) both;
-  filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px var(--hl, #E0643F)) drop-shadow(0 6px 8px rgba(74, 48, 18, .25)); }
+filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px var(--hl, #E0643F)) drop-shadow(0 6px 8px rgba(74, 48, 18, .25)); }
 @keyframes kzSpotMan { 0% { scale: 1; } 60% { scale: 1.2; } 100% { scale: 1.12; } }
 @media (prefers-reduced-motion: reduce) {
-  .kz-br.is-spot-tab .kz-br-tab, .kz-br.is-spot-page .kz-br-body, .kz-man.is-spot > .kz-cut.is-hl { animation: none; }
-  .kz-ring path { animation: none; stroke-dashoffset: 0; }
+.kz-br.is-spot-tab .kz-br-tab, .kz-br.is-spot-page .kz-br-body, .kz-man.is-spot > .kz-cut.is-hl { animation: none; }
+.kz-ring path { animation: none; stroke-dashoffset: 0; }
 }
 .kz-br-fav { flex: none; width: 11px; height: 11px; border-radius: 3px; background: #E0643F; rotate: -6deg; }
 .kz-br-tab-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -15911,31 +15708,28 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-ar-l { rotate: 45deg; }
 .kz-ar-r { rotate: -135deg; opacity: .3 !important; }
 .kz-br-url { position: relative; flex: 1 1 auto; min-width: 0; height: 70%; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: #FBF6EA; border-radius: 999px;
-  font: 600 clamp(10px, 1.45dvh, 12.5px)/1 'Manrope', sans-serif; color: #5F584B; overflow: hidden; white-space: nowrap; }
+font: 600 clamp(10px, 1.45dvh, 12.5px)/1 'Manrope', sans-serif; color: #5F584B; overflow: hidden; white-space: nowrap; }
 .kz-br-lock { flex: none; width: 8px; height: 8px; border-radius: 2px; background: #2A8C7E; }
 .kz-br-body { position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; }
 .kz-cut.kz-br-paper { inset: 0; }
 .kz-br-page { position: absolute; inset: 9% 5% 8% 5%; z-index: 2; overflow: hidden;
-  font: 600 clamp(13px, 2dvh, 18px)/1.35 'Times New Roman', Times, serif; color: #1F2A44; }
+font: 600 clamp(13px, 2dvh, 18px)/1.35 'Times New Roman', Times, serif; color: #1F2A44; }
 .kz-br.is-hl-page .kz-cut.kz-br-paper { filter: drop-shadow(0 0 4px #2A8C7E) drop-shadow(0 4px 6px rgba(74, 48, 18, .2)); }
 .kz-br.is-hl-page .kz-br-page { outline: 3px solid #2A8C7E; outline-offset: 4px; border-radius: 4px; }
 .kz-br-text { position: relative; overflow-wrap: anywhere; }
-/* Адрес страницы (урок 4: ссылка открывает другой файл) и нажимаемая стрелка «назад». */
 .kz-br-url-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kz-br-url.is-hl { background: #FFE9A8; box-shadow: 0 0 0 2px #F0B13F, 0 0 10px 2px rgba(240, 177, 63, .8); }
 .kz-ar-btn { position: relative; width: 10px; height: 10px; padding: 0; background: none; border: none; border-left: 2.6px solid #E0643F; border-bottom: 2.6px solid #E0643F; cursor: pointer; }
 .kz-ar-btn::before { content: ''; position: absolute; inset: -9px; }
 @media (max-width: 759px) {
-  .kz-br-win { gap: 9px; }
-  .kz-br-win i { width: 9px; height: 9px; }
-  .kz-br-arrows { display: none; }
+.kz-br-win { gap: 9px; }
+.kz-br-win i { width: 9px; height: 9px; }
+.kz-br-arrows { display: none; }
 }
-
-/* Кнопки на бумаге */
 .kz-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 20px; border: none; cursor: pointer;
-  background: #1F2A44; color: #FBF6EA; font: 800 16px 'Manrope', sans-serif; rotate: -.8deg;
-  clip-path: polygon(0 8%, 6% 0, 50% 5%, 95% 0, 100% 10%, 98% 55%, 100% 92%, 94% 100%, 48% 95%, 5% 100%, 0 90%, 2% 45%);
-  filter: drop-shadow(0 2px 2px rgba(74, 48, 18, .3)); }
+background: #1F2A44; color: #FBF6EA; font: 800 16px 'Manrope', sans-serif; rotate: -.8deg;
+clip-path: polygon(0 8%, 6% 0, 50% 5%, 95% 0, 100% 10%, 98% 55%, 100% 92%, 94% 100%, 48% 95%, 5% 100%, 0 90%, 2% 45%);
+filter: drop-shadow(0 2px 2px rgba(74, 48, 18, .3)); }
 .kz-btn:disabled { opacity: .45; cursor: default; }
 .kz-btn.is-coral { background: #E0643F; }
 .kz-btn.is-teal { background: #2A8C7E; }
@@ -15946,46 +15740,36 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-btn.is-led { animation: kzLed 1.2s ease-in-out infinite; }
 .kz-btn .led { top: 2px; right: 2px; }
 .kz-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
-
-/* Сцена: место для человечка, рамки и браузера */
 .kz-scene { position: relative; flex: 1 1 auto; min-height: 0; display: flex; gap: clamp(10px, 2vw, 26px); align-items: center; justify-content: center; }
 .kz-stagebox { position: relative; height: 100%; max-height: 100%; min-height: 0; aspect-ratio: 1 / 1.08; }
 .kz-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; flex: 1 1 0; max-width: 560px; }
 @media (max-width: 759px) {
-  .kz-scene { flex-direction: column; align-items: stretch; gap: 8px; }
-  .kz-scene > .kz-stagebox { align-self: center; height: auto; width: min(62vw, 30dvh); }
-  .kz-scene.is-tight > .kz-stagebox { width: min(46vw, 22dvh); }
-  .kz-col { max-width: none; flex: 0 0 auto; }
+.kz-scene { flex-direction: column; align-items: stretch; gap: 8px; }
+.kz-scene > .kz-stagebox { align-self: center; height: auto; width: min(62vw, 30dvh); }
+.kz-scene.is-tight > .kz-stagebox { width: min(46vw, 22dvh); }
+.kz-col { max-width: none; flex: 0 0 auto; }
 }
-
-/* Человечек */
 .kz-man { position: absolute; inset: 0; }
 .kz-man .kz-cut.kz-face-dot { border-radius: 50%; }
 .kz-man-title { z-index: 1; }
-/* Браузер в рамке html (экраны 3–5): сцена шире, браузер — внутри рамки. */
 .kz-stagebox.is-br { aspect-ratio: 16 / 12; }
 .kz-brbox { position: absolute; inset: 9% 6.5% 9% 6.5%; display: flex; align-items: center; justify-content: center; }
 .kz-brbox > .kz-br { width: 100%; max-width: 100%; }
 @media (max-width: 759px) {
-  .kz-scene > .kz-stagebox.is-br { width: min(92%, 40dvh * 1.33); }
-  .kz-scene.is-tight > .kz-stagebox.is-br { width: min(86%, 30dvh * 1.33); }
+.kz-scene > .kz-stagebox.is-br { width: min(92%, 40dvh * 1.33); }
+.kz-scene.is-tight > .kz-stagebox.is-br { width: min(86%, 30dvh * 1.33); }
 }
 .kz-frame-lbl-top { left: -2%; top: -4%; }
 .kz-frame-lbl-bot { right: -2%; bottom: -5%; }
-/* s3 «Что такое тег»: «прожектор» на бирке, о которой говорит Коди, — крупнее, вокруг круг
-   «от руки», браузер притухает; на «закрывающем» косая черта крупно (заказчик, 26.10.2026). */
 .kz-stagebox .kz-brbox { transition: opacity .3s cubic-bezier(.34, 1.4, .64, 1); }
 .kz-stagebox.is-spot .kz-brbox { opacity: .35; }
 .kz-label.is-spot { z-index: 7; scale: 1.18; animation: kzSpotLbl .5s cubic-bezier(.34, 1.4, .64, 1) both; }
 .kz-label.is-spot::after { content: ''; position: absolute; inset: -7px -11px; border: 3px solid #E0643F; border-radius: 50%; rotate: -4deg;
-  pointer-events: none; animation: kzRingIn .45s cubic-bezier(.34, 1.4, .64, 1) .1s both; }
-/* «/ сразу после <»: на закрывающем светятся первая скобка и косая черта вместе. */
+pointer-events: none; animation: kzRingIn .45s cubic-bezier(.34, 1.4, .64, 1) .1s both; }
 .kz-label.is-slash .kz-tag .kz-tk-b:nth-child(-n+2) { display: inline-block; padding: 0 2px; background: #1F2A44; color: #FFB199; border-radius: 3px; scale: 1.3; }
-/* s3: «эти знаки — угловые скобки» — светятся < и >; «между ними html — название тега» — светится имя. */
 .kz-label.hl-br .kz-tag .kz-tk-b, .kz-label.hl-nm .kz-tag .kz-tk-n { display: inline-block; padding: 0 3px; background: #1F2A44; color: #FFD166; border-radius: 3px;
-  scale: 1.3; animation: kzPartOn .45s cubic-bezier(.34, 1.4, .64, 1) both; }
+scale: 1.3; animation: kzPartOn .45s cubic-bezier(.34, 1.4, .64, 1) both; }
 @keyframes kzPartOn { 0% { scale: 1; } 60% { scale: 1.45; } 100% { scale: 1.3; } }
-/* s4: знаки не в том порядке — кнопки набора загораются по порядку < / html >. */
 .kz-keys-wrap { display: contents; }
 .kz-order-hint .key-b:nth-child(-n+4) { animation: kzLed 1.6s ease-in-out infinite; }
 .kz-order-hint .key-b:nth-child(2) { animation-delay: .4s; }
@@ -15995,24 +15779,19 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 @keyframes kzSpotLbl { 0% { scale: 1; } 60% { scale: 1.28; } 100% { scale: 1.18; } }
 @keyframes kzRingIn { 0% { opacity: 0; scale: .7; } 100% { opacity: 1; scale: 1; } }
 @media (prefers-reduced-motion: reduce) { .kz-label.is-spot, .kz-label.is-spot::after { animation: none; } }
-/* План — бумажные карточки */
 .kz-plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2dvh, 18px); width: min(100%, 640px); align-self: center; margin: auto 0; }
 .kz-card { position: relative; min-height: clamp(84px, 15dvh, 140px); border: none; background: none; padding: 0; cursor: pointer; }
 .kz-card-face { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px 12px; text-align: center;
-  font: 800 clamp(14px, 2dvh, 17px)/1.25 'Manrope', sans-serif; color: #1F2A44; }
+font: 800 clamp(14px, 2dvh, 17px)/1.25 'Manrope', sans-serif; color: #1F2A44; }
 .kz-card-face .kz-card-n { font: 800 clamp(24px, 4dvh, 36px)/1 'Unbounded', 'Manrope', sans-serif; color: rgba(31, 42, 68, .75); }
 .kz-card.is-open .kz-card-face { color: #1F2A44; }
-
-/* Прогноз: две карточки выбора */
 .kz-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: min(100%, 520px); align-self: center; }
 .kz-pick .kz-btn { width: 100%; min-height: 54px; }
-
-/* Сортировка вырезок */
 .kz-tray { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .kz-scrap { position: relative; border: none; padding: 7px 14px; background: var(--kz-piece); color: #1F2A44; cursor: grab; touch-action: none;
-  font: 800 15px 'Manrope', sans-serif; rotate: var(--r, 0deg);
-  clip-path: polygon(0 10%, 8% 0, 50% 6%, 92% 0, 100% 12%, 97% 52%, 100% 90%, 90% 100%, 50% 94%, 8% 100%, 0 88%, 3% 50%);
-  filter: drop-shadow(0 2px 2px rgba(74, 48, 18, .3)); }
+font: 800 15px 'Manrope', sans-serif; rotate: var(--r, 0deg);
+clip-path: polygon(0 10%, 8% 0, 50% 6%, 92% 0, 100% 12%, 97% 52%, 100% 90%, 90% 100%, 50% 94%, 8% 100%, 0 88%, 3% 50%);
+filter: drop-shadow(0 2px 2px rgba(74, 48, 18, .3)); }
 .kz-scrap.is-sel { background: #FFE4D8; translate: 0 -3px; }
 .kz-scrap.is-used { opacity: .25; cursor: default; }
 .kz-scrap.is-led { animation: kzLed 1.2s ease-in-out infinite; }
@@ -16022,85 +15801,65 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-zone-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: 8px; }
 .kz-zone.is-hover .kz-cut, .kz-zone.is-led .kz-cut { filter: drop-shadow(0 0 6px rgba(255, 79, 40, .9)); }
 .kz-zone-items { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
-
-/* Сборка каркаса */
 .kz-build { display: flex; gap: 14px; align-items: flex-start; width: 100%; min-height: 0; }
 .kz-build > .kz-code { flex: 1 1 58%; }
 .kz-build-side { flex: 1 1 42%; display: flex; flex-direction: column; gap: 10px; align-items: center; }
 .kz-pool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .kz-pool .kz-scrap { font-family: 'JetBrains Mono', monospace; font-size: 14px; }
 @media (max-width: 759px) {
-  .kz-build { flex-direction: column-reverse; gap: 8px; }
-  .kz-build > .kz-code, .kz-build-side { flex: 0 0 auto; width: 100%; }
-  .kz-line { min-height: 26px; padding-top: 2px; padding-bottom: 2px; }
-  .kz-code { gap: 3px; font-size: 13.5px; }
+.kz-build { flex-direction: column-reverse; gap: 8px; }
+.kz-build > .kz-code, .kz-build-side { flex: 0 0 auto; width: 100%; }
+.kz-line { min-height: 26px; padding-top: 2px; padding-bottom: 2px; }
+.kz-code { gap: 3px; font-size: 13.5px; }
 }
-/* Копия вырезки за пальцем: приподнята над столом (тень длиннее и мягче),
-   чуть крупнее и наклоняется по ходу движения. На телефоне — выше пальца. */
 .kz-ghost { position: fixed; z-index: 200; pointer-events: none; transform: translate(-50%, -85%) rotate(var(--gr, 0deg)) scale(1.1);
-  filter: drop-shadow(0 3px 2px rgba(74, 48, 18, .25)) drop-shadow(0 16px 14px rgba(74, 48, 18, .3)); transition: transform .12s cubic-bezier(.34, 1.4, .64, 1); }
+filter: drop-shadow(0 3px 2px rgba(74, 48, 18, .25)) drop-shadow(0 16px 14px rgba(74, 48, 18, .3)); transition: transform .12s cubic-bezier(.34, 1.4, .64, 1); }
 .kz-ghost.is-touch { transform: translate(-50%, -150%) rotate(var(--gr, 0deg)) scale(1.1); }
 .kz-ghost-in { display: block; padding: 7px 16px; background: var(--kz-piece); color: #1F2A44; white-space: nowrap;
-  font: 800 clamp(15px, 2.4dvh, 19px)/1.2 'JetBrains Mono', ui-monospace, monospace;
-  clip-path: polygon(0 10%, 8% 0, 50% 6%, 92% 0, 100% 12%, 97% 52%, 100% 90%, 90% 100%, 50% 94%, 8% 100%, 0 88%, 3% 50%); }
-/* Не туда — копия ступенчато возвращается на стол. */
+font: 800 clamp(15px, 2.4dvh, 19px)/1.2 'JetBrains Mono', ui-monospace, monospace;
+clip-path: polygon(0 10%, 8% 0, 50% 6%, 92% 0, 100% 12%, 97% 52%, 100% 90%, 90% 100%, 50% 94%, 8% 100%, 0 88%, 3% 50%); }
 .kz-ghost.is-back { transform: translate(-50%, -50%) rotate(0deg) scale(1); filter: drop-shadow(0 2px 2px rgba(74, 48, 18, .3));
-  transition: left .28s cubic-bezier(.34, 1.4, .64, 1), top .28s cubic-bezier(.34, 1.4, .64, 1), transform .28s cubic-bezier(.34, 1.4, .64, 1), filter .28s cubic-bezier(.34, 1.4, .64, 1); }
-/* Взятая вырезка — пунктирный след на столе. */
+transition: left .28s cubic-bezier(.34, 1.4, .64, 1), top .28s cubic-bezier(.34, 1.4, .64, 1), transform .28s cubic-bezier(.34, 1.4, .64, 1), filter .28s cubic-bezier(.34, 1.4, .64, 1); }
 .kz-scrap.is-lifted { background: transparent; color: transparent; filter: none; outline: 2px dashed rgba(31, 42, 68, .35); outline-offset: -3px; }
 .kz-scrap.is-lifted .led { display: none; }
-/* Пока тег в руке — свободные места на рамке зовут. */
 .kz-scene.is-dragging .kz-slot:not(.is-full) .kz-slot-dash { border-color: #E0643F; animation: kzSlotCall 1s linear infinite; }
 .kz-slot.is-hover .kz-slot-dash { scale: 1.12; border-style: solid; }
 @keyframes kzSlotCall { 0%, 100% { background: rgba(251, 246, 234, .7); } 50% { background: #FFE4D8; } }
-
-/* Рука-показ (бумажная), движется ступеньками, как вырезка. */
 .kz-hand { position: absolute; left: 0; top: 0; z-index: 40; margin: -4px 0 0 -16px; pointer-events: none;
-  transition: transform 1s cubic-bezier(.34, 1.4, .64, 1); filter: drop-shadow(0 2px 1px rgba(74, 48, 18, .3)) drop-shadow(0 8px 8px rgba(74, 48, 18, .22)); }
+transition: transform 1s cubic-bezier(.34, 1.4, .64, 1); filter: drop-shadow(0 2px 1px rgba(74, 48, 18, .3)) drop-shadow(0 8px 8px rgba(74, 48, 18, .22)); }
 .kz-hand svg { position: relative; display: block; rotate: -8deg; transition: transform .18s cubic-bezier(.34, 1.4, .64, 1); transform-origin: 40% 10%; }
 .kz-hand.is-tap svg { transform: scale(.86) translateY(3px); }
 .kz-hand-ring { position: absolute; left: 16px; top: 4px; }
 .kz-hand.is-tap .kz-hand-ring::after { content: ''; position: absolute; left: -18px; top: -18px; width: 36px; height: 36px;
-  border-radius: 50%; border: 3px solid #E0643F; animation: kzRing .5s cubic-bezier(.34, 1.4, .64, 1) both; }
+border-radius: 50%; border: 3px solid #E0643F; animation: kzRing .5s cubic-bezier(.34, 1.4, .64, 1) both; }
 @keyframes kzRing { from { transform: scale(.3); } to { transform: scale(1.3); border-color: rgba(224, 100, 63, 0); } }
-/* Копия тега — прямо под пальцем: палец лежит на ней, как когда несёшь вырезку. */
 .kz-hand-ghost { position: absolute; left: 16px; top: 4px; translate: -50% -55%; padding: 5px 13px; background: var(--kz-piece); color: #1F2A44; white-space: nowrap;
-  font: 800 clamp(16px, 2.8dvh, 22px)/1.2 'JetBrains Mono', ui-monospace, monospace; rotate: -4deg;
-  clip-path: polygon(0 10%, 8% 0, 50% 6%, 92% 0, 100% 12%, 97% 52%, 100% 90%, 90% 100%, 50% 94%, 8% 100%, 0 88%, 3% 50%); }
-
-/* S4: на месте нижнего края — пунктирный след и «?»; мигает вместе с пустой строкой кода. */
+font: 800 clamp(16px, 2.8dvh, 22px)/1.2 'JetBrains Mono', ui-monospace, monospace; rotate: -4deg;
+clip-path: polygon(0 10%, 8% 0, 50% 6%, 92% 0, 100% 12%, 97% 52%, 100% 90%, 90% 100%, 50% 94%, 8% 100%, 0 88%, 3% 50%); }
 .kz-frame-miss { position: absolute; left: 0; right: 0; bottom: 0; height: 4.2%; min-height: 9px; z-index: 3;
-  border: 2.5px dashed #E0643F; border-radius: 2px; background: repeating-linear-gradient(-45deg, rgba(224, 100, 63, .2) 0 6px, transparent 6px 12px); }
+border: 2.5px dashed #E0643F; border-radius: 2px; background: repeating-linear-gradient(-45deg, rgba(224, 100, 63, .2) 0 6px, transparent 6px 12px); }
 .kz-frame-miss-q { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 1px 10px 2px; background: #E0643F; color: #FBF6EA;
-  font: 800 clamp(14px, 2.4dvh, 20px)/1.2 'Manrope', sans-serif;
-  clip-path: polygon(0 10%, 10% 0, 50% 8%, 90% 0, 100% 14%, 96% 52%, 100% 88%, 88% 100%, 50% 92%, 10% 100%, 0 86%, 4% 50%); }
-/* «?» — спокойная пометка, а не кнопка: не мигает, без заливки (заказчик, 28.10.2026). */
+font: 800 clamp(14px, 2.4dvh, 20px)/1.2 'Manrope', sans-serif;
+clip-path: polygon(0 10%, 10% 0, 50% 8%, 90% 0, 100% 14%, 96% 52%, 100% 88%, 88% 100%, 50% 92%, 10% 100%, 0 86%, 4% 50%); }
 .kz-frame-miss { cursor: text; }
 .kz-frame-miss .kz-frame-miss-q { background: #FBF6EA; color: #E0643F; padding: 0 8px; }
 .kz-s6-box { z-index: 2; }
 .kz-scene.is-flying .kz-s6-box { z-index: 30; }
-
-/* Итог: роли */
 .kz-roles { display: grid; gap: 7px; }
 .kz-role { display: flex; align-items: center; gap: 10px; padding: 7px 12px; background: #FBF6EA; font: 700 14.5px 'Manrope', sans-serif; color: #1F2A44;
-  clip-path: polygon(0 8%, 5% 0, 60% 6%, 98% 0, 100% 50%, 98% 100%, 40% 94%, 2% 100%, 0 50%); transition: background .2s; }
+clip-path: polygon(0 8%, 5% 0, 60% 6%, 98% 0, 100% 50%, 98% 100%, 40% 94%, 2% 100%, 0 50%); transition: background .2s; }
 .kz-role i { flex: none; width: 14px; height: 14px; border-radius: 3px; background: var(--c); }
 .kz-role.is-on { background: #FFF1C9; }
 .kz-next { display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: #1F2A44; color: #FBF6EA; font: 700 14px 'Manrope', sans-serif;
-  clip-path: polygon(0 6%, 4% 0, 96% 5%, 100% 0, 99% 50%, 100% 100%, 50% 95%, 0 100%, 1% 50%); }
+clip-path: polygon(0 6%, 4% 0, 96% 5%, 100% 0, 99% 50%, 100% 100%, 50% 95%, 0 100%, 1% 50%); }
 .kz-next b { color: #F0B13F; }
 .kz-msg { margin: 0; text-align: center; font: 700 14px 'Manrope', sans-serif; color: #5B4300; }
-
-/* Облако Коди — бумажная полоска */
 .speaker-bot .speaker-bubble { background: #FBF6EA; }
-
 @media (prefers-reduced-motion: reduce) {
-  .kz-cut, .kz-cut-in, .kz-line, .kz-label-paper, .kz-btn, .kz-scrap, .kz-a-drop, .kz-a-rise, .kz-a-left, .kz-a-right, .kz-a-pop, .kz-a-stamp, .kz-a-shake { animation: none !important; }
-  .kz-a-out { animation: none !important; opacity: 0; }
-  .kz-deco, .kz-par { translate: none !important; }
+.kz-cut, .kz-cut-in, .kz-line, .kz-label-paper, .kz-btn, .kz-scrap, .kz-a-drop, .kz-a-rise, .kz-a-left, .kz-a-right, .kz-a-pop, .kz-a-stamp, .kz-a-shake { animation: none !important; }
+.kz-a-out { animation: none !important; opacity: 0; }
+.kz-deco, .kz-par { translate: none !important; }
 }
-
-/* ── Части набора ─────────────────────────────────────────────────────────── */
 .kz-tag { white-space: nowrap; }
 .kz-manbox { position: absolute; inset: 9% 15% 7% 15%; }
 .kz-manbox-free { inset: 0; }
@@ -16109,14 +15868,12 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-face { position: absolute; inset: 0; display: block; }
 .kz-eye { position: absolute; top: 40%; width: 9%; height: 10%; border-radius: 50%; background: #1F2A44; display: block; }
 .kz-smile { position: absolute; left: 41%; top: 60%; width: 20%; height: 9%; background: #E0643F; display: block;
-  clip-path: polygon(0 0, 100% 0, 88% 60%, 50% 100%, 12% 60%); }
+clip-path: polygon(0 0, 100% 0, 88% 60%, 50% 100%, 12% 60%); }
 .kz-man-title-t { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 800 clamp(11px, 1.8dvh, 15px) 'Manrope', sans-serif; color: #1F2A44; white-space: nowrap; }
 .kz-wave-l { animation: kzWaveL 1.6s linear infinite; transform-origin: 100% 50%; }
 .kz-wave-r { animation: kzWaveR 1.6s linear infinite; transform-origin: 0% 50%; }
 @keyframes kzWaveR { 0%, 100% { transform: none; } 25% { transform: rotate(-22deg); } 50% { transform: rotate(-8deg); } 75% { transform: rotate(-26deg); } }
 @keyframes kzWaveL { 0%, 100% { transform: none; } 50% { transform: rotate(6deg); } }
-
-/* Рамка вокруг человечка и места для бирок (s5) */
 .kz-slot { position: absolute; z-index: 5; display: grid; place-items: center; min-width: 128px; min-height: 42px; padding: 0; border: none; background: none; cursor: pointer; }
 .kz-slot-top { left: -2%; top: -5%; }
 .kz-slot-bot { right: -2%; bottom: -6%; }
@@ -16124,8 +15881,6 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-slot.is-hover .kz-slot-dash { border-color: #E0643F; background: #FFE4D8; }
 .kz-slot.is-full { cursor: default; }
 .kz-slot .led { top: -2px; right: -2px; }
-
-/* Браузер: содержимое */
 .kz-bits { display: flex; flex-direction: column; gap: 8px; height: 100%; }
 .kz-bits-row { display: flex; gap: 8px; align-items: flex-start; flex: 1 1 auto; min-height: 0; }
 .kz-bit-lines { flex: 1 1 auto; display: flex; flex-direction: column; gap: 7px; padding-top: 4px; }
@@ -16136,9 +15891,7 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-cut.kz-bit-btn { position: relative; align-self: flex-end; width: 26%; aspect-ratio: 3 / 1; }
 .kz-bit-btn span { position: absolute; inset: 0; display: grid; place-items: center; font: 800 clamp(10px, 1.6dvh, 13px) 'Manrope', sans-serif; color: #fff; }
 .kz-mini-pic { display: inline-block; width: 20px; height: 15px; background: #2A8C7E; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); position: relative;
-  background-image: linear-gradient(135deg, transparent 55%, #1F2A44 55%); }
-
-/* Мини-страница в разрезе */
+background-image: linear-gradient(135deg, transparent 55%, #1F2A44 55%); }
 .kz-collage { position: relative; width: 100%; aspect-ratio: 1.25 / 1; max-height: 100%; }
 .kz-col-doc { left: 0; top: 0; }
 .kz-cut.kz-col-html { left: 2%; right: 2%; top: 16%; bottom: 0; }
@@ -16146,25 +15899,19 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-cut.kz-col-head { position: relative; flex: 0 0 26%; }
 .kz-cut.kz-col-body { position: relative; flex: 1 1 auto; }
 .kz-col-title { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 2px; padding: 0 6px;
-  font: 700 clamp(11px, 1.7dvh, 14px) 'JetBrains Mono', monospace; color: #1F2A44; }
+font: 700 clamp(11px, 1.7dvh, 14px) 'JetBrains Mono', monospace; color: #1F2A44; }
 .kz-col-title .kz-tag { background: rgba(251, 246, 234, .7); padding: 1px 3px; }
 .kz-col-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px 12px; text-align: center;
-  font: 800 clamp(13px, 2.1dvh, 19px)/1.25 'Manrope', sans-serif; color: #FBF6EA; overflow-wrap: anywhere; }
+font: 800 clamp(13px, 2.1dvh, 19px)/1.25 'Manrope', sans-serif; color: #FBF6EA; overflow-wrap: anywhere; }
 .kz-col-lbl { z-index: 6; }
 .kz-col-lbl-html { right: 4%; top: 16%; translate: 0 -50%; }
 .kz-col-lbl-head { left: 7%; top: 23.6%; translate: 0 -50%; }
 .kz-col-lbl-body { left: 7%; top: 46.1%; translate: 0 -50%; }
-
-/* План: карточка — вырезка во всю кнопку */
 .kz-cut.kz-card-cut { inset: 0; }
 .kz-card-face { position: absolute; inset: 0; }
 .kz-card .led { top: 4px; right: 4px; }
-
-/* Зоны сортировки */
 .kz-cut.kz-zone-cut { inset: 0; }
 .kz-zone .kz-label { z-index: 2; }
-
-/* Сборка */
 .kz-code-host { flex: 1 1 58%; min-width: 0; }
 .kz-code-sm { font-size: clamp(13px, 1.75dvh, 15.5px); }
 .kz-code-sm .kz-line { min-height: 27px; }
@@ -16176,66 +15923,55 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-s12 .kz-col-code { flex: 0 1 44%; }
 .kz-s15-side { gap: 12px; }
 .kz-s15-man { position: relative; width: clamp(90px, 18dvh, 160px); aspect-ratio: 1 / 1.08; align-self: center; }
-
 @media (max-width: 759px) {
-  .kz-s12 .kz-col-code { flex: 0 0 auto; }
-  .kz-s12 .kz-collage { width: min(100%, 300px); align-self: center; }
-  .kz-s15 .kz-collage { width: min(100%, 300px); align-self: center; }
-
-  .kz-zones { gap: 8px; }
-  .kz-slot { min-width: 100px; }
-  .kz-slot-dash { width: 98px; height: 32px; }
+.kz-s12 .kz-col-code { flex: 0 0 auto; }
+.kz-s12 .kz-collage { width: min(100%, 300px); align-self: center; }
+.kz-s15 .kz-collage { width: min(100%, 300px); align-self: center; }
+.kz-zones { gap: 8px; }
+.kz-slot { min-width: 100px; }
+.kz-slot-dash { width: 98px; height: 32px; }
 }
 .kz-scene-col > .kz-col { width: min(100%, 600px); flex: 0 1 auto; }
 .kz-s15-left { position: relative; }
 .kz-s15-man { position: absolute; right: -1%; bottom: -3%; width: 21%; aspect-ratio: 1 / 1.08; z-index: 7; }
 @media (max-width: 759px) {
-  .kz-br { max-width: min(100%, calc(var(--brh, 24dvh) * 1.52)); }
-  .kz-br.is-short { max-width: min(100%, calc(var(--brh, 19dvh) * 2.16)); }
-  .kz-s15-man { display: block; width: 23%; }
-  .kz-zone { min-height: clamp(96px, 18dvh, 160px); }
+.kz-br { max-width: min(100%, calc(var(--brh, 24dvh) * 1.52)); }
+.kz-br.is-short { max-width: min(100%, calc(var(--brh, 19dvh) * 2.16)); }
+.kz-s15-man { display: block; width: 23%; }
+.kz-zone { min-height: clamp(96px, 18dvh, 160px); }
 }
-/* Браузер над кодом — ниже, чтобы код помещался */
 .kz-col > .kz-br:not(.is-short) { --brh: 28dvh; }
 .kz-scene-col { justify-content: flex-start; }
 .kz-s9 .kz-br, .kz-s6-col .kz-br { --brh: 26dvh; }
 @media (max-width: 759px) {
-  .kz-col > .kz-br:not(.is-short) { --brh: 20dvh; }
+.kz-col > .kz-br:not(.is-short) { --brh: 20dvh; }
 }
 .kz-build > .kz-code-host { flex: 1 1 58%; }
 @media (max-width: 759px) {
-  .kz-build > .kz-code-host { flex: 0 0 auto; width: 100%; }
-  .kz-s12 { gap: 6px; }
-  .kz-s12 .kz-code { gap: 2px; font-size: 12.5px; }
-  .kz-s12 .kz-line { min-height: 21px; padding-top: 1px; padding-bottom: 1px; }
-  .kz-s12 .kz-collage { width: min(100%, 230px); }
+.kz-build > .kz-code-host { flex: 0 0 auto; width: 100%; }
+.kz-s12 { gap: 6px; }
+.kz-s12 .kz-code { gap: 2px; font-size: 12.5px; }
+.kz-s12 .kz-line { min-height: 21px; padding-top: 1px; padding-bottom: 1px; }
+.kz-s12 .kz-collage { width: min(100%, 230px); }
 }
-/* Длинное имя на вкладке не распирает браузер и лист: вкладка сжимается, текст — с многоточием. */
 .kz-br, .kz-br-bar, .kz-br-tab, .kz-br-tab-t, .kz-br-tool, .kz-br-url, .kz-scene, .kz-sheet-body { min-width: 0; }
 .kz-br-bar { overflow: hidden; }
 .kz-br-tab { flex: 0 1 auto; }
-/* Крючок и итог: браузер крупно */
 .kz-s1-page .kz-br { --brh: 50dvh; }
 @media (max-width: 759px) { .kz-s1-page .kz-br { --brh: 34dvh; } }
 .kz-col.kz-s1-page > .kz-br:not(.is-short) { --brh: 50dvh; }
 @media (max-width: 759px) { .kz-col.kz-s1-page > .kz-br:not(.is-short) { --brh: 34dvh; } }
-/* Хук: человечек поверх места, где садится браузер; голова и тело летят к
-   вкладке и окну, руки и ноги разлетаются. */
 .kz-s1 { position: relative; }
 .kz-s1 .kz-s1-man { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 6; height: min(100%, 62dvh); }
-/* Крючок (23.10.2026): браузер распадается на бумажные куски, из них собирается человечек.
-   Человечек стоит невидимым — по нему меряются места; куски летят слоем поверх сцены. */
 .kz-s1-rev .kz-s1-man.is-ghost { visibility: hidden; }
 .kz-s1-rev .kz-s1-page.is-gone { visibility: hidden; }
 .kz-morph { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
 .kz-morph-p { position: absolute; display: block; overflow: hidden; transform-origin: 50% 50%;
-  filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .32)) drop-shadow(0 5px 7px rgba(74, 48, 18, .14)); }
+filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .32)) drop-shadow(0 5px 7px rgba(74, 48, 18, .14)); }
 .kz-morph-p.is-fly { filter: drop-shadow(0 3px 2px rgba(74, 48, 18, .3)) drop-shadow(0 12px 14px rgba(74, 48, 18, .2)); }
-/* Название на вкладке тает, пока вкладка становится головой; строки страницы — пока окно становится телом. */
 .kz-morph-t { position: absolute; inset: 0; display: flex; align-items: center; padding-left: 28px; font: 600 clamp(12px, 1.8dvh, 15px) 'Manrope', sans-serif;
-  color: #1F2A44; white-space: nowrap; transition: opacity .35s cubic-bezier(.34, 1.4, .64, 1) .25s; }
+color: #1F2A44; white-space: nowrap; transition: opacity .35s cubic-bezier(.34, 1.4, .64, 1) .25s; }
 .kz-morph-p.is-fly .kz-morph-t { opacity: 0; }
-/* Вкладка с названием влетает в голову и видна до конца полёта (хук урока 1). */
 .kz-morph-p.is-name.is-fly .kz-morph-t { opacity: 1; padding: 0 4px; justify-content: center; font-size: clamp(9px, 1.4dvh, 12px); }
 .kz-morph-lines { position: absolute; inset: 22% 14% 18%; display: flex; flex-direction: column; gap: 9%; transition: opacity .45s cubic-bezier(.34, 1.4, .64, 1) .15s; }
 .kz-morph-lines i { display: block; height: 7%; background: #1F2A44; border-radius: 1px; }
@@ -16245,70 +15981,48 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-scatter .kz-s1-man .kz-cut:not([aria-label]) { animation: kzOut .58s linear both; animation-delay: .72s; }
 .kz-scatter .kz-s1-man .kz-cut:not([aria-label]):nth-child(2n) { animation-name: kzOutL; }
 @keyframes kzOutL {
-  0% { transform: none; } 20% { transform: translate(-4%, -16%) rotate(-6deg); } 40% { transform: translate(-14%, -60%) rotate(-14deg); }
-  60% { transform: translate(-26%, -120%) rotate(-24deg); } 80% { transform: translate(-38%, -190%) rotate(-34deg); opacity: .6; }
-  100% { transform: translate(-50%, -260%) rotate(-44deg); opacity: 0; } }
+0% { transform: none; } 20% { transform: translate(-4%, -16%) rotate(-6deg); } 40% { transform: translate(-14%, -60%) rotate(-14deg); }
+60% { transform: translate(-26%, -120%) rotate(-24deg); } 80% { transform: translate(-38%, -190%) rotate(-34deg); opacity: .6; }
+100% { transform: translate(-50%, -260%) rotate(-44deg); opacity: 0; } }
 @media (max-width: 759px) { .kz-s1 .kz-s1-man { height: min(100%, 44dvh); } }
-/* План: карточки открываются сами — пока Коди рассказывает, они не нажимаются,
-   но и не бледнеют. */
 .kz-card:disabled, .stage.is-speaking .stage-content .kz-card:disabled { opacity: 1; cursor: default; filter: none; }
 @media (prefers-reduced-motion: reduce) {
-  .kz-hand, .kz-hand svg, .kz-ghost { transition: none; }
-  .kz-caret, .kz-scene.is-dragging .kz-slot .kz-slot-dash { animation: none; }
+.kz-hand, .kz-hand svg, .kz-ghost { transition: none; }
+.kz-caret, .kz-scene.is-dragging .kz-slot .kz-slot-dash { animation: none; }
 }
-/* Теги-вырезки в лотке — того же размера и шрифта, что теги на рамке. */
 .kz-scrap.kz-scrap-tag { padding: 8px 16px; font: 800 clamp(16px, 2.8dvh, 22px)/1.2 'JetBrains Mono', ui-monospace, monospace; }
-/* S5: нижнее место на рамке выступает вниз — лоток чуть отступает от него. */
 @media (max-width: 759px) { .kz-scene.is-tight + .kz-tray { margin-top: 12px; } }
-
-/* s11: имя страницы в теге title на вырезке. */
 .kz-scrap-code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 700; white-space: nowrap; }
 .kz-scrap-code .kz-tag { font-weight: 700; }
-/* s14: пустое место в строке title — сюда кладут тег. */
 .kz-dash.kz-drop { flex: 0 0 auto; width: clamp(78px, 9em, 120px); height: 1.6em; border: 2px dashed rgba(224, 100, 63, .7); border-radius: 4px; background: rgba(251, 246, 234, .6); }
 .kz-dash.kz-drop.is-call { animation: kzSlotCall 1s linear infinite; }
 .kz-dash.kz-drop.is-hover { border-style: solid; background: #FFE4D8; scale: 1.08; }
 @media (prefers-reduced-motion: reduce) { .kz-dash.kz-drop.is-call { animation: none; } }
-
-/* Коллаж страницы (s12, s15): бирки компактные, у каждой своё место —
-   DOCTYPE над рамкой, html — на верхнем крае рамки справа, head и body — на
-   верхнем крае своих блоков (геометрия: рамка с 16 %, голова 23,6–40 %, тело с 46 %). */
 .kz-collage .kz-label-paper { font-size: clamp(11px, 1.8dvh, 15px); padding: 2px 8px 3px; }
 .kz-collage .kz-label-tape { left: -7px; top: -6px; width: 22px; height: 10px; }
-/* s15 на ноутбуке: коллаж крупнее (по высоте листа), подписи ролей читаемее. */
 @media (min-width: 760px) {
-  .kz-s15 .kz-s15-left { flex: 1.35 1 0; max-width: 700px; }
-  .kz-s15 .kz-collage { width: min(100%, calc((100dvh - 290px) * 1.25)); align-self: center; }
-  .kz-s15 .kz-s15-side { max-width: 480px; gap: 14px; }
-  .kz-s15 .kz-role { font-size: clamp(14.5px, 2.2dvh, 18px); padding: 9px 14px; }
-  .kz-s15 .kz-next { font-size: clamp(14px, 2.1dvh, 17px); padding: 11px 16px; }
+.kz-s15 .kz-s15-left { flex: 1.35 1 0; max-width: 700px; }
+.kz-s15 .kz-collage { width: min(100%, calc((100dvh - 290px) * 1.25)); align-self: center; }
+.kz-s15 .kz-s15-side { max-width: 480px; gap: 14px; }
+.kz-s15 .kz-role { font-size: clamp(14.5px, 2.2dvh, 18px); padding: 9px 14px; }
+.kz-s15 .kz-next { font-size: clamp(14px, 2.1dvh, 17px); padding: 11px 16px; }
 }
-/* Ноутбук: код и вырезки крупнее — места на листе много, а 14 px читались мелко. */
 @media (min-width: 760px) {
-  .kz-code { font-size: clamp(15px, 2.3dvh, 20px); }
-  .kz-line { min-height: 34px; }
-  .kz-code-sm { font-size: clamp(14px, 2.05dvh, 18px); }
-  .kz-scrap, .kz-pool .kz-scrap { font-size: clamp(15px, 2.3dvh, 19px); }
+.kz-code { font-size: clamp(15px, 2.3dvh, 20px); }
+.kz-line { min-height: 34px; }
+.kz-code-sm { font-size: clamp(14px, 2.05dvh, 18px); }
+.kz-scrap, .kz-pool .kz-scrap { font-size: clamp(15px, 2.3dvh, 19px); }
 }
 @media (max-width: 759px) {
-  /* s14: пустое место — в той же строке, что «<title>имя», без переноса. */
-  .kz-dash.kz-drop { width: 60px; height: 1.35em; }
-}
-
-/* Ноутбук: рамка с бирками ниже высоты сцены — верхняя бирка не залезает на
-   строку задания, нижняя не свисает за край листа. */
-@media (min-width: 760px) {
-  .kz-scene:not(.kz-s1) > .kz-stagebox { height: calc(100% - 48px); }
+.kz-dash.kz-drop { width: 60px; height: 1.35em; }
 }
 @media (min-width: 760px) {
-  /* s4–s5: снизу рамки ещё и место для тега — чуть больше воздуха. */
-  .kz-scene.is-tight > .kz-stagebox { height: calc(100% - 64px); }
+.kz-scene:not(.kz-s1) > .kz-stagebox { height: calc(100% - 48px); }
 }
-
-/* Слой руки: кисть может свисать за край листа, но не раздувает экран
-   (overflow: clip не добавляет прокрутку; запас видимости — clip-margin). */
+@media (min-width: 760px) {
+.kz-scene.is-tight > .kz-stagebox { height: calc(100% - 64px); }
+}
 .kz-hand-layer { position: absolute; inset: 0; z-index: 40; pointer-events: none; overflow: clip; overflow-clip-margin: 90px; }
-/* Рука показа на объяснениях: подходит к вещи за 1 с ступеньками (как у KzHand). */
 .kz-tg-in .kz-tk-b { display: inline-block; }
 .kz-tg-in .kz-tag > .kz-tk-b:first-child { animation: kzBrL .66s cubic-bezier(.34, 1.4, .64, 1) both; }
 .kz-tg-in .kz-tag > .kz-tk-b:last-child { animation: kzBrR .66s cubic-bezier(.34, 1.4, .64, 1) both; }
@@ -16321,96 +16035,61 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 @keyframes kzTgName { 0% { opacity: 0; scale: .6; } 100% { opacity: 1; scale: 1; } }
 .kz-demo-on { animation: kzDemoOn .9s cubic-bezier(.34, 1.4, .64, 1) both !important; transform-box: fill-box; transform-origin: center; }
 @keyframes kzDemoOn {
-  0% { filter: none; scale: 1; }
-  35% { filter: drop-shadow(0 0 7px rgba(255, 196, 92, .95)) brightness(1.06); scale: 1.06; }
-  70% { filter: drop-shadow(0 0 5px rgba(255, 196, 92, .7)); scale: 1.03; }
-  100% { filter: none; scale: 1; }
+0% { filter: none; scale: 1; }
+35% { filter: drop-shadow(0 0 7px rgba(255, 196, 92, .95)) brightness(1.06); scale: 1.06; }
+70% { filter: drop-shadow(0 0 5px rgba(255, 196, 92, .7)); scale: 1.03; }
+100% { filter: none; scale: 1; }
 }
 @media (min-width: 760px) {
-  /* s11: зоны головы и тела выше — на ноутбуке под ними было пусто. */
-  .kz-zone { min-height: clamp(150px, 36dvh, 340px); }
+.kz-zone { min-height: clamp(150px, 36dvh, 340px); }
 }
-/* Канон поднимает содержимое экрана снизу (fadeUp, 10 px). Лист занимает всю
-   высоту, и в начале подъёма он на миг вылезал за край (переполнение 4 px).
-   Для листа — появление без сдвига: бумага и так влетает своими анимациями. */
 .stagger > .kz-sheet, .stage-content > .limit > .kz-sheet { animation-name: kzSheetIn; }
 @keyframes kzSheetIn { from { opacity: 0; } to { opacity: 1; } }
-/* s11: имя в теге внутри зоны не шире зоны — переносится между тегом и словом. */
 .kz-zone-items .kz-scrap-code { display: inline-flex; flex-wrap: wrap; justify-content: center; white-space: normal; font-size: 12.5px; }
-
-/* Тег на скотче подсвечен — о нём сейчас говорит Коди (s3: определение тега).
-   Тег — кнопка, а пока Коди говорит, канон гасит кнопки (opacity .62); подсвеченный
-   тег не гаснет: о нём и идёт речь. Чуть крупнее, коралловое свечение. */
 .kz-label.is-hl, .stage.is-speaking .stage-content .kz-label.is-hl, .stage .stage-content button.kz-label.is-hl:disabled {
-  opacity: 1; scale: 1.14; z-index: 8;
-  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #E0643F) drop-shadow(0 0 12px rgba(224, 100, 63, .8)); }
+opacity: 1; scale: 1.14; z-index: 8;
+filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #E0643F) drop-shadow(0 0 12px rgba(224, 100, 63, .8)); }
 .kz-label.is-hl .kz-label-paper { background: #FFE4D8; }
-
-/* s12: строки, о которых сейчас говорит Коди, — цветом своей части (html — коралл,
-   head — горчица, body — бирюза) и свечением. */
 .kz-line.is-say { background: var(--sb, #FFE4D8); filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px var(--sc, #E0643F)); z-index: 1; }
 .kz-line.is-say-doc, .kz-line.is-say-html { --sb: #FFE1D6; --sc: #E0643F; }
 .kz-line.is-say-head { --sb: #FCE9B8; --sc: #F0B13F; }
 .kz-line.is-say-body { --sb: #D2EDE7; --sc: #2A8C7E; }
-
-/* ПЕРЕХОД «РАЗБОР И СБОРКА» (kollazh-trans.jsx).
-   Снимок старого листа: свои анимации копии выключены, вырезки ступенчато
-   разлетаются наружу с поворотом и гаснут. */
 .kz-snap { position: fixed; z-index: 60; pointer-events: none; }
 .kz-snap, .kz-snap * { animation: none !important; transition: none !important; }
 .kz-snap .kz-out-go { animation: kzScatter .52s linear var(--od, 0s) both !important; }
 @keyframes kzScatter {
-  0% { transform: none; opacity: 1; }
-  14% { transform: translate(calc(var(--ox) * .03), calc(var(--oy) * .03 - 8px)) rotate(calc(var(--or) * .12)); }
-  28% { transform: translate(calc(var(--ox) * .12), calc(var(--oy) * .12)) rotate(calc(var(--or) * .3)); }
-  42% { transform: translate(calc(var(--ox) * .26), calc(var(--oy) * .26)) rotate(calc(var(--or) * .5)); }
-  57% { transform: translate(calc(var(--ox) * .45), calc(var(--oy) * .45)) rotate(calc(var(--or) * .68)); }
-  71% { transform: translate(calc(var(--ox) * .66), calc(var(--oy) * .66)) rotate(calc(var(--or) * .84)); opacity: .9; }
-  85% { transform: translate(calc(var(--ox) * .86), calc(var(--oy) * .86)) rotate(var(--or)); opacity: .55; }
-  100% { transform: translate(var(--ox), var(--oy)) rotate(var(--or)); opacity: 0; } }
-/* Новый экран ждёт, пока старое разлетается: содержимое листа скрыто, свои влёты на паузе. */
+0% { transform: none; opacity: 1; }
+14% { transform: translate(calc(var(--ox) * .03), calc(var(--oy) * .03 - 8px)) rotate(calc(var(--or) * .12)); }
+28% { transform: translate(calc(var(--ox) * .12), calc(var(--oy) * .12)) rotate(calc(var(--or) * .3)); }
+42% { transform: translate(calc(var(--ox) * .26), calc(var(--oy) * .26)) rotate(calc(var(--or) * .5)); }
+57% { transform: translate(calc(var(--ox) * .45), calc(var(--oy) * .45)) rotate(calc(var(--or) * .68)); }
+71% { transform: translate(calc(var(--ox) * .66), calc(var(--oy) * .66)) rotate(calc(var(--or) * .84)); opacity: .9; }
+85% { transform: translate(calc(var(--ox) * .86), calc(var(--oy) * .86)) rotate(var(--or)); opacity: .55; }
+100% { transform: translate(var(--ox), var(--oy)) rotate(var(--or)); opacity: 0; } }
 .kz-asm-wait > .kz-sheet-body { visibility: hidden; }
 .kz-asm-wait > .kz-sheet-body * { animation-play-state: paused !important; }
-/* Сборка: вырезка слетается сверху сбоку ступеньками, с лёгким перелётом. */
 @keyframes kzAsmIn {
-  0% { transform: translate(var(--ix), var(--iy)) rotate(var(--ir)); opacity: 0; }
-  12% { transform: translate(calc(var(--ix) * .7), calc(var(--iy) * .7)) rotate(calc(var(--ir) * .7)); opacity: 1; }
-  28% { transform: translate(calc(var(--ix) * .4), calc(var(--iy) * .4)) rotate(calc(var(--ir) * .4)); }
-  44% { transform: translate(calc(var(--ix) * .16), calc(var(--iy) * .16)) rotate(calc(var(--ir) * .16)); }
-  60% { transform: translate(calc(var(--ix) * -.03), calc(var(--iy) * -.02 + 4px)) rotate(calc(var(--ir) * -.08)); }
-  78% { transform: translate(calc(var(--ix) * .01), -2px) rotate(calc(var(--ir) * .03)); }
-  100% { transform: none; opacity: 1; } }
+0% { transform: translate(var(--ix), var(--iy)) rotate(var(--ir)); opacity: 0; }
+12% { transform: translate(calc(var(--ix) * .7), calc(var(--iy) * .7)) rotate(calc(var(--ir) * .7)); opacity: 1; }
+28% { transform: translate(calc(var(--ix) * .4), calc(var(--iy) * .4)) rotate(calc(var(--ir) * .4)); }
+44% { transform: translate(calc(var(--ix) * .16), calc(var(--iy) * .16)) rotate(calc(var(--ir) * .16)); }
+60% { transform: translate(calc(var(--ix) * -.03), calc(var(--iy) * -.02 + 4px)) rotate(calc(var(--ir) * -.08)); }
+78% { transform: translate(calc(var(--ix) * .01), -2px) rotate(calc(var(--ir) * .03)); }
+100% { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .kz-snap { display: none; } }
-/* s11: зоны head (горчица) и body (бирюза). Бирки зон и разложенные вырезки —
-   светлые: горчичные сливались с горчичной зоной head. Зоны — большие цветные
-   поля, пока Коди говорит, они не бледнеют (канон гасит кнопки до .62). */
 .kz-zone .kz-label-paper { background: #FBF6EA; }
 .stage.is-speaking .stage-content .kz-zone:disabled, .stage .stage-content .kz-zone:disabled { opacity: 1; filter: none; }
-
-/* s11: вырезка, положенная в зону, — бумажка: рваный край (как в лотке), мягкая
-   тень на зону, свой небольшой наклон. Светлая, чтобы читалась на горчице и бирюзе. */
 .kz-zone-item { display: inline-flex; max-width: 100%; rotate: var(--r, 0deg);
-  filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .35)) drop-shadow(0 4px 5px rgba(74, 48, 18, .18)); }
+filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .35)) drop-shadow(0 4px 5px rgba(74, 48, 18, .18)); }
 .kz-zone-item-in { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 6px 12px 7px; background: #FBF6EA; color: #1F2A44;
-  font: 800 clamp(12.5px, 1.9dvh, 16px)/1.2 'Manrope', sans-serif;
-  clip-path: polygon(0 10%, 8% 0, 50% 6%, 92% 0, 100% 12%, 97% 52%, 100% 90%, 90% 100%, 50% 94%, 8% 100%, 0 88%, 3% 50%); }
+font: 800 clamp(12.5px, 1.9dvh, 16px)/1.2 'Manrope', sans-serif;
+clip-path: polygon(0 10%, 8% 0, 50% 6%, 92% 0, 100% 12%, 97% 52%, 100% 90%, 90% 100%, 50% 94%, 8% 100%, 0 88%, 3% 50%); }
 .kz-zone-item-in .kz-scrap-code { font-size: clamp(11.5px, 1.75dvh, 15px); }
-/* Зона растёт под разложенные вырезки (на телефоне они идут столбиком) —
-   содержимое в потоке, цветная бумага зоны тянется за ним. */
 .kz-zone-in { position: relative; inset: auto; min-height: 100%; }
-
-/* s12: строки кода горчичные, поэтому светлая подсветка делала строку цвета листа —
-   она будто пропадала. Подсвеченная строка (её читает браузер или о ней говорит
-   Коди) — тёмная, со светлым текстом и полосой цвета своей части слева:
-   html — коралл, head — горчица, body — бирюза. */
 .kz-line.is-read, .kz-line.is-say { background: linear-gradient(90deg, var(--sc, #E0643F) 0 14px, #1F2A44 14px); color: #FBF6EA; filter: none; }
 .kz-line.is-read .kz-tk-n, .kz-line.is-say .kz-tk-n, .kz-line.is-read .kz-txt, .kz-line.is-say .kz-txt { color: #FBF6EA; }
 .kz-line.is-read .kz-tk-b, .kz-line.is-say .kz-tk-b { color: #FF8A65; }
-/* Коллаж страницы (s12, s15): бирки светлые — горчичные сливались с горчичной головой. */
 .kz-collage .kz-label-paper { background: #FBF6EA; }
-
-/* s13: бумажные кнопки ▲ ▼ у правого края поставленной полоски (внутри жёлтой
-   полоски — поверх её края; текст строки под них не заезжает). */
 .kz-line-row { position: relative; display: flex; min-width: 0; }
 .kz-line-row > .kz-line { flex: 1 1 auto; min-width: 0; padding-right: 74px; }
 .kz-move { position: absolute; right: 7px; top: 50%; translate: 0 -50%; z-index: 3; display: flex; gap: 4px; }
@@ -16418,11 +16097,10 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-move.is-hl .kz-move-b:not(:disabled) { animation: kzLed 1.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .kz-move.is-hl .kz-move-b:not(:disabled) { animation: none; outline: 2px solid #E0643F; } }
 .kz-move-b { width: 30px; height: 24px; border: none; padding: 0; display: grid; place-items: center; cursor: pointer;
-  background: #FBF6EA; color: #1F2A44;
-  clip-path: polygon(0 10%, 12% 0, 50% 6%, 88% 0, 100% 12%, 96% 52%, 100% 90%, 88% 100%, 50% 94%, 12% 100%, 0 88%, 4% 50%);
-  filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .3)); }
+background: #FBF6EA; color: #1F2A44;
+clip-path: polygon(0 10%, 12% 0, 50% 6%, 88% 0, 100% 12%, 96% 52%, 100% 90%, 88% 100%, 50% 94%, 12% 100%, 0 88%, 4% 50%);
+filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .3)); }
 .kz-move-b.is-down svg { rotate: 180deg; }
-/* S13: все места заняты — «Проверить» зовёт к себе; подпись про стрелки ▲ ▼, после ошибки горит (заказчик, 29.10.2026). */
 .kz-btn.kz-call:not(:disabled) { animation: kzCall 1.2s ease-in-out infinite; }
 @keyframes kzCall { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 79, 40, .55); } 50% { transform: scale(1.07); box-shadow: 0 0 0 9px rgba(255, 79, 40, 0); } }
 .kz-move-tip { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
@@ -16433,35 +16111,29 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-move-b:active:not(:disabled) { translate: 0 1px; background: #FFE4D8; }
 .kz-move-b:disabled { opacity: .3; cursor: default; }
 @media (max-width: 759px) { .kz-move-b { width: 27px; height: 22px; } .kz-line-row > .kz-line { padding-right: 66px; } .kz-move { right: 5px; gap: 3px; } }
-/* Перестановка, как бумажки: полоска приподнята (крупнее, длинная тень, наклон)
-   и ступенчато проезжает над соседней; соседняя уезжает под ней. --dy — откуда. */
 .kz-line.kz-slide-up { position: relative; z-index: 4; animation: kzSlideUp .5s linear both; }
 .kz-line.kz-slide-under { position: relative; z-index: 1; animation: kzSlideUnder .5s linear both; }
 @keyframes kzSlideUp {
-  0% { transform: translateY(var(--dy)); filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .26)); }
-  14% { transform: translateY(calc(var(--dy) - 3px)) scale(1.05) rotate(-1.4deg); filter: drop-shadow(0 8px 8px rgba(74, 48, 18, .35)); }
-  30% { transform: translateY(calc(var(--dy) * .72 - 3px)) scale(1.06) rotate(-1.8deg); filter: drop-shadow(0 10px 10px rgba(74, 48, 18, .35)); }
-  46% { transform: translateY(calc(var(--dy) * .42 - 2px)) scale(1.06) rotate(-1.2deg); filter: drop-shadow(0 10px 10px rgba(74, 48, 18, .35)); }
-  62% { transform: translateY(calc(var(--dy) * .15 - 2px)) scale(1.05) rotate(-.6deg); filter: drop-shadow(0 8px 8px rgba(74, 48, 18, .3)); }
-  80% { transform: translateY(1px) scale(1.01); filter: drop-shadow(0 3px 3px rgba(74, 48, 18, .28)); }
-  100% { transform: none; filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .26)); } }
+0% { transform: translateY(var(--dy)); filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .26)); }
+14% { transform: translateY(calc(var(--dy) - 3px)) scale(1.05) rotate(-1.4deg); filter: drop-shadow(0 8px 8px rgba(74, 48, 18, .35)); }
+30% { transform: translateY(calc(var(--dy) * .72 - 3px)) scale(1.06) rotate(-1.8deg); filter: drop-shadow(0 10px 10px rgba(74, 48, 18, .35)); }
+46% { transform: translateY(calc(var(--dy) * .42 - 2px)) scale(1.06) rotate(-1.2deg); filter: drop-shadow(0 10px 10px rgba(74, 48, 18, .35)); }
+62% { transform: translateY(calc(var(--dy) * .15 - 2px)) scale(1.05) rotate(-.6deg); filter: drop-shadow(0 8px 8px rgba(74, 48, 18, .3)); }
+80% { transform: translateY(1px) scale(1.01); filter: drop-shadow(0 3px 3px rgba(74, 48, 18, .28)); }
+100% { transform: none; filter: drop-shadow(0 1.5px 1px rgba(74, 48, 18, .26)); } }
 @keyframes kzSlideUnder {
-  0% { transform: translateY(var(--dy)); }
-  20% { transform: translateY(calc(var(--dy) * .85)) scale(.98); }
-  40% { transform: translateY(calc(var(--dy) * .55)) scale(.98); }
-  60% { transform: translateY(calc(var(--dy) * .25)) scale(.99); }
-  80% { transform: translateY(calc(var(--dy) * .05)); }
-  100% { transform: none; } }
+0% { transform: translateY(var(--dy)); }
+20% { transform: translateY(calc(var(--dy) * .85)) scale(.98); }
+40% { transform: translateY(calc(var(--dy) * .55)) scale(.98); }
+60% { transform: translateY(calc(var(--dy) * .25)) scale(.99); }
+80% { transform: translateY(calc(var(--dy) * .05)); }
+100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .kz-line.kz-slide-up, .kz-line.kz-slide-under { animation: none; } }
-
-/* ══ «ЧТО ТАКОЕ ТЕГ» (23.10.2026) — экран tg1 ═══════════════════════════════
-   Строка кода — большая горчичная полоска; тег — коралловые скобки и черта,
-   имя чернилами; рядом честный бумажный браузер. */
 .kz-tg { flex-direction: column; justify-content: center; align-items: center; gap: clamp(12px, 2.4dvh, 26px); }
 .kz-tg-strip { position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1.05em .4em; max-width: 100%;
-  padding: .45em .8em 1.15em; background: var(--kz-piece); color: #1F2A44; font: 700 clamp(22px, 4.4dvh, 42px)/1.15 'JetBrains Mono', ui-monospace, monospace;
-  clip-path: polygon(0 8%, 4% 0, 50% 5%, 96% 0, 100% 10%, 98% 55%, 100% 92%, 95% 100%, 50% 95%, 3% 100%, 0 90%, 1.5% 45%);
-  filter: drop-shadow(0 2px 2px rgba(74, 48, 18, .3)); }
+padding: .45em .8em 1.15em; background: var(--kz-piece); color: #1F2A44; font: 700 clamp(22px, 4.4dvh, 42px)/1.15 'JetBrains Mono', ui-monospace, monospace;
+clip-path: polygon(0 8%, 4% 0, 50% 5%, 96% 0, 100% 10%, 98% 55%, 100% 92%, 95% 100%, 50% 95%, 3% 100%, 0 90%, 1.5% 45%);
+filter: drop-shadow(0 2px 2px rgba(74, 48, 18, .3)); }
 .kz-tg-word { padding: 0 .12em; border-radius: 6px; transition: background .2s; }
 .kz-tg-word.is-hl { background: #1F2A44; color: #FBF6EA; }
 .kz-tg-text { font: 800 .6em 'Manrope', sans-serif; }
@@ -16472,21 +16144,18 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-tg-slash { display: inline-block; transition: scale .3s cubic-bezier(.34, 1.4, .64, 1); }
 .kz-tg-slash.is-hl { scale: 1.35; color: #FFB199; }
 .kz-tg-cap { position: absolute; top: 100%; margin-top: 1px; font: 800 clamp(10px, 1.5dvh, 13px) 'Manrope', sans-serif; font-style: normal; color: #5B4300;
-  letter-spacing: .02em; white-space: nowrap; }
+letter-spacing: .02em; white-space: nowrap; }
 .kz-tg-br.kz-br { --brh: 30dvh; }
 .kz-tg-page { font-size: 1.2em; }
 .kz-tg-mark { background: #FFE9A8; box-shadow: 0 0 0 3px #FFE9A8; border-radius: 2px; }
-/* Кнопки-кусочки «< >» и «/» */
 @media (max-width: 759px) {
-  .kz-tg-strip { font-size: clamp(19px, 3.6dvh, 26px); }
+.kz-tg-strip { font-size: clamp(19px, 3.6dvh, 26px); }
 }
 @media (min-width: 760px) {
-  .kz-tg-strip { font-size: clamp(26px, 4.8dvh, 50px); }
-  .kz-tg-br.kz-br { --brh: 32dvh; }
-  .kz-tg { gap: clamp(10px, 2dvh, 22px); }
+.kz-tg-strip { font-size: clamp(26px, 4.8dvh, 50px); }
+.kz-tg-br.kz-br { --brh: 32dvh; }
+.kz-tg { gap: clamp(10px, 2dvh, 22px); }
 }
-
-/* ── Итоговая проверка урока 1 (q1, q2) ──────────────────────────────────── */
 .kz-q1-slot { position: relative; padding: 0; font: inherit; cursor: pointer; vertical-align: middle; }
 .kz-q1-slot:disabled { cursor: default; }
 .kz-q2 .kz-code { align-self: center; }
@@ -16495,11 +16164,9 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-quiz { display: flex; flex-direction: column; gap: 10px; width: min(100%, 520px); align-self: center; margin-top: clamp(10px, 2.2dvh, 22px); }
 .kz-quiz .kz-btn { width: 100%; min-height: 52px; white-space: normal; line-height: 1.25; padding: 10px 18px; text-align: center; justify-content: center; }
 @media (max-width: 759px) { .kz-quiz .kz-btn { min-height: 48px; font-size: 15px; } }
-
-/* ── Экран «Часть body» (s9): куски страницы вылетают из тела в окно ───────── */
 .kz-s9-ghost { visibility: hidden; height: 100%; }
 .kz-s9-p { position: absolute; display: block; overflow: hidden; z-index: 9; transform-origin: 50% 50%;
-  filter: drop-shadow(0 3px 2px rgba(74, 48, 18, .3)) drop-shadow(0 10px 12px rgba(74, 48, 18, .18)); }
+filter: drop-shadow(0 3px 2px rgba(74, 48, 18, .3)) drop-shadow(0 10px 12px rgba(74, 48, 18, .18)); }
 .kz-s9-p.is-text { background: #FBF6EA; border-radius: 3px; }
 .kz-s9-p-t { display: flex; align-items: center; height: 100%; padding: 0 3px; white-space: nowrap; font-weight: 700; color: #1F2A44; }
 .kz-s9-p.is-line { background: #1F2A44; border-radius: 2px; }
@@ -16509,10 +16176,6 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-label.kz-s9-lbl { z-index: 10; pointer-events: none; }
 .kz-label.kz-s9-lbl.is-man { translate: -50% -70%; }
 .kz-label.kz-s9-lbl.is-win { translate: -100% -70%; }
-
-/* ── Открытая клавиатура телефона (is-kbd): экраны со своим текстом урока 1 ──
-   Поле, вкладка и окно видны: браузер ужимается до полосы с вкладкой и строки
-   окна, строки кода и «Готово» ниже, вырезки по углам листа прячутся. */
 .is-kbd .kz-deco { display: none; }
 .is-kbd .kz-typed .kz-sheet-body { padding: 6px 8px; gap: 6px; }
 .is-kbd .kz-typed .kz-ask { font-size: 13.5px; padding: 4px 10px 5px; }
@@ -16526,15 +16189,10 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .is-kbd .kz-typed .kz-line { min-height: 26px; padding-top: 2px; padding-bottom: 2px; }
 .is-kbd .kz-typed .kz-row { margin-top: 2px; }
 .is-kbd .kz-typed .kz-ready { min-height: 38px; padding: 6px 18px; }
-
-/* Экран «Сверху вниз» (s12) после показа: части коллажа нажимаются. */
 .kz-s12.is-explore .kz-collage, .kz-s12.is-explore .kz-collage * { cursor: pointer; }
-
-/* RD «Как читают код?»: маркер бежит по строке слева направо; строки, до которых браузер ещё не
-   дошёл, бледные; бумажные стрелки → и ↓ у кода загораются, пока Коди о них говорит. */
 .kz-line.kz-rd-wait { opacity: .38; }
 .kz-line.kz-sweep::after { content: ''; position: absolute; left: 10px; bottom: 6px; height: 4px; width: 0; border-radius: 2px; background: #FFD166; box-shadow: 0 0 6px rgba(255, 209, 102, .9);
-  animation: kzSweep .55s cubic-bezier(.34, 1.4, .64, 1) forwards; }
+animation: kzSweep .55s cubic-bezier(.34, 1.4, .64, 1) forwards; }
 .kz-line.kz-sweep.is-slow::after { animation-duration: 1.6s; animation-timing-function: cubic-bezier(.34, 1.4, .64, 1); }
 @keyframes kzSweep { to { width: calc(100% - 20px); } }
 .kz-rd-code { position: relative; padding: 18px 0 0 22px; }
@@ -16543,34 +16201,27 @@ button.tp-part:hover:not(:disabled) { background: ${T.uiSoft}; }
 .kz-rd-arr.is-on { opacity: 1; }
 .kz-rd-arr svg { width: 100%; height: 100%; overflow: visible; }
 .kz-rd-arr path { fill: none; stroke: #E0643F; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 1px 0 rgba(74, 48, 18, .3)); }
+filter: drop-shadow(0 1px 0 rgba(74, 48, 18, .3)); }
 .kz-rd-arr.is-right { left: 22px; right: 4px; top: 2px; height: 13px; }
 .kz-rd-arr.is-down { left: 2px; top: 18px; bottom: 4px; width: 13px; }
 .kz-rd-arr.is-on { animation: kzArrPulse .9s cubic-bezier(.34, 1.4, .64, 1) infinite; }
 @keyframes kzArrPulse { 0%, 100% { scale: 1; } 50% { scale: 1.08; } }
 @media (prefers-reduced-motion: reduce) { .kz-line.kz-sweep::after { animation: none; width: calc(100% - 20px); } .kz-rd-arr.is-on { animation: none; } }
 @media (max-width: 759px) { .kz-rd-code { padding: 14px 0 0 17px; } .kz-rd-arr.is-right { left: 17px; height: 10px; } .kz-rd-arr.is-down { top: 14px; width: 10px; } }
-/* ── РАМКА «B · O'YIN» (тестовый урок 16) ─────────────────────────────────────
-   Токены гайда B · O'yin. Шрифт рамки — Inter (запасной шрифт гайда: Aeonik
-   без веб-лицензии не подключаем); лист урока — шрифты урока 1. */
 .b-stage {
-  --b-ink: #1E1B39; --b-ink2: #4F4B6B; --b-ink3: #6F6B8A; --b-line: #E6E3F2; --b-edge: #D5D1E8; --b-track: #ECEAF5;
-  --b-pri: #FA4F28; --b-pri-edge: #C93A18; --b-pri-soft: #FFE8E2; --b-pri-text: #B42A10; --b-pri-ring: #FFD0C4;
-  --b-hint: #FF8B71; --b-hint-edge: #E0664B; --b-hint-soft: #FFF0EC; --b-hint-text: #A8361C;
-  --b-err: #F2555A; --b-err-edge: #C9353B; --b-err-soft: #FFECEC; --b-err-text: #B3232A;
-  --b-tip: #FFC93C; --b-tip-edge: #DDA314; --b-tip-soft: #FFF7DB; --b-tip-text: #875C00;
-  --b-acc: #6C47FF; --b-acc-edge: #5233D6; --b-acc-soft: #F0ECFF; --b-acc-text: #4B2FD0;
-  --b-ok: #2FA84F; --b-ok-edge: #23863C; --b-ok-soft: #E6F7EA; --b-ok-text: #1C6E33;
-  --b-off-bg: #ECEAF4; --b-off-edge: #DEDBEB; --b-off-text: #A9A5C0;
-  --b-ease: cubic-bezier(0.23, 1, 0.32, 1);
-  --b-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+--b-ink: #1E1B39; --b-ink2: #4F4B6B; --b-ink3: #6F6B8A; --b-line: #E6E3F2; --b-edge: #D5D1E8; --b-track: #ECEAF5;
+--b-pri: #FA4F28; --b-pri-edge: #C93A18; --b-pri-soft: #FFE8E2; --b-pri-text: #B42A10; --b-pri-ring: #FFD0C4;
+--b-hint: #FF8B71; --b-hint-edge: #E0664B; --b-hint-soft: #FFF0EC; --b-hint-text: #A8361C;
+--b-err: #F2555A; --b-err-edge: #C9353B; --b-err-soft: #FFECEC; --b-err-text: #B3232A;
+--b-tip: #FFC93C; --b-tip-edge: #DDA314; --b-tip-soft: #FFF7DB; --b-tip-text: #875C00;
+--b-acc: #6C47FF; --b-acc-edge: #5233D6; --b-acc-soft: #F0ECFF; --b-acc-text: #4B2FD0;
+--b-ok: #2FA84F; --b-ok-edge: #23863C; --b-ok-soft: #E6F7EA; --b-ok-text: #1C6E33;
+--b-off-bg: #ECEAF4; --b-off-edge: #DEDBEB; --b-off-text: #A9A5C0;
+--b-ease: cubic-bezier(0.23, 1, 0.32, 1);
+--b-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
-
-/* Фон под листом — белый, как шапка и низ (заказчик, 28.10.2026) */
 .b-stage, .b-stage .stage-content { background: #FFFFFF; }
 html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
-
-/* Шапка: ✕ · прогресс · счётчик · Коди, лампочка, пауза — один ряд */
 .b-stage .stage-header.b-head { background: #FFFFFF; padding-top: 0; padding-bottom: 0; border-bottom: 2px solid var(--b-line); box-shadow: none; }
 .b-head-row { display: flex; align-items: center; gap: 16px; min-height: 40px; padding-top: 10px; font-family: var(--b-font); }
 .b-head-row2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0 10px; font-family: var(--b-font); }
@@ -16581,7 +16232,7 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .b-count { flex: 0 0 auto; font: 700 17px/1 var(--b-font); color: var(--b-ink3); font-variant-numeric: tabular-nums; }
 .b-side { gap: 10px; }
 .b-stage .b-head .ctl-btn { width: 48px; height: 48px; border-radius: 16px; background: #FFFFFF; color: var(--b-ink3);
-  border: 2px solid var(--b-line); border-bottom-width: 5px; box-shadow: none; transition: transform .1s ease-out, border-bottom-width .1s ease-out; }
+border: 2px solid var(--b-line); border-bottom-width: 5px; box-shadow: none; transition: transform .1s ease-out, border-bottom-width .1s ease-out; }
 .b-stage .b-head .ctl-btn:hover { color: var(--b-ink); }
 .b-stage .b-head .ctl-btn:active { transform: translateY(3px); border-bottom-width: 2px; scale: 1; }
 .b-stage .b-head .ctl-btn.is-exit { border: none; background: transparent; color: var(--b-ink3); }
@@ -16590,32 +16241,26 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .b-stage .b-head .ctl-hint { color: var(--b-tip-text); }
 .b-stage .b-head .ctl-btn:focus-visible, .b-stage .stage-nav button:focus-visible { outline: 3px solid var(--b-acc); outline-offset: 2px; }
 .b-stage .eyebrow { display: none; }
-
-/* Ярлык раздела — во втором ряду шапки */
 .b-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; min-width: 0;
-  font: 700 15px/1.2 var(--b-font); white-space: nowrap; flex: 0 1 auto; }
+font: 700 15px/1.2 var(--b-font); white-space: nowrap; flex: 0 1 auto; }
 .b-chip-t { overflow: hidden; text-overflow: ellipsis; }
 .b-chip svg { flex: none; }
 .b-chip.is-show { background: var(--b-acc-soft); color: var(--b-acc-text); }
 .b-chip.is-task { background: var(--b-pri-soft); color: var(--b-pri-text); }
-
-/* Низ: белая панель, «нажимные» кнопки 2/2/5/2 */
 .b-stage .stage-nav { background: #FFFFFF; box-shadow: none; border-top: 2px solid var(--b-line); padding-top: 14px; padding-bottom: 16px; font-family: var(--b-font); }
 .b-stage .stage-nav .btn-accent, .b-stage .stage-nav .btn-ghost, .b-btn-hint {
-  min-height: 56px; height: 56px; padding: 0 26px; border-radius: 16px; font: 700 19px/1 var(--b-font); letter-spacing: 0;
-  border: 2px solid; border-bottom-width: 5px; box-shadow: none; text-shadow: none; background-image: none; cursor: pointer;
-  transition: transform .1s ease-out, border-bottom-width .1s ease-out, background-color .12s ease-out; animation: none; }
+min-height: 56px; height: 56px; padding: 0 26px; border-radius: 16px; font: 700 19px/1 var(--b-font); letter-spacing: 0;
+border: 2px solid; border-bottom-width: 5px; box-shadow: none; text-shadow: none; background-image: none; cursor: pointer;
+transition: transform .1s ease-out, border-bottom-width .1s ease-out, background-color .12s ease-out; animation: none; }
 .b-stage .stage-nav .btn-accent { background: var(--b-pri); border-color: var(--b-pri-edge); color: #FFFFFF; min-width: 220px; }
 .b-stage .stage-nav .btn-ghost { background: #FFFFFF; border-color: var(--b-edge); color: var(--b-ink); }
 .b-stage .stage-nav .btn-accent:disabled { background: var(--b-off-bg); border-color: var(--b-off-edge); color: var(--b-off-text); cursor: default; }
 .b-stage .stage-nav .btn-accent:not(:disabled):active, .b-stage .stage-nav .btn-ghost:active, .b-btn-hint:active { transform: translateY(3px); border-bottom-width: 2px; }
 .b-stage .stage-nav .btn-ghost::before { content: ''; display: inline-block; width: 20px; height: 20px; margin-right: 8px; vertical-align: -4px; background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 19-7-7 7-7'/%3E%3Cpath d='M19 12H5'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 19-7-7 7-7'/%3E%3Cpath d='M19 12H5'/%3E%3C/svg%3E") center / contain no-repeat; }
+-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 19-7-7 7-7'/%3E%3Cpath d='M19 12H5'/%3E%3C/svg%3E") center / contain no-repeat;
+mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 19-7-7 7-7'/%3E%3Cpath d='M19 12H5'/%3E%3C/svg%3E") center / contain no-repeat; }
 .b-stage .navrow > .btn-ghost, .b-stage .navrow > .btn-accent { flex: 0 0 auto; }
 .b-stage .stage-nav .btn-accent.btn-ready::after, .b-stage .stage-nav .btn-accent.btn-ready::before { display: none; }
-
-/* Панели результата: «Barakalla!» и «Maslahat» снизу вместо обычного низа */
 .b-sheet { border-top-width: 3px !important; animation: bSheetIn .24s var(--b-ease) both; }
 .b-sheet.is-ok { background: var(--b-ok-soft) !important; border-top-color: var(--b-ok) !important; }
 .b-sheet.is-hint { background: var(--b-hint-soft) !important; border-top-color: var(--b-hint) !important; }
@@ -16632,7 +16277,6 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .b-sheet-nav > span:empty { display: none; }
 .b-sheet.is-ok .btn-accent:not(:disabled) { background: var(--b-ok); border-color: var(--b-ok-edge); }
 .b-btn-hint { background: var(--b-hint); border-color: var(--b-hint-edge); color: var(--b-ink); min-width: 200px; }
-/* Ошибка — красная панель, подсказка лампочки и бездействия — жёлтая (заказчик, 29.10.2026). */
 .b-sheet.is-hint.is-err { background: var(--b-err-soft) !important; border-top-color: var(--b-err) !important; }
 .b-sheet.is-err .b-sheet-ic { background: var(--b-err); color: #FFFFFF; }
 .b-sheet.is-err .b-sheet-tx b { color: var(--b-err-text); }
@@ -16641,43 +16285,38 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .b-sheet.is-tip .b-sheet-ic { background: var(--b-tip); color: var(--b-ink); }
 .b-sheet.is-tip .b-sheet-tx b { color: var(--b-tip-text); }
 .b-sheet.is-tip .b-btn-hint { background: var(--b-tip); border-color: var(--b-tip-edge); color: var(--b-ink); }
-/* Пока внизу «Barakalla!», строка задания на листе не повторяет тот же текст */
 .b-stage.is-sheet-ok .kz-ask-wrap { visibility: hidden; }
 @keyframes bSheetIn { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes bIcIn { from { transform: scale(.9); } to { transform: none; } }
-
-/* Телефон: шапка в один ряд без счётчика, «Назад» — квадрат со стрелкой,
-   «Дальше» — во всю ширину; панели — с круглыми верхними углами */
 @media (max-width: 759px) {
-  .b-head-row { gap: 8px; min-height: 0; padding-top: 8px; }
-  .b-head-row2 { padding: 4px 0 6px; gap: 8px; }
-  .b-count { display: none; }
-  .b-prog { gap: 3px; }
-  .b-prog i { height: 10px; border-radius: 5px; }
-  .b-prog i.is-cur { box-shadow: 0 0 0 2px var(--b-pri-ring); }
-  .b-side { gap: 6px; }
-  .b-stage .b-head .ctl-btn { width: 38px; height: 38px; border-radius: 12px; border-bottom-width: 4px; }
-  .b-stage .b-head .ctl-btn.is-exit { width: 32px; }
-  .b-chip { padding: 5px 10px; font-size: 13px; gap: 5px; }
-  .b-chip svg { width: 14px; height: 14px; }
-  .b-stage .stage-nav { padding-top: 10px; padding-bottom: 12px; }
-  .b-stage .stage-nav .btn-accent, .b-stage .stage-nav .btn-ghost, .b-btn-hint { height: 52px; min-height: 52px; font-size: 18px; }
-  .b-stage .navrow > .btn-accent { flex: 1 1 auto; min-width: 0; }
-  .b-stage .stage-nav .btn-ghost { width: 52px; padding: 0; font-size: 0; flex: 0 0 52px; }
-  .b-stage .stage-nav .btn-ghost::before { margin: 0; width: 22px; height: 22px; vertical-align: middle; }
-  .b-sheet { border-radius: 20px 20px 0 0; padding-top: 10px !important; }
-  .b-sheet-in { flex-wrap: wrap; align-items: flex-start; gap: 8px 10px; }
-  .b-sheet-ic { width: 32px; height: 32px; }
-  .b-sheet-ic svg { width: 18px; height: 18px; }
-  .b-sheet-tx { flex: 1 1 0; }
-  .b-sheet-tx b { font-size: 19px; line-height: 32px; }
-  .b-sheet-tx p { margin-top: 0; font-size: 14.5px; line-height: 1.3; }
-  .b-sheet-nav { flex: 1 1 100%; }
-  .b-sheet-nav .btn-accent, .b-btn-hint { flex: 1 1 auto; width: 100%; }
-  .b-sheet .btn-accent, .b-sheet .btn-ghost, .b-btn-hint { height: 48px; min-height: 48px; }
-  .b-sheet .btn-ghost { width: 48px; flex: 0 0 48px; }
-  /* Вывод (s15): шапка в два ряда выше — коллаж чуть меньше */
-  .b-stage .kz-s15 .kz-collage { width: min(100%, 260px); }
+.b-head-row { gap: 8px; min-height: 0; padding-top: 8px; }
+.b-head-row2 { padding: 4px 0 6px; gap: 8px; }
+.b-count { display: none; }
+.b-prog { gap: 3px; }
+.b-prog i { height: 10px; border-radius: 5px; }
+.b-prog i.is-cur { box-shadow: 0 0 0 2px var(--b-pri-ring); }
+.b-side { gap: 6px; }
+.b-stage .b-head .ctl-btn { width: 38px; height: 38px; border-radius: 12px; border-bottom-width: 4px; }
+.b-stage .b-head .ctl-btn.is-exit { width: 32px; }
+.b-chip { padding: 5px 10px; font-size: 13px; gap: 5px; }
+.b-chip svg { width: 14px; height: 14px; }
+.b-stage .stage-nav { padding-top: 10px; padding-bottom: 12px; }
+.b-stage .stage-nav .btn-accent, .b-stage .stage-nav .btn-ghost, .b-btn-hint { height: 52px; min-height: 52px; font-size: 18px; }
+.b-stage .navrow > .btn-accent { flex: 1 1 auto; min-width: 0; }
+.b-stage .stage-nav .btn-ghost { width: 52px; padding: 0; font-size: 0; flex: 0 0 52px; }
+.b-stage .stage-nav .btn-ghost::before { margin: 0; width: 22px; height: 22px; vertical-align: middle; }
+.b-sheet { border-radius: 20px 20px 0 0; padding-top: 10px !important; }
+.b-sheet-in { flex-wrap: wrap; align-items: flex-start; gap: 8px 10px; }
+.b-sheet-ic { width: 32px; height: 32px; }
+.b-sheet-ic svg { width: 18px; height: 18px; }
+.b-sheet-tx { flex: 1 1 0; }
+.b-sheet-tx b { font-size: 19px; line-height: 32px; }
+.b-sheet-tx p { margin-top: 0; font-size: 14.5px; line-height: 1.3; }
+.b-sheet-nav { flex: 1 1 100%; }
+.b-sheet-nav .btn-accent, .b-btn-hint { flex: 1 1 auto; width: 100%; }
+.b-sheet .btn-accent, .b-sheet .btn-ghost, .b-btn-hint { height: 48px; min-height: 48px; }
+.b-sheet .btn-ghost { width: 48px; flex: 0 0 48px; }
+.b-stage .kz-s15 .kz-collage { width: min(100%, 260px); }
 }
 .is-kbd .b-stage .stage-nav { padding-block: 4px; }
 .is-kbd .b-head-row { padding-top: 6px; }
@@ -16687,77 +16326,54 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .is-kbd .b-sheet-tx p { display: inline; font-size: 13px; }
 .is-kbd .b-sheet .btn-accent, .is-kbd .b-btn-hint { height: 40px; min-height: 40px; font-size: 16px; }
 @media (prefers-reduced-motion: reduce) {
-  .b-sheet, .b-sheet-ic { animation: none; }
-  .b-stage .stage-nav button:active, .b-stage .b-head .ctl-btn:active { transform: none; }
+.b-sheet, .b-sheet-ic { animation: none; }
+.b-stage .stage-nav button:active, .b-stage .b-head .ctl-btn:active { transform: none; }
 }
-
-/* Реплики v2: вещь, которую просят нажать (экраны 3 и 6), мягко пульсирует */
 .b16-tapme { cursor: pointer; pointer-events: auto !important; animation: b16Tap 1.1s ease-in-out infinite; }
 .kz-man .b16-tapme { filter: drop-shadow(0 0 6px rgba(240, 177, 63, .95)); }
 @keyframes b16Tap { 0%, 100% { scale: 1; } 50% { scale: 1.08; } }
 @media (prefers-reduced-motion: reduce) { .b16-tapme { animation: none; outline: 3px solid #F0B13F; outline-offset: 3px; } }
-/* ── ОБЛИК «KODI PLAYGROUND» (тестовый урок 17, 30.10.2026) ─────────────────────
-   Стилистика образца заказчика (kodi-html-code.zip): тёплый белый фон, Nunito,
-   мягкие карточки и плитки с «нажимной» тенью снизу, палитра коралл / голубой /
-   жёлтый / мятный / розовый, браузер — как Chrome в Windows (блок в конце файла),
-   код — на жёлтой панели, зоны head / body — живые, с глазами и ножками, движение
-   спокойное (покачивание, моргание, мягкое появление снизу). Шапка и низ — рамка B
-   урока 16 (b16.css), здесь не трогаются. Бумаги нет нигде: ни рваных краёв, ни
-   фактуры, ни наклонов, ни шороха. Шрифт Nunito (SIL OFL) встроен урезанным. */
 :root { --kz-piece: #FFF3CE; }
 .p17 { --p17-ink: #162038; --p17-muted: #758099; --p17-coral: #FF6957; --p17-blue: #3EAFF3; --p17-yellow: #FFD563;
-  --p17-mint: #77DCB8; --p17-pink: #E964A1; --p17-paper: #FFFDF9; --p17-line: #ECEEF3;
-  --p17-font: 'Nunito', 'Manrope', system-ui, sans-serif; }
-
-/* Фон экрана — тёплый белый; листа нет, вещи стоят прямо на фоне. */
+--p17-mint: #77DCB8; --p17-pink: #E964A1; --p17-paper: #FFFDF9; --p17-line: #ECEEF3;
+--p17-font: 'Nunito', 'Manrope', system-ui, sans-serif; }
 .b-stage.p17 .stage-content { background: var(--p17-paper); }
 .p17 .p17-sheet { position: relative; }
 .p17 .p17-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .p17 .kz-sheet-body { position: relative; z-index: 1; }
-
-/* Вырезка → мягкая деталь: без рваного края и фактуры, скруглённая, чуть объёмная. */
 .p17 .kz-cut { filter: drop-shadow(0 8px 12px rgba(59, 59, 74, .08)); }
 .p17 .kz-cut.is-hl { filter: drop-shadow(0 0 0 3px #fff) drop-shadow(0 0 10px var(--hl, #FF6957)) drop-shadow(0 8px 12px rgba(59, 59, 74, .1)); }
 .p17 .kz-cut-in { clip-path: none !important; -webkit-clip-path: none !important; border-radius: 18px;
-  box-shadow: inset 0 3px 3px rgba(255, 255, 255, .6), inset 0 -8px 8px rgba(0, 0, 0, .06); }
+box-shadow: inset 0 3px 3px rgba(255, 255, 255, .6), inset 0 -8px 8px rgba(0, 0, 0, .06); }
 .p17 .kz-cut-in::after, .p17 .kz-cut-in::before { display: none; }
 .p17 .kz-cut-ct { position: absolute; inset: 0; display: block; border-radius: inherit; overflow: hidden; }
 .p17 .kz-boil > .kz-cut-in { animation: none; }
 .p17 .kz-cut:not(.p17-part), .p17 .kz-zone-item, .p17 .kz-label-paper, .p17 .kz-man-name span, .p17 .kz-line, .p17 .kz-scrap,
 .p17 .kz-btn, .p17 .kz-ask { rotate: 0deg !important; }
-
-/* ── ЧЕЛОВЕЧЕК-ШКОЛЬНИК В МАНЕРЕ РЕФЕРЕНСОВ (PaperMan в p17-skin.jsx; заказчик, 31.10.2026:
-   «вот референсы человечков — поменять на что-то похожее»). Рисунок — SVG в единицах набора, поле
-   200 × 290; каждая часть — своё окно поля. Голова «открывается» — свет, искорки, капсула с названием. */
 .p17 .kz-manbox { container-type: size; }
 .p17 .kz-man.p17-man { inset: auto; left: 50%; top: 50%; translate: -50% -50%; width: min(100cqw, 100cqh * 200 / 290); aspect-ratio: 200 / 290;
-  transform-origin: 50% 95%; animation: p17Bob 5s ease-in-out infinite; }
+transform-origin: 50% 95%; animation: p17Bob 5s ease-in-out infinite; }
 .p17 .kz-man::after { content: ''; position: absolute; left: 24%; right: 22%; bottom: 1%; height: 5%; z-index: -1;
-  background: radial-gradient(closest-side, rgba(43, 35, 64, .22), rgba(43, 35, 64, 0)); }
+background: radial-gradient(closest-side, rgba(43, 35, 64, .22), rgba(43, 35, 64, 0)); }
 .p17 .kz-man > .p17-part { filter: none; }
-/* Части человечка не подсвечиваются (заказчик, 31.10.2026: «тело нигде не просвечивать, а везде
-   облачко с текстом»); затемнения остального тоже нет — человечек остаётся целым. */
 .p17 .kz-man > .p17-part.is-hl { animation: none; filter: none; }
-/* Вместо подсветки — облачко с названием части сбоку, хвостиком к голове или телу. */
 .p17 .p17-call { position: absolute; z-index: 6; translate: 9px -50%; padding: 4px 11px 5px; border-radius: 14px; background: #fff;
-  border: 2px solid #EEF0F4; box-shadow: 0 4px 0 #E9ECF2, 0 8px 14px rgba(39, 59, 82, .08); white-space: nowrap; pointer-events: none;
-  font: 900 clamp(13px, 2.3dvh, 19px) / 1.15 var(--p17-font); color: var(--p17-ink); animation: p17PopIn .35s ease-out; }
+border: 2px solid #EEF0F4; box-shadow: 0 4px 0 #E9ECF2, 0 8px 14px rgba(39, 59, 82, .08); white-space: nowrap; pointer-events: none;
+font: 900 clamp(13px, 2.3dvh, 19px) / 1.15 var(--p17-font); color: var(--p17-ink); animation: p17PopIn .35s ease-out; }
 .p17 .p17-call i { font-style: normal; color: var(--p17-coral-t, #D63F31); }
 .p17 .p17-call::before { content: ''; position: absolute; left: -11px; top: 50%; translate: 0 -50%;
-  border: 8px solid transparent; border-left: 0; border-right: 11px solid #fff; filter: drop-shadow(-2px 0 0 #EEF0F4); }
+border: 8px solid transparent; border-left: 0; border-right: 11px solid #fff; filter: drop-shadow(-2px 0 0 #EEF0F4); }
 .p17 .kz-man > .p17-part > .kz-cut-in { display: none; }
 .p17 .kz-man > .p17-part > .kz-cut-ct { overflow: visible; }
 .p17 .kz-man > .p17-title { z-index: 3; }
 .p17 .kz-man > .p17-title > .kz-cut-ct { overflow: hidden; }
 .p17 .p17-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: block; }
 .p17 .p17-title .p17-art { overflow: hidden; }
-/* Моргание, свет и искорки над открытой головой, капсула выпрыгивает из головы. */
 .p17 .p17k-blink { transform-box: fill-box; transform-origin: 50% 50%; animation: p17kBlink 4.6s infinite; }
 .p17 .p17k-glow { animation: p17Glow 1.6s ease-in-out infinite; }
 .p17 .p17k-spark { transform-box: fill-box; transform-origin: 50% 50%; animation: p17Twinkle 1.4s ease-in-out infinite; }
 .p17 .p17k-cap { transform-box: fill-box; transform-origin: 50% 100%; animation: p17CapUp .6s cubic-bezier(.3, 1.5, .5, 1); }
 .p17 .kz-man > .p17-title { animation: p17CapUp .6s cubic-bezier(.3, 1.5, .5, 1); transform-origin: 50% 100%; }
-/* Машет: рука поднимается от плеча, ладошка качается на локте. */
 .p17 .p17k-raise { transform-box: view-box; animation: p17kRaise .55s cubic-bezier(.3, 1.4, .5, 1); }
 .p17 .p17k-wave { transform-box: view-box; animation: p17kWave 1.1s ease-in-out .55s infinite; }
 @keyframes p17kBlink { 0%, 94%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.08); } }
@@ -16766,27 +16382,21 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @keyframes p17CapUp { from { opacity: 0; transform: translateY(40%) scale(.3); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
 @keyframes p17Twinkle { 0%, 100% { opacity: .35; transform: scale(.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(20deg); } }
 .p17 .kz-man.p17-man.is-spot > .kz-cut.p17-part { opacity: 1; scale: 1; }
-/* Названная часть не выходит наверх: иначе на экране 1 при «Tana» шея тела ложилась поверх подбородка, как язык. */
 .p17 .kz-man.p17-man.is-spot > .kz-cut.p17-part.is-hl:not(.p17-title) { z-index: auto; animation: none; }
 .p17 .kz-man > .kz-cut { transition: opacity .3s ease, scale .3s ease; }
-/* Взмах — у самой руки (.p17k-wave); бумажные взмахи частей урока выключены. */
 .p17 .kz-man > .p17-part.kz-wave-l, .p17 .kz-man > .p17-part.kz-wave-r { animation: none; }
 @keyframes p17Bob { 0%, 100% { transform: translateY(0) rotate(-.6deg); } 50% { transform: translateY(-3px) rotate(.6deg); } }
 @keyframes p17Hop { 50% { translate: 0 -13px; } }
 @keyframes p17Glow { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
 .p17 .kz-man-name { display: none; }
-
-/* Рамка html — мягкие коралловые полосы. */
 .p17 .kz-stagebox > .kz-cut > .kz-cut-in { border-radius: 999px; box-shadow: inset 0 2px 2px rgba(255, 255, 255, .5), inset 0 -3px 3px rgba(0, 0, 0, .08); }
 .p17 .kz-stagebox > .kz-cut { filter: drop-shadow(0 4px 6px rgba(255, 105, 87, .25)); }
-
-/* Бирки-теги — белые плитки с нажимной тенью; на рамке html — коралловые. */
 .p17 .kz-label-tape { display: none; }
 .p17 .kz-label-paper { clip-path: none; filter: none; border-radius: 16px; padding: 6px 15px 7px; background: #fff;
-  border: 2px solid #EEF0F4; box-shadow: 0 5px 0 #E9ECF2, 0 8px 16px rgba(39, 59, 82, .06);
-  font-family: var(--p17-font); font-weight: 900; }
+border: 2px solid #EEF0F4; box-shadow: 0 5px 0 #E9ECF2, 0 8px 16px rgba(39, 59, 82, .06);
+font-family: var(--p17-font); font-weight: 900; }
 .p17 .kz-frame-lbl-top .kz-label-paper, .p17 .kz-frame-lbl-bot .kz-label-paper, .p17 .kz-label.kz-col-lbl-html .kz-label-paper {
-  background: var(--p17-coral); border-color: var(--p17-coral); box-shadow: 0 5px 0 #E75545; }
+background: var(--p17-coral); border-color: var(--p17-coral); box-shadow: 0 5px 0 #E75545; }
 .p17 .kz-frame-lbl-top .kz-tk-b, .p17 .kz-frame-lbl-top .kz-tk-n, .p17 .kz-frame-lbl-bot .kz-tk-b, .p17 .kz-frame-lbl-bot .kz-tk-n,
 .p17 .kz-label.kz-col-lbl-html .kz-tk-b, .p17 .kz-label.kz-col-lbl-html .kz-tk-n { color: #fff; }
 .p17 .kz-label.kz-col-lbl-head .kz-label-paper { background: #FFF0B8; border-color: #FFF0B8; box-shadow: 0 5px 0 #F0D98A; }
@@ -16795,9 +16405,7 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .p17 .kz-tk-b { color: var(--p17-coral); }
 .p17 .kz-tk-n, .p17 .kz-line .kz-txt { color: var(--p17-ink); }
 .p17 .kz-label.is-spot::after { border-radius: 999px; rotate: 0deg; inset: -8px -12px; border: 3px solid var(--p17-coral);
-  box-shadow: 0 0 0 6px rgba(255, 105, 87, .15); animation: p17RingIn .45s cubic-bezier(.2, .7, .2, 1) both; }
-
-/* Код — на жёлтой панели, как в образце; строки — мягкие, без полосок. */
+box-shadow: 0 0 0 6px rgba(255, 105, 87, .15); animation: p17RingIn .45s cubic-bezier(.2, .7, .2, 1) both; }
 .p17 .kz-code { background: #FFF3CE; border-radius: 17px; padding: 10px 10px; font-family: 'SFMono-Regular', Consolas, 'JetBrains Mono', monospace; font-weight: 700; }
 .p17 .kz-line { clip-path: none; filter: none; border-radius: 10px; background: transparent; box-shadow: none; }
 .p17 .kz-line.is-gap { background: rgba(255, 255, 255, .7); }
@@ -16805,7 +16413,6 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .p17 .kz-line.is-sel { background: #FFE3F0; box-shadow: 0 0 0 2px #EFAFD0; }
 .p17 .kz-line.is-cur { background: rgba(255, 255, 255, .85); box-shadow: 0 0 0 2px #FFD563; }
 .p17 .kz-line.kz-tap:not(:disabled):hover { background: rgba(255, 255, 255, .6); }
-/* Строка, которую читает браузер или о которой говорит Коди (экраны 2 и 12), — цветом своей части. */
 .p17 .kz-line.is-read, .p17 .kz-line.is-say { --sc: #FF6957; background: var(--sc); color: #fff; filter: none; box-shadow: 0 4px 0 rgba(0, 0, 0, .12); z-index: 1; }
 .p17 .kz-line.is-say-head { --sc: #FFC53D; }
 .p17 .kz-line.is-say-body { --sc: #58BA97; }
@@ -16816,17 +16423,13 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .p17 .kz-line .tk-input, .p17 .kz-line .kz-write .tk-input { background: #fff; border: 1.5px solid #EFAFD0; border-radius: 7px; color: #DB428D; }
 .p17 .kz-line .kz-write .tk-input { border-style: dashed; border-color: var(--p17-coral); }
 .p17 .kz-move-b { clip-path: none !important; filter: none; border-radius: 9px; background: #fff; border: 1.5px solid #E9EBF3; box-shadow: 0 3px 0 #EEF0F5; }
-
-/* Строка задания — Nunito, белая плашка с тонкой рамкой. */
 .p17 .kz-ask-wrap { filter: none; }
 .p17 .kz-ask { clip-path: none; filter: none; border-radius: 18px; background: #fff; color: var(--p17-ink); padding: 8px 16px 9px;
-  font: 900 clamp(15px, 2.1dvh, 19px)/1.25 var(--p17-font); letter-spacing: -.2px;
-  border: 1.5px solid var(--p17-line); box-shadow: 0 4px 0 #F1F2F7; }
+font: 900 clamp(15px, 2.1dvh, 19px)/1.25 var(--p17-font); letter-spacing: -.2px;
+border: 1.5px solid var(--p17-line); box-shadow: 0 4px 0 #F1F2F7; }
 .p17 .kz-ask-n { border-radius: 999px; background: #E8F2FF; color: var(--p17-ink); font-family: var(--p17-font); font-weight: 900; }
-
-/* Кнопки — нажимные, как в образце. */
 .p17 .kz-btn { clip-path: none; filter: none; border-radius: 17px; font-family: var(--p17-font); font-weight: 900; background: var(--p17-coral); color: #fff;
-  box-shadow: 0 5px 0 #E75545; transition: transform .18s, box-shadow .18s, background .18s; }
+box-shadow: 0 5px 0 #E75545; transition: transform .18s, box-shadow .18s, background .18s; }
 .p17 .kz-btn:not(:disabled):active { transform: translateY(3px); box-shadow: 0 2px 0 #E75545; }
 .p17 .kz-btn.is-coral { background: var(--p17-coral); }
 .p17 .kz-btn.is-teal, .p17 .kz-btn.is-ok { background: #35B56B; box-shadow: 0 5px 0 #268454; }
@@ -16834,24 +16437,20 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .p17 .kz-btn.is-sel { background: #E6F6FF; color: var(--p17-ink); box-shadow: 0 0 0 3px #94D3FB, 0 4px 0 #74B9E8; }
 .p17 .kz-btn:disabled { background: #E4E7EE; color: #9BA3B4; box-shadow: 0 4px 0 #D3D8E2; opacity: 1; }
 .p17 .kz-btn.kz-call:not(:disabled) { animation: kzCall 1.2s ease-in-out infinite; }
-
-/* Плитки в лотке и за пальцем — белые, с нажимной тенью. */
 .p17 .kz-scrap, .p17 .kz-ghost-in, .p17 .kz-hand-ghost { clip-path: none !important; filter: none; border-radius: 17px; background: #fff; color: var(--p17-ink);
-  border: 2px solid #EEF0F4; box-shadow: 0 5px 0 #E9ECF2, 0 8px 16px rgba(39, 59, 82, .06); font-family: var(--p17-font); font-weight: 900; rotate: 0deg; }
+border: 2px solid #EEF0F4; box-shadow: 0 5px 0 #E9ECF2, 0 8px 16px rgba(39, 59, 82, .06); font-family: var(--p17-font); font-weight: 900; rotate: 0deg; }
 .p17 .kz-pool .kz-scrap, .p17 .kz-scrap.kz-scrap-tag, .p17 .kz-scrap-code { font-family: 'SFMono-Regular', Consolas, 'JetBrains Mono', monospace; }
 .p17 .kz-scrap:not(:disabled):hover { border-color: #C9D7EF; transform: translateY(-3px); }
 .p17 .kz-scrap.is-sel { border-color: #4EAFF0; box-shadow: 0 0 0 3px #D4EEFF, 0 4px 0 #74B9E8; translate: 0 -2px; }
 .p17 .kz-scrap.is-lifted { background: transparent; border-style: dashed; box-shadow: none; color: transparent; }
 .p17 .kz-ghost { filter: drop-shadow(0 14px 22px rgba(38, 59, 85, .2)); }
 .p17 .kz-ghost.is-back { transition-timing-function: cubic-bezier(.2, .7, .2, 1) !important; }
-
-/* Браузер — светлый, с точками-светофором и жёлтой вкладкой. Страница — честная, как была. */
 .p17 .kz-cut.kz-br-frame > .kz-cut-in { background: #F3F5FA !important; border-radius: 22px; box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px #E1E5EB; }
 .p17 .kz-cut.kz-br-frame { filter: drop-shadow(0 8px 0 #E1E5EC) drop-shadow(0 14px 18px rgba(41, 58, 74, .07)); }
 .p17 .kz-br-bar { padding-left: 2.5%; }
 .p17 .kz-br-bar::before { content: ''; flex: none; align-self: center; width: 40px; height: 10px; margin: 2px 6px 0 2px;
-  background: radial-gradient(circle 5px at 5px 5px, #FF8D7D 96%, transparent), radial-gradient(circle 5px at 20px 5px, #FFD05C 96%, transparent),
-    radial-gradient(circle 5px at 35px 5px, #8FD7A0 96%, transparent); }
+background: radial-gradient(circle 5px at 5px 5px, #FF8D7D 96%, transparent), radial-gradient(circle 5px at 20px 5px, #FFD05C 96%, transparent),
+radial-gradient(circle 5px at 35px 5px, #8FD7A0 96%, transparent); }
 .p17 .kz-br-win { display: none; }
 .p17 .kz-br-tab { clip-path: none; border-radius: 12px 12px 0 0; background: #FFF1BB; color: var(--p17-ink); font-family: var(--p17-font); font-weight: 900; box-shadow: inset 0 1px 0 #fff; }
 .p17 .kz-br-tab.is-hl, .p17 .kz-br.is-spot-tab .kz-br-tab { background: #FFD563; box-shadow: 0 0 0 3px #fff, 0 0 0 6px rgba(255, 213, 99, .55); }
@@ -16868,7 +16467,6 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .p17 .kz-br.is-spot-page .kz-cut.kz-br-paper > .kz-cut-in { background: #EFFBF5 !important; }
 .p17 .kz-br.is-spot-page .kz-cut.kz-br-paper { filter: drop-shadow(0 0 0 #58BA97) drop-shadow(0 0 4px #58BA97) drop-shadow(0 10px 14px rgba(41, 58, 74, .15)); }
 .p17 .kz-br.is-hl-page .kz-br-page { outline-color: #58BA97; }
-/* Содержимое страницы: строки — серые, картинка — пейзаж с холмом и солнцем, кнопка — коралловая. */
 .p17 .kz-cut.kz-bit-line > .kz-cut-in { background: #C9D0DC !important; box-shadow: none; border-radius: 999px; }
 .p17 .kz-cut.kz-bit-pic > .kz-cut-in { background: #E8F6F7 !important; box-shadow: none; border-radius: 12px; }
 .p17 .kz-pic-sun { background: #FFDB70; }
@@ -16876,45 +16474,35 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .p17 .kz-cut.kz-bit-btn > .kz-cut-in { background: var(--p17-coral) !important; border-radius: 9px; }
 .p17 .kz-bit-btn span { font-family: var(--p17-font); font-weight: 900; }
 .p17 .kz-mini-pic { background-color: #E8F6F7; background-image: radial-gradient(ellipse 70% 60% at 40% 110%, #83D2AB 60%, transparent 61%); border-radius: 4px; }
-
-/* Круг «от руки» вокруг вкладки → мягкое кольцо. */
 .p17 .kz-ring { border: 3px solid var(--rc, #FF6957); border-radius: 999px; box-shadow: 0 0 0 6px rgba(255, 105, 87, .15);
-  animation: p17RingIn .45s cubic-bezier(.2, .7, .2, 1) both; }
+animation: p17RingIn .45s cubic-bezier(.2, .7, .2, 1) both; }
 .p17 .kz-ring path { display: none; }
 @keyframes p17RingIn { 0% { transform: scale(.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
-
-/* «?» на месте нижнего края рамки (экран 4). */
 .p17 .kz-frame-miss { border-radius: 999px; border-color: #FF9B8D; background: repeating-linear-gradient(-45deg, rgba(255, 105, 87, .12) 0 6px, transparent 6px 12px); }
 .p17 .kz-frame-miss .kz-frame-miss-q { clip-path: none; border-radius: 999px; background: #fff; color: var(--p17-coral); box-shadow: 0 3px 0 #F1F2F7; font-family: var(--p17-font); font-weight: 900; }
-
-/* Места для бирок (экран 5) — пунктирные гнёзда. */
 .p17 .kz-slot-dash { border-radius: 16px; rotate: 0deg; border: 2px dashed rgba(196, 163, 70, .55); background: rgba(255, 253, 249, .85); }
 .p17 .kz-slot.is-hover .kz-slot-dash, .p17 .kz-scene.is-dragging .kz-slot:not(.is-full) .kz-slot-dash { border-color: var(--p17-coral); background: #FFF0EC; }
-
-/* Зоны head / body (экран 11) — живые: жёлтая и мятная, с глазами сверху и ножками снизу. */
 .p17 .kz-zone { overflow: visible; margin-top: 30px; }
 .p17 .kz-zone .kz-cut.kz-zone-cut { filter: none; }
 .p17 .kz-zone .kz-cut.kz-zone-cut > .kz-cut-in { border-radius: 40px; }
 .p17 .kz-zone[data-place="head"] .kz-cut.kz-zone-cut > .kz-cut-in { background: #FFDA6D !important; box-shadow: inset 0 0 0 11px #FFD35F, inset 0 3px 3px rgba(255, 255, 255, .6), inset 0 -9px 6px rgba(217, 166, 50, .2); }
 .p17 .kz-zone[data-place="body"] .kz-cut.kz-zone-cut > .kz-cut-in { background: #DBF9EB !important; box-shadow: inset 0 0 0 11px #93E7C7, inset 0 6px 5px rgba(255, 255, 255, .7), inset 0 -10px 7px rgba(86, 186, 149, .2); }
 .p17 .kz-zone::before { content: ''; position: absolute; left: 50%; top: -27px; z-index: 2; width: 72px; height: 40px; translate: -50% 0; pointer-events: none;
-  background:
-    radial-gradient(circle 2.6px at 18px 12px, #fff 96%, transparent), radial-gradient(circle 2.6px at 54px 12px, #fff 96%, transparent),
-    radial-gradient(ellipse 6px 9px at 19px 20px, #171C29 96%, transparent), radial-gradient(ellipse 6px 9px at 55px 20px, #171C29 96%, transparent),
-    radial-gradient(ellipse 17px 19px at 18px 20px, #fff 82%, var(--ez, #FFE17B) 84% 96%, transparent),
-    radial-gradient(ellipse 17px 19px at 54px 20px, #fff 82%, var(--ez, #FFE17B) 84% 96%, transparent);
-  animation: p17ZoneBlink 5.6s infinite; }
+background:
+radial-gradient(circle 2.6px at 18px 12px, #fff 96%, transparent), radial-gradient(circle 2.6px at 54px 12px, #fff 96%, transparent),
+radial-gradient(ellipse 6px 9px at 19px 20px, #171C29 96%, transparent), radial-gradient(ellipse 6px 9px at 55px 20px, #171C29 96%, transparent),
+radial-gradient(ellipse 17px 19px at 18px 20px, #fff 82%, var(--ez, #FFE17B) 84% 96%, transparent),
+radial-gradient(ellipse 17px 19px at 54px 20px, #fff 82%, var(--ez, #FFE17B) 84% 96%, transparent);
+animation: p17ZoneBlink 5.6s infinite; }
 .p17 .kz-zone[data-place="body"]::before { --ez: #8DE6C2; animation-delay: 1.4s; }
 .p17 .kz-zone::after { content: ''; position: absolute; left: 16%; right: 16%; bottom: -8px; height: 20px; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse 22px 10px at 22px 10px, var(--fz, #FFD460) 96%, transparent), radial-gradient(ellipse 22px 10px at calc(100% - 22px) 10px, var(--fz, #FFD460) 96%, transparent); }
+background: radial-gradient(ellipse 22px 10px at 22px 10px, var(--fz, #FFD460) 96%, transparent), radial-gradient(ellipse 22px 10px at calc(100% - 22px) 10px, var(--fz, #FFD460) 96%, transparent); }
 .p17 .kz-zone[data-place="body"]::after { --fz: #8AE0BC; }
 .p17 .kz-zone.is-hover .kz-cut, .p17 .kz-zone.is-led .kz-cut { filter: drop-shadow(0 0 0 4px #FF9E88) drop-shadow(0 10px 18px rgba(248, 127, 84, .2)); }
 .p17 .kz-zone.is-hover { transform: translateY(-4px); }
 @keyframes p17ZoneBlink { 0%, 44%, 48%, 100% { transform: scaleY(1); } 46% { transform: scaleY(.1); } }
 .p17 .kz-zone-item { filter: drop-shadow(0 3px 5px rgba(113, 139, 96, .12)); }
 .p17 .kz-zone-item-in { clip-path: none !important; border-radius: 12px; background: #fff; border: 1.5px solid #65BC8F; font-family: var(--p17-font); font-weight: 900; }
-
-/* Итог: роли, плашка «следующий урок», подписи. */
 .p17 .kz-role { clip-path: none !important; border-radius: 15px; background: #fff; border: 1.5px solid var(--p17-line); box-shadow: 0 4px 0 #F1F2F7; font-family: var(--p17-font); font-weight: 800; }
 .p17 .kz-role i { border-radius: 50%; }
 .p17 .kz-role.is-on { background: #FFF3CE; border-color: #FFE29A; }
@@ -16924,44 +16512,35 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .p17 .kz-move-tip-k { background: #fff; border: 1.5px solid #E9EBF3; box-shadow: 0 2px 0 #EEF0F5; }
 .p17 .kz-move-tip.is-on { color: #DB4A3A; }
 .p17 .kz-tg-strip { clip-path: none !important; filter: none; border-radius: 22px; background: #FFF3CE; box-shadow: 0 6px 0 #F2E3B0; }
-/* Коллаж страницы (экраны 12 и 17): html — коралл, head — жёлтый, body — мятный. */
 .p17 .kz-collage .kz-cut.kz-col-html > .kz-cut-in { background: #FFB3A8 !important; }
 .p17 .kz-collage .kz-cut.kz-col-head > .kz-cut-in { background: #FFE07A !important; }
 .p17 .kz-collage .kz-cut.kz-col-body > .kz-cut-in { background: #91E4BF !important; }
 .p17 .kz-col-text { color: var(--p17-ink); font-family: var(--p17-font); font-weight: 900; }
 .p17 .kz-col-title .kz-tag { background: rgba(255, 255, 255, .8); border-radius: 6px; }
-
-/* Куски, летящие в человечка (экран 1) и из тела в окно (экран 8), — мягкие. */
 .p17 .kz-morph-p { border-radius: 18px; filter: drop-shadow(0 8px 12px rgba(59, 59, 74, .12)); }
 .p17 .kz-morph-lines i { border-radius: 999px; background: #C9D0DC; }
 .p17 .kz-morph-lines b { border-radius: 8px; background: #E8F6F7; }
 .p17 .kz-morph-t { font-family: var(--p17-font); font-weight: 900; }
-
-/* Рука-показ в заданиях — белая варежка. */
 .p17 .kz-hand { filter: drop-shadow(0 8px 12px rgba(38, 59, 85, .2)); transition-timing-function: cubic-bezier(.45, 0, .2, 1) !important; }
 .p17 .kz-hand svg { overflow: visible; }
 .p17 .kz-hand svg path { fill: url(#p17gMitten); stroke: #B9C4BB; stroke-width: 1.6; }
 .p17 .kz-hand.is-tap .kz-hand-ring::after { border-width: 3px; border-color: var(--p17-coral); }
-
-/* Браузер крупнее (заказчик, 30.10.2026: «браузер маленький»). */
 .p17 .kz-sheet .kz-col > .kz-br:not(.is-short) { --brh: 27dvh; }
 .p17 .kz-sheet .kz-s9 .kz-br, .p17 .kz-sheet .kz-s6-col .kz-br { --brh: 30dvh; }
 .p17 .kz-sheet .kz-s1-page .kz-br, .p17 .kz-sheet .kz-col.kz-s1-page > .kz-br:not(.is-short) { --brh: 56dvh; }
 @media (max-width: 759px) {
-  .p17 .kz-sheet .kz-br { max-width: 100%; }
-  .p17 .kz-sheet .kz-col > .kz-br:not(.is-short) { --brh: 27dvh; }
-  .p17 .kz-sheet .kz-s1-page .kz-br, .p17 .kz-sheet .kz-col.kz-s1-page > .kz-br:not(.is-short) { --brh: 44dvh; }
-  .p17 .kz-scene > .kz-stagebox.is-br { width: min(96%, 46dvh * 1.33); }
-  .p17 .kz-scene.is-tight > .kz-stagebox.is-br { width: min(92%, 36dvh * 1.33); }
-  .p17 .kz-code { padding: 6px 6px; }
-  .p17 .kz-zone { margin-top: 26px; }
+.p17 .kz-sheet .kz-br { max-width: 100%; }
+.p17 .kz-sheet .kz-col > .kz-br:not(.is-short) { --brh: 27dvh; }
+.p17 .kz-sheet .kz-s1-page .kz-br, .p17 .kz-sheet .kz-col.kz-s1-page > .kz-br:not(.is-short) { --brh: 44dvh; }
+.p17 .kz-scene > .kz-stagebox.is-br { width: min(96%, 46dvh * 1.33); }
+.p17 .kz-scene.is-tight > .kz-stagebox.is-br { width: min(92%, 36dvh * 1.33); }
+.p17 .kz-code { padding: 6px 6px; }
+.p17 .kz-zone { margin-top: 26px; }
 }
 @media (min-width: 760px) {
-  .p17 .kz-sheet .kz-s6 > .kz-col > .kz-br, .p17 .kz-sheet .kz-s9 > .kz-col > .kz-br, .p17 .kz-sheet .kz-scene-col > .kz-col > .kz-br:not(.is-short) { --brh: 46dvh; }
-  .p17 .kz-sheet .kz-s14 > .kz-col > .kz-br, .p17 .kz-sheet .kz-q1 > .kz-col > .kz-br { --brh: 50dvh; }
+.p17 .kz-sheet .kz-s6 > .kz-col > .kz-br, .p17 .kz-sheet .kz-s9 > .kz-col > .kz-br, .p17 .kz-sheet .kz-scene-col > .kz-col > .kz-br:not(.is-short) { --brh: 46dvh; }
+.p17 .kz-sheet .kz-s14 > .kz-col > .kz-br, .p17 .kz-sheet .kz-q1 > .kz-col > .kz-br { --brh: 50dvh; }
 }
-
-/* ── ДВИЖЕНИЕ — спокойное, как в образце: мягкое появление снизу, «поп», тряска. ── */
 .p17 .kz-a-drop, .p17 .kz-a-rise, .p17 .kz-a-left, .p17 .kz-a-right, .p17 .kz-line.is-new { animation-name: p17Enter; animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
 .p17 .kz-a-pop, .p17 .kz-a-stamp { animation-name: p17PopIn; animation-duration: .35s; animation-timing-function: ease-out; }
 .p17 .kz-a-out { animation-name: p17Out; animation-duration: .4s; animation-timing-function: ease-in; }
@@ -16971,93 +16550,64 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @keyframes p17Out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-14px) scale(.9); } }
 @keyframes p17Shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
 .p17 .kz-man > .kz-cut, .p17 .kz-stagebox .kz-brbox, .p17 .kz-br-tab, .p17 .kz-br-tool, .p17 .kz-br-page, .p17 .kz-br-bar { transition-timing-function: ease !important; }
-
-/* ПЕРЕХОД МЕЖДУ ЭКРАНАМИ «КЛУБКИ ШЕРСТИ» — в p17-trans.jsx (анимации — Web Animations: вещи
-   сматываются в клубки и укатываются, новые прикатываются и разматываются). */
-
 @media (prefers-reduced-motion: reduce) {
-  .p17 .kz-man.p17-man, .p17 .p17-man *,
-  .p17 .kz-wave-l, .p17 .kz-wave-r, .p17 .kz-zone::before { animation: none; }
-  .p17 .p17-lid { transition: none; }
+.p17 .kz-man.p17-man, .p17 .p17-man *,
+.p17 .kz-wave-l, .p17 .kz-wave-r, .p17 .kz-zone::before { animation: none; }
+.p17 .p17-lid { transition: none; }
 }
-
-/* ── ЧИТАЕМОСТЬ (заказчик, 30.10.2026: «где неудобно читать — исправь цвета») ─────────
-   Замер контраста по WCAG на всех экранах: текст — не ниже 4,5:1 (крупный — 3:1).
-   Яркий коралл #FF6957 остаётся украшением (рамка, точки, значки); где на коралле текст —
-   глубокий коралл #D63F31 (белый на нём 4,55). Скобки тегов — #C0392B (4,9 на жёлтом коде).
-   Мятный под белым текстом — #26805F; «верно» — #23874F. Мелкий серый — темнее. */
 .p17 { --p17-coral-t: #D63F31; --p17-coral-edge: #A92E22; --p17-red-t: #C0392B; --p17-muted: #5F6880; }
 .p17 .kz-tk-b { color: var(--p17-red-t); }
-/* Кнопки на коралле. */
 .p17 .kz-btn, .p17 .kz-btn.is-coral { background: var(--p17-coral-t); box-shadow: 0 5px 0 var(--p17-coral-edge); }
 .p17 .kz-btn:not(:disabled):active { box-shadow: 0 2px 0 var(--p17-coral-edge); }
 .p17 .kz-btn.is-teal, .p17 .kz-btn.is-ok { background: #23874F; box-shadow: 0 5px 0 #17633A; }
 .p17 .kz-btn.is-ghost { background: #fff; color: var(--p17-ink); }
-/* Неактивная кнопка (пока Коди говорит) — текст читается: варианты ответа видно и во время речи. */
 .p17 .kz-btn:disabled, .p17 .kz-btn.is-ghost:disabled { background: #F1F3F7; color: var(--p17-muted); border: 1.5px solid #E6E9F0; box-shadow: 0 3px 0 #E2E5EC; }
-/* Бирки html на рамке и в коллаже — глубокий коралл. */
 .p17 .kz-frame-lbl-top .kz-label-paper, .p17 .kz-frame-lbl-bot .kz-label-paper, .p17 .kz-label.kz-col-lbl-html .kz-label-paper {
-  background: var(--p17-coral-t); border-color: var(--p17-coral-t); box-shadow: 0 5px 0 var(--p17-coral-edge); }
-/* Включённая бирка (is-on) не светлеет до кремовой: у бирок html белый текст на коралле — на креме он пропадал
-   (заказчик, 30.10.2026, экран 3); бирки head / body тоже держат свой цвет. */
+background: var(--p17-coral-t); border-color: var(--p17-coral-t); box-shadow: 0 5px 0 var(--p17-coral-edge); }
 .p17 .kz-label.is-on.kz-frame-lbl-top .kz-label-paper, .p17 .kz-label.is-on.kz-frame-lbl-bot .kz-label-paper, .p17 .kz-label.is-on.kz-col-lbl-html .kz-label-paper { background: var(--p17-coral-t); }
 .p17 .kz-label.is-on.kz-col-lbl-head .kz-label-paper { background: #FFF0B8; }
 .p17 .kz-label.is-on.kz-col-lbl-body .kz-label-paper { background: #DDF8EA; }
-/* Подсвеченная строка кода: html — глубокий коралл, body — тёмная мята, head — жёлтая с тёмным текстом. */
 .p17 .kz-line.is-read, .p17 .kz-line.is-say { --sc: var(--p17-coral-t); }
 .p17 .kz-line.is-say-body { --sc: #26805F; }
 .p17 .kz-line.is-read .kz-tk-b, .p17 .kz-line.is-say .kz-tk-b { color: #fff; }
 .p17 .kz-line.is-say-head .kz-tk-b { color: var(--p17-red-t); }
-/* Экран 16: закрывающий </title> — тёмная плашка со светлым текстом. */
 .p17 .kz-q2-close .kz-tag { background: var(--p17-ink); border-radius: 7px; padding: 0 .18em; }
 .p17 .kz-q2-close .kz-tk-n { color: #fff; }
 .p17 .kz-q2-close .kz-tk-b { color: #FFB3A8; }
-/* Браузер: адрес и имя файла — темнее и чуть крупнее; кнопка «O‘ynash» на странице — глубокий коралл. */
 .p17 .kz-br-url { color: #6B7488; font-size: clamp(11.5px, 1.5dvh, 13px); }
 .p17 .kz-br-tab-t.is-file { color: #5F5848; }
 .p17 .kz-br-x::before, .p17 .kz-br-x::after { background: #6E6A5E; }
 .p17 .kz-cut.kz-bit-btn > .kz-cut-in { background: var(--p17-coral-t) !important; }
-/* Код: многоточие, поле ввода, подсказка в пустом поле. */
 .p17 .kz-line .kz-dim { color: #6F6656; }
 .p17 .kz-line .tk-input, .p17 .kz-line .kz-write .tk-input { color: #B42C6F; }
 .p17 .kz-line .kz-write .tk-input::placeholder, .p17 .kz-line .tk-input::placeholder { color: #7C7466; }
-/* «?» на рамке, подписи, «следующий урок». */
 .p17 .kz-frame-miss .kz-frame-miss-q { color: var(--p17-red-t); }
 .p17 .kz-msg { color: var(--p17-muted); }
 .p17 .kz-move-tip.is-on { color: var(--p17-red-t); }
 .p17 .kz-next b { color: #1F6AAE; }
-/* Мелкий текст на телефоне — крупнее: название на вкладке (на нём весь смысл урока), кнопка на
-   странице, код на экранах 2 и 12, подписи коллажа (было 10–12,5 px). */
 @media (max-width: 759px) {
-  .p17 .kz-br-tab { font-size: 13px; }
-  .p17 .kz-bit-btn span { font-size: 11.5px; }
-  .p17 .kz-s12 .kz-code, .p17 .kz-rd .kz-code { font-size: 13px; }
-  .p17 .kz-col-title { font-size: 12.5px; }
-  .p17 .kz-collage .kz-label-paper { font-size: 12.5px; }
+.p17 .kz-br-tab { font-size: 13px; }
+.p17 .kz-bit-btn span { font-size: 11.5px; }
+.p17 .kz-s12 .kz-code, .p17 .kz-rd .kz-code { font-size: 13px; }
+.p17 .kz-col-title { font-size: 12.5px; }
+.p17 .kz-collage .kz-label-paper { font-size: 12.5px; }
 }
-/* Запас высоты на низком телефоне (360 × 640) и на ноутбуке 1280 × 720. */
 @media (max-width: 759px) and (max-height: 680px) {
-  .p17 .kz-rd .kz-code { font-size: 12.5px; padding: 3px 6px; }
-  .p17 .kz-roles { gap: 5px; }
-  .p17 .kz-role { padding-top: 5px; padding-bottom: 5px; }
+.p17 .kz-rd .kz-code { font-size: 12.5px; padding: 3px 6px; }
+.p17 .kz-roles { gap: 5px; }
+.p17 .kz-role { padding-top: 5px; padding-bottom: 5px; }
 }
 @media (min-width: 760px) {
-  .p17 .kz-sheet .kz-s6 > .kz-col > .kz-br { --brh: 43dvh; }
+.p17 .kz-sheet .kz-s6 > .kz-col > .kz-br { --brh: 43dvh; }
 }
-
-/* ── БРАУЗЕР — КАК CHROME В WINDOWS (заказчик, 30.10.2026) ──────────────────────────
-   Светлая тема Chrome: серая полоса вкладок, белая активная вкладка со «скатами» внизу,
-   кнопки окна «— □ ✕» справа, белая панель со стрелками и адресной строкой-«таблеткой»,
-   шрифт Windows (Segoe UI). Без точек-светофора macOS. Подсветка вкладки на заданиях — прежняя. */
 .p17 .kz-br { --chr-strip: #DEE1E6; --chr-ink: #202124; --chr-icon: #5F6368; --chr-omni: #F1F3F4;
-  --chr-font: 'Segoe UI', 'Segoe UI Variable', system-ui, -apple-system, Roboto, sans-serif; }
+--chr-font: 'Segoe UI', 'Segoe UI Variable', system-ui, -apple-system, Roboto, sans-serif; }
 .p17 .kz-cut.kz-br-frame > .kz-cut-in { background: var(--chr-strip) !important; border-radius: 10px; box-shadow: inset 0 0 0 1px #C7CBD1; }
 .p17 .kz-cut.kz-br-frame { filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .14)) drop-shadow(0 2px 4px rgba(0, 0, 0, .08)); }
 .p17 .kz-br-bar { padding-left: 2%; gap: 4px; }
 .p17 .kz-br-bar::before { content: none; display: none; }
-/* Вкладка: белая, верхние углы скруглены, внизу — вогнутые «скаты» в полосу вкладок. */
 .p17 .kz-br-tab { --tabc: #FFFFFF; position: relative; background: var(--tabc); border-radius: 8px 8px 0 0; box-shadow: none;
-  color: var(--chr-ink); font-family: var(--chr-font); font-weight: 500; padding: 0 10px 0 9px; overflow: visible; }
+color: var(--chr-ink); font-family: var(--chr-font); font-weight: 500; padding: 0 10px 0 9px; overflow: visible; }
 .p17 .kz-br-tab::before, .p17 .kz-br-tab::after { content: ''; position: absolute; bottom: 0; width: 8px; height: 8px; pointer-events: none; }
 .p17 .kz-br-tab::before { left: -8px; background: radial-gradient(circle at 0 0, transparent 7.6px, var(--tabc) 8px); }
 .p17 .kz-br-tab::after { right: -8px; background: radial-gradient(circle at 100% 0, transparent 7.6px, var(--tabc) 8px); }
@@ -17067,24 +16617,19 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .p17 .kz-br-fav { border-radius: 3px; }
 .p17 .kz-br-x::before, .p17 .kz-br-x::after { background: var(--chr-icon); }
 .p17 .kz-br-plus::before, .p17 .kz-br-plus::after { background: var(--chr-icon); }
-/* Кнопки окна Windows справа: свернуть, развернуть, закрыть — тонкими тёмными линиями. */
 .p17 .kz-br-win { display: flex; align-self: stretch; align-items: center; margin-top: 0; padding-right: 2.5%; gap: clamp(12px, 2.2vw, 22px); }
 .p17 .kz-br-win i { opacity: 1; }
 .p17 .kz-w-min::before { background: var(--chr-ink); height: 1.2px; }
 .p17 .kz-w-max { border: 1.2px solid var(--chr-ink) !important; border-radius: 1px; }
 .p17 .kz-w-close::before, .p17 .kz-w-close::after { background: var(--chr-ink); width: 1.2px; }
-/* Панель инструментов — белая, сливается с активной вкладкой; стрелки и адрес — серые значки Chrome. */
 .p17 .kz-cut.kz-br-tool-bg > .kz-cut-in { background: #FFFFFF !important; border-radius: 0; box-shadow: inset 0 -1px 0 #DADCE0; }
 .p17 .kz-br-arrows i { border-color: var(--chr-icon); opacity: .9; }
 .p17 .kz-ar-r { opacity: .35 !important; }
 .p17 .kz-br-url { background: var(--chr-omni); color: var(--chr-ink); font-family: var(--chr-font); font-weight: 400; border-radius: 999px; }
 .p17 .kz-br-lock { width: 9px; height: 9px; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1.6px var(--chr-icon); }
 .p17 .kz-br-url.is-hl { background: #FFF1BB; box-shadow: 0 0 0 2px #FFD563; }
-/* Страница — белая, сразу под панелью, нижние углы окна скруглены. */
 .p17 .kz-cut.kz-br-paper > .kz-cut-in { background: #FFFFFF !important; border-radius: 0 0 6px 6px; box-shadow: none; }
 .p17 .kz-morph-p.is-name .kz-morph-t { color: #74284C; }
-/* Коллаж страницы (экраны 2, 12, 17): бирки компактные — садятся на край строки и не закрывают
-   текст; на телефоне коллаж крупнее (заказчик, 30.10.2026: «всё как будто прижимается»). */
 .p17 .kz-collage .kz-label-paper, .p17 .kz-label.kz-col-lbl-html .kz-label-paper, .p17 .kz-label.kz-col-lbl-head .kz-label-paper,
 .p17 .kz-label.kz-col-lbl-body .kz-label-paper { padding: 2px 9px 3px; border-width: 1.5px; border-radius: 10px; font-size: 12px; }
 .p17 .kz-collage .kz-label-paper { box-shadow: 0 3px 0 #E9ECF2; }
@@ -17093,149 +16638,104 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .p17 .kz-label.kz-col-lbl-body .kz-label-paper { box-shadow: 0 3px 0 #B5E6CD; }
 .p17 .kz-collage .kz-col-in { gap: 9%; }
 @media (max-width: 759px) {
-  .p17 .kz-s12 .kz-collage, .p17 .kz-rd .kz-collage { width: min(100%, 290px, 36dvh); }
-  .p17 .kz-collage .kz-label-paper { font-size: 11.5px; }
+.p17 .kz-s12 .kz-collage, .p17 .kz-rd .kz-collage { width: min(100%, 290px, 36dvh); }
+.p17 .kz-collage .kz-label-paper { font-size: 11.5px; }
 }
-
-/* Экран 8 (body) на телефоне: человечку — своё место над браузером, браузер и код компактнее
-   (заказчик, 30.10.2026: «многовато текста, для человечка мало пространства»). */
 @media (max-width: 759px) {
-  .p17 .kz-scene.kz-s9 { gap: 6px; }
-  .p17 .kz-scene.kz-s9 > .kz-stagebox { flex: 0 0 auto; height: auto; width: min(48vw, 24.5dvh); }
-  .p17 .kz-scene.kz-s9 > .kz-stagebox .kz-manbox { inset: 4% 8% 2% 8%; }
-  .p17 .kz-sheet .kz-s9 > .kz-col > .kz-br:not(.is-short) { --brh: 23dvh; max-width: min(100%, calc(var(--brh) * 1.52)); align-self: center; width: 100%; }
-  .p17 .kz-s9 .kz-col { gap: 6px; }
-  .p17 .kz-s9 .kz-code { padding-top: 3px; padding-bottom: 3px; }
-  .p17 .kz-s9 .kz-br-tab-t { font-size: 11.5px; letter-spacing: -.1px; }
-  .p17 .kz-s9 .kz-br-tab { max-width: 68%; padding: 0 8px; gap: 5px; }
-  .p17 .kz-s9 .kz-br-win { gap: 8px; padding-right: 2%; }
+.p17 .kz-scene.kz-s9 { gap: 6px; }
+.p17 .kz-scene.kz-s9 > .kz-stagebox { flex: 0 0 auto; height: auto; width: min(48vw, 24.5dvh); }
+.p17 .kz-scene.kz-s9 > .kz-stagebox .kz-manbox { inset: 4% 8% 2% 8%; }
+.p17 .kz-sheet .kz-s9 > .kz-col > .kz-br:not(.is-short) { --brh: 23dvh; max-width: min(100%, calc(var(--brh) * 1.52)); align-self: center; width: 100%; }
+.p17 .kz-s9 .kz-col { gap: 6px; }
+.p17 .kz-s9 .kz-code { padding-top: 3px; padding-bottom: 3px; }
+.p17 .kz-s9 .kz-br-tab-t { font-size: 11.5px; letter-spacing: -.1px; }
+.p17 .kz-s9 .kz-br-tab { max-width: 68%; padding: 0 8px; gap: 5px; }
+.p17 .kz-s9 .kz-br-win { gap: 8px; padding-right: 2%; }
 }
-/* Бирка body на человечке — сбоку от свитшота, «хвостиком» к телу (точку даёт сборка). */
 .p17 .kz-label.kz-s9-lbl.is-man { translate: 10px -50%; scale: .78; transform-origin: 0 50%; }
 .p17 .kz-label.kz-s9-lbl.is-man .kz-label-paper { position: relative; }
 .p17 .kz-label.kz-s9-lbl.is-man .kz-label-paper::before { content: ''; position: absolute; left: -11px; top: 50%; translate: 0 -50%;
-  border: 8px solid transparent; border-left: 0; border-right: 11px solid #fff; filter: drop-shadow(-2px 0 0 #EEF0F4); }
+border: 8px solid transparent; border-left: 0; border-right: 11px solid #fff; filter: drop-shadow(-2px 0 0 #EEF0F4); }
 @media (max-width: 759px) and (max-height: 600px) {
-  .p17 .kz-scene.kz-s9 > .kz-stagebox { width: min(42vw, 21dvh); }
-  .p17 .kz-sheet .kz-s9 > .kz-col > .kz-br:not(.is-short) { --brh: 21dvh; }
+.p17 .kz-scene.kz-s9 > .kz-stagebox { width: min(42vw, 21dvh); }
+.p17 .kz-sheet .kz-s9 > .kz-col > .kz-br:not(.is-short) { --brh: 21dvh; }
 }
-
-/* Экран 11 (head / body) на телефоне: зоны одна под другой, а не рядом
-   (заказчик, 30.10.2026: «сделать сверху вниз») — сверху голова head, под ней тело body. */
 @media (max-width: 759px) {
-  .p17 .kz-zones { grid-template-columns: 1fr; gap: 10px; }
-  .p17 .kz-sheet-body > .kz-tray { gap: 6px; }
-  .p17 .kz-zones .kz-zone { min-height: clamp(66px, 11.5dvh, 110px); margin-top: 24px; }
-  .p17 .kz-zones .kz-zone-in { gap: 5px; padding: 6px 10px; }
-  .p17 .kz-zones .kz-zone::after { left: 28%; right: 28%; }
-  /* Бирки head / body — в левом верхнем углу зоны (заказчик, 30.10.2026, по скриншоту). */
-  .p17 .kz-zones .kz-zone-in > .kz-label { align-self: flex-start; margin: -22px 0 0 4px; }
+.p17 .kz-zones { grid-template-columns: 1fr; gap: 10px; }
+.p17 .kz-sheet-body > .kz-tray { gap: 6px; }
+.p17 .kz-zones .kz-zone { min-height: clamp(66px, 11.5dvh, 110px); margin-top: 24px; }
+.p17 .kz-zones .kz-zone-in { gap: 5px; padding: 6px 10px; }
+.p17 .kz-zones .kz-zone::after { left: 28%; right: 28%; }
+.p17 .kz-zones .kz-zone-in > .kz-label { align-self: flex-start; margin: -22px 0 0 4px; }
 }
 @media (max-width: 759px) and (max-height: 600px) {
-  .p17 .kz-zones .kz-zone { margin-top: 22px; }
-  .p17 .kz-zones { gap: 8px; }
+.p17 .kz-zones .kz-zone { margin-top: 22px; }
+.p17 .kz-zones { gap: 8px; }
 }
-
-/* Экран 6 (head) на телефоне: человечка нажимают (голова, капсула с названием) — ему своё место
-   над браузером, браузер и код компактнее (как экран 8). */
 @media (max-width: 759px) {
-  .p17 .kz-scene.kz-s6 { gap: 6px; }
-  .p17 .kz-scene.kz-s6 > .kz-stagebox { flex: 0 0 auto; height: auto; width: min(44vw, 22dvh); }
-  .p17 .kz-scene.kz-s6 > .kz-stagebox .kz-manbox { inset: 6% 6% 1% 6%; }
-  .p17 .kz-sheet .kz-s6 > .kz-col > .kz-br:not(.is-short) { --brh: 20dvh; max-width: min(100%, calc(var(--brh) * 1.52)); align-self: center; width: 100%; }
-  .p17 .kz-s6 .kz-col { gap: 6px; }
-  .p17 .kz-s6 .kz-code { padding-top: 3px; padding-bottom: 3px; }
-  .p17 .kz-s6 .kz-br-tab-t { font-size: 11.5px; letter-spacing: -.1px; }
-  .p17 .kz-s6 .kz-br-tab { max-width: 68%; padding: 0 8px; gap: 5px; }
-  .p17 .kz-s6 .kz-br-win { gap: 8px; padding-right: 2%; }
+.p17 .kz-scene.kz-s6 { gap: 6px; }
+.p17 .kz-scene.kz-s6 > .kz-stagebox { flex: 0 0 auto; height: auto; width: min(44vw, 22dvh); }
+.p17 .kz-scene.kz-s6 > .kz-stagebox .kz-manbox { inset: 6% 6% 1% 6%; }
+.p17 .kz-sheet .kz-s6 > .kz-col > .kz-br:not(.is-short) { --brh: 20dvh; max-width: min(100%, calc(var(--brh) * 1.52)); align-self: center; width: 100%; }
+.p17 .kz-s6 .kz-col { gap: 6px; }
+.p17 .kz-s6 .kz-code { padding-top: 3px; padding-bottom: 3px; }
+.p17 .kz-s6 .kz-br-tab-t { font-size: 11.5px; letter-spacing: -.1px; }
+.p17 .kz-s6 .kz-br-tab { max-width: 68%; padding: 0 8px; gap: 5px; }
+.p17 .kz-s6 .kz-br-win { gap: 8px; padding-right: 2%; }
 }
-
-/* Экран 1, браузер → человечек (заказчик, 30.10.2026: «пересбор странно выглядит»): куски браузера
-   летят к частям, и по пути человечек проявляется на их месте, а куски тают — перетекают в него,
-   а не застывают цветными «таблетками» и не сменяются им рывком. */
 .p17 .kz-s1.is-morph .kz-s1-man.is-ghost { visibility: visible; animation: p17GhostIn .6s ease-out .6s both; }
 .p17 .kz-s1.is-morph .kz-morph-p.is-fly { animation: p17PieceOut .5s ease-in .5s forwards; }
 @keyframes p17GhostIn { from { opacity: 0; scale: .96; } to { opacity: 1; scale: 1; } }
 @keyframes p17PieceOut { to { opacity: 0; scale: .7; } }
 @media (prefers-reduced-motion: reduce) {
-  .p17 .kz-s1.is-morph .kz-s1-man.is-ghost, .p17 .kz-s1.is-morph .kz-morph-p.is-fly, .p17 .kz-man > .p17-title, .p17 .p17-call { animation: none; }
+.p17 .kz-s1.is-morph .kz-s1-man.is-ghost, .p17 .kz-s1.is-morph .kz-morph-p.is-fly, .p17 .kz-man > .p17-title, .p17 .p17-call { animation: none; }
 }
-
-/* На телефоне коллаж и браузер — во всю ширину, насколько позволяет высота экрана (заказчик, 31.10.2026:
-   «порой кажутся маленькими, растянуть на всю длину»). Ширину ограничивает только остаток высоты:
-   на низком телефоне (до 690 px) — как раньше, на высоком — от края до края. */
 @media (max-width: 759px) and (min-height: 690px) {
-  .p17 .kz-s12 .kz-collage, .p17 .kz-rd .kz-collage { width: min(100%, calc((100dvh - 447px) * 1.25)); }
-  .p17.b-stage .kz-s15 .kz-collage { width: min(100%, calc((100dvh - 425px) * 1.25)); }
-  .p17 .kz-sheet .kz-s6 > .kz-col > .kz-br:not(.is-short) { --brh: calc(100dvh - 481px); }
-  .p17 .kz-sheet .kz-s9 > .kz-col > .kz-br:not(.is-short) { --brh: calc(100dvh - 470px); }
+.p17 .kz-s12 .kz-collage, .p17 .kz-rd .kz-collage { width: min(100%, calc((100dvh - 447px) * 1.25)); }
+.p17.b-stage .kz-s15 .kz-collage { width: min(100%, calc((100dvh - 425px) * 1.25)); }
+.p17 .kz-sheet .kz-s6 > .kz-col > .kz-br:not(.is-short) { --brh: calc(100dvh - 481px); }
+.p17 .kz-sheet .kz-s9 > .kz-col > .kz-br:not(.is-short) { --brh: calc(100dvh - 470px); }
 }
-
-/* Проверка «от и до» (31.10.2026): расположение на телефоне. */
-/* Строка «читает» маркером — полоса под текстом, а не поперёк (строки у нас ниже, чем в бумажном уроке). */
 .p17 .kz-line.kz-sweep::after { bottom: 1px; height: 3px; }
-/* Строка title в коллаже — в одну строку: шрифт по ширине коллажа (было: «Mening / saytim» в две строки). */
 .p17 .kz-collage { container-type: inline-size; }
 .p17 .kz-collage .kz-col-title { white-space: nowrap; font-size: clamp(9.5px, 4.7cqw, 13px); }
-/* Панель «Barakalla!» / подсказки всегда поверх листа: на низком телефоне код заходил на неё сверху
-   и закрывал галочку (экраны 14, 15). Пока панель открыта, браузер на телефоне ниже — чтобы код
-   над ней помещался целиком. */
 .p17.b-stage .stage-nav.b-sheet { position: relative; z-index: 30; }
 @media (max-width: 759px) {
-  .p17.b-stage:has(.b-sheet) .kz-sheet .kz-col > .kz-br:not(.is-short) { --brh: 19dvh; }
+.p17.b-stage:has(.b-sheet) .kz-sheet .kz-col > .kz-br:not(.is-short) { --brh: 19dvh; }
 }
 @media (max-width: 759px) {
-  .p17.b-stage:has(.b-sheet) .kz-sheet .kz-col > .kz-br:not(.is-short) { max-width: min(100%, calc(var(--brh) * 1.52)); align-self: center; width: 100%; }
-  .p17.b-stage:has(.b-sheet) .kz-sheet .kz-col > .kz-br.is-short { max-width: min(100%, calc(16dvh * 2.16)); align-self: center; width: 100%; }
+.p17.b-stage:has(.b-sheet) .kz-sheet .kz-col > .kz-br:not(.is-short) { max-width: min(100%, calc(var(--brh) * 1.52)); align-self: center; width: 100%; }
+.p17.b-stage:has(.b-sheet) .kz-sheet .kz-col > .kz-br.is-short { max-width: min(100%, calc(16dvh * 2.16)); align-self: center; width: 100%; }
 }
-/* Бирки html на рамке (экраны 3–5) на телефоне — на самой рамке, не на вкладке браузера и не на кнопке «O‘ynash»
-   (на ноутбуке браузер в рамке крупнее, бирки и так их не закрывают). */
 @media (max-width: 759px) {
-  .p17 .kz-frame-lbl-top { top: -9%; left: -3%; }
-  .p17 .kz-frame-lbl-bot { bottom: -10%; right: -3%; }
+.p17 .kz-frame-lbl-top { top: -9%; left: -3%; }
+.p17 .kz-frame-lbl-bot { bottom: -10%; right: -3%; }
 }
-/* Бирка body на окне (экран 8) — в нижнем левом углу страницы (точку даёт сборка). */
 .p17 .kz-label.kz-s9-lbl.is-win { translate: 0 -100%; scale: .8; transform-origin: 0 100%; }
-/* ── ОБЛИК «РЕДАКТОР» (тестовый урок 28, 02.11.2026) ─────────────────────────────────
-   Герой экрана — код и его результат. Рабочая область — как среда разработчика: светлый стол
-   в точечной сетке, код — в тёмном редакторе с номерами строк и подсветкой синтаксиса как в
-   VS Code, браузер — настоящий Chrome, подсветка — как у инспектора DevTools (голубая заливка
-   с рамкой). Оболочка (шапка, низ, панели «Barakalla!», ошибки и подсказки) — игровая, но
-   плоская: без «нажимных» теней, системный шрифт. Движение короткое (0,2–0,35 с), без пружинок.
-   Части документа: html — оранжевый HTML5, head — фиолетовый, body — бирюзовый.
-   02.11.2026 (заказчик: «синий вообще не подходит, основной цвет — оранжевый»): все акценты (кнопки,
-   выделение, подсветка, текущая строка редактора) — оранжевый CoddyCamp #FA4F28 / #D53A17; синими
-   остались только имена тегов в тёмном редакторе — это подсветка синтаксиса, как в VS Code.
-   Лежит поверх p17.css (оттуда — только раскладка экранов на телефоне и снятие бумаги).
-   02.11.2026: шапка и низ с панелями результата — по дизайну уроков CoddyCamp LMS (блок в конце). */
-/* Шрифт Inter — ресурсы WOFF2 урока, грузит канон (useLmsPlatform). */
-/* LMS: кнопка «X» платформы — слева сверху (8–44 px): шапка урока начинается с 52 px (валидатор IT, B09). */
 .r28.b-stage .stage-header.b-head.cc-head { padding-left: 52px; }
 .r28 {
-  --r-bg: #F4F5F7; --r-dot: #D5DAE1; --r-panel: #FFFFFF; --r-line: #E2E8F0; --r-edge: #CBD5E1;
-  --r-ink: #0F172A; --r-ink2: #334155; --r-muted: #64748B;
-  --r-html: #E44D26; --r-html-t: #C2410C; --r-head: #7C5CFA; --r-head-t: #6D28D9; --r-body: #0FA38E; --r-body-t: #0F766E;
-  --r-pri: #FA4F28; --r-pri-d: #D53A17;
-  --r-insp: rgba(250, 79, 40, .14); --r-insp-edge: #FA4F28;
-  --r-ed: #1E1E1E; --r-ed2: #252526; --r-ed-ln: #6E7681; --r-ed-tx: #D4D4D4; --r-ed-tag: #569CD6; --r-ed-br: #808080; --r-ed-sel: #264F78;
-  --r-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --r-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
-  --p17-font: var(--r-font); --p17-ink: var(--r-ink); --p17-muted: var(--r-muted); --p17-coral: var(--r-html); --p17-coral-t: var(--r-html-t);
-  --p17-red-t: var(--r-html-t);
+--r-bg: #F4F5F7; --r-dot: #D5DAE1; --r-panel: #FFFFFF; --r-line: #E2E8F0; --r-edge: #CBD5E1;
+--r-ink: #0F172A; --r-ink2: #334155; --r-muted: #64748B;
+--r-html: #E44D26; --r-html-t: #C2410C; --r-head: #7C5CFA; --r-head-t: #6D28D9; --r-body: #0FA38E; --r-body-t: #0F766E;
+--r-pri: #FA4F28; --r-pri-d: #D53A17;
+--r-insp: rgba(250, 79, 40, .14); --r-insp-edge: #FA4F28;
+--r-ed: #1E1E1E; --r-ed2: #252526; --r-ed-ln: #6E7681; --r-ed-tx: #D4D4D4; --r-ed-tag: #569CD6; --r-ed-br: #808080; --r-ed-sel: #264F78;
+--r-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+--r-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+--p17-font: var(--r-font); --p17-ink: var(--r-ink); --p17-muted: var(--r-muted); --p17-coral: var(--r-html); --p17-coral-t: var(--r-html-t);
+--p17-red-t: var(--r-html-t);
 }
-
-/* ── РАМКА: токены B — синий акцент, системный шрифт, плоские кнопки ─────────────── */
 .r28.b-stage {
-  --b-ink: #0F172A; --b-ink2: #334155; --b-ink3: #64748B; --b-line: #E2E8F0; --b-edge: #CBD5E1; --b-track: #E2E8F0;
-  --b-pri: #FA4F28; --b-pri-edge: #D53A17; --b-pri-soft: #FFEDE5; --b-pri-text: #D53A17; --b-pri-ring: #FFD3C6;
-  --b-hint: #F59E0B; --b-hint-edge: #D97706; --b-hint-soft: #FFFBEB; --b-hint-text: #92400E;
-  --b-err: #DC2626; --b-err-edge: #B91C1C; --b-err-soft: #FEF2F2; --b-err-text: #B91C1C;
-  --b-tip: #F59E0B; --b-tip-edge: #D97706; --b-tip-soft: #FFFBEB; --b-tip-text: #92400E;
-  --b-acc: #7C5CFA; --b-acc-edge: #6D28D9; --b-acc-soft: #EDE9FE; --b-acc-text: #5B21B6;
-  --b-ok: #16A34A; --b-ok-edge: #15803D; --b-ok-soft: #F0FDF4; --b-ok-text: #15803D;
-  --b-off-bg: #EEF1F5; --b-off-edge: #E2E8F0; --b-off-text: #94A3B8;
-  --b-ease: cubic-bezier(.2, .7, .2, 1);
-  --b-font: var(--r-font);
+--b-ink: #0F172A; --b-ink2: #334155; --b-ink3: #64748B; --b-line: #E2E8F0; --b-edge: #CBD5E1; --b-track: #E2E8F0;
+--b-pri: #FA4F28; --b-pri-edge: #D53A17; --b-pri-soft: #FFEDE5; --b-pri-text: #D53A17; --b-pri-ring: #FFD3C6;
+--b-hint: #F59E0B; --b-hint-edge: #D97706; --b-hint-soft: #FFFBEB; --b-hint-text: #92400E;
+--b-err: #DC2626; --b-err-edge: #B91C1C; --b-err-soft: #FEF2F2; --b-err-text: #B91C1C;
+--b-tip: #F59E0B; --b-tip-edge: #D97706; --b-tip-soft: #FFFBEB; --b-tip-text: #92400E;
+--b-acc: #7C5CFA; --b-acc-edge: #6D28D9; --b-acc-soft: #EDE9FE; --b-acc-text: #5B21B6;
+--b-ok: #16A34A; --b-ok-edge: #15803D; --b-ok-soft: #F0FDF4; --b-ok-text: #15803D;
+--b-off-bg: #EEF1F5; --b-off-edge: #E2E8F0; --b-off-text: #94A3B8;
+--b-ease: cubic-bezier(.2, .7, .2, 1);
+--b-font: var(--r-font);
 }
 .r28.b-stage .stage-header.b-head { border-bottom: 1px solid var(--b-line); }
 .r28 .b-prog { gap: 3px; }
@@ -17248,50 +16748,41 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .b-chip { border-radius: 6px; font: 600 13px/1 var(--r-mono); letter-spacing: -.2px; text-transform: lowercase; }
 .r28.b-stage .stage-nav { border-top: 1px solid var(--b-line); }
 .r28.b-stage .stage-nav .btn-accent, .r28.b-stage .stage-nav .btn-ghost, .r28 .b-btn-hint {
-  border-width: 1px; border-bottom-width: 1px; border-radius: 10px; font-weight: 600; font-size: 17px; height: 50px; min-height: 50px; }
+border-width: 1px; border-bottom-width: 1px; border-radius: 10px; font-weight: 600; font-size: 17px; height: 50px; min-height: 50px; }
 .r28.b-stage .stage-nav .btn-accent:not(:disabled):hover { background: var(--b-pri-edge); }
 .r28.b-stage .stage-nav .btn-accent:not(:disabled):active, .r28.b-stage .stage-nav .btn-ghost:active, .r28 .b-btn-hint:active {
-  transform: scale(.98); border-bottom-width: 1px; }
+transform: scale(.98); border-bottom-width: 1px; }
 .r28 .b-sheet { border-top-width: 2px !important; }
 .r28 .b-sheet-ic { width: 40px; height: 40px; border-radius: 10px; }
 .r28 .b-sheet-tx b { font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
 .r28 .b-sheet-tx p { font-size: 16px; color: var(--r-ink2); }
 @media (max-width: 759px) {
-  .r28 .b-prog i { height: 5px; }
-  .r28.b-stage .b-head .ctl-btn { border-bottom-width: 1px; border-radius: 9px; }
-  .r28.b-stage .stage-nav .btn-accent, .r28.b-stage .stage-nav .btn-ghost, .r28 .b-btn-hint { height: 48px; min-height: 48px; font-size: 17px; }
-  .r28 .b-sheet { border-radius: 14px 14px 0 0; }
-  .r28 .b-sheet-ic { width: 30px; height: 30px; border-radius: 8px; }
-  .r28 .b-sheet-tx b { font-size: 18px; line-height: 30px; }
-  .r28 .b-sheet-tx p { font-size: 14.5px; }
+.r28 .b-prog i { height: 5px; }
+.r28.b-stage .b-head .ctl-btn { border-bottom-width: 1px; border-radius: 9px; }
+.r28.b-stage .stage-nav .btn-accent, .r28.b-stage .stage-nav .btn-ghost, .r28 .b-btn-hint { height: 48px; min-height: 48px; font-size: 17px; }
+.r28 .b-sheet { border-radius: 14px 14px 0 0; }
+.r28 .b-sheet-ic { width: 30px; height: 30px; border-radius: 8px; }
+.r28 .b-sheet-tx b { font-size: 18px; line-height: 30px; }
+.r28 .b-sheet-tx p { font-size: 14.5px; }
 }
-/* Вещь, которую просят нажать (экраны 3 и 6), — не прыгает, а обведена пульсирующей рамкой. */
 .r28 .b16-tapme { animation: r28Tap 1.4s ease-in-out infinite; }
 .r28 .kz-man .b16-tapme { filter: none; }
 @keyframes r28Tap { 0%, 100% { outline: 2px solid rgba(250, 79, 40, .0); outline-offset: 2px; } 50% { outline: 2px solid rgba(250, 79, 40, .9); outline-offset: 5px; } }
-
-/* ── СТОЛ ─────────────────────────────────────────────────────────────────────── */
 .r28.b-stage .stage-content { background-color: var(--r-bg);
-  background-image: radial-gradient(circle, var(--r-dot) 1px, transparent 1.4px); background-size: 20px 20px; background-position: -10px -10px; }
+background-image: radial-gradient(circle, var(--r-dot) 1px, transparent 1.4px); background-size: 20px 20px; background-position: -10px -10px; }
 .r28 .kz-sheet { position: relative; }
 .r28 .kz-sheet, .r28 .kz-sheet button, .r28 .kz-sheet input, .r28 .kz-sheet textarea { font-family: var(--r-font); }
 .r28 .kz-deco { display: none; }
-
-/* ── ДЕТАЛИ: плоские, с тонкой рамкой; никаких наклонов и «нажимных» теней ─────────── */
 .r28 .kz-cut { filter: none; }
 .r28 .kz-cut-in { border-radius: 8px; box-shadow: none; }
 .r28 .kz-cut.is-hl { filter: none; }
 .r28 .kz-cut.is-hl > .kz-cut-in { box-shadow: 0 0 0 2px var(--r-insp-edge); }
-
-/* Строка задания — карточка с синей полосой слева, как заметка в задаче. */
 .r28 .kz-ask { border-radius: 10px; background: var(--r-panel); color: var(--r-ink); border: 1px solid var(--r-line);
-  box-shadow: inset 3px 0 0 var(--r-pri), 0 1px 2px rgba(15, 23, 42, .05); padding: 8px 14px 8px 16px;
-  font: 600 clamp(15px, 2.1dvh, 18px)/1.3 var(--r-font); letter-spacing: -.1px; }
+box-shadow: inset 3px 0 0 var(--r-pri), 0 1px 2px rgba(15, 23, 42, .05); padding: 8px 14px 8px 16px;
+font: 600 clamp(15px, 2.1dvh, 18px)/1.3 var(--r-font); letter-spacing: -.1px; }
 .r28 .kz-ask-n { border-radius: 5px; background: #FFF1EC; color: var(--r-pri-d); font: 600 12px/20px var(--r-mono); }
-
-/* Кнопки на листе — плоские, синие; второстепенные — белые с рамкой. */
 .r28 .kz-btn { border-radius: 8px; font: 600 16px/1.2 var(--r-font); background: var(--r-pri); color: #fff; box-shadow: none; border: 1px solid var(--r-pri-d);
-  transition: background .15s, transform .1s; }
+transition: background .15s, transform .1s; }
 .r28 .kz-btn, .r28 .kz-btn.is-coral { background: var(--r-pri); box-shadow: none; }
 .r28 .kz-btn:not(:disabled):hover { background: var(--r-pri-d); }
 .r28 .kz-btn:not(:disabled):active { transform: scale(.98); box-shadow: none; }
@@ -17300,18 +16791,14 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .kz-btn.is-ghost:not(:disabled):hover { background: #F8FAFC; }
 .r28 .kz-btn.is-sel { background: #FFF1EC; color: var(--r-ink); border-color: var(--r-pri); box-shadow: 0 0 0 3px #FFD3C6; }
 .r28 .kz-btn:disabled, .r28 .kz-btn.is-ghost:disabled { background: #F1F5F9; color: var(--r-muted); border: 1px solid var(--r-line); box-shadow: none; }
-
-/* Теги вне редактора: имя — синее, скобки — серые (как в редакторе, только на светлом). */
 .r28 .kz-tk-b { color: #D53A17; }
 .r28 .kz-tk-n { color: #1E1B39; }
 .r28 .kz-tag, .r28 .kz-label-paper, .r28 .kz-scrap-tag, .r28 .kz-scrap-code { font-family: var(--r-mono); }
-
-/* Бирки-теги — токены: белые, тонкая рамка, моноширинный шрифт. На рамке html — оранжевые. */
 .r28 .kz-label-paper { border-radius: 6px; padding: 3px 10px 4px; background: #fff; border: 1px solid var(--r-edge);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, .08); font: 600 clamp(15px, 2.6dvh, 21px)/1.2 var(--r-mono); }
+box-shadow: 0 1px 2px rgba(15, 23, 42, .08); font: 600 clamp(15px, 2.6dvh, 21px)/1.2 var(--r-mono); }
 .r28 .kz-frame-lbl-top .kz-label-paper, .r28 .kz-frame-lbl-bot .kz-label-paper, .r28 .kz-label.kz-col-lbl-html .kz-label-paper,
 .r28 .kz-label.is-on.kz-frame-lbl-top .kz-label-paper, .r28 .kz-label.is-on.kz-frame-lbl-bot .kz-label-paper, .r28 .kz-label.is-on.kz-col-lbl-html .kz-label-paper {
-  background: var(--r-html-t); border-color: var(--r-html-t); box-shadow: 0 1px 2px rgba(15, 23, 42, .15); }
+background: var(--r-html-t); border-color: var(--r-html-t); box-shadow: 0 1px 2px rgba(15, 23, 42, .15); }
 .r28 .kz-frame-lbl-top .kz-tk-b, .r28 .kz-frame-lbl-bot .kz-tk-b, .r28 .kz-label.kz-col-lbl-html .kz-tk-b { color: #FED7C3; }
 .r28 .kz-label.kz-col-lbl-head .kz-label-paper, .r28 .kz-label.is-on.kz-col-lbl-head .kz-label-paper { background: #EDE9FE; border-color: #C4B5FD; box-shadow: none; }
 .r28 .kz-label.kz-col-lbl-head .kz-tk-n { color: var(--r-head-t); }
@@ -17319,23 +16806,21 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .kz-label.kz-col-lbl-body .kz-tk-n { color: var(--r-body-t); }
 .r28 .kz-label.is-on .kz-label-paper { background: #FFF1EC; }
 .r28 .kz-label.is-spot::after { border-radius: 8px; inset: -6px -8px; border: 2px solid var(--r-insp-edge); background: var(--r-insp);
-  box-shadow: none; z-index: -1; animation: r28Pop .2s ease-out both; }
+box-shadow: none; z-index: -1; animation: r28Pop .2s ease-out both; }
 .r28 .kz-collage .kz-label-paper, .r28 .kz-label.kz-col-lbl-html .kz-label-paper, .r28 .kz-label.kz-col-lbl-head .kz-label-paper,
 .r28 .kz-label.kz-col-lbl-body .kz-label-paper { padding: 1px 7px 2px; border-radius: 5px; font-size: 12px; box-shadow: none; }
-
-/* ── РЕДАКТОР КОДА: тёмная тема VS Code, вкладка файла, номера строк, подсветка синтаксиса ── */
 .r28 .kz-code { background: var(--r-ed); border-radius: 10px; padding: 0 0 8px; gap: 0; counter-reset: r28ln;
-  font: 500 clamp(13.5px, 1.9dvh, 16px)/1.5 var(--r-mono); color: var(--r-ed-tx); overflow: hidden;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, .12), 0 8px 24px rgba(15, 23, 42, .12); }
+font: 500 clamp(13.5px, 1.9dvh, 16px)/1.5 var(--r-mono); color: var(--r-ed-tx); overflow: hidden;
+box-shadow: 0 1px 2px rgba(15, 23, 42, .12), 0 8px 24px rgba(15, 23, 42, .12); }
 .r28 .kz-code::before { content: 'index.html'; display: block; flex: none; align-self: stretch; margin-bottom: 6px; padding: 6px 12px 6px 30px;
-  background: var(--r-ed2) linear-gradient(var(--r-ed), var(--r-ed)) no-repeat 0 0 / 116px 100%; color: #CCCCCC;
-  font: 500 12px/18px var(--r-font); box-shadow: inset 0 -1px 0 #333;
-  -webkit-mask: none; position: relative; }
+background: var(--r-ed2) linear-gradient(var(--r-ed), var(--r-ed)) no-repeat 0 0 / 116px 100%; color: #CCCCCC;
+font: 500 12px/18px var(--r-font); box-shadow: inset 0 -1px 0 #333;
+-webkit-mask: none; position: relative; }
 .r28 .kz-code::after { content: ''; position: absolute; left: 12px; top: 11px; width: 10px; height: 10px; border-radius: 2px; background: var(--r-html); }
 .r28 .kz-line { min-height: 0; padding: 1px 12px 1px calc(3.1em + var(--d, 0) * 1.25em); border-radius: 0; background: transparent; box-shadow: none;
-  color: var(--r-ed-tx); font: inherit; }
+color: var(--r-ed-tx); font: inherit; }
 .r28 .kz-line::before { counter-increment: r28ln; content: counter(r28ln); position: absolute; left: 0; width: 2.2em; text-align: right;
-  color: var(--r-ed-ln); font: inherit; pointer-events: none; }
+color: var(--r-ed-ln); font: inherit; pointer-events: none; }
 .r28 .kz-line .kz-tk-b { color: var(--r-ed-br); }
 .r28 .kz-line .kz-tk-n { color: var(--r-ed-tag); }
 .r28 .kz-line .kz-txt { color: var(--r-ed-tx); font-family: var(--r-mono); font-weight: 500; }
@@ -17345,18 +16830,16 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .kz-line.is-sel { background: var(--r-ed-sel); box-shadow: none; }
 .r28 .kz-line.kz-tap { color: var(--r-ed-tx); }
 .r28 .kz-line.kz-tap:not(:disabled):hover { background: #2A2D2E; }
-/* Строка, которую читает браузер или о которой говорит Коди, — фон и полоса цвета её части. */
 .r28 .kz-line.is-read, .r28 .kz-line.is-say { --sc: var(--r-html); background: color-mix(in srgb, var(--sc) 26%, transparent);
-  box-shadow: inset 3px 0 0 var(--sc); color: var(--r-ed-tx); }
+box-shadow: inset 3px 0 0 var(--sc); color: var(--r-ed-tx); }
 .r28 .kz-line.is-say-head { --sc: var(--r-head); }
 .r28 .kz-line.is-say-body { --sc: var(--r-body); }
 .r28 .kz-line.is-read .kz-tk-n, .r28 .kz-line.is-say .kz-tk-n, .r28 .kz-line.is-say-head .kz-tk-n { color: #9CDCFE; }
 .r28 .kz-line.is-read .kz-tk-b, .r28 .kz-line.is-say .kz-tk-b, .r28 .kz-line.is-say-head .kz-tk-b { color: #B5B5B5; }
 .r28 .kz-line.is-read .kz-txt, .r28 .kz-line.is-say .kz-txt, .r28 .kz-line.is-say-head .kz-txt { color: #FFFFFF; }
 .r28 .kz-line.kz-sweep::after { background: #FA4F28; }
-/* Поле ввода в строке — как поле редактора: тёмное, синяя рамка в фокусе, курсор-черта. */
 .r28 .kz-line .tk-input, .r28 .kz-line .kz-write .tk-input { background: #2D2D30; color: #CE9178; border: 1px solid #3C3C3C; border-radius: 4px;
-  font: 500 16px/1.3 var(--r-mono); }
+font: 500 16px/1.3 var(--r-mono); }
 .r28 .kz-line .tk-input:focus, .r28 .kz-line .kz-write .tk-input:focus { background: #1E1E1E; border: 1px solid #FA4F28; }
 .r28 .kz-line .kz-write .tk-input { border-style: dashed; border-color: #FA4F28; }
 .r28 .kz-line .kz-write .tk-input::placeholder, .r28 .kz-line .tk-input::placeholder { color: #8A8A8A; font: italic 500 14px var(--r-font); }
@@ -17364,15 +16847,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .kz-dash { border-color: rgba(255, 255, 255, .25); }
 .r28 .kz-move-b { border-radius: 4px; background: #333; border: 1px solid #444; box-shadow: none; color: #CCC; }
 .r28 .kz-move-tip-k { background: #fff; border: 1px solid var(--r-edge); box-shadow: none; }
-/* «Верно или нет» (заказчик, 05.11.2026): код — во всю ширину колонки, как карточка Коди и кнопки, а не узким блоком посередине. */
 .r28 .kz-q2 .kz-col > .kz-code { align-self: center; width: min(100%, 520px); }
 .r28 .kz-q2-close .kz-tag { background: #264F78; border-radius: 3px; }
 .r28 .kz-q2-close .kz-tk-n { color: #fff; }
 .r28 .kz-q2-close .kz-tk-b { color: #CCC; }
-
-/* Плитки-токены в лотке и за пальцем. */
 .r28 .kz-scrap, .r28 .kz-ghost-in, .r28 .kz-hand-ghost { border-radius: 8px; background: #fff; color: var(--r-ink); border: 1px solid var(--r-edge);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, .08); font: 600 15px/1.25 var(--r-font); }
+box-shadow: 0 1px 2px rgba(15, 23, 42, .08); font: 600 15px/1.25 var(--r-font); }
 .r28 .kz-pool .kz-scrap, .r28 .kz-scrap.kz-scrap-tag, .r28 .kz-scrap-code { font-family: var(--r-mono); }
 .r28 .kz-scrap:not(:disabled):hover { border-color: #94A3B8; transform: translateY(-1px); }
 .r28 .kz-scrap.is-sel { border-color: var(--r-pri); box-shadow: 0 0 0 3px #FFD3C6; translate: 0 -1px; }
@@ -17380,8 +16860,6 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .kz-ghost { filter: drop-shadow(0 10px 18px rgba(15, 23, 42, .18)); }
 .r28 .kz-slot-dash { border-radius: 8px; border: 1.5px dashed #94A3B8; background: rgba(255, 255, 255, .8); }
 .r28 .kz-slot.is-hover .kz-slot-dash, .r28 .kz-scene.is-dragging .kz-slot:not(.is-full) .kz-slot-dash { border-color: var(--r-pri); background: #FFF1EC; }
-
-/* ── БРАУЗЕР: Chrome как есть; подсветка — заливкой инспектора DevTools ──────────── */
 .r28 .kz-cut.kz-br-frame { filter: drop-shadow(0 1px 1px rgba(15, 23, 42, .1)) drop-shadow(0 10px 22px rgba(15, 23, 42, .12)); }
 .r28 .kz-cut.kz-br-frame > .kz-cut-in { border-radius: 10px; }
 .r28 .kz-br-tab.is-hl, .r28 .kz-br.is-spot-tab .kz-br-tab { --tabc: #FFE3D9; box-shadow: inset 0 0 0 1.5px var(--r-insp-edge); }
@@ -17397,16 +16875,11 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .kz-cut.kz-bit-btn > .kz-cut-in { background: var(--r-pri) !important; border-radius: 6px; }
 .r28 .kz-bit-btn span { font-family: var(--r-font); font-weight: 600; }
 .r28 .kz-mini-pic { background-color: #FFEDE5; background-image: radial-gradient(ellipse 70% 60% at 40% 110%, #FB923C 60%, transparent 61%); }
-/* Кольцо вокруг вещи → прямоугольник инспектора. */
 .r28 .kz-ring { border: 2px solid var(--r-insp-edge); border-radius: 6px; background: var(--r-insp); box-shadow: none; animation: r28Pop .2s ease-out both; }
-
-/* Рамка html вокруг браузера — тонкие оранжевые линии; пропавший край — пунктир. */
 .r28 .kz-stagebox > .kz-cut > .kz-cut-in { background: var(--r-html) !important; border-radius: 3px; box-shadow: none; }
 .r28 .kz-stagebox > .kz-cut { filter: none; }
 .r28 .kz-frame-miss { border-radius: 4px; border: 2px dashed var(--r-html); background: rgba(228, 77, 38, .06); }
 .r28 .kz-frame-miss .kz-frame-miss-q { border-radius: 5px; background: #fff; color: var(--r-html-t); box-shadow: 0 0 0 1px var(--r-edge); font: 700 15px var(--r-mono); }
-
-/* Зоны head / body (экран 11) — панели как в инспекторе: заголовок-тег и тонированное поле. */
 .r28 .kz-zone::before, .r28 .kz-zone::after { display: none; }
 .r28 .kz-zone { margin-top: 8px; }
 .r28 .kz-zone .kz-cut.kz-zone-cut > .kz-cut-in { border-radius: 10px; }
@@ -17418,34 +16891,24 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .kz-zone-item { filter: none; }
 .r28 .kz-zone-item-in { border-radius: 6px; background: #fff; border: 1px solid var(--r-edge); font: 600 14px var(--r-font); }
 @media (max-width: 759px) { .r28 .kz-zones .kz-zone { margin-top: 18px; } }
-
-/* Коллаж страницы (экраны 2, 12, 17) — блоки-схема, как разметка в инспекторе. */
 .r28 .kz-collage .kz-cut.kz-col-html > .kz-cut-in { background: #FFEDD5 !important; box-shadow: inset 0 0 0 1.5px #FDBA74; }
 .r28 .kz-collage .kz-cut.kz-col-head > .kz-cut-in { background: #EDE9FE !important; box-shadow: inset 0 0 0 1.5px #C4B5FD; }
 .r28 .kz-collage .kz-cut.kz-col-body > .kz-cut-in { background: #CCFBF1 !important; box-shadow: inset 0 0 0 1.5px #5EEAD4; }
 .r28 .kz-col-text { color: var(--r-ink); font-family: var(--r-font); font-weight: 700; }
 .r28 .kz-col-title .kz-tag { background: rgba(255, 255, 255, .85); border-radius: 4px; }
-
-/* Итог: роли, «следующий урок». */
 .r28 .kz-role { border-radius: 8px; background: #fff; border: 1px solid var(--r-line); box-shadow: none; font-family: var(--r-font); font-weight: 600; }
 .r28 .kz-role.is-on { background: #FFF1EC; border-color: #FDBA74; }
 .r28 .kz-next { border-radius: 10px; background: var(--r-ink); color: #E2E8F0; box-shadow: none; font-family: var(--r-font); font-weight: 600; }
 .r28 .kz-next b { color: #FDBA74; }
 .r28 .kz-msg { font-family: var(--r-font); font-weight: 600; color: var(--r-muted); }
 .r28 .kz-tg-strip { border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--r-line); }
-
-/* Куски, летящие в героя (экран 1) и из тела в окно (экран 8). */
 .r28 .kz-morph-p { border-radius: 8px; filter: drop-shadow(0 4px 8px rgba(15, 23, 42, .12)); }
 .r28 .kz-morph-lines i { border-radius: 3px; background: #CBD5E1; }
 .r28 .kz-morph-lines b { border-radius: 4px; background: #FFEDE5; }
 .r28 .kz-morph-t, .r28 .kz-morph-p.is-name .kz-morph-t { font-family: var(--r-font); font-weight: 700; color: var(--r-ink); }
-
-/* Рука-показ в заданиях — курсор-стрелка не рисуется отдельно: рука набора, но плоская и белая. */
 .r28 .kz-hand { filter: drop-shadow(0 4px 8px rgba(15, 23, 42, .25)); }
 .r28 .kz-hand svg path { fill: #fff; stroke: var(--r-ink); stroke-width: 1.4; }
 .r28 .kz-hand.is-tap .kz-hand-ring::after { border-width: 2px; border-color: var(--r-pri); }
-
-/* ── ГЕРОЙ ─────────────────────────────────────────────────────────────────────── */
 .r28 .kz-man.p17-man { animation: none; }
 .r28 .kz-man::after { left: 26%; right: 24%; height: 3%; background: radial-gradient(closest-side, rgba(15, 23, 42, .18), rgba(15, 23, 42, 0)); }
 .r28 .r28-open { animation: r28Fade .25s ease-out both; }
@@ -17454,20 +16917,16 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .r28-wave { transform-box: view-box; animation: r28Wave 1.2s ease-in-out .3s infinite; }
 @keyframes r28Raise { from { transform: rotate(70deg); } to { transform: none; } }
 @keyframes r28Wave { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
-/* Название части — подсказкой инспектора DevTools: тёмная плашка, тег моноширинным. */
 .r28 .p17-call.r28-tip { padding: 4px 9px 5px; border-radius: 6px; border: none; background: var(--r-ink); color: #F8FAFC;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, .25); font: 600 clamp(13px, 2.2dvh, 17px)/1.2 var(--r-mono); animation: r28Pop .18s ease-out; }
+box-shadow: 0 4px 12px rgba(15, 23, 42, .25); font: 600 clamp(13px, 2.2dvh, 17px)/1.2 var(--r-mono); animation: r28Pop .18s ease-out; }
 .r28 .p17-call.r28-tip i { color: #94A3B8; font-style: normal; }
 .r28 .p17-call.r28-tip b { color: #FDBA74; font-weight: 600; }
 .r28 .p17-call.r28-tip.is-body b { color: #5EEAD4; }
 .r28 .p17-call.r28-tip.is-head b { color: #C4B5FD; }
 .r28 .p17-call.r28-tip::before { left: -7px; border-width: 6px; border-right-width: 7px; border-right-color: var(--r-ink); filter: none; }
-/* Бирка body на герое (экран 8) — с хвостиком тёмного цвета нет: бирка светлая, хвостик — в цвет рамки. */
 .r28 .kz-label.kz-s9-lbl.is-man .kz-label-paper::before { border-right-color: var(--r-edge); filter: none; }
-
-/* ── ДВИЖЕНИЕ — короткое, без пружинок: появление 0,2 с, лесенка вдвое плотнее ───── */
 .r28 .kz-a-drop, .r28 .kz-a-rise, .r28 .kz-a-left, .r28 .kz-a-right, .r28 .kz-line.is-new {
-  animation-name: r28In; animation-duration: .22s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); animation-delay: calc(var(--dl, 0s) * .5); }
+animation-name: r28In; animation-duration: .22s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); animation-delay: calc(var(--dl, 0s) * .5); }
 .r28 .kz-a-pop, .r28 .kz-a-stamp { animation-name: r28Pop; animation-duration: .2s; animation-timing-function: ease-out; animation-delay: calc(var(--dl, 0s) * .5); }
 .r28 .kz-a-out { animation-name: r28Out; animation-duration: .25s; animation-timing-function: ease-in; }
 .r28 .kz-a-shake { animation-name: r28Shake; animation-duration: .3s; animation-timing-function: ease; }
@@ -17480,60 +16939,40 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @keyframes r28Up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes r28Insp { from { box-shadow: 0 0 0 0 rgba(250, 79, 40, .0); } to { box-shadow: 0 0 0 3px rgba(250, 79, 40, .55); } }
 @media (prefers-reduced-motion: reduce) {
-  .r28 .r28-wave, .r28 .p17k-raise, .r28 .b16-tapme { animation: none; }
+.r28 .r28-wave, .r28 .p17k-raise, .r28 .b16-tapme { animation: none; }
 }
-
-/* ── ПРАВКИ ПОСЛЕ ПЕРВОГО ПРОСМОТРА ─────────────────────────────────────────────── */
-/* Стрелки «как читает браузер» (экран 2) — тонкие синие, без пульса. */
 .r28 .kz-rd-arr path { stroke: var(--r-pri); stroke-width: 2.5; }
 .r28 .kz-rd-arr.is-on { animation: none; }
-/* Строка, которую сейчас читает браузер, — текущая строка редактора (синяя полоса), а не цвет части. */
 .r28 .kz-line.is-read:not(.is-say) { --sc: #FA4F28; background: rgba(250, 79, 40, .16); }
-/* Ярлык раздела — системным шрифтом, как есть. */
 .r28 .b-chip { font: 600 13px/1 var(--r-font); text-transform: none; letter-spacing: 0; }
-/* «Назад» на телефоне — квадрат со стрелкой, без подписи. */
 @media (max-width: 759px) {
-  .r28.b-stage .stage-nav .btn-ghost { width: 48px; flex: 0 0 48px; padding: 0; font-size: 0; }
+.r28.b-stage .stage-nav .btn-ghost { width: 48px; flex: 0 0 48px; padding: 0; font-size: 0; }
 }
-/* Рамка html вокруг браузера — как подсветка отступа в DevTools: полупрозрачная оранжевая полоса
-   с тонкой линией, а не толстая цветная планка. */
 .r28 .kz-stagebox > .kz-cut > .kz-cut-in { background: rgba(228, 77, 38, .2) !important; box-shadow: inset 0 0 0 1.5px var(--r-html); border-radius: 2px; }
-/* Итог: точки ролей — цветами частей (html, head, title внутри head, body). */
 .r28 .kz-role:nth-child(1) { --c: var(--r-html) !important; }
 .r28 .kz-role:nth-child(2), .r28 .kz-role:nth-child(3) { --c: var(--r-head) !important; }
 .r28 .kz-role:nth-child(4) { --c: var(--r-body) !important; }
 .r28 .kz-morph-p { border-radius: 8px !important; }
-/* Низкий телефон (360 × 640): редактор плотнее — вкладка файла ниже, строки теснее. */
 @media (max-height: 680px) {
-  .r28 .kz-code { line-height: 1.34; }
-  .r28 .kz-code::before { padding: 3px 10px 3px 27px; margin-bottom: 3px; font-size: 11px; }
-  .r28 .kz-code::after { top: 7px; width: 9px; height: 9px; }
+.r28 .kz-code { line-height: 1.34; }
+.r28 .kz-code::before { padding: 3px 10px 3px 27px; margin-bottom: 3px; font-size: 11px; }
+.r28 .kz-code::after { top: 7px; width: 9px; height: 9px; }
 }
-/* Клавиши набора тега и «Проверить» (экраны 4, 14) — плоские клавиши; «Проверить» — синяя. */
 .r28 .keys .key-b { border-radius: 8px; border: 1px solid var(--r-edge); box-shadow: 0 1px 0 var(--r-edge); background: #fff; color: var(--r-ink);
-  font-family: var(--r-mono); font-weight: 600; }
+font-family: var(--r-mono); font-weight: 600; }
 .r28 .keys .key-b:not(:disabled):active { transform: translateY(1px); box-shadow: none; }
 .r28 .keys .key-b.key-go { font-family: var(--r-font); background: var(--r-pri); border-color: var(--r-pri-d); color: #fff; box-shadow: none; }
 .r28 .keys .key-b.key-go:disabled { background: #F1F5F9; border-color: var(--r-line); color: var(--r-muted); }
-
-
-/* ══ CODDYCAMP LMS — ТОЛЬКО ШАПКА И НИЗ (заказчик, 02.11.2026: «верх и низ экрана берём из дизайна уроков
-   CoddyCamp»; затем: «внутренний контент верни как было, хедер и футер оставляем»). Источник —
-   CODDY_CAMP_DESIGN_SYSTEM.md v4 и макеты: Inter, оранжевый #FA4F28 с нижней гранью #D53A17, сегментный
-   прогресс, голубой ярлык раздела, «← Orqaga» с толстым низом, панели «Barakalla!» / «Maslahat».
-   Содержимое экрана — облик «Редактор» выше, его не трогаем. ═══════════════════════════════════════ */
 .r28 {
-  --cc-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --cc-primary: #FA4F28; --cc-primary-edge: #D53A17; --cc-ink: #000000; --cc-ink2: #1E1B39;
-  --cc-surface: #FBFBFB; --cc-line: #E9E7EF; --cc-track: #F2F2F2;
-  --cc-ok: #10B981; --cc-ok-panel: #0CD678; --cc-ok-cta: #09B163; --cc-ok-edge: #078A4D;
-  --cc-bad-panel: #D80000; --cc-bad-edge: #A50000;
-  --cc-chip-bg: #E1F5FF; --cc-chip: #009BE7; --cc-tip: #FFE641; --cc-tip-edge: #DFC200;
+--cc-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+--cc-primary: #FA4F28; --cc-primary-edge: #D53A17; --cc-ink: #000000; --cc-ink2: #1E1B39;
+--cc-surface: #FBFBFB; --cc-line: #E9E7EF; --cc-track: #F2F2F2;
+--cc-ok: #10B981; --cc-ok-panel: #0CD678; --cc-ok-cta: #09B163; --cc-ok-edge: #078A4D;
+--cc-bad-panel: #D80000; --cc-bad-edge: #A50000;
+--cc-chip-bg: #E1F5FF; --cc-chip: #009BE7; --cc-tip: #FFE641; --cc-tip-edge: #DFC200;
 }
 .r28.b-stage { --b-font: var(--cc-font); --b-pri: var(--cc-primary); --b-pri-edge: var(--cc-primary-edge); --b-ink: var(--cc-ink); --b-line: var(--cc-line); }
 .r28 .b-head, .r28 .stage-nav { font-family: var(--cc-font); }
-
-/* Шапка в одну строку: «‹» · ярлык раздела · счётчик «3/17» · лампочка и пауза · Коди; ниже — сегменты прогресса. */
 .r28.b-stage .stage-header.b-head.cc-head { border-bottom: none; background: #FFFFFF; padding-bottom: 0; }
 .r28 .cc-row2 { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 6px 0 8px; }
 .r28 .cc-left { display: flex; flex: none; }
@@ -17541,13 +16980,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .cc-row2 .b-exit { margin-left: -8px; color: var(--cc-ink); }
 .r28 .cc-row2 > .b-chip, .r28 .cc-row2 > span:not(.cc-left):not(.cc-count) { margin-right: auto; min-width: 0; }
 .r28 .b-chip, .r28 .b-chip.is-show, .r28 .b-chip.is-task { background: var(--cc-chip-bg); color: var(--cc-chip); border-radius: 999px; padding: 7px 14px;
-  font: 600 14px/1 var(--cc-font); text-transform: none; letter-spacing: 0; gap: 8px; }
+font: 600 14px/1 var(--cc-font); text-transform: none; letter-spacing: 0; gap: 8px; }
 .r28 .cc-count { display: inline; flex: none; font: 600 16px/1 var(--cc-font); color: var(--cc-ink); letter-spacing: 0; }
 .r28 .cc-count i { font-style: normal; color: #A9A6B8; }
-/* Ноутбук и планшет: номер слайда — ровно по середине шапки, а не у кнопок справа (заказчик, 09.11.2026). */
 @media (min-width: 760px) {
-  .r28 .cc-row2 { position: relative; }
-  .r28 .cc-row2 > .cc-count { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.r28 .cc-row2 { position: relative; }
+.r28 .cc-row2 > .cc-count { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
 }
 .r28 .cc-row2 .b-side { display: flex; flex: none; align-items: center; gap: 2px; }
 .r28.b-stage .cc-row2 .ctl-btn { width: 38px; height: 38px; border: none; border-radius: 12px; background: transparent; box-shadow: none; color: var(--cc-ink2); }
@@ -17559,17 +16997,15 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .b-prog i { height: 8px; border-radius: 999px; background: var(--cc-track); }
 .r28 .b-prog i.is-done, .r28 .b-prog i.is-cur { background: var(--cc-primary); box-shadow: none; }
 @media (max-width: 759px) {
-  .r28 .cc-row2 { gap: 6px; min-height: 46px; padding: 4px 0 6px; }
-  .r28 .b-chip { padding: 6px 11px; font-size: 13px; gap: 6px; }
-  .r28 .cc-count { font-size: 15px; }
-  .r28.b-stage .cc-row2 .ctl-btn { width: 34px; height: 34px; }
-  .r28 .cc-row3 { padding-bottom: 8px; }
+.r28 .cc-row2 { gap: 6px; min-height: 46px; padding: 4px 0 6px; }
+.r28 .b-chip { padding: 6px 11px; font-size: 13px; gap: 6px; }
+.r28 .cc-count { font-size: 15px; }
+.r28.b-stage .cc-row2 .ctl-btn { width: 34px; height: 34px; }
+.r28 .cc-row3 { padding-bottom: 8px; }
 }
-
-/* Низ: «← Orqaga» — белая с толстым низом, основная — оранжевая с нижней гранью. */
 .r28.b-stage .stage-nav { border-top: 1px solid var(--cc-line); background: #FFFFFF; }
 .r28.b-stage .stage-nav .btn-accent, .r28.b-stage .stage-nav .btn-ghost, .r28 .b-btn-hint {
-  height: 52px; min-height: 52px; border-radius: 12px; font: 600 17px/1 var(--cc-font); border: none; transform: none; }
+height: 52px; min-height: 52px; border-radius: 12px; font: 600 17px/1 var(--cc-font); border: none; transform: none; }
 .r28.b-stage .stage-nav .btn-accent { background: var(--cc-primary); color: #fff; box-shadow: inset 0 -3px 0 var(--cc-primary-edge); }
 .r28.b-stage .stage-nav .btn-accent:not(:disabled):hover { background: #F2461F; }
 .r28.b-stage .stage-nav .btn-accent:disabled { background: var(--cc-track); color: #B4B2BE; box-shadow: none; }
@@ -17577,15 +17013,13 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28.b-stage .stage-nav .btn-accent:not(:disabled):active { transform: translateY(1px); box-shadow: inset 0 -1px 0 var(--cc-primary-edge); }
 .r28.b-stage .stage-nav .btn-ghost:active { transform: translateY(1px); border-bottom-width: 2px; }
 @media (min-width: 760px) {
-  .r28.b-stage .stage-nav .btn-accent, .r28.b-stage .stage-nav .btn-ghost, .r28 .b-btn-hint { height: 56px; min-height: 56px; font-size: 18px; border-radius: 14px; }
+.r28.b-stage .stage-nav .btn-accent, .r28.b-stage .stage-nav .btn-ghost, .r28 .b-btn-hint { height: 56px; min-height: 56px; font-size: 18px; border-radius: 14px; }
 }
 @media (max-width: 759px) {
-  .r28.b-stage .stage-nav .btn-ghost { width: auto; flex: 0 0 auto; padding: 0 16px; font-size: 16px; }
-  .r28.b-stage .stage-nav .btn-ghost::before { margin: 0 6px 0 0; width: 18px; height: 18px; }
-  .r28.b-stage .stage-nav .btn-accent, .r28.b-stage .stage-nav .btn-ghost, .r28 .b-btn-hint { height: 48px; min-height: 48px; font-size: 16px; }
+.r28.b-stage .stage-nav .btn-ghost { width: auto; flex: 0 0 auto; padding: 0 16px; font-size: 16px; }
+.r28.b-stage .stage-nav .btn-ghost::before { margin: 0 6px 0 0; width: 18px; height: 18px; }
+.r28.b-stage .stage-nav .btn-accent, .r28.b-stage .stage-nav .btn-ghost, .r28 .b-btn-hint { height: 48px; min-height: 48px; font-size: 16px; }
 }
-
-/* Панели результата. Верно — зелёная («Barakalla!»), причина ошибки — красная, подсказка лампочки — жёлтая. */
 .r28 .b-sheet { border-top-width: 2px !important; }
 .r28 .b-sheet.is-ok { background: linear-gradient(180deg, #F1FDF7, #DDF7EA) !important; border-top-color: var(--cc-ok-panel) !important; }
 .r28 .b-sheet.is-ok .b-sheet-ic { background: var(--cc-ok); color: #fff; border-radius: 50%; }
@@ -17605,153 +17039,94 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .b-sheet-ic svg { width: 18px; height: 18px; }
 @media (max-width: 759px) { .r28 .b-sheet { border-radius: 16px 16px 0 0; } .r28 .b-sheet-tx b { font-size: 18px; line-height: 32px; } .r28 .b-sheet-tx p { font-size: 14px; } }
 @media (max-width: 759px) { .r28 .cc-row2 { padding-top: 8px; } }
-/* Набранное в поле редактора — цветами самого редактора (заказчик, 02.11.2026: «слова оранжевые — сделай
-   как в редакторе»): обычный текст — светло-серый, как текст в строках, набираемый тег — синий, как теги. */
 .r28 .kz-line .tk-input, .r28 .kz-line .kz-write .tk-input { color: var(--r-ed-tx); caret-color: #AEAFAD; }
 .r28 .kz-line .tk-input.kz-tag-in, .r28 .kz-line .kz-write .tk-input.kz-tag-in { color: var(--r-ed-tag); }
-/* Поле в строке — без цветной рамки (заказчик: «инпуты внутри редактора горят оранжевым — странно»):
-   чуть светлее фона редактора, тонкая серая рамка (у пустого поля «пиши здесь» — пунктиром), в фокусе — светлее. */
 .r28 .kz-line .tk-input, .r28 .kz-line .kz-write .tk-input { background: rgba(255, 255, 255, .06); border: 1px solid #3C3C3C; box-shadow: none; }
 .r28 .kz-line .kz-write .tk-input { border: 1px dashed #5A5A5A; }
 .r28 .kz-line .tk-input:focus, .r28 .kz-line .kz-write .tk-input:focus { background: rgba(255, 255, 255, .09); border: 1px solid #6E6E6E; outline: none; }
-/* Поле — как в настоящем редакторе: никакой рамки и «коробки», пишут прямо в строке; строка с полем —
-   «текущая строка» VS Code (чуть светлее, тонкая рамка), подсказка — серым курсивом, курсор мигает.
-   Оранжевую полосу у текущей строки убрали. */
 .r28 .kz-line .tk-input, .r28 .kz-line .kz-write .tk-input, .r28 .kz-line .tk-input:focus, .r28 .kz-line .kz-write .tk-input:focus {
-  background: transparent; border: none; border-radius: 0; box-shadow: none; outline: none; padding-left: 2px; padding-right: 2px; }
+background: transparent; border: none; border-radius: 0; box-shadow: none; outline: none; padding-left: 2px; padding-right: 2px; }
 .r28 .kz-line:has(.tk-input) { background: #262626; box-shadow: inset 0 0 0 1px #333333; }
 .r28 .kz-line:has(.tk-input:focus) { background: #2A2A2A; box-shadow: inset 0 0 0 1px #3A3A3A; }
 .r28 .kz-line.is-mark, .r28 .kz-line.is-hl, .r28 .kz-line.is-cur { background: #262626; box-shadow: inset 0 0 0 1px #333333; }
 .r28 .kz-line .kz-write .tk-input::placeholder, .r28 .kz-line .tk-input::placeholder { color: #6B6B6B; font: italic 500 14px var(--r-mono); }
 .r28 .kz-line .kz-write .tk-input:placeholder-shown { padding-left: 10px; }
 .r28 .kz-caret { left: 3px; background: #AEAFAD; width: 2px; }
-/* Подсказка бездействия у поля — не оранжевое свечение, а мягко «дышащая» текущая строка. */
 .r28 .kz-gap-led .tk-input { animation: none; }
 .r28 .kz-line:has(.kz-gap-led .tk-input), .r28 .kz-gap-led.kz-line:has(.tk-input) { animation: r28LineBreath 1.4s ease-in-out infinite; }
 @keyframes r28LineBreath { 0%, 100% { background: #262626; } 50% { background: #333333; } }
 @media (prefers-reduced-motion: reduce) { .r28 .kz-line:has(.tk-input) { animation: none !important; } }
-/* Белая щель над низом: у полосы Коди (speaker-wrap, сам Коди в ней — поверх) был нижний отступ 9 px
-   белого цвета между полем урока и низом. Отступ убран. */
 .r28.b-stage .speaker-wrap { padding-top: 0; padding-bottom: 0; }
-/* Экран 14 «Текст попал на вкладку» на низком телефоне (360 × 640): браузер, код и плитки не помещались —
-   браузер заезжал на строку задания, плитки — на код. Браузер ниже, код плотнее. (Проверка «от и до», 02.11.2026.) */
 @media (max-width: 759px) and (max-height: 700px) {
-  /* Браузер — пониже, но во всю ширину (вкладка с текстом — главное на экране, её не обрезать). */
-  .r28 .kz-sheet .kz-s14 > .kz-col > .kz-br, .r28 .kz-sheet .kz-s14 > .kz-col > .kz-br:not(.is-short) { aspect-ratio: 16 / 7; max-width: 100%; align-self: center; width: 100%; }
-  .r28 .kz-s14 { gap: 6px; }
-  .r28 .kz-s14 .kz-code { line-height: 1.24; }
-  .r28 .kz-s14 .kz-code::before { margin-bottom: 1px; }
+.r28 .kz-sheet .kz-s14 > .kz-col > .kz-br, .r28 .kz-sheet .kz-s14 > .kz-col > .kz-br:not(.is-short) { aspect-ratio: 16 / 7; max-width: 100%; align-self: center; width: 100%; }
+.r28 .kz-s14 { gap: 6px; }
+.r28 .kz-s14 .kz-code { line-height: 1.24; }
+.r28 .kz-s14 .kz-code::before { margin-bottom: 1px; }
 }
-/* Открытая клавиатура телефона (экраны 7 и 9 — своё название и привет): редактор вылезал на 4–27 px.
-   Пока клавиатура открыта, у редактора нет вкладки файла, строки плотнее. */
 .is-kbd .r28 .kz-code { padding-bottom: 4px; line-height: 1.25; box-shadow: none; }
 .is-kbd .r28 .kz-code::before, .is-kbd .r28 .kz-code::after { display: none; }
 .is-kbd .r28 .kz-line .tk-input { font-size: 16px; line-height: 1.2; padding-top: 0; padding-bottom: 0; }
-/* Вещь, которую просят нажать (экраны 3 и 6), — пульсирует и обведена тёмной рамкой с белым зазором.
-   Было: оранжевая обводка — на оранжевой бирке </html> её не видно, а светилась уже нажатая <html>
-   (заказчик, 02.11.2026: «нет ли проблем тут?», экран 3). */
 .r28 .b16-tapme { animation: r28TapGo 1.1s ease-in-out infinite; }
 @keyframes r28TapGo {
-  0%, 100% { scale: 1; outline: 2.5px solid rgba(15, 23, 42, .9); outline-offset: 3px; box-shadow: 0 0 0 0 rgba(15, 23, 42, 0); }
-  50% { scale: 1.08; outline: 2.5px solid rgba(15, 23, 42, .9); outline-offset: 6px; box-shadow: 0 0 0 10px rgba(15, 23, 42, .08); } }
+0%, 100% { scale: 1; outline: 2.5px solid rgba(15, 23, 42, .9); outline-offset: 3px; box-shadow: 0 0 0 0 rgba(15, 23, 42, 0); }
+50% { scale: 1.08; outline: 2.5px solid rgba(15, 23, 42, .9); outline-offset: 6px; box-shadow: 0 0 0 10px rgba(15, 23, 42, .08); } }
 .r28 .kz-label.b16-tapme { border-radius: 10px; }
 @media (prefers-reduced-motion: reduce) { .r28 .b16-tapme { animation: none; outline: 2.5px solid #0F172A; outline-offset: 4px; } }
-/* Пока на экране есть вещь «нажми меня», уже нажатая бирка не светится и не увеличена. */
 .r28 .kz-scene:has(.b16-tapme) .kz-label.is-spot:not(.b16-tapme) { scale: 1; animation: none; }
 .r28 .kz-scene:has(.b16-tapme) .kz-label.is-spot:not(.b16-tapme)::after { display: none; }
-/* Рамка html: полосы непрозрачные — в углах, где они перекрываются, не было тёмных квадратов. */
 .r28 .kz-stagebox > .kz-cut > .kz-cut-in { background: #FCD9CF !important; }
-/* Часть героя, которую просят нажать (экран 6, голова), — обводка овалом вокруг части, а не прямоугольником. */
 .r28 .kz-man .b16-tapme { border-radius: 50%; }
-
-/* ── ПЛАНШЕТ (проверка 02.11.2026: 768 × 1024, 820 × 1180, 1024 × 768) ───────────────────────────
-   Планшет стоя: сцена с рамкой html или героем строилась «как на ноутбуке» — по высоте экрана, и
-   рамка вылезала за края (экраны 3–5), а герой занимал всё, браузер с кодом сжимались в узкую полоску
-   справа (экраны 6 и 8). Стоя — сцена в столбик, как на телефоне, размеры от ширины и высоты. */
 @media (min-width: 760px) and (orientation: portrait) {
-  .r28 .kz-scene:has(> .kz-stagebox) { flex-direction: column; align-items: stretch; gap: 14px; }
-  .r28 .kz-scene:has(> .kz-stagebox) > .kz-stagebox { align-self: center; height: auto; width: min(44vw, 30dvh); }
-  .r28 .kz-scene:has(> .kz-stagebox) > .kz-stagebox.is-br { width: min(90%, 42dvh * 1.33); }
-  .r28 .kz-scene.is-tight:has(> .kz-stagebox) > .kz-stagebox.is-br { width: min(84%, 32dvh * 1.33); }
-  .r28 .kz-scene:has(> .kz-stagebox) > .kz-col { flex: 0 0 auto; align-self: center; width: 100%; max-width: 620px; }
-  .r28 .kz-sheet .kz-s6 > .kz-stagebox, .r28 .kz-sheet .kz-s9 > .kz-stagebox { width: min(34vw, 24dvh); }
-  .r28 .kz-sheet .kz-s6 > .kz-col > .kz-br, .r28 .kz-sheet .kz-s9 > .kz-col > .kz-br { --brh: 26dvh; }
+.r28 .kz-scene:has(> .kz-stagebox) { flex-direction: column; align-items: stretch; gap: 14px; }
+.r28 .kz-scene:has(> .kz-stagebox) > .kz-stagebox { align-self: center; height: auto; width: min(44vw, 30dvh); }
+.r28 .kz-scene:has(> .kz-stagebox) > .kz-stagebox.is-br { width: min(90%, 42dvh * 1.33); }
+.r28 .kz-scene.is-tight:has(> .kz-stagebox) > .kz-stagebox.is-br { width: min(84%, 32dvh * 1.33); }
+.r28 .kz-scene:has(> .kz-stagebox) > .kz-col { flex: 0 0 auto; align-self: center; width: 100%; max-width: 620px; }
+.r28 .kz-sheet .kz-s6 > .kz-stagebox, .r28 .kz-sheet .kz-s9 > .kz-stagebox { width: min(34vw, 24dvh); }
+.r28 .kz-sheet .kz-s6 > .kz-col > .kz-br, .r28 .kz-sheet .kz-s9 > .kz-col > .kz-br { --brh: 26dvh; }
 }
-/* Планшет лёжа и низкий ноутбук (до 820 px высоты): браузер был так высок, что заезжал на строку
-   задания (экраны 1 и 8), а кнопка «Готово» — на код (экраны 7 и 9). Браузер ниже. */
 @media (min-width: 760px) and (max-height: 820px) {
-  .r28 .kz-sheet .kz-s1-page .kz-br, .r28 .kz-sheet .kz-col.kz-s1-page > .kz-br:not(.is-short) { --brh: 46dvh; }
-  .r28 .kz-sheet .kz-s9 > .kz-col > .kz-br, .r28 .kz-sheet .kz-s6 > .kz-col > .kz-br { --brh: 36dvh; }
-  .r28 .kz-sheet .kz-scene-col > .kz-col > .kz-br:not(.is-short) { --brh: 26dvh; }
-  .r28 .kz-sheet .kz-scene-col > .kz-col > .kz-br.is-short { --brh: 27dvh; }
+.r28 .kz-sheet .kz-s1-page .kz-br, .r28 .kz-sheet .kz-col.kz-s1-page > .kz-br:not(.is-short) { --brh: 46dvh; }
+.r28 .kz-sheet .kz-s9 > .kz-col > .kz-br, .r28 .kz-sheet .kz-s6 > .kz-col > .kz-br { --brh: 36dvh; }
+.r28 .kz-sheet .kz-scene-col > .kz-col > .kz-br:not(.is-short) { --brh: 26dvh; }
+.r28 .kz-sheet .kz-scene-col > .kz-col > .kz-br.is-short { --brh: 27dvh; }
 }
-
-/* ── ВЫРАВНИВАНИЕ (заказчик, 04.11.2026, по скриншотам уроков 1 и 2: «размеры где должны быть одинаковыми,
-   или выровнены по лайоуту, во всех уроках») ────────────────────────────────────────────────────────
-   Образец — урок 2, экран 8: карточка и код друг под другом одной ширины, край к краю.
-   1. Края сцены — по краям шапки и низа (ярлык раздела слева, кнопки справа): у листа нет
-      своих боковых полей. */
-/*    На телефоне так же: шапка и низ — с полями 14 px, сцена — по ним же. */
 .r28 .kz-sheet-body { padding-left: 0; padding-right: 0; }
-/* 2. Браузер и код друг под другом — одной ширины: браузер во всю ширину столбца, как код. Высота та же,
-      что была: по пропорции окна, но не выше своей меры --brh (раньше мера сужала окно). */
 .r28 .kz-col > .kz-br { width: 100%; max-width: none; align-self: stretch; max-height: var(--brh, 34dvh); }
 .r28 .kz-col > .kz-br.is-short { max-height: var(--brh, 24dvh); }
 @media (max-width: 759px) {
-  .r28 .kz-col > .kz-br { max-height: var(--brh, 24dvh); }
-  .r28 .kz-col > .kz-br.is-short { max-height: var(--brh, 19dvh); }
+.r28 .kz-col > .kz-br { max-height: var(--brh, 24dvh); }
+.r28 .kz-col > .kz-br.is-short { max-height: var(--brh, 19dvh); }
 }
-/* 3. Браузер и код рядом — одной высоты, верх и низ на одной линии: сетка, ряд по самому высокому,
-      оба тянутся на весь ряд (код — тёмным полем ниже строк, как в редакторе). */
 @media (min-width: 760px) {
-  .r28 .kz-scene:not(.kz-scene-col):has(> .kz-col > .kz-br:only-child):has(> .kz-col > .kz-code:only-child) {
-    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 560px); justify-content: center; align-content: center; align-items: stretch; }
-  .r28 .kz-scene:not(.kz-scene-col):has(> .kz-col > .kz-br:only-child):has(> .kz-col > .kz-code:only-child) > .kz-col { max-width: none; }
-  .r28 .kz-scene:not(.kz-scene-col):has(> .kz-col > .kz-br:only-child):has(> .kz-col > .kz-code:only-child) > .kz-col > .kz-br,
-  .r28 .kz-scene:not(.kz-scene-col):has(> .kz-col > .kz-br:only-child):has(> .kz-col > .kz-code:only-child) > .kz-col > .kz-code { flex: 1 1 auto; max-height: none; }
+.r28 .kz-scene:not(.kz-scene-col):has(> .kz-col > .kz-br:only-child):has(> .kz-col > .kz-code:only-child) {
+display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 560px); justify-content: center; align-content: center; align-items: stretch; }
+.r28 .kz-scene:not(.kz-scene-col):has(> .kz-col > .kz-br:only-child):has(> .kz-col > .kz-code:only-child) > .kz-col { max-width: none; }
+.r28 .kz-scene:not(.kz-scene-col):has(> .kz-col > .kz-br:only-child):has(> .kz-col > .kz-code:only-child) > .kz-col > .kz-br,
+.r28 .kz-scene:not(.kz-scene-col):has(> .kz-col > .kz-br:only-child):has(> .kz-col > .kz-code:only-child) > .kz-col > .kz-code { flex: 1 1 auto; max-height: none; }
 }
-/* 4. Уроки 2–9 на ноутбуке ставят браузер и код рядом внутри одного столбца (kz-col в ряд, своё правило урока
-      с align-items: center): код был ниже окна. Оба тянутся на высоту ряда — код тёмным полем до низа окна. */
 @media (min-width: 760px) {
-  .r28 .kz-scene-col > .kz-col:has(> .kz-br + .kz-code) > .kz-code,
-  .r28 .kz-scene-col > .kz-col:has(> .kz-br + .kz-code) > .kz-br,
-  .r28 .kz-scene-col > .kz-col:has(> .kz-br + [class*="codecol"]) > .kz-br,
-  .r28 .kz-scene-col > .kz-col:has(> .kz-br + [class*="codecol"]) > [class*="codecol"] { align-self: stretch; }
-  .r28 .kz-scene-col > .kz-col:has(> .kz-br + [class*="codecol"]) > [class*="codecol"] > .kz-code:first-child { flex: 1 1 auto; }
+.r28 .kz-scene-col > .kz-col:has(> .kz-br + .kz-code) > .kz-code,
+.r28 .kz-scene-col > .kz-col:has(> .kz-br + .kz-code) > .kz-br,
+.r28 .kz-scene-col > .kz-col:has(> .kz-br + [class*="codecol"]) > .kz-br,
+.r28 .kz-scene-col > .kz-col:has(> .kz-br + [class*="codecol"]) > [class*="codecol"] { align-self: stretch; }
+.r28 .kz-scene-col > .kz-col:has(> .kz-br + [class*="codecol"]) > [class*="codecol"] > .kz-code:first-child { flex: 1 1 auto; }
 }
-/* 5. Полоска кода над браузером (урок 1, экран 10) — во всю ширину столбца, как браузер под ней. */
 .r28 .kz-col > .kz-slip-wrap { align-self: stretch; }
 .r28 .kz-col > .kz-slip-wrap > .kz-code { width: 100%; }
-/* 6. Мера --brh задаёт только высоту окна: ширину браузера в столбце она больше не сужает — и там, где урок
-      ставил своё max-width (урок 1, экраны 6 и 8 на невысоком телефоне: окно уже кода под ним). */
 .r28 .kz-col > .kz-br { max-width: none !important; }
-
-/* Перетаскивание строки (урок 1, s13): строка, куда встанет полоска, подсвечена, пока её несут. */
 .r28 .kz-line.is-drop { background: rgba(250, 79, 40, .18) !important; box-shadow: inset 3px 0 0 var(--r-pri); }
-/* Итоговый экран урока на ноутбуке и планшете лёжа (заказчик, 10.11.2026, снимок: «снова эта проблема» —
-   окно браузера маленькое и висит посередине, а справа высокая колонка с кодом, умениями и «Следующим уроком»):
-   колонка окна тянется на высоту правой колонки, окно заполняет её — страница крупнее и видна целиком. */
 @media (min-width: 760px) and (orientation: landscape), (min-width: 1000px) {
-  /* Ряд — по высоте самой высокой колонки (не на весь лист), посередине листа; окно не ниже своих пропорций. */
-  .r28 .kz-scene.kz-s15:has(.kz-s15-left > .kz-br) { align-items: stretch; flex: 0 1 auto; margin-block: auto; }
-  .r28 .kz-s15 .kz-s15-left:has(> .kz-br) { display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
-  .r28 .kz-s15 .kz-s15-left > .kz-br { flex: 1 0 auto; height: auto; max-height: none; aspect-ratio: 16 / 9.5; max-width: 100%; width: 100%; }
+.r28 .kz-scene.kz-s15:has(.kz-s15-left > .kz-br) { align-items: stretch; flex: 0 1 auto; margin-block: auto; }
+.r28 .kz-s15 .kz-s15-left:has(> .kz-br) { display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
+.r28 .kz-s15 .kz-s15-left > .kz-br { flex: 1 0 auto; height: auto; max-height: none; aspect-ratio: 16 / 9.5; max-width: 100%; width: 100%; }
 }
-/* Область нажатия не меньше 44 px (аудит CSS, 01.12.2026): «Yordam», «Pauza» 34 × 34 и символьные кнопки шириной 34 px —
-   невидимое поле вокруг, внешне кнопки прежние. */
 .r28.b-stage .cc-row2 .ctl-btn { position: relative; }
 .r28.b-stage .cc-row2 .ctl-btn::before { content: ''; position: absolute; inset: -5px; }
 .r28 .keys .key-b { position: relative; }
 .r28 .keys .key-b::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: -5px; right: -5px; }
-/* ── УРОК 4 «Ссылки и атрибуты» — свои части в облике «Редактор» (классы c1-*) ─────────────
-   Весь CSS урока — здесь (основа — CSS уроков 2–3), поверх r28.css эталона. Бумаги нет нигде.
-   Страница в Chrome — как браузер по умолчанию: шрифт с засечками, ссылка — синяя с подчёркиванием
-   (так её рисует любой браузер без CSS; это содержимое страницы, а не акцент интерфейса). */
-
-/* ══ СТРАНИЦА В БРАУЗЕРЕ ══ */
-/* Без прокрутки: страница помещается целиком (шрифт подгоняет useFitPage). */
 .c1-br .kz-br-page { overflow: hidden; }
-.c1-doc { display: flex; flex-direction: column; align-items: flex-start; gap: 0; overflow-wrap: anywhere; padding: 4px 4px 0; }   /* запас под заливку подсветки: окно её не подрезает */
+.c1-doc { display: flex; flex-direction: column; align-items: flex-start; gap: 0; overflow-wrap: anywhere; padding: 4px 4px 0; }   
 .c1-blk { position: relative; max-width: 100%; transition: background .2s; border-radius: 3px; }
 .c1-h1 { font-size: 1.75em; font-weight: 700; line-height: 1.12; margin: 0 0 .32em; }
 .c1-h2 { font-size: 1.4em; font-weight: 700; line-height: 1.15; margin: .2em 0 .28em; }
@@ -17761,29 +17136,21 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .c1-h6 { font-size: .7em; font-weight: 700; margin: .2em 0 .2em; }
 .c1-p { font-weight: 400; margin: 0 0 .62em; line-height: 1.32; }
 .c1-raw { font-weight: 400; line-height: 1.32; }
-.c1-p.c1-inh1 { font-size: 1.75em; font-weight: 700; line-height: 1.12; }   /* p внутри незакрытого h1 */
+.c1-p.c1-inh1 { font-size: 1.75em; font-weight: 700; line-height: 1.12; }   
 .c1-big { font-size: 1.12em; }
-.c1-wall { display: block; font-weight: 400; line-height: 1.32; }   /* каша — слитный текст, а не столбик */
+.c1-wall { display: block; font-weight: 400; line-height: 1.32; }   
 .c1-b { font-weight: 700; }
 .c1-i { font-style: italic; }
-/* Подсветка за речью Коди — мягкая заливка, как у инспектора DevTools, без рамок
-   (тонкая рамка впритык к тексту выглядела странно — заказчик, 03.11.2026). */
 .r28 .c1-blk.is-hl, .r28 .c1-b.is-hl, .r28 .c1-i.is-hl { background: rgba(250, 79, 40, .13); box-shadow: 0 0 0 4px rgba(250, 79, 40, .13); }
 .r28 .c1-b.is-hl, .r28 .c1-i.is-hl { border-radius: 2px; }
-
-/* Плавное появление нового (вместо «штампа»). */
 .c1-a-in { animation: c1In .35s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes c1In { from { opacity: 0; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
-
-/* Ярлык тега над частью страницы — как подпись блока в инспекторе. */
 .r28 .c1-chip { display: inline-flex; align-items: center; padding: 2px 8px 3px; border-radius: 6px; background: #fff; border: 1px solid var(--r-edge);
-  font: 600 clamp(12px, 1.8dvh, 15px)/1.2 var(--r-mono); white-space: nowrap; transition: background .2s, border-color .2s, box-shadow .2s; }
+font: 600 clamp(12px, 1.8dvh, 15px)/1.2 var(--r-mono); white-space: nowrap; transition: background .2s, border-color .2s, box-shadow .2s; }
 .r28 .c1-chip .kz-tk-b { color: var(--r-pri); }
 .r28 .c1-chip .kz-tk-n { color: var(--r-ink); }
 .r28 .c1-chip.is-on, .r28 .c1-chip.is-hl { background: #FFF1EC; border-color: var(--r-insp-edge); }
 .r28 .c1-chip.is-hl { box-shadow: 0 0 0 3px #FFD3C6; }
-
-/* ══ s1 — каша → страница: каша тает, страница собирается по блокам сверху вниз ══ */
 .c1-s1-box { position: relative; }
 .c1-chunk { display: inline; }
 .c1-wall-out { position: absolute; left: 0; top: 0; right: 0; animation: c1Out .3s ease-in both; pointer-events: none; }
@@ -17794,21 +17161,19 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .c1-s1-man { height: min(100%, 38dvh); flex: 0 0 auto; }
 .c1-s1-page { max-width: 640px; flex: 1 1 0; }
 @media (max-width: 759px) {
-  .c1-s1 { flex-direction: column; }
-  .c1-s1-man { display: none; }
-  .c1-s1 .c1-s1-page { width: 100%; align-self: stretch; flex: 0 0 auto; }
-  .c1-s1 .c1-s1-page .kz-br.c1-br { --brh: 34dvh; }
+.c1-s1 { flex-direction: column; }
+.c1-s1-man { display: none; }
+.c1-s1 .c1-s1-page { width: 100%; align-self: stretch; flex: 0 0 auto; }
+.c1-s1 .c1-s1-page .kz-br.c1-br { --brh: 34dvh; }
 }
-
-/* ══ s3 — лист body с шестью заголовками ══ */
 .c1-body { position: relative; width: min(100%, 620px); align-self: center; padding: clamp(26px, 4.5dvh, 40px) clamp(12px, 3vw, 26px) clamp(14px, 2.4dvh, 22px);
-  background: #F0FDFA; border-radius: 12px; box-shadow: inset 0 0 0 1.5px #5EEAD4; }
+background: #F0FDFA; border-radius: 12px; box-shadow: inset 0 0 0 1.5px #5EEAD4; }
 .c1-body-lbl { position: absolute; left: 16px; top: -12px; }
 .c1-body-in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(5px, 1dvh, 9px); }
 .c1-hstrip { position: relative; display: inline-flex; border: none; background: none; padding: 0; cursor: default; }
 .c1-hstrip.is-tap { cursor: pointer; }
 .c1-hstrip-paper { display: inline-flex; align-items: center; gap: .5em; padding: .22em .7em .26em .55em; background: #fff; color: var(--r-ink); border-radius: 8px;
-  box-shadow: inset 0 0 0 1px var(--r-line), 0 1px 2px rgba(15, 23, 42, .08); transition: background .2s, box-shadow .2s; }
+box-shadow: inset 0 0 0 1px var(--r-line), 0 1px 2px rgba(15, 23, 42, .08); transition: background .2s, box-shadow .2s; }
 .c1-hstrip .kz-tag { font: 600 clamp(11px, 1.6dvh, 14px) var(--r-mono); color: var(--r-muted); }
 .c1-hstrip-w { font: 700 calc(clamp(24px, 4.6dvh, 42px) * var(--hs, 1)) / 1.1 var(--r-font); letter-spacing: -.02em; }
 .c1-hstrip.is-hl .c1-hstrip-paper { background: #FFF1EC; box-shadow: inset 0 0 0 1.5px var(--r-insp-edge), 0 1px 2px rgba(15, 23, 42, .08); }
@@ -17816,29 +17181,22 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .c1-star { position: absolute; right: -16px; top: -14px; font-size: 26px; color: var(--r-pri); }
 .c1-loupe { position: absolute; right: -30px; top: 50%; translate: 0 -55%; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--r-ink); background: rgba(255, 255, 255, .8); }
 .c1-loupe::after { content: ''; position: absolute; right: -8px; bottom: -8px; width: 4px; height: 10px; background: var(--r-ink); rotate: -45deg; border-radius: 2px; }
-
-/* ══ s5, s6, s12, s14 — код и браузер рядом (на телефоне — в колонку) ══ */
 .c1-s5 { align-items: stretch; }
 .c1-s5 > .kz-col { justify-content: center; }
 @media (max-width: 759px) {
-  .c1-s5 { flex-direction: column; gap: 10px; }
-  .c1-s5 .kz-br.c1-br { --brh: 26dvh; }
+.c1-s5 { flex-direction: column; gap: 10px; }
+.c1-s5 .kz-br.c1-br { --brh: 26dvh; }
 }
-/* Строки-цели в тёмном редакторе. */
 .r28 .kz-line.c1-hline { background: rgba(255, 255, 255, .05); }
 .r28 .kz-line.c1-hline.kz-tap:not(:disabled) { cursor: pointer; }
 .r28 .kz-line.c1-hline.kz-tap:not(:disabled):hover { background: #2A2D2E; }
 .r28 .kz-line.is-hover { background: #2A2D2E; outline: 1.5px dashed var(--r-pri); outline-offset: -2px; }
 .r28 .kz-line.c1-later { opacity: .45; }
 .r28 .kz-line.c1-hline.is-off { opacity: .5; }
-
-/* ══ s7, s10 — поля для тега; слово-цель ══ */
 .c1-slot .tk-input { min-width: 3.6em; }
 .r28 .kz-txt.c1-target { background: rgba(250, 79, 40, .28); color: #fff; padding: 0 3px; border-radius: 3px; }
-
-/* ══ s9 — карточка абзаца с ярлыками над словами ══ */
 .c1-pcard { position: relative; align-self: center; width: min(100%, 600px); padding: clamp(18px, 3dvh, 26px) clamp(14px, 3vw, 28px) clamp(12px, 2dvh, 18px);
-  background: #fff; border-radius: 10px; box-shadow: 0 1px 2px rgba(15, 23, 42, .08), 0 8px 18px rgba(15, 23, 42, .08); }
+background: #fff; border-radius: 10px; box-shadow: 0 1px 2px rgba(15, 23, 42, .08), 0 8px 18px rgba(15, 23, 42, .08); }
 .c1-pcard-lbl { position: absolute; left: 14px; top: -12px; }
 .c1-pcard-text { position: relative; z-index: 1; margin: 0; padding-top: 1.1em; font: 400 clamp(18px, 2.9dvh, 28px)/2.7 'Times New Roman', Times, serif; color: var(--r-ink); }
 @media (max-width: 759px) { .c1-pcard-text { font-size: clamp(16px, 4.6vw, 19px); line-height: 2.9; } }
@@ -17847,14 +17205,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .c1-w-txt { position: relative; z-index: 0; display: inline-block; transition: transform .3s ease; }
 .c1-w.is-b.is-on .c1-w-txt { font-weight: 700; }
 .r28 .c1-w.is-b.is-on .c1-w-txt::before { content: ''; position: absolute; z-index: -1; left: -.14em; right: -.14em; top: .1em; bottom: .02em; border-radius: 3px;
-  background: #FFD3C6; animation: c1In .3s ease-out both; }
+background: #FFD3C6; animation: c1In .3s ease-out both; }
 .c1-w.is-i.is-on .c1-w-txt { font-style: italic; }
 .r28 .c1-w.is-say .c1-w-txt { color: var(--r-pri-d); }
-
-/* ══ s11 — до и после; кнопки-теги ══ */
 .c1-card { position: relative; padding: 10px 16px 8px; align-self: center; width: min(100%, 520px); background: #fff; border-radius: 10px;
-  box-shadow: inset 0 0 0 1.5px var(--r-edge), 0 1px 2px rgba(15, 23, 42, .06);
-  font: 400 clamp(14px, 2dvh, 18px)/1.35 'Times New Roman', Times, serif; color: var(--r-ink); }
+box-shadow: inset 0 0 0 1.5px var(--r-edge), 0 1px 2px rgba(15, 23, 42, .06);
+font: 400 clamp(14px, 2dvh, 18px)/1.35 'Times New Roman', Times, serif; color: var(--r-ink); }
 .c1-card-h { display: block; margin-bottom: 2px; font: 700 11.5px var(--r-font); letter-spacing: .05em; text-transform: uppercase; color: var(--r-pri-d); }
 .r28 .c1-ba { display: flex; align-items: stretch; gap: 10px; align-self: center; width: min(100%, 620px); }
 .r28 .c1-ba .c1-card { flex: 1 1 0; min-width: 0; width: auto; }
@@ -17865,75 +17221,56 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .kz-btn.c1-tagbtn .kz-tag { font: 700 22px var(--r-mono); }
 .r28 .kz-btn.c1-tagbtn.is-ghost .kz-tk-n { color: var(--r-ink); }
 .r28 .kz-btn.c1-tagbtn:not(.is-ghost) .kz-tk-b, .r28 .kz-btn.c1-tagbtn:not(.is-ghost) .kz-tk-n { color: #fff; }
-
-/* ══ s7 — Code Builder ══ */
 .r28 .c1-s7-tray { flex-wrap: wrap; justify-content: center; }
 .r28 .kz-scrap.c1-s7-text { font-family: var(--r-mono); font-weight: 500; max-width: 100%; white-space: normal; text-align: left; }
 .r28 .c1-s7 .kz-line .kz-dash { display: inline-block; min-width: 4.5em; height: 1.2em; vertical-align: middle; border: 1.5px dashed #5A5A5A; border-radius: 4px; background: rgba(255, 255, 255, .04); }
 .r28 .c1-s7 .kz-line.is-hl .kz-dash { border-color: var(--r-pri); background: rgba(250, 79, 40, .1); }
 .r28 .c1-s7 .kz-line .kz-dash.is-hover { background: rgba(250, 79, 40, .22); }
-
-/* ══ s8 — Visual Code Mapping: абзацы на странице нажимаются, как блоки в инспекторе ══ */
 .r28 button.c1-blk.c1-map { display: block; width: 100%; text-align: left; font: inherit; font-weight: 400; color: inherit; background: transparent; border: none;
-  padding: .12em .3em; margin-left: -.3em; border-radius: 4px; cursor: pointer; position: relative; }
+padding: .12em .3em; margin-left: -.3em; border-radius: 4px; cursor: pointer; position: relative; }
 .r28 button.c1-blk.c1-map.is-call { box-shadow: inset 0 0 0 1px var(--r-edge); }
 .r28 button.c1-blk.c1-map.is-call:hover { background: var(--r-insp); box-shadow: inset 0 0 0 1.5px var(--r-insp-edge); }
 .r28 button.c1-blk.c1-map.is-hl { background: rgba(250, 79, 40, .13); box-shadow: none; }
 .r28 .c1-blk.c1-map.is-off { opacity: .45; }
 .r28 .c1-blk.c1-map:disabled { cursor: default; }
 .r28 .c1-blk.c1-map .led { top: 50%; right: 4px; translate: 0 -50%; }
-
-/* ══ q2 — True / False ══ */
 .r28 .c1-tf-card { width: min(100%, 520px); }
 .r28 .c1-tf-t { margin: 4px 0 2px; font: 600 clamp(17px, 2.6dvh, 22px)/1.35 var(--r-font); color: var(--r-ink); }
 .r28 .kz-pick.c1-tf-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 520px); align-self: center; }
 .r28 .kz-pick.c1-tf-pick .kz-btn { font-size: 18px; }
-
-/* ══ s4, s10, s14, q1 — поломка заметнее: браузер вздрагивает, пустое место мигает ══ */
 .r28 .c1-broken.kz-br { animation: kzShake .5s ease-in-out .3s 2; }
 .c1-miss { position: relative; }
 .r28 .kz-dash.c1-miss { animation: c1Miss 1.2s ease-in-out infinite; }
 .r28 .c1-miss::after { content: '?'; position: absolute; right: -10px; top: -12px; width: 18px; height: 18px; border-radius: 50%; background: var(--r-pri); color: #fff;
-  font: 700 12px/18px var(--r-font); text-align: center; box-shadow: 0 0 0 2px #fff; animation: c1Q 1.2s ease-in-out infinite; }
+font: 700 12px/18px var(--r-font); text-align: center; box-shadow: 0 0 0 2px #fff; animation: c1Q 1.2s ease-in-out infinite; }
 @keyframes c1Miss { 0%, 100% { border-color: var(--r-pri); } 50% { border-color: rgba(250, 79, 40, .25); } }
 @keyframes c1Q { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-
-/* Своё предложение (s13b) с длинным образцом: поле в строке кода сжимается и переносит текст,
-   а не уходит за край экрана (открытая клавиатура телефона). */
 .r28 .kz-line .kz-gap { min-width: 0; flex: 0 1 auto; max-width: 100%; }
 .r28 .kz-line .kz-gap .tk-grow { max-width: 100%; }
-
-/* ══ НОУТБУК: браузер крупнее, браузер и код — в ряд ══ */
 @media (min-width: 760px) {
-  .c1-br.kz-br { --brh: 46dvh; }
-  .c1-br.kz-br.is-short { --brh: 34dvh; }
-  .c1-s5 .c1-br.kz-br, .c1-s5 .c1-br.kz-br.is-short { --brh: 50dvh; aspect-ratio: 16 / 11; }
-  .c1-s1 .c1-s1-page .kz-br { --brh: 56dvh; }
-  .kz-s15 .c1-br.kz-br { --brh: 52dvh; }
-  .c1-s5 > .kz-col { max-width: none; }
-  .c1-br .kz-br-page { font-size: clamp(14px, 2.4dvh, 21px); }
-  .kz-scene-col .c1-br.kz-br.is-short { --brh: 25dvh; }
-  .c1-sheet .kz-scene-col { justify-content: center; }
-  .c1-sheet .kz-scene-col > .kz-col { width: min(100%, 760px); }
-  .c1-sheet .kz-scene-col > .kz-col:has(> .kz-br + .kz-code) { flex-direction: row; align-items: center; gap: clamp(14px, 2vw, 26px); width: 100%; max-width: 1000px; }
-  .c1-sheet .kz-scene-col > .kz-col:has(> .kz-br + .kz-code) > .kz-br { flex: 1 1 0; min-width: 0; --brh: 40dvh; aspect-ratio: 16 / 11; }
-  .c1-sheet .kz-scene-col > .kz-col:has(> .kz-br + .kz-code) > .kz-code { flex: 1.15 1 0; min-width: 0; }
-  /* Панель «Файлы» (экраны 3 и 13) — своей строкой под браузером и кодом, а не третьим столбцом: иначе браузер и код сжимались. */
-  .c1-sheet .kz-scene-col > .kz-col:has(> .kz-br + .kz-code):has(> .c1-files) { display: grid; grid-template-columns: 1fr 1.15fr; row-gap: 14px; }
-  .c1-sheet .kz-scene-col > .kz-col:has(> .kz-br + .kz-code) > .c1-files { grid-column: 1 / -1; justify-self: center; }
-  .c1-sheet .kz-code { font-size: clamp(15px, 2.3dvh, 20px); gap: 6px; }
-  .c1-sheet .kz-line { min-height: 34px; }
-  .c1-sheet .kz-code.kz-code-sm { font-size: clamp(14px, 2.05dvh, 18px); }
+.c1-br.kz-br { --brh: 46dvh; }
+.c1-br.kz-br.is-short { --brh: 34dvh; }
+.c1-s5 .c1-br.kz-br, .c1-s5 .c1-br.kz-br.is-short { --brh: 50dvh; aspect-ratio: 16 / 11; }
+.c1-s1 .c1-s1-page .kz-br { --brh: 56dvh; }
+.kz-s15 .c1-br.kz-br { --brh: 52dvh; }
+.c1-s5 > .kz-col { max-width: none; }
+.c1-br .kz-br-page { font-size: clamp(14px, 2.4dvh, 21px); }
+.kz-scene-col .c1-br.kz-br.is-short { --brh: 25dvh; }
+.c1-sheet .kz-scene-col { justify-content: center; }
+.c1-sheet .kz-scene-col > .kz-col { width: min(100%, 760px); }
+.c1-sheet .kz-scene-col > .kz-col:has(> .kz-br + .kz-code) { flex-direction: row; align-items: center; gap: clamp(14px, 2vw, 26px); width: 100%; max-width: 1000px; }
+.c1-sheet .kz-scene-col > .kz-col:has(> .kz-br + .kz-code) > .kz-br { flex: 1 1 0; min-width: 0; --brh: 40dvh; aspect-ratio: 16 / 11; }
+.c1-sheet .kz-scene-col > .kz-col:has(> .kz-br + .kz-code) > .kz-code { flex: 1.15 1 0; min-width: 0; }
+.c1-sheet .kz-scene-col > .kz-col:has(> .kz-br + .kz-code):has(> .c1-files) { display: grid; grid-template-columns: 1fr 1.15fr; row-gap: 14px; }
+.c1-sheet .kz-scene-col > .kz-col:has(> .kz-br + .kz-code) > .c1-files { grid-column: 1 / -1; justify-self: center; }
+.c1-sheet .kz-code { font-size: clamp(15px, 2.3dvh, 20px); gap: 6px; }
+.c1-sheet .kz-line { min-height: 34px; }
+.c1-sheet .kz-code.kz-code-sm { font-size: clamp(14px, 2.05dvh, 18px); }
 }
-
-/* ══ НИЗКИЙ ТЕЛЕФОН (360 × 640): браузер ниже, строки кода плотнее ══ */
 @media (max-width: 759px) and (max-height: 700px) {
-  .r28 .c1-s5 .kz-br.c1-br { --brh: 19dvh; }
-  .r28 .c1-s5 .kz-code.kz-code-sm .kz-line { padding-top: 0; padding-bottom: 0; }
+.r28 .c1-s5 .kz-br.c1-br { --brh: 19dvh; }
+.r28 .c1-s5 .kz-code.kz-code-sm .kz-line { padding-top: 0; padding-bottom: 0; }
 }
-
-/* ══ КЛАВИАТУРА ТЕЛЕФОНА (видимая высота ~330 px): задание, поле и кнопки на виду;
-   браузер — полоска вкладок и одна строка страницы; строки body и декор уходят ══ */
 .is-kbd .kz-deco, .is-kbd .kz-line.c1-edge, .is-kbd .kz-line.c1-ctx { display: none; }
 .is-kbd .kz-sheet-body { padding: 6px 8px; gap: 6px; }
 .is-kbd .kz-ask { font-size: 13.5px; padding: 4px 10px 5px; }
@@ -17945,30 +17282,25 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .is-kbd .kz-code { gap: 3px; }
 .is-kbd .kz-line { min-height: 26px; padding-top: 2px; padding-bottom: 2px; }
 .is-kbd .keys .key-b { min-height: 38px; }
-
 @media (prefers-reduced-motion: reduce) {
-  .c1-a-in, .c1-build, .c1-wall-out, .r28 .c1-broken.kz-br, .r28 .kz-dash.c1-miss, .r28 .c1-miss::after, .r28 .c1-w.is-b.is-on .c1-w-txt::before{ animation: none !important; }
+.c1-a-in, .c1-build, .c1-wall-out, .r28 .c1-broken.kz-br, .r28 .kz-dash.c1-miss, .r28 .c1-miss::after, .r28 .c1-w.is-b.is-on .c1-w-txt::before{ animation: none !important; }
 }
-
-/* ══ СПИСКИ — как браузер по умолчанию: отступ слева, ul — точки, ol — номера ══ */
 .c1-doc ul.c1-ul, .c1-doc ol.c1-ol { margin: .1em 0 .55em; padding-left: 1.7em; line-height: 1.35; }
 .c1-doc ul.c1-ul { list-style: disc outside; }
 .c1-doc ol.c1-ol { list-style: decimal outside; }
 .c1-doc .c1-ul > li, .c1-doc .c1-ol > li { display: list-item; margin: 0; padding: 0 .15em; border-radius: 3px; transition: background .2s; }
-.c1-doc .c1-bare { display: block; padding: 0 .15em; }   /* текст в списке без li — без точки и номера */
+.c1-doc .c1-bare { display: block; padding: 0 .15em; }   
 .r28 .c1-doc li.is-hl, .r28 .c1-doc .c1-bare.is-hl { background: rgba(250, 79, 40, .13); box-shadow: 0 0 0 3px rgba(250, 79, 40, .13); }
 .c1-doc li.c1-a-in { animation: c1In .35s cubic-bezier(.2, .7, .2, 1) both; }
-.c1-doc ul.c1-ul, .c1-doc ol.c1-ol, .c1-doc .c1-bare { font-weight: 400; }   /* страница браузера по умолчанию — 600 */
+.c1-doc ul.c1-ul, .c1-doc ol.c1-ol, .c1-doc .c1-bare { font-weight: 400; }   
 .c1-doc li.c1-later-li { color: #94A3B8; }
 .r28 .c1-doc li::marker { color: var(--r-ink); }
-
-/* ══ s7 — Matching Pairs: теги слева, их дела справа ══ */
 .r28 .c1-match { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(12px, 3vw, 28px); align-items: stretch; align-self: center; width: min(100%, 560px); }
 .r28 .c1-match-col { display: flex; flex-direction: column; justify-content: space-around; gap: 12px; }
 .r28 .c1-mtag { min-width: 76px; min-height: 58px; justify-content: center; font-size: 20px; }
 .r28 .c1-mtag.is-ok { background: #F0FDF4; border-color: #86EFAC; color: #15803D; opacity: 1; }
 .r28 .c1-mcard { position: relative; display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 10px 14px; text-align: left; cursor: pointer;
-  background: #fff; border: 1px solid var(--r-edge); border-radius: 10px; font: 600 16px/1.25 var(--r-font); color: var(--r-ink); transition: border-color .2s, background .2s, box-shadow .2s; }
+background: #fff; border: 1px solid var(--r-edge); border-radius: 10px; font: 600 16px/1.25 var(--r-font); color: var(--r-ink); transition: border-color .2s, background .2s, box-shadow .2s; }
 .r28 .c1-mcard.is-call { border-color: var(--r-pri); box-shadow: 0 0 0 3px #FFE3D9; }
 .r28 .c1-mcard.is-ok { background: #F0FDF4; border-color: #86EFAC; cursor: default; }
 .r28 .c1-mcard:disabled { cursor: default; }
@@ -17976,13 +17308,11 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .c1-mcard-tag { font: 600 15px var(--r-mono); color: #15803D; }
 .r28 .c1-mcard .led { top: 50%; right: 8px; translate: 0 -50%; }
 .r28 .c1-mini { flex: 0 0 auto; display: inline-flex; flex-direction: column; gap: 1px; min-width: 30px; padding: 4px 6px; border-radius: 6px; background: #F4F5F7;
-  font: 700 11px/1.15 'Times New Roman', Times, serif; color: var(--r-ink2); }
+font: 700 11px/1.15 'Times New Roman', Times, serif; color: var(--r-ink2); }
 .r28 .c1-mini.is-one { justify-content: center; }
-
-/* ══ s8 — два примера рядом: покупки и утро ══ */
 .r28 .c1-exs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2.5vw, 24px); align-self: center; width: min(100%, 640px); }
 .r28 .c1-ex { position: relative; padding: 12px 14px 14px; background: #fff; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--r-edge), 0 1px 2px rgba(15, 23, 42, .06);
-  font: 400 clamp(15px, 2.2dvh, 19px)/1.35 'Times New Roman', Times, serif; color: var(--r-ink); transition: box-shadow .3s; }
+font: 400 clamp(15px, 2.2dvh, 19px)/1.35 'Times New Roman', Times, serif; color: var(--r-ink); transition: box-shadow .3s; }
 .r28 .c1-ex.is-good { box-shadow: inset 0 0 0 1.5px #86EFAC, 0 1px 2px rgba(15, 23, 42, .06); }
 .r28 .c1-ex.is-bad { box-shadow: inset 0 0 0 1.5px var(--r-insp-edge), 0 1px 2px rgba(15, 23, 42, .06); }
 .r28 .c1-ex .c1-doc { padding: 0; }
@@ -17992,22 +17322,16 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .c1-ex-v.is-bad { background: #FFF1EC; color: var(--r-pri-d); }
 .r28 .c1-ex-tag { position: absolute; right: 10px; top: -12px; }
 @media (max-width: 420px) { .r28 .c1-exs { gap: 8px; } .r28 .c1-ex { padding: 10px 10px 12px; font-size: 15px; } }
-
-/* ══ s10 — до и после: на узком телефоне карточки одна под другой, стрелка вниз ══ */
 .r28 .c1-pick3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 480px) {
-  .r28 .c1-ba { flex-direction: column; align-items: stretch; gap: 6px; width: min(100%, 360px); }
-  .r28 .c1-ba-arrow { width: 2px; height: 14px; align-self: center; }
-  .r28 .c1-ba-arrow::after { right: -5px; top: auto; bottom: -2px; border: 6px solid transparent; border-top: 8px solid var(--r-pri); border-bottom: 0; }
-  .r28 .c1-ba .c1-card { padding: 6px 12px 4px; }
+.r28 .c1-ba { flex-direction: column; align-items: stretch; gap: 6px; width: min(100%, 360px); }
+.r28 .c1-ba-arrow { width: 2px; height: 14px; align-self: center; }
+.r28 .c1-ba-arrow::after { right: -5px; top: auto; bottom: -2px; border: 6px solid transparent; border-top: 8px solid var(--r-pri); border-bottom: 0; }
+.r28 .c1-ba .c1-card { padding: 6px 12px 4px; }
 }
-
-/* ══ s11 — вся страница: код плотнее и мельче, чтобы браузер был виден ══ */
 .r28 .c1-s11 .kz-code.c1-code-xs { font-size: clamp(12px, 1.9dvh, 16px); }
 .r28 .c1-s11 .kz-code.c1-code-xs .kz-line { min-height: 0; padding-top: 0; padding-bottom: 0; }
 @media (max-width: 759px) { .r28 .c1-s11 .kz-br.c1-br { --brh: 30dvh; } }
-
-/* ══ s9 — прежний тег ul, который заменяем: зачёркнут ══ */
 .r28 .c1-old { opacity: .45; text-decoration: line-through; margin-right: 6px; }
 .r28 .c1-out { opacity: .75; }
 .r28 .c1-step { font-family: var(--r-font); }
@@ -18015,41 +17339,32 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .c1-match-col { justify-content: flex-start; }
 .r28 .c1-exs { align-items: start; }
 @media (max-width: 759px) {
-  .r28 .c1-s5 .kz-code.kz-code-sm { font-size: 13px; }
-  .r28 .c1-s5 .kz-br.c1-br { --brh: 28dvh; }
-  .r28 .c1-s11 .kz-code.c1-code-xs { font-size: 12.5px; }
+.r28 .c1-s5 .kz-code.kz-code-sm { font-size: 13px; }
+.r28 .c1-s5 .kz-br.c1-br { --brh: 28dvh; }
+.r28 .c1-s11 .kz-code.c1-code-xs { font-size: 12.5px; }
 }
-/* Списки выше абзацев: на телефоне окно браузера выше пропорции 16:7,4, чтобы пункты читались. */
 @media (max-width: 759px) and (min-height: 700px) { .r28 .kz-br.c1-br.is-short { aspect-ratio: 16 / 11; } }
 @media (max-width: 759px) and (max-height: 699px) { .r28 .kz-br.c1-br.is-short { aspect-ratio: 16 / 8.6; } }
-/* Крючок на ноутбуке: рецепт выше страницы урока 2 — окно браузера крупнее общего правила невысоких экранов. */
 @media (min-width: 760px) { .r28 .kz-scene.c1-s1 .c1-s1-page > .kz-br.c1-br { --brh: 52dvh; } }
-/* Клавиатура телефона открыта: окно — полоска (правило «списки выше» не действует), видны только строки с полями. */
 .is-kbd .r28 .kz-br.c1-br.is-short, .is-kbd .r28 .kz-br.c1-br { aspect-ratio: auto; }
 .is-kbd .r28 .c1-sheet .kz-code .kz-line:not(:has(textarea)) { display: none; }
-/* Ноутбук: код и браузер рядом (s2, s4, s5, s11, s14) — окно браузера крупнее общего 27dvh облика,
-   чтобы страница со списками читалась и помещалась. */
 @media (min-width: 760px) { .r28 .kz-sheet .kz-scene.c1-s5 > .kz-col > .kz-br.c1-br { --brh: 46dvh; } }
-/* s8 — код под каждым примером (заказчик, 03.11.2026: «показать и коды»). */
 .r28 .c1-ex .kz-code.c1-ex-code { margin: 10px -6px -6px; font-size: clamp(12px, 1.9dvh, 15px); }
 .r28 .c1-ex .kz-code.c1-ex-code .kz-line { min-height: 0; padding-top: 1px; padding-bottom: 1px; }
 @media (max-width: 420px) { .r28 .c1-ex .kz-code.c1-ex-code { font-size: 11px; margin: 8px -4px -4px; } .r28 .c1-ex .kz-code.c1-ex-code .kz-line { padding-right: 4px; } }
 @media (max-width: 480px) {
-  .r28 .c1-ex .kz-code.c1-ex-code .kz-line { padding-left: calc(2.1em + var(--d, 0) * .7em); }
-  .r28 .c1-ex .kz-code.c1-ex-code .kz-line::before { width: 1.4em; }
-  .r28 .c1-ex .kz-code.c1-ex-code { letter-spacing: -.02em; }
+.r28 .c1-ex .kz-code.c1-ex-code .kz-line { padding-left: calc(2.1em + var(--d, 0) * .7em); }
+.r28 .c1-ex .kz-code.c1-ex-code .kz-line::before { width: 1.4em; }
+.r28 .c1-ex .kz-code.c1-ex-code { letter-spacing: -.02em; }
 }
-/* s8 на телефоне с запасом высоты: примеры один под другим — список слева, код справа, без переносов. */
 @media (max-width: 480px) and (min-height: 700px) {
-  .r28 .c1-exs { grid-template-columns: minmax(0, 1fr); gap: 16px; width: 100%; }
-  .r28 .c1-ex { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); column-gap: 10px; align-items: start; }
-  .r28 .c1-ex > .c1-card-h, .r28 .c1-ex > .c1-ex-v { grid-column: 1; }
-  .r28 .c1-ex > .c1-doc { grid-column: 1; }
-  .r28 .c1-ex .kz-code.c1-ex-code { grid-column: 2; grid-row: 1 / span 3; margin: 0 -4px 0 0; font-size: 11.5px; }
+.r28 .c1-exs { grid-template-columns: minmax(0, 1fr); gap: 16px; width: 100%; }
+.r28 .c1-ex { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); column-gap: 10px; align-items: start; }
+.r28 .c1-ex > .c1-card-h, .r28 .c1-ex > .c1-ex-v { grid-column: 1; }
+.r28 .c1-ex > .c1-doc { grid-column: 1; }
+.r28 .c1-ex .kz-code.c1-ex-code { grid-column: 2; grid-row: 1 / span 3; margin: 0 -4px 0 0; font-size: 11.5px; }
 }
 .r28 .c1-exs { align-content: center; }
-
-/* ══ УРОК 4: ссылки в браузере — как без CSS: синие, подчёркнутые; a без href — обычный текст ══ */
 .c1-doc .c1-a { color: #0000EE; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; border-radius: 2px; }
 .c1-doc .c1-a:active { color: #EE0000; }
 .c1-doc .c1-an { color: inherit; }
@@ -18057,29 +17372,23 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .c1-doc .c1-p { font-weight: 400; }
 .c1-doc .c1-nf { font: 600 1.25em/1.2 var(--r-font, system-ui); color: #3C4043; margin: .4em 0 .3em; }
 .c1-doc .c1-nf::before { content: ''; display: block; width: 1.6em; height: 1.6em; margin-bottom: .4em; border-radius: 4px; background: #E8EAED;
-  -webkit-mask: radial-gradient(circle at 50% 50%, #000 34%, transparent 36%); }
+-webkit-mask: radial-gradient(circle at 50% 50%, #000 34%, transparent 36%); }
 .c1-doc .c1-nf-p { font: 400 .8em/1.4 var(--r-font, system-ui); color: #5F6368; }
 .r28 .kz-br.is-nf .kz-br-url { box-shadow: inset 0 0 0 1.5px #F28B82; }
 .c1-a-in { animation: c1In .3s cubic-bezier(.2, .7, .2, 1) both; }
 .r28 .c1-nudge { animation: kzShake .4s ease-in-out 1; }
-
-/* Атрибут в тёмном редакторе — как в VS Code: имя атрибута голубое, значение рыжее. */
 .r28 .kz-line .c1-attr { color: #9CDCFE; font-family: var(--r-mono); }
 .r28 .kz-line .c1-val { color: #CE9178; font-family: var(--r-mono); }
 .r28 .kz-line .c1-slot .tk-input { color: #CE9178; min-width: 6em; }
-
-/* Панель «Файлы» — как список файлов проекта. */
 .r28 .c1-files { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; align-self: center; padding: 8px 10px; border-radius: 10px; background: #fff;
-  box-shadow: inset 0 0 0 1px var(--r-edge); font: 500 13px var(--r-mono); color: var(--r-ink2); max-width: 100%; }
+box-shadow: inset 0 0 0 1px var(--r-edge); font: 500 13px var(--r-mono); color: var(--r-ink2); max-width: 100%; }
 .r28 .c1-files-h { font: 700 11px var(--r-font); letter-spacing: .05em; text-transform: uppercase; color: var(--r-muted); margin-right: 2px; }
 .r28 .c1-file { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 6px; background: #F4F5F7; }
 .r28 .c1-file i { width: 9px; height: 11px; border-radius: 1px; background: var(--r-html); }
 .r28 .c1-file.is-hl { background: #FFF1EC; box-shadow: inset 0 0 0 1.5px var(--r-insp-edge); }
-
-/* s5 — ссылка крупно, части загораются, под ними подписи. */
 .r28 .c1-anat { flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
 .r28 .c1-anat-code { padding: 18px 20px; border-radius: 12px; background: var(--r-ed); color: var(--r-ed-tx); font: 500 clamp(16px, 2.8dvh, 26px)/1.4 var(--r-mono);
-  box-shadow: 0 10px 22px rgba(15, 23, 42, .14); max-width: 100%; overflow-wrap: anywhere; }
+box-shadow: 0 10px 22px rgba(15, 23, 42, .14); max-width: 100%; overflow-wrap: anywhere; }
 .r28 .c1-anat-code i { font-style: normal; color: var(--r-ed-br); }
 .r28 .c1-part { border-radius: 4px; transition: background .25s, box-shadow .25s; }
 .r28 .c1-part-tag b, .r28 .c1-part-close b { color: var(--r-ed-tag); font-weight: 500; }
@@ -18090,55 +17399,36 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .c1-anat-labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .r28 .c1-chip { display: inline-flex; padding: 4px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--r-edge); font: 600 14px var(--r-font); color: var(--r-ink2); }
 .r28 .c1-chip.is-on { background: #FFF1EC; border-color: var(--r-insp-edge); color: var(--r-pri-d); }
-
-/* s6 — собранные куски атрибута и пустые места. */
 .r28 .c1-built { font-family: var(--r-mono); margin-right: 1px; }
 .r28 .kz-line .c1-bslot { display: inline-block; min-width: 2.6em; height: 1.2em; vertical-align: middle; margin-right: 3px; border: 1.5px dashed #5A5A5A; border-radius: 4px; background: rgba(255, 255, 255, .04); }
 .r28 .kz-line .c1-bslot.is-next { border-color: var(--r-pri); background: rgba(250, 79, 40, .1); }
 .r28 .kz-line .c1-bslot.is-hover { background: rgba(250, 79, 40, .22); }
 .r28 .c1-piece, .r28 .c1-filechip { font-family: var(--r-mono); }
-
-/* s7 — части ссылки слева: в цветах редактора. */
 .r28 .c1-mtag { min-width: 112px; min-height: 52px; justify-content: center; font: 600 17px var(--r-mono); }
 .r28 .c1-mtag-href span { color: #2F6FB0; }
 .r28 .c1-mtag-val span { color: #A0522D; }
 .r28 .c1-mcard-tag { font: 600 14px var(--r-mono); color: #15803D; }
-
-/* s10 — маленький браузер «до/после» с адресом. */
 .r28 .c1-mini-url { display: block; margin-bottom: 4px; padding: 2px 8px; border-radius: 999px; background: #F1F3F4; font: 500 11px var(--r-font); color: #3C4043; }
 .r28 .c1-tagbtn span { font-family: var(--r-mono); font-size: 15px; }
 .r28 .c1-pick3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-/* Вывод: у a, href и значения — свои цвета (общее правило урока 1 красит 2-ю и 3-ю роль одинаково — head и title). */
 .r28 .c1-sheet .kz-role:nth-child(2) { --c: #7C5CFA !important; }
 .r28 .c1-sheet .kz-role:nth-child(3) { --c: #0FA38E !important; }
-
-
-/* ══ НЕВЫСОКИЙ ТЕЛЕФОН (ниже 700 px, 04.11.2026): окно браузера по пропорциям выходило слишком высоким, и вместе
-   с кодом и кнопками не влезало в сцену — элементы наезжали друг на друга (код на клавиатуру, окно на лоток).
-   Окно ниже, строки кода плотнее; !important — потому что выше по файлу пропорции заданы более узкими правилами. ══ */
 @media (max-width: 759px) and (max-height: 699px) {
-  .r28 .kz-sheet .kz-scene-col .kz-br.c1-br.is-short { aspect-ratio: 16 / 6 !important; }
-  .r28 .kz-sheet .kz-scene.c1-s5 .kz-br.c1-br { aspect-ratio: 16 / 6.5 !important; }
-  .r28 .c1-sheet .kz-code.kz-code-sm .kz-line { padding-top: 0; padding-bottom: 0; min-height: 0; }
+.r28 .kz-sheet .kz-scene-col .kz-br.c1-br.is-short { aspect-ratio: 16 / 6 !important; }
+.r28 .kz-sheet .kz-scene.c1-s5 .kz-br.c1-br { aspect-ratio: 16 / 6.5 !important; }
+.r28 .c1-sheet .kz-code.kz-code-sm .kz-line { padding-top: 0; padding-bottom: 0; min-height: 0; }
 }
-/* Планшет стоя: на крючке человечек над окном не помещается и наезжает на кнопку — окно важнее (как на телефоне). */
 @media (min-width: 760px) and (orientation: portrait) { .r28 .kz-sheet .kz-scene.c1-s1 > .c1-s1-man { display: none; } }
-/* Клавиатура телефона открыта: окно — полоска; правила невысокого телефона выше (с !important) здесь не действуют. */
 .is-kbd .r28 .kz-sheet .kz-scene-col .kz-br.c1-br.is-short, .is-kbd .r28 .kz-sheet .kz-scene.c1-s5 .kz-br.c1-br { aspect-ratio: auto !important; }
-
-/* w1–w3 — сайт в интернете: части полного адреса загораются, подписи под кодом; имя сайта — в панели. */
 .r28 .kz-line .c1-u { border-radius: 3px; transition: background .25s, box-shadow .25s; }
 .r28 .kz-line .c1-u.is-cur { background: rgba(250, 79, 40, .3); box-shadow: 0 0 0 2px rgba(250, 79, 40, .3); }
 .r28 .c1-url-lbls { justify-content: flex-start; }
 .r28 .c1-file-web i { border-radius: 50%; width: 10px; height: 10px; background: #0FA38E; }
 .r28 .kz-line .c1-slot-url .tk-input { min-width: 9em; }
 .r28 .c1-where { min-width: 0; }
-
-/* w1 — показ «как взять адрес сайта»: курсор мыши, меню правой кнопки, две вкладки окна (как в уроке 5). */
 .r28 .kz-scene.c1-w1 { position: relative; }
 .r28 .c1-cur { position: absolute; z-index: 30; width: 24px; height: 24px; margin: -3px 0 0 -5px; pointer-events: none;
-  transition: left .7s cubic-bezier(.4, 0, .2, 1), top .7s cubic-bezier(.4, 0, .2, 1); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25)); }
+transition: left .7s cubic-bezier(.4, 0, .2, 1), top .7s cubic-bezier(.4, 0, .2, 1); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25)); }
 .r28 .c1-cur svg { display: block; }
 .r28 .c1-cur-ring { position: absolute; left: -7px; top: -6px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--r-pri); opacity: 0; transform: scale(.4); }
 .r28 .c1-cur.is-press svg { transform: scale(.88); transform-origin: 5px 3px; }
@@ -18146,8 +17436,8 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .c1-cur.is-r .c1-cur-ring { border-color: #7C5CFA; }
 @keyframes c1Ring { from { opacity: .9; transform: scale(.4); } to { opacity: 0; transform: scale(1.4); } }
 .r28 .c1-cmenu { position: absolute; z-index: 25; display: flex; flex-direction: column; min-width: 180px; max-width: 210px; padding: 6px 0; border-radius: 8px;
-  background: #fff; box-shadow: 0 10px 28px rgba(15, 23, 42, .22), 0 0 0 1px rgba(15, 23, 42, .08); font: 500 13px/1.25 var(--r-font); color: #202124; pointer-events: none;
-  animation: c1MenuIn .14s ease-out; }
+background: #fff; box-shadow: 0 10px 28px rgba(15, 23, 42, .22), 0 0 0 1px rgba(15, 23, 42, .08); font: 500 13px/1.25 var(--r-font); color: #202124; pointer-events: none;
+animation: c1MenuIn .14s ease-out; }
 @keyframes c1MenuIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .r28 .c1-cmenu-i { padding: 6px 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .r28 .c1-cmenu-i.is-sep { border-bottom: 1px solid #E8EAED; }
@@ -18155,7 +17445,7 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .c1-tbar { gap: 2px; padding-right: 4px; }
 .r28 .c1-tbr .kz-br-tab.c1-ttab.is-cur { flex: 0 1 auto; min-width: 0; max-width: 52%; gap: 6px; }
 .r28 .c1-ttab.is-side { display: flex; align-items: center; gap: 6px; flex: 0 1 auto; min-width: 0; max-width: 40%; height: 76%; padding: 0 10px;
-  font: 500 12px var(--r-font); color: #5F6368; border-radius: 8px 8px 0 0; }
+font: 500 12px var(--r-font); color: #5F6368; border-radius: 8px 8px 0 0; }
 .r28 .c1-ttab-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .r28 .c1-fav-web { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #0FA38E; box-shadow: inset 0 0 0 2px #fff, 0 0 0 1px #0FA38E; }
 .r28 .c1-url-sel { background: #C2DBFF; border-radius: 2px; }
@@ -18163,16 +17453,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .kz-line .c1-w1-href.is-caret { border-left: 2px solid #AEAFAD; animation: z5Caret 1s steps(1) infinite; }
 @keyframes z5Caret { 50% { border-color: transparent; } }
 .r28 .c1-clip { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 7px 10px; border-radius: 10px; background: #ECFDF3; border: 1px solid #BBF7D0;
-  color: #15803D; font: 600 13px var(--r-font); }
+color: #15803D; font: 600 13px var(--r-font); }
 .r28 .c1-clip code { font: 500 13px var(--r-mono); color: var(--r-ink); overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { .r28 .c1-cur { transition: none; } .r28 .c1-cmenu { animation: none; } .r28 .kz-line .c1-w1-href.is-caret { animation: none; } }
-/* w1: редактор — по высоте кода (без вытягивания до высоты окна), чтобы при появлении плашки под ним ничего не прыгало. */
 .r28 .kz-sheet .kz-scene.c1-w1 > .kz-col:first-child > .kz-code { flex: none !important; height: auto !important; }
-/* Полный адрес в href — длинный: в узком редакторе (планшет стоя, телефон) переносится внутри адреса, а не обрезается. */
 .r28 .kz-line .kz-tag:has(.c1-u) { white-space: normal; overflow-wrap: anywhere; }
 .r28 .kz-line .c1-u { word-break: break-all; }
-
-/* ══ УРОК 1 CSS — код CSS в редакторе (цвета как в VS Code), честная страница со стилями, палитра ══ */
 .r28 .kz-line .c1-sel { color: #D7BA7D; font-family: var(--r-mono); }
 .r28 .kz-line .c1-prop, .r28 .c1-anat-code .c1-prop, .r28 .c1-match-rule .c1-prop { color: #9CDCFE; font-family: var(--r-mono); }
 .r28 .kz-line .c1-val, .r28 .c1-anat-code .c1-val, .r28 .c1-match-rule .c1-val { color: #CE9178; font-family: var(--r-mono); }
@@ -18186,104 +17472,73 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .kz-line .c1-slot .tk-input { color: #CE9178; min-width: 4.5em; }
 .r28 .kz-line .c1-slot-sel .tk-input { color: #D7BA7D; min-width: 2.2em; }
 .r28 .kz-line .c1-slot-sign .tk-input { color: #F48771; min-width: 1.4em; text-align: center; }
-/* Страница: стили урока ложатся на настоящие элементы — body (фон), h1, p; текст CSS без style — моноширинно. */
 .r28 .c1-doc { min-height: 100%; padding: 6px 8px 4px; border-radius: 2px; transition: background-color .35s, color .35s; }
 .r28 .c1-doc .c1-blk { transition: color .35s, background-color .35s; }
 .r28 .c1-raw { font: 400 .78em/1.35 var(--r-mono); color: #1F2937; margin: 0 0 .5em; }
 .r28 .c1-br .kz-br-page { padding: 0; }
 .r28 .c1-pop .kz-br-page { animation: c1In .45s cubic-bezier(.2, .7, .2, 1) both; }
-/* s10 — страница нажимается: заголовок, абзац или фон. */
 .r28 .c1-doc.is-tap, .r28 .c1-doc.is-tap .c1-blk { cursor: pointer; }
 .r28 .c1-doc.is-tap .c1-blk:hover { outline: 2px dashed rgba(250, 79, 40, .5); outline-offset: 2px; }
 .r28 .c1-doc { position: relative; }
 .r28 .c1-doc .led { top: 4px; right: 4px; }
 .r28 .c1-doc .c1-blk .led { top: -6px; right: -8px; }
 .r28 .c1-doc .c1-blk { position: relative; }
-/* Палитра: образец цвета и английское имя. */
 .r28 .c1-palette .c1-sw i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .15); }
-/* s4 — до и после мини-страницами. */
 .r28 .c1-mini { min-height: 70px; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--r-edge); background: #fff; font-family: 'Times New Roman', Georgia, serif; font-size: 14px; }
 .r28 .c1-mini .c1-doc { padding: 8px 10px; }
 .r28 .c1-where { min-width: 0; }
-/* s5 — разбор правила: под строкой — окно браузера. */
 .r28 .c1-anat-br { width: min(100%, 560px); }
 .r28 .c1-anat-code .c1-part.is-cur { background: rgba(250, 79, 40, .3); box-shadow: 0 0 0 3px rgba(250, 79, 40, .3); }
-/* s7 — правило над парами. */
 .r28 .c1-match-rule { align-self: center; padding: 10px 16px; border-radius: 10px; background: var(--r-ed); font: 500 clamp(16px, 2.6dvh, 22px)/1.3 var(--r-mono); }
 .r28 .kz-line .c1-sp { white-space: pre; }
-/* Фон body заполняет всё окно страницы, как в настоящем браузере: отступы страницы — внутри body. */
 .r28 .kz-br.c1-br .kz-br-page { padding: 0 !important; display: flex; flex-direction: column; }
 .r28 .kz-br.c1-br .kz-br-page > .c1-doc { flex: 1 1 auto; padding: clamp(12px, 2.4dvh, 26px) clamp(14px, 2.4vw, 30px); }
 .r28 .kz-br.c1-br .kz-br-body { transition: background-color .35s; }
 .r28 .kz-br.c1-br .kz-br-paper { display: none; }
-/* Открытая клавиатура телефона: палитра прячется — видны задание, правило с полем и кнопки. */
 .is-kbd .r28 .c1-palette { display: none; }
-/* Страница = окно: высота с отступами внутри (border-box), без «100% + отступы» — иначе подгонка шрифта
-   считала её переполненной и сжимала текст до минимума. На телефоне отступы меньше. */
 .r28 .c1-doc { box-sizing: border-box; min-height: 0; }
 .r28 .kz-br.c1-br .kz-br-page > .c1-doc { min-height: 100%; }
 @media (max-width: 759px) { .r28 .kz-br.c1-br .kz-br-page > .c1-doc { padding: 8px 12px; } }
-/* Телефон: окно браузера выше — урок про то, как выглядит страница, её должно быть хорошо видно. */
 @media (max-width: 759px) and (min-height: 700px) {
-  .r28 .c1-sheet .kz-br.c1-br.is-short { aspect-ratio: 16 / 10 !important; --brh: 34dvh; }
+.r28 .c1-sheet .kz-br.c1-br.is-short { aspect-ratio: 16 / 10 !important; --brh: 34dvh; }
 }
 @media (max-width: 759px) and (max-height: 699px) {
-  .r28 .c1-sheet .kz-br.c1-br.is-short { aspect-ratio: 16 / 8 !important; --brh: 27dvh; }
+.r28 .c1-sheet .kz-br.c1-br.is-short { aspect-ratio: 16 / 8 !important; --brh: 27dvh; }
 }
-/* s14 на телефоне: два правила, палитра и «Готово» — окно браузера ниже, чтобы кнопка не наезжала на палитру. */
 @media (max-width: 759px) {
-  .r28 .c1-sheet.c1-own .kz-br.c1-br.is-short { aspect-ratio: 16 / 6.5 !important; --brh: 24dvh; }
-  .r28 .c1-own .c1-palette { padding: 6px 8px; gap: 4px 6px; }
-  .r28 .c1-own .c1-palette .c1-file { padding: 2px 6px; font-size: 12px; }
+.r28 .c1-sheet.c1-own .kz-br.c1-br.is-short { aspect-ratio: 16 / 6.5 !important; --brh: 24dvh; }
+.r28 .c1-own .c1-palette { padding: 6px 8px; gap: 4px 6px; }
+.r28 .c1-own .c1-palette .c1-file { padding: 2px 6px; font-size: 12px; }
 }
 @media (max-width: 759px) and (max-height: 699px) {
-  .r28 .c1-sheet.c1-own .kz-br.c1-br.is-short { aspect-ratio: 16 / 5 !important; --brh: 19dvh; }
-  .r28 .c1-own .c1-palette .c1-files-h { display: none; }
+.r28 .c1-sheet.c1-own .kz-br.c1-br.is-short { aspect-ratio: 16 / 5 !important; --brh: 19dvh; }
+.r28 .c1-own .c1-palette .c1-files-h { display: none; }
 }
-/* Вывод: точка роли — своего цвета (style — оранжевый, селектор — янтарный, свойство — фиолетовый, значение — бирюзовый). */
 .r28 .c1-sheet .kz-role i { background: var(--c) !important; }
-/* Страница по умолчанию белая, как в браузере без CSS (слой бумаги окна спрятан, фон даёт сам корпус страницы). */
 .r28 .kz-br.c1-br .kz-br-body { background-color: #fff; }
 .r28 .kz-line .c1-slot-rule .tk-input { color: #D4D4D4; min-width: 12em; }
-/* Телефон: пока открыта панель подсказки или ошибки (она выше обычного низа), окно браузера ниже — строка задания,
-   код, кнопки и палитры видны (как в уроках 6–11; проверено 06.11.2026 снимками с панелью ошибки). */
 @media (max-width: 759px) and (min-height: 700px) { .b-stage.has-sheet .r28 .c1-sheet .kz-br.c1-br, .b-stage.has-sheet.r28 .c1-sheet .kz-br.c1-br, .r28 .b-stage.has-sheet .c1-sheet .kz-br.c1-br { --brh: 19dvh !important; max-height: 19dvh !important; } }
 @media (max-width: 759px) and (max-height: 699px) { .b-stage.has-sheet .r28 .c1-sheet .kz-br.c1-br, .b-stage.has-sheet.r28 .c1-sheet .kz-br.c1-br, .r28 .b-stage.has-sheet .c1-sheet .kz-br.c1-br { --brh: 15dvh !important; max-height: 15dvh !important; } }
-/* Маленький телефон с открытой панелью: рядом с кодом своя помощь (палитра, полосы, круг цветов) — окно браузера
-   прячется, пока панель открыта; после «Попробовать ещё» оно возвращается (как в уроке 2). */
 @media (max-width: 759px) and (max-height: 699px) { .b-stage.has-sheet .r28 .c1-sheet .kz-br.c1-br, .r28 .b-stage.has-sheet .c1-sheet .kz-br.c1-br, .b-stage.has-sheet.r28 .c1-sheet .kz-br.c1-br { display: none !important; } }
-
-/* Образец на третьей ступени помощи (09.11.2026). */
 .r28 .kz-helpcode { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; align-self: stretch; padding: 6px 10px; border-radius: 10px; background: #FFF8E1; box-shadow: inset 0 0 0 1.5px #F5C451; animation: kzHelpIn .3s ease-out both; }
 .r28 .kz-helpcode span { font: 600 12px var(--r-font); color: #8A6100; }
 .r28 .kz-helpcode code { font: 600 14px var(--r-mono); color: var(--r-ink); white-space: pre-wrap; word-break: break-word; }
 @keyframes kzHelpIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .r28 .kz-helpcode { animation: none; } }
-
-/* Открытая клавиатура телефона (11.11.2026, заказчик: «нет ли пустых пространств, как тогда с клавиатурой» →
-   «исправь во всех уроках css»): место над клавиатурой не пустует — сцена тянется на всю высоту, сверху задание
-   и код, окно браузера берёт остаток до кнопок (было: окно 26–34 px по центру, сверху и снизу пусто). */
 .is-kbd .r28 .c1-sheet .kz-scene { flex: 1 1 auto; min-height: 0; justify-content: flex-start; align-items: stretch; gap: 6px; }
 .is-kbd .r28 .c1-sheet .kz-scene > .kz-col { justify-content: flex-start; flex: 0 0 auto; min-height: 0; }
 .is-kbd .r28 .c1-sheet .kz-scene > .kz-col:has(> .kz-br) { flex: 1 1 auto; display: flex; flex-direction: column; }
 .is-kbd .r28 .c1-sheet .kz-scene .kz-br.c1-br { flex: 1 1 auto; min-height: 0; height: auto; max-height: none; display: flex; flex-direction: column; }
 .is-kbd .r28 .c1-sheet .kz-scene .kz-br.c1-br .kz-br-body { flex: 1 1 auto; height: auto; min-height: 34px; }
-
-/* После верного ответа («Barakalla!») окно браузера на телефоне не прячется — ученик видит результат (13.11.2026:
-   раньше окно до 799 px высотой пряталось при любой панели, и результат верного ответа на телефоне не был виден).
-   Прячется оно только при подсказке и ошибке; при «Barakalla!» — низкое, над панелью. */
 @media (max-width: 759px) and (max-height: 799px) {
-  .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .r28 .c1-sheet .kz-br.c1-br, .r28 .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .c1-sheet .kz-br.c1-br,
-  .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok.r28 .c1-sheet .kz-br.c1-br { display: flex !important; --brh: 14dvh !important; }
+.b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .r28 .c1-sheet .kz-br.c1-br, .r28 .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .c1-sheet .kz-br.c1-br,
+.b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok.r28 .c1-sheet .kz-br.c1-br { display: flex !important; --brh: 14dvh !important; }
 }
 @media (max-width: 759px) and (min-height: 700px) and (max-height: 799px) {
-  .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .r28 .c1-sheet .kz-br.c1-br, .r28 .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .c1-sheet .kz-br.c1-br,
-  .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok.r28 .c1-sheet .kz-br.c1-br { --brh: 21dvh !important; }
+.b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .r28 .c1-sheet .kz-br.c1-br, .r28 .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .c1-sheet .kz-br.c1-br,
+.b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok.r28 .c1-sheet .kz-br.c1-br { --brh: 21dvh !important; }
 }
-/* ══ УРОК 1 КУРСА JAVASCRIPT (26.11.2026): раскраска JS, вкладка script.js, страница Коди, консоль Chrome, задания.
-   Поверх облика «Редактор» (gen/r28.css) и ../css1/c1.css. Сначала — телефон. */
 .r28 .j1-sheet { --j-yel: #E5B800; }
-/* ── Раскраска кода (как VS Code Dark+) ── */
 .r28 .j1-obj, .r28 .j1-id { color: #9CDCFE; }
 .r28 .j1-fn { color: #DCDCAA; }
 .r28 .j1-str { color: #CE9178; }
@@ -18307,7 +17562,6 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j1-slotline.is-hl .j1-slot, .r28 .j1-slotline:not(:disabled):hover .j1-slot { border-color: var(--j-yel); color: var(--j-yel); }
 .r28 .j1-slotline.is-bad .j1-slot { border-color: #F87171; color: #F87171; }
 .r28 .j1-wide .tk-input { min-width: 12em; }
-/* ── Страница Коди ── */
 .r28 .j1-page { display: flex; flex-direction: column; align-items: flex-start; gap: .45em; padding: .8em 1em; font-size: clamp(12px, 1.9dvh, 16px); color: #111; }
 .r28 .j1-page h1 { margin: 0; font-size: 1.6em; line-height: 1.15; }
 .r28 .j1-page p { margin: 0; font-size: .95em; line-height: 1.35; }
@@ -18322,13 +17576,11 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j1-pbtn.is-led { animation: tlRing 1.4s ease-in-out infinite; }
 .r28 .j1-count { padding: 2px 10px; border-radius: 999px; background: #DCFCE7; color: #15803D !important; font-weight: 700; }
 .r28 .j1-br .kz-br-page { overflow: hidden; }
-/* ── Окно браузера с консолью снизу (DevTools) ── */
 .r28 .kz-col > .kz-br.j1-br.has-con, .r28 .kz-br.j1-br.has-con { aspect-ratio: auto; max-height: none; }
 .r28 .j1-win { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 .r28 .j1-pagearea { flex: 1 1 auto; min-height: 0; overflow: hidden; }
 .r28 .j1-br.has-con .j1-pagearea { flex: none; height: clamp(64px, 12dvh, 130px); }
 .r28 .j1-br.has-con .j1-page { padding: .5em .8em; gap: .3em; font-size: clamp(11px, 1.6dvh, 14px); }
-/* Консоль Chrome */
 .r28 .j1-con { flex: none; display: flex; flex-direction: column; min-height: clamp(120px, 22dvh, 240px); border-top: 1px solid #D0D0D0; background: #fff; font: 400 12.5px/1.4 Menlo, Consolas, ui-monospace, monospace; color: #1F1F1F; }
 .r28 .j1-con-tabs { display: flex; align-items: center; gap: 14px; padding: 0 10px; height: 28px; border-bottom: 1px solid #E0E0E0; background: #F3F3F3; font: 500 12px/1 var(--r-font); color: #5F6368; }
 .r28 .j1-con-tabs b { height: 100%; display: flex; align-items: center; color: #1A73E8; box-shadow: inset 0 -2px 0 #1A73E8; font-weight: 600; }
@@ -18346,7 +17598,6 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j1-con-row.is-hl:not(.is-err) { background: #FFFBE6; }
 .r28 .j1-con-empty { padding: 8px 10px; color: #9AA0A6; font: 400 12px/1.3 var(--r-font); }
 .r28 .j1-con-prompt { padding: 4px 10px; color: #1A73E8; font-weight: 700; }
-/* ── Значки и подписи ── */
 .r28 .j1-chip { align-self: center; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #fff; box-shadow: 0 1px 0 rgba(0, 0, 0, .08); font: 600 13px/1 var(--r-mono); }
 .r28 .j1-chip i { width: 10px; height: 10px; border-radius: 2px; background: var(--j-yel); }
 .r28 .j1-runchip { align-self: flex-start; padding: 6px 14px; border-radius: 8px; background: #E5E7EB; color: #6B7280; font: 700 13px/1 var(--r-font); transition: background .3s, color .3s; }
@@ -18357,7 +17608,6 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j1-files .j1-file.is-css i { background: #7C3AED; }
 .r28 .j1-files .j1-file.is-js i { background: var(--j-yel); }
 .r28 .j1-files .j1-file.is-hl { box-shadow: 0 0 0 2px var(--j-yel); }
-/* ── Раскладка экранов ── */
 .r28 .j1-scene { display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; min-height: 0; width: 100%; }
 .r28 .j1-pair > .kz-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .r28 .j1-hook { align-items: center; justify-content: center; }
@@ -18392,108 +17642,91 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j1-endpair { display: flex; flex-direction: column; gap: 8px; width: min(100%, 720px); }
 .r28 .j1-endpair .j1-con { min-height: 0; border: 1px solid #E0E0E0; border-radius: 10px; overflow: hidden; }
 .r28 .j1-endroles { justify-content: center; }
-/* Ноутбук: код слева, браузер справа. */
 @media (min-width: 760px) {
-  .r28 .j1-pair { flex-direction: row; align-items: stretch; justify-content: center; gap: clamp(14px, 2vw, 26px); }
-  .r28 .j1-pair > .kz-col { flex: 1 1 0; max-width: 560px; justify-content: center; }
-  .r28 .j1-br.has-con .j1-pagearea { height: clamp(90px, 16dvh, 150px); }
-  .r28 .j1-con { min-height: clamp(150px, 26dvh, 280px); }
-  .r28 .j1-endpair { flex-direction: row; align-items: stretch; }
-  .r28 .j1-endpair > * { flex: 1 1 0; min-width: 0; }
+.r28 .j1-pair { flex-direction: row; align-items: stretch; justify-content: center; gap: clamp(14px, 2vw, 26px); }
+.r28 .j1-pair > .kz-col { flex: 1 1 0; max-width: 560px; justify-content: center; }
+.r28 .j1-br.has-con .j1-pagearea { height: clamp(90px, 16dvh, 150px); }
+.r28 .j1-con { min-height: clamp(150px, 26dvh, 280px); }
+.r28 .j1-endpair { flex-direction: row; align-items: stretch; }
+.r28 .j1-endpair > * { flex: 1 1 0; min-width: 0; }
 }
-/* Телефон: окно со страницей ниже; без пустого места. */
 @media (max-width: 759px) {
-  .r28 .j1-pair > .kz-col { flex: none; }
-  .r28 .j1-pair > .kz-col:last-child { flex: 1 1 auto; min-height: 0; }
-  .r28 .j1-pair > .kz-col:last-child > .kz-br.has-con { flex: 1 1 auto; }
-  .r28 .j1-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.r28 .j1-pair > .kz-col { flex: none; }
+.r28 .j1-pair > .kz-col:last-child { flex: 1 1 auto; min-height: 0; }
+.r28 .j1-pair > .kz-col:last-child > .kz-br.has-con { flex: 1 1 auto; }
+.r28 .j1-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 759px) and (max-height: 700px) {
-  .r28 .j1-br.has-con .j1-pagearea { height: 54px; }
-  .r28 .j1-con { min-height: 104px; }
-  .r28 .j1-lang, .r28 .j1-tfb, .r28 .j1-opt { min-height: 46px; }
+.r28 .j1-br.has-con .j1-pagearea { height: 54px; }
+.r28 .j1-con { min-height: 104px; }
+.r28 .j1-lang, .r28 .j1-tfb, .r28 .j1-opt { min-height: 46px; }
 }
-/* Крючок и показ «три языка»: окно повыше, чтобы счётчик под кнопкой был виден. */
 .r28 .j1-hook > .kz-br, .r28 .j1-three > .kz-br { max-height: none; aspect-ratio: 4 / 3; }
 @media (max-width: 759px) {
-  .r28 .j1-sheet .kz-code.j1-js { font-size: 13px; }
-  .r28 .j1-pair .j1-br:not(.has-con) .j1-page { padding: .5em .8em; gap: .3em; }
+.r28 .j1-sheet .kz-code.j1-js { font-size: 13px; }
+.r28 .j1-pair .j1-br:not(.has-con) .j1-page { padding: .5em .8em; gap: .3em; }
 }
-/* Телефон: окно без консоли — по высоте страницы (не сжимается в полоску); код компактнее. */
 .r28 .j1-pair .j1-br:not(.has-con) .j1-pagearea { flex: none; }
 @media (max-width: 759px) {
-  .r28 .j1-sheet .kz-code { font-size: 13px; }
-  .r28 .j1-sheet .kz-line { min-height: 0; }
-  .r28 .j1-pair .j1-br:not(.has-con) .j1-page { font-size: 12px; }
-  .r28 .j1-pair .j1-br:not(.has-con) .j1-page h1 { font-size: 1.35em; }
-  .r28 .j1-pair .j1-br:not(.has-con) .kz-br-bar { display: none; }
+.r28 .j1-sheet .kz-code { font-size: 13px; }
+.r28 .j1-sheet .kz-line { min-height: 0; }
+.r28 .j1-pair .j1-br:not(.has-con) .j1-page { font-size: 12px; }
+.r28 .j1-pair .j1-br:not(.has-con) .j1-page h1 { font-size: 1.35em; }
+.r28 .j1-pair .j1-br:not(.has-con) .kz-br-bar { display: none; }
 }
-/* Низкий телефон: страница над консолью — только заголовок, у консоли нет строки фильтра — больше места сообщениям. */
 @media (max-width: 759px) and (max-height: 700px) {
-  .r28 .j1-br.has-con .j1-pagearea { height: 34px; }
-  .r28 .j1-br.has-con .j1-page p, .r28 .j1-br.has-con .j1-page .j1-pbtn { display: none; }
-  .r28 .j1-br.has-con .j1-page h1 { font-size: 1.25em; }
-  .r28 .j1-con-bar { display: none; }
-  .r28 .j1-con-row { padding: 3px 8px; }
+.r28 .j1-br.has-con .j1-pagearea { height: 34px; }
+.r28 .j1-br.has-con .j1-page p, .r28 .j1-br.has-con .j1-page .j1-pbtn { display: none; }
+.r28 .j1-br.has-con .j1-page h1 { font-size: 1.25em; }
+.r28 .j1-con-bar { display: none; }
+.r28 .j1-con-row { padding: 3px 8px; }
 }
-
-/* ── Высота окна браузера (страница внутри окна стоит абсолютно и своей высоты не даёт) ── */
 .r28 .kz-col > .kz-br.j1-br.has-con { height: clamp(300px, 56dvh, 540px); }
 @media (max-width: 759px) {
-  .r28 .kz-col > .kz-br.j1-br.has-con { flex: 1 1 auto; height: auto; min-height: 190px; }
-  .r28 .j1-pair .kz-col > .kz-br.j1-br:not(.has-con) { aspect-ratio: auto; max-height: none; height: 132px; }
+.r28 .kz-col > .kz-br.j1-br.has-con { flex: 1 1 auto; height: auto; min-height: 190px; }
+.r28 .j1-pair .kz-col > .kz-br.j1-br:not(.has-con) { aspect-ratio: auto; max-height: none; height: 132px; }
 }
-/* ── JavaScript без страницы: редактор и консоль; строки загораются по очереди при выполнении ── */
 .r28 .kz-line.is-exec { background: rgba(229, 184, 0, .22); box-shadow: inset 3px 0 0 #E5B800; transition: background .2s; }
 .r28 .kz-line.is-past { box-shadow: inset 3px 0 0 rgba(34, 197, 94, .7); }
 .r28 .j1-concard { display: flex; flex-direction: column; min-height: 0; height: clamp(230px, 46dvh, 460px); border: 1px solid #DADCE0; border-radius: 10px; background: #fff; overflow: hidden; box-shadow: 0 2px 10px rgba(0, 0, 0, .06); }
 .r28 .j1-concard .j1-con { flex: 1 1 auto; min-height: 0; border-top: 0; }
 .r28 .j1-pair > .kz-col:only-child { flex: 1 1 auto; max-width: 620px; margin: 0 auto; }
 @media (max-width: 759px) {
-  .r28 .j1-pair > .kz-col:last-child > .j1-concard { flex: 1 1 auto; height: auto; min-height: 150px; }
+.r28 .j1-pair > .kz-col:last-child > .j1-concard { flex: 1 1 auto; height: auto; min-height: 150px; }
 }
-/* Вывод: консоль по содержимому — три строки программы, без пустой высоты */
 .r28 .j1-endpair .j1-concard { height: auto; min-height: 0; }
 .r28 .j1-endpair .j1-concard .j1-con { min-height: 118px; }
 @media (max-width: 759px) {
-  .r28 .j1-end { gap: 8px; }
-  .r28 .j1-endroles { gap: 6px; }
-  .r28 .j1-endroles .kz-role { padding: 5px 10px; font-size: 14px; }
-}
-/* Телефон: окна во всю ширину и без пустот (заказчик, 26.11.2026: «есть пустые места») */
-@media (max-width: 759px) {
-  .r28 .j1-pair > .kz-col:only-child { align-self: stretch; width: 100%; max-width: none; margin: 0; }
-  .r28 .j1-pair.j1-solo { justify-content: safe center; }
-  .r28 .j1-solo > .kz-col:only-child .kz-code { font-size: 15px; }
-  .r28 .j1-solo > .kz-col:only-child .kz-code .kz-line { min-height: 2em; }
-  .r28 .j1-hook .kz-br.j1-br, .r28 .j1-three .kz-br.j1-br { --brh: min(54dvh, 460px); height: min(54dvh, 460px); aspect-ratio: auto; max-height: none; }
-  .r28 .j1-hook .j1-page, .r28 .j1-three .j1-page { font-size: 18px; gap: .8em; padding: 1.2em 1.1em; }
+.r28 .j1-end { gap: 8px; }
+.r28 .j1-endroles { gap: 6px; }
+.r28 .j1-endroles .kz-role { padding: 5px 10px; font-size: 14px; }
 }
 @media (max-width: 759px) {
-  .r28 .j1-pair.j1-solo > .kz-col { flex: none; }
-  .r28 .j1-hook .kz-br.j1-br, .r28 .j1-three .kz-br.j1-br { --brh: min(46dvh, 400px); height: min(46dvh, 400px); }
+.r28 .j1-pair > .kz-col:only-child { align-self: stretch; width: 100%; max-width: none; margin: 0; }
+.r28 .j1-pair.j1-solo { justify-content: safe center; }
+.r28 .j1-solo > .kz-col:only-child .kz-code { font-size: 15px; }
+.r28 .j1-solo > .kz-col:only-child .kz-code .kz-line { min-height: 2em; }
+.r28 .j1-hook .kz-br.j1-br, .r28 .j1-three .kz-br.j1-br { --brh: min(54dvh, 460px); height: min(54dvh, 460px); aspect-ratio: auto; max-height: none; }
+.r28 .j1-hook .j1-page, .r28 .j1-three .j1-page { font-size: 18px; gap: .8em; padding: 1.2em 1.1em; }
 }
-/* Окно Chrome как настоящее (заказчик, 26.11.2026: «странно выглядит»): сайт и консоль прилегают к краям окна, без белых полей */
+@media (max-width: 759px) {
+.r28 .j1-pair.j1-solo > .kz-col { flex: none; }
+.r28 .j1-hook .kz-br.j1-br, .r28 .j1-three .kz-br.j1-br { --brh: min(46dvh, 400px); height: min(46dvh, 400px); }
+}
 .r28 .kz-br.j1-br .kz-br-page, .is-kbd .r28 .kz-br.j1-br .kz-br-page { inset: 0 !important; border-radius: 0 0 6px 6px; }
 .r28 .j1-br .j1-pagearea { display: flex; flex-direction: column; }
 .r28 .j1-br .j1-pagearea > .j1-page { flex: 1 1 auto; min-height: 100%; }
 .r28 .j1-br.has-con .j1-con { flex: 1 1 auto; border-top: 1px solid #CACACA; }
-/* Урок 1, экран s7 (02.12.2026): клавиша F12 на кнопке «Открыть консоль» — светлая плашка на оранжевой кнопке */
 .r28 .j1x-key { display: inline-block; margin-right: 8px; padding: 2px 6px; border-radius: 4px; background: #fff; color: var(--r-pri, #FA4F28); font: 700 12px/1.2 var(--r-mono); vertical-align: .05em; }
-/* Урок 1, s6 и s7 (02.12.2026): картинка kodi.png в полосе файлов; две кнопки предсказания до «Запустить». */
 .r28 .j1-files .j1-file.j1y-png i { background: #0EA5E9; }
 .r28 .j1y-pred { margin-top: 10px; }
-/* Урок 1, часть 1 (02.12.2026): в s7, s7b и E1 код — в файле kodi.js (s6), вкладка редактора с тем же именем. */
 .r28 .kz-code.j1-js.j1y-kodi::before { content: 'kodi.js'; }
-/* ── Урок 2 JavaScript «Переменные»: «Память» с коробками, монета, кусочки строки (поверх c1.css и j1.css) ── */
 .r28 .j2-kw { color: #569CD6; }
 .r28 .j2-var { color: #9CDCFE; }
 .r28 .kz-line.j2-dim { opacity: .42; }
 .r28 .j2-caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 4px; vertical-align: -.15em; background: #FA4F28; animation: j2Blink 1s steps(1) infinite; }
 @keyframes j2Blink { 50% { opacity: 0; } }
 @media (min-width: 760px) { .r28 .j1-sheet .kz-code.j2-big { font-size: 17px; } }
-
-/* Правая колонка: «Память» сверху, консоль снизу */
 .r28 .j2-side { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
 .r28 .j2-side .j1-concard { height: clamp(150px, 30dvh, 320px); }
 .r28 .j2-mem { flex: none; padding: 8px 10px 10px; border: 1px solid #E7E1C4; border-radius: 10px; background: #FFFDF3; box-shadow: 0 2px 10px rgba(0, 0, 0, .05); }
@@ -18519,66 +17752,54 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @keyframes j2BoxIn { from { opacity: 0; transform: translateY(-8px) scale(.85); } to { opacity: 1; transform: none; } }
 @keyframes j2Drop { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
 @keyframes j2Flash { 0% { background: #FEF3C7; box-shadow: 0 0 0 4px rgba(229, 184, 0, .45); } 100% { background: #fff; box-shadow: none; } }
-
-/* Крючок: монета */
 .r28 .j2-coin { align-self: center; display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 8px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 2px 0 #E5B800, 0 4px 14px rgba(0, 0, 0, .08); font: 800 16px/1 var(--r-font); color: #5B4500; cursor: pointer; transition: transform .12s; }
 .r28 .j2-coin i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFE680, #E5B800 60%, #B98F00); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .15); font: 800 15px/1 var(--r-font); font-style: normal; color: #5B4500; }
 .r28 .j2-coin:not(:disabled):active { transform: scale(.94); }
 .r28 .j2-coin:disabled { opacity: .55; cursor: default; }
 .r28 .j2-coin.is-led i { animation: j2Coin 1.4s ease-in-out infinite; }
 @keyframes j2Coin { 0%, 100% { transform: rotateY(0); } 50% { transform: rotateY(180deg); } }
-
-/* Кусочки строки */
 .r28 .j2-pieces { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .r28 .j2-piece { min-width: 52px; min-height: 46px; padding: 6px 14px; border: 2px solid #E5E7EB; border-radius: 10px; background: #fff; font: 700 18px/1 var(--r-mono); color: #111; cursor: pointer; transition: transform .15s, border-color .15s; }
 .r28 .j2-piece:not(:disabled):hover { border-color: #111; transform: translateY(-2px); }
 .r28 .j2-piece.is-used { opacity: .25; }
 .r28 .j2-piece.is-bad { animation: kzShake .45s ease-in-out; border-color: #F59E0B; }
 .r28 .j2-piece.is-led { border-color: #FA4F28; box-shadow: 0 0 0 3px rgba(250, 79, 40, .25); }
-
-/* let / const */
 .r28 .j2-lcb { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--r-mono); }
 .r28 .j2-lcb.is-let { color: #1D4ED8; }
 .r28 .j2-lcb.is-const { color: #6D28D9; }
-
-/* Телефон: код, «Память», консоль друг под другом */
 @media (max-width: 759px) {
-  .r28 .j1-pair > .kz-col:last-child > .j2-side { flex: 1 1 auto; min-height: 0; }
-  .r28 .j2-side { gap: 6px; }
-  .r28 .j2-side .j1-concard { flex: 1 1 auto; height: auto; min-height: 96px; }
-  .r28 .j2-mem { padding: 6px 8px 8px; }
-  .r28 .j2-mem-h { margin-bottom: 5px; }
-  .r28 .j2-mem-row { min-height: 50px; gap: 6px; }
-  .r28 .j2-box { min-width: 76px; }
-  .r28 .j2-box-v { font-size: 16px; margin-top: 4px; }
-  .r28 .j2-coin { padding: 6px 14px 6px 6px; font-size: 15px; }
-  .r28 .j2-coin i { width: 38px; height: 38px; }
-  .r28 .j2-piece { min-height: 42px; font-size: 17px; }
+.r28 .j1-pair > .kz-col:last-child > .j2-side { flex: 1 1 auto; min-height: 0; }
+.r28 .j2-side { gap: 6px; }
+.r28 .j2-side .j1-concard { flex: 1 1 auto; height: auto; min-height: 96px; }
+.r28 .j2-mem { padding: 6px 8px 8px; }
+.r28 .j2-mem-h { margin-bottom: 5px; }
+.r28 .j2-mem-row { min-height: 50px; gap: 6px; }
+.r28 .j2-box { min-width: 76px; }
+.r28 .j2-box-v { font-size: 16px; margin-top: 4px; }
+.r28 .j2-coin { padding: 6px 14px 6px 6px; font-size: 15px; }
+.r28 .j2-coin i { width: 38px; height: 38px; }
+.r28 .j2-piece { min-height: 42px; font-size: 17px; }
 }
 @media (max-width: 759px) and (max-height: 680px) {
-  .r28 .j2-mem-h { display: none; }
-  .r28 .j2-mem-row { min-height: 44px; }
+.r28 .j2-mem-h { display: none; }
+.r28 .j2-mem-row { min-height: 44px; }
 }
 .is-kbd .r28 .j2-mem, .r28.is-kbd .j2-mem { display: none; }
-/* Вывод: консоль по содержимому, «Память» без заголовка на низком телефоне */
 .r28 .j1-endpair .j2-side .j1-concard { height: auto; min-height: 0; flex: none; }
 .r28 .j1-endpair .j2-side .j1-concard .j1-con { min-height: 92px; }
 @media (max-width: 759px) {
-  .r28 .j1-endpair .j2-mem-h { display: none; }
-  .r28 .j1-endpair .j2-mem-row { min-height: 0; }
+.r28 .j1-endpair .j2-mem-h { display: none; }
+.r28 .j1-endpair .j2-mem-row { min-height: 0; }
 }
 @media (max-width: 759px) and (max-height: 680px) {
-  .r28 .j1-endpair .j2-side .j1-concard .j1-con { min-height: 78px; }
-  .r28 .j1-end { gap: 6px; }
-  .r28 .j1-endroles .kz-role { padding: 4px 10px; }
+.r28 .j1-endpair .j2-side .j1-concard .j1-con { min-height: 78px; }
+.r28 .j1-end { gap: 6px; }
+.r28 .j1-endroles .kz-role { padding: 4px 10px; }
 }
-/* Близнецы s10 (решение 02.12.2026) — как .j4x-twin урока 4: точка вставленного похожего раунда. */
 .r28 .j1-dots i.j2y-twin { box-shadow: inset 0 0 0 1.5px #FA4F28; animation: j2y-pop .35s ease-out; }
 .r28 .j1-dots i.j2y-twin.is-done { box-shadow: none; }
 @keyframes j2y-pop { from { transform: scaleX(.2); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .r28 .j1-dots i.j2y-twin { animation: none; } }
-/* ── Урок 3 JavaScript «Типы данных»: коробки «Памяти» по типу, кнопки типов (поверх j1.css и j2.css) ── */
-/* Цвета типов: string — оранжевый, number — зелёный, boolean — синий, undefined — серый. */
 .r28 .j3-box { --t: #9CA3AF; --tt: #fff; border-color: var(--t); padding-bottom: 14px; }
 .r28 .j3-box .j2-box-n { background: var(--t); color: var(--tt); }
 .r28 .j3-box.is-t-string { --t: #EA7A2B; }
@@ -18593,8 +17814,6 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j3-type { position: absolute; left: 6px; bottom: 1px; font: 700 9px/1 var(--r-mono); color: var(--t); letter-spacing: .02em; }
 .r28 .j3-box em { color: #B6B6B6; }
 .r28 .j3-box.is-lit .j2-box-n { background: #FA4F28; color: #fff; }
-
-/* «Какой тип?» */
 .r28 .j3-val { font: 800 clamp(26px, 4.4dvh, 36px)/1.2 var(--r-mono) !important; padding: 4px 16px; border-radius: 10px; background: #1E1E1E; }
 .r28 .j3-val .j1-str { color: #CE9178; }
 .r28 .j3-val.is-t-string { box-shadow: 0 0 0 3px #EA7A2B; }
@@ -18607,28 +17826,26 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j3-tb.is-t-number b { color: #15803D; }
 .r28 .j3-tb.is-t-boolean b { color: #1D4ED8; }
 @media (max-width: 759px) {
-  .r28 .j3-box { padding-bottom: 12px; }
-  .r28 .j3-tb span { font-size: 11px; }
+.r28 .j3-box { padding-bottom: 12px; }
+.r28 .j3-tb span { font-size: 11px; }
 }
 @media (max-width: 759px) and (max-height: 680px) {
-  .r28 .j1-endpair .kz-code { font-size: 12px; }
-  .r28 .j1-endpair .j3-box { padding-bottom: 11px; }
+.r28 .j1-endpair .kz-code { font-size: 12px; }
+.r28 .j1-endpair .j3-box { padding-bottom: 11px; }
 }
-/* Вывод на телефоне: плашки «что умеем» в две колонки */
 @media (max-width: 759px) {
-  .r28 .j1-endroles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
-  .r28 .j1-endroles .kz-role { justify-content: flex-start; min-width: 0; padding: 5px 8px; font-size: 12.5px; line-height: 1.2; text-align: left; }
+.r28 .j1-endroles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.r28 .j1-endroles .kz-role { justify-content: flex-start; min-width: 0; padding: 5px 8px; font-size: 12.5px; line-height: 1.2; text-align: left; }
 }
 @media (max-width: 759px) and (max-height: 680px) {
-  .r28 .j1-endpair { gap: 6px; }
-  .r28 .j1-endpair .j2-mem { padding: 5px 7px 6px; }
-  .r28 .j1-endpair .j1-con-bar { display: none; }
+.r28 .j1-endpair { gap: 6px; }
+.r28 .j1-endpair .j2-mem { padding: 5px 7px 6px; }
+.r28 .j1-endpair .j1-con-bar { display: none; }
 }
 @media (max-width: 759px) and (max-height: 680px) {
-  .r28 .j1-endpair .j1-con-row { padding-top: 2px; padding-bottom: 2px; }
-  .r28 .j1-endpair .j1-con-prompt { display: none; }
+.r28 .j1-endpair .j1-con-row { padding-top: 2px; padding-bottom: 2px; }
+.r28 .j1-endpair .j1-con-prompt { display: none; }
 }
-/* Крючок урока 3 (02.12.2026): коробки «Памяти» нажимаются — «какая коробка с числом?» */
 .r28 .j3x-pick { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
 .r28 .j3x-pick:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0, 0, 0, .12); }
 .r28 .j3x-pick:focus-visible { outline: 3px solid #FA4F28; outline-offset: 2px; }
@@ -18640,11 +17857,9 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j3x-dimv { color: #6B7280; }
 .r28 .j3x-goalrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .r28 .j3x-goalrow .j1-dots { flex: none; }
-/* Вывод части 1 (тема 5, 02.12.2026): в коде своё сохранение из s15 (шесть строк) — на маленьком телефоне без вкладок консоли */
 @media (max-width: 759px) and (max-height: 680px) {
-  .r28 .j3y-e1 .j1-con-tabs { display: none; }
+.r28 .j3y-e1 .j1-con-tabs { display: none; }
 }
-/* ── Урок 4 JavaScript «Операторы»: полоса «Расчёт», магазин, знаки (поверх j1.css, j2.css, j3.css) ── */
 .r28 .j4-calc { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 10px; border: 1px solid #D9E8DD; border-radius: 10px; background: #F4FBF6; }
 .r28 .j4-calc.is-empty { opacity: .55; }
 .r28 .j4-calc-h { flex: none; font: 700 11px/1 var(--r-font); letter-spacing: .06em; text-transform: uppercase; color: #15803D; }
@@ -18654,16 +17869,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j4-calc-st.is-res { box-shadow: 0 0 0 2px #16A34A; }
 .r28 .j4-calc-arr { font-style: normal; font-weight: 800; color: #15803D; }
 .r28 .j4-calc-empty { color: #9CA3AF; }
-
-/* Магазин */
 .r28 .j4-buy { align-self: center; display: inline-flex; align-items: center; gap: 10px; padding: 7px 8px 7px 8px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 2px 0 #FA4F28, 0 4px 14px rgba(0, 0, 0, .08); font: 800 16px/1 var(--r-font); color: #111; cursor: pointer; }
 .r28 .j4-buy i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #FFF1EC; font-style: normal; font-size: 18px; color: #FA4F28; }
 .r28 .j4-buy b { padding: 5px 10px; border-radius: 999px; background: #E5B800; color: #3D2E00; font: 800 14px/1 var(--r-mono); }
 .r28 .j4-buy b::before { content: '● '; color: #B98F00; }
 .r28 .j4-buy:disabled { opacity: .55; cursor: default; }
 .r28 .j4-buy.is-led { animation: tlRing 1.4s ease-in-out infinite; }
-
-/* Какой знак */
 .r28 .j4-want { display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 15px/1.2 var(--r-font); color: #374151; }
 .r28 .j4-want b { padding: 4px 14px; border-radius: 10px; background: #fff; border: 2px solid #1A1AA6; color: #1A1AA6; font: 800 22px/1.2 var(--r-mono); }
 .r28 .j4-ops { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -18671,43 +17882,36 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j4-op.is-led { border-color: #FA4F28; box-shadow: 0 0 0 3px rgba(250, 79, 40, .25); }
 .r28 .j4-eqb { font: 800 28px/1 var(--r-mono) !important; }
 .r28 .j4-endcode { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-
 @media (max-width: 759px) {
-  .r28 .j4-calc { min-height: 34px; padding: 4px 8px; gap: 6px; }
-  .r28 .j4-calc-h { font-size: 9.5px; letter-spacing: .03em; }
-  .r28 .j4-calc-st { font-size: 12.5px; padding: 2px 6px; }
-  .r28 .j4-want b { font-size: 19px; }
-  .r28 .j4-op { font-size: 22px !important; }
+.r28 .j4-calc { min-height: 34px; padding: 4px 8px; gap: 6px; }
+.r28 .j4-calc-h { font-size: 9.5px; letter-spacing: .03em; }
+.r28 .j4-calc-st { font-size: 12.5px; padding: 2px 6px; }
+.r28 .j4-want b { font-size: 19px; }
+.r28 .j4-op { font-size: 22px !important; }
 }
 @media (max-width: 759px) and (max-height: 680px) {
-  .r28 .j1-endpair .j4-calc { display: none; }
+.r28 .j1-endpair .j4-calc { display: none; }
 }
 @media (max-width: 759px) and (max-height: 680px) {
-  .r28 .j4-calc-h { display: none; }
-  .r28 .j4-calc { min-height: 30px; padding: 3px 7px; }
-  .r28 .j4-buy { padding: 4px 6px; font-size: 14px; }
-  .r28 .j4-buy i { width: 30px; height: 30px; }
-  .r28 .j4-buy b { padding: 4px 8px; font-size: 13px; }
+.r28 .j4-calc-h { display: none; }
+.r28 .j4-calc { min-height: 30px; padding: 3px 7px; }
+.r28 .j4-buy { padding: 4px 6px; font-size: 14px; }
+.r28 .j4-buy i { width: 30px; height: 30px; }
+.r28 .j4-buy b { padding: 4px 8px; font-size: 13px; }
 }
-/* Раунд-близнец после промаха (s6, s9; 02.12.2026): точка появляется с рамкой — видно, что добавился ещё один вопрос. */
 .r28 .j1-dots i.j4x-twin { box-shadow: inset 0 0 0 1.5px #FA4F28; animation: j4x-pop .35s ease-out; }
 .r28 .j1-dots i.j4x-twin.is-done { box-shadow: none; }
 @keyframes j4x-pop { from { transform: scaleX(.2); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .r28 .j1-dots i.j4x-twin { animation: none; } }
-/* ── Урок 5 JavaScript «Условия — 1 часть»: ветки, дверь, выбор строк (поверх j1.css … j4.css) ── */
-/* Пропущенная ветка — гаснет и зачёркнута тонко; у строки if — ответ условия справа */
 .r28 .kz-line.j5-skip { opacity: .34; text-decoration: line-through; text-decoration-color: rgba(255, 255, 255, .35); transition: opacity .3s; }
 .r28 .kz-line.j5-ct::after, .r28 .kz-line.j5-cf::after { margin-left: 10px; padding: 1px 7px; border-radius: 6px; font: 700 11.5px/1.5 var(--r-mono); vertical-align: 1px; animation: r28Pop .2s ease-out; }
 .r28 .kz-line.j5-ct::after { content: 'true'; background: rgba(34, 197, 94, .22); color: #86EFAC; }
 .r28 .kz-line.j5-cf::after { content: 'false'; background: rgba(248, 113, 113, .2); color: #FCA5A5; }
-/* Номер запуска в показах */
 .r28 .j5-runs { display: flex; gap: 6px; justify-content: center; }
 .r28 .j5-runs i { padding: 3px 10px; border-radius: 999px; background: #F3F4F6; font: 700 12px/1.3 var(--r-font); font-style: normal; color: #9CA3AF; }
 .r28 .j5-runs i.is-now { background: #FFF1EC; color: #FA4F28; box-shadow: inset 0 0 0 1.5px #FA4F28; }
 .r28 .j5-runs i.is-done { background: #ECFDF3; color: #15803D; }
-/* Правило над кодом */
 .r28 .j5-rule { padding: 6px 12px; border-left: 3px solid #FA4F28; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); font: 600 15px/1.35 var(--r-font); color: #1F2937; }
-/* Крючок: дверь, ключ, запуск */
 .r28 .j5-hookbar { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .r28 .j5-door { display: grid; place-items: center; width: 64px; height: 66px; border-radius: 12px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .08); }
 .r28 .j5-door.is-shut { animation: kzShake .45s ease-in-out; }
@@ -18721,7 +17925,6 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j5-keyb:disabled, .r28 .j5-runb:disabled { opacity: .5; cursor: default; }
 .r28 .j5-keyb.is-have:disabled { opacity: .85; }
 .r28 .j5-keyb.is-led, .r28 .j5-runb.is-led { animation: tlRing 1.4s ease-in-out infinite; }
-/* Сборка if из строк */
 .r28 .j5-lines { display: flex; flex-direction: column; gap: 7px; }
 .r28 .j5-lineb { display: block; width: 100%; min-height: 44px; padding: 8px 12px; border: 2px solid #E5E7EB; border-radius: 10px; background: #1E1E1E; text-align: left; font: 600 15px/1.3 var(--r-mono); color: #D4D4D4; cursor: pointer; transition: transform .15s, border-color .15s; }
 .r28 .j5-lineb:not(:disabled):hover { border-color: #FA4F28; transform: translateY(-1px); }
@@ -18729,88 +17932,76 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j5-lineb.is-bad { animation: kzShake .45s ease-in-out; border-color: #F59E0B; }
 .r28 .j5-lineb.is-led { border-color: #FA4F28; box-shadow: 0 0 0 3px rgba(250, 79, 40, .3); }
 .r28 .j5-lineb code { font: inherit; white-space: pre; }
-/* Выбор условия — варианты кодом */
 .r28 .j5-optc .j1-opt code { font: 700 16px/1.2 var(--r-mono); color: #111; }
 .r28 .j5-optc .j1-opt code .j2-var { color: #0E7490; }
 .r28 .j5-optc .j1-opt code .j1-num { color: #15803D; }
 .r28 .j5-optc .j1-opt code .j1-str { color: #B45309; }
 .r28 .j5-optc .j1-opt code .j1-punc { color: #374151; }
-/* Какие строки выполнятся — отмечаемые строки */
 .r28 .j5-pickcode .kz-line.j5-pickable { cursor: pointer; }
 .r28 .j5-pickcode .kz-line.j5-pickable:not(:disabled):hover { background: rgba(255, 255, 255, .06); }
 .r28 .j5-pickcode .kz-line.j5-sel { background: rgba(250, 79, 40, .22); box-shadow: inset 3px 0 0 #FA4F28; }
 .r28 .j5-pickcode .kz-line.j5-sel::before { content: '✓'; position: absolute; left: 6px; color: #FA4F28; font-weight: 800; }
 .r28 .j5-pickcode .kz-line { position: relative; }
 .r28 .j5-pickcode .kz-line.j5-brace { opacity: .7; }
-
 @media (max-width: 759px) {
-  .r28 .j5-rule { font-size: 13.5px; padding: 5px 10px; }
-  .r28 .j5-door { width: 52px; height: 54px; }
-  .r28 .j5-door svg { width: 44px; height: 50px; }
-  .r28 .j5-keyb, .r28 .j5-runb { min-height: 42px; font-size: 14px; }
-  .r28 .j5-keyb i { width: 30px; height: 30px; }
-  .r28 .j5-lineb { min-height: 40px; padding: 6px 10px; font-size: 13.5px; }
-  .r28 .j5-lines { gap: 5px; }
-  .r28 .kz-line.j5-ct::after, .r28 .kz-line.j5-cf::after { margin-left: 6px; font-size: 10.5px; }
-  .r28 .j5-runs i { font-size: 11px; padding: 2px 8px; }
-}
-@media (max-width: 759px) {
-  .r28 .j5-hook .j4-calc { display: none; }
-  .r28 .j5-optc { grid-template-columns: 1fr !important; gap: 6px; }
-  .r28 .j5-optc .j1-opt { min-height: 40px; padding: 6px 10px; }
-  .r28 .j5-optc .j1-opt code { font-size: 15px; white-space: nowrap; }
-}
-/* Маленький телефон (высота до 680): консоль ниже, без строки фильтра; пустой «Расчёт» не показывается */
-@media (max-width: 759px) and (max-height: 680px) {
-  .r28 .j1-scene .j1-con { min-height: 96px; }
-  .r28 .j1-scene .j1-con-bar { display: none; }
-  .r28 .j4-calc.is-empty { display: none; }
-  .r28 .j2-mem { padding: 4px 7px 6px; }
-  .r28 .j2-mem-h { display: none; }
-  .r28 .j5-optc .j1-opt { min-height: 34px; padding: 4px 10px; }
-  .r28 .j5-optc { gap: 4px; }
-  .r28 .j5-rule { font-size: 13px; padding: 4px 9px; }
-  .r28 .j5-door { width: 46px; height: 48px; }
-  .r28 .j5-door svg { width: 38px; height: 44px; }
-  .r28 .j5-keyb, .r28 .j5-runb { min-height: 38px; }
-  .r28 .j5-hookbar { gap: 8px; }
-}
-@media (max-width: 759px) and (max-height: 680px) {
-  .r28 .j5-optc.is-answered .j1-opt:not(.is-ok) { display: none; }
-  .r28 .j5-hookbar.is-done .j5-keyb, .r28 .j5-hookbar.is-done .j5-runb { display: none; }
+.r28 .j5-rule { font-size: 13.5px; padding: 5px 10px; }
+.r28 .j5-door { width: 52px; height: 54px; }
+.r28 .j5-door svg { width: 44px; height: 50px; }
+.r28 .j5-keyb, .r28 .j5-runb { min-height: 42px; font-size: 14px; }
+.r28 .j5-keyb i { width: 30px; height: 30px; }
+.r28 .j5-lineb { min-height: 40px; padding: 6px 10px; font-size: 13.5px; }
+.r28 .j5-lines { gap: 5px; }
+.r28 .kz-line.j5-ct::after, .r28 .kz-line.j5-cf::after { margin-left: 6px; font-size: 10.5px; }
+.r28 .j5-runs i { font-size: 11px; padding: 2px 8px; }
 }
 @media (max-width: 759px) {
-  .r28 .j5-optc.is-answered .j1-opt:not(.is-ok) { display: none; }
+.r28 .j5-hook .j4-calc { display: none; }
+.r28 .j5-optc { grid-template-columns: 1fr !important; gap: 6px; }
+.r28 .j5-optc .j1-opt { min-height: 40px; padding: 6px 10px; }
+.r28 .j5-optc .j1-opt code { font-size: 15px; white-space: nowrap; }
 }
 @media (max-width: 759px) and (max-height: 680px) {
-  .r28 .j5-fillscene .j2-mem:has(.j2-mem-empty) { display: none; }
+.r28 .j1-scene .j1-con { min-height: 96px; }
+.r28 .j1-scene .j1-con-bar { display: none; }
+.r28 .j4-calc.is-empty { display: none; }
+.r28 .j2-mem { padding: 4px 7px 6px; }
+.r28 .j2-mem-h { display: none; }
+.r28 .j5-optc .j1-opt { min-height: 34px; padding: 4px 10px; }
+.r28 .j5-optc { gap: 4px; }
+.r28 .j5-rule { font-size: 13px; padding: 4px 9px; }
+.r28 .j5-door { width: 46px; height: 48px; }
+.r28 .j5-door svg { width: 38px; height: 44px; }
+.r28 .j5-keyb, .r28 .j5-runb { min-height: 38px; }
+.r28 .j5-hookbar { gap: 8px; }
 }
-/* Своя дверь (s16): кнопка ответа «откроется / не откроется» сама запускает код; отметки веток if / else */
+@media (max-width: 759px) and (max-height: 680px) {
+.r28 .j5-optc.is-answered .j1-opt:not(.is-ok) { display: none; }
+.r28 .j5-hookbar.is-done .j5-keyb, .r28 .j5-hookbar.is-done .j5-runb { display: none; }
+}
+@media (max-width: 759px) {
+.r28 .j5-optc.is-answered .j1-opt:not(.is-ok) { display: none; }
+}
+@media (max-width: 759px) and (max-height: 680px) {
+.r28 .j5-fillscene .j2-mem:has(.j2-mem-empty) { display: none; }
+}
 .r28 .j5-predbar { gap: 10px; }
 .r28 .j5-predbar .key-go { flex: 1 1 0; min-width: 0; }
 .r28 .j5-paths i { font-family: var(--r-mono); }
 .r28 .j5-paths i.is-done { background: #DCFCE7; color: #15803D; box-shadow: inset 0 0 0 1.5px #16A34A; }
-/* Раунд-близнец после промаха (s3; как в уроке 4, 02.12.2026): точка появляется с рамкой — добавился ещё один вопрос. */
 .r28 .j1-dots i.j4x-twin { box-shadow: inset 0 0 0 1.5px #FA4F28; animation: j5x-pop .35s ease-out; }
 .r28 .j1-dots i.j4x-twin.is-done { box-shadow: none; }
 @keyframes j5x-pop { from { transform: scaleX(.2); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .r28 .j1-dots i.j4x-twin { animation: none; } }
-/* Своя дверь (s16, 02.12.2026): карточка правила и отметки веток if / else — одной строкой; на маленьком телефоне
-   без «Памяти» и «Расчёта» (очки и true / false видны в коде), иначе кнопки ответа закрывают консоль. */
 .r28 .j5-s16top { display: flex; align-items: center; gap: 8px; }
 .r28 .j5-s16top .j5-rule { flex: 1 1 auto; min-width: 0; }
 .r28 .j5-s16top .j5-paths { flex: 0 0 auto; flex-direction: column; gap: 4px; }
 @media (max-width: 759px) and (max-height: 700px) {
-  .r28 .j5-s16 .j2-mem, .r28 .j5-s16 .j4-calc { display: none; }
+.r28 .j5-s16 .j2-mem, .r28 .j5-s16 .j4-calc { display: none; }
 }
-/* Предсказание (s3, s7) на маленьком телефоне: после ответа остаётся только выбранный вариант и нет «Памяти» (значение
-   видно в коде) — иначе варианты в два ряда и «Расчёт» в три строки выталкивают консоль за край (02.12.2026). */
 @media (max-width: 759px) and (max-height: 680px) {
-  .r28 .j1-predict .j1-opts.is-answered .j1-opt:not(.is-ok) { display: none; }
-  .r28 .j1-predict:has(.j1-opts.is-answered) .j2-mem { display: none; }
+.r28 .j1-predict .j1-opts.is-answered .j1-opt:not(.is-ok) { display: none; }
+.r28 .j1-predict:has(.j1-opts.is-answered) .j2-mem { display: none; }
 }
-/* Общий движок JS (tools/jsengine): «Память» — массив ячейками, объект парами, кадр вызова группой.
-   Подключать после CSS уроков 2–3 (j2.css, j3.css) строкой FILE с путём ../jsengine/jsengine.css */
 .r28 .j3-box.is-t-array, .r28 .j3-box.is-t-object { --t: #0E7490; --tt: #fff; }
 .r28 .j3-box.is-t-null { --t: #9CA3AF; --tt: #fff; }
 .r28 .j2-box.je-big { align-items: flex-start; max-width: 100%; }
@@ -18838,8 +18029,6 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .je-frame-h { margin-bottom: 4px; font: 700 12px/1.3 var(--r-sans, inherit); color: #6D28D9; }
 .r28 .je-frame .j2-mem-row { min-height: 0; }
 .r28 .j1-con-row.je-late .j1-con-t::before { content: none; }
-/* push и pop (Урок 18): подпись «length: N» мигает при изменении длины; новые ячейки въезжают по очереди (--cd);
-   уходящая при pop ячейка поднимается и тает (is-out — только на шаге pop); вещь, ушедшая в новую коробку, прилетает (je-land) */
 .r28 .je-len.is-ch { display: inline-block; border-radius: 4px; padding: 1px 4px; animation: jeLen .9s ease-out; }
 @keyframes jeLen { 0% { transform: scale(1.7); background: #FFD9CC; box-shadow: 0 0 0 3px rgba(250, 79, 40, .35); } 100% { transform: none; background: transparent; box-shadow: 0 0 0 0 rgba(250, 79, 40, 0); } }
 .r28 .je-cell[style*="--cd"] { animation: jeCellIn .3s var(--cd) backwards; }
@@ -18847,19 +18036,16 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .je-cell.is-ch b { animation-delay: var(--cd, 0s); }
 .r28 .je-cell.is-out { min-width: 0; max-width: 0; padding: 0; border-width: 0; opacity: 0; overflow: hidden; border-color: #FA4F28; background: #FFF1EC; animation: jeOut 1.3s ease-out backwards; pointer-events: none; }
 @keyframes jeOut {
-  0% { min-width: 30px; max-width: 90px; border-width: 1.5px; opacity: 1; transform: none; }
-  55% { min-width: 30px; max-width: 90px; border-width: 1.5px; opacity: 1; transform: translateY(-14px); }
-  99% { min-width: 30px; max-width: 90px; border-width: 1.5px; opacity: 0; transform: translateY(-26px) scale(.9); }
-  100% { min-width: 0; max-width: 0; border-width: 0; opacity: 0; transform: none; }
+0% { min-width: 30px; max-width: 90px; border-width: 1.5px; opacity: 1; transform: none; }
+55% { min-width: 30px; max-width: 90px; border-width: 1.5px; opacity: 1; transform: translateY(-14px); }
+99% { min-width: 30px; max-width: 90px; border-width: 1.5px; opacity: 0; transform: translateY(-26px) scale(.9); }
+100% { min-width: 0; max-width: 0; border-width: 0; opacity: 0; transform: none; }
 }
 .r28 .j2-box.je-land { animation: jeLand .8s cubic-bezier(.2, .8, .2, 1.2) .6s backwards; }
 @keyframes jeLand { from { opacity: 0; transform: translate(-30px, -26px) scale(1.15); box-shadow: 0 0 0 4px rgba(250, 79, 40, .45); } 60% { opacity: 1; } to { opacity: 1; transform: none; box-shadow: 0 0 0 0 rgba(250, 79, 40, 0); } }
-/* Объекты (Урок 21): читаемое свойство горит фиолетовым, как читаемая ячейка массива; новая пара въезжает в конец коробки */
 .r28 .je-kv.is-rd { background: #F5F0FF; box-shadow: inset 3px 0 0 #7C3AED, 0 0 0 2px rgba(124, 58, 237, .25); }
 .r28 .je-kv.is-new { background: #E8F8F4; box-shadow: inset 3px 0 0 #0FA38E; animation: jeKvIn .55s cubic-bezier(.2, .8, .2, 1.2) backwards; }
 @keyframes jeKvIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-/* Массив объектов (Урок 22): ячейки столбиком, ячейка строкой «индекс │ пары»; читаемая ячейка — фиолетовая рамка, читаемая пара
-   в ней горит, изменённая пара мигает; новая ячейка (push) въезжает целиком */
 .r28 .je-arr.is-objs { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 3px; }
 .r28 .je-cell.je-ocell { flex-direction: row; align-items: center; justify-content: flex-start; gap: 6px; padding: 2px 6px 2px 4px; min-width: 0; }
 .r28 .je-ocell > i { flex: 0 0 auto; min-width: 12px; text-align: center; padding-right: 5px; border-right: 1.5px solid #A5D8E6; align-self: stretch; display: flex; align-items: center; justify-content: center; }
@@ -18874,10 +18060,6 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @keyframes jeKvCh { 0% { transform: scale(1.12); background: #FFD9CC; } 100% { transform: none; } }
 .r28 .je-arr.is-objs .je-len { align-self: flex-end; margin: 1px 0 0; }
 .r28 .je-ocell.is-ghost > b { font-size: 12px; font-weight: 500; }
-/* ── Слой DOM движка (dom.part.jsx; Урок 23 «DOM: querySelector», 06.12.2026; основа Уроков 24–27). Подключать после jsengine.css. ──
-   index.html из модели (je-html), полоса поиска (je-scan), найденный элемент — синяя заливка DevTools rgba(111, 168, 220, .66) с ярлыком,
-   пунктир цели «Kerak», выбор ученика — жёлтая обводка, коробка-элемент и коробка null в «Памяти», элемент в консоли раскраской Elements. */
-/* index.html: тише, чем script.js; строка свёрнутого head */
 .r28 .kz-code.je-html { --kz-tab: 'index.html'; }
 .r28 .kz-code.je-html::before { content: 'index.html'; }
 .r28 .kz-line.je-hrow { transition: background .18s, box-shadow .18s; }
@@ -18886,9 +18068,6 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .kz-line.je-hrow.je-scan { background: rgba(255, 255, 255, .16); box-shadow: inset 3px 0 0 #FDE68A; }
 .r28 .kz-line.je-hrow.je-found { background: rgba(111, 168, 220, .38); box-shadow: inset 3px 0 0 #6FA8DC; }
 .r28 .kz-line.je-hrow.je-lit { background: rgba(250, 79, 40, .2); box-shadow: inset 3px 0 0 #FA4F28; }
-
-/* Окно Chrome (DomWin) — по высоте содержимого: страница целиком сверху, консоль снизу. Общий .kz-br держит пропорцию 16:10,
-   а .kz-br-page стоит поверх тела абсолютно — в колонке рядом с «Памятью» тело сжималось до нуля и страница пропадала. */
 .r28 .j13-side, .r28 .je-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
 .r28 .kz-br.je-br { aspect-ratio: auto !important; height: auto !important; max-height: none; min-height: 0; flex: none !important; display: flex; flex-direction: column; align-self: stretch; }
 .r28 .kz-br.je-br .kz-br-body { flex: none; min-height: 0; }
@@ -18897,8 +18076,6 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .kz-br.je-br .je-pagearea { flex: none !important; height: auto !important; min-height: 0; }
 .r28 .kz-br.je-br .je-con { flex: none; min-height: 0; height: clamp(84px, 15dvh, 150px); }
 .r28 .kz-br.je-br .je-con .j1-con-tabs { height: 24px; }
-
-/* Страница (окно Chrome): меню игры / профиль героя */
 .r28 .je-pagearea { overflow: hidden; }
 .r28 .je-page { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 12px 12px; background: #fff; font: 400 14px/1.35 var(--r-font); color: #1F2937; text-align: left; }
 .r28 .je-page .je-el { position: relative; margin: 0; border-radius: 6px; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .18s, background .18s, box-shadow .18s; }
@@ -18912,25 +18089,19 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .je-page .je-broken { font-size: 11px; color: #9CA3AF; }
 .r28 .je-page .je-el.is-pick { cursor: pointer; }
 .r28 .je-page .je-el.is-pick:hover { outline-color: rgba(250, 204, 21, .6); }
-/* полоса поиска на элементе */
 .r28 .je-page .je-el.is-scan { background-color: rgba(253, 230, 138, .55); outline-color: #FCD34D; }
-/* найденный: синяя заливка DevTools и ярлык */
 .r28 .je-page .je-el.is-found { background-color: rgba(111, 168, 220, .66); outline-color: #3B82F6; }
 .r28 .je-page.is-found-page { box-shadow: inset 0 0 0 3px #3B82F6; background: rgba(111, 168, 220, .25); }
 .r28 .je-tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 5px; background: #1E3A8A; color: #fff; font: 700 11px/1.5 var(--r-mono); white-space: nowrap; vertical-align: middle; pointer-events: none; }
 .r28 .je-page .je-row > .je-tag { margin-left: 0; }
 .r28 .je-ptag { position: absolute; right: 6px; top: 6px; }
-/* цель: пунктир «Kerak» */
 .r28 .je-page .je-el.is-target { outline: 2px dashed #FA4F28; outline-offset: 3px; }
 .r28 .je-page .je-el.is-target.is-found { outline: 2px solid #22C55E; }
 .r28 .je-ttag { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1.5px dashed #FA4F28; border-radius: 5px; color: #C2410C; font: 700 11px/1.5 var(--r-font); white-space: nowrap; vertical-align: middle; pointer-events: none; }
-/* выбор ученика (S3): жёлтая обводка → зелёный / красный */
 .r28 .je-page .je-el.is-chosen { outline: 3px solid #FACC15; }
 .r28 .je-page .je-el.is-ok { outline: 3px solid #22C55E; }
 .r28 .je-page .je-el.is-bad { outline: 3px solid #EF4444; animation: kzShake .45s ease-in-out; }
 .r28 .je-page .je-el.is-led { box-shadow: 0 0 0 4px rgba(250, 79, 40, .35); }
-
-/* Консоль: элемент — раскраской Elements; null — серым; строка найденного — синим */
 .r28 .je-con .j1-con-row.je-crow .j1-con-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .r28 .je-con .j1-con-row.je-crow .j1-tb { color: #A855F7; }
 .r28 .je-con .j1-con-row.je-crow .j1-tn { color: #881280; }
@@ -18939,8 +18110,6 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .je-con .j1-con-row.je-crow .je-htxt { color: #1F2937; }
 .r28 .je-con .j1-con-row.je-crow.is-found { background: rgba(111, 168, 220, .22); }
 .r28 .je-con .j1-con-t.je-null { color: #80868B; }
-
-/* «Память»: коробка-элемент — синяя рамка и ярлык DevTools; null — серая */
 .r28 .j2-box.je-elbox.is-el { --t: #2563EB; border-color: #3B82F6; box-shadow: 0 0 0 2px rgba(111, 168, 220, .45); }
 .r28 .j2-box.je-elbox.is-el .j2-box-n { background: #2563EB; color: #fff; }
 .r28 .j2-box.je-elbox.is-el .j2-box-v { color: #1E3A8A; font: 700 14px/1.3 var(--r-mono); }
@@ -18949,23 +18118,20 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j2-box.je-elbox.is-null .j2-box-n { background: #94A3B8; color: #fff; }
 .r28 .j2-box.je-elbox.is-null .j2-box-v { color: #64748B; font: 700 14px/1.3 var(--r-mono); }
 .r28 .j2-box.je-elbox.is-null .j3-type { color: #64748B; }
-
 @media (max-width: 759px) {
-  /* телефон: окно без полосы вкладок и адреса (страница и консоль важнее), консоль ниже */
-  .r28 .kz-br.je-br .kz-br-bar, .r28 .kz-br.je-br .kz-br-tool { display: none; }
-  .r28 .kz-br.je-br .je-con { height: 62px; }
-  .r28 .kz-br.je-br .je-con .j1-con-tabs { height: 20px; font-size: 11px; }
-  .r28 .kz-br.je-br .je-con .j1-con-row { padding: 2px 8px; }
-  .r28 .je-page { gap: 3px; padding: 5px 8px 6px; font-size: 12px; }
-  .r28 .je-page h1.je-el { font-size: 15px; }
-  .r28 .je-page p.je-el { font-size: 12px; line-height: 1.25; }
-  .r28 .je-page button.je-el { min-height: 26px; padding: 2px 7px; font-size: 11.5px; border-radius: 7px; }
-  .r28 .je-page .je-row { gap: 4px; }
-  .r28 .je-page .je-t-img { width: 44px; height: 44px; }
-  .r28 .je-page .je-t-img svg { width: 40px; height: 40px; }
-  .r28 .je-tag, .r28 .je-ttag { font-size: 10px; }
+.r28 .kz-br.je-br .kz-br-bar, .r28 .kz-br.je-br .kz-br-tool { display: none; }
+.r28 .kz-br.je-br .je-con { height: 62px; }
+.r28 .kz-br.je-br .je-con .j1-con-tabs { height: 20px; font-size: 11px; }
+.r28 .kz-br.je-br .je-con .j1-con-row { padding: 2px 8px; }
+.r28 .je-page { gap: 3px; padding: 5px 8px 6px; font-size: 12px; }
+.r28 .je-page h1.je-el { font-size: 15px; }
+.r28 .je-page p.je-el { font-size: 12px; line-height: 1.25; }
+.r28 .je-page button.je-el { min-height: 26px; padding: 2px 7px; font-size: 11.5px; border-radius: 7px; }
+.r28 .je-page .je-row { gap: 4px; }
+.r28 .je-page .je-t-img { width: 44px; height: 44px; }
+.r28 .je-page .je-t-img svg { width: 40px; height: 40px; }
+.r28 .je-tag, .r28 .je-ttag { font-size: 10px; }
 }
-/* Слой DOM, часть 2 (dom2.part.jsx, Урок 24): номера на рамках (je-ix), яркая (is-hot) и бледная (is-dim) рамка, отметки S2 (is-extra, is-miss), список в «Памяти» (je-lbox, je-lcell, je-len). После dom.css. */
 .r28 .je-page2 .je-el.is-found { background-color: rgba(111, 168, 220, .5); }
 .r28 .je-page2 .je-el.is-found.is-hot { background-color: rgba(111, 168, 220, .82); outline: 3px solid #1D4ED8; box-shadow: 0 0 0 4px rgba(59, 130, 246, .28); }
 .r28 .je-page2 .je-el.is-found.is-dim { background-color: rgba(111, 168, 220, .22); outline-color: rgba(59, 130, 246, .45); }
@@ -18988,16 +18154,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .je-larr .je-len { align-self: center; margin-left: 2px; font: 700 11px/1.3 var(--r-mono); font-style: normal; color: #475569; white-space: nowrap; }
 .r28 .je-larr .je-len.is-rd { color: #1D4ED8; background: #DBEAFE; border-radius: 4px; padding: 0 4px; }
 @media (max-width: 759px) {
-  .r28 .je-ix { left: -6px; top: -8px; min-width: 14px; height: 14px; font-size: 9.5px; line-height: 14px; }
-  .r28 .je-page2 { padding-top: 9px; padding-left: 11px; }
-  .r28 .je-lcell .je-cv { font-size: 10.5px; padding: 1px 4px; }
+.r28 .je-ix { left: -6px; top: -8px; min-width: 14px; height: 14px; font-size: 9.5px; line-height: 14px; }
+.r28 .je-page2 { padding-top: 9px; padding-left: 11px; }
+.r28 .je-lcell .je-cv { font-size: 10.5px; padding: 1px 4px; }
 }
-/* БИБЛИОТЕКА ЭКРАНОВ JS — стили экранов уроков 11–12 (копия tools/js6/j6.css + tools/js6b/j6b.css, 04.12.2026): таблица прогонов, карточки, знаки, чек-лист, «почини код». Подключать после ../js5/j5.css и ../jsengine/jsengine.css, перед ../js1/jfix.css. */
-/* ── Урок 11 JavaScript «else if: много веток» (поверх j1.css … j5.css; ../js1/jfix.css — после) ── */
-/* Строка else if, чей вопрос не задавался: не зачёркнута, чуть тише; серая метка «so'ralmadi» на месте true / false */
 .r28 .kz-line.j6-unasked { opacity: .72; }
 .r28 .kz-line .j6-ulab { margin-left: 10px; padding: 1px 7px; border-radius: 6px; background: rgba(156, 163, 175, .22); color: #D1D5DB; font: 700 11.5px/1.5 var(--r-font); white-space: nowrap; animation: r28Pop .2s ease-out; }
-/* Таблица прогонов: значение · нужно · вышло */
 .r28 .j6-tbl { display: grid; gap: 3px; padding: 6px; border-radius: 12px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .08); font: 600 13px/1.25 var(--r-font); color: #1F2937; }
 .r28 .j6-tbl-h, .r28 .j6-tbl-r { display: grid; grid-template-columns: 3.4em minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; padding: 3px 8px; border-radius: 8px; }
 .r28 .j6-tbl-h { color: #6B7280; font-size: 11.5px; font-weight: 700; }
@@ -19006,10 +18168,8 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j6-tbl-r.is-ok { background: #ECFDF3; box-shadow: inset 3px 0 0 #16A34A; }
 .r28 .j6-tbl-r.is-bad { background: #FEF2F2; box-shadow: inset 3px 0 0 #EF4444; }
 .r28 .j6-tbl-r.is-bad span:last-child { color: #B91C1C; }
-/* Варианты ответа S3 — 2 × 2 */
 .r28 .j1-opts.j6-opts4 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 .r28 .j1-opts.j6-opts4 > .j1-opt { min-width: 0 !important; font-family: var(--r-font); }
-/* Карточки сундуков S5: условие → сундук */
 .r28 .j6-cards { display: flex; flex-direction: column; gap: 7px; }
 .r28 .j6-card { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 7px 12px; border: 2px solid #E5E7EB; border-radius: 12px; background: #fff; text-align: left; font: 700 15px/1.2 var(--r-font); color: #111; cursor: pointer; transition: transform .15s, border-color .15s; }
 .r28 .j6-card code { padding: 3px 8px; border-radius: 7px; background: #1E1E1E; font: 600 14px/1.3 var(--r-mono); color: #D4D4D4; white-space: nowrap; }
@@ -19018,10 +18178,8 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j6-card.is-used { opacity: .25; }
 .r28 .j6-card.is-bad { animation: kzShake .45s ease-in-out; border-color: #F59E0B; }
 .r28 .j6-card.is-led { border-color: #FA4F28; box-shadow: 0 0 0 3px rgba(250, 79, 40, .3); }
-/* Почини код S7: выбранная строка и исправления под кодом */
 .r28 .kz-line.j6-picked { background: rgba(250, 79, 40, .22); box-shadow: inset 3px 0 0 #FA4F28; }
 .r28 .j6-fixes { display: flex; flex-direction: column; gap: 6px; }
-/* Три пути для жизней S8: строки карточки правила — плашки веток; горит та, что сработала */
 .r28 .j6-goal { display: grid; gap: 4px; padding: 6px; border-left: 3px solid #FA4F28; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
 .r28 .j6-plate { display: block; padding: 3px 9px; border-radius: 7px; background: #F3F4F6; font: 600 14px/1.3 var(--r-font); color: #374151; transition: background .25s, color .25s, box-shadow .25s; }
 .r28 .j6-plate.is-lit { color: #fff; animation: r28Pop .3s ease-out; }
@@ -19032,79 +18190,64 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j6-livesbar .key-go { flex: 0 0 auto; min-width: 52px; font-family: var(--r-mono); }
 .r28 .j6-livesl { font: 700 14px/1.2 var(--r-font); color: #374151; }
 .r28 .j6-tblscene .kz-col:last-child, .r28 .j6-s8 .kz-col:last-child { gap: 8px; }
-
 @media (max-width: 759px) {
-  .r28 .kz-line .j6-ulab { margin-left: 6px; font-size: 10.5px; }
-  .r28 .j6-tbl { padding: 4px; font-size: 12px; }
-  .r28 .j6-tbl-h, .r28 .j6-tbl-r { padding: 2px 6px; gap: 6px; }
-  .r28 .j6-card { min-height: 38px; padding: 5px 10px; font-size: 13.5px; }
-  .r28 .j6-card code { font-size: 13px; }
-  .r28 .j6-cards { gap: 5px; }
-  .r28 .j6-plate { font-size: 12.5px; padding: 2px 8px; }
-  .r28 .j6-goal { gap: 3px; padding: 4px; }
-  .r28 .j6-livesl { font-size: 12.5px; }
-  .r28 .j6-livesbar .key-go { min-width: 46px; }
+.r28 .kz-line .j6-ulab { margin-left: 6px; font-size: 10.5px; }
+.r28 .j6-tbl { padding: 4px; font-size: 12px; }
+.r28 .j6-tbl-h, .r28 .j6-tbl-r { padding: 2px 6px; gap: 6px; }
+.r28 .j6-card { min-height: 38px; padding: 5px 10px; font-size: 13.5px; }
+.r28 .j6-card code { font-size: 13px; }
+.r28 .j6-cards { gap: 5px; }
+.r28 .j6-plate { font-size: 12.5px; padding: 2px 8px; }
+.r28 .j6-goal { gap: 3px; padding: 4px; }
+.r28 .j6-livesl { font-size: 12.5px; }
+.r28 .j6-livesbar .key-go { min-width: 46px; }
 }
-/* Маленький телефон: без «Расчёта» на экранах с таблицей и в S8 (true / false видно у строк) */
 @media (max-width: 759px) and (max-height: 700px) {
-  .r28 .j6-tblscene .j4-calc, .r28 .j6-s8 .j4-calc, .r28 .j6-s7 .j4-calc { display: none; }
-  .r28 .j6-tbl-h { display: none; }
+.r28 .j6-tblscene .j4-calc, .r28 .j6-s8 .j4-calc, .r28 .j6-s7 .j4-calc { display: none; }
+.r28 .j6-tbl-h { display: none; }
 }
-
-/* Телефон до 760 px высотой: код плотнее, «Память» спрятана, консоль ниже, кнопки ( ) > и запуск — одной строкой;
-   колонки не сжимаются под содержимое (иначе консоль ложилась на кнопки, 360×640). На 700 px и ниже при таблице прогонов консоль
-   прячется: вывод каждого прогона виден в таблице. */
 @media (max-width: 759px) and (max-height: 760px) {
-  .r28 .j6-tbl { gap: 1px; font-size: 11.5px; }
-  .r28 .j6-tbl-r b { font-size: 12px; }
-  .r28 .j1-sheet .kz-scene.j1-pair { justify-content: flex-start; flex-shrink: 0; }
-  .r28 .j1-sheet .kz-scene.j1-pair .kz-code.kz-code-sm { font-size: 13px; }
-  .r28 .j1-sheet .kz-scene.j1-pair .kz-code.kz-code-sm > .kz-line { min-height: 0; padding-top: 0; padding-bottom: 0; }
-  .r28 .j1-sheet .kz-scene.j1-pair .kz-code.kz-code-sm > .kz-line:has(.kz-gap) { min-height: 27px; }
-  .r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) > .kz-col:last-child { flex: 0 0 auto; min-height: auto; }
-  .r28 .j1-sheet .kz-scene.j1-pair .j1-concard { flex: none !important; height: 62px !important; min-height: 0 !important; }
-  .r28 .j1-sheet .kz-scene.j1-pair .j2-side .j2-mem { display: none; }
-  .r28 .j6-tbl-r { padding-top: 1px; padding-bottom: 1px; }
-  .r28 .j1-sheet .j5-rule { padding: 5px 10px; font-size: 13px; }
-  .r28 .j6-goal { gap: 2px; padding: 3px; }
-  .r28 .j6-plate { padding: 1px 8px; font-size: 12px; }
-  .r28 .j1-sheet .keys:has(.key-b.mono) { flex-wrap: nowrap; }
-  .r28 .j1-sheet .keys:has(.key-b.mono) > .key-b:not(.key-go) { flex: 0 0 40px; min-width: 40px; padding-left: 0; padding-right: 0; }
-  .r28 .j1-sheet .keys:has(.key-b.mono) > .key-go { flex: 1 1 auto; min-width: 0; }
+.r28 .j6-tbl { gap: 1px; font-size: 11.5px; }
+.r28 .j6-tbl-r b { font-size: 12px; }
+.r28 .j1-sheet .kz-scene.j1-pair { justify-content: flex-start; flex-shrink: 0; }
+.r28 .j1-sheet .kz-scene.j1-pair .kz-code.kz-code-sm { font-size: 13px; }
+.r28 .j1-sheet .kz-scene.j1-pair .kz-code.kz-code-sm > .kz-line { min-height: 0; padding-top: 0; padding-bottom: 0; }
+.r28 .j1-sheet .kz-scene.j1-pair .kz-code.kz-code-sm > .kz-line:has(.kz-gap) { min-height: 27px; }
+.r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) > .kz-col:last-child { flex: 0 0 auto; min-height: auto; }
+.r28 .j1-sheet .kz-scene.j1-pair .j1-concard { flex: none !important; height: 62px !important; min-height: 0 !important; }
+.r28 .j1-sheet .kz-scene.j1-pair .j2-side .j2-mem { display: none; }
+.r28 .j6-tbl-r { padding-top: 1px; padding-bottom: 1px; }
+.r28 .j1-sheet .j5-rule { padding: 5px 10px; font-size: 13px; }
+.r28 .j6-goal { gap: 2px; padding: 3px; }
+.r28 .j6-plate { padding: 1px 8px; font-size: 12px; }
+.r28 .j1-sheet .keys:has(.key-b.mono) { flex-wrap: nowrap; }
+.r28 .j1-sheet .keys:has(.key-b.mono) > .key-b:not(.key-go) { flex: 0 0 40px; min-width: 40px; padding-left: 0; padding-right: 0; }
+.r28 .j1-sheet .keys:has(.key-b.mono) > .key-go { flex: 1 1 auto; min-width: 0; }
 }
 @media (max-width: 759px) and (max-height: 700px) {
-  .r28 .j6-tblscene > .kz-col:last-child:has(.j6-tbl) .j1-concard { display: none; }
+.r28 .j6-tblscene > .kz-col:last-child:has(.j6-tbl) .j1-concard { display: none; }
 }
-/* Телефон: метка true / false на строке с полем — поверх правого края, иначе поле переносит ответ на вторую строку */
 @media (max-width: 759px) {
-  .r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { position: relative; }
-  .r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap).j5-ct::after, .r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap).j5-cf::after { position: absolute; right: 6px; top: 50%; translate: 0 -50%; margin: 0; }
+.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { position: relative; }
+.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap).j5-ct::after, .r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap).j5-cf::after { position: absolute; right: 6px; top: 50%; translate: 0 -50%; margin: 0; }
 }
-/* S8, этап 2: плашки — кнопки пути; выбранная обведена оранжевым */
 .r28 .j6-platebtn { width: 100%; border: 2px solid transparent; text-align: left; cursor: pointer; }
 .r28 .j6-platebtn:not(:disabled):hover { border-color: rgba(250, 79, 40, .45); }
 .r28 .j6-platebtn.is-sel { border-color: #FA4F28; box-shadow: 0 0 0 3px rgba(250, 79, 40, .25); background: #FFF4EF; }
 .r28 .j6-platebtn.is-lit:disabled { opacity: 1; }
-/* Маленький телефон (360×640): в выводе без «Памяти» (значение видно в строке let), карточки сундуков S5 ниже */
 @media (max-width: 759px) and (max-height: 700px) {
-  .r28 .j1-end .j2-side .j2-mem { display: none; }
-  .r28 .j6-s5 .j6-card { min-height: 34px; padding-top: 4px; padding-bottom: 4px; }
+.r28 .j1-end .j2-side .j2-mem { display: none; }
+.r28 .j6-s5 .j6-card { min-height: 34px; padding-top: 4px; padding-bottom: 4px; }
 }
-/* Маленький телефон с открытым образцом (третья ступень): консоль и образец ниже, чтобы кнопки остались над нижней полосой */
 @media (max-width: 759px) and (max-height: 700px) {
-  .r28 .j1-sheet .kz-scene.j1-pair:has(.kz-helpcode) .j1-concard { height: 40px !important; }
-  .r28 .j1-sheet .kz-scene.j1-pair .kz-helpcode { padding-top: 3px; padding-bottom: 3px; }
-  .r28 .j6-s8:has(.kz-helpcode) .j6-plate { padding-top: 0; padding-bottom: 0; line-height: 1.25; }
+.r28 .j1-sheet .kz-scene.j1-pair:has(.kz-helpcode) .j1-concard { height: 40px !important; }
+.r28 .j1-sheet .kz-scene.j1-pair .kz-helpcode { padding-top: 3px; padding-bottom: 3px; }
+.r28 .j6-s8:has(.kz-helpcode) .j6-plate { padding-top: 0; padding-bottom: 0; line-height: 1.25; }
 }
-
-/* ── Урок 12 JavaScript «И и ИЛИ: && и ||» (поверх j1.css … j6.css; ../js1/jfix.css — после) ── */
-/* «Расчёт»: сторона, чей вопрос не задавался, — серая, с меткой «so'ralmadi»; небулев итог — пометка «true kabi» */
 .r28 .j4-calc-st .j6b-skip { display: inline-flex; align-items: center; gap: 5px; opacity: .55; }
 .r28 .j4-calc-st .j6b-skip > span { text-decoration: line-through; text-decoration-color: rgba(209, 213, 219, .6); }
 .r28 .j4-calc-st .j6b-skip > i { padding: 0 5px; border-radius: 5px; background: rgba(156, 163, 175, .3); color: #E5E7EB; font: 700 10.5px/1.5 var(--r-font); font-style: normal; text-decoration: none; }
 .r28 .j6b-truthy { margin-left: 6px; padding: 1px 7px; border-radius: 6px; background: #EEF2FF; color: #3730A3; font: 700 11.5px/1.5 var(--r-font); white-space: nowrap; }
-
-/* Таблица прогонов по сторонам: значения · левая · правая · итог · консоль */
 .r28 .j6b-tbl { display: grid; gap: 3px; padding: 6px; border-radius: 12px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .08); font: 600 12.5px/1.25 var(--r-font); color: #1F2937; }
 .r28 .j6b-tr { display: grid; grid-template-columns: minmax(4.6em, 1.1fr) minmax(0, .8fr) minmax(0, .95fr) minmax(0, .8fr) minmax(0, 1.4fr); gap: 6px; align-items: center; padding: 3px 7px; border-radius: 8px; }
 .r28 .j6b-tbl.has-who .j6b-tr { grid-template-columns: minmax(4.4em, .9fr) minmax(4.6em, 1.1fr) minmax(0, .8fr) minmax(0, .95fr) minmax(0, .8fr) minmax(0, 1.4fr); }
@@ -19123,8 +18266,6 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j6b-tr.is-bad { background: #FEF2F2; box-shadow: inset 3px 0 0 #EF4444; }
 .r28 .j6b-tr.is-lit { outline: 2px solid #FA4F28; outline-offset: -1px; }
 .r28 .j6b-tbl.is-on { box-shadow: 0 0 0 3px rgba(250, 79, 40, .35); }
-
-/* S2: карточки игроков — отметить нажатием; после проверки — «Kirdi / Kirmadi» */
 .r28 .j6b-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
 .r28 .j6b-card { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; min-height: 44px; padding: 7px 10px; border: 2px solid #E5E7EB; border-radius: 12px; background: #fff; text-align: left; cursor: pointer; transition: border-color .15s, transform .15s, background .2s; }
 .r28 .j6b-card b { display: flex; align-items: center; gap: 6px; width: 100%; font: 800 13.5px/1.2 var(--r-font); color: #111; }
@@ -19140,95 +18281,77 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j6b-card.is-in b em { background: #16A34A; }
 .r28 .j6b-card.is-out { opacity: .75; }
 .r28 .j6b-card.is-out b em { background: #9CA3AF; }
-
-/* S4: пропуск знака в строке if и две кнопки знаков */
 .r28 .kz-line .j6b-slot { display: inline-block; min-width: 2.2em; padding: 0 6px; border: 2px dashed #FA4F28; border-radius: 6px; color: #FDBA74; text-align: center; font-weight: 800; }
 .r28 .kz-line .j6b-slot.is-set { border-style: solid; color: #fff; background: rgba(250, 79, 40, .35); }
 .r28 .kz-line .j6b-slot.is-led { box-shadow: 0 0 0 3px rgba(250, 79, 40, .35); }
 .r28 .j1-opts.j6b-signs { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 .r28 .j6b-sign { font: 800 22px/1 var(--r-mono) !important; min-width: 0 !important; }
-
-/* S8: чек-лист условий «готово» */
 .r28 .j6b-check { display: grid; gap: 3px; padding: 6px 8px; border-left: 3px solid #FA4F28; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
 .r28 .j6b-ci { display: flex; align-items: center; gap: 7px; font: 600 13px/1.3 var(--r-font); color: #374151; }
 .r28 .j6b-ci > i { flex: 0 0 18px; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border: 2px solid #D1D5DB; border-radius: 5px; background: #fff; color: #fff; }
 .r28 .j6b-ci.is-on > i { border-color: #16A34A; background: #16A34A; animation: r28Pop .25s ease-out; }
 .r28 .j6b-ci.is-off > i { border-color: #F59E0B; }
-
-/* Ряд клавиш && || >= <= === — плотнее, чтобы влез с «Стереть» и «Запустить» */
 .r28 .j6b-gap ~ .keys > .key-b.mono, .r28 .j1-sheet:has(.j6b-gap) .keys > .key-b.mono { min-width: 44px; font-family: var(--r-mono); }
-
 @media (max-width: 759px) {
-  .r28 .j6b-tbl { padding: 4px; }
-  .r28 .j6b-tr, .r28 .j6b-tbl.has-who .j6b-tr { grid-template-columns: minmax(3.6em, 1fr) minmax(0, .8fr) minmax(0, 1fr) minmax(0, .9fr); gap: 5px; padding: 2px 6px; }
-  .r28 .j6b-tbl.has-who .j6b-tr { grid-template-columns: minmax(3.8em, .9fr) minmax(3.6em, 1fr) minmax(0, .8fr) minmax(0, 1fr) minmax(0, .9fr); }
-  .r28 .j6b-to { display: none; }
-  .r28 .j6b-tv, .r28 .j6b-tc, .r28 .j6b-tw { font-size: 11px; }
-  .r28 .j6b-tr.is-h { font-size: 10px; }
-  .r28 .j6b-card { padding: 5px 8px; gap: 2px; }
-  .r28 .j6b-card b { font-size: 12.5px; }
-  .r28 .j6b-card code { font-size: 11.5px; }
-  .r28 .j6b-ci { font-size: 12px; }
-  .r28 .j1-sheet:has(.j6b-gap) .keys > .key-b.mono { flex: 0 0 auto !important; min-width: 38px !important; padding-left: 4px !important; padding-right: 4px !important; }
+.r28 .j6b-tbl { padding: 4px; }
+.r28 .j6b-tr, .r28 .j6b-tbl.has-who .j6b-tr { grid-template-columns: minmax(3.6em, 1fr) minmax(0, .8fr) minmax(0, 1fr) minmax(0, .9fr); gap: 5px; padding: 2px 6px; }
+.r28 .j6b-tbl.has-who .j6b-tr { grid-template-columns: minmax(3.8em, .9fr) minmax(3.6em, 1fr) minmax(0, .8fr) minmax(0, 1fr) minmax(0, .9fr); }
+.r28 .j6b-to { display: none; }
+.r28 .j6b-tv, .r28 .j6b-tc, .r28 .j6b-tw { font-size: 11px; }
+.r28 .j6b-tr.is-h { font-size: 10px; }
+.r28 .j6b-card { padding: 5px 8px; gap: 2px; }
+.r28 .j6b-card b { font-size: 12.5px; }
+.r28 .j6b-card code { font-size: 11.5px; }
+.r28 .j6b-ci { font-size: 12px; }
+.r28 .j1-sheet:has(.j6b-gap) .keys > .key-b.mono { flex: 0 0 auto !important; min-width: 38px !important; padding-left: 4px !important; padding-right: 4px !important; }
 }
-/* Номер игрока: на ноутбуке — «1-o'yinchi», на телефоне — «1» */
 .r28 .j6b-twn { display: none; }
 .r28 .j6b-tc.is-skip { white-space: nowrap; }
 @media (max-width: 759px) {
-  .r28 .j6b-twl { display: none; }
-  .r28 .j6b-twn { display: inline; }
-  .r28 .j6b-tbl.has-who .j6b-tr { grid-template-columns: 1.4em minmax(3.6em, 1.1fr) minmax(0, .8fr) minmax(0, 1fr) minmax(0, .9fr); }
-  .r28 .j6b-tc.is-skip { font-size: 9.5px; padding: 0 4px; }
-  /* «Расчёт» одной строкой, листается вбок (последний шаг виден) */
-  .r28 .j6b-show .j4-calc-row, .r28 .j6b-gap .j4-calc-row, .r28 .j1-predict .j4-calc-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .r28 .j6b-show .j4-calc-row::-webkit-scrollbar, .r28 .j6b-gap .j4-calc-row::-webkit-scrollbar, .r28 .j1-predict .j4-calc-row::-webkit-scrollbar { display: none; }
-  .r28 .j6b-show .j4-calc-g, .r28 .j6b-gap .j4-calc-g, .r28 .j1-predict .j4-calc-g { flex: 0 0 auto; }
-  .r28 .j1-sheet:has(.j6b-gap) .keys > .key-b.mono { min-width: 34px !important; font-size: 13px !important; }
+.r28 .j6b-twl { display: none; }
+.r28 .j6b-twn { display: inline; }
+.r28 .j6b-tbl.has-who .j6b-tr { grid-template-columns: 1.4em minmax(3.6em, 1.1fr) minmax(0, .8fr) minmax(0, 1fr) minmax(0, .9fr); }
+.r28 .j6b-tc.is-skip { font-size: 9.5px; padding: 0 4px; }
+.r28 .j6b-show .j4-calc-row, .r28 .j6b-gap .j4-calc-row, .r28 .j1-predict .j4-calc-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.r28 .j6b-show .j4-calc-row::-webkit-scrollbar, .r28 .j6b-gap .j4-calc-row::-webkit-scrollbar, .r28 .j1-predict .j4-calc-row::-webkit-scrollbar { display: none; }
+.r28 .j6b-show .j4-calc-g, .r28 .j6b-gap .j4-calc-g, .r28 .j1-predict .j4-calc-g { flex: 0 0 auto; }
+.r28 .j1-sheet:has(.j6b-gap) .keys > .key-b.mono { min-width: 34px !important; font-size: 13px !important; }
 }
-/* Маленький телефон: в показах «Расчёт» виден (он — главное), консоль спрятана (вывод — в строке кода и таблице);
-   в S2 итог виден на карточках — таблица спрятана; при таблице прогонов консоль спрятана */
 @media (max-width: 759px) and (max-height: 700px) {
-  .r28 .j6b-show .j4-calc { display: flex !important; }
-  .r28 .j6b-show .j1-concard { display: none !important; }
-  .r28 .j6b-s2 .j6b-tbl { display: none; }
-  .r28 .j6-tblscene > .kz-col:last-child:has(.j6b-tbl) .j1-concard { display: none !important; }
+.r28 .j6b-show .j4-calc { display: flex !important; }
+.r28 .j6b-show .j1-concard { display: none !important; }
+.r28 .j6b-s2 .j6b-tbl { display: none; }
+.r28 .j6-tblscene > .kz-col:last-child:has(.j6b-tbl) .j1-concard { display: none !important; }
 }
-/* Телефон: значения игрока одной строкой; колонки общие для всех строк (subgrid), заголовок переносится внутри колонки */
 @media (max-width: 759px) {
-  .r28 .j6b-tr:not(.is-h) .j6b-tv { white-space: nowrap; overflow-wrap: normal; }
-  .r28 .j6b-tbl { grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, .9fr); column-gap: 5px; }
-  .r28 .j6b-tbl.has-who { grid-template-columns: 1.1em max-content minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, .9fr); }
-  .r28 .j6b-tbl .j6b-tr, .r28 .j6b-tbl.has-who .j6b-tr { grid-template-columns: subgrid; grid-column: 1 / -1; }
-  .r28 .j6b-tr.is-h .j6b-tv { width: min-content; min-width: 100%; overflow-wrap: normal; }
+.r28 .j6b-tr:not(.is-h) .j6b-tv { white-space: nowrap; overflow-wrap: normal; }
+.r28 .j6b-tbl { grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, .9fr); column-gap: 5px; }
+.r28 .j6b-tbl.has-who { grid-template-columns: 1.1em max-content minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, .9fr); }
+.r28 .j6b-tbl .j6b-tr, .r28 .j6b-tbl.has-who .j6b-tr { grid-template-columns: subgrid; grid-column: 1 / -1; }
+.r28 .j6b-tr.is-h .j6b-tv { width: min-content; min-width: 100%; overflow-wrap: normal; }
 }
-/* S8 на маленьком телефоне: после «Barakalla» чек-лист (все галочки) прячется — таблица прогонов видна над панелью */
 @media (max-width: 759px) and (max-height: 760px) {
-  .r28.is-sheet-ok .j6b-s8 .j6b-check, .r28 .is-sheet-ok .j6b-s8 .j6b-check { display: none; }
+.r28.is-sheet-ok .j6b-s8 .j6b-check, .r28 .is-sheet-ok .j6b-s8 .j6b-check { display: none; }
 }
-/* Непроверенная сторона на телефоне: ответ и метка «so'ralmadi» двумя строками в своей клетке (plan12/06, п. 1) */
 @media (max-width: 759px) {
-  .r28 .j6b-tc.is-skip { white-space: normal; line-height: 1.1; padding: 1px 4px; font-size: 9px; }
-  .r28 .j6b-tsl { white-space: nowrap; }
-  /* правой стороне — больше места: в ней ответ и метка «so'ralmadi» */
-  .r28 .j6b-tbl { grid-template-columns: max-content minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, .7fr); }
-  .r28 .j6b-tbl.has-who { grid-template-columns: 1.1em max-content minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, .7fr); }
-  .r28 .j6b-tsd { display: none; }
-  .r28 .j6b-tsv, .r28 .j6b-tsl { display: block; }
+.r28 .j6b-tc.is-skip { white-space: normal; line-height: 1.1; padding: 1px 4px; font-size: 9px; }
+.r28 .j6b-tsl { white-space: nowrap; }
+.r28 .j6b-tbl { grid-template-columns: max-content minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, .7fr); }
+.r28 .j6b-tbl.has-who { grid-template-columns: 1.1em max-content minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, .7fr); }
+.r28 .j6b-tsd { display: none; }
+.r28 .j6b-tsv, .r28 .j6b-tsl { display: block; }
 }
-/* Итог на маленьком телефоне: плашки и «Следующий урок» плотнее — экран в высоту окна на трёх языках */
 @media (max-width: 759px) and (max-height: 700px) {
-  .r28 .j6b-end .j1-endroles .kz-role { padding: 3px 8px; font-size: 12px; }
-  .r28 .j6b-end .kz-next { padding: 6px 10px; }
-  .r28 .j6b-end .j1-endpair { gap: 6px; }
-  .r28 .j6b-end .kz-code .kz-line { font-size: 12px; line-height: 15px; }
+.r28 .j6b-end .j1-endroles .kz-role { padding: 3px 8px; font-size: 12px; }
+.r28 .j6b-end .kz-next { padding: 6px 10px; }
+.r28 .j6b-end .j1-endpair { gap: 6px; }
+.r28 .j6b-end .kz-code .kz-line { font-size: 12px; line-height: 15px; }
 }
-/* S8 на маленьком телефоне: чек-лист плотнее (en: пункты в две строки) */
 @media (max-width: 759px) and (max-height: 700px) {
-  .r28 .j6b-check { gap: 1px; padding: 4px 8px; }
-  .r28 .j6b-ci { font-size: 12px; line-height: 1.2; gap: 6px; }
-  .r28 .j6b-ci > i { flex-basis: 16px; width: 16px; height: 16px; }
+.r28 .j6b-check { gap: 1px; padding: 4px 8px; }
+.r28 .j6b-ci { font-size: 12px; line-height: 1.2; gap: 6px; }
+.r28 .j6b-ci > i { flex-basis: 16px; width: 16px; height: 16px; }
 }
-/* Урок 24: копия ../js13/j13.css (Урок 23) без комментариев (вес) + своё (мини-консоли H2, кусочек S5, таблицы, лавка). */
 .r28 .kz-line.j7-wait { opacity: .5; transition: opacity .3s; }
 .r28 .kz-line.j7-newl { box-shadow: inset 3px 0 0 #A78BFA; }
 .r28 .j1-opts.j7-opts { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
@@ -19252,38 +18375,38 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j7-ev:disabled { cursor: default; }
 .r28 .j7-end .j4-endcode.is-on .kz-code { box-shadow: 0 0 0 3px rgba(250, 79, 40, .4); border-radius: 10px; }
 @media (max-width: 759px) {
-  .r28 .j7-mcl { font-size: 12px; padding: 0 4px; }
-  .r28 .j7-card { min-height: 36px; padding: 3px 6px; }
-  .r28 .j7-card code { font-size: 12px; padding: 2px 6px; }
-  .r28 .j7-ev { min-height: 36px; font-size: 12.5px; }
+.r28 .j7-mcl { font-size: 12px; padding: 0 4px; }
+.r28 .j7-card { min-height: 36px; padding: 3px 6px; }
+.r28 .j7-card code { font-size: 12px; padding: 2px 6px; }
+.r28 .j7-ev { min-height: 36px; font-size: 12.5px; }
 }
 .r28 .j7-build .kz-helpcode code { white-space: pre; }
 @media (max-width: 759px) and (max-height: 760px) {
-  .r28 .j7-end .kz-role { font-size: 12.5px; }
+.r28 .j7-end .kz-role { font-size: 12.5px; }
 }
 @media (max-width: 759px) and (max-height: 700px) {
-  .r28 .j1-sheet .kz-scene.j1-pair.j7-build.is-part > .kz-col:last-child { display: none !important; }
-  .r28 .j1-sheet .j7-build > .kz-col { gap: 6px; }
-  .r28 .j7-build .j7-cards { gap: 4px; }
-  .r28 .j7-build .j7-card { min-height: 28px; padding: 1px 3px; border-width: 1.5px; border-radius: 8px; }
-  .r28 .j7-build .j7-card code { font-size: 11px; padding: 2px 5px; }
-  .r28 .j7-build .kz-helpcode { padding-top: 4px; padding-bottom: 4px; }
-  .r28 .j7-build .kz-helpcode code { font-size: 11px; line-height: 1.3; }
+.r28 .j1-sheet .kz-scene.j1-pair.j7-build.is-part > .kz-col:last-child { display: none !important; }
+.r28 .j1-sheet .j7-build > .kz-col { gap: 6px; }
+.r28 .j7-build .j7-cards { gap: 4px; }
+.r28 .j7-build .j7-card { min-height: 28px; padding: 1px 3px; border-width: 1.5px; border-radius: 8px; }
+.r28 .j7-build .j7-card code { font-size: 11px; padding: 2px 5px; }
+.r28 .j7-build .kz-helpcode { padding-top: 4px; padding-bottom: 4px; }
+.r28 .j7-build .kz-helpcode code { font-size: 11px; line-height: 1.3; }
 }
 .r28 .j9 .je-frame .j2-mem-row > .j2-box:nth-child(1) { box-shadow: 0 0 0 2px #FA4F28; }
 .r28 .j9 .je-frame .j2-mem-row > .j2-box:nth-child(2) { box-shadow: 0 0 0 2px #0FA38E; }
 .r28 .j9 .j4-calc.j9-calc { min-height: 0; padding: 4px 8px; }
 .r28 .j9 .j9-calc .j4-calc-st { font-size: 13px; padding: 2px 6px; }
 @media (max-width: 759px) {
-  .r28 .j1-sheet .kz-scene.j1-pair.j9m .j2-side .j2-mem { display: block; padding: 2px 8px 3px; }
-  .r28 .j9m .j2-mem-h { margin-bottom: 3px; }
-  .r28 .j9m .j2-mem-row { min-height: 0; gap: 4px; }
-  .r28 .j9m .j2-box { min-width: 58px; padding: 0 7px 11px; }
-  .r28 .j9m .j2-box-v { margin-top: 1px; font-size: 14px; }
-  .r28 .j9m .je-frame { margin-top: 2px; padding: 1px 6px 3px; }
-  .r28 .j9m .je-frame-h { margin-bottom: 2px; font-size: 11px; }
-  .r28 .j9 .j9-calc .j4-calc-st { font-size: 12px; padding: 1px 5px; }
-  .r28 .j9 .j4-calc.j9-calc { padding: 3px 6px; gap: 5px; }
+.r28 .j1-sheet .kz-scene.j1-pair.j9m .j2-side .j2-mem { display: block; padding: 2px 8px 3px; }
+.r28 .j9m .j2-mem-h { margin-bottom: 3px; }
+.r28 .j9m .j2-mem-row { min-height: 0; gap: 4px; }
+.r28 .j9m .j2-box { min-width: 58px; padding: 0 7px 11px; }
+.r28 .j9m .j2-box-v { margin-top: 1px; font-size: 14px; }
+.r28 .j9m .je-frame { margin-top: 2px; padding: 1px 6px 3px; }
+.r28 .j9m .je-frame-h { margin-bottom: 2px; font-size: 11px; }
+.r28 .j9 .j9-calc .j4-calc-st { font-size: 12px; padding: 1px 5px; }
+.r28 .j9 .j4-calc.j9-calc { padding: 3px 6px; gap: 5px; }
 }
 .r28 .j7-end.j9 .j1-concard { flex: none !important; height: 92px !important; min-height: 0 !important; }
 .r28 .j7-end.j9 .j1-endroles { gap: 5px; }
@@ -19296,9 +18419,9 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j9 .j9-calc .j4-calc-st { white-space: normal; overflow-wrap: anywhere; }
 .r28 .j9-tokslot { width: 2.6em; }
 @media (max-width: 759px) {
-  .r28 .j9m .je-cell { min-width: 40px; }
-  .r28 .j9m .je-cell b { font-size: 12.5px; padding: 2px 4px 0; }
-  .r28 .j9m .je-arr { gap: 2px; margin-top: 4px; }
+.r28 .j9m .je-cell { min-width: 40px; }
+.r28 .j9m .je-cell b { font-size: 12.5px; padding: 2px 4px 0; }
+.r28 .j9m .je-arr { gap: 2px; margin-top: 4px; }
 }
 .r28 .j2-box em.je-len { position: static; right: auto; bottom: auto; align-self: flex-end; margin: 0 0 2px 4px; }
 .r28 .j9 .j1-line:has(.tk-input:placeholder-shown) .j1-str { white-space: nowrap; flex: none; }
@@ -19314,8 +18437,8 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .j11-tbl .is-t { color: #0FA38E; } .j11-tbl .is-f { color: #DC2626; }
 .j11-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 759px) {
-  .r28 .j11 .j5-runs { gap: 4px; flex-wrap: nowrap; justify-content: center; }
-  .r28 .j11 .j5-runs i { white-space: nowrap; font-size: 10.5px; padding: 2px 6px; }
+.r28 .j11 .j5-runs { gap: 4px; flex-wrap: nowrap; justify-content: center; }
+.r28 .j11 .j5-runs i { white-space: nowrap; font-size: 10.5px; padding: 2px 6px; }
 }
 .r28 .j10-gw .kz-gap textarea,
 .r28 .j10-gw .kz-gap input { white-space: pre; overflow-x: auto; }
@@ -19324,101 +18447,101 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j13 .j5-runs i { white-space: nowrap; }
 .r28 .j13-end .j13-side { align-self: stretch; }
 @media (max-width: 759px) {
-  .r28 .j13 .j5-runs i { font-size: 10.5px; padding: 1px 6px; }
-  .r28 .j1-sheet .kz-scene.j13 > .kz-col { gap: 5px; }
-  .r28 .j1-sheet .kz-scene.j13 { gap: 5px; }
-  .r28 .j13-side { gap: 5px; }
-  .r28 .j1-sheet .kz-scene.j1-pair.j13 .kz-code.kz-code-sm.je-html { font-size: 11px; line-height: 1.26; padding-bottom: 3px; }
-  .r28 .j1-sheet .kz-scene.j1-pair.j13 .kz-code.kz-code-sm.j1-js { font-size: 11px; line-height: 1.3; padding-bottom: 3px; }
-  .r28 .j1-sheet .j13 .kz-code::before { padding: 2px 10px 2px 26px; margin-bottom: 2px; font-size: 10.5px; line-height: 15px; }
-  .r28 .j1-sheet .j13 .kz-code::after { top: 5px; width: 8px; height: 8px; }
-  .r28 .j13 .j5-rule { padding: 3px 8px; font-size: 12px; line-height: 1.25; }
-  .r28 .j13 .j1-dots i { height: 5px; }
-  .r28 .j1-pair .j13-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-  .r28 .j1-pair .j13-side > .je-br { grid-column: 1 / -1; grid-row: 1; }
-  .r28 .j1-pair .j13-side > .je-dmem { grid-column: 2; grid-row: 1; align-self: end; z-index: 4; margin: 0 4px 4px 0; padding: 2px 6px 4px; max-width: 150px; box-shadow: 0 2px 8px rgba(0, 0, 0, .14); }
-  .r28 .j13-side > .je-dmem .j2-mem-h { display: flex; margin-bottom: 2px; font-size: 9.5px; }
-  .r28 .j13-side > .je-dmem .j2-mem-row { min-height: 0; gap: 4px; flex-wrap: nowrap; }
-  .r28 .j13-side > .je-dmem .j2-box { min-width: 0; padding: 0 6px 9px; }
-  .r28 .j13-side > .je-dmem .j2-box-v { margin-top: 0; font-size: 12px !important; }
-  .r28 .j13-side > .je-dmem .j3-type { font-size: 8.5px; }
-  .r28 .j13-side > .je-dmem:not(:has(.j2-box)) { display: none; }
-  .r28 .j1-pair .j13-side .je-con .j1-con-row { padding-right: 150px; }
-  .r28 .j13-side:not(:has(.je-dmem .j2-box)) .je-con .j1-con-row { padding-right: 8px; }
-  .r28 .j13-side .je-con .je-crow .j1-con-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .r28 .j13-side .je-con .j1-con-row.is-err { padding-right: 8px; }
-  .r28 .j13-side .je-con .j1-con-row.is-err .j1-con-t { font-size: 11px; line-height: 1.25; }
-  .r28 .j13-side .kz-br.je-br .je-con { height: 56px; }
-  .r28 .j13.is-norun .je-con { display: none; }
-  .r28 .j13 .je-ttag { display: none; }
-  .r28 .j13-gap .j9-calc, .r28 .j13-own .j9-calc { display: none; }
-  .r28 .j1-sheet .j13-own > .kz-col:first-child { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 5px; }
-  .r28 .j1-sheet .j13-own > .kz-col:first-child > * { grid-column: 1 / -1; }
-  .r28 .j1-sheet .j13-own > .kz-col:first-child > .j7-evs { grid-column: 1; grid-row: 1; flex-direction: column; flex-wrap: nowrap; gap: 4px; }
-  .r28 .j1-sheet .j13-own > .kz-col:first-child > .j6b-check { grid-column: 2; grid-row: 1; }
-  .r28 .j13-own .j7-ev { flex: 1 1 0; min-height: 26px; padding: 2px 6px; font-size: 12px; }
-  .r28 .j13-own .j6b-check { gap: 1px; padding: 4px 7px; }
-  .r28 .j13-own .j6b-ci { font-size: 11px; line-height: 1.2; gap: 5px; }
-  .r28 .j13-own .j6b-ci > i { flex-basis: 13px; width: 13px; height: 13px; }
-  .r28 .j13-own .je-foldrow { display: none; }
-  .r28 .j1-sheet .j13-own > .kz-col:first-child { grid-template-columns: 84px minmax(0, 1fr); }
-  .r28 .j13-own .kz-line .kz-gap .tk-input { padding-top: 0; padding-bottom: 0; }
+.r28 .j13 .j5-runs i { font-size: 10.5px; padding: 1px 6px; }
+.r28 .j1-sheet .kz-scene.j13 > .kz-col { gap: 5px; }
+.r28 .j1-sheet .kz-scene.j13 { gap: 5px; }
+.r28 .j13-side { gap: 5px; }
+.r28 .j1-sheet .kz-scene.j1-pair.j13 .kz-code.kz-code-sm.je-html { font-size: 11px; line-height: 1.26; padding-bottom: 3px; }
+.r28 .j1-sheet .kz-scene.j1-pair.j13 .kz-code.kz-code-sm.j1-js { font-size: 11px; line-height: 1.3; padding-bottom: 3px; }
+.r28 .j1-sheet .j13 .kz-code::before { padding: 2px 10px 2px 26px; margin-bottom: 2px; font-size: 10.5px; line-height: 15px; }
+.r28 .j1-sheet .j13 .kz-code::after { top: 5px; width: 8px; height: 8px; }
+.r28 .j13 .j5-rule { padding: 3px 8px; font-size: 12px; line-height: 1.25; }
+.r28 .j13 .j1-dots i { height: 5px; }
+.r28 .j1-pair .j13-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.r28 .j1-pair .j13-side > .je-br { grid-column: 1 / -1; grid-row: 1; }
+.r28 .j1-pair .j13-side > .je-dmem { grid-column: 2; grid-row: 1; align-self: end; z-index: 4; margin: 0 4px 4px 0; padding: 2px 6px 4px; max-width: 150px; box-shadow: 0 2px 8px rgba(0, 0, 0, .14); }
+.r28 .j13-side > .je-dmem .j2-mem-h { display: flex; margin-bottom: 2px; font-size: 9.5px; }
+.r28 .j13-side > .je-dmem .j2-mem-row { min-height: 0; gap: 4px; flex-wrap: nowrap; }
+.r28 .j13-side > .je-dmem .j2-box { min-width: 0; padding: 0 6px 9px; }
+.r28 .j13-side > .je-dmem .j2-box-v { margin-top: 0; font-size: 12px !important; }
+.r28 .j13-side > .je-dmem .j3-type { font-size: 8.5px; }
+.r28 .j13-side > .je-dmem:not(:has(.j2-box)) { display: none; }
+.r28 .j1-pair .j13-side .je-con .j1-con-row { padding-right: 150px; }
+.r28 .j13-side:not(:has(.je-dmem .j2-box)) .je-con .j1-con-row { padding-right: 8px; }
+.r28 .j13-side .je-con .je-crow .j1-con-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r28 .j13-side .je-con .j1-con-row.is-err { padding-right: 8px; }
+.r28 .j13-side .je-con .j1-con-row.is-err .j1-con-t { font-size: 11px; line-height: 1.25; }
+.r28 .j13-side .kz-br.je-br .je-con { height: 56px; }
+.r28 .j13.is-norun .je-con { display: none; }
+.r28 .j13 .je-ttag { display: none; }
+.r28 .j13-gap .j9-calc, .r28 .j13-own .j9-calc { display: none; }
+.r28 .j1-sheet .j13-own > .kz-col:first-child { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 5px; }
+.r28 .j1-sheet .j13-own > .kz-col:first-child > * { grid-column: 1 / -1; }
+.r28 .j1-sheet .j13-own > .kz-col:first-child > .j7-evs { grid-column: 1; grid-row: 1; flex-direction: column; flex-wrap: nowrap; gap: 4px; }
+.r28 .j1-sheet .j13-own > .kz-col:first-child > .j6b-check { grid-column: 2; grid-row: 1; }
+.r28 .j13-own .j7-ev { flex: 1 1 0; min-height: 26px; padding: 2px 6px; font-size: 12px; }
+.r28 .j13-own .j6b-check { gap: 1px; padding: 4px 7px; }
+.r28 .j13-own .j6b-ci { font-size: 11px; line-height: 1.2; gap: 5px; }
+.r28 .j13-own .j6b-ci > i { flex-basis: 13px; width: 13px; height: 13px; }
+.r28 .j13-own .je-foldrow { display: none; }
+.r28 .j1-sheet .j13-own > .kz-col:first-child { grid-template-columns: 84px minmax(0, 1fr); }
+.r28 .j13-own .kz-line .kz-gap .tk-input { padding-top: 0; padding-bottom: 0; }
 }
 @media (max-width: 759px) and (max-height: 700px) {
-  .r28 .j13 .kz-br.je-br { padding-top: 2px; padding-bottom: 2px; }
-  .r28 .j1-sheet .kz-scene.j13, .r28 .j1-sheet .kz-scene.j13 > .kz-col, .r28 .j13 .j13-side { gap: 4px; }
-  .r28 .j1-sheet:has(.j13-own, .j13-gap) .keys > .key-b { height: 38px; min-height: 38px; }
-  .r28 .j1-sheet .j13 .j1-dots { margin: -1px 0; }
-  .r28 .j13-own .j6b-check { gap: 0; padding: 3px 6px; }
-  .r28 .j13-own .j6b-ci { line-height: 1.15; }
-  .r28 .j1-sheet .kz-scene.j1-pair.j13-own .kz-code.kz-code-sm.je-html { line-height: 1.18; }
+.r28 .j13 .kz-br.je-br { padding-top: 2px; padding-bottom: 2px; }
+.r28 .j1-sheet .kz-scene.j13, .r28 .j1-sheet .kz-scene.j13 > .kz-col, .r28 .j13 .j13-side { gap: 4px; }
+.r28 .j1-sheet:has(.j13-own, .j13-gap) .keys > .key-b { height: 38px; min-height: 38px; }
+.r28 .j1-sheet .j13 .j1-dots { margin: -1px 0; }
+.r28 .j13-own .j6b-check { gap: 0; padding: 3px 6px; }
+.r28 .j13-own .j6b-ci { line-height: 1.15; }
+.r28 .j1-sheet .kz-scene.j1-pair.j13-own .kz-code.kz-code-sm.je-html { line-height: 1.18; }
 }
 .r28 .j13-end .kz-role { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 759px) {
-  .r28 .j13-end .kz-code.kz-code-sm.j1-js { font-size: 11px; line-height: 1.3; }
-  .r28 .j13-side .je-con { font-size: 11px; }
-  .r28 .j1-pair .j13-side .je-con .j1-con-row { padding-right: 136px; }
-  .r28 .j1-pair .j13-side > .je-dmem { max-width: 132px; }
-  .r28 .j13-side .je-con .je-crow .j1-con-t { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.25; }
-  .r28 .j13-side .je-con .je-crow em { display: none; }
-  .r28 .j13-fix .j6-fixes { gap: 4px; }
-  .r28 .j13-fix .j5-lineb { min-height: 0; padding: 4px 8px; font-size: 11px; line-height: 1.3; border-width: 1.5px; overflow-x: auto; scrollbar-width: none; }
-  .r28 .j13-fix > .kz-col:first-child:has(.j6-fixes) > .j5-rule { display: none; }
-  .r28 .j1-pair.j13-fix .j13-side .kz-br.je-br .je-con { height: 70px; }
+.r28 .j13-end .kz-code.kz-code-sm.j1-js { font-size: 11px; line-height: 1.3; }
+.r28 .j13-side .je-con { font-size: 11px; }
+.r28 .j1-pair .j13-side .je-con .j1-con-row { padding-right: 136px; }
+.r28 .j1-pair .j13-side > .je-dmem { max-width: 132px; }
+.r28 .j13-side .je-con .je-crow .j1-con-t { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.25; }
+.r28 .j13-side .je-con .je-crow em { display: none; }
+.r28 .j13-fix .j6-fixes { gap: 4px; }
+.r28 .j13-fix .j5-lineb { min-height: 0; padding: 4px 8px; font-size: 11px; line-height: 1.3; border-width: 1.5px; overflow-x: auto; scrollbar-width: none; }
+.r28 .j13-fix > .kz-col:first-child:has(.j6-fixes) > .j5-rule { display: none; }
+.r28 .j1-pair.j13-fix .j13-side .kz-br.je-br .je-con { height: 70px; }
 }
 @media (max-width: 759px) and (max-height: 700px) {
-  .r28 .j13-fix .je-foldrow { display: none; }
-  .r28 .j13-fix .j5-lineb { padding-top: 3px; padding-bottom: 3px; }
-  .r28 .j1-pair.j13-fix .j13-side .kz-br.je-br .je-con { height: 64px; }
-  .r28 .j13-fix .j6-fixes { gap: 3px; }
+.r28 .j13-fix .je-foldrow { display: none; }
+.r28 .j13-fix .j5-lineb { padding-top: 3px; padding-bottom: 3px; }
+.r28 .j1-pair.j13-fix .j13-side .kz-br.je-br .je-con { height: 64px; }
+.r28 .j13-fix .j6-fixes { gap: 3px; }
 }
 @media (max-width: 759px) and (max-height: 760px) {
-  .r28.has-sheet .j13 .j5-rule { display: none; }
-  .r28 .j13 > .kz-col:first-child:has(.kz-helpcode) > .j5-rule { display: none; }
-  .r28 .j13 > .kz-col:first-child:has(.kz-helpcode) .je-foldrow { display: none; }
-  .r28 .j13 .kz-helpcode { padding-top: 3px; padding-bottom: 3px; }
-  .r28 .j13 .kz-helpcode code { font-size: 11px; line-height: 1.25; }
+.r28.has-sheet .j13 .j5-rule { display: none; }
+.r28 .j13 > .kz-col:first-child:has(.kz-helpcode) > .j5-rule { display: none; }
+.r28 .j13 > .kz-col:first-child:has(.kz-helpcode) .je-foldrow { display: none; }
+.r28 .j13 .kz-helpcode { padding-top: 3px; padding-bottom: 3px; }
+.r28 .j13 .kz-helpcode code { font-size: 11px; line-height: 1.25; }
 }
 @media (max-width: 759px) and (max-height: 700px) {
-  .r28 .j13:has(.kz-helpcode) .je-con, .r28 .j13:has(.kz-helpcode) .je-dmem { display: none; }
+.r28 .j13:has(.kz-helpcode) .je-con, .r28 .j13:has(.kz-helpcode) .je-dmem { display: none; }
 }
 .r28 .je-dmem .j3-type { white-space: nowrap; }
 @media (max-width: 759px) and (max-height: 700px) {
-  .r28 .j1-sheet .j13-own > .kz-col:first-child:has(.kz-helpcode) > .j7-evs { display: none; }
-  .r28 .j1-sheet .j13-own > .kz-col:first-child:has(.kz-helpcode) > .j6b-check { grid-column: 1 / -1; }
+.r28 .j1-sheet .j13-own > .kz-col:first-child:has(.kz-helpcode) > .j7-evs { display: none; }
+.r28 .j1-sheet .j13-own > .kz-col:first-child:has(.kz-helpcode) > .j6b-check { grid-column: 1 / -1; }
 }
 @media (max-width: 759px) {
-  .r28 .j13-side > .je-dmem .j2-box.je-elbox.is-null { min-width: 68px; }
+.r28 .j13-side > .je-dmem .j2-box.je-elbox.is-null { min-width: 68px; }
 }
 @media (max-width: 759px) and (max-height: 760px) {
-  .r28 .j13-end .j13-side > .je-dmem { display: flex; align-items: center; gap: 10px; padding: 3px 8px; }
-  .r28 .j13-end .j13-side > .je-dmem .j2-mem-h { margin: 0; }
-  .r28 .j13-end .kz-role { font-size: 12px; line-height: 1.2; }
-  .r28 .j13-end .j1-endroles { gap: 4px; }
-  .r28 .j1-sheet .kz-scene.j13-end, .r28 .j13-end .j1-endpair { gap: 5px; }
-  .r28 .j13-end .kz-next { padding-top: 4px; padding-bottom: 4px; }
-  .r28 .j13-end .je-con .j1-con-tabs { display: none; }
-  .r28 .j13-end .j13-side .kz-br.je-br .je-con { height: auto; min-height: 0; }
+.r28 .j13-end .j13-side > .je-dmem { display: flex; align-items: center; gap: 10px; padding: 3px 8px; }
+.r28 .j13-end .j13-side > .je-dmem .j2-mem-h { margin: 0; }
+.r28 .j13-end .kz-role { font-size: 12px; line-height: 1.2; }
+.r28 .j13-end .j1-endroles { gap: 4px; }
+.r28 .j1-sheet .kz-scene.j13-end, .r28 .j13-end .j1-endpair { gap: 5px; }
+.r28 .j13-end .kz-next { padding-top: 4px; padding-bottom: 4px; }
+.r28 .j13-end .je-con .j1-con-tabs { display: none; }
+.r28 .j13-end .j13-side .kz-br.je-br .je-con { height: auto; min-height: 0; }
 }
 .is-kbd .r28 .j13-gap .j13-side, .is-kbd .r28 .j13-own .j13-side { display: none; }
 .is-kbd .r28 .j13-gap > .kz-col:last-child, .is-kbd .r28 .j13-own > .kz-col:last-child { display: none; }
@@ -19426,21 +18549,21 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .is-kbd .r28 .j1-sheet:has(.j13) .keys { position: relative; z-index: 6; }
 .is-kbd .r28 .j1-sheet .j13-own > .kz-col:first-child { display: flex; flex-direction: column; justify-content: flex-start; }
 @media (min-width: 760px) and (max-width: 1100px) and (orientation: portrait) {
-  .r28 .j13-side .kz-br.je-br .je-con { height: 78px; }
-  .r28 .j1-sheet .kz-scene.j1-pair.j13 .kz-code.kz-code-sm.je-html { font-size: 13px; line-height: 1.3; }
-  .r28 .j1-sheet .kz-scene.j1-pair.j13 .kz-code.kz-code-sm.j1-js { font-size: 14px; line-height: 1.35; }
-  .r28 .j1-sheet .kz-scene.j13, .r28 .j1-sheet .kz-scene.j13 > .kz-col, .r28 .j13-side { gap: 6px; }
-  .r28 .j13-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
-  .r28 .j13-side > .je-br { grid-column: 1; }
-  .r28 .j13-side > .je-dmem { grid-column: 2; min-width: 150px; }
+.r28 .j13-side .kz-br.je-br .je-con { height: 78px; }
+.r28 .j1-sheet .kz-scene.j1-pair.j13 .kz-code.kz-code-sm.je-html { font-size: 13px; line-height: 1.3; }
+.r28 .j1-sheet .kz-scene.j1-pair.j13 .kz-code.kz-code-sm.j1-js { font-size: 14px; line-height: 1.35; }
+.r28 .j1-sheet .kz-scene.j13, .r28 .j1-sheet .kz-scene.j13 > .kz-col, .r28 .j13-side { gap: 6px; }
+.r28 .j13-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.r28 .j13-side > .je-br { grid-column: 1; }
+.r28 .j13-side > .je-dmem { grid-column: 2; min-width: 150px; }
 }
 @media (max-width: 1100px) {
-  .r28 .j13-side > .kz-br.je-br { align-self: start; }
+.r28 .j13-side > .kz-br.je-br { align-self: start; }
 }
 @media (min-width: 760px) {
-  .r28 .j13-end .j13-side .kz-br.je-br .je-con { height: 66px; }
-  .r28 .j13-end .j13-side > .je-dmem { padding: 4px 10px 6px; }
-  .r28 .j13-end .j13-side > .je-dmem .j2-mem-h { margin-bottom: 4px; }
+.r28 .j13-end .j13-side .kz-br.je-br .je-con { height: 66px; }
+.r28 .j13-end .j13-side > .je-dmem { padding: 4px 10px 6px; }
+.r28 .j13-end .j13-side > .je-dmem .j2-mem-h { margin-bottom: 4px; }
 }
 .r28 .j13-own .kz-gap textarea, .r28 .j13-own .kz-gap input { white-space: pre; overflow: hidden; }
 .r28 .j13-own .kz-line .kz-gap.j1-wide { min-width: 6.25em; }
@@ -19451,40 +18574,35 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j13-r2 .j13b-opts > :first-child { grid-column: 1 / -1; }
 .r28 .j13b-opts .is-out { opacity: .45; }
 @media (max-width: 1100px) {
-  .r28 .j13b-s4.is-ans .je-html { display: none; }
+.r28 .j13b-s4.is-ans .je-html { display: none; }
 }
 .r28 .j13b-tok { display: inline-flex; padding: 0 4px; border-radius: 5px; background: rgba(250, 79, 40, .16); }
 .r28 .j13b-tbl .j6-tbl-r span, .r28 .j13b-runs .j6-tbl-r span { overflow-wrap: anywhere; }
 .r28 .je-page.j13b-shop button.je-el { background: #ECFDF5; color: #065F46; box-shadow: inset 0 -2px 0 rgba(6, 95, 70, .2); }
 @media (max-width: 759px) {
-  .r28 .j13b-mc .j7-mcl { font-size: 10.5px; }
-  .r28 .j13b .je-dmem2 .j2-mem-row { gap: 6px; }
+.r28 .j13b-mc .j7-mcl { font-size: 10.5px; }
+.r28 .j13b .je-dmem2 .j2-mem-row { gap: 6px; }
 }
 .r28 .j13b-s7 .kz-line.je-hrow.je-lit { background: rgba(59, 130, 246, .1); box-shadow: inset 3px 0 0 #3B82F6; outline: 1.5px dashed #3B82F6; outline-offset: -1.5px; }
 .r28 .j13b-runs .j6-tbl-h, .r28 .j13b-runs .j6-tbl-r { grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1fr); }
 .r28 .j13b-runs .j6-tbl-r b { white-space: nowrap; font-size: 11.5px; }
 @media (max-width: 759px) and (max-height: 760px) {
-  .r28 .j13b .je-foldrow { display: none; }
-  .r28 .j1-sheet .kz-scene.j1-pair.j13b-s7.is-norun > .kz-col:last-child { display: none !important; }
-  .r28.has-sheet .j13b-s7 .j7-evs { display: none; }
-  .r28.has-sheet .j1-sheet .j13-own.j13b-s7 > .kz-col:first-child > .j6b-check { grid-column: 1 / -1; }
-  .r28.has-sheet .j1-sheet:has(.j13b-s7) .keys { display: none; }
-  .r28.has-sheet .j1-sheet .kz-scene.j1-pair.j13b-s7.has-tbl > .kz-col:last-child { display: none !important; }
-  .r28 .j13b-end .j1-endroles .kz-role { font-size: 10.5px; line-height: 1.15; padding: 3px 6px; }
-  .r28 .j1-sheet .j13b-end .kz-next { font-size: 11.5px; line-height: 1.2; padding-top: 3px; padding-bottom: 3px; }
-  .r28 .j13b-end .j13-side .kz-br.je-br .je-con { display: none; }
-  .r28 .j13b-end .je-lbox .j3-type { display: none; }
-  .r28 .j13b-end .je-dmem .j2-mem-h { display: none; }
-  .r28 .j13b-end .je-page h1.je-el { font-size: 16px; }
-  .r28 .j13b-end .je-page p.je-el { font-size: 13px; line-height: 1.25; }
-  .r28 .j13b-end .je-page { gap: 2px; padding-top: 7px; padding-bottom: 4px; }
-  .r28 .j13b-end .j1-endroles { gap: 3px; }
+.r28 .j13b .je-foldrow { display: none; }
+.r28 .j1-sheet .kz-scene.j1-pair.j13b-s7.is-norun > .kz-col:last-child { display: none !important; }
+.r28.has-sheet .j13b-s7 .j7-evs { display: none; }
+.r28.has-sheet .j1-sheet .j13-own.j13b-s7 > .kz-col:first-child > .j6b-check { grid-column: 1 / -1; }
+.r28.has-sheet .j1-sheet:has(.j13b-s7) .keys { display: none; }
+.r28.has-sheet .j1-sheet .kz-scene.j1-pair.j13b-s7.has-tbl > .kz-col:last-child { display: none !important; }
+.r28 .j13b-end .j1-endroles .kz-role { font-size: 10.5px; line-height: 1.15; padding: 3px 6px; }
+.r28 .j1-sheet .j13b-end .kz-next { font-size: 11.5px; line-height: 1.2; padding-top: 3px; padding-bottom: 3px; }
+.r28 .j13b-end .j13-side .kz-br.je-br .je-con { display: none; }
+.r28 .j13b-end .je-lbox .j3-type { display: none; }
+.r28 .j13b-end .je-dmem .j2-mem-h { display: none; }
+.r28 .j13b-end .je-page h1.je-el { font-size: 16px; }
+.r28 .j13b-end .je-page p.je-el { font-size: 13px; line-height: 1.25; }
+.r28 .j13b-end .je-page { gap: 2px; padding-top: 7px; padding-bottom: 4px; }
+.r28 .j13b-end .j1-endroles { gap: 3px; }
 }
-/* ══ JavaScript: правки раскладки по UX-прогону 02.12.2026 (заказчик: «да, всё») — для всех уроков курса, подключается
-   последним (после j1.css … j5.css). Телефон, планшет, ноутбук, открытая клавиатура; uz, ru, en. ══ */
-
-/* ── 1. Строки кода не рвутся посреди выражения: окно кода листается вбок (как в Bootstrap, заказчик 23.11.2026).
-   Строка с полем ввода не переносится: поле ужимается, хвост «");» не отрывается от строки. ── */
 .r28 .j1-sheet .kz-code { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #5B6478 transparent; overscroll-behavior-x: contain; }
 .r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)), .r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
 .r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { flex-wrap: nowrap; }
@@ -19492,114 +18610,80 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .j1-sheet .kz-line .kz-gap .tk-input { max-width: 100%; }
 .r28 .j1-sheet .kz-line .kz-gap:not(.j1-wide) .tk-input { min-width: 0; }
 .r28 .j1-sheet .kz-line .kz-gap.j1-wide .tk-input { min-width: min(12em, 100%); }
-/* Поле — тем же шрифтом, что код (размер 16 px остаётся: iPhone иначе увеличивает страницу); в фокусе — оранжевая черта. */
 .r28 .j1-sheet .kz-line .kz-gap .tk-input { font-family: var(--r-mono); }
 .r28 .j1-sheet .kz-line .kz-gap .tk-input:focus { box-shadow: inset 0 -2px 0 #FA4F28; }
-/* Поле стоит на линии строки, а не выше неё */
 .r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { align-items: center; }
-
-/* ── 2. Строки задания, плашки и подсказки без одинокого последнего слова ── */
 .r28 .j1-sheet .kz-ask, .r28 .j1-sheet .kz-role, .r28 .j1-sheet .kz-next span, .r28 .j1-sheet .j5-rule { text-wrap: balance; }
 .r28:has(.j1-sheet) .b-sheet-tx { text-wrap: pretty; }
-
-/* ── 3. Плашки итога: точка — цвет своей вещи (string оранжевая, number зелёная, boolean синяя…); общий набор облика
-   красил их по номеру (html, head, body урока 1 HTML). ── */
 .r28 .j1-endroles .kz-role { --c: var(--jc, #9CA3AF) !important; }
-/* «Следующий урок» — светлая плашка (оформление слайдов только светлое, заказчик 17.11.2026) */
 .r28 .j1-sheet .kz-next { background: #FFF1EC; color: #7C2D12; border: 1px solid #FDBA74; }
 .r28 .j1-sheet .kz-next b { color: #C2410C; }
 .r28 .j1-sheet .kz-next svg { color: #FA4F28; }
-/* Итог и крючок части: сцена — сразу под заданием, как на остальных экранах */
 .r28 .j1-scene.j1-end { justify-content: flex-start; }
-
-/* ── 4. Ноутбук и планшет лёжа: код и правая колонка — по верху; сцена по высоте содержимого, кнопка запуска — сразу под ней ── */
 @media (min-width: 760px) {
-  .r28 .j1-pair > .kz-col { justify-content: flex-start; }
-  .r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) { flex: 0 1 auto; }
+.r28 .j1-pair > .kz-col { justify-content: flex-start; }
+.r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) { flex: 0 1 auto; }
 }
 @media (min-width: 1024px) {
-  .r28 .j1-endpair { width: min(100%, 980px); }
+.r28 .j1-endpair { width: min(100%, 980px); }
 }
-
-/* ── 5. Планшет стоя (768×1024): код во всю ширину, «Память» и консоль под ним — как на телефоне ── */
 @media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
-  .r28 .j1-pair:not(.j1-solo), .r28 .j1-endpair { flex-direction: column; align-items: stretch; }
-  .r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) { flex: 1 1 auto; }
-  .r28 .j1-pair:not(.j1-solo) > .kz-col { flex: none; max-width: none; }
-  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child { flex: 1 1 auto; min-height: 0; }
-  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .j2-side,
-  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .j1-concard,
-  .r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .kz-br.j1-br.has-con { flex: 1 1 auto; height: auto; min-height: 220px; }
-  .r28 .j1-pair:not(.j1-solo) .j2-side .j1-concard { flex: 1 1 auto; height: auto; min-height: 160px; }
-  .r28 .j1-endpair { width: 100%; }
-  .r28 .j1-endpair > * { flex: none; }
+.r28 .j1-pair:not(.j1-solo), .r28 .j1-endpair { flex-direction: column; align-items: stretch; }
+.r28 .j1-sheet .kz-scene.j1-pair:not(.j1-solo) { flex: 1 1 auto; }
+.r28 .j1-pair:not(.j1-solo) > .kz-col { flex: none; max-width: none; }
+.r28 .j1-pair:not(.j1-solo) > .kz-col:last-child { flex: 1 1 auto; min-height: 0; }
+.r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .j2-side,
+.r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .j1-concard,
+.r28 .j1-pair:not(.j1-solo) > .kz-col:last-child > .kz-br.j1-br.has-con { flex: 1 1 auto; height: auto; min-height: 220px; }
+.r28 .j1-pair:not(.j1-solo) .j2-side .j1-concard { flex: 1 1 auto; height: auto; min-height: 160px; }
+.r28 .j1-endpair { width: 100%; }
+.r28 .j1-endpair > * { flex: none; }
 }
-
-/* ── 6. Стрелки «выше / ниже» (урок 1, порядок строк): своя колонка у правого края кода, кнопки под палец ── */
 .r28 .j1-sheet .kz-code > .kz-line-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 6px; width: 100%; min-width: 0; padding-right: 8px; }
 .r28 .j1-sheet .kz-line-row > .kz-line { min-width: 0; overflow: hidden; padding-right: 2px !important; }
 .r28 .j1-sheet .kz-line-row .kz-move { position: static; translate: none; }
 .r28 .j1-sheet .kz-move-b { position: relative; width: 36px; height: 28px; }
 .r28 .j1-sheet .kz-move-b::before { content: ""; position: absolute; inset: -8px -3px; }
 @media (max-width: 759px) {
-  .r28 .j1-sheet .kz-code.j1-order { font-size: 11.5px; }
-  .r28 .j1-sheet .kz-code.j1-order .kz-line { padding-left: 2.6em; }
-  .r28 .j1-sheet .kz-code.j1-order > .kz-line-row { min-height: 50px; }
-  .r28 .j1-sheet .kz-line-row .kz-move { flex-direction: column; gap: 4px; }
-  .r28 .j1-sheet .kz-move-b { width: 38px; height: 22px; }
-  .r28 .j1-sheet .kz-move-b::before { inset: -2px -4px; }
+.r28 .j1-sheet .kz-code.j1-order { font-size: 11.5px; }
+.r28 .j1-sheet .kz-code.j1-order .kz-line { padding-left: 2.6em; }
+.r28 .j1-sheet .kz-code.j1-order > .kz-line-row { min-height: 50px; }
+.r28 .j1-sheet .kz-line-row .kz-move { flex-direction: column; gap: 4px; }
+.r28 .j1-sheet .kz-move-b { width: 38px; height: 22px; }
+.r28 .j1-sheet .kz-move-b::before { inset: -2px -4px; }
 }
-
-/* ── 7. Места «+ script» (урок 1): строка-место выше — легче попасть пальцем ── */
 @media (max-width: 759px) {
-  .r28 .j1-sheet .kz-line.j1-slotline { min-height: 34px; align-items: center; }
+.r28 .j1-sheet .kz-line.j1-slotline { min-height: 34px; align-items: center; }
 }
-
-/* ── 8. Кнопки ответа во всю ширину: две — пополам; на телефоне — по ширине текста: короткие в один ряд,
-   длинные («The sword is yours!», «Not enough coins») — в два ряда, без переносов внутри кнопки ── */
 .r28 .j1-opts:has(> :last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 759px) {
-  .r28 .j1-opts:not(.j5-optc):not(.j4-ops) { display: flex; flex-wrap: wrap; }
-  .r28 .j1-opts:not(.j5-optc):not(.j4-ops) > .j1-opt { flex: 1 1 auto; min-width: calc(33.3% - 6px); }
+.r28 .j1-opts:not(.j5-optc):not(.j4-ops) { display: flex; flex-wrap: wrap; }
+.r28 .j1-opts:not(.j5-optc):not(.j4-ops) > .j1-opt { flex: 1 1 auto; min-width: calc(33.3% - 6px); }
 }
-
-/* ── 9. «Расчёт»: стрелка держится со следующим шагом, итог не отрывается от цепочки ── */
 .r28 .j4-calc-g { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-
-/* ── 10. Маленький телефон: у «Расчёта» есть подпись (пустой «Расчёт» не похож на поле ввода); «Память» без подписи —
-   пустая пишет «Коробок пока нет», полная — коробки с именами; консоль ниже, чтобы кнопка запуска не ложилась на неё ── */
 @media (max-width: 759px) and (max-height: 680px) {
-  .r28 .j4-calc-h { display: inline; font-size: 9px; }
-  .r28 .j1-scene .j1-con { min-height: 70px; }
-  .r28 .j2-side .j1-concard { min-height: 72px; }
+.r28 .j4-calc-h { display: inline; font-size: 9px; }
+.r28 .j1-scene .j1-con { min-height: 70px; }
+.r28 .j2-side .j1-concard { min-height: 72px; }
 }
-
-/* ── 11. Подписи «три языка» (урок 1) на узком телефоне — в одну строку ── */
 @media (max-width: 380px) {
-  .r28 .j1-roles { gap: 6px; }
-  .r28 .j1-role { padding: 6px 9px; font-size: 12px; }
+.r28 .j1-roles { gap: 6px; }
+.r28 .j1-role { padding: 6px 9px; font-size: 12px; }
 }
-
-/* ── 12. Итог на телефоне: плашки «что умеем» — одной колонкой; на маленьком (360×640) — в две, иначе итог не помещается ── */
 @media (max-width: 759px) and (min-height: 681px) {
-  .r28 .j1-endroles { grid-template-columns: 1fr; }
+.r28 .j1-endroles { grid-template-columns: 1fr; }
 }
 @media (max-width: 759px) and (max-height: 680px) {
-  .r28 .j1-endroles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
-  .r28 .j1-endroles .kz-role { justify-content: flex-start; min-width: 0; padding: 5px 8px; font-size: 12.5px; line-height: 1.2; text-align: left; }
+.r28 .j1-endroles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.r28 .j1-endroles .kz-role { justify-content: flex-start; min-width: 0; padding: 5px 8px; font-size: 12.5px; line-height: 1.2; text-align: left; }
 }
-
-/* ── 13. Шапка на телефоне: название экрана читается дальше (без значка карандаша, чуть мельче) ── */
 @media (max-width: 420px) {
-  .r28:has(.j1-sheet) .cc-row2 > .b-chip { flex: 1 1 auto; min-width: 0; padding-left: 9px; padding-right: 9px; gap: 0; }
-  .r28:has(.j1-sheet) .cc-row2 > .b-chip > svg { display: none; }
-  .r28:has(.j1-sheet) .cc-row2 > .b-chip .b-chip-t { font-size: 13px; }
+.r28:has(.j1-sheet) .cc-row2 > .b-chip { flex: 1 1 auto; min-width: 0; padding-left: 9px; padding-right: 9px; gap: 0; }
+.r28:has(.j1-sheet) .cc-row2 > .b-chip > svg { display: none; }
+.r28:has(.j1-sheet) .cc-row2 > .b-chip .b-chip-t { font-size: 13px; }
 }
-
-/* ── 14. Телефон с открытой панелью «Молодец» / ошибки: строка задания прячется (её смысл — в самой панели), иначе
-   консоль и «Расчёт» уходят под панель (360×640, оценка 02.12.2026). ── */
 @media (max-width: 759px) and (max-height: 760px) {
-  .r28.has-sheet .j1-sheet .kz-ask-wrap { display: none; }
+.r28.has-sheet .j1-sheet .kz-ask-wrap { display: none; }
 }
 `;
 

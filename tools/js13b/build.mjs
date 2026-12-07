@@ -2,10 +2,24 @@
 //   node tools/jsNN/build.mjs            — gen/ облика «Редактор» и урок в lessons/javascript/
 //   node tools/jsNN/build.mjs --gen-only — только gen/ (для сборщика частей tools/qism/build.mjs)
 //   node tools/jsNN/build.mjs <куда.jsx> — собрать в другой файл (проба, сверка)
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildLesson } from '../jsscreens/build-lesson.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT_FILE = resolve(here, '../../lessons/javascript/13q2-dom-1.jsx');
 const arg = process.argv.slice(2).find((x) => !x.startsWith('--'));
-buildLesson(join(here, 'j13b.src.jsx'), arg || OUT_FILE, { genOnly: process.argv.includes('--gen-only') });
+const genOnly = process.argv.includes('--gen-only');
+const out = arg || OUT_FILE;
+buildLesson(join(here, 'j13b.src.jsx'), out, { genOnly });
+// Вес (норма IT 400 000 байт gzip): из LESSON_CSS убираются комментарии, пустые строки и отступы — на вид не влияет (как в Уроках 26–27).
+if (!genOnly) {
+  const s = readFileSync(out, 'utf8');
+  const head = 'const LESSON_CSS = CANON_SCREEN_CSS + `';
+  const a = s.indexOf(head);
+  const b = a < 0 ? -1 : s.indexOf('\n`;', a);
+  if (a < 0 || b < 0) throw new Error('Не нашёл строку LESSON_CSS в ' + out);
+  const css = s.slice(a, b);
+  const css2 = css.replace(/\/\*[\s\S]*?\*\//g, (m) => { if (/\$\{|`/.test(m)) throw new Error('Комментарий CSS с подстановкой: ' + m.slice(0, 60)); return ''; }).replace(/\n[ \t]*\n+/g, '\n').replace(/\n[ \t]+/g, '\n');
+  writeFileSync(out, s.slice(0, a) + css2 + s.slice(b));
+}

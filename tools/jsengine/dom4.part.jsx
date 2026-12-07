@@ -320,6 +320,7 @@ function dom4PageHtml(page, S, V) {
     const a = dom4AttrsOf(n, S).map(([k, x]) => ' ' + k + (x == null ? '' : '="' + dom4EscA(x) + '"')).join('');
     const f = has(v.found, n.ix);
     let o = '';
+    if (v.ids) o += ' data-ji="' + n.ix + '"'; // Урок 27: номер узла — для нажатий на странице
     if (f) o += ' data-jf';
     if (f && v.fidx && v.fidx[n.ix] != null) o += ' data-jn="' + v.fidx[n.ix] + '"';
     if (f && v.hot === n.ix) o += ' data-jh';
