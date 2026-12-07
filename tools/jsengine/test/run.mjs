@@ -7,6 +7,10 @@ groups.push(...(await import('./vs-node.mjs')).run());
 { const R = await import('./regress.mjs'); groups.push(R.run()); groups.push(R.runB()); }
 groups.push(...(await import('./steps.mjs')).run());
 groups.push(...(await import('./ui.mjs')).run());
+groups.push(...(await import('./dom.mjs')).run()); // DOM (Урок 23)
+groups.push(...(await import('./dom2.mjs')).run()); // DOM, querySelectorAll (Урок 24)
+groups.push(...(await import('./dom3.mjs')).run()); // DOM, текст элемента (Урок 25)
+groups.push(...(await import('./dom4.mjs')).run()); // Урок 26
 let ok = 0, bad = 0;
 for (const g of groups) {
   ok += g.pass; bad += g.fails.length;

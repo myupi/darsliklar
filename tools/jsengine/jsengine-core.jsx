@@ -502,7 +502,7 @@ function jsParseLine(src) { return jsParse(jsTokens([src]), 1); }
 // ── ЗНАЧЕНИЯ ─────────────────────────────────────────────────────────────────
 // Функции урока: { $user: узел, $clo: область создания }; встроенные: { $fn: 'log' | 'push' …, $this }.
 const isFnV = (v) => !!v && typeof v === 'object' && !Array.isArray(v) && !!(v.$user || v.$fn);
-const isObjV = (v) => !!v && typeof v === 'object' && !Array.isArray(v) && !isFnV(v) && !v.$console && !v.$math;
+const isObjV = (v) => !!v && typeof v === 'object' && !Array.isArray(v) && !isFnV(v) && !v.$console && !v.$math && !v.$dom; // DOM (Урок 23): $dom — значения страницы
 const fnName = (v) => (v.$user ? v.$user.name || '' : v.$fn || '');
 const typeOfV = (v) => (v === null ? 'object' : isFnV(v) ? 'function' : typeof v);
 // Строка для console.log в духе Chrome: верхний уровень — текст как есть; внутри массива и объекта текст в '…';
@@ -511,6 +511,7 @@ const fnShow = (v) => (v.$user ? (v.$user.arrow ? '(' + v.$user.params.join(', '
 // Кавычки строки внутри массива и объекта — как в Chrome: '…', а если внутри есть ' (o'yin) — "…", если и " — `…`.
 const chromeQ = (v) => (v.indexOf("'") < 0 ? "'" + v + "'" : v.indexOf('"') < 0 ? '"' + v + '"' : v.indexOf('`') < 0 ? '`' + v + '`' : "'" + v.replace(/'/g, "\\'") + "'");
 function chromeIn(v) {
+  if (v && v.$dom && JE_EXT.show) return JE_EXT.show(v, false); // DOM (Урок 23)
   if (typeof v === 'string') return chromeQ(v);
   if (Array.isArray(v)) return 'Array(' + v.length + ')';
   if (isFnV(v)) return 'ƒ';
@@ -518,6 +519,7 @@ function chromeIn(v) {
   return jsShow(v);
 }
 function chromeTop(v) {
+  if (v && v.$dom && JE_EXT.show) return JE_EXT.show(v, true); // DOM (Урок 23)
   if (Array.isArray(v)) return (v.length > 1 ? '(' + v.length + ') ' : '') + '[' + v.map(chromeIn).join(', ') + ']';
   if (isObjV(v)) return '{' + Object.keys(v).map((k) => (/^[A-Za-z_$][\w$]*$/.test(k) ? k : "'" + k + "'") + ': ' + chromeIn(v[k])).join(', ') + '}';
   if (isFnV(v)) return fnShow(v);
@@ -641,6 +643,9 @@ function exprFns(n, acc) {
 // ── ВЫЧИСЛЕНИЕ ───────────────────────────────────────────────────────────────
 const JS_LIMITS = { steps: 10000, loop: 1000, depth: 50, timers: 200, interval: 30 };
 const rtErr = (t) => ({ rt: t });
+// DOM (Урок 23): точки подключения слоя страницы (dom.part.jsx заполняет: page, ref, get, call, show, label). Пусто — ядро как раньше.
+// DOM (Урок 25): set — запись свойства значения страницы (dom3.part.jsx), вызывается из setProp.
+const JE_EXT = {};
 // Свойство значения (массив, строка, объект, встроенное). name — строка или число.
 function getProp(o, key, srcText) {
   if (o === undefined || o === null) throw rtErr("TypeError: Cannot read properties of " + (o === null ? 'null' : 'undefined') + " (reading '" + String(key) + "')");
@@ -656,6 +661,7 @@ function getProp(o, key, srcText) {
     if (STR_M[key]) return { $fn: key, $this: o };
     return undefined;
   }
+  if (o.$dom && JE_EXT.get) return JE_EXT.get(o, key); // DOM (Урок 23)
   if (o.$console) return key === 'log' ? { $fn: 'log' } : undefined;
   if (o.$math) { if (MATH_M[key]) return { $fn: 'Math.' + key }; if (key === 'PI') return Math.PI; return undefined; }
   if (isFnV(o)) return key === 'name' ? fnName(o) : key === 'length' ? (o.$user ? o.$user.params.length : 0) : undefined;
@@ -666,6 +672,7 @@ function getProp(o, key, srcText) {
 }
 function setProp(ctx, o, key, v) {
   if (o === undefined || o === null) throw rtErr("TypeError: Cannot set properties of " + (o === null ? 'null' : 'undefined') + " (setting '" + String(key) + "')");
+  if (o.$dom && JE_EXT.set) { JE_EXT.set(ctx, o, key, v); return; } // DOM (Урок 25): запись свойства элемента страницы (dom3.part.jsx); без JE_EXT.set — молча, как раньше
   if (Array.isArray(o)) {
     if (key === 'length') { o.length = Number(v); return; }
     if (/^\d+$/.test(String(key))) { const ix = Number(key); if (ix > 10000) throw rtErr('RangeError: Invalid array length'); o[ix] = v; for (let j = 0; j < o.length; j += 1) if (!(j in o)) o[j] = undefined; return; }
@@ -687,6 +694,7 @@ function jsRng(seed) {
 const v8What = (v) => (v === undefined ? 'undefined' : v === null ? 'object null' : typeof v === 'string' ? 'string "' + v + '"' : typeof v === 'number' || typeof v === 'boolean' ? typeof v + ' ' + String(v) : 'object');
 // Вызов встроенной функции. f — { $fn, $this }.
 function callBuiltin(ctx, f, vals, line, nodeSrc) {
+  if (f.$dom && JE_EXT.call) return JE_EXT.call(ctx, f, vals, line, nodeSrc); // DOM (Урок 23)
   const nm = f.$fn, o = f.$this;
   if (nm === 'log') {
     const one = vals.length === 1 ? vals[0] : null;
@@ -774,6 +782,7 @@ function refBase(ctx, name) {
   if (name === 'NaN') return NaN;
   if (name === 'length') return 0;   // как в Chrome: window.length (окон-фреймов нет)
   if (name === 'alert' || name === 'setTimeout' || name === 'setInterval' || name === 'clearTimeout' || name === 'clearInterval' || name === 'String' || name === 'Number' || name === 'parseInt' || name === 'isNaN') return { $fn: name };
+  if (JE_EXT.page) { const g = JE_EXT.ref(name); if (g !== undefined) return g; } // DOM (Урок 23): document, window
   throw rtErr('ReferenceError: ' + name + ' is not defined');
 }
 function jsEval(n, ctx, line) {
@@ -904,7 +913,16 @@ function memSnap(ctx) {
     if ((Array.isArray(val) || isObjV(val)) && old && (Array.isArray(old.val) || isObjV(old.val))) {
       cells = [];
       const keys = Array.isArray(val) ? val.map((x, j) => j) : Object.keys(val);
-      keys.forEach((k) => { if (sameKey(old.val[k]) !== sameKey(val[k])) cells.push(k); });
+      // массив объектов (Урок 22): если в ячейке и до, и после шага объект — в cells ключи пар «индекс.ключ» ('1.coins'),
+      // чтобы мигала только своя пара, а не вся ячейка; новая ячейка (push) и замена объекта не-объектом — по-прежнему индекс
+      keys.forEach((k) => {
+        if (sameKey(old.val[k]) === sameKey(val[k])) return;
+        if (Array.isArray(val) && isObjV(val[k]) && isObjV(old.val[k])) {
+          const ks = Object.keys(val[k]).filter((x) => sameKey(old.val[k][x]) !== sameKey(val[k][x]));
+          if (ks.length && Object.keys(old.val[k]).every((x) => Object.prototype.hasOwnProperty.call(val[k], x))) { ks.forEach((x) => cells.push(k + '.' + x)); return; }
+        }
+        cells.push(k);
+      });
       // pop и укорочение: 'len' в cells (как раньше); любое изменение длины — lenCh (подпись «length: N» мигает и при push);
       // уходящие ячейки — outs [{ i, v }] (вид: ячейка поднимается и тает)
       if (Array.isArray(val) && Array.isArray(old.val) && old.val.length > val.length) { cells.push('len'); outs = old.val.slice(val.length).map((v, j) => ({ i: val.length + j, v })); }
@@ -1184,9 +1202,10 @@ const isLitN = (n) => n && (n.k === 'num' || n.k === 'str' || n.k === 'bool' || 
 const litOf = (v) => (typeof v === 'number' ? { k: 'num', v } : typeof v === 'string' ? { k: 'str', v } : typeof v === 'boolean' ? { k: 'bool', v } : v === null ? { k: 'null' } : v === undefined ? { k: 'und' } : { k: 'val', v });
 const litVal = (n) => (n.k === 'und' ? undefined : n.k === 'null' ? null : n.v);
 // Имя массива или объекта в «Расчёте» остаётся именем (oref: a[2], h.name), а не длинной записью значения.
-const crefOf = (name, v) => (Array.isArray(v) || isObjV(v) || isFnV(v) ? { k: 'oref', name, v } : litOf(v));
+const crefOf = (name, v) => (Array.isArray(v) || isObjV(v) || isFnV(v) || (v && v.$dom && JE_EXT.cref && JE_EXT.cref(v)) ? { k: 'oref', name, v } : litOf(v)); // JE_EXT.cref — список страницы (dom2.part.jsx, Урок 24)
 // Короткая запись значения для «Расчёта»: строка в "…", массив [..], объект {ключ: …}, функция ƒ имя.
 function calcVal(v, d) {
+  if (v && v.$dom && JE_EXT.label) return JE_EXT.label(v); // DOM (Урок 23): button#start
   if (typeof v === 'string') return '"' + v + '"';
   if (Array.isArray(v)) return (d || 0) > 1 ? '[…]' : '[' + v.map((x) => calcVal(x, (d || 0) + 1)).join(', ') + ']';
   if (isFnV(v)) return 'ƒ ' + fnName(v);
@@ -1260,6 +1279,11 @@ function calcStep(n, q) {
     return litOf(n.k === 'neg' ? -prim(v) : n.k === 'pos' ? +prim(v) : n.k === 'not' ? !v : typeOfV(v));
   }
   if (n.k === 'get') {
+    // массив объектов (Урок 22): team[0].coins → 50 одним шагом, без промежуточной записи всего объекта {name: …, coins: …}.coins
+    if (n.o && n.o.k === 'idx' && isLitN(n.o.o) && isLitN(n.o.i)) {
+      const el = safeGet(litVal(n.o.o), litVal(n.o.i));
+      if (isObjV(el) && !(el && el.$bad)) { const r = safeGet(el, n.name); if (!(r && r.$bad) && !isFnV(r)) return litOf(r); }
+    }
     if (!isLitN(n.o)) return sub('o');
     const r = safeGet(litVal(n.o), n.name);
     return r && r.$bad ? null : isFnV(r) ? null : litOf(r);

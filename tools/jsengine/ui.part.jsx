@@ -156,6 +156,35 @@ function JeVal({ v, cells, rd, count, outs, lenCh, nks }) {
     const ghost = rds.filter((j) => j >= v.length && j === Math.floor(j)).sort((a, b) => a - b)[0];
     // новые ячейки (push) въезжают по очереди: у изменённой ячейки задержка по порядку среди изменённых
     const chs = (cells || []).filter((x) => typeof x === 'number');
+    // массив объектов (Урок 22): ячейка — строкой «индекс │ пары», ячейки столбиком; читаемая ячейка горит, а в ней — читаемая пара
+    // (rd: 'индекс.ключ'), изменённая пара мигает (cells: 'индекс.ключ'); массивы простых значений — как раньше
+    if (v.some((x) => isObjV(x))) {
+      const sub = (j, k2) => j + '.' + k2;
+      return (
+        <span className="je-arr is-objs">
+          {v.map((x, j) => {
+            const rdCell = rds.indexOf(j) >= 0 || rds.some((r) => typeof r === 'string' && r.indexOf(j + '.') === 0);
+            return (
+              <span key={j} className={'je-cell je-ocell' + (has(j) ? ' is-ch' : '') + (rdCell ? ' is-rd' : '')} style={chs.length > 1 && chs.indexOf(j) > 0 ? { '--cd': (chs.indexOf(j) * 0.4) + 's' } : undefined}>
+                <i>{j}</i>
+                {isObjV(x) ? (
+                  <span className="je-obj">
+                    {Object.keys(x).map((k2) => (
+                      <span key={k2} className={'je-kv' + (has(sub(j, k2)) ? ' is-ch' : '') + (rds.indexOf(sub(j, k2)) >= 0 ? ' is-rd' : '')}><i>{k2}</i><b key={memShow(x[k2])} className={'je-cv' + jeCls(x[k2])}>{memShow(x[k2])}</b></span>
+                    ))}
+                  </span>
+                ) : <b key={memShow(x)} className={'je-cv' + jeCls(x)}>{memShow(x)}</b>}
+              </span>
+            );
+          })}
+          {outs ? outs.map((o) => (
+            <span key={'out' + o.i} className="je-cell je-ocell is-out" aria-hidden="true"><i>{o.i}</i><b className={'je-cv' + jeCls(o.v)}>{memShow(o.v)}</b></span>
+          )) : null}
+          {ghost != null ? <span key={'gh' + ghost} className="je-cell je-ocell is-ghost is-rd"><i>{ghost}</i><b className="je-cv is-und">undefined</b></span> : null}
+          <em key={'len' + v.length} className={'je-len' + (has('len') || lenCh ? ' is-ch' : '') + (rds.indexOf('len') >= 0 ? ' is-rd' : '')}>{pick(JE_UI.len)}: {v.length}</em>
+        </span>
+      );
+    }
     return (
       <span className="je-arr">
         {v.map((x, j) => (
@@ -200,7 +229,7 @@ function JeBox({ b, lit, reads, count, land }) {
   return (
     <div className={'j2-box j3-box is-' + b.kind + ' is-t-' + (b.emp ? 'emp' : tp) + (big ? ' je-big' : '') + (b.nw ? ' is-new' : '') + (b.ch ? ' is-ch' : '') + (lit === b.name ? ' is-lit' : '') + (b.nw && !big && land && land.indexOf(memShow(b.val)) >= 0 ? ' je-land' : '')}>
       <span className="j2-box-n">{b.kind === 'const' ? J2_LOCK : null}{b.name}</span>
-      {b.emp ? <b className="j2-box-v is-emp" aria-hidden="true" /> : big ? <JeVal v={b.val} cells={b.cells} outs={b.outs} lenCh={b.lenCh} nks={b.nks} count={count} rd={reads ? reads.filter((x) => x.name === b.name).map((x) => x.i) : null} /> : <b key={memShow(b.val)} className={'j2-box-v' + jeCls(b.val)}>{memShow(b.val)}</b>}
+      {b.emp ? <b className="j2-box-v is-emp" aria-hidden="true" /> : big ? <JeVal v={b.val} cells={b.cells} outs={b.outs} lenCh={b.lenCh} nks={b.nks} count={count} rd={reads ? reads.filter((x) => x.name === b.name).map((x) => (x.k != null ? x.i + '.' + x.k : x.i)) : null} /> : <b key={memShow(b.val)} className={'j2-box-v' + jeCls(b.val)}>{memShow(b.val)}</b>}
       {!b.emp ? <span className="j3-type">{Array.isArray(b.val) ? (JE_UI.arrType ? pick(JE_UI.arrType) : 'object · array') : isObjV(b.val) && JE_UI.objType ? pick(JE_UI.objType) : b.val === null ? 'object' : typeof b.val}</span> : null}
       {b.kind !== 'global' ? <em>{b.kind === 'param' ? pick(JE_UI.param) : b.kind}</em> : null}
     </div>

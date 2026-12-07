@@ -48,6 +48,14 @@ export function run() {
     delete M.JE_UI.objType;
     return h0.includes('>object<') && h1.includes('объект') && h1.includes('je-kv is-rd') && !h0.includes('is-rd') && h2.includes('je-kv is-ch') && h3.includes('je-kv is-new') && !h3.includes('je-kv is-ch');
   });
+  t('массив объектов: ячейки строкой «индекс │ пары», читаемая ячейка и пара горят, изменённая пара мигает', () => {
+    const tr4 = M.jsTrace(['let team = [{ name: "Kodi", coins: 50 }, { name: "Lola", coins: 30 }];', 'team[1].coins += 20;']);
+    const h1 = renderToStaticMarkup(React.createElement(M.JsMem, { mem: tr4.steps[0].mem, reads: [{ name: 'team', i: 1, k: 'name' }] }));
+    const h2 = renderToStaticMarkup(React.createElement(M.JsMem, { mem: tr4.steps[1].mem }));
+    const h3 = renderToStaticMarkup(React.createElement(M.JsMem, { mem: tr4.steps[0].mem, reads: [{ name: 'team', i: 2 }] }));
+    const simple = renderToStaticMarkup(React.createElement(M.JsMem, { mem: M.jsTrace(['let a = [1, 2];']).steps[0].mem }));
+    return h1.includes('je-arr is-objs') && h1.includes('je-cell je-ocell is-rd') && (h1.match(/je-kv is-rd/g) || []).length === 1 && h2.includes('je-kv is-ch') && !h2.includes('je-ocell is-ch') && h3.includes('is-ghost') && !simple.includes('is-objs');
+  });
   t('jsL раскрашивает строку цикла', () => renderToStaticMarkup(M.jsL(1, 0, 'for (let i = 0; i < 3; i++) {')).includes('j2-kw'));
   return [{ theme: 'вид (React): «Память», консоль, «Расчёт»', pass: checks.filter((x) => x.ok).length, fails: checks.filter((x) => !x.ok).map((x) => ({ name: x.name, why: 'не прошло' })) }];
 }

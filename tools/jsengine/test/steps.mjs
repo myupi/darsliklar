@@ -95,6 +95,19 @@ CHECKS['шаги: объекты и свойства через точку (ур
   ['hero.coins - potion.price: «Расчёт» 50 - 20 → 30 из двух объектов', () => { const x = T(['let hero = { coins: 50 };', 'let potion = { price: 20 };', 'hero.coins -= potion.price;']); return calc(x, 3) === 'hero.coins - potion.price → 50 - 20 → 30'; }],
   ['let sword = { name: sword }: Cannot access \'sword\' before initialization', () => { const x = T(['let sword = { name: sword, power: 7 };']); const e = E.jsErr(x.tr.items); return !!e && /Cannot access 'sword' before initialization/.test(e.text); }]
 ];
+// Урок 22 «Массив объектов» (06.12.2026): «Расчёт» цепочки «ячейка, потом свойство» и мигание своей пары в ячейке.
+CHECKS['шаги: массив объектов (урок 22)'] = [
+  ['bag[1].name: «Расчёт» bag[1].name → "Qalqon" (без промежуточной записи объекта)', () => { const x = T(['let bag = [{ name: "Qilich", power: 7 }, { name: "Qalqon", power: 4 }];', 'console.log(bag[1].name);']); return calc(x, 2) === 'bag[1].name → "Qalqon"'; }],
+  ['bag[1]: «Расчёт» целого объекта bag[1] → {name: "Qalqon", power: 4}', () => { const x = T(['let bag = [{ name: "Qilich", power: 7 }, { name: "Qalqon", power: 4 }];', 'console.log(bag[1]);']); return calc(x, 2) === 'bag[1] → {name: "Qalqon", power: 4}'; }],
+  ['team[i].coins в цикле: team[i].coins → team[0].coins → 50', () => { const x = T(['let team = [{ name: "Kodi", coins: 50 }];', 'for (let i = 0; i < team.length; i++) {', '  console.log(team[i].coins);', '}']); return calc(x, 4) === 'team[i].coins → team[0].coins → 50'; }],
+  ['условие лавки: team[i].coins >= sword.price → team[0].coins >= 50 → 50 >= 50 → true', () => { const x = T(['let team = [{ name: "Kodi", coins: 50 }];', 'let sword = { price: 50 };', 'for (let i = 0; i < team.length; i++) {', '  if (team[i].coins >= sword.price) {', '    console.log(team[i].name);', '  }', '}']); const k = stepWhere(x, (s) => s.line === 4); return calc(x, k) === 'team[i].coins >= sword.price → team[0].coins >= 50 → 50 >= 50 → true'; }],
+  ['сумма: total + team[i].coins → 0 + team[0].coins → 0 + 50 → 50', () => { const x = T(['let team = [{ name: "Kodi", coins: 50 }];', 'let total = 0;', 'for (let i = 0; i < team.length; i++) {', '  total += team[i].coins;', '}']); const k = stepWhere(x, (s) => s.line === 4); return calc(x, k) === 'total + team[i].coins → 0 + team[0].coins → 0 + 50 → 50'; }],
+  ['team[1].coins += 20: «Расчёт» 30 + 20 → 50, в cells только пара «1.coins», ячейка 0 не тронута', () => { const x = T(['let team = [{ name: "Kodi", coins: 50 }, { name: "Lola", coins: 30 }];', 'team[1].coins += 20;']); const b = x.tr.steps[1].mem.find((m) => m.name === 'team'); return calc(x, 2) === 'team[1].coins + 20 → 30 + 20 → 50' && JSON.stringify(b.cells) === '["1.coins"]' && b.ch === true && b.val[1].coins === 50; }],
+  ['push объекта: в cells — индекс новой ячейки (въезжает целиком), длина мигает', () => { const x = T(['let team = [{ name: "Kodi", coins: 50 }];', 'team.push({ name: "Timur", coins: 80 });']); const b = x.tr.steps[1].mem.find((m) => m.name === 'team'); return JSON.stringify(b.cells) === '[1]' && b.lenCh; }],
+  ['bag[2].name: TypeError reading \'name\' на строке 2, вывода нет', () => { const x = T(['let bag = [{ name: "Qilich" }, { name: "Qalqon" }];', 'console.log(bag[2].name);']); const e = E.jsErr(x.tr.items); return !!e && /Cannot read properties of undefined \(reading 'name'\)/.test(e.text) && e.line === 2 && !E.jsLogs(x.tr.items).length; }],
+  ['массив простых значений: изменение ячейки — по-прежнему индекс', () => { const x = T(['let a = [1, 2];', 'a[1] = 5;']); return JSON.stringify(x.tr.steps[1].mem[0].cells) === '[1]'; }],
+  ['строка в ячейке: inv[0].length — прежний «Расчёт» через значение', () => { const x = T(['let inv = ["abc"];', 'console.log(inv[0].length);']); return calc(x, 2) === 'inv[0].length → "abc".length → 3'; }]
+];
 export function run() {
   return Object.keys(CHECKS).map((theme) => {
     let pass = 0; const fails = [];

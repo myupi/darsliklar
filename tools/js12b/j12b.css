@@ -1,0 +1,359 @@
+/* Урок 22 «Массив объектов»: основа — j12.css Урока 21 (классы j12-gap → j12b-s3, j12-own → j12b-own); свои правила — в конце. */
+/* ── Урок 14 JavaScript «Параметры функции» (после ../jsscreens/jss.css, перед ../js1/jfix.css). Основа — j7.css Урока 13:
+   классы хода выполнения j7-wait / j7-call / j7-ret ставит движок (execCls), коробку «ƒ» — JsMem (j7-fbox); в jsengine.css
+   их нет. Своё (в конце): пара «значение ↔ параметр» j8-a0 / j8-a1, кавычки j8-q, «Hisob» j8-calc, «Память» на телефоне. ── */
+/* Блок ещё не вызванной функции — тише, но не зачёркнут (он не пропущен, он ждёт вызова) */
+.r28 .kz-line.j7-wait { opacity: .5; transition: opacity .3s; }
+/* Строка вызова, пока JavaScript внутри функции: оранжевая черта и стрелка «в блок» */
+.r28 .kz-line.j7-call { background: rgba(250, 79, 40, .16); box-shadow: inset 3px 0 0 #FA4F28; }
+.r28 .kz-line.j7-call::after, .r28 .kz-line.j7-ret::after { margin-left: 10px; padding: 0 7px; border-radius: 6px; font: 700 12px/1.5 var(--r-mono); vertical-align: 1px; animation: r28Pop .2s ease-out; }
+.r28 .kz-line.j7-call::after { content: '↑︎'; background: rgba(250, 79, 40, .25); color: #FDBA74; }
+/* Возврат к строке вызова */
+.r28 .kz-line.j7-ret::after { content: '↩︎'; background: rgba(34, 197, 94, .22); color: #86EFAC; }
+/* Метка у заголовка функции: «chaqirilmadi» / «2 marta chaqirildi» */
+.r28 .kz-line .j7-hlab { margin-left: 10px; padding: 1px 7px; border-radius: 6px; background: rgba(156, 163, 175, .22); color: #D1D5DB; font: 700 11.5px/1.5 var(--r-font); white-space: nowrap; animation: r28Pop .2s ease-out; }
+.r28 .kz-line .j7-hlab.is-n { background: rgba(167, 139, 250, .28); color: #DDD6FE; }
+/* Коробка функции в «Памяти»: фиолетовая, «ƒ»; горит, пока JavaScript внутри функции */
+.r28 .j2-box.j7-fbox { --t: #7C3AED; --tt: #fff; border-color: #7C3AED; }
+.r28 .j2-box.j7-fbox .j2-box-n { background: #7C3AED; color: #fff; }
+.r28 .j2-box.j7-fbox .j7-fv { color: #6D28D9; font-style: italic; font-family: Georgia, 'Times New Roman', serif; }
+.r28 .j2-box.j7-fbox .j3-type { color: #7C3AED; }
+.r28 .j2-box.j7-fbox.is-on { box-shadow: 0 0 0 3px rgba(124, 58, 237, .35); background: #F5F3FF; }
+
+/* S1: девятая строка и девятое сообщение — красные (не ошибка консоли, а неверный приз) */
+.r28 .kz-line.j7-bad { background: rgba(239, 68, 68, .16); box-shadow: inset 3px 0 0 #EF4444; }
+.r28 .j7-con-bad .j1-con-row.is-hl { background: #FEF2F2; box-shadow: inset 3px 0 0 #EF4444; }
+.r28 .j7-con-bad .j1-con-row.is-hl .j1-con-t { color: #B91C1C; font-weight: 700; }
+/* Новая строка показа (вызов, вызов без скобок) */
+.r28 .kz-line.j7-newl { box-shadow: inset 3px 0 0 #A78BFA; }
+
+/* S5: варианты — мини-консоли, 2 × 2 */
+.r28 .j1-opts.j7-opts { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
+.r28 .j7-opt { min-width: 0 !important; min-height: 0 !important; padding: 6px 8px !important; text-align: left; }
+.r28 .j7-mc { display: flex; flex-direction: column; gap: 1px; }
+.r28 .j7-mcl { display: block; padding: 1px 5px; border-bottom: 1px solid #F1F1F1; font: 600 13px/1.3 var(--r-mono); color: #1F2937; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r28 .j7-mcl:last-child { border-bottom: 0; }
+.r28 .j7-mcl.is-err { background: #FEF2F2; color: #C5221F; font-family: var(--r-font); }
+/* Третья ступень: строки-вызовы горят, блок функции притушен */
+.r28 .kz-line.j7-lit { background: rgba(250, 79, 40, .22); box-shadow: inset 3px 0 0 #FA4F28; }
+.r28 .kz-line.j7-dimb { opacity: .45; }
+
+/* S6: пустые строки и карточки */
+.r28 .j7-slot { display: inline-block; width: 9em; height: 1.15em; border: 1.5px dashed rgba(255, 255, 255, .28); border-radius: 5px; vertical-align: middle; }
+.r28 .j7-slot.is-now { border-color: #FA4F28; background: rgba(250, 79, 40, .12); }
+.r28 .j7-cards { display: flex; flex-wrap: wrap; gap: 6px; }
+.r28 .j7-card { display: inline-flex; align-items: center; min-height: 40px; padding: 5px 8px; border: 2px solid #E5E7EB; border-radius: 10px; background: #fff; cursor: pointer; transition: transform .15s, border-color .15s; }
+.r28 .j7-card code { padding: 3px 7px; border-radius: 6px; background: #1E1E1E; font: 600 13px/1.3 var(--r-mono); color: #D4D4D4; white-space: nowrap; }
+.r28 .j7-card:not(:disabled):hover { border-color: #FA4F28; transform: translateY(-1px); }
+.r28 .j7-card.is-used { display: none; }
+.r28 .j7-card.is-bad { animation: kzShake .45s ease-in-out; border-color: #F59E0B; }
+.r28 .j7-card.is-led { border-color: #FA4F28; box-shadow: 0 0 0 3px rgba(250, 79, 40, .3); }
+.r28 .kz-line.j7-typing { background: rgba(229, 184, 0, .2); box-shadow: inset 3px 0 0 #E5B800; }
+
+/* S9: карточки события */
+.r28 .j7-evs { display: flex; flex-wrap: wrap; gap: 6px; }
+.r28 .j7-ev { flex: 1 1 0; min-width: 0; min-height: 40px; padding: 5px 8px; border: 2px solid #E5E7EB; border-radius: 10px; background: #fff; font: 700 13.5px/1.2 var(--r-font); color: #1F2937; cursor: pointer; }
+.r28 .j7-ev.is-on { border-color: #FA4F28; background: #FFF1EC; color: #7C2D12; }
+.r28 .j7-ev:disabled { cursor: default; }
+
+/* Итог: код ученика горит под реплику «own» */
+.r28 .j7-end .j4-endcode.is-on .kz-code { box-shadow: 0 0 0 3px rgba(250, 79, 40, .4); border-radius: 10px; }
+
+/* Телефон: плотнее */
+@media (max-width: 759px) {
+  .r28 .j7-mcl { font-size: 12px; padding: 0 4px; }
+  .r28 .kz-line .j7-hlab { margin-left: 6px; font-size: 10.5px; }
+  .r28 .j7-card { min-height: 36px; padding: 3px 6px; }
+  .r28 .j7-card code { font-size: 12px; padding: 2px 6px; }
+  .r28 .j7-ev { min-height: 36px; font-size: 12.5px; }
+}
+
+/* Образец S6 — три строки, как код */
+.r28 .j7-build .kz-helpcode code { white-space: pre; }
+/* Телефон: в показах и в S3 «Память» видна (коробка функции — главное этих экранов; общий набор прячет её на 360×640) */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-scene.j1-pair.j7-show .j2-side .j2-mem,
+  .r28 .j1-sheet .kz-scene.j1-pair.j7-s3 .j2-side .j2-mem { display: block; padding: 3px 8px 5px; }
+  .r28 .j7-show .j2-mem-h, .r28 .j7-s3 .j2-mem-h { margin-bottom: 3px; }
+  .r28 .j7-show .j2-mem-row, .r28 .j7-s3 .j2-mem-row { min-height: 0; }
+  .r28 .j7-show .j2-box, .r28 .j7-s3 .j2-box { min-width: 64px; padding: 0 8px 12px; }
+  .r28 .j7-show .j2-box-v, .r28 .j7-s3 .j2-box-v { margin-top: 1px; font-size: 15px; }
+}
+/* Итог на телефоне: консоль ниже (вывод виден в строках кода), плашки плотнее — «Следующий урок» не уходит под кнопки */
+@media (max-width: 759px) and (max-height: 760px) {
+  .r28 .j7-end .j1-concard { flex: none !important; height: 92px !important; min-height: 0 !important; }
+  .r28 .j7-end .j1-endroles { gap: 5px; }
+  .r28 .j7-end .kz-role { padding-top: 4px; padding-bottom: 4px; font-size: 12.5px; line-height: 1.2; }
+  .r28 .j7-end .kz-next { padding-top: 5px; padding-bottom: 5px; }
+}
+/* S6 на низком телефоне (ниже 700 px): пока функция не собрана, справа показывать нечего — консоль пуста, «Память» скрыта;
+   колонка прячется, карточки плотнее — по нескольку в ряд, шрифт меньше. После сборки консоль возвращается. */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j1-sheet .kz-scene.j1-pair.j7-build.is-part > .kz-col:last-child { display: none !important; }
+  .r28 .j1-sheet .j7-build > .kz-col { gap: 6px; }
+  .r28 .j7-build .j7-cards { gap: 4px; }
+  .r28 .j7-build .j7-card { min-height: 28px; padding: 1px 3px; border-width: 1.5px; border-radius: 8px; }
+  .r28 .j7-build .j7-card code { font-size: 11px; padding: 2px 5px; }
+  .r28 .j7-build .kz-helpcode { padding-top: 4px; padding-bottom: 4px; }
+  .r28 .j7-build .kz-helpcode code { font-size: 11px; line-height: 1.3; }
+}
+
+/* ── Урок 14 ── */
+/* Пара «значение ↔ параметр»: первое значение и первый параметр — оранжевые, второе — бирюзовые; в кадре «… ichida» коробки
+   параметров обведены тем же цветом по порядку */
+.r28 .j9 .je-frame .j2-mem-row > .j2-box:nth-child(1) { box-shadow: 0 0 0 2px #FA4F28; }
+.r28 .j9 .je-frame .j2-mem-row > .j2-box:nth-child(2) { box-shadow: 0 0 0 2px #0FA38E; }
+/* Коробка параметра: подпись «parametr» над типом, а не рядом (в узкой коробке они наезжали) */
+/* «Hisob» под кодом */
+.r28 .j9 .j4-calc.j9-calc { min-height: 0; padding: 4px 8px; }
+.r28 .j9 .j9-calc .j4-calc-st { font-size: 13px; padding: 2px 6px; }
+/* S9: поля в заголовке и в блоке — средней ширины */
+/* Телефон: в экранах с параметром «Память» видна — коробка параметра и кадр «… ichida» главное урока (общий набор прячет её на
+   низком телефоне); коробки и кадр плотнее */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-scene.j1-pair.j9m .j2-side .j2-mem { display: block; padding: 2px 8px 3px; }
+  .r28 .j9m .j2-mem-h { margin-bottom: 3px; }
+  .r28 .j9m .j2-mem-row { min-height: 0; gap: 4px; }
+  .r28 .j9m .j2-box { min-width: 58px; padding: 0 7px 11px; }
+  .r28 .j9m .j2-box-v { margin-top: 1px; font-size: 14px; }
+  .r28 .j9m .je-frame { margin-top: 2px; padding: 1px 6px 3px; }
+  .r28 .j9m .je-frame-h { margin-bottom: 2px; font-size: 11px; }
+  .r28 .j9 .j9-calc .j4-calc-st { font-size: 12px; padding: 1px 5px; }
+  .r28 .j9 .j4-calc.j9-calc { padding: 3px 6px; gap: 5px; }
+}
+/* Телефон до 760 px высотой с открытой панелью: в S3 и S6 «Память» без кадра вызова (только коробка функции) прячется, в S5 —
+   строка «Kerak» над кодом (она же в задании); иначе консоль уходит под панель (360×640) */
+@media (max-width: 759px) and (max-height: 760px) {
+}
+/* S9 на телефоне до 760 px высотой: строка с полями не рвёт строку-текст и подсказку поля; виды награды и чек-лист плотнее;
+   пока программа не запускалась, пустая консоль не занимает места (как в S6 Урока 13); с открытой панелью виды награды и
+   кнопки ( ) " ; и запуск прячутся — они под панелью, а сначала нужно закрыть её */
+@media (max-width: 759px) and (max-height: 760px) {
+  .r28 .j9-own .kz-line > :not(.kz-gap) { white-space: nowrap; }
+  .r28 .j9-own .kz-gap textarea { white-space: pre; overflow: hidden; }
+  .r28 .j9-own .j7-evs { gap: 4px; }
+  .r28 .j9-own .j7-ev { min-height: 30px; padding: 2px 6px; font-size: 12px; }
+  .r28 .j9-own .j6b-check { gap: 0; padding: 3px 8px; }
+  .r28 .j9-own .j6b-ci { font-size: 11.5px; line-height: 1.15; gap: 6px; }
+  .r28 .j9-own .j6b-ci > i { flex-basis: 14px; width: 14px; height: 14px; }
+  .r28 .j9-own .kz-helpcode { padding-top: 3px; padding-bottom: 3px; }
+  .r28 .j9-own .kz-helpcode code { font-size: 11.5px; line-height: 1.25; }
+  .r28 .j1-sheet .kz-scene.j1-pair.j9-own.is-norun > .kz-col:last-child { display: none !important; }
+  .r28.has-sheet .j9-own .j7-evs { display: none; }
+  .r28.has-sheet .j1-sheet:has(.j9-own) .keys { display: none; }
+  /* после запуска и с образцом третьей ступени (консоль и образец вместе) виды награды прячутся: вид уже выбран */
+  .r28 .j9-own:not(.is-norun):has(.kz-helpcode) .j7-evs { display: none; }
+}
+
+/* Замер раскладки (sweep 04.12.2026). S5 на телефоне до 900 px высотой (390×844): пока функция не собрана, «Память» и пустая
+   консоль спрятаны, как на 360×640 (код 8 строк и карточки — иначе консоль уходила под низ на 41–83 px). */
+@media (max-width: 759px) and (max-height: 900px) {
+}
+/* Итог (E1) на ноутбуке и на телефоне: консоль ниже, «Память», плашки и «Следующий урок» плотнее — экран в высоту окна
+   (1280×720 — было на 14 px выше, 390×844 — на 6–21 px) */
+.r28 .j7-end.j9 .j1-concard { flex: none !important; height: 92px !important; min-height: 0 !important; }
+.r28 .j7-end.j9 .j1-endroles { gap: 5px; }
+.r28 .j7-end.j9 .kz-role { padding-top: 4px; padding-bottom: 4px; line-height: 1.25; }
+.r28 .j7-end.j9 .kz-next { padding-top: 5px; padding-bottom: 5px; }
+.r28 .j7-end.j9 .j2-mem { padding-top: 4px; padding-bottom: 6px; }
+.r28 .j7-end.j9 .je-frame { margin-top: 4px; padding-bottom: 5px; }
+/* S8 R3 (решение по оценке, п. 1): строка вызова с полем — красная, пока поломка не исправлена (как строка ошибки) */
+
+/* ── Урок 15: return — значок «↩ ответ» у строки вызова, серые строки после return, фишка «javob» ── */
+
+/* S8 с открытой клавиатурой (замер 05.12.2026, 390×844 с --vvh): вид награды уже выбран, чек-лист — на фоне; прячем их, чтобы
+   задание не налезало на кнопки и строка вызова с полем была над клавишами */
+.is-kbd .r28 .j9-own .j7-evs, .is-kbd .r28 .j9-own .j6b-check { display: none; }
+
+
+/* ── Урок 16–17: массивы и length ── */
+/* число-индекс, которое читает строка, горит так же, как ячейка в «Памяти» */
+.r28 .kz-line .j9-rd { border-radius: 4px; background: rgba(124, 58, 237, .35); box-shadow: 0 0 0 2px rgba(124, 58, 237, .65); color: #EDE9FE; }
+/* третья ступень S3: номера над элементами литерала */
+.r28 .j9-el { position: relative; display: inline-block; padding-top: 13px; }
+.r28 .j9-eln { position: absolute; top: -1px; left: 0; right: 0; text-align: center; font: 700 10.5px/1 var(--r-mono, ui-monospace, monospace); color: #9CA3AF; }
+.r28 .j9-eln.is-rd { color: #fff; }
+.r28 .j9-numline { padding-top: 4px; }
+/* «Память»: подпись «length: N» видна (в Уроке 16 её прятал CSS) */
+/* Hisob под кодом */
+.r28 .j9 .j4-calc.j9-calc { min-height: 0; padding: 4px 8px; }
+.r28 .j9 .j9-calc .j4-calc-st { font-size: 13px; padding: 2px 6px; }
+.r28 .j9 .kz-helpcode code { white-space: pre; }
+.r28 .j9 .j9-calc .j4-calc-st { white-space: normal; overflow-wrap: anywhere; }
+.r28 .j9-tokslot { width: 2.6em; }
+/* телефон: «Память» с ячейками видна и плотная — это главное урока */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-scene.j1-pair.j9m .j2-side .j2-mem { display: block; padding: 2px 8px 3px; }
+  .r28 .j9m .j2-mem-h { margin-bottom: 3px; }
+  .r28 .j9m .je-cell { min-width: 40px; }
+  .r28 .j9m .je-cell b { font-size: 12.5px; padding: 2px 4px 0; }
+  .r28 .j9m .je-arr { gap: 2px; margin-top: 4px; }
+}
+/* S4 / S8 с открытой клавиатурой: вид награды и чек-лист на фоне */
+.is-kbd .r28 .j9-own .j7-evs, .is-kbd .r28 .j9-own .j6b-check { display: none; }
+
+/* ── Урок 17: ряд счёта над элементами, таблицы, подпись length ── */
+.r28 .j9-el.has-cnt { padding-top: 25px; }
+.r28 .j9-cnt { position: absolute; top: -1px; left: 0; right: 0; text-align: center; font: 700 10.5px/1 var(--r-mono, ui-monospace, monospace); font-style: normal; color: #9CA3AF; }
+.r28 .j9-eln.is-idx { top: 11px; color: #FDBA74; font-style: normal; }
+.r28 .j9-cnt.is-rd, .r28 .j9-eln.is-idx.is-rd { color: #fff; }
+/* таблица S4: сумки × два способа; красным — не последняя вещь */
+.r28 .j9-tbl .j6-tbl-h, .r28 .j9-tbl .j6-tbl-r { grid-template-columns: 2.2em minmax(0, 1fr) minmax(0, 1.4fr); }
+.r28 .j9-tbl .j6-tbl-r span.is-t { color: #15803D; }
+.r28 .j9-tbl .j6-tbl-r span.is-f { color: #B91C1C; font-weight: 700; background: #FEF2F2; border-radius: 4px; padding: 0 4px; }
+.r28 .j9-tbl .j6-tbl-h span, .r28 .j9-tbl .j6-tbl-r span { font-family: var(--r-mono); }
+.r28 .j9-tbl .j6-tbl-h span:first-child { font-family: var(--r-font); }
+.r28 .j9-tbl2 .j6-tbl-h, .r28 .j9-tbl2 .j6-tbl-r { grid-template-columns: 2.2em minmax(0, 1fr) minmax(0, 1fr); }
+@media (min-width: 560px) {
+  .r28 .j9-tbl2 .j6-tbl-h, .r28 .j9-tbl2 .j6-tbl-r { grid-template-columns: 5.2em minmax(0, 1fr) minmax(0, 1fr); }
+  .r28 .j9-tbl2 .j6-tbl-h span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 759px) {
+  .r28 .j9-tbl { padding: 3px; font-size: 11.5px; gap: 1px; }
+  .r28 .j9-tbl2 { padding: 3px; font-size: 11.5px; gap: 1px; }
+  .r28 .j9-tbl .j6-tbl-h, .r28 .j9-tbl .j6-tbl-r, .r28 .j9-tbl2 .j6-tbl-h, .r28 .j9-tbl2 .j6-tbl-r { padding: 1px 5px; gap: 5px; }
+}
+/* Подпись length — в потоке ряда ячеек, а не поверх бирки «let» (.j2-box em ставит любой em в угол) */
+.r28 .j2-box em.je-len { position: static; right: auto; bottom: auto; align-self: flex-end; margin: 0 0 2px 4px; }
+/* Строка в кавычках не ломается пополам, пока поле пустое (с текстом в поле — общее правило jfix: поле ужимается) */
+.r28 .j9 .j1-line:has(.tk-input:placeholder-shown) .j1-str { white-space: nowrap; flex: none; }
+/* Телефон, показ с таблицей (S4): «Расчёт» уже показан запуском — под таблицу место; шапка таблицы нужна (без неё колонки без подписей) */
+@media (max-width: 480px) {
+  .r28 .j9-show.has-tbl .j9-calc { display: none; }
+  .r28 .j9-tbl .j6-tbl-h { display: grid; font-size: 10.5px; padding: 1px 5px; }
+  .r28 .j9-tbl .j6-tbl-h, .r28 .j9-tbl .j6-tbl-r { grid-template-columns: 3.3em minmax(0, 1fr) minmax(0, 1.3fr); }
+}
+
+/* ── Урок 18 ────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* Таблицы прогонов S3, S8: в первой колонке «3 ta narsa · xarita» — шире, чем у числа сумки; текст переносится по словам */
+.r28 .j9-s3 .j9-tbl2 .j6-tbl-h, .r28 .j9-s3 .j9-tbl2 .j6-tbl-r,
+.r28 .j12b-own .j9-tbl2 .j6-tbl-h, .r28 .j12b-own .j9-tbl2 .j6-tbl-r { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr) minmax(0, 1fr); }
+.r28 .j9-s3 .j9-tbl2 .j6-tbl-h span:first-child, .r28 .j12b-own .j9-tbl2 .j6-tbl-h span:first-child { white-space: normal; overflow: visible; text-overflow: clip; }
+.r28 .j9-s3 .j9-tbl2 .j6-tbl-r > b, .r28 .j12b-own .j9-tbl2 .j6-tbl-r > b { white-space: normal; overflow-wrap: anywhere; font-size: 0.95em; line-height: 1.2; }
+/* S5, третья ступень: мини-«Память» — сумка после каждой строки маленькими ячейками */
+.r28 .j10-mm { display: flex; flex-direction: column; gap: 3px; padding: 5px 8px; background: #fff; border: 1.5px solid #E5E7EB; border-radius: 10px; }
+.r28 .j10-mmr { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.r28 .j10-mmr > b { flex: 0 0 auto; min-width: 14px; text-align: center; font: 700 11px/1 var(--r-mono, ui-monospace, monospace); color: #9CA3AF; }
+.r28 .j10-mmb { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 10px; min-width: 0; }
+.r28 .j10-mmx { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.r28 .j10-mmx > i { font: 700 11px/1 var(--r-mono, ui-monospace, monospace); font-style: normal; color: #0E7490; }
+.r28 .j10-mmc { display: inline-flex; flex-wrap: wrap; gap: 2px; }
+.r28 .j10-mmc em, .r28 .j10-mmv { font: 600 11px/1.2 var(--r-mono, ui-monospace, monospace); font-style: normal; padding: 1px 5px; border-radius: 5px; }
+.r28 .j10-mmc em { background: #E8F7F4; border: 1px solid #A7E3D8; color: #0B6E60; }
+.r28 .j10-mmv { background: #FFF1EC; border: 1px solid #FAC8B8; color: #B93A1A; }
+/* S6: закреплённая строка — зелёная полоска слева, стрелок нет */
+.r28 .j10-order .kz-line.j10-pin, .r28 .j10-order .j10-pin { box-shadow: inset 3px 0 0 #0FA38E; }
+.r28 .j10-order .kz-move.is-hide { visibility: hidden; }
+@media (max-width: 759px) {
+  .r28 .j10-mm { padding: 3px 6px; gap: 2px; }
+  .r28 .j10-mmc em, .r28 .j10-mmv { font-size: 10.5px; padding: 0 4px; }
+}
+/* S3: текст в кавычках перед полем не ломается по словам; поле с хвостом «);» при нехватке места уходит на вторую строку */
+.r28 .j9-s3 .j1-line .j1-str { white-space: nowrap; flex: none; }
+.r28 .j1-sheet .j9-s3 .kz-code > .kz-line:has(.j10-gw) { flex-wrap: wrap; row-gap: 3px; }
+.r28 .j10-gw { display: inline-flex; align-items: center; gap: 1px; flex: 1 1 9em; min-width: 0; white-space: nowrap; }
+.r28 .j10-gw .kz-gap { flex: 1 1 auto; min-width: 7em; }
+/* S6: строки с длинным кодом не переносятся — окно строки листается вбок, стрелки остаются на месте */
+.r28 .j1-sheet .j10-order .kz-line-row > .kz-line { flex-wrap: nowrap; white-space: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.r28 .j1-sheet .j10-order .kz-line-row > .kz-line > * { flex: none; }
+/* S6 на телефоне: пять строк — стрелки рядом по горизонтали, строка ниже (в колонке пять строк по 50 px не влезали на 360×640) */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .j10-order .kz-line-row .kz-move { flex-direction: row; gap: 3px; }
+  .r28 .j1-sheet .j10-order .kz-code.j1-order > .kz-line-row { min-height: 34px; }
+  .r28 .j1-sheet .j10-order .kz-move-b { width: 32px; height: 26px; }
+  .r28 .j1-sheet .j10-order .kz-move-b::before { inset: -6px -2px; }
+}
+/* S6 на низком телефоне (ниже 700 px): «Память» прячется — проверяется вывод, он в консоли; иначе кнопка запуска уходит под край */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j1-sheet .kz-scene.j1-pair.j10-order .j2-side .j2-mem, .r28 .j1-sheet .kz-scene.j1-pair.j10-order .j2-mem { display: none; }
+}
+/* Узкий телефон (360 px): ряд знаков в одну строку — знаки сжимаются, «запуск» занимает остаток (S3 — шесть знаков, S7 — восемь; раньше «запуск» выходил за край) */
+@media (max-width: 400px) {
+  .r28 .j1-sheet:has(.j12b-own, .j12b-s3) .keys:has(.key-b.mono) { gap: 4px; flex-wrap: nowrap; }
+  .r28 .j1-sheet:has(.j12b-own, .j12b-s3) .keys:has(.key-b.mono) > .key-b:not(.key-go) { flex: 1 1 0; min-width: 22px; max-width: 32px; width: auto; padding-left: 0; padding-right: 0; }
+  .r28 .j1-sheet:has(.j12b-own, .j12b-s3) .keys:has(.key-b.mono) > .key-go { flex: 0 0 auto; padding: 0 6px; font-size: 13px; line-height: 1.15; max-width: 92px; }
+}
+/* S7 на низком телефоне: консоль выше — ошибка «Uncaught TypeError: inv.Push is not a function» в две строки видна целиком (в 62 px виден был только хвост) */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j1-sheet .kz-scene.j1-pair.j9-fix .j1-concard { height: 88px !important; }
+}
+
+/* ── Урок 19: цикл for ── */
+.j11-pt { border-radius: 5px; padding: 0 2px; transition: background .25s, box-shadow .25s; }
+.j11-pt.is-on { background: rgba(250, 79, 40, .16); box-shadow: 0 0 0 2px rgba(250, 79, 40, .5); }
+.j11-cw { position: relative; }
+.j11-lap { position: absolute; top: 5px; right: 10px; z-index: 2; padding: 0 8px; border-radius: 999px; background: #FFF1EC; color: #FA4F28; font: 600 11px/18px Inter, system-ui, sans-serif; vertical-align: middle; }
+.j11-tbl { margin-top: 8px; }
+.j11-tbl .j6-tbl-h, .j11-tbl .j6-tbl-r { display: grid; grid-template-columns: 44px 70px 1fr; gap: 8px; align-items: center; }
+.j11-tbl .j6-tbl-r b { font-family: var(--r-mono, monospace); }
+.j11-tbl .is-t { color: #0FA38E; } .j11-tbl .is-f { color: #DC2626; }
+.j11 .is-stop > em, .j11 .is-more > em { display: none; }
+.j11 .is-stop, .j11 .is-more { color: #6B7280; font-style: italic; }
+.j11-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.j11-opt { font-family: var(--r-mono, monospace); }
+/* S8: поля в строке не переносятся ни на каком размере (подсказка «boshlanish» не ломается на две строки при клавиатуре) */
+.r28 .j12b-own .kz-gap textarea, .r28 .j12b-own .kz-gap input { white-space: pre; overflow: hidden; }
+.r28 .j12b-own .kz-line .kz-gap.j1-wide { min-width: 6.25em; }
+/* Показ с тремя запусками на телефоне: подписи «Ishga tushirish 1/2/3» в одну строку, мельче */
+@media (max-width: 759px) {
+  .r28 .j11 .j5-runs { gap: 4px; flex-wrap: nowrap; justify-content: center; }
+  .r28 .j11 .j5-runs i { white-space: nowrap; font-size: 10.5px; padding: 2px 6px; }
+}
+
+/* ── Урок 20: длинное условие и «номер + вещь» не сжимаются в узкий столбик — поле уходит на свою строку и держится в одну строку ── */
+.r28 .j10-gw { flex: 1 1 auto; max-width: 100%; }
+.r28 .j10-gw .kz-gap { flex: 0 1 auto; min-width: 5em; }
+.r28 .j10-gw .kz-gap textarea,
+.r28 .j10-gw .kz-gap input { white-space: pre; overflow-x: auto; }
+.r28 .j12b-s3 .kz-code > .kz-line:has(.j10-gw) { flex-wrap: wrap; }
+/* S3 на низком телефоне, когда подсказка в поле длинная («condition») и уходит на свою строку: консоль и ряд знаков ниже на 20 px — ряд знаков не заходит под нижнюю полосу */
+@media (max-width: 400px) and (max-height: 700px) {
+  .r28 .j1-sheet .kz-scene.j1-pair.j12b-s3 .j1-concard { height: 48px !important; }
+  .r28 .j1-sheet:has(.j12b-s3) .keys { margin-top: -3px; }
+  .r28 .j1-sheet:has(.j12b-s3) .keys > .key-b { height: 40px; min-height: 40px; }
+}
+
+/* ── Урок 22: варианты-консоли с объектами (H2, S2) — объект не обрезается многоточием, переносится по запятой ── */
+.r28 .j12b-opts .j7-mcl { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; font-size: 12.5px; }
+/* Низкий телефон (до 700 px): «Память» с массивом объектов плотнее — ячейки-строки ниже, подписи мельче (S3, S7, S8: ряд знаков не заходит под нижнюю полосу) */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j12b .je-arr.is-objs { gap: 2px; }
+  .r28 .j12b .je-cell.je-ocell { padding-top: 0; padding-bottom: 0; }
+  .r28 .j12b .je-ocell .je-kv b, .r28 .j12b .je-ocell > b { font-size: 12px; }
+  .r28 .j12b .je-ocell .je-kv i { font-size: 10.5px; }
+  .r28 .j12b .je-arr.is-objs .je-len { margin-top: 0; line-height: 1.1; }
+}
+/* S3 на низком телефоне: цель плотнее, подпись типа под «Памятью» спрятана, консоль на 4 px ниже — ряд знаков над нижней полосой */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j12b-s3 .j5-rule { padding-top: 4px; padding-bottom: 4px; font-size: 12.5px; line-height: 1.3; }
+  .r28 .j12b-s3 .j1-dots { margin-bottom: -4px; }
+  .r28 .j12b-s3 .j2-box.je-big .j3-type, .r28 .j12b-s3 .j2-box.je-big > em { display: none; }
+  .r28 .j1-sheet .kz-scene.j1-pair.j12b-s3 { gap: 6px; }
+  .r28 .j1-sheet .kz-scene.j1-pair.j12b-s3 > .kz-col { gap: 6px; }
+  .r28 .j12b-s3 .j2-box.je-big { padding-bottom: 4px; min-height: 0; }
+  .r28 .j12b-s3 .j2-mem { padding-top: 4px; padding-bottom: 4px; }
+  .r28 .j1-sheet:has(.j12b-s3) .kz-sheet-body { gap: 5px; }
+  .r28 .j12b-s3 .j2-side { gap: 4px; }
+  .r28 .j1-sheet:has(.j12b-s3) .keys > .key-b { height: 36px; min-height: 36px; }
+  .r28 .j1-sheet .kz-scene.j1-pair.j12b-s3 .j1-concard { height: 44px !important; }
+}
+/* S8 на низком телефоне: карточки, цель и чек-лист плотнее — ряд знаков с «запуском» над нижней полосой (было на 5–30 px ниже) */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j1-sheet:has(.j12b-own) .kz-sheet-body { gap: 5px; }
+  .r28 .j1-sheet .kz-scene.j12b-own > .kz-col { gap: 5px; }
+  .r28 .j12b-own .j7-ev { min-height: 28px; padding-top: 2px; padding-bottom: 2px; }
+  .r28 .j12b-own .j5-rule { padding-top: 3px; padding-bottom: 3px; font-size: 12.5px; line-height: 1.3; }
+  .r28 .j12b-own .j6b-check { gap: 0; padding: 3px 8px; }
+  .r28 .j12b-own .j6b-ci { font-size: 11px; line-height: 1.25; }
+  .r28 .j1-sheet:has(.j12b-own) .keys > .key-b { height: 36px; min-height: 36px; }
+}
+/* E2 на низком телефоне: плашки в четыре строки (ru) — консоль ниже, текст плашек мельче; «Следующий урок» над нижней полосой */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j7-end.j12b-end .j1-concard { height: 72px !important; }
+  .r28 .j7-end.j12b-end .kz-role { font-size: 12.5px; line-height: 1.22; }
+}
+/* H2 на низком телефоне после ответа: «Hisob» спрятан (итог виден в консоли), ответ — в одну строку; консоль не уходит под нижнюю полосу */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j12b-h2.j9m .j4-calc { display: none; }
+  .r28 .j12b-h2 .j12b-opts.is-answered .j7-mcl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}

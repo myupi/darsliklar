@@ -1,0 +1,27 @@
+/* Слой DOM, часть 2 (dom2.part.jsx, Урок 24): номера на рамках (je-ix), яркая (is-hot) и бледная (is-dim) рамка, отметки S2 (is-extra, is-miss), список в «Памяти» (je-lbox, je-lcell, je-len). После dom.css. */
+.r28 .je-page2 .je-el.is-found { background-color: rgba(111, 168, 220, .5); }
+.r28 .je-page2 .je-el.is-found.is-hot { background-color: rgba(111, 168, 220, .82); outline: 3px solid #1D4ED8; box-shadow: 0 0 0 4px rgba(59, 130, 246, .28); }
+.r28 .je-page2 .je-el.is-found.is-dim { background-color: rgba(111, 168, 220, .22); outline-color: rgba(59, 130, 246, .45); }
+.r28 .je-tag.is-dim { opacity: .55; }
+.r28 .je-ix { position: absolute; left: -7px; top: -9px; z-index: 3; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #1D4ED8; color: #fff; font: 800 10.5px/16px var(--r-mono); font-style: normal; text-align: center; box-shadow: 0 0 0 2px #fff; pointer-events: none; animation: kzPop .3s ease-out both; }
+.r28 .je-el.is-dim > .je-ix { background: #93C5FD; }
+.r28 .je-page2 { padding-top: 13px; padding-left: 14px; }
+.r28 .je-page2 .je-el.is-miss { outline: 3px dashed #3B82F6; outline-offset: 3px; }
+.r28 .je-page2 .je-el.is-extra { outline: 3px solid #F59E0B; background-color: rgba(253, 230, 138, .45); }
+.r28 .j2-box.je-lbox { --t: #2563EB; border-color: #93C5FD; }
+.r28 .j2-box.je-lbox .j2-box-n { background: #2563EB; color: #fff; }
+.r28 .j2-box.je-lbox .j3-type { color: #2563EB; }
+.r28 .je-larr { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px; }
+.r28 .je-lcell { display: inline-flex; flex-direction: column; align-items: center; }
+.r28 .je-lcell .je-cv { padding: 2px 6px; border: 1.5px solid #93C5FD; border-radius: 6px; background: #EFF6FF; color: #1E3A8A; font: 700 11.5px/1.3 var(--r-mono); white-space: nowrap; }
+.r28 .je-lcell > i { font: 700 10px/1.2 var(--r-mono); font-style: normal; color: #2563EB; }
+.r28 .je-lcell.is-rd .je-cv { border-color: #1D4ED8; background: #BFDBFE; box-shadow: 0 0 0 2px rgba(59, 130, 246, .35); }
+.r28 .je-lcell.is-ghost .je-cv { border-style: dashed; border-color: #CBD5E1; background: #F8FAFC; color: #94A3B8; }
+.r28 .je-larr.is-none { min-height: 0; }
+.r28 .je-larr .je-len { align-self: center; margin-left: 2px; font: 700 11px/1.3 var(--r-mono); font-style: normal; color: #475569; white-space: nowrap; }
+.r28 .je-larr .je-len.is-rd { color: #1D4ED8; background: #DBEAFE; border-radius: 4px; padding: 0 4px; }
+@media (max-width: 759px) {
+  .r28 .je-ix { left: -6px; top: -8px; min-width: 14px; height: 14px; font-size: 9.5px; line-height: 14px; }
+  .r28 .je-page2 { padding-top: 9px; padding-left: 11px; }
+  .r28 .je-lcell .je-cv { font-size: 10.5px; padding: 1px 4px; }
+}

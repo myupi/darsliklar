@@ -1,0 +1,129 @@
+/* Урок 26 «Меняем классы и вид»: файлы index.html и style.css, мини-картинки вариантов, цель «Kerak». После ../js14/j14.css. */
+.r28 .je4-frame.j14b-mpf { pointer-events: none; }
+.r28 .j7-opt .je4-frame, .r28 .j14b-goal .je4-frame { pointer-events: none; }
+/* Файлы: на ноутбуке и планшете — оба (index.html сверху, style.css под ним), на телефоне — вкладками */
+.r28 .j14b-files { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.r28 .j14b-ftabs { flex: none; }
+.r28 .j14b-ftabs { display: none; }
+.r28 .j14b-files .kz-code { min-width: 0; }
+/* вкладки: в заданиях (is-tabbed) — везде, остальное — на телефоне и планшете стоя */
+.r28 .j14b-files.is-tabbed { gap: 0; }
+.r28 .j14b-files.is-tabbed .j14b-ftabs { display: flex; gap: 2px; height: 24px; padding: 0 2px; }
+.r28 .j14b-files.is-tabbed .j14b-ftabs button { flex: none; min-height: 0; height: 100%; padding: 0 10px; border: 0; border-radius: 7px 7px 0 0; background: #E5E7EB; font: 600 11.5px/1 var(--r-mono); color: #4B5563; cursor: pointer; }
+.r28 .j14b-files.is-tabbed .j14b-ftabs button.is-on { background: #1E1E1E; color: #F3F4F6; }
+.r28 .j14b-files.is-tabbed.is-html .j14b-fc, .r28 .j14b-files.is-tabbed.is-css .j14b-fh { display: none; }
+.r28 .j14b-files.is-tabbed .kz-code { border-top-left-radius: 0; }
+.r28 .j14b-files.is-tabbed .kz-code::before { display: none; }
+.r28 .j14b-files, .r28 .j14b-files > .kz-code, .r28 .j14b > .kz-col > .kz-code, .r28 .j14b > .kz-col > .j11-cw { flex: none; }
+@media (max-width: 759px), (max-width: 1100px) and (orientation: portrait) {
+  .r28 .j14b-files { gap: 0; }
+  .r28 .j14b-ftabs { display: flex; gap: 2px; height: 24px; padding: 0 2px; }
+  .r28 .j14b-ftabs button { flex: none; min-height: 0; height: 100%; padding: 0 10px; border: 0; border-radius: 7px 7px 0 0; background: #E5E7EB; font: 600 11.5px/1 var(--r-mono); color: #4B5563; cursor: pointer; }
+  .r28 .j14b-ftabs button.is-on { background: #1E1E1E; color: #F3F4F6; }
+  .r28 .j14b-files.is-html .j14b-fc, .r28 .j14b-files.is-css .j14b-fh { display: none; }
+  .r28 .j14b-files .kz-code { border-top-left-radius: 0; }
+  .r28 .j14b-files .kz-code::before { display: none; }
+}
+/* «Память» нужна в показах и в итоге; в своём задании её место — файлам */
+.r28 .j14b-s7 .j14b-side > .je-dmem { display: none; }
+.r28 .j14b-s7 .j14b-goal .je4-frame { display: none; }
+@media (max-width: 1100px) and (orientation: portrait) {
+  .r28 .j14b:not(.j14b-show):not(.j14b-end) .j14b-side > .je-dmem { display: none; }
+}
+/* Варианты-картинки */
+.r28 .j14b-opts { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+.r28 .j14b-opts.j14b-opts4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.r28 .j14b-opts .j7-opt { display: flex; align-items: stretch; justify-content: center; min-width: 0; padding: 5px !important; }
+.r28 .j14b-mp { display: flex; flex-direction: column; gap: 3px; width: 100%; min-width: 0; }
+.r28 .j14b-mp .je4-frame { border: 1.5px solid #E5E7EB; border-radius: 7px; background: #fff; }
+.r28 .j14b-mp-el { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: left; font: 500 10.5px/1.3 Menlo, Consolas, ui-monospace, monospace; color: #1F1F1F; }
+.r28 .j14b-mp-el .j1-tn { color: #881280; }
+.r28 .j14b-mp-el .j1-an { color: #994500; }
+.r28 .j14b-mp-el .j1-av { color: #1A1AA6; }
+.r28 .j14b-mp.is-err { justify-content: center; min-height: 48px; padding: 4px 7px; border: 1.5px solid #FCA5A5; border-radius: 7px; background: #FEF2F2; }
+.r28 .j14b-mp-con { display: flex; align-items: center; gap: 5px; font: 600 11.5px/1.3 Menlo, Consolas, ui-monospace, monospace; color: #C5221F; text-align: left; }
+.r28 .j14b-mp-con i { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 14px; height: 14px; border-radius: 50%; background: #C5221F; color: #fff; font: 700 10px/1 var(--r-font); font-style: normal; }
+.r28 .j7-opt.is-ok .j14b-mp .je4-frame { border-color: #34A853; }
+.r28 .j7-opt.is-bad .j14b-mp .je4-frame, .r28 .j7-opt.is-bad .j14b-mp.is-err { border-color: #F59E0B; }
+/* Цель «Kerak»: слово и пунктирная мини-картинка нужного вида */
+.r28 .j14b-goal { display: flex; align-items: center; gap: 8px; }
+.r28 .j14b-goal > span { flex: 1 1 auto; min-width: 0; }
+.r28 .j14b-goal .je4-frame { flex: 1 1 auto; min-width: 0; max-width: 260px; border: 1.5px dashed #FA4F28; border-radius: 7px; }
+@media (max-width: 759px) {
+  .r28 .j14b-opts { gap: 4px !important; }
+  .r28 .j14b-opts .j7-opt { padding: 3px !important; }
+  .r28 .j14b-mp-el { font-size: 9.5px; }
+  .r28 .j14b-mp-con { font-size: 10px; }
+  .r28 .j14b-goal { gap: 6px; padding-top: 3px; padding-bottom: 3px; }
+}
+/* Телефон: сначала задание и файлы, страница — после ответа / запуска */
+@media (max-width: 759px) {
+  .r28 .j14b-files .kz-code { font-size: 11.5px; line-height: 1.35; }
+  .r28 .j14b .kz-code.j1-js { font-size: 12px; line-height: 1.35; }
+  .r28 .j1-sheet .kz-scene.j14b, .r28 .j1-sheet .kz-scene.j14b > .kz-col, .r28 .j14b-side { gap: 5px; }
+  .r28 .j14b-h2.is-on .j14b-opts, .r28 .j14b-s2.is-ans .j14b-opts { display: none !important; }
+  .r28 .j14b-goal .je4-frame { display: none; }
+  .r28 .j14b .j14b-side > .je-dmem { display: none !important; }
+  .r28 .j14b-end .j14b-side .je4-dt { display: none; }
+  .r28 .j14b-side .kz-br.je-br .je4-dt .je-con, .r28 .j14b-side .je4-els { height: 54px; }
+}
+@media (max-width: 759px) and (max-height: 760px) {
+  .r28 .j14b-s7 .j14b-goal { display: none; }
+}
+@media (max-width: 759px) {
+  .r28 .j14b-end .j1-endroles { gap: 3px; }
+  .r28 .j14b-end .j1-endroles .kz-role { font-size: 10.5px; line-height: 1.2; padding: 3px 6px; gap: 5px; overflow-wrap: anywhere; }
+  .r28 .j14b-end .j1-endroles .kz-role > i:first-child { width: 8px; height: 8px; flex: none; }
+  .r28 .j1-sheet .j14b-end .kz-next { font-size: 11.5px; line-height: 1.2; padding-top: 3px; padding-bottom: 3px; }
+  .r28 .j1-sheet .kz-scene.j14b-end, .r28 .j14b-end .j1-endpair { gap: 5px; }
+  .r28 .j14b-end .kz-code.j1-js { font-size: 11px; }
+}
+@media (max-height: 760px) {
+  .r28 .j14b-s7 .j14b-goal { display: none; }
+}
+/* Итог на ноутбуке: слева код, роли и следующий урок; справа страница */
+@media (min-width: 760px) and (orientation: landscape) {
+  .r28 .j1-sheet .kz-scene.j14b-end { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 16px; row-gap: 10px; align-items: start; }
+  .r28 .j14b-end .j1-endpair { display: contents; }
+  .r28 .j14b-end .j4-endcode { grid-column: 1; grid-row: 1; }
+  .r28 .j14b-end .j14b-side { grid-column: 2; grid-row: 1 / span 3; }
+  .r28 .j14b-end .j1-endroles { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: 6px; }
+  .r28 .j14b-end .kz-next { grid-column: 1; grid-row: 3; align-self: start; justify-self: start; }
+}
+/* Телефон и планшет стоя: в угадайке и своём задании страница появляется после ответа / запуска */
+@media (max-width: 759px), (max-width: 1100px) and (orientation: portrait) {
+  .r28 .j1-sheet .kz-scene.j1-pair.j14b-h2.is-norun > .kz-col:last-child, .r28 .j1-sheet .kz-scene.j1-pair.j14b-s2.is-norun > .kz-col:last-child, .r28 .j1-sheet .kz-scene.j1-pair.j14b-s7.is-norun > .kz-col:last-child { display: none !important; }
+}
+@media (min-width: 760px) and (max-height: 800px) {
+  .r28 .j14b-s7 .kz-code { font-size: 13px; line-height: 1.38; }
+  .r28 .j14b-s7 .j6b-check { font-size: 12px; }
+  .r28 .j1-sheet .kz-scene.j14b-s7, .r28 .j1-sheet .kz-scene.j14b-s7 > .kz-col { gap: 6px; }
+}
+/* Телефон: в заданиях с полем и в починке — страница без DevTools и без «Hisob» (видно по самой странице и её ярлыку) */
+@media (max-width: 759px) and (max-height: 760px) {
+  .r28 .j14b-s4 .j14b-side .je4-dt, .r28 .j14b-s6 .j14b-side .je4-dt { display: none; }
+  .r28 .j14b-s4 .j9-calc, .r28 .j14b-s6 .j9-calc { display: none; }
+}
+@media (min-width: 760px) and (max-height: 800px) {
+  .r28 .j1-sheet .j13-own.j14b-s7 > .kz-col:first-child { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-content: start; gap: 6px; }
+  .r28 .j1-sheet .j13-own.j14b-s7 > .kz-col:first-child > * { grid-column: 1 / -1; }
+  .r28 .j1-sheet .j13-own.j14b-s7 > .kz-col:first-child > .j7-evs { grid-column: 1; grid-row: 1; flex-direction: column; flex-wrap: nowrap; gap: 4px; }
+  .r28 .j1-sheet .j13-own.j14b-s7 > .kz-col:first-child > .j6b-check { grid-column: 2; grid-row: 1; }
+}
+@media (min-width: 760px) and (max-height: 800px) {
+  .r28 .j1-sheet .j13-own.j14b-s7 .j7-evs .j7-ev { min-height: 34px; padding-top: 4px; padding-bottom: 4px; }
+  .r28 .j1-sheet .j13-own.j14b-s7 .j6b-check, .r28 .j1-sheet .j13-own.j14b-s7 .j6b-check * { font-size: 11.5px; line-height: 1.25; }
+  .r28 .j14b .kz-code .kz-line { line-height: 1.28; }
+}
+/* Открытая клавиатура: задание, код с полем, файлы (листаются) и кнопка запуска */
+.is-kbd .r28 .j14b-s7 .j14b-goal { display: none; }
+.is-kbd .r28 .j14b .j14b-files .kz-code { max-height: 96px; overflow: auto; }
+.is-kbd .r28 .j14b .j14b-files .kz-code .kz-line { line-height: 1.3; }
+/* Телефон, панель ответа открыта: над панелью — код и страница (что произошло), файлы и карточки уходят */
+@media (max-width: 759px) and (max-height: 760px) {
+  .r28 .j14b-s2 .j9-calc, .r28 .j14b-s7 .j9-calc, .r28 .j14b-h2 .j9-calc { display: none; }
+  .r28.has-sheet .j14b-s2 .j14b-files, .r28.has-sheet .j14b-s7 .j14b-files, .r28.has-sheet .j14b-h2 .j14b-files { display: none; }
+  .r28.has-sheet .j1-sheet .j13-own.j14b-s7 > .kz-col:first-child > .j7-evs { display: none; }
+  .r28.has-sheet .j1-sheet .j13-own.j14b-s7 > .kz-col:first-child > .j6b-check { grid-column: 1 / -1; }
+  .r28.has-sheet .j14b-s7 .j14b-side .je4-dt { display: none; }
+}

@@ -1,0 +1,56 @@
+/* Слой DOM, часть 4 (Урок 26): честная страница в iframe, DevTools (Elements | Konsol), style.css с подсветкой правил, строка link. */
+.r28 .je4-frame { display: block; width: 100%; border: 0; background: #fff; }
+.r28 .je4-br .je-pagearea { background: #fff; }
+.r28 .je4-dt { flex: none; display: flex; flex-direction: column; min-height: 0; border-top: 1px solid #D0D0D0; background: #fff; }
+.r28 .je4-tabs { flex: none; display: flex; align-items: stretch; gap: 2px; height: 26px; padding: 0 6px; border-bottom: 1px solid #E0E0E0; background: #F3F3F3; }
+.r28 .je4-tabs button { flex: none; min-height: 0; height: 100%; padding: 0 10px; border: 0; border-radius: 0; background: none; font: 500 12px/1 var(--r-font); color: #5F6368; cursor: pointer; }
+.r28 .je4-tabs button.is-on { color: #1A73E8; font-weight: 600; box-shadow: inset 0 -2px 0 #1A73E8; }
+.r28 .je4-panes { display: flex; min-height: 0; }
+.r28 .je4-pane { flex: 1 1 0; min-width: 0; min-height: 0; }
+.r28 .je4-dt.is-el .je4-pane.is-con, .r28 .je4-dt.is-con .je4-pane.is-el { display: none; }
+.r28 .je4-dt .j1-con-tabs { display: none; }
+.r28 .kz-br.je-br .je4-dt .je-con { height: clamp(84px, 15dvh, 150px); min-height: 0; border-top: 0; }
+.r28 .je4-els { height: clamp(84px, 15dvh, 150px); overflow: auto; padding: 4px 0; font: 400 12px/1.5 Menlo, Consolas, ui-monospace, monospace; color: #1F1F1F; white-space: nowrap; scrollbar-width: thin; }
+.r28 .je4-er { padding: 0 10px 0 calc(10px + var(--d, 0) * 14px); }
+.r28 .je4-er.is-ch { animation: je4Row 1.3s ease-out; }
+.r28 .je4-er.is-hot { background: rgba(111, 168, 220, .2); }
+.r28 .je4-els .j1-tb { color: #A855F7; }
+.r28 .je4-els .j1-tn { color: #881280; }
+.r28 .je4-els .j1-an { color: #994500; }
+.r28 .je4-els .j1-av { color: #1A1AA6; }
+.r28 .je4-els .je-htxt { color: #1F2937; }
+.r28 .je4-els .is-new { border-radius: 3px; background: rgba(250, 204, 21, .5); box-shadow: 0 0 0 1px rgba(234, 179, 8, .6); }
+.r28 .je4-els s.is-old { display: inline-block; max-width: 12em; overflow: hidden; vertical-align: bottom; color: #9CA3AF; animation: je4Old 1.8s ease-out forwards; }
+@keyframes je4Row { 0% { background: rgba(250, 204, 21, .4); } 100% { background: transparent; } }
+@keyframes je4Old { 0%, 60% { opacity: 1; max-width: 12em; } 100% { opacity: 0; max-width: 0; } }
+@media (min-width: 768px) {
+  .r28 .je4-dt .je4-pane { display: block !important; }
+  .r28 .je4-dt .je4-pane.is-el { border-right: 1px solid #E0E0E0; }
+  .r28 .je4-tabs { gap: 0; padding: 0; }
+  .r28 .je4-tabs button { flex: 1 1 0; text-align: left; color: #1A73E8; font-weight: 600; box-shadow: inset 0 -2px 0 #1A73E8; cursor: default; }
+}
+/* style.css: правила по строкам; горит то, что относится к элементу */
+.r28 .kz-code.je4-css::before { content: 'style.css'; }
+.r28 .je4-css .kz-line { white-space: nowrap; }
+.r28 .je4-css .je4-cr { border-radius: 5px; transition: background .3s, box-shadow .3s, opacity .3s; }
+.r28 .je4-css .je4-cr.is-on { box-shadow: inset 0 0 0 1.5px rgba(214, 186, 125, .55); }
+.r28 .je4-css .je4-cr.is-new { background: rgba(250, 204, 21, .22); box-shadow: inset 0 0 0 2px rgba(250, 204, 21, .85); animation: je4New 1.2s ease-out; }
+.r28 .je4-css .je4-cr.is-old { animation: je4Off 1.6s ease-out forwards; }
+.r28 .je4-css .je4-decl.is-x { opacity: .42; text-decoration: line-through; text-decoration-color: rgba(212, 212, 212, .8); }
+.r28 .je4-css.is-scan .je4-cr { animation: je4Scan .5s ease-out both; animation-delay: var(--dl, 0s); }
+@keyframes je4New { 0% { background: rgba(250, 204, 21, .6); } 100% { background: rgba(250, 204, 21, .22); } }
+@keyframes je4Off { 0% { box-shadow: inset 0 0 0 2px rgba(156, 163, 175, .9); background: rgba(156, 163, 175, .18); } 100% { box-shadow: none; background: transparent; opacity: .55; } }
+@keyframes je4Scan { 0% { background: transparent; } 40% { background: rgba(252, 211, 77, .28); } 100% { background: transparent; } }
+/* index.html: строка link в свёрнутом head */
+.r28 .je-html .je4-link.is-on { border-radius: 3px; background: rgba(250, 204, 21, .3); box-shadow: 0 0 0 2px rgba(250, 204, 21, .7); }
+@media (max-width: 759px) {
+  .r28 .kz-br.je-br .je4-dt .je-con, .r28 .je4-els { height: 62px; }
+  .r28 .je4-tabs { height: 20px; }
+  .r28 .je4-tabs button { padding: 0 8px; font-size: 11px; }
+  .r28 .je4-els { font-size: 11px; line-height: 1.4; padding: 2px 0; }
+  .r28 .je4-er { padding-left: calc(8px + var(--d, 0) * 10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r28 .je4-er.is-ch, .r28 .je4-els s.is-old, .r28 .je4-css .je4-cr, .r28 .je4-css.is-scan .je4-cr { animation: none; }
+  .r28 .je4-els s.is-old { display: none; }
+}
