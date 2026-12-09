@@ -1,0 +1,112 @@
+/* ПРАКТИКИ КУРСА JAVASCRIPT (09.12.2026) — поверх облика практик CSS (tools/cssp/cp.css) и консоли урока 1 (tools/js1/j1.css). */
+/* Имя файла над редактором — из data-file (script.js, kodi.js, index.html). */
+.r28 .jp-ed::before { content: attr(data-file); }
+.r28 .jp-ed.cp-sample-code::before { content: 'namuna.js'; }
+.r28 .jp-ed.is-html.cp-sample-code::before { content: 'namuna.html'; }
+
+/* Подсветка JS в редакторе практики — цвета редактора урока (j1-*, j2-*). */
+.r28 .jp-ed .j1-str { color: #CE9178; }
+.r28 .jp-ed .j1-num { color: #B5CEA8; }
+.r28 .jp-ed .j2-kw { color: #569CD6; }
+.r28 .jp-ed .j1-fn { color: #DCDCAA; }
+.r28 .jp-ed .j1-obj { color: #4EC9B0; }
+.r28 .jp-ed .j2-var { color: #9CDCFE; }
+.r28 .jp-ed .j1-punc { color: #D4D4D4; }
+.r28 .jp-ed .j1-cm { color: #6A9955; font-style: italic; }
+.r28 .jp-ed .cp-ln.is-static { opacity: .62; }
+
+/* Результат во вкладке: консоль на всё окно; со страницей — страница сверху, консоль снизу. */
+.r28 .jp-br .cp-brpage { padding: 0 !important; overflow: hidden; display: flex; }
+.r28 .jp-res { flex: 1 1 auto; min-width: 0; min-height: 0; width: 100%; height: 100%; display: flex; flex-direction: column; background: #fff; }
+.r28 .jp-res .jp-con { flex: 1 1 auto; min-height: 0 !important; border-top: 0; }
+.r28 .jp-res.has-page .jp-pagebox { flex: 1 1 52%; min-height: 0; border-bottom: 1px solid #D0D0D0; }
+.r28 .jp-res.has-page .jp-con { flex: 1 1 48%; border-top: 0; }
+.r28 .jp-res .j1-con-row { padding: 3px 9px; }
+.r28 .jp-res .j1-con-bar { display: none; }
+
+/* Окно браузера практики JS ниже, чем у CSS: в консоли строки, а не картина. */
+.r28 .jp-br { aspect-ratio: 16 / 9 !important; }
+.r28 .cp-s1 .jp-br, .r28 .cp-fin .jp-br { aspect-ratio: 16 / 9 !important; }
+
+/* Файлы папки (практика 1). */
+.r28 .jp-files { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 500 13px/1.2 var(--r-font); color: #475569; }
+.r28 .jp-files-l { margin-right: 2px; font-weight: 600; }
+.r28 .jp-file { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px #E2E8F0; font-family: var(--r-mono); font-size: 12.5px; color: #1F2937; }
+.r28 .jp-file i { width: 9px; height: 11px; border-radius: 2px; background: #94A3B8; }
+.r28 .jp-file.is-js i { background: #F7DF1E; }
+.r28 .jp-file.is-css i { background: #7C5CFA; }
+.r28 .jp-file.is-html i { background: #FA4F28; }
+.r28 .jp-file.is-png i { background: #0FA38E; }
+.r28 .jp-file.is-hl { box-shadow: inset 0 0 0 2px #FA4F28; }
+
+/* Кнопка запуска: треугольник перед словом. */
+.r28 .cp-keys .key-go, .r28 .cp-refresh { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Телефон. */
+@media (max-width: 759px) {
+  .r28 .jp-br, .r28 .cp-s1 .jp-br, .r28 .cp-fin .jp-br { aspect-ratio: 16 / 13 !important; }
+  .r28 .jp-res .j1-con-tabs { height: 24px; font-size: 11px; }
+  .r28 .jp-res .j1-con { font-size: 12px; }
+  .r28 .jp-res.has-page .jp-pagebox { flex-basis: 50%; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .jp-br, .r28 .cp-s1 .jp-br, .r28 .cp-fin .jp-br { aspect-ratio: 16 / 11 !important; }
+}
+.is-kbd .r28 .jp-files { display: none; }
+
+/* «Следующий урок» — светлая плашка (как в уроках JS, tools/js1/jfix.css); задания без висячего слова. */
+.r28 .jp-sheet .kz-next { background: #FFF1EC; color: #7C2D12; border: 1px solid #FDBA74; }
+.r28 .jp-sheet .kz-next b { color: #C2410C; }
+.r28 .jp-sheet .kz-next svg { color: #FA4F28; }
+.r28 .jp-sheet .kz-ask, .r28 .jp-sheet .kz-role, .r28 .jp-sheet .kz-next span { text-wrap: balance; }
+/* Консоль на телефоне главнее страницы. */
+@media (max-width: 759px) {
+  .r28 .jp-res.has-page .jp-pagebox { flex: 1 1 42%; }
+  .r28 .jp-res.has-page .jp-con { flex: 1 1 58%; }
+}
+
+/* «Kerak» — что должно выйти в консоли. */
+.r28 .jp-want { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; padding: 7px 10px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #E2E8F0; font: 500 13px/1.25 var(--r-font); color: #475569; }
+.r28 .jp-want-l { font-weight: 600; margin-right: 2px; }
+.r28 .jp-want code { padding: 2px 7px; border-radius: 6px; background: #F1F5F9; color: #1F2937; font: 500 12.5px/1.35 Menlo, Consolas, ui-monospace, monospace; white-space: pre; }
+.r28 .jp-want code.is-ok { background: #DCFCE7; color: #166534; }
+@media (max-width: 759px) { .r28 .jp-want { padding: 5px 8px; font-size: 12px; } }
+.is-kbd .r28 .jp-want { display: none; }
+
+/* «Xotira» под окном. */
+.r28 .jp-mem { margin: 0; }
+@media (max-width: 759px) { .r28 .jp-mem .j2-mem-h { font-size: 11px; } }
+.is-kbd .r28 .jp-mem { display: none; }
+
+/* Телефон (09.12.2026, замер 360×640): «Kerak» — сразу под кнопками, пустая «Xotira» до запуска не занимает места,
+   на низком телефоне окно браузера ниже — иначе «Kerak» и «Xotira» уходили под нижнюю панель. */
+@media (max-width: 759px) {
+  .r28 .cp-side .jp-want { order: -1; }
+  .r28 .jp-mem.is-empty { display: none; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .jp-br:not(:has(iframe)) { aspect-ratio: 16 / 7 !important; }   /* только консоль; страница с консолью (практика 1) — прежняя высота */
+  .r28 .cp-side .jp-br:not(:has(iframe)) .kz-br-tool { display: none; }
+  .r28 .jp-mem { zoom: .8; }
+  .r28 .cp-side:has(.cp-list) .jp-mem { display: none; }   /* своё задание: чек-лист важнее «Xotira» */
+}
+
+/* Замер 09.12.2026: пустая «Xotira» до запуска не занимает места нигде; на планшете стоя «Kerak» — над окном,
+   окно с одной консолью ниже; на низком телефоне окно практики 1 (страница + консоль) — 16:9 без адресной строки,
+   чек-лист своего задания плотнее. */
+.r28 .jp-mem.is-empty { display: none; }
+@media (max-width: 1023px) { .r28 .cp-side .jp-want { order: -1; } }
+@media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
+  .r28 .jp-br:not(:has(iframe)) { aspect-ratio: 16 / 7 !important; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .jp-br:has(iframe) { aspect-ratio: 16 / 9 !important; }
+  .r28 .cp-side .kz-br-tool { display: none; }
+  .r28 .cp-side .cp-list { gap: 4px; padding: 6px; }
+  .r28 .cp-side .cp-li { font-size: 11.5px; padding: 2px 7px 2px 3px; }
+  .r28 .jp-files { gap: 4px; }
+  .r28 .cp-side:has(.cp-list) .jp-br:has(iframe) { aspect-ratio: 16 / 6.5 !important; }   /* своя страница: место чек-листу */
+  .r28 .cp-side .cp-li b { width: 15px; height: 15px; font-size: 9.5px; }
+  .r28 .jp-files-l { display: none; }   /* подпись «Papkadagi fayllar» прячется — иначе файлы в две строки */
+  .r28 .jp-file { padding: 3px 6px; gap: 4px; font-size: 11px; }
+}

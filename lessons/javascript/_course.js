@@ -8,7 +8,8 @@
 // Сквозной номер темы (1–43) считает каталог сам (seq). Прежние уроки 16 «События — действия пользователя» и 17 «Работа
 // с input» сведены в урок 16 «Ввод и выбор» (части: .value и input | change), номера следующих уроков сдвинуты на один.
 // Готовые уроки 1–5 (по 17–18 экранов) разрезаны сборщиком частей: node tools/qism/build.mjs <NN>|all javascript.
-// Практики и тесты — пока не решены, по слову заказчика.
+// Практики — по темам (09.12.2026, план docs/plan-praktik-js.md): каркас tools/jsp, файлы <NN>p<K>-<slug>.jsx,
+// practiceParts в строке урока; готовы темы 1–10 (уроки 1–5). Тесты — пока не решены.
 
 export default {
   title: 'JavaScript',
@@ -16,28 +17,29 @@ export default {
   short: 'JS',
   color: '#E5B800',
   order: 7,
+  practice: true,   // практика к каждой теме (tools/jsp); у готовых — practiceParts
   lessons: [
-    { n: 1, slug: 'chto-takoe-js', title: 'Что такое JavaScript', topics: ['зачем нужен JS', 'подключить JS к сайту', 'console.log()'],
+    { n: 1, slug: 'chto-takoe-js', title: 'Что такое JavaScript', topics: ['зачем нужен JS', 'подключить JS к сайту', 'console.log()'], practiceParts: [{ k: 1, title: 'Оживляем сайт Коди' }, { k: 2, title: 'Что говорит консоль?' }],
       parts: [
         { k: 1, title: 'Что такое JavaScript: подключаем к сайту', topics: ['зачем нужен JS', 'script и src'] },
         { k: 2, title: 'console.log и ошибки в консоли', topics: ['console.log()', 'ошибки консоли', 'порядок строк'] },
       ] },
-    { n: 2, slug: 'peremennye', title: 'Переменные', topics: ['let', 'const', 'хранение данных', 'изменение значений'],
+    { n: 2, slug: 'peremennye', title: 'Переменные', topics: ['let', 'const', 'хранение данных', 'изменение значений'], practiceParts: [{ k: 1, title: 'Счёт Kodi Run' }, { k: 2, title: 'Запертая коробка' }],
       parts: [
         { k: 1, title: 'Переменные: let', topics: ['let', 'хранение данных', 'изменение значений'] },
         { k: 2, title: 'Константы: const', topics: ['const', 'ошибки переменных'] },
       ] },
-    { n: 3, slug: 'tipy-dannyh', title: 'Типы данных', topics: ['string', 'number', 'boolean'],
+    { n: 3, slug: 'tipy-dannyh', title: 'Типы данных', topics: ['string', 'number', 'boolean'], practiceParts: [{ k: 1, title: 'Сохранение игры' }, { k: 2, title: 'Счёт в магазине' }],
       parts: [
         { k: 1, title: 'Типы данных: string, number, boolean', topics: ['string', 'number', 'boolean', 'typeof'] },
         { k: 2, title: 'Плюс складывает или склеивает: "10" + 5', topics: ['сложение чисел', 'склейка текста'] },
       ] },
-    { n: 4, slug: 'operatory', title: 'Операторы', topics: ['+ - * /', '> <', '==='],
+    { n: 4, slug: 'operatory', title: 'Операторы', topics: ['+ - * /', '> <', '==='], practiceParts: [{ k: 1, title: 'Расчёт покупки' }, { k: 2, title: 'Хватит ли монет?' }],
       parts: [
         { k: 1, title: 'Арифметика и порядок действий', topics: ['+ - * /', 'порядок действий', 'скобки'] },
         { k: 2, title: 'Сравнения: >, <, ===', topics: ['> <', '===', '= и ==='] },
       ] },
-    { n: 5, slug: 'usloviya-1', title: 'Условия — 1 часть', topics: ['if', 'else'],
+    { n: 5, slug: 'usloviya-1', title: 'Условия — 1 часть', topics: ['if', 'else'], practiceParts: [{ k: 1, title: 'Таинственные двери' }, { k: 2, title: 'Открыто или закрыто' }],
       parts: [
         { k: 1, title: 'Условие if', topics: ['if', 'блок в фигурных скобках'] },
         { k: 2, title: 'if и else: одна ветка из двух', topics: ['else', 'одна ветка из двух'] },
