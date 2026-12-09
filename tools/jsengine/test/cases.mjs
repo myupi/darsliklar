@@ -194,7 +194,22 @@ export const THEMES = {
     c('setTimeout(() => {\n  console.log(x);\n}, 100);\nsetTimeout(() => console.log("keyin"), 200);'),
     c('settimeout(() => console.log(1), 100);'),
     c('setTimeout(function () {\n  console.log("bir");\n  setTimeout(() => console.log("ikki"), 100);\n}, 100);'),
-    c('let i = setInterval(() => console.log("tik"), 1000);\nsetTimeout(() => clearInterval(i), 3500);')
+    c('let i = setInterval(() => console.log("tik"), 1000);\nsetTimeout(() => clearInterval(i), 3500);'),
+    c('function showPrize() {\n  console.log("50 tanga!");\n}\nconsole.log("Sandiq ochilmoqda...");\nsetTimeout(showPrize, 3000);\nconsole.log("Kuting!");'),
+    c('function showPrize() {\n  console.log("50 tanga!");\n}\nsetTimeout("showPrize", 1000);\nconsole.log("Kuting!");'),
+    c('function showHint() {\n  console.log("h");\n}\nsetTimeout(1500, showHint);\nconsole.log("o");'),
+    c('function showHint() {\n  console.log("h");\n}\nsetTimeout(showHint);\nconsole.log("o");'),
+    c('function showHint() {\n  console.log("h");\n}\nsetTimeout(showHint, 0);\nconsole.log("o");'),
+    c('function later() {\n  console.log("keyin");\n}\nsetTimeout(later, 2 * 1000);\nsetTimeout(later, 1000 + 500);'),
+    c('function hello() {\n  console.log("salom");\n}\nsetTimeout(hello(), 500);\nconsole.log("oxir");'),
+    c('let n = 3;\nfunction tick() {\n  console.log(n);\n  n--;\n}\nsetInterval(tick, 1000);'),
+    c('let n = 3;\nlet id = setInterval(tick, 1000);\nfunction tick() {\n  console.log(n);\n  n--;\n  if (n < 0) {\n    clearInterval(id);\n  }\n}'),
+    c('let n = 3;\nlet id = setInterval(tick, 1000);\nfunction tick() {\n  console.log(n);\n  n--;\n  if (n < 0) {\n    clearInterval(tick);\n  }\n}'),
+    c('let n = 2;\nsetInterval(tick, 1000);\nfunction tick() {\n  console.log(n);\n  n--;\n  if (n < 0) {\n    clearInterval(id);\n  }\n}'),
+    c('let n = 5;\nlet id = setInterval(tick, 500);\nfunction tick() {\n  console.log(n);\n  n++;\n  if (n === 0) {\n    clearInterval(id);\n  }\n}'),
+    c('function tick() {\n  console.log("t");\n}\nsetInterval(tick(), 1000);'),
+    c('let k = 0;\nlet id = setInterval(() => {\n  k++;\n  console.log(k);\n  if (k === 3) clearInterval(id);\n}, 500);'),
+    c('let a = setInterval(() => console.log("a"), 700);\nlet b = setInterval(() => console.log("b"), 1000);\nsetTimeout(() => { clearInterval(a); clearInterval(b); }, 2500);')
   ],
   'цикл for: записи начала, условия и шага (урок 19)': [
     c('for (let i = 5; i != 0; i--) {\n  console.log(i);\n}'),
@@ -302,5 +317,42 @@ export const THEMES = {
     c('let team = [{ name: "Vali", coins: 120 }];\nfunction isRich(p) {\n  return p.coins >= 100;\n}\nlet rich = team.filter(isRich());'),
     c('let team = [{ name: "Vali", coins: 120 }, { name: "Ali", coins: 130 }];\nfunction isRich(p) {\n  return p.coins >= 100;\n}\nlet rich = team.find(isRich);\nconsole.log(rich.length, rich.name);'),
     c('let team = [{ name: "Madina" }, { name: "Vali" }, { name: "Ali" }];\nfunction notVali(p) {\n  return p.name !== "Vali";\n}\nlet rest = team.filter(notVali);\nrest.forEach((p) => {\n  console.log(p.name);\n});\nconsole.log(team.length);')
+  ],
+  'шаблонные строки (урок 38)': [
+    c('let name = "Vali";\nlet coins = 50;\nconsole.log("Salom, ${name}! Sizda ${coins} tanga.");'),
+    c("let name = 'Vali';\nconsole.log('Salom, ${name}!');"),
+    c('let a = "Kodi";\nlet b = "Run";\nconsole.log(`${a}${b}`);\nconsole.log(`${a} ${b}`);'),
+    c('let price = 30;\nconsole.log(`Jami: ${price * 2}`);\nconsole.log(`Jami: ${price + 5}`);'),
+    c('let hero = { name: "Kodi", power: 9 };\nconsole.log(`${hero.name}: ${hero.power} kuch`);\nconsole.log(`${hero}`);'),
+    c('console.log(`${"10" + 5}`);\nconsole.log(`${10 + 5}`);'),
+    c('let name = "Vali";\nconsole.log(`Salom, {name}!`);\nconsole.log(`Salom, $name!`);'),
+    c('let level = 3;\nconsole.log(`Daraja: ${level});'),
+    c('let n = 5;\nconsole.log(`${n}ta`);\nconsole.log(`${n} ta`);'),
+    c('let coins = 50;\nconsole.log(`Tangalar: ${coin}`);'),
+    c('let item = { name: "Qilich", price: 40 };\nlet count = 2;\nconsole.log(`Siz ${count} ta ${item.name} oldingiz: ${item.price * count} tanga`);'),
+    c('let names = ["Madina", "Vali"];\nlet labels = names.map((n) => `Salom, ${n}!`);\nconsole.log(labels);'),
+    c('let a = 2, b = 3;\nconsole.log(`${a} + ${b} = ${a + b}`, `${a > b ? "a" : "b"}`);')
+  ],
+  'случайные числа: кубик и сотня (урок 39)': [
+    { opts: { random: [0, 0.999, 0.5] }, code: c('console.log(Math.floor(Math.random() * 6) + 1, Math.floor(Math.random() * 6) + 1, Math.floor(Math.random() * 6) + 1);') },
+    { opts: { random: [0.3] }, code: c('let roll = Math.floor(Math.random * 6) + 1;\nconsole.log(roll);') },
+    { opts: { random: [0.3] }, code: c('let roll = Math.Floor(Math.random() * 6) + 1;\nconsole.log(roll);') },
+    { opts: { random: [0.3] }, code: c('let roll = math.floor(Math.random() * 6) + 1;\nconsole.log(roll);') },
+    { opts: { random: [0.99, 0.01] }, code: c('console.log(Math.floor(Math.random() * 100) + 1, Math.floor(Math.random() * 100) + 1);') },
+    { opts: { random: [0.99, 0.01, 0.5] }, code: c('console.log(Math.round(Math.random() * 6), Math.round(Math.random() * 6), Math.round(Math.random() * 6));') },
+    { opts: { random: [0.8] }, code: c('console.log(Math.floor(Math.random(6)) + 1);') },
+    { opts: { random: [0.8] }, code: c('console.log(Math.floor(Math.random() * 6));\nconsole.log(Math.ceil(0.2), Math.trunc(5.9));') },
+    { opts: { random: [0.5] }, code: c('let n = Math.floor(Math.random + 6);\nconsole.log(n);') },
+    { opts: { random: [0.9] }, code: c('let x = Math.random() * 1.5;\nconsole.log(Math.floor(x * 10) / 10);') }
+  ],
+  'случайный выбор из массива (урок 40)': [
+    { opts: { random: [0, 0.5, 0.99] }, code: c('let colors = ["tomato", "gold", "teal"];\nconsole.log(colors[Math.floor(Math.random() * colors.length)]);\nconsole.log(colors[Math.floor(Math.random() * colors.length)]);\nconsole.log(colors[Math.floor(Math.random() * colors.length)]);') },
+    { opts: { random: [0.99, 0.5] }, code: c('let colors = ["tomato", "gold", "teal"];\nlet i = Math.floor(Math.random() * colors.length) + 1;\nconsole.log(colors[i]);\nlet j = Math.floor(Math.random() * colors.length) + 1;\nconsole.log(colors[j]);') },
+    { opts: { random: [0.5] }, code: c('let colors = ["tomato", "gold", "teal"];\nlet i = Math.random() * colors.length;\nconsole.log(colors[i]);') },
+    { opts: { random: [0.5] }, code: c('let colors = ["tomato", "gold", "teal"];\nlet i = Math.floor(Math.random() * colors.length());\nconsole.log(colors[i]);') },
+    { opts: { random: [0.5] }, code: c('let colors = ["tomato", "gold", "teal"];\nlet i = Math.ceil(Math.random() * colors.length);\nconsole.log(colors[i]);') },
+    { opts: { random: [0.5] }, code: c('let colors = ["tomato", "gold", "teal"];\nlet i = Math.floor(Math.random() * colors.length) - 1;\nconsole.log(colors[i]);') },
+    { opts: { random: [0.05, 0.5] }, code: c('if (Math.random() < 0.1) {\n  console.log("Oltin");\n} else {\n  console.log("Oddiy");\n}\nif (Math.random() < 0.1) console.log("Oltin"); else console.log("Oddiy");') },
+    { opts: { random: [0.5] }, code: c('let colors = ["tomato", "gold"];\nconsole.log(colors.length);\nconsole.log(colors[Math.floor(Math.random() * 3)]);') }
   ]
 };

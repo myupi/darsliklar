@@ -1,0 +1,167 @@
+// Тексты Урока 38, часть 2: S3–S7 и итог (docs/resheniya-js/urok-38/02 раздел 3; общие ключи Уроков 27, 28, 29, 35, 37 — копиями). Тексты, которых нет в 02 (right, fixNo, msgOk, examples, подписи), добавлены исполнителем.
+tx(C, 'cyrJs', L3("Kodda kirill harflari bor. Kod lotin harflarida yoziladi.", 'В коде русские буквы. Код пишут латиницей.', 'There are Russian letters in the code. Code is written in Latin letters.'));
+tx(C, 'tableC', L3("Boshqa natija chiqdi. Jadvalga qarang.", 'Вышло не то. Посмотри на таблицу.', 'A different result came out. Look at the table.'));
+tx(C, 'hiddenC', L3("Boshqa ma'lumotda tekshirib ko'rdik — noto'g'ri chiqdi. Jadvalga qarang.", 'Мы проверили на других данных — вышло не то. Посмотри на таблицу.', 'We tried other data, and it came out wrong. Look at the table.'));
+tx(C, 'syntaxC', L3("JavaScript kodni tushunmadi. Qavslarni, oddiy va figuralisini, hamda qo'shtirnoqlarni tekshiring: ular juft-juft turadi.", 'JavaScript не понял код. Проверь скобки, круглые и фигурные, и кавычки: они стоят парами.', 'JavaScript couldn’t read the code. Check the brackets, round and curly, and the quotes: they come in pairs.'));
+tx(C, 'byHandC', L3("Ma'lumotlarni almashtirdik — noto'g'ri chiqdi: qiymat qo'lda yozilgan.", 'Мы поменяли данные — вышло не то: значение вписано руками.', 'We changed the data and it came out wrong: a value is typed by hand.'));
+tx(C, 'unclosedC', L3("Teskari qo'shtirnoq yopilmagan — qizil xabar, hech bir qator ishlamadi.", 'Обратная кавычка не закрыта — красное, ни одна строка не сработала.', 'The backtick isn’t closed, so it’s red and no line ran.'));
+tx(C, 'plainQuotesC', L3("Oddiy qo'shtirnoq — qo'yish joylari matn bo'lib chiqdi. Teskari qo'shtirnoq kerak.", 'Обычные кавычки — места вставки вышли текстом. Нужны обратные кавычки.', 'Ordinary quotes, so the slots came out as text. You need backticks.'));
+tx(C, 'noDollarC', L3("Figurali qavs bor, dollar belgisi yo'q — qavslar matn bo'lib chiqdi.", 'Фигурные скобки есть, знака доллара нет — скобки вышли текстом.', 'There are curly braces but no dollar sign, so the braces came out as text.'));
+tx(C, 'dollarNoBraceC', L3("Dollar belgisi bor, figurali qavs yo'q — quti nomi matn bo'lib chiqdi.", 'Знак доллара есть, фигурных скобок нет — имя коробки вышло текстом.', 'There’s a dollar sign but no curly braces, so the box name came out as text.'));
+tx(C, 'wholeObjC', L3("Butun obyekt qo'yildi: «object Object» chiqdi. Kerakli xususiyatni nuqta orqali yozing.", 'Вставлен объект целиком: вышло «object Object». Нужно свойство — через точку.', 'The whole object went in, so “object Object” came out. You need a property, through a dot.'));
+
+// ── S3 · впиши ──
+tx(C, 's3.say', L3("Endi navbat sizda! O'yinchi kartochkasini yozamiz.", 'Теперь ты! Напишем карточку игрока.', 'Your turn! Let’s write the player card.'));
+tx(C, 's3.rounds[0].goal', L3("Kerak: konsolda tangalar soni", 'Нужно: в консоли число монет', 'Goal: the number of coins in the console'));
+tx(C, 's3.rounds[0].ask', L3("Qo'yish joyiga qutini yozing", 'Впиши коробку в место вставки', 'Type the box into the slot'));
+tx(C, 's3.rounds[0].ph', L3('quti', 'коробка', 'box'));
+tx(C, 's3.rounds[0].empty', L3('Qutining nomini yozing.', 'Впиши имя коробки.', 'Type the box name.'));
+tx(C, 's3.rounds[0].msgs.whole38', L3("Dollar belgisi va qavslar allaqachon bor — faqat quti nomi.", 'Доллар и скобки уже есть — только имя коробки.', 'The dollar sign and braces are already there: just the box name.'));
+tx(C, 's3.rounds[0].msgs.quoted38', L3("Qo'shtirnoq ichida — bu matn, quti emas.", 'В кавычках — это текст, а не коробка.', 'In quotes, that’s text, not a box.'));
+tx(C, 's3.rounds[0].msgs.byHand38', L3("Tangalar o'zgardi — noto'g'ri chiqdi: son qo'lda yozilgan.", 'Монеты поменялись — вышло не то: число вписано руками.', 'The coins changed and it came out wrong: the number is typed by hand.'));
+tx(C, 's3.rounds[0].msgs.notDef', L3("Bunday quti yo'q — qizil xabar. Xotiradagi nomga qarang.", 'Такой коробки нет — красное. Посмотри на имя в «Памяти».', 'There’s no such box, so it’s red. Check the name in Memory.'));
+tx(C, 's3.rounds[0].msgs.table', C.tableC);
+tx(C, 's3.rounds[0].hints[0]', L3("Tangalar qaysi qutida?", 'В какой коробке монеты?', 'Which box holds the coins?'));
+tx(C, 's3.rounds[0].hints[1]', L3("Qo'yish joyiga qutining nomi yoziladi — qo'shtirnoqsiz.", 'В место вставки пишут имя коробки — без кавычек.', 'A slot takes the box’s name, without quotes.'));
+tx(C, 's3.rounds[0].example', lit3('console.log(`Yosh: ${age}`);'));
+tx(C, 's3.rounds[0].right', L3("Tangalar o'z o'rniga tushdi!", 'Монеты встали на место!', 'The coins went into place!'));
+tx(C, 's3.rounds[1].goal', L3("Kerak: qahramonning ismi va kuchi", 'Нужно: имя и сила героя', 'Goal: the hero’s name and power'));
+tx(C, 's3.rounds[1].ask', L3("Birinchi qo'yish joyiga nima kerakligini yozing", 'Впиши, что нужно в первое место вставки', 'Type what goes into the first slot'));
+tx(C, 's3.rounds[1].ph', L3('nima', 'что', 'what'));
+tx(C, 's3.rounds[1].empty', L3('Nimani qo\'yishni yozing.', 'Впиши, что вставить.', 'Type what to insert.'));
+tx(C, 's3.rounds[1].msgs.whole38', L3("Dollar belgisi va qavslar allaqachon bor — faqat ularning ichidagisi.", 'Доллар и скобки уже есть — только то, что внутри них.', 'The dollar sign and braces are already there: just what goes inside.'));
+tx(C, 's3.rounds[1].msgs.quoted38', L3("Qo'shtirnoq ichida — bu matn, qiymat emas.", 'В кавычках — это текст, а не значение.', 'In quotes, that’s text, not a value.'));
+tx(C, 's3.rounds[1].msgs.wholeObj38', L3("hero — qahramonning o'zi: «object Object» chiqdi. Uning ismi kerak.", 'hero — герой целиком: вышло «object Object». Нужно его имя.', 'hero is the whole hero, so “object Object” came out. You need its name.'));
+tx(C, 's3.rounds[1].msgs.noObj38', L3("name oldida hero yo'q — ism chiqmadi.", 'Перед name нет hero — имя не вышло.', 'There’s no hero before name, so the name didn’t come out.'));
+tx(C, 's3.rounds[1].msgs.typoKey', L3("undefined chiqdi: obyektda bunday nomli xususiyat yo'q. Nomni harfma-harf tekshiring: kichik lotin harflari bilan.", 'Вышло undefined: у объекта нет свойства с таким именем. Проверь имя буква за буквой: маленькими латинскими.', 'undefined came out: the object has no property with that name. Check it letter by letter: small Latin letters.'));
+tx(C, 's3.rounds[1].msgs.other', C.tableC);
+tx(C, 's3.rounds[1].msgs.notDef', L3("Bunday quti yo'q — qizil xabar. Nomni harfma-harf tekshiring.", 'Такой коробки нет — красное. Проверь имя буква за буквой.', 'There’s no such box, so it’s red. Check the name letter by letter.'));
+tx(C, 's3.rounds[1].hints[0]', L3("Ikkinchi qo'yish joyida nima yozilgan?", 'Что написано во втором месте вставки?', 'What’s written in the second slot?'));
+tx(C, 's3.rounds[1].hints[1]', L3("Obyektdan xususiyatni qanday olamiz?", 'Как взять свойство у объекта?', 'How do you get a property from an object?'));
+tx(C, 's3.rounds[1].example', lit3('`${pet.name} — ${pet.age}`'));
+tx(C, 's3.rounds[1].right', L3("Ism va kuch bir qatorda!", 'Имя и сила в одной строке!', 'Name and power on one line!'));
+tx(C, 's3.rounds[2].goal', L3("Kerak: «Salom, Vali! Sizda 50 tanga.» — qutilardan", 'Нужно: «Привет, Ваня! У тебя 50 монет.» — из коробок', 'Goal: “Hi, Ben! You have 50 coins.” built from the boxes'));
+tx(C, 's3.rounds[2].ask', L3("Butun matnni shablon bilan yozing", 'Напиши весь текст шаблоном', 'Write the whole text as a template'));
+tx(C, 's3.rounds[2].ph', L3('kod', 'код', 'code'));
+tx(C, 's3.rounds[2].empty', L3('Butun matnni yozing.', 'Впиши весь текст.', 'Type the whole text.'));
+tx(C, 's3.rounds[2].msgs.plainQuotes', C.plainQuotesC);
+tx(C, 's3.rounds[2].msgs.noDollar', C.noDollarC);
+tx(C, 's3.rounds[2].msgs.dollarNoBrace', C.dollarNoBraceC);
+tx(C, 's3.rounds[2].msgs.space38', L3("Deyarli! Bo'sh joylarni tekshiring.", 'Почти! Проверь пробелы.', 'Almost! Check the spaces.'));
+tx(C, 's3.rounds[2].msgs.unclosed38', C.unclosedC);
+tx(C, 's3.rounds[2].msgs.textDiff', L3("Matn boshqacha chiqdi. Kerakli matn bilan solishtiring.", 'Текст вышел другой. Сравни с тем, что нужно.', 'The text came out different. Compare it with the goal.'));
+tx(C, 's3.rounds[2].msgs.byHand38', C.byHandC);
+tx(C, 's3.rounds[2].msgs.notDef', L3("Bunday quti yo'q — qizil xabar. Xotiradagi nomlarga qarang.", 'Такой коробки нет — красное. Посмотри на имена в «Памяти».', 'There’s no such box, so it’s red. Check the names in Memory.'));
+tx(C, 's3.rounds[2].msgs.table', C.tableC);
+tx(C, 's3.rounds[2].hints[0]', L3("Qaysi qo'shtirnoq qo'yish joyini ishlatadi?", 'Какие кавычки заставляют работать место вставки?', 'Which quotes make a slot work?'));
+tx(C, 's3.rounds[2].hints[1]', L3("Ism va tangalar qaysi qutilarda? Har biri o'z qo'yish joyida bo'lsin.", 'В каких коробках имя и монеты? Каждой — своё место вставки.', 'Which boxes hold the name and the coins? Give each one its own slot.'));
+tx(C, 's3.rounds[2].example', lit3('`Salom, ${pet}! Sizda ${age} yosh.`'));
+tx(C, 's3.rounds[2].right', L3("Butun matn qutilardan yig'ildi!", 'Весь текст собрался из коробок!', 'The whole text is built from the boxes!'));
+tx(C, 's3.ok', L3("Kartochka pluslarsiz tayyor!", 'Карточка готова — без плюсов!', 'The card is ready, no pluses!'));
+
+// ── S4 · показ ──
+tx(C, 's4.say', L3("Shablon qayerlarda asqotadi? Uchta misol.", 'Где пригодится шаблон? Три примера.', 'Where does a template come in handy? Three examples.'));
+tx(C, 's4.ask', L3("Sahifada va konsolda nima paydo bo'lganiga qarang", 'Смотри, что появилось на странице и в консоли', 'See what appeared on the page and in the console'));
+tx(C, 's4.askDone', L3("Shablon — oddiy string: qayerda kerak bo'lsa, shu yerda", 'Шаблон — обычная строка: пригодится везде, где нужен текст', 'A template is an ordinary string: use it wherever you need text'));
+tx(C, 's4.steps[0]', L3("Shablon sahifaga ham yoziladi: qahramonning ismi va kuchi — bitta qatorda.", 'Шаблон пишется и на страницу: имя и сила героя — одной строкой.', 'A template goes on the page too: the hero’s name and power on one line.'));
+tx(C, 's4.steps[1]', L3("O'tgan darsdagi tablo — endi pluslarsiz. Funksiya shablonni qaytaradi, map yig'adi.", 'Табло из прошлого урока — теперь без плюсов. Функция возвращает шаблон, map собирает.', 'Last lesson’s scoreboard, now without pluses. The function returns a template, and map gathers.'));
+tx(C, 's4.steps[2]', L3("Qo'yish joyi ichida JavaScript o'z qoidasi bilan hisoblaydi: matnga son qo'shilsa — yopishadi, son songa — qo'shiladi.", 'Внутри места вставки JavaScript считает по своим правилам: текст и число — склеиваются, число и число — складываются.', 'Inside a slot, JavaScript calculates by its usual rules: text and a number stick together, two numbers add up.'));
+tx(C, 's4.help[0]', L3("Sahifada, tabloda va konsolda nima chiqdi?", 'Что вышло на странице, на табло и в консоли?', 'What came out on the page, the scoreboard and the console?'));
+tx(C, 's4.help[1]', L3("Shablon — oddiy string: uni qutiga, sahifaga, funksiyaning javobiga qo'ysa bo'ladi.", 'Шаблон — обычная строка: его можно положить в коробку, на страницу, в ответ функции.', 'A template is an ordinary string: you can put it in a box, on the page, or in a function’s answer.'));
+tx(C, 's4.help[2]', L3("Hayotda: tayyor matnli otkritka, faqat ism yoziladigan joyi bo'sh.", 'В жизни: открытка с готовым текстом, пустое только место для имени.', 'In real life: a card with the text already printed, with only the space for a name left blank.'));
+
+// ── S5 · «Чек лавки» ──
+tx(C, 's5.say', L3("Do'kon cheki: nima olindi va qancha turadi.", 'Чек лавки: что купили и сколько стоит.', 'The shop receipt: what was bought and what it costs.'));
+tx(C, 's5.goal', L3("Kerak: sahifada xarid soni, narsa va jami narx", 'Нужно: на странице сколько купили, что и общая цена', 'Goal: how many, what, and the total price on the page'));
+tx(C, 's5.ask', L3("Qo'shtirnoq va ikki qo'yish joyini yig'ing", 'Собери кавычки и два места вставки', 'Build the quotes and two slots'));
+tx(C, 's5.msgs.plainQuotes', C.plainQuotesC);
+tx(C, 's5.msgs.quoted38', L3("Qo'shtirnoq ichida — matn: sahifada so'zning o'zi chiqdi.", 'В кавычках — текст: на странице вышло само слово.', 'In quotes it’s text, so the word itself came out on the page.'));
+tx(C, 's5.msgs.noProp38', L3("Narsada bunday xususiyat yo'q — undefined. Son alohida qutida.", 'У вещи нет такого свойства — undefined. Число в отдельной коробке.', 'The item has no such property, so it’s undefined. The number is in a separate box.'));
+tx(C, 's5.msgs.plus38', L3("Narx va son qo'shildi. Jami narx uchun ko'paytirish kerak.", 'Цена и количество сложились. Для общей цены нужно умножить.', 'The price and the count were added. For the total, you multiply.'));
+tx(C, 's5.msgs.noObj38b', L3("price oldida item yo'q — bunday quti yo'q, qizil xabar.", 'price без item — такой коробки нет — красное.', 'price without item: there’s no such box, so it’s red.'));
+tx(C, 's5.hints[0]', L3("Qaysi qo'shtirnoq, qaysi quti, qanday hisob?", 'Какие кавычки, какая коробка, какой расчёт?', 'Which quotes, which box, which calculation?'));
+tx(C, 's5.hints[1]', L3("Qo'yish joyi qaysi qo'shtirnoqda ishlaydi? Son qaysi qutida? Jami narxni qanday topamiz?", 'В каких кавычках работает место вставки? В какой коробке количество? Как найти общую цену?', 'Which quotes make slots work? Which box holds the count? How do we find the total?'));
+tx(C, 's5.hints[2]', L3("Namunaga qarang va shunga o'xshash yig'ing.", 'Посмотри на образец и собери так же.', 'Look at the example and build it the same way.'));
+tx(C, 's5.example', lit3('`${n} ta ${fruit.name}: ${fruit.price * n}`'));
+tx(C, 's5.hintLit', L3("Yonib turgan bo'lakni joyiga qo'ying.", 'Поставь подсвеченный кусочек на место.', 'Put the highlighted piece in its place.'));
+tx(C, 's5.ok', L3("Chek tayyor!", 'Чек готов!', 'The receipt is ready!'));
+tx(C, 's5.right', L3("Chek yig'ildi!", 'Чек собран!', 'The receipt is built!'));
+
+// ── S6 · найди и почини ──
+tx(C, 's6.say', L3("Uchta shablon buzilgan. Konsolga qarang!", 'Три шаблона сломаны. Смотри в консоль!', 'Three templates are broken. Look at the console!'));
+tx(C, 's6.ask', L3("Ishlamayotgan qatorni toping", 'Найди неверную строку', 'Find the wrong line'));
+tx(C, 's6.askFix', L3("Qatorni tuzating", 'Исправь строку', 'Fix the line'));
+tx(C, 's6.msgOk', L3("Bu qator to'g'ri. Konsolga qarang: qaysi qatorda muammo?", 'Эта строка верна. Посмотри в консоль: где проблема?', 'This line is fine. Look at the console: where’s the problem?'));
+tx(C, 's6.rounds[0].goal', L3("Kerak: konsolda «Daraja: 3»", 'Нужно: в консоли «Уровень: 3»', 'Goal: “Level: 3” in the console'));
+tx(C, 's6.rounds[0].why', L3("Qo'yish joyi faqat teskari qo'shtirnoqda ishlaydi.", 'Место вставки работает только в обратных кавычках.', 'A slot only works inside backticks.'));
+tx(C, 's6.rounds[0].hint1', L3("Konsolda dollar belgisi nega ko'rinyapti?", 'Почему в консоли виден знак доллара?', 'Why is the dollar sign showing in the console?'));
+tx(C, 's6.rounds[0].hint2', L3("Qaysi qo'shtirnoq qo'yish joyini ishlatadi?", 'Какие кавычки заставляют работать место вставки?', 'Which quotes make a slot work?'));
+tx(C, 's6.rounds[0].right', L3("Daraja chiqdi!", 'Уровень вышел!', 'The level is out!'));
+tx(C, 's6.rounds[0].fixNo.single', L3("Bittalik qo'shtirnoq ham oddiy qo'shtirnoq: qo'yish joyi ishlamaydi.", 'Одинарные кавычки — тоже обычные: место вставки не работает.', 'Single quotes are ordinary quotes too, so the slot doesn’t work.'));
+tx(C, 's6.rounds[0].fixNo.brace', L3("Dollar belgisi o'chib ketdi — endi bu shunchaki matn.", 'Знак доллара пропал — теперь это просто текст.', 'The dollar sign is gone, so this is just text now.'));
+tx(C, 's6.rounds[1].goal', L3("Kerak: konsolda «Daraja: 3»", 'Нужно: в консоли «Уровень: 3»', 'Goal: “Level: 3” in the console'));
+tx(C, 's6.rounds[1].why', L3("Teskari qo'shtirnoq ochilsa, yopilishi ham kerak — aks holda JavaScript butun kodni o'qiy olmaydi.", 'Открытую обратную кавычку нужно закрыть — иначе JavaScript не может прочитать весь код.', 'An opened backtick must be closed, or JavaScript can’t read the code at all.'));
+tx(C, 's6.rounds[1].hint1', L3("Qizil xabar nima deyapti?", 'Что говорит красное сообщение?', 'What does the red message say?'));
+tx(C, 's6.rounds[1].hint2', L3("Teskari qo'shtirnoq qayerda yopiladi?", 'Где закрывается обратная кавычка?', 'Where does the backtick close?'));
+tx(C, 's6.rounds[1].right', L3("Kod o'qildi!", 'Код прочитался!', 'The code was read!'));
+tx(C, 's6.rounds[1].fixNo.paren', L3("Qavs yetishmayapti — JavaScript hamon kodni o'qiy olmaydi.", 'Не хватает скобки — JavaScript по-прежнему не может прочитать код.', 'A bracket is missing, so JavaScript still can’t read the code.'));
+tx(C, 's6.rounds[1].fixNo.double', L3("Oddiy qo'shtirnoq qizil xabarni yo'qotdi, lekin qo'yish joyi ishlamaydi.", 'Обычные кавычки убрали красное, но место вставки не работает.', 'Ordinary quotes got rid of the red, but the slot doesn’t work.'));
+tx(C, 's6.rounds[2].goal', L3("Kerak: konsolda «Daraja: 3»", 'Нужно: в консоли «Уровень: 3»', 'Goal: “Level: 3” in the console'));
+tx(C, 's6.rounds[2].why', L3("Dollar belgisisiz figurali qavslar — oddiy matn.", 'Без знака доллара фигурные скобки — обычный текст.', 'Without a dollar sign, curly braces are just text.'));
+tx(C, 's6.rounds[2].hint1', L3("Konsolda qavslar nega ko'rinyapti?", 'Почему в консоли видны скобки?', 'Why are the braces showing in the console?'));
+tx(C, 's6.rounds[2].hint2', L3("Qo'yish joyi qaysi belgidan boshlanadi?", 'С какого знака начинается место вставки?', 'Which sign starts a slot?'));
+tx(C, 's6.rounds[2].right', L3("Qavslar yo'qoldi!", 'Скобки исчезли!', 'The braces are gone!'));
+tx(C, 's6.rounds[2].fixNo.dollar', L3("Dollar belgisi bor, figurali qavs yo'q — quti nomi matn bo'lib qoldi.", 'Знак доллара есть, фигурных скобок нет — имя коробки осталось текстом.', 'There’s a dollar sign but no curly braces, so the box name stayed as text.'));
+tx(C, 's6.rounds[2].fixNo.round', L3("Qo'yish joyiga figurali qavs kerak, doira qavs emas.", 'Для места вставки нужны фигурные скобки, а не круглые.', 'A slot needs curly braces, not round ones.'));
+tx(C, 's6.hint3Line', L3("Yonib turgan qatorni bosing.", 'Нажми подсвеченную строку.', 'Tap the highlighted line.'));
+tx(C, 's6.hint3', L3("Yonib turgan tuzatishni tanlang.", 'Выбери подсвеченное исправление.', 'Pick the highlighted fix.'));
+tx(C, 's6.ok', L3("Uchala shablon ishlayapti!", 'Все три шаблона работают!', 'All three templates work!'));
+
+// ── S7 · своя карточка ──
+tx(C, 's7.say', L3("Endi o'z kartochkangiz — namunasiz! Birini tanlang.", 'Теперь своя карточка — без образца! Выбери одну.', 'Now your own card, no example! Pick one.'));
+tx(C, 's7.ask', L3("Kartochkani tanlang va shablonni yozing", 'Выбери карточку и напиши шаблон', 'Pick a card and write the template'));
+tx(C, 's7.cards[0]', L3('Profil', 'Профиль', 'Profile'));
+tx(C, 's7.cards[1]', L3('Chek', 'Чек', 'Receipt'));
+tx(C, 's7.cards[2]', L3('Tabrik', 'Поздравление', 'Greeting'));
+tx(C, 's7.ph', L3('shablon', 'шаблон', 'template'));
+tx(C, 's7.cardGoal[0]', L3("Kerak: profil kartochkasi — ism, daraja va tangalar", 'Нужно: карточка профиля — имя, уровень и монеты', 'Goal: a profile card with name, level and coins'));
+tx(C, 's7.cardGoal[1]', L3("Kerak: chek — soni, nomi va jami narx", 'Нужно: чек — количество, название и общая цена', 'Goal: a receipt with the count, the name and the total'));
+tx(C, 's7.cardGoal[2]', L3("Kerak: tabrik — do'stning ismi va yoshi", 'Нужно: поздравление — имя и возраст друга', 'Goal: a greeting with the friend’s name and age'));
+tx(C, 's7.checklist', [L3("teskari qo'shtirnoq", 'обратные кавычки', 'backticks'), L3("har bir quti — o'z qo'yish joyida", 'каждая коробка — в своём месте вставки', 'each box in its own slot'), L3("matn kartochkadagidek", 'текст как на карточке', 'the text matches the card'), L3("ikkinchi tekshiruvda ham", 'и при второй проверке тоже', 'on the second check too')]);
+tx(C, 's7.msgs.empty', L3("Shablon uchun joy bo'sh.", 'Место для шаблона пустое.', 'The spot for the template is empty.'));
+tx(C, 's7.msgs.cyrJs', C.cyrJs);
+tx(C, 's7.msgs.plainQuotes7', L3("Oddiy qo'shtirnoq — qo'yish joylari ishlamaydi.", 'Обычные кавычки — места вставки не сработают.', 'Ordinary quotes, so the slots won’t work.'));
+tx(C, 's7.msgs.noInsert', L3("Hammasi qo'lda yozilgan. Qiymatlarni qutilardan oling — qo'yish joyi bilan.", 'Всё вписано руками. Бери значения из коробок — местами вставки.', 'Everything is typed by hand. Take the values from the boxes, using slots.'));
+tx(C, 's7.msgs.unclosed38', C.unclosedC);
+tx(C, 's7.msgs.notDef7', L3("Bunday quti yo'q — qizil xabar. Koddagi nomlarga qarang.", 'Такой коробки нет — красное. Посмотри на имена в коде.', 'There’s no such box, so it’s red. Check the names in the code.'));
+tx(C, 's7.msgs.syntax8', C.syntaxC);
+tx(C, 's7.msgs.noDollar', C.noDollarC);
+tx(C, 's7.msgs.dollarNoBrace', C.dollarNoBraceC);
+tx(C, 's7.msgs.wholeObj38', C.wholeObjC);
+tx(C, 's7.msgs.space38', L3("Deyarli! Bo'sh joylarni tekshiring.", 'Почти! Проверь пробелы.', 'Almost! Check the spaces.'));
+tx(C, 's7.msgs.textDiff7', L3("Matn kartochkadagidan boshqacha. Har bir so'z va belgini solishtiring.", 'Текст отличается от карточки. Сравни каждое слово и знак.', 'The text differs from the card. Compare every word and sign.'));
+tx(C, 's7.msgs.byHand38', C.byHandC);
+tx(C, 's7.msgs.hidden38', L3("Boshqa ma'lumotda tekshirib ko'rdik — noto'g'ri chiqdi.", 'Мы проверили на других данных — вышло не то.', 'We tried other data, and it came out wrong.'));
+tx(C, 's7.msgs.other8', L3("Natija kartochkadagidek emas. To'rtta «tayyor» shartini birma-bir tekshiring.", 'Получилось не как на карточке. Проверь четыре условия «готово» по одному.', 'The result doesn’t match the card. Check the four “done” conditions one by one.'));
+tx(C, 's7.hints[0]', L3("Kartochkadagi matnning qaysi qismi qutilardan keladi?", 'Какие части текста на карточке берутся из коробок?', 'Which parts of the card’s text come from boxes?'));
+tx(C, 's7.hints[1]', L3("Qaysi qo'shtirnoq kerak? Har bir qiymat qaysi xususiyatda?", 'Какие нужны кавычки? В каком свойстве каждое значение?', 'Which quotes do you need? Which property holds each value?'));
+tx(C, 's7.hints[2]', L3("Namuna boshqa kartochka uchun yozilgan. Undan o'z kartochkangizga kerakli qismini oling.", 'Образец — для другой карточки. Возьми из него то, что нужно твоей.', 'The example is for a different card. Take from it what yours needs.'));
+tx(C, 's7.example[0]', lit3('`${pet.name} · ${pet.age} yosh`'));
+tx(C, 's7.example[1]', lit3('`${box.count} ta ${box.name}`'));
+tx(C, 's7.example[2]', lit3('`Salom, ${user.name}! Siz ${user.age} yoshdasiz`'));
+tx(C, 's7.ok', L3("Kartochka o'z-o'zidan to'ldi!", 'Карточка заполнилась сама!', 'The card filled itself in!'));
+
+// ── E2 · итог ──
+tx(C, 'e2.ask', L3("Hammasini birga ko'ring", 'Посмотри на всё вместе', 'See it all together'));
+tx(C, 'e2.roles.tick', L3("teskari qo'shtirnoq — shablon string", 'обратные кавычки — шаблонная строка', 'backticks: a template string'));
+tx(C, 'e2.roles.slot', L3("${quti} — qiymat qo'yiladi", '${коробка} — вставляется значение', '${box}: the value goes in'));
+tx(C, 'e2.roles.expr', L3("ichida — har qanday hisob va xususiyat", 'внутри — любой расчёт и свойство', 'inside: any calculation or property'));
+tx(C, 'e2.roles.plain', L3("oddiy qo'shtirnoqda — oddiy matn", 'в обычных кавычках — просто текст', 'in ordinary quotes: just text'));
+tx(C, 'e2.say.riddle', L3("Qo'yish joyi istalgan qo'shtirnoqda ishlaydi, deb o'ylagandim. Faqat teskari qo'shtirnoqda ishlar ekan.", 'Я думал, место вставки работает в любых кавычках. А оно работает только в обратных.', 'I thought a slot works in any quotes. It only works in backticks.'));
+tx(C, 'e2.say.slot', L3("Teskari qo'shtirnoq ichida dollar belgisi va figurali qavs — qo'yish joyi: unga quti, hisob yoki xususiyat yoziladi.", 'В обратных кавычках знак доллара и фигурные скобки — место вставки: туда пишут коробку, расчёт или свойство.', 'Inside backticks, a dollar sign and curly braces make a slot: you put a box, a calculation or a property there.'));
+tx(C, 'e2.say.plus', L3("Pluslar ham ishlaydi, lekin shablon qisqaroq va bo'sh joy kam yo'qoladi.", 'Плюсы тоже работают, но шаблон короче, и пробелы реже теряются.', 'Pluses work too, but a template is shorter and spaces get lost less often.'));
+tx(C, 'e2.say.own', L3("Mana sizning kartochkangiz — qiymatlar qutilardan.", 'Вот твоя карточка — значения из коробок.', 'Here’s your card, with values from the boxes.'));
+tx(C, 'e2.say.ownKodi', L3("Mana mening kartochkam: profil.", 'А вот моя карточка: профиль.', 'And here’s my card: a profile.'));
+tx(C, 'e2.say.bridge', L3("Kartochkadagi hamma narsani biz oldindan yozib qo'ydik. O'yinda esa sandiqdan har safar boshqa sovg'a chiqsin. Kompyuter o'zi son tanlay oladimi — har safar boshqasini? Keyingi darsda kompyuterga son tanlatamiz!",
+  'Всё на карточке мы написали заранее. А в игре пусть из сундука каждый раз выпадает новый приз. Может ли компьютер сам выбрать число — каждый раз другое? В следующем уроке компьютер выберет число сам!',
+  'We wrote everything on the card in advance. But in a game, a chest should drop a different prize each time. Can the computer pick a number by itself, a different one each time? Next lesson, the computer picks a number itself!'));

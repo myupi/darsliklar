@@ -108,6 +108,25 @@ CHECKS['шаги: массив объектов (урок 22)'] = [
   ['массив простых значений: изменение ячейки — по-прежнему индекс', () => { const x = T(['let a = [1, 2];', 'a[1] = 5;']); return JSON.stringify(x.tr.steps[1].mem[0].cells) === '[1]'; }],
   ['строка в ячейке: inv[0].length — прежний «Расчёт» через значение', () => { const x = T(['let inv = ["abc"];', 'console.log(inv[0].length);']); return calc(x, 2) === 'inv[0].length → "abc".length → 3'; }]
 ];
+// Урок 41 «Таймер: setTimeout» (09.12.2026): журнал таймеров tr.timers / tr.dead и время шагов.
+CHECKS['таймеры: журнал и время (урок 41)'] = [
+  ['setTimeout(showPrize, 3000): timers[0] — at 3000, name showPrize, dead пуст', () => { const x = T(['function showPrize() {', '  console.log("50 tanga!");', '}', 'console.log("Sandiq ochilmoqda...");', 'setTimeout(showPrize, 3000);', 'console.log("Kuting!");']); const t = x.tr.timers[0]; return x.tr.timers.length === 1 && t.at === 3000 && t.ms === 3000 && t.name === 'showPrize' && !(x.tr.dead || []).length; }],
+  ['вывод функции таймера помечен временем 3000', () => { const x = T(['function showPrize() {', '  console.log("50 tanga!");', '}', 'setTimeout(showPrize, 3000);']); const it = x.tr.items.find((y) => y.text === '50 tanga!'); return !!it && it.t === 3000; }],
+  ['setTimeout("showPrize", 1000): таймера нет, dead[0] с show "showPrize"', () => { const x = T(['function showPrize() {', '  console.log("x");', '}', 'setTimeout("showPrize", 1000);']); return x.tr.timers.length === 0 && x.tr.dead.length === 1 && x.tr.dead[0].show === '"showPrize"' && x.tr.dead[0].line === 4; }],
+  ['setTimeout(hello(), 500): hello вызвана сразу, таймер мёртвый', () => { const x = T(['function hello() {', '  console.log("salom");', '}', 'setTimeout(hello(), 500);']); return x.tr.timers.length === 0 && x.tr.dead.length === 1 && x.tr.items[0].t === 0; }],
+  ['setTimeout(1500, showHint): мёртвый таймер, функция не вызвана', () => { const x = T(['function showHint() {', '  console.log("h");', '}', 'setTimeout(1500, showHint);']); return x.tr.timers.length === 0 && x.tr.dead.length === 1 && x.tr.items.length === 0; }],
+  ['setTimeout(showHint): без времени — срабатывает в нулевую миллисекунду, после основного кода', () => { const x = T(['function showHint() {', '  console.log("h");', '}', 'setTimeout(showHint);', 'console.log("o");']); return x.tr.timers[0].at === 0 && x.tr.items.map((y) => y.text).join() === 'o,h'; }],
+  ['два таймера: порядок срабатывания по времени, а не по строкам', () => { const x = T(['setTimeout(() => console.log("B"), 2000);', 'setTimeout(() => console.log("A"), 1000);']); return x.tr.items.map((y) => y.text).join() === 'A,B' && x.tr.timers.length === 2; }],
+  ['setTimeout(setTimeout, 5): встроенная функция — мёртвый таймер, без падения', () => { const x = T(['setTimeout(setTimeout, 5);']); return x.tr.timers.length === 0 && x.tr.dead.length === 1; }]
+];
+// Урок 42 «setInterval и обратный отсчёт» (09.12.2026): tmSets, tmClears, срез бесконечного интервала.
+CHECKS['интервалы: журнал постановок и остановок (урок 42)'] = [
+  ['setInterval + clearInterval(id) на нуле: timers 4 срабатывания, tmSets[0].rep, tmClears[0].live', () => { const x = T(['let n = 3;', 'function tick() {', '  console.log(n);', '  n--;', '  if (n === 0) {', '    clearInterval(id);', '  }', '}', 'let id = setInterval(tick, 1000);']); return x.tr.timers.length === 3 && x.tr.tmSets.length === 1 && x.tr.tmSets[0].rep === true && x.tr.tmSets[0].ms === 1000 && x.tr.tmClears.length === 1 && x.tr.tmClears[0].live === true && x.tr.tmClears[0].at === 3000; }],
+  ['clearInterval(tick) — имя вместо номера: интервал не остановлен, дошёл до лимита 30 с меткой cut', () => { const x = T(['let n = 3;', 'function tick() {', '  n--;', '  if (n === 0) {', '    clearInterval(tick);', '  }', '}', 'let id = setInterval(tick, 1000);']); return x.tr.timers.length === 30 && x.tr.timers[29].cut === true && x.tr.tmClears[0].live === false; }],
+  ['n === 0 при n--, начиная с 3: интервал сам не останавливается без clearInterval (30 запусков)', () => { const x = T(['function tick() {', '  console.log("t");', '}', 'setInterval(tick, 500);']); return x.tr.timers.length === 30 && x.tr.timers[29].at === 15000; }],
+  ['setTimeout не попадает в tmSets с rep: tmSets[0].rep === false', () => { const x = T(['function a() {', '  console.log(1);', '}', 'setTimeout(a, 100);']); return x.tr.tmSets.length === 1 && x.tr.tmSets[0].rep === false; }],
+  ['два интервала: два tmSets, разные id', () => { const x = T(['function a() {', '  console.log("a");', '}', 'function b() {', '  console.log("b");', '}', 'let i1 = setInterval(a, 1000);', 'let i2 = setInterval(b, 400);']); return x.tr.tmSets.length === 2 && x.tr.tmSets[0].id !== x.tr.tmSets[1].id; }]
+];
 export function run() {
   return Object.keys(CHECKS).map((theme) => {
     let pass = 0; const fails = [];

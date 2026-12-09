@@ -10365,16 +10365,17 @@ function callBuiltin(ctx, f, vals, line, nodeSrc) {
   }
   if (nm === 'setTimeout' || nm === 'setInterval') {
     const cb = vals[0];
-    // Не функция (setTimeout(hi(), 1000) — hi уже вызвана, передан undefined): Chrome молча ничего не запланирует.
-    if (!isFnV(cb)) { ctx.tid += 1; ctx.rec(ctx.tid); return ctx.tid; }
+    // Не функция (setTimeout(hi(), 1000) — hi уже вызвана, передан undefined) или встроенная (setTimeout(setTimeout, 5)): в уроке ничего не запланируется (в Chrome — таймер без дела); «мёртвый» таймер попадает в dead.
+    if (!isFnV(cb) || !cb.$user) { ctx.tid += 1; (ctx.dead = ctx.dead || []).push({ id: ctx.tid, show: typeof cb === 'string' ? '"' + cb + '"' : jsShow(cb), sst: ctx.steps.length, line, rep: nm === 'setInterval' }); ctx.rec(ctx.tid); return ctx.tid; }
     ctx.tid += 1;
     const ms = Math.max(nm === 'setInterval' ? 1 : 0, Number(vals[1]) || 0);
     ctx.seq = (ctx.seq || 0) + 1;
-    ctx.timers.push({ id: ctx.tid, at: ctx.now + ms, ms, cb, rep: nm === 'setInterval', args: vals.slice(2), seq: ctx.seq, line, runs: 0 });
+    ctx.timers.push({ id: ctx.tid, at: ctx.now + ms, ms, cb, rep: nm === 'setInterval', args: vals.slice(2), seq: ctx.seq, line, runs: 0, name: fnName(cb), sst: ctx.steps.length });
+    (ctx.tmSets = ctx.tmSets || []).push({ id: ctx.tid, at: ctx.now + ms, ms, rep: nm === 'setInterval', line, name: fnName(cb), sst: ctx.steps.length }); // журнал постановок (Урок 42): строка таймера виднеется с момента постановки
     ctx.rec(ctx.tid);
     return ctx.tid;
   }
-  if (nm === 'clearTimeout' || nm === 'clearInterval') { ctx.timers = ctx.timers.filter((t) => t.id !== vals[0]); ctx.cleared[vals[0]] = 1; ctx.rec(undefined); return undefined; }
+  if (nm === 'clearTimeout' || nm === 'clearInterval') { const live = ctx.timers.some((t) => t.id === vals[0]); ctx.timers = ctx.timers.filter((t) => t.id !== vals[0]); ctx.cleared[vals[0]] = 1; (ctx.tmClears = ctx.tmClears || []).push({ id: vals[0], st: ctx.steps.length, at: ctx.now, line, live }); ctx.rec(undefined); return undefined; } // tmClears — журнал остановок (Урок 42; не sets: так назван журнал записей текста слоя dom3)
   // Ответ встроенной функции идёт в очередь «Расчёта» (иначе «Расчёт» строки с ней останавливался или брал чужой ответ).
   if (nm === 'String') { const r = jsShow(prim(vals[0])); ctx.rec(r); return r; }
   if (nm === 'Number') { const r = Number(prim(vals[0])); ctx.rec(r); return r; }
@@ -10799,7 +10800,7 @@ function jsTrace(lines, file, opts) {
   };
   ctx.run = run;
   ctx.prog = prog;
-  const result = () => ({ items: ctx.out, steps: ctx.steps, mem: ctx.steps.map((x) => x.mem), n: ctx.steps.length, fns, timers: ctx.timerLog || [], end: ctx.now });
+  const result = () => ({ items: ctx.out, steps: ctx.steps, mem: ctx.steps.map((x) => x.mem), n: ctx.steps.length, fns, timers: ctx.timerLog || [], end: ctx.now, dead: ctx.dead || [], tmSets: ctx.tmSets || [], tmClears: ctx.tmClears || [] });
   const fail = (e) => {
     if (e && e.rt) {
       const ln = e.ln || (ctx.cur || 0);
@@ -10849,7 +10850,7 @@ function jsTrace(lines, file, opts) {
     ctx.now = t.at;
     t.runs += 1;
     ctx.inTimer = t.id;
-    ctx.timerLog.push({ id: t.id, at: t.at, rep: t.rep, n: t.runs, st: ctx.steps.length });
+    ctx.timerLog.push({ id: t.id, at: t.at, rep: t.rep, n: t.runs, st: ctx.steps.length, ms: t.ms, name: t.name, sst: t.sst, line: t.line });
     if (t.rep) { if (t.runs < L.interval) { t.at += t.ms; ctx.seq += 1; t.seq = ctx.seq + 100000; ctx.timers.push(t); } else ctx.timerLog[ctx.timerLog.length - 1].cut = true; }
     // Ошибка в одном таймере не останавливает другие (как в Chrome).
     try { jsCallUser(t.cb, t.args, ctx, t.line, { timer: t.id, via: t.rep ? 'setInterval' : 'setTimeout' }); } catch (e) { ctx.callStack.length = 0; ctx.frames.length = 1; ctx.frames[0].scopes.length = 1; ctx.sc = global; ctx.inTimer = null; if (fail(e) && e.inf) return result(); }

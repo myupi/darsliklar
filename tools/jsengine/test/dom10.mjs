@@ -113,6 +113,14 @@ export function run() {
   t = tr(H + 'vali.remove();');
   { const k = t.steps.length; const info = D.dom9Info(t, D.dom9At(t, k), t.steps[k - 1].mem); S.push(['«Память»: vali вне страницы, list на странице', info[VALI].off + ' ' + info[LIST].off, 'true false']); }
   void pk;
+  // Урок 43: нажатие на созданный кодом элемент (клетки поля) доходит до слушателя (dom5N: ix 20001+ из tr.created9)
+  { const pgB = D.domPage(['<div id="board"></div>']);
+    const code = 'const board = document.querySelector("#board");\nfor (let i = 0; i < 3; i++) {\n  const c = document.createElement("div");\n  c.addEventListener("click", () => console.log("klik " + i));\n  board.append(c);\n}';
+    const t0 = D.domTrace10(code.split('\n'), pgB, 'script.js', {});
+    const ixs = Object.keys(t0.created9 || {}).map(Number).sort((a, b) => a - b);
+    const t2 = D.domTrace10(code.split('\n'), pgB, 'script.js', { clicks: [{ ix: ixs[1], dt: 100 }, { ix: ixs[2], dt: 100 }] });
+    S.push(['созданные узлы: три номера 20001+', ixs.length + ' ' + (ixs[0] >= 20001), '3 true']);
+    S.push(['нажатие на созданный элемент доходит до слушателя', logs(t2).join(','), 'klik 1,klik 2']); }
   const pass = [], fails = [];
   S.forEach(([name, got, want]) => (String(got) === String(want) ? pass.push(name) : fails.push({ name, why: 'ожидали: ' + want + '\n  вышло: ' + got })));
   return [{ theme: 'DOM, remove и убирание элементов (Урок 33)', pass: pass.length, fails }];

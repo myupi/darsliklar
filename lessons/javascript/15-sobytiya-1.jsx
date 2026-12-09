@@ -10113,16 +10113,17 @@ function callBuiltin(ctx, f, vals, line, nodeSrc) {
   }
   if (nm === 'setTimeout' || nm === 'setInterval') {
     const cb = vals[0];
-    // Не функция (setTimeout(hi(), 1000) — hi уже вызвана, передан undefined): Chrome молча ничего не запланирует.
-    if (!isFnV(cb)) { ctx.tid += 1; ctx.rec(ctx.tid); return ctx.tid; }
+    // Не функция (setTimeout(hi(), 1000) — hi уже вызвана, передан undefined) или встроенная (setTimeout(setTimeout, 5)): в уроке ничего не запланируется (в Chrome — таймер без дела); «мёртвый» таймер попадает в dead.
+    if (!isFnV(cb) || !cb.$user) { ctx.tid += 1; (ctx.dead = ctx.dead || []).push({ id: ctx.tid, show: typeof cb === 'string' ? '"' + cb + '"' : jsShow(cb), sst: ctx.steps.length, line, rep: nm === 'setInterval' }); ctx.rec(ctx.tid); return ctx.tid; }
     ctx.tid += 1;
     const ms = Math.max(nm === 'setInterval' ? 1 : 0, Number(vals[1]) || 0);
     ctx.seq = (ctx.seq || 0) + 1;
-    ctx.timers.push({ id: ctx.tid, at: ctx.now + ms, ms, cb, rep: nm === 'setInterval', args: vals.slice(2), seq: ctx.seq, line, runs: 0 });
+    ctx.timers.push({ id: ctx.tid, at: ctx.now + ms, ms, cb, rep: nm === 'setInterval', args: vals.slice(2), seq: ctx.seq, line, runs: 0, name: fnName(cb), sst: ctx.steps.length });
+    (ctx.tmSets = ctx.tmSets || []).push({ id: ctx.tid, at: ctx.now + ms, ms, rep: nm === 'setInterval', line, name: fnName(cb), sst: ctx.steps.length }); // журнал постановок (Урок 42): строка таймера виднеется с момента постановки
     ctx.rec(ctx.tid);
     return ctx.tid;
   }
-  if (nm === 'clearTimeout' || nm === 'clearInterval') { ctx.timers = ctx.timers.filter((t) => t.id !== vals[0]); ctx.cleared[vals[0]] = 1; ctx.rec(undefined); return undefined; }
+  if (nm === 'clearTimeout' || nm === 'clearInterval') { const live = ctx.timers.some((t) => t.id === vals[0]); ctx.timers = ctx.timers.filter((t) => t.id !== vals[0]); ctx.cleared[vals[0]] = 1; (ctx.tmClears = ctx.tmClears || []).push({ id: vals[0], st: ctx.steps.length, at: ctx.now, line, live }); ctx.rec(undefined); return undefined; } // tmClears — журнал остановок (Урок 42; не sets: так назван журнал записей текста слоя dom3)
   // Ответ встроенной функции идёт в очередь «Расчёта» (иначе «Расчёт» строки с ней останавливался или брал чужой ответ).
   if (nm === 'String') { const r = jsShow(prim(vals[0])); ctx.rec(r); return r; }
   if (nm === 'Number') { const r = Number(prim(vals[0])); ctx.rec(r); return r; }
@@ -10422,7 +10423,7 @@ function jsTrace(lines, file, opts) {
   if (dup) return synRes("Identifier '" + dup.name + "' has already been declared", dup.ln);
   const L = Object.assign({}, JS_LIMITS, o.limits || {});
   const rnd = o.random ? (() => { let j = 0; const a = o.random; return () => a[(j++) % a.length]; })() : jsRng(o.seed == null ? 7 : o.seed);
-  const global = mkScope(null, 0, 'global');
+  let global = mkScope(null, 0, 'global');
   const ctx = { global, sc: global, frames: [{ name: '', scopes: [global] }], callStack: [], out: [], ch: {}, steps: [], fstack: [], now: 0, tid: 0, seq: 0, timers: [], cleared: {}, rand: rnd, recs: [], lastMem: [] };
   ctx.fstack = ctx.callStack;
   ctx.L = L; // пределы (opts.limits) видны и вызовам функций
@@ -10450,7 +10451,7 @@ function jsTrace(lines, file, opts) {
     const rec = own && ctx.recs.length ? { calls: ctx.recs } : {};
     if (own) ctx.recs = [];
 
-    ctx.steps.push(Object.assign({ line: st.line, mem: memSnap(ctx) }, fx, tm, rec, st));
+    ctx.steps.push(Object.assign({ line: st.line, mem: memSnap(ctx) }, fx, tm, ctx.rl ? { rl: true } : {}, rec, st));
   };
   const step = (ln, extra) => ctx.pushStep(Object.assign({ line: ln }, extra || {}), !!extra);
   // Блок со своей областью (let / const внутри видны только в нём).
@@ -10546,7 +10547,8 @@ function jsTrace(lines, file, opts) {
     }
   };
   ctx.run = run;
-  const result = () => ({ items: ctx.out, steps: ctx.steps, mem: ctx.steps.map((x) => x.mem), n: ctx.steps.length, fns, timers: ctx.timerLog || [], end: ctx.now });
+  ctx.prog = prog;
+  const result = () => ({ items: ctx.out, steps: ctx.steps, mem: ctx.steps.map((x) => x.mem), n: ctx.steps.length, fns, timers: ctx.timerLog || [], end: ctx.now, dead: ctx.dead || [], tmSets: ctx.tmSets || [], tmClears: ctx.tmClears || [] });
   const fail = (e) => {
     if (e && e.rt) {
       const ln = e.ln || (ctx.cur || 0);
@@ -10569,6 +10571,18 @@ function jsTrace(lines, file, opts) {
   };
   // Ошибка основного кода останавливает его, но уже поставленные таймеры в Chrome всё равно срабатывают.
   const resetStack = () => { ctx.callStack.length = 0; ctx.frames.length = 1; ctx.frames[0].scopes.length = 1; ctx.sc = global; ctx.inTimer = null; };
+  // Страница открылась заново (Урок 30, dom8.part.jsx): скрипт выполняется с нуля — новая область переменных, свои шаги с пометкой rl, слушатели ставит сам код.
+  ctx.rerun = () => {
+    const g = mkScope(null, 0, 'global');
+    global = g; ctx.global = g; ctx.sc = g; ctx.frames = [{ name: '', scopes: [g] }]; ctx.callStack.length = 0; ctx.inTimer = null;
+    ctx.timers = []; ctx.ch = {}; ctx.recs = [];
+    ctx.rl = true;
+    ctx.steps.push({ line: 0, mem: memSnap(ctx), reload8: true, rl: true });
+    let stop = false;
+    try { hoist(ctx, prog, g, true); run(prog); } catch (e) { if (fail(e) && e.inf) stop = true; else resetStack(); }
+    ctx.rl = false;
+    return stop;
+  };
   // События (Урок 27): JE_EXT.evOn — прогон со слушателями (dom5.part.jsx); после основного кода (даже с ошибкой) слушатели живут и ждут нажатий.
   const ev = JE_EXT.evOn && JE_EXT.evOn();
   try { run(prog); } catch (e) { if (fail(e) && (e.inf || (!ctx.timers.length && !ev))) return result(); resetStack(); }
@@ -10584,7 +10598,7 @@ function jsTrace(lines, file, opts) {
     ctx.now = t.at;
     t.runs += 1;
     ctx.inTimer = t.id;
-    ctx.timerLog.push({ id: t.id, at: t.at, rep: t.rep, n: t.runs, st: ctx.steps.length });
+    ctx.timerLog.push({ id: t.id, at: t.at, rep: t.rep, n: t.runs, st: ctx.steps.length, ms: t.ms, name: t.name, sst: t.sst, line: t.line });
     if (t.rep) { if (t.runs < L.interval) { t.at += t.ms; ctx.seq += 1; t.seq = ctx.seq + 100000; ctx.timers.push(t); } else ctx.timerLog[ctx.timerLog.length - 1].cut = true; }
     // Ошибка в одном таймере не останавливает другие (как в Chrome).
     try { jsCallUser(t.cb, t.args, ctx, t.line, { timer: t.id, via: t.rep ? 'setInterval' : 'setTimeout' }); } catch (e) { ctx.callStack.length = 0; ctx.frames.length = 1; ctx.frames[0].scopes.length = 1; ctx.sc = global; ctx.inTimer = null; if (fail(e) && e.inf) return result(); }
@@ -11022,6 +11036,7 @@ function traceView(T, k) {
   for (let j = 0; j < c; j += 1) {
     const s = steps[j];
     if (j < c - 1 || k > n) past[s.line] = 1;
+    if (s.call != null && s.clk != null) { [skip, cond, unasked].forEach((o) => { Object.keys(o).forEach((x) => { delete o[x]; }); }); } // Урок 31: каждая отправка (вызов от события) начинает метки веток заново
     if (s.cond != null) { cond[s.line] = s.cond; (s.skip || []).forEach((x) => { skip[x] = 1; }); (s.unchecked || []).forEach((x) => { unasked[x] = 1; }); }
     if (s.loop === 'test' || s.loop === 'while') loops[s.line] = s.cond ? s.iter + 1 : s.iter;
   }
@@ -11633,10 +11648,12 @@ function cssMatchAt(n, sel, k, ci) {
 }
 const cssMatch = (n, sel, ci) => cssMatchAt(n, sel, sel.parts.length - 1, ci);
 // Поиск: root — узел или null (весь документ). → { found: [узлы], scan: [номера проверенных] }; first — до первого.
+// Узлы для поиска по всему документу: по умолчанию все узлы index.html; в прогоне со вставкой (Урок 32) — те, что в дереве сейчас.
+const domPool = (pg) => { if (!JE_EXT.w9) return pg.nodes; const a = []; const w = (x) => { a.push(x); x.kids.forEach(w); }; w(pg.html); return a; };
 function domQuery(page, root, sel, first, ci) {
   const list = typeof sel === 'string' ? cssList(sel) : sel;
   if (!list) return null;
-  const pool = root ? [] : page.nodes;
+  const pool = root ? [] : domPool(page); // Урок 32: domPool — живое дерево, если страницу правят (JE_EXT.w9)
   if (root) { const w = (x) => x.kids.forEach((k) => { pool.push(k); w(k); }); w(root); }
   const found = [], scan = [];
   for (const n of pool) {
@@ -11723,7 +11740,7 @@ Object.assign(JE_EXT, {
     }
     need();
     const arg = domStr(vals[0]);
-    const pool = o.$dom === 'doc' ? pg.nodes : (() => { const a = []; const w = (x) => x.kids.forEach((k) => { a.push(k); w(k); }); w(o.n); return a; })();
+    const pool = o.$dom === 'doc' ? domPool(pg) : (() => { const a = []; const w = (x) => x.kids.forEach((k) => { a.push(k); w(k); }); w(o.n); return a; })();
     let res;
     if (nm === 'getElementById') res = domEl(pg, pool.find((n) => n.id === arg) || null);
     else if (nm === 'getElementsByClassName') { const ks = arg.split(/\s+/).filter(Boolean); res = domList(pg, 'HTMLCollection', ks.length ? pool.filter((n) => ks.every((k) => n.cls.indexOf(k) >= 0)) : []); } else if (nm === 'getElementsByTagName') { const t = arg.toLowerCase(); res = domList(pg, 'HTMLCollection', pool.filter((n) => t === '*' || n.tag === t)); } else res = domList(pg, 'NodeList', pool.filter((n) => n.attr('name') === arg));
@@ -11998,6 +12015,13 @@ function useDomAnim(tr, key, ms, scanMs) {
   }, [sig]); // eslint-disable-line react-hooks/exhaustive-deps
   return domView(T, st.k > T.n ? 99999 : st.k, st.s);
 }
+
+// Начало отрезка после последнего «страница открылась заново» (Урок 30, dom8.part.jsx): состояние страницы и слушатели считаются с него.
+function dom8From(T, k) {
+  const st = (T && T.steps) || [];
+  for (let x = Math.min(k, st.length) - 1; x >= 0; x -= 1) if (st[x].reload8) return x;
+  return 0;
+}
 // =============================================================================
 // ОБЩИЙ УЧЕБНЫЙ ДВИЖОК JAVASCRIPT — СЛОЙ DOM, ЧАСТЬ 2: querySelectorAll и NodeList (Урок 24 «DOM: querySelectorAll», 06.12.2026;
 // основа Уроков 25–27). Подключается в исходнике урока меткой FILE сразу после ../jsengine/dom.part.jsx; CSS — ../jsengine/dom2.css
@@ -12135,7 +12159,7 @@ function useDomAnim2(tr, key, ms, scanMs, code) {
     const later = (f, t) => tms.push(setTimeout(() => { if (alive) f(); }, t));
     let k = 0;
     setSt({ k: 0, s: -1 });
-    const gap = () => (T.view && k >= T.slow ? (k === T.jump ? 650 : 130) : ms || 560);
+    const gap = () => (T.steps[k - 1] && T.steps[k - 1].reload8 ? 1100 : T.steps[k - 1] && T.steps[k - 1].rl ? 40 : T.view && k >= T.slow ? (k === T.jump ? 650 : 130) : ms || 560);
     const next = () => {
       k += 1;
       if (k > T.n) { setSt({ k: 99999, s: -1 }); return; }
@@ -12153,7 +12177,7 @@ function useDomAnim2(tr, key, ms, scanMs, code) {
   return Object.assign(A, { fresh: !!tr && st.k <= T.n });
 }
 // Сколько длится ход (для реплики после запуска).
-const domMs2 = (tr, ms, scanMs) => (reduceMotion() ? 150 : (tr && tr.steps ? tr.steps.reduce((a, s, j) => a + (tr.view && j + 1 >= tr.slow ? 130 : ms || 560) + (s.scan && tr.page ? domScanVis(tr.page, s.scan).length * (scanMs || 230) : 0), 0) : 0) + 400);
+const domMs2 = (tr, ms, scanMs) => (reduceMotion() ? 150 : (tr && tr.steps ? tr.steps.reduce((a, s, j) => a + (s.reload8 ? 1100 : s.rl ? 40 : tr.view && j + 1 >= tr.slow ? 130 : ms || 560) + (s.scan && tr.page ? domScanVis(tr.page, s.scan).length * (scanMs || 230) : 0), 0) : 0) + 400);
 // Цикл, который не кончается: первые круги и остановка (как viewTr Уроков 20–22); шаг с поиском остаётся.
 function domViewTr(tr, shown) {
   if (!tr || tr.view) return tr;
@@ -12389,7 +12413,7 @@ function domTrace3(lines, page, file, opts) {
 // Наложение текста после первых c шагов.
 function domTxAt(T, c) {
   const tx = {};
-  ((T && T.steps) || []).slice(0, c).forEach((s) => (s.domSets || []).forEach((e) => { if (!e.exp) tx[e.ix] = e.o; }));
+  ((T && T.steps) || []).slice(dom8From(T, c), c).forEach((s) => (s.domSets || []).forEach((e) => { if (!e.exp) tx[e.ix] = e.o; }));
   return tx;
 }
 // Страница с наложением: копия узлов body (модель и index.html не трогаются).
@@ -12714,7 +12738,7 @@ function domTrace4(lines, page, file, opts) {
 // Состояние элементов после первых k шагов: { ix: { c, s, ord } }.
 function dom4At(T, k) {
   const S = {};
-  ((T && T.steps) || []).slice(0, k).forEach((s) => (s.domSets4 || []).forEach((e) => { S[e.ix] = { c: e.c, s: e.s, ord: e.ord }; }));
+  ((T && T.steps) || []).slice(dom8From(T, k), k).forEach((s) => (s.domSets4 || []).forEach((e) => { S[e.ix] = { c: e.c, s: e.s, ord: e.ord }; }));
   return S;
 }
 const dom4W = (S) => { const c = {}; Object.keys(S || {}).forEach((ix) => { c[ix] = S[ix].c; }); return { c }; };
@@ -12767,6 +12791,7 @@ function dom4PageHtml(page, S, V) {
   const keep = (n) => !v.only || has(v.only, n.ix) || n.kids.some(keep);
   const one = (v.found || []).length === 1;
   const el = (n) => {
+    if (n.tag === '#text') return dom3Esc(n.text); // Урок 32: createTextNode / append("текст")
     const a = dom4AttrsOf(n, S).map(([k, x]) => ' ' + k + (x == null ? '' : '="' + dom4EscA(x) + '"')).join('');
     const f = has(v.found, n.ix);
     let o = '';
@@ -12813,10 +12838,11 @@ function DomFrame({ html, css, cls, mini }) {
   return <iframe ref={ref} className={'je4-frame' + (cls ? ' ' + cls : '')} srcDoc={src} sandbox="allow-same-origin" onLoad={put} style={{ height: h + 'px' }} tabIndex={-1} aria-hidden="true" title="page" scrolling="no" />;
 }
 // Вкладка Elements: элементы body с текущими class и style; изменённое — is-new, снятый класс на миг зачёркнут (is-old).
-function DomEls({ page, S, ev, hot }) {
+function DomEls({ page, S, ev, hot, txt }) {
   const rows = [];
   const evOf = (ix) => (ev || []).filter((e) => e.ix === ix);
   const walk = (n, d) => {
+    if (n.tag === '#text') { rows.push(<div key={n.ix} className={'je4-er' + (evOf(n.ix).length ? ' is-ch' : '')} style={{ '--d': d }}><span className="je-htxt">"{n.text}"</span></div>); return; } // Урок 32
     const es = evOf(n.ix);
     const e = es[es.length - 1];
     const fresh = (e && e.ord) || [];
@@ -12837,6 +12863,7 @@ function DomEls({ page, S, ev, hot }) {
         {kids.length ? null : <><span className="je-htxt">{n.text}</span><span className="j1-tb">&lt;/</span><span className="j1-tn">{n.tag}</span><span className="j1-tb">&gt;</span></>}
       </div>
     );
+    if (kids.length && txt && n.text) rows.push(<div key={'t' + n.ix} className="je4-er" style={{ '--d': d + 1 }}><span className="je-htxt">{n.text}</span></div>); // Урок 32: текст родителя перед детьми
     if (kids.length) { kids.forEach((x) => walk(x, d + 1)); rows.push(<div key={'c' + n.ix} className="je4-er" style={{ '--d': d }}><span className="j1-tb">&lt;/</span><span className="j1-tn">{n.tag}</span><span className="j1-tb">&gt;</span></div>); }
   };
   page.body.kids.forEach((n) => walk(n, 0));
@@ -12969,8 +12996,10 @@ const DOM5_TYPES = {};
 const dom5Key = (o) => (o.$dom === 'el' ? o.n.ix : o.$dom === 'doc' ? 'd' : 'w');
 const dom5Fid = (f) => (f.$user ? 'u' + f.$user.ln : 'b' + f.$fn);
 const dom5Name = (f) => (f.$user ? f.$user.name || 'function' : String(f.$fn).replace(/^Math\./, ''));
-const dom5Iface = (t) => (/^pointer/.test(t) || t === 'click' ? 'PointerEvent' : /^(mouse|dblclick|contextmenu)/.test(t) ? 'MouseEvent' : /^touch/.test(t) ? 'TouchEvent' : /^key/.test(t) ? 'KeyboardEvent' : /input$/.test(t) ? 'InputEvent' : /^(focus|blur)$/.test(t) ? 'FocusEvent' : 'Event');
-const dom5Val = (pg, key) => (key === 'd' ? pg.doc : key === 'w' ? pg.win : domEl(pg, pg.nodes[key]));
+const dom5Iface = (t) => (t === 'submit' ? 'SubmitEvent' : /^pointer/.test(t) || t === 'click' ? 'PointerEvent' : /^(mouse|dblclick|contextmenu)/.test(t) ? 'MouseEvent' : /^touch/.test(t) ? 'TouchEvent' : /^key/.test(t) ? 'KeyboardEvent' : /input$/.test(t) ? 'InputEvent' : /^(focus|blur)$/.test(t) ? 'FocusEvent' : 'Event');
+// Узел по номеру: страница или созданный в прогоне (Урок 43 «Финальный проект»: нажатие по созданной клетке; JE_EXT.w9 ставит dom9.part.jsx).
+const dom5N = (pg, ix) => pg.nodes[ix] || (JE_EXT.w9 && JE_EXT.w9.created && JE_EXT.w9.created[ix]) || null;
+const dom5Val = (pg, key) => (key === 'd' ? pg.doc : key === 'w' ? pg.win : domEl(pg, dom5N(pg, key)));
 function dom5Reg(ctx, W, line, key, type, f, add, none) {
   W.regs.push({ st: ctx.steps.length, line, key, type, fname: f ? dom5Name(f) : '', fid: f ? dom5Fid(f) : '', add: !!add, none: !!none });
 }
@@ -12985,6 +13014,10 @@ Object.assign(JE_EXT, {
       if (/^on[a-z]+$/.test(String(key)) && DOM5_TYPES[String(key).slice(2)]) { const e = W.ls.find((x) => x.prop && x.key === dom5Key(o) && x.type === String(key).slice(2)); return e ? e.fn : null; }
     }
     if (W && o.$dom === 'ev') {
+      if (key === 'preventDefault' || key === 'stopPropagation' || key === 'stopImmediatePropagation') return { $fn: key, $dom: 'fn', $this: o }; // команды события (Урок 30)
+      if (key === 'defaultPrevented') return !!o.prevented;
+      if (key === 'returnValue') return !o.prevented;
+      if (key === 'submitter') return o.type === 'submit' ? (o.p && o.p.submitter != null ? dom5Val(JE_EXT.page, o.p.submitter) : null) : undefined;
       if (key === 'type') return o.type;
       if (key === 'target') return o.tgt;
       if (key === 'currentTarget') return o.cur;
@@ -13007,12 +13040,17 @@ Object.assign(JE_EXT, {
       } else if (i >= 0) { W.ls.splice(i, 1); dom5Reg(ctx, W, ctx.cur, kk, type, null, false); }
       return;
     }
-    if (W && o.$dom === 'ev') return;
+    if (W && o.$dom === 'ev') { if (k === 'returnValue' && v === false) o.prevented = true; return; } // returnValue = false отменяет (Урок 30); остальное — свойство без действия
     if (DOM5_SET0) DOM5_SET0(ctx, o, key, v);
   },
   call: (ctx, f, vals, line, nodeSrc) => {
     const W = JE_EXT.w5;
     const o = f && f.$this;
+    if (W && o && o.$dom === 'ev' && f.$dom === 'fn') { // команды события (Урок 30)
+      if (f.$fn === 'preventDefault') o.prevented = true; else if (f.$fn === 'stopPropagation') o.stopped = true; else if (f.$fn === 'stopImmediatePropagation') { o.stopped = true; o.now = true; }
+      ctx.rec(undefined);
+      return undefined;
+    }
     if (!W || !o || (f.$fn !== 'addEventListener' && f.$fn !== 'removeEventListener') || (o.$dom !== 'el' && o.$dom !== 'doc' && o.$dom !== 'win')) return DOM5_CALL0(ctx, f, vals, line, nodeSrc);
     const nm = f.$fn;
     if (vals.length < 2) throw rtErr("TypeError: Failed to execute '" + nm + "' on 'EventTarget': 2 arguments required, but only " + vals.length + ' present.');
@@ -13041,8 +13079,8 @@ Object.assign(JE_EXT, {
     // props — свойства события (Урок 28: key, data, inputType); nob — без всплытия (focus); evs — события для журнала «Hodisalar» (click и input всегда, остальные — при слушателе)
     const fire = (rec, type, tgt, detail, props, nob) => {
       const path = [];
-      if (typeof tgt === 'number') { if (nob) path.push(tgt); else { for (let n = pg.nodes[tgt]; n; n = n.par) path.push(n.ix); path.push('d', 'w'); } } else if (tgt === 'd') path.push('d', 'w'); else path.push('w');
-      const ev = { $dom: 'ev', type, iface: dom5Iface(type), detail: detail || 0, p: props || null, tgt: dom5Val(pg, tgt), cur: null, toString: () => '[object ' + dom5Iface(type) + ']', toJSON: () => 'ev:' + type };
+      if (typeof tgt === 'number') { if (nob) path.push(tgt); else { for (let n = dom5N(pg, tgt); n; n = n.par) path.push(n.ix); path.push('d', 'w'); } } else if (tgt === 'd') path.push('d', 'w'); else path.push('w');
+      const ev = { $dom: 'ev', type, iface: dom5Iface(type), detail: detail || 0, p: props || null, tgt: dom5Val(pg, tgt), cur: null, prevented: false, stopped: false, now: false, toString: () => '[object ' + dom5Iface(type) + ']', toJSON: () => 'ev:' + type };
       const names = [];
       let stop = false;
       for (const key of path) {
@@ -13056,10 +13094,12 @@ Object.assign(JE_EXT, {
           if (rec.types.indexOf(type) < 0) rec.types.push(type);
           ctx.recs = [];
           try { callFn(ctx, l.fn, [ev], 0, { as: 'function' }); } catch (e) { reset(); rec.err = true; if (fail(e) && e.inf) { stop = true; break; } }
+          if (ev.now) break;
         }
-        if (stop) break;
+        if (stop || ev.stopped) break;
       }
-      if (type === 'click' || type === 'input' || names.length) rec.evs.push({ type, fns: names, val: JE_EXT.w6 && typeof tgt === 'number' ? JE_EXT.w6.valOf(tgt) : undefined });
+      ctx.lastEv8 = ev;
+      if (type === 'click' || type === 'input' || type === 'submit' || names.length) rec.evs.push({ type, fns: names, ix: typeof tgt === 'number' ? tgt : undefined, val: JE_EXT.w6 && typeof tgt === 'number' ? JE_EXT.w6.valOf(tgt) : undefined });
       return stop;
     };
     const done = (rec) => { rec.st1 = ctx.steps.length; rec.out1 = ctx.out.length; W.clicks.push(rec); };
@@ -13070,8 +13110,8 @@ Object.assign(JE_EXT, {
     let prev = null;
     const cl = (W.opts && W.opts.clicks) || [];
     for (let i = 0; i < cl.length; i += 1) {
-      const c = cl[i], node = pg.nodes[c.ix];
-      if (c.act && JE_EXT.act6) { if (JE_EXT.act6(c, i, { ctx, mk, done, fire, pg })) return true; prev = null; continue; } // ввод в поле (Урок 28, dom6.part.jsx)
+      const c = cl[i], node = dom5N(pg, c.ix);
+      if (c.act && JE_EXT.act6) { if (JE_EXT.act6(c, i, { ctx, mk, done, fire, pg, fail, reset })) return true; prev = null; continue; } // ввод в поле (Урок 28, dom6.part.jsx)
       if (!node) continue;
       const dt = c.dt == null ? 1000 : c.dt;
       const dbl = !!prev && prev.ix === c.ix && dt < 500 && !prev.dbl;
@@ -13112,7 +13152,7 @@ function domTrace5(lines, page, file, opts) {
 // Слушатели после первых k шагов: [{ key, type, fname, fid }] (key — номер узла, 'd' — document, 'w' — window).
 function dom5Ls(T, k) {
   let out = [];
-  ((T && T.steps) || []).slice(0, k).forEach((s) => (s.domReg || []).forEach((e) => {
+  ((T && T.steps) || []).slice(dom8From(T, k), k).forEach((s) => (s.domReg || []).forEach((e) => {
     if (e.none) return;
     const same = (x) => x.key === e.key && x.type === e.type && x.fid === e.fid;
     if (e.add) { if (!out.some(same)) out.push({ key: e.key, type: e.type, fname: e.fname, fid: e.fid }); } else { const i = out.findIndex(same); if (i >= 0) out.splice(i, 1); }
@@ -19296,7 +19336,7 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (max-width: 759px) and (max-height: 760px) {
   .r28 .j7-end .kz-role { font-size: 12.5px; }
 }
-@media (max-width: 759px) and (max-height: 700px) {
+@media (max-width: 759px) and (max-height: 820px) {
   .r28 .j1-sheet .kz-scene.j1-pair.j7-build.is-part > .kz-col:last-child { display: none !important; }
   .r28 .j1-sheet .j7-build > .kz-col { gap: 6px; }
   .r28 .j7-build .j7-cards { gap: 4px; }
@@ -19766,6 +19806,11 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 }
 @media (max-width: 759px) and (max-height: 760px) {
   .r28.has-sheet .j1-sheet .kz-ask-wrap { display: none; }
+}
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-scene.j1-pair.j7-build.is-part > .kz-col:last-child,
+  .r28 .j1-sheet .kz-scene.j1-pair.j8-build.is-part > .kz-col:last-child,
+  .r28 .j1-sheet .kz-scene.j1-pair.j9-own.is-norun > .kz-col:last-child { display: none !important; }
 }
 `;
 

@@ -1,0 +1,33 @@
+/* Урок 38 · итог и раскладка экранов S1, S5, S7 */
+.r28 .j23-end .j4-endcode { min-width: 0; }
+@media (max-width: 759px) {
+  .r28 :is(.j23-s3, .j23-s5, .j23-s6, .j23-s7) .j33-side :is(.je6-vl, .je5-ls) { display: none; }
+  .r28 .j23-s7 .j6b-check { font-size: 12px; line-height: 1.25; padding-top: 3px; padding-bottom: 3px; }
+  .r28 .j23-s7 .j6b-check * { font-size: inherit; line-height: inherit; }
+  .r28 .j23-s7 .j14b-goal { padding-top: 4px; padding-bottom: 4px; font-size: 14px; }
+}
+/* Телефон: исходник страницы — строки в поток, имя файла прячется (иначе кусочки S5 уходят под нижнюю полосу) */
+@media (max-width: 760px) and (max-height: 700px) {
+  .r28 :is(.j23-s5, .j23-s7) .j29-src { flex-direction: row; flex-wrap: wrap; gap: 0 10px; padding: 3px 8px; font-size: 10.5px; line-height: 1.25; }
+  .r28 :is(.j23-s5, .j23-s7) .j29-sn { display: none; }
+}
+/* S7 на телефоне: три карточки — одним рядом, не столбиком */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .j23-s7.j13-own > .kz-col:first-child > .j7-evs, .r28 .j23-s7 .j7-evs { flex-direction: row; flex-wrap: nowrap; gap: 4px; grid-column: 1 / -1; }
+  .r28 .j23-s7 .j7-evs .j7-ev { flex: 1 1 0; min-width: 0; padding: 4px 3px; text-align: center; min-height: 32px; }
+}
+/* Ряд знаков (шесть знаков, «стереть» и «запустить») не шире экрана: переносится на вторую строку */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .keys:has(.key-b:nth-child(7)) { flex-wrap: wrap; gap: 4px; }
+  .r28 .j1-sheet .keys:has(.key-b:nth-child(7)) > .key-b:not(.key-go) { flex: 0 0 36px; min-width: 36px; min-height: 38px; }
+  .r28 .j1-sheet .keys:has(.key-b:nth-child(7)) > .key-go { flex: 1 1 auto; min-width: 0; }
+}
+/* Ноутбук 1280×720: код S7 из 13 строк + ряд знаков — чек-лист до запуска прячется (как на телефоне), строки кода плотнее */
+@media (min-width: 760px) and (max-height: 800px) {
+  .r28 .j23-s7.is-norun .j6b-check { display: none; }
+  .r28 .j23-s7 .kz-code .kz-line { line-height: 13px; }
+}
+/* Телефон: после промаха с таблицей «ожидалось / вышло» окно страницы прячется — таблица и код важнее (иначе строка знаков уходит за экран) */
+@media (max-width: 759px) {
+  .r28 :is(.j23-s3, .j23-s7).has-tbl .kz-col:last-child { display: none; }
+}

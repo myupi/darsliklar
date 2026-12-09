@@ -1,0 +1,53 @@
+/* Урок 39 · полоса «100 marta», карточки-диапазоны, итог и раскладка S1–S7 */
+.r28 .j25-strip { border: 1.5px solid #E5E7EB; border-radius: 10px; background: #fff; padding: 6px 10px 5px; margin-top: 8px; font-size: 12.5px; color: #475569; min-width: 0; }
+.r28 .j25-cap { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 12px; margin-bottom: 4px; flex-wrap: wrap; }
+.r28 .j25-cap > span:first-child { color: #FA4F28; }
+.r28 .j25-bars { display: flex; align-items: flex-end; gap: 3px; height: 54px; }
+.r28 .j25-bar { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; height: 100%; text-align: center; }
+.r28 .j25-bar i { display: block; background: #FA4F28; border-radius: 3px 3px 0 0; transform-origin: bottom; animation: j25grow .6s ease-out both; min-height: 2px; }
+.r28 .j25-bar.is-bad i { background: #E5484D; }
+.r28 .j25-bar.is-zero i { background: #CBD5E1; }
+.r28 .j25-bar b { font-size: 10.5px; font-weight: 700; line-height: 14px; font-family: var(--r-mono, monospace); color: #334155; overflow: hidden; white-space: nowrap; text-overflow: clip; }
+.r28 .j25-line { position: relative; height: 48px; }
+.r28 .j25-axis { position: absolute; left: 0; right: 0; top: 36px; height: 2px; background: #CBD5E1; border-radius: 1px; }
+.r28 .j25-dot { position: absolute; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #FA4F28; animation: j25pop .5s ease-out both; }
+.r28 .j25-line > b { position: absolute; top: 33px; font-size: 11px; font-family: var(--r-mono, monospace); color: #334155; background: #fff; padding: 0 3px; line-height: 14px; }
+.r28 .j25-a { left: 0; } .r28 .j25-b { right: 0; }
+@keyframes j25grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes j25pop { from { transform: scale(0); } to { transform: scale(1); } }
+.r28 .j25-rng { font-family: var(--r-mono, monospace); font-size: 15px; font-weight: 700; padding: 6px 4px; display: block; text-align: center; }
+.r28 .j25-end .j4-endcode { min-width: 0; }
+@media (max-width: 759px) {
+  .r28 .j25-s1 .j5-runs, .r28 .j25-s4 .j5-runs { display: none; }
+  .r28 .j25-strip { margin-top: 5px; padding: 4px 8px 3px; }
+  .r28 .j25-bars { height: 40px; }
+  .r28 .j25-line { height: 42px; }
+  .r28 .j25-axis { top: 30px; } .r28 .j25-line > b { top: 27px; }
+  .r28 :is(.j25-s3, .j25-s5, .j25-s6, .j25-s7) .j33-side :is(.je6-vl, .je5-ls) { display: none; }
+  .r28 .j25-s7 .j6b-check { font-size: 12px; line-height: 1.25; padding-top: 3px; padding-bottom: 3px; }
+  .r28 .j25-s7 .j6b-check * { font-size: inherit; line-height: inherit; }
+  .r28 .j25-s7 .j14b-goal { padding-top: 4px; padding-bottom: 4px; font-size: 14px; }
+  .r28 :is(.j25-s3, .j25-s7).has-tbl .kz-col:last-child { display: none; }
+  .r28 .j25-s3.j27-r2.has-tbl .kz-col:last-child { display: block; }
+  .r28 .j25-s3.j27-r2.has-tbl .j25-bars { height: 28px; }
+  .r28 .j25-s3.j27-r2.has-tbl .j25-strip { margin-top: 3px; padding: 3px 8px 2px; }
+  .r28 .j25-s3.j27-r2.has-tbl .j25-cap { display: none; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .r28 :is(.j25-s5, .j25-s7) .j29-src { flex-direction: row; flex-wrap: wrap; gap: 0 10px; padding: 3px 8px; font-size: 10.5px; line-height: 1.25; }
+  .r28 :is(.j25-s5, .j25-s7) .j29-sn { display: none; }
+}
+@media (max-width: 759px) {
+  .r28 .j1-sheet .j25-s7.j13-own > .kz-col:first-child > .j7-evs, .r28 .j25-s7 .j7-evs { flex-direction: row; flex-wrap: nowrap; gap: 4px; grid-column: 1 / -1; }
+  .r28 .j1-sheet .j25-s7.j13-own > .kz-col:first-child > .j6b-check { grid-column: 1 / -1; grid-row: auto; }
+  .r28 .j25-s7 .j7-evs .j7-ev { flex: 1 1 0; min-width: 0; padding: 4px 3px; text-align: center; min-height: 32px; }
+}
+@media (min-width: 760px) and (max-height: 800px) {
+  .r28 .j25-s7.is-norun .j6b-check { display: none; }
+  .r28 .j25-s7 .kz-code .kz-line { line-height: 13px; }
+}
+@media (max-width: 759px) {
+  .r28 .j1-sheet .keys:has(.key-b:nth-child(7)) { flex-wrap: wrap; gap: 4px; }
+  .r28 .j1-sheet .keys:has(.key-b:nth-child(7)) > .key-b:not(.key-go) { flex: 0 0 36px; min-width: 36px; min-height: 38px; }
+  .r28 .j1-sheet .keys:has(.key-b:nth-child(7)) > .key-go { flex: 1 1 auto; min-width: 0; }
+}

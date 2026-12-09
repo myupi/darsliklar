@@ -30,7 +30,9 @@ const dom5Key = (o) => (o.$dom === 'el' ? o.n.ix : o.$dom === 'doc' ? 'd' : 'w')
 const dom5Fid = (f) => (f.$user ? 'u' + f.$user.ln : 'b' + f.$fn);
 const dom5Name = (f) => (f.$user ? f.$user.name || 'function' : String(f.$fn).replace(/^Math\./, ''));
 const dom5Iface = (t) => (t === 'submit' ? 'SubmitEvent' : /^pointer/.test(t) || t === 'click' ? 'PointerEvent' : /^(mouse|dblclick|contextmenu)/.test(t) ? 'MouseEvent' : /^touch/.test(t) ? 'TouchEvent' : /^key/.test(t) ? 'KeyboardEvent' : /input$/.test(t) ? 'InputEvent' : /^(focus|blur)$/.test(t) ? 'FocusEvent' : 'Event');
-const dom5Val = (pg, key) => (key === 'd' ? pg.doc : key === 'w' ? pg.win : domEl(pg, pg.nodes[key]));
+// Узел по номеру: страница или созданный в прогоне (Урок 43 «Финальный проект»: нажатие по созданной клетке; JE_EXT.w9 ставит dom9.part.jsx).
+const dom5N = (pg, ix) => pg.nodes[ix] || (JE_EXT.w9 && JE_EXT.w9.created && JE_EXT.w9.created[ix]) || null;
+const dom5Val = (pg, key) => (key === 'd' ? pg.doc : key === 'w' ? pg.win : domEl(pg, dom5N(pg, key)));
 function dom5Reg(ctx, W, line, key, type, f, add, none) {
   W.regs.push({ st: ctx.steps.length, line, key, type, fname: f ? dom5Name(f) : '', fid: f ? dom5Fid(f) : '', add: !!add, none: !!none });
 }
@@ -110,7 +112,7 @@ Object.assign(JE_EXT, {
     // props — свойства события (Урок 28: key, data, inputType); nob — без всплытия (focus); evs — события для журнала «Hodisalar» (click и input всегда, остальные — при слушателе)
     const fire = (rec, type, tgt, detail, props, nob) => {
       const path = [];
-      if (typeof tgt === 'number') { if (nob) path.push(tgt); else { for (let n = pg.nodes[tgt]; n; n = n.par) path.push(n.ix); path.push('d', 'w'); } } else if (tgt === 'd') path.push('d', 'w'); else path.push('w');
+      if (typeof tgt === 'number') { if (nob) path.push(tgt); else { for (let n = dom5N(pg, tgt); n; n = n.par) path.push(n.ix); path.push('d', 'w'); } } else if (tgt === 'd') path.push('d', 'w'); else path.push('w');
       const ev = { $dom: 'ev', type, iface: dom5Iface(type), detail: detail || 0, p: props || null, tgt: dom5Val(pg, tgt), cur: null, prevented: false, stopped: false, now: false, toString: () => '[object ' + dom5Iface(type) + ']', toJSON: () => 'ev:' + type };
       const names = [];
       let stop = false;
@@ -141,7 +143,7 @@ Object.assign(JE_EXT, {
     let prev = null;
     const cl = (W.opts && W.opts.clicks) || [];
     for (let i = 0; i < cl.length; i += 1) {
-      const c = cl[i], node = pg.nodes[c.ix];
+      const c = cl[i], node = dom5N(pg, c.ix);
       if (c.act && JE_EXT.act6) { if (JE_EXT.act6(c, i, { ctx, mk, done, fire, pg, fail, reset })) return true; prev = null; continue; } // ввод в поле (Урок 28, dom6.part.jsx)
       if (!node) continue;
       const dt = c.dt == null ? 1000 : c.dt;
