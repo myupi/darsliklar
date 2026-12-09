@@ -894,6 +894,16 @@ const ttsPlain = (s, lang) => {
     .replace(/\bU L\b/g, 'ul').replace(/\bO L\b/g, 'ol').replace(/\bL I\b/g, 'li');
   // 25.11.2026 (v4 turbo): узбекское «HTML» — как в разборе «Голос Коди» (имя файла index.html не трогаем).
   if (lang === 'uz') t = t.replace(/(^|[^.\w/<])HTML(?![\w.])/gi, '$1eych-ti-em-el');
+  // 09.12.2026: ☰ — словами («кнопка ☰» → «кнопка меню»), эмодзи — прочь (swapTtsSymbols в tools/build-canon.mjs).
+  if (t.indexOf('\u2630') >= 0) {
+    const menuW = lang === 'ru' ? 'меню' : lang === 'en' ? 'menu' : 'menyu';
+    t = t.replace(/\u2630(\s+)(tugma|кнопк|button)/gi, menuW + '$1$2')
+      .replace(/(tugma\S*|кнопк\S*|button)(\s+)\u2630/gi, '$1$2' + menuW)
+      .replace(/(нажа\S*|нажм\S*|жм\S*)(\s+)\u2630/gi, '$1$2кнопку меню')
+      .replace(/\u2630/g, lang === 'ru' ? 'кнопка меню' : lang === 'en' ? 'the menu button' : 'menyu tugmasi')
+      .replace(/(^\s*|[.!?]\s+)(menyu|меню|кнопк|the menu)/g, (all, p, w) => p + w.charAt(0).toUpperCase() + w.slice(1));
+  }
+  t = t.replace(/[ \t]*[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}\u{FE0F}\u{200D}\u{20E3}]+/gu, '');
   return t.replace(/[ \t]+([.,!?;:])/g, '$1').replace(/[ \t]{2,}/g, ' ');
 };
 const sanitizeForTts = (text, lang) =>
@@ -13506,6 +13516,7 @@ function DomFrame6({ html, css, cls, onLive, cur, press, resetKey, blurKey }) {
       tmp.innerHTML = html;
       const same = (a, b) => a.nodeType === b.nodeType && (a.nodeType !== 1 || (a.tagName === b.tagName && a.getAttribute('data-ji') === b.getAttribute('data-ji') && a.childNodes.length === b.childNodes.length));
       const walk = (a, b) => {
+        if (a.childNodes.length !== b.childNodes.length) return false;   // число узлов body изменилось — перерисовать целиком (иначе b.childNodes[i] — undefined, вылет; 09.12.2026, Урок 28 экран 4)
         for (let i = 0; i < a.childNodes.length; i += 1) if (!same(a.childNodes[i], b.childNodes[i])) return false;
         return true;
       };
@@ -19958,6 +19969,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j14-show .je-page.j13b-shop button.je-el, .r28 .j14-s7 .je-page.j13b-shop button.je-el { min-height: 28px; padding-top: 3px; padding-bottom: 3px; }
   .r28 .j14-s7 .je-page.j13b-shop p.je-el { line-height: 1.22; }
 }
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j14-show .j9-calc .j4-calc-row > .j4-calc-g:not(:last-child) { display: none; }
+  .r28 .j14-show .je-lcell { flex-direction: row; align-items: center; gap: 3px; }
+  .r28 .j14-show .je-html:has(.je-found + .je-found) .je-hrow:not(.je-found) { display: none; }
+  .r28 .j14-show .je-html:has(.je-found) .je-hrow:not(.je-found):not(:has(+ .je-found)):not(.je-found + .je-hrow) { display: none; }
+}
 .r28 .je4-frame.j14b-mpf { pointer-events: none; }
 .r28 .j7-opt .je4-frame, .r28 .j14b-goal .je4-frame { pointer-events: none; }
 .r28 .j14b-files { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -20075,6 +20092,15 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28.has-sheet .j1-sheet .j13-own.j14b-s7 > .kz-col:first-child > .j6b-check { grid-column: 1 / -1; }
   .r28.has-sheet .j14b-s7 .j14b-side .je4-dt { display: none; }
 }
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j14b-h2 .j14b-files { gap: 0; }
+  .r28 .j14b-h2 .j14b-ftabs { display: flex; gap: 2px; height: 24px; padding: 0 2px; }
+  .r28 .j14b-h2 .j14b-ftabs button { flex: none; min-height: 0; height: 100%; padding: 0 10px; border: 0; border-radius: 7px 7px 0 0; background: #E5E7EB; font: 600 11.5px/1 var(--r-mono); color: #4B5563; cursor: pointer; }
+  .r28 .j14b-h2 .j14b-ftabs button.is-on { background: #1E1E1E; color: #F3F4F6; }
+  .r28 .j14b-h2 .j14b-files.is-html .j14b-fc, .r28 .j14b-h2 .j14b-files.is-css .j14b-fh { display: none; }
+  .r28 .j14b-h2 .j14b-files .kz-code { border-top-left-radius: 0; }
+  .r28 .j14b-h2 .j14b-files .kz-code::before { display: none; }
+}
 .r28 .j27-solo > .kz-col:first-child { display: none; }
 .r28 .j27-solo > .kz-col:last-child { flex: 1 1 auto; max-width: 560px; margin: 0 auto; width: 100%; }
 .r28 .j27-opts { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -20165,6 +20191,13 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (min-width: 760px) and (max-height: 760px) {
   .r28 .j28-side .je4-panes { height: 80px; min-height: 0; }
   .r28 .j28-side .je4-pane { min-height: 0; overflow: auto; }
+}
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j27-show .j28-side:not(.j29-side) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; }
+  .r28 .j27-show .j28-side:not(.j29-side) > .kz-br { grid-column: 1 / -1; }
+  .r28 .j27-show .j28-side:not(.j29-side) > .je-dmem { grid-column: 1; grid-row: 2 / span 2; }
+  .r28 .j27-show .j28-side:not(.j29-side) > .je6-vl, .r28 .j27-show .j28-side:not(.j29-side) > .je5-ls { grid-column: 2; min-width: 0; }
+  .r28 .j27-show .j28-side:not(.j29-side) .je5-wait { display: none; }
 }
 .r28 .j1-sheet .kz-code { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #5B6478 transparent; overscroll-behavior-x: contain; }
 .r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)), .r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }

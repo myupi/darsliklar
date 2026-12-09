@@ -895,6 +895,16 @@ const ttsPlain = (s, lang) => {
     .replace(/\bU L\b/g, 'ul').replace(/\bO L\b/g, 'ol').replace(/\bL I\b/g, 'li');
   // 25.11.2026 (v4 turbo): узбекское «HTML» — как в разборе «Голос Коди» (имя файла index.html не трогаем).
   if (lang === 'uz') t = t.replace(/(^|[^.\w/<])HTML(?![\w.])/gi, '$1eych-ti-em-el');
+  // 09.12.2026: ☰ — словами («кнопка ☰» → «кнопка меню»), эмодзи — прочь (swapTtsSymbols в tools/build-canon.mjs).
+  if (t.indexOf('\u2630') >= 0) {
+    const menuW = lang === 'ru' ? 'меню' : lang === 'en' ? 'menu' : 'menyu';
+    t = t.replace(/\u2630(\s+)(tugma|кнопк|button)/gi, menuW + '$1$2')
+      .replace(/(tugma\S*|кнопк\S*|button)(\s+)\u2630/gi, '$1$2' + menuW)
+      .replace(/(нажа\S*|нажм\S*|жм\S*)(\s+)\u2630/gi, '$1$2кнопку меню')
+      .replace(/\u2630/g, lang === 'ru' ? 'кнопка меню' : lang === 'en' ? 'the menu button' : 'menyu tugmasi')
+      .replace(/(^\s*|[.!?]\s+)(menyu|меню|кнопк|the menu)/g, (all, p, w) => p + w.charAt(0).toUpperCase() + w.slice(1));
+  }
+  t = t.replace(/[ \t]*[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}\u{FE0F}\u{200D}\u{20E3}]+/gu, '');
   return t.replace(/[ \t]+([.,!?;:])/g, '$1').replace(/[ \t]{2,}/g, ' ');
 };
 const sanitizeForTts = (text, lang) =>
@@ -18790,6 +18800,22 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j1-sheet .kz-scene.j12b-own > .kz-col { gap: 6px; }
   .r28 .j12b-own .j7-ev { min-height: 32px; }
   .r28 .j12b-own .j6b-check { gap: 0; padding-top: 3px; padding-bottom: 3px; }
+}
+/* Маленький телефон (360×640), показы: «Hisob» — первый и последний шаг, строки кода плотнее; иначе «Память» и консоль уходят под нижние кнопки (09.12.2026) */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j12b-show .j4-calc-row > .j4-calc-g:not(:last-child) { display: none; }
+  .r28 .j12b-show .kz-code .kz-line { line-height: 14px; }
+  .r28 .j12b-show .j1-con-tabs { display: none; }
+  .r28 .j12b-show .j2-box:has(.je-arr) > .j3-type { display: none; }
+  .r28 .j1-sheet:has(.j12b-show) .kz-ask { font-size: 14px; line-height: 1.25; }
+  .r28 .j1-sheet .kz-scene.j12b-show > .kz-col { gap: 4px; }
+  .r28 .j12b-show .j2-mem-row:has(> .j2-box .je-arr) { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-auto-flow: row dense; align-items: start; }
+  .r28 .j12b-show .j2-mem-row > .j2-box:has(.je-arr) { grid-column: 1; grid-row: span 3; }
+  .r28 .j12b-show .j2-mem-row > .j2-box:not(:has(.je-arr)) { grid-column: 2; }
+}
+/* Маленький телефон (360×640), «Свойство в строке», раунд 2: код длиннее — без «Памяти» (массив и так виден в коде), иначе ряд знаков налезает на консоль (09.12.2026) */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j1-sheet .kz-scene.j1-pair.j12b-s3.j12b-r1 .j2-side .j2-mem { display: none; }
 }
 /* ══ JavaScript: правки раскладки по UX-прогону 02.12.2026 (заказчик: «да, всё») — для всех уроков курса, подключается
    последним (после j1.css … j5.css). Телефон, планшет, ноутбук, открытая клавиатура; uz, ru, en. ══ */

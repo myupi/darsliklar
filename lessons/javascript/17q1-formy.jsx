@@ -894,6 +894,16 @@ const ttsPlain = (s, lang) => {
     .replace(/\bU L\b/g, 'ul').replace(/\bO L\b/g, 'ol').replace(/\bL I\b/g, 'li');
   // 25.11.2026 (v4 turbo): узбекское «HTML» — как в разборе «Голос Коди» (имя файла index.html не трогаем).
   if (lang === 'uz') t = t.replace(/(^|[^.\w/<])HTML(?![\w.])/gi, '$1eych-ti-em-el');
+  // 09.12.2026: ☰ — словами («кнопка ☰» → «кнопка меню»), эмодзи — прочь (swapTtsSymbols в tools/build-canon.mjs).
+  if (t.indexOf('\u2630') >= 0) {
+    const menuW = lang === 'ru' ? 'меню' : lang === 'en' ? 'menu' : 'menyu';
+    t = t.replace(/\u2630(\s+)(tugma|кнопк|button)/gi, menuW + '$1$2')
+      .replace(/(tugma\S*|кнопк\S*|button)(\s+)\u2630/gi, '$1$2' + menuW)
+      .replace(/(нажа\S*|нажм\S*|жм\S*)(\s+)\u2630/gi, '$1$2кнопку меню')
+      .replace(/\u2630/g, lang === 'ru' ? 'кнопка меню' : lang === 'en' ? 'the menu button' : 'menyu tugmasi')
+      .replace(/(^\s*|[.!?]\s+)(menyu|меню|кнопк|the menu)/g, (all, p, w) => p + w.charAt(0).toUpperCase() + w.slice(1));
+  }
+  t = t.replace(/[ \t]*[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}\u{FE0F}\u{200D}\u{20E3}]+/gu, '');
   return t.replace(/[ \t]+([.,!?;:])/g, '$1').replace(/[ \t]{2,}/g, ' ');
 };
 const sanitizeForTts = (text, lang) =>
@@ -13577,6 +13587,7 @@ function DomFrame6({ html, css, cls, onLive, cur, press, resetKey, blurKey }) {
       tmp.innerHTML = html;
       const same = (a, b) => a.nodeType === b.nodeType && (a.nodeType !== 1 || (a.tagName === b.tagName && a.getAttribute('data-ji') === b.getAttribute('data-ji') && a.childNodes.length === b.childNodes.length));
       const walk = (a, b) => {
+        if (a.childNodes.length !== b.childNodes.length) return false;   // число узлов body изменилось — перерисовать целиком (иначе b.childNodes[i] — undefined, вылет; 09.12.2026, Урок 28 экран 4)
         for (let i = 0; i < a.childNodes.length; i += 1) if (!same(a.childNodes[i], b.childNodes[i])) return false;
         return true;
       };
@@ -20818,6 +20829,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j14-show .je-page.j13b-shop button.je-el, .r28 .j14-s7 .je-page.j13b-shop button.je-el { min-height: 28px; padding-top: 3px; padding-bottom: 3px; }
   .r28 .j14-s7 .je-page.j13b-shop p.je-el { line-height: 1.22; }
 }
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j14-show .j9-calc .j4-calc-row > .j4-calc-g:not(:last-child) { display: none; }
+  .r28 .j14-show .je-lcell { flex-direction: row; align-items: center; gap: 3px; }
+  .r28 .j14-show .je-html:has(.je-found + .je-found) .je-hrow:not(.je-found) { display: none; }
+  .r28 .j14-show .je-html:has(.je-found) .je-hrow:not(.je-found):not(:has(+ .je-found)):not(.je-found + .je-hrow) { display: none; }
+}
 .r28 .je4-frame.j14b-mpf { pointer-events: none; }
 .r28 .j7-opt .je4-frame, .r28 .j14b-goal .je4-frame { pointer-events: none; }
 .r28 .j14b-files { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -20935,6 +20952,15 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28.has-sheet .j1-sheet .j13-own.j14b-s7 > .kz-col:first-child > .j6b-check { grid-column: 1 / -1; }
   .r28.has-sheet .j14b-s7 .j14b-side .je4-dt { display: none; }
 }
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j14b-h2 .j14b-files { gap: 0; }
+  .r28 .j14b-h2 .j14b-ftabs { display: flex; gap: 2px; height: 24px; padding: 0 2px; }
+  .r28 .j14b-h2 .j14b-ftabs button { flex: none; min-height: 0; height: 100%; padding: 0 10px; border: 0; border-radius: 7px 7px 0 0; background: #E5E7EB; font: 600 11.5px/1 var(--r-mono); color: #4B5563; cursor: pointer; }
+  .r28 .j14b-h2 .j14b-ftabs button.is-on { background: #1E1E1E; color: #F3F4F6; }
+  .r28 .j14b-h2 .j14b-files.is-html .j14b-fc, .r28 .j14b-h2 .j14b-files.is-css .j14b-fh { display: none; }
+  .r28 .j14b-h2 .j14b-files .kz-code { border-top-left-radius: 0; }
+  .r28 .j14b-h2 .j14b-files .kz-code::before { display: none; }
+}
 .r28 .j27-solo > .kz-col:first-child { display: none; }
 .r28 .j27-solo > .kz-col:last-child { flex: 1 1 auto; max-width: 560px; margin: 0 auto; width: 100%; }
 .r28 .j27-opts { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -21026,6 +21052,13 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j28-side .je4-panes { height: 80px; min-height: 0; }
   .r28 .j28-side .je4-pane { min-height: 0; overflow: auto; }
 }
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j27-show .j28-side:not(.j29-side) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; }
+  .r28 .j27-show .j28-side:not(.j29-side) > .kz-br { grid-column: 1 / -1; }
+  .r28 .j27-show .j28-side:not(.j29-side) > .je-dmem { grid-column: 1; grid-row: 2 / span 2; }
+  .r28 .j27-show .j28-side:not(.j29-side) > .je6-vl, .r28 .j27-show .j28-side:not(.j29-side) > .je5-ls { grid-column: 2; min-width: 0; }
+  .r28 .j27-show .j28-side:not(.j29-side) .je5-wait { display: none; }
+}
 .r28 .j29-src { display: flex; flex-direction: column; gap: 1px; padding: 6px 10px; border-radius: 10px; background: #F9FAFB; border: 1px solid #E5E7EB; font: 500 11.5px/1.35 Menlo, Consolas, ui-monospace, monospace; overflow-x: auto; }
 .r28 .j29-sn { font: 700 10.5px/1.2 var(--r-font); color: #6B7280; margin-bottom: 2px; }
 .r28 .j29-ln { white-space: pre; color: #111827; padding: 0 4px; border-radius: 4px; }
@@ -21085,6 +21118,10 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j29-s4.is-norun .j29-side .je4-pane { min-height: 0; overflow: auto; }
   .r28 .j29-s4.is-norun .j29-side .je-pagearea { min-height: 0; }
 }
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j27-show .j29-src:has(.is-hl) .j29-ln:not(.is-hl):not(:has(+ .is-hl)):not(.is-hl + .j29-ln) { display: none; }
+  .r28 .j27-show .j29-side .je5-wait { display: none; }
+}
 .r28 .j30-strip { display: flex; align-items: center; gap: 6px; width: 100%; font: 500 12px/1.3 var(--r-font); text-align: left; }
 .r28 .j30-strip.is-err { color: #B91C1C; font-weight: 700; }
 .r28 .j30-strip i { font-style: normal; color: #6B7280; }
@@ -21131,6 +21168,27 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j30-s8 .j6b-check { font-size: 12px; line-height: 1.25; padding-top: 3px; padding-bottom: 3px; }
   .r28 .j30-s8 .j6b-check * { font-size: inherit; line-height: inherit; }
   .r28 .j30-s8 .j14b-goal { padding-top: 4px; padding-bottom: 4px; font-size: 14px; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j27-show .j30-side .je5-wait, .r28 .j27-show .j30-side .je5-ls { display: none; }
+  .r28 .j27-show.j30-s4 .j4-calc-row > .j4-calc-g:not(:last-child),
+  .r28 .j27-show .j4-calc-row > .j4-calc-g:not(:last-child) { display: none; }
+  .r28 .j27-show .j30-side .je6-vl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .r28 .j27-show .j30-side .je6-vr { min-width: 0; overflow: hidden; white-space: nowrap; }
+  .r28 .j27-show .kz-code .kz-line { line-height: 15px; }
+  .r28 .j27-show .j30-side .je-pagearea { zoom: .88; }
+  .r28 .j27-show .j30-side .je4-dt { height: 56px; min-height: 0; }
+}
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j1-sheet .kz-scene.j13-gap > .kz-col > .j29-tbl { min-height: 0; overflow: auto; }
+}
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j13-gap .j30-side { flex-flow: row wrap; align-content: flex-start; }
+  .r28 .j13-gap .j30-side > .kz-br, .r28 .j13-gap .j30-side > .je-dmem { flex: 0 0 100%; }
+  .r28 .j13-gap .j30-side > .je6-vl, .r28 .j13-gap .j30-side > .je5-ls { flex: 1 1 0; min-width: 0; }
+  .r28 .j13-gap .j30-side .je5-wait { display: none; }
+  .r28 .j13-gap .j30-side .je-pagearea { zoom: .88; }
+  .r28 .j1-sheet:has(.kz-scene.j13-gap .j30-side) .kz-sheet-body > .keys { width: calc(50% - 4px); align-self: flex-start; }
 }
 .r28 .j1-sheet .kz-code { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #5B6478 transparent; overscroll-behavior-x: contain; }
 .r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)), .r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }

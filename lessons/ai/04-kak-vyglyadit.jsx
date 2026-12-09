@@ -895,6 +895,16 @@ const ttsPlain = (s, lang) => {
     .replace(/\bU L\b/g, 'ul').replace(/\bO L\b/g, 'ol').replace(/\bL I\b/g, 'li');
   // 25.11.2026 (v4 turbo): узбекское «HTML» — как в разборе «Голос Коди» (имя файла index.html не трогаем).
   if (lang === 'uz') t = t.replace(/(^|[^.\w/<])HTML(?![\w.])/gi, '$1eych-ti-em-el');
+  // 09.12.2026: ☰ — словами («кнопка ☰» → «кнопка меню»), эмодзи — прочь (swapTtsSymbols в tools/build-canon.mjs).
+  if (t.indexOf('\u2630') >= 0) {
+    const menuW = lang === 'ru' ? 'меню' : lang === 'en' ? 'menu' : 'menyu';
+    t = t.replace(/\u2630(\s+)(tugma|кнопк|button)/gi, menuW + '$1$2')
+      .replace(/(tugma\S*|кнопк\S*|button)(\s+)\u2630/gi, '$1$2' + menuW)
+      .replace(/(нажа\S*|нажм\S*|жм\S*)(\s+)\u2630/gi, '$1$2кнопку меню')
+      .replace(/\u2630/g, lang === 'ru' ? 'кнопка меню' : lang === 'en' ? 'the menu button' : 'menyu tugmasi')
+      .replace(/(^\s*|[.!?]\s+)(menyu|меню|кнопк|the menu)/g, (all, p, w) => p + w.charAt(0).toUpperCase() + w.slice(1));
+  }
+  t = t.replace(/[ \t]*[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}\u{FE0F}\u{200D}\u{20E3}]+/gu, '');
   return t.replace(/[ \t]+([.,!?;:])/g, '$1').replace(/[ \t]{2,}/g, ' ');
 };
 const sanitizeForTts = (text, lang) =>
@@ -9092,7 +9102,9 @@ function useKzLadder(active) {
   }, [pulse]);
   const bump = useCallback(() => setLv((l) => Math.min(3, l + 1)), []);
   const reset = useCallback(() => { setLv(0); asked.current = 0; }, []);
-  return { lv, bump, reset, asked };
+  // clear — новая ступень с нуля (следующий раунд), счёт подсказок для журнала остаётся
+  const clear = useCallback(() => setLv(0), []);
+  return { lv, bump, reset, clear, asked };
 }
 const hintAt = (lv, hints) => (lv > 0 && hints && hints[lv - 1] ? hints[lv - 1] : null);
 const navOf = (p, canGo) => <><BackBtn onPrev={p.prev} /><NextBtn disabled={!canGo} onClick={p.next} /></>;
@@ -10023,7 +10035,8 @@ function CssPage({ els, rules, insp = false, scroll = null, hover: hover0 = null
       props.onTouchStart = () => setHk((k) => (k === el.k ? null : el.k));
       if (hovered(el)) props['data-hover'] = '1';
     }
-    const kids = el.kids ? el.kids.map((k, j) => (typeof k === 'string' ? k : node(Object.assign({ k: (el.k || i) + '-' + j }, k), j))) : el.text;
+    // 09.12.2026: эмодзи в тексте сайта — рисунками (emoR, блок @IKONKALAR-E@).
+    const kids = el.kids ? el.kids.map((k, j) => (typeof k === 'string' ? emoR(k, 'k' + j) : node(Object.assign({ k: (el.k || i) + '-' + j }, k), j))) : emoR(el.text);
     return el.t === 'img' ? React.createElement('img', props) : React.createElement(el.t, props, kids);
   };
   // position: fixed — слой, прилипший к видимой части окна браузера (sticky): страница прокручивается, слой — нет.
@@ -10100,6 +10113,41 @@ function useTypeTask(id, solved) {
   return { msg, setMsg, okNow, setOkNow, lad, st };
 }
 
+
+// @IKONKALAR-E@ — рисунки вместо эмодзи сайтов «ИИ» (09.12.2026); вставляет node tools/ikonkalar/build.mjs.
+const EMO_SVG = {"asbob":"<path d=\"M14 50L38 26\" stroke=\"#64748B\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M36 14a10 10 0 0 0 14 14l-6-6 0-8z\" fill=\"#94A3B8\" stroke=\"#475569\" stroke-width=\"2\"/><path d=\"M48 50L24 26\" stroke=\"#FA4F28\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M14 14l8 2 4 8-6 2-8-4z\" fill=\"#475569\"/>","avatar":"<circle cx=\"32\" cy=\"32\" r=\"30\" fill=\"#FFCC80\"/><path d=\"M12 54c3-10 11-15 20-15s17 5 20 15a30 30 0 0 1-40 0z\" fill=\"#FA4F28\"/><circle cx=\"32\" cy=\"27\" r=\"12\" fill=\"#FDE3C8\"/><path d=\"M20 25c0-8 6-13 12-13s12 5 12 13c-3-4-8-6-12-6s-9 2-12 6z\" fill=\"#5B3A1E\"/><circle cx=\"27.5\" cy=\"28\" r=\"1.8\" fill=\"#3F2A16\"/><circle cx=\"36.5\" cy=\"28\" r=\"1.8\" fill=\"#3F2A16\"/><path d=\"M28 33c2 2 6 2 8 0\" stroke=\"#3F2A16\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>","barg":"<path d=\"M10 54C8 30 22 10 54 8c2 30-14 46-40 46z\" fill=\"#22C55E\" stroke=\"#15803D\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M12 52C24 40 34 28 46 16\" stroke=\"#15803D\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>","belgi":"<circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#22C55E\"/><path d=\"M19 33l9 9 18-19\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","chat":"<path d=\"M10 10h44a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H28l-12 10v-10h-6a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5z\" fill=\"#FA4F28\"/><g fill=\"#FFF\"><circle cx=\"21\" cy=\"27\" r=\"3.5\"/><circle cx=\"32\" cy=\"27\" r=\"3.5\"/><circle cx=\"43\" cy=\"27\" r=\"3.5\"/></g>","chodir":"<path d=\"M6 54L32 10l26 44z\" fill=\"#FA4F28\" stroke=\"#9A3412\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M32 10v44M24 54l8-16 8 16z\" fill=\"#7C2D12\"/><path d=\"M2 56h60\" stroke=\"#15803D\" stroke-width=\"4\" stroke-linecap=\"round\"/>","ichimlik":"<path d=\"M12 24h34v14c0 10-7 16-17 16s-17-6-17-16z\" fill=\"#FFF\" stroke=\"#7C2D12\" stroke-width=\"3\"/><path d=\"M46 28h4a7 7 0 0 1 0 14h-5\" fill=\"none\" stroke=\"#7C2D12\" stroke-width=\"3\"/><path d=\"M16 28h26v8c0 7-5 12-13 12s-13-5-13-12z\" fill=\"#92400E\"/><path d=\"M22 18c-2-3 2-5 0-9M32 18c-2-3 2-5 0-9\" fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-linecap=\"round\"/>","it":"<ellipse cx=\"14\" cy=\"28\" rx=\"7\" ry=\"14\" fill=\"#92400E\"/><ellipse cx=\"50\" cy=\"28\" rx=\"7\" ry=\"14\" fill=\"#92400E\"/><circle cx=\"32\" cy=\"32\" r=\"20\" fill=\"#FDE68A\"/><circle cx=\"25\" cy=\"29\" r=\"2.8\" fill=\"#3F2A16\"/><circle cx=\"39\" cy=\"29\" r=\"2.8\" fill=\"#3F2A16\"/><ellipse cx=\"32\" cy=\"38\" rx=\"5\" ry=\"3.5\" fill=\"#3F2A16\"/><path d=\"M32 41v4M28 46c2 2 6 2 8 0\" stroke=\"#3F2A16\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>","joy":"<path d=\"M32 60C20 45 12 34 12 24a20 20 0 0 1 40 0c0 10-8 21-20 36z\" fill=\"#EF4444\" stroke=\"#B91C1C\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"24\" r=\"8\" fill=\"#FFF\"/>","kalendar":"<rect x=\"8\" y=\"12\" width=\"48\" height=\"44\" rx=\"6\" fill=\"#FFF\" stroke=\"#475569\" stroke-width=\"2.5\"/><path d=\"M8 18a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v8H8z\" fill=\"#EF4444\"/><path d=\"M20 6v12M44 6v12\" stroke=\"#475569\" stroke-width=\"4\" stroke-linecap=\"round\"/><g fill=\"#94A3B8\"><rect x=\"16\" y=\"32\" width=\"7\" height=\"6\" rx=\"1\"/><rect x=\"29\" y=\"32\" width=\"7\" height=\"6\" rx=\"1\"/><rect x=\"42\" y=\"32\" width=\"7\" height=\"6\" rx=\"1\"/><rect x=\"16\" y=\"43\" width=\"7\" height=\"6\" rx=\"1\"/><rect x=\"29\" y=\"43\" width=\"7\" height=\"6\" rx=\"1\"/></g><rect x=\"42\" y=\"43\" width=\"7\" height=\"6\" rx=\"1\" fill=\"#FA4F28\"/>","karta":"<rect x=\"5\" y=\"14\" width=\"54\" height=\"36\" rx=\"6\" fill=\"#6366F1\"/><rect x=\"5\" y=\"22\" width=\"54\" height=\"7\" fill=\"#1E1B4B\"/><rect x=\"11\" y=\"36\" width=\"12\" height=\"8\" rx=\"2\" fill=\"#FBBF24\"/><path d=\"M30 40h20\" stroke=\"#C7D2FE\" stroke-width=\"3\" stroke-linecap=\"round\"/>","kitob":"<path d=\"M8 12c8-3 17-3 24 3v41c-7-6-16-6-24-3z\" fill=\"#3B82F6\"/><path d=\"M56 12c-8-3-17-3-24 3v41c7-6 16-6 24-3z\" fill=\"#60A5FA\"/><path d=\"M14 22c5-1 9-1 13 1M14 30c5-1 9-1 13 1M37 23c4-2 8-2 13-1M37 31c4-2 8-2 13-1\" stroke=\"#DBEAFE\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>","krossovka":"<path d=\"M6 40c0-6 2-14 6-18l8 2c4 6 10 8 18 8l14 4c6 2 10 5 10 10v2H6z\" fill=\"#FA4F28\" stroke=\"#9A3412\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M4 46h58v6c0 2-2 4-4 4H8c-2 0-4-2-4-4z\" fill=\"#F8FAFC\" stroke=\"#64748B\" stroke-width=\"2.5\"/><path d=\"M22 28l6 6M28 26l6 6M34 26l4 4\" stroke=\"#FFF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M12 24l8 2\" stroke=\"#9A3412\" stroke-width=\"3\"/>","kubok":"<path d=\"M20 10h24v14c0 9-5 16-12 16s-12-7-12-16z\" fill=\"#FBBF24\" stroke=\"#B45309\" stroke-width=\"2.5\"/><path d=\"M20 16h-8c0 8 4 12 9 13M44 16h8c0 8-4 12-9 13\" fill=\"none\" stroke=\"#B45309\" stroke-width=\"2.5\"/><rect x=\"28\" y=\"40\" width=\"8\" height=\"8\" fill=\"#D97706\"/><rect x=\"18\" y=\"48\" width=\"28\" height=\"8\" rx=\"2\" fill=\"#92400E\"/><path d=\"M32 16l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z\" fill=\"#FFF\"/>","lampa":"<path d=\"M32 4a18 18 0 0 0-10 33c2 2 3 4 3 7h14c0-3 1-5 3-7A18 18 0 0 0 32 4z\" fill=\"#FDE047\" stroke=\"#CA8A04\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><rect x=\"24\" y=\"46\" width=\"16\" height=\"6\" rx=\"2\" fill=\"#94A3B8\"/><rect x=\"26\" y=\"54\" width=\"12\" height=\"5\" rx=\"2\" fill=\"#64748B\"/><path d=\"M28 30l4 6 4-6\" fill=\"none\" stroke=\"#CA8A04\" stroke-width=\"2.5\"/>","mashina":"<path d=\"M8 40v-8l6-12c1-3 4-4 7-4h22c3 0 6 1 7 4l6 12v8z\" fill=\"#EF4444\" stroke=\"#991B1B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M17 30l4-9h22l4 9z\" fill=\"#BAE6FD\"/><rect x=\"6\" y=\"38\" width=\"52\" height=\"8\" rx=\"3\" fill=\"#B91C1C\"/><circle cx=\"18\" cy=\"48\" r=\"7\" fill=\"#1E293B\"/><circle cx=\"46\" cy=\"48\" r=\"7\" fill=\"#1E293B\"/><circle cx=\"18\" cy=\"48\" r=\"3\" fill=\"#CBD5E1\"/><circle cx=\"46\" cy=\"48\" r=\"3\" fill=\"#CBD5E1\"/>","meva":"<path d=\"M32 18c-6-4-22-3-22 15s11 25 17 25c2 0 3-1 5-1s3 1 5 1c6 0 17-7 17-25S38 14 32 18z\" fill=\"#EF4444\"/><path d=\"M32 18c0-6 2-10 6-12\" stroke=\"#7C2D12\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M36 12c4-5 11-5 13-2-3 4-9 5-13 2z\" fill=\"#22C55E\"/><ellipse cx=\"21\" cy=\"30\" rx=\"3\" ry=\"6\" fill=\"#FCA5A5\"/>","mikrofon":"<rect x=\"22\" y=\"4\" width=\"20\" height=\"32\" rx=\"10\" fill=\"#94A3B8\" stroke=\"#334155\" stroke-width=\"2.5\"/><path d=\"M22 16h20M22 24h20\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M14 30a18 18 0 0 0 36 0\" fill=\"none\" stroke=\"#334155\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M32 48v10M22 60h20\" stroke=\"#334155\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>","mold":"<path d=\"M32 6C17 6 6 17 6 30c0 12 9 19 17 17 5-1 5 4 3 7-2 4 2 6 7 6 15 0 25-13 25-28C58 18 47 6 32 6z\" fill=\"#FDE68A\" stroke=\"#B45309\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"26\" r=\"5\" fill=\"#EF4444\"/><circle cx=\"31\" cy=\"17\" r=\"5\" fill=\"#3B82F6\"/><circle cx=\"44\" cy=\"22\" r=\"5\" fill=\"#22C55E\"/><circle cx=\"46\" cy=\"37\" r=\"5\" fill=\"#A855F7\"/>","murabbiy":"<rect x=\"34\" y=\"8\" width=\"26\" height=\"18\" rx=\"2\" fill=\"#15803D\" stroke=\"#14532D\" stroke-width=\"2\"/><path d=\"M39 14h12M39 19h8\" stroke=\"#DCFCE7\" stroke-width=\"2\"/><circle cx=\"22\" cy=\"22\" r=\"10\" fill=\"#FDE3C8\"/><path d=\"M12 20c0-7 5-10 10-10s10 3 10 10c-3-3-6-4-10-4s-7 1-10 4z\" fill=\"#3F2A16\"/><path d=\"M6 58c0-12 7-20 16-20s16 8 16 20z\" fill=\"#3B82F6\"/><path d=\"M30 44l10-12\" stroke=\"#FDE3C8\" stroke-width=\"4\" stroke-linecap=\"round\"/>","nota":"<path d=\"M24 46V12l28-6v32\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"5\" stroke-linejoin=\"round\"/><ellipse cx=\"17\" cy=\"47\" rx=\"9\" ry=\"7\" fill=\"#7C3AED\"/><ellipse cx=\"45\" cy=\"40\" rx=\"9\" ry=\"7\" fill=\"#7C3AED\"/><path d=\"M24 20l28-6\" stroke=\"#7C3AED\" stroke-width=\"5\"/>","olov":"<path d=\"M32 4c4 10 16 16 16 32a16 16 0 0 1-32 0c0-8 4-12 7-16 0 6 3 9 6 9-3-9 0-18 3-25z\" fill=\"#F97316\"/><path d=\"M32 30c3 6 8 8 8 16a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 2 4 3 4-1-4 0-8 1-12z\" fill=\"#FDE047\"/>","ovqat":"<path d=\"M6 30h52c0 14-11 24-26 24S6 44 6 30z\" fill=\"#FB923C\" stroke=\"#C2410C\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M8 30h48\" stroke=\"#FDE68A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M22 22c-3-4 3-6 0-11M32 22c-3-4 3-6 0-11M42 22c-3-4 3-6 0-11\" fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-linecap=\"round\"/>","oyin":"<path d=\"M18 18h28c8 0 13 8 14 20 1 9-3 14-8 14-4 0-6-4-9-8H21c-3 4-5 8-9 8-5 0-9-5-8-14 1-12 6-20 14-20z\" fill=\"#334155\"/><path d=\"M19 27v12M13 33h12\" stroke=\"#FFF\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"43\" cy=\"29\" r=\"3.5\" fill=\"#22C55E\"/><circle cx=\"49\" cy=\"35\" r=\"3.5\" fill=\"#EF4444\"/>","pitsa":"<path d=\"M32 58L6 12c16-8 36-8 52 0z\" fill=\"#FBBF24\" stroke=\"#D97706\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M8 14c15-7 33-7 48 0\" stroke=\"#B45309\" stroke-width=\"5\" fill=\"none\"/><circle cx=\"24\" cy=\"24\" r=\"4.5\" fill=\"#DC2626\"/><circle cx=\"38\" cy=\"26\" r=\"4.5\" fill=\"#DC2626\"/><circle cx=\"31\" cy=\"38\" r=\"4\" fill=\"#DC2626\"/><circle cx=\"32\" cy=\"22\" r=\"1.8\" fill=\"#15803D\"/><circle cx=\"27\" cy=\"32\" r=\"1.8\" fill=\"#15803D\"/>","pul":"<rect x=\"4\" y=\"16\" width=\"56\" height=\"32\" rx=\"4\" fill=\"#22C55E\" stroke=\"#15803D\" stroke-width=\"2.5\"/><circle cx=\"32\" cy=\"32\" r=\"9\" fill=\"#BBF7D0\"/><path d=\"M32 26v12M29 29h5a2 2 0 0 1 0 4h-4a2 2 0 0 0 0 4h5\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"13\" cy=\"32\" r=\"3\" fill=\"#BBF7D0\"/><circle cx=\"51\" cy=\"32\" r=\"3\" fill=\"#BBF7D0\"/>","qalqon":"<path d=\"M32 4l22 8v16c0 14-9 25-22 32C19 53 10 42 10 28V12z\" fill=\"#2563EB\" stroke=\"#1E3A8A\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M22 31l7 7 13-14\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","qol":"<rect x=\"6\" y=\"44\" width=\"22\" height=\"12\" rx=\"3\" fill=\"#64748B\"/><path d=\"M17 44V30l16-14\" stroke=\"#94A3B8\" stroke-width=\"8\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"17\" cy=\"30\" r=\"5\" fill=\"#475569\"/><circle cx=\"33\" cy=\"16\" r=\"5\" fill=\"#475569\"/><path d=\"M38 12l10-6M38 20l12 2\" stroke=\"#FA4F28\" stroke-width=\"4\" stroke-linecap=\"round\"/>","raketa":"<path d=\"M32 4c9 7 13 17 13 28v14H19V32C19 21 23 11 32 4z\" fill=\"#ECEFF4\"/><path d=\"M32 4c4 3 7 7 9 12H23c2-5 5-9 9-12z\" fill=\"#FA4F28\"/><circle cx=\"32\" cy=\"27\" r=\"6\" fill=\"#38BDF8\" stroke=\"#1E3A5F\" stroke-width=\"2.5\"/><path d=\"M19 34l-8 10v6l8-4zM45 34l8 10v6l-8-4z\" fill=\"#FA4F28\"/><rect x=\"26\" y=\"46\" width=\"12\" height=\"4\" rx=\"1\" fill=\"#94A3B8\"/><path d=\"M27 50h10l-2 8c-1 3-5 3-6 0z\" fill=\"#FBBF24\"/><path d=\"M30 50h4l-1 6c0 1-2 1-2 0z\" fill=\"#FA4F28\"/>","robot":"<path d=\"M32 6v8\" stroke=\"#475569\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"6\" r=\"3.5\" fill=\"#FA4F28\"/><rect x=\"12\" y=\"14\" width=\"40\" height=\"30\" rx=\"8\" fill=\"#CBD5E1\" stroke=\"#475569\" stroke-width=\"2.5\"/><circle cx=\"24\" cy=\"28\" r=\"5\" fill=\"#38BDF8\"/><circle cx=\"40\" cy=\"28\" r=\"5\" fill=\"#38BDF8\"/><rect x=\"24\" y=\"36\" width=\"16\" height=\"3\" rx=\"1.5\" fill=\"#475569\"/><rect x=\"18\" y=\"46\" width=\"28\" height=\"14\" rx=\"4\" fill=\"#94A3B8\"/>","samolyot":"<path d=\"M56 8c-3-3-8-1-11 2L35 20 12 14l-5 5 19 11-9 10-7-1-4 4 10 5 5 10 4-4-1-7 10-9 11 19 5-5-6-23 10-10c3-3 5-8 2-11z\" fill=\"#0EA5E9\" stroke=\"#0369A1\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>","savat":"<path d=\"M4 10h9l7 32h30l6-22H17\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M18 20h38l-6 20H22z\" fill=\"#93C5FD\"/><circle cx=\"24\" cy=\"52\" r=\"5\" fill=\"#334155\"/><circle cx=\"46\" cy=\"52\" r=\"5\" fill=\"#334155\"/>","savol":"<circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#8B5CF6\"/><path d=\"M23 24a9 9 0 1 1 13 8c-3 2-4 3-4 7\" fill=\"none\" stroke=\"#FFF\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"48\" r=\"3.8\" fill=\"#FFF\"/>","shar":"<ellipse cx=\"32\" cy=\"24\" rx=\"17\" ry=\"20\" fill=\"#EF4444\"/><path d=\"M29 44h6l-3 4z\" fill=\"#B91C1C\"/><path d=\"M32 48c-4 4 4 7 0 12\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><ellipse cx=\"25\" cy=\"16\" rx=\"4\" ry=\"6\" fill=\"#FCA5A5\"/>","shaxmat":"<circle cx=\"32\" cy=\"14\" r=\"8\" fill=\"#1E293B\"/><path d=\"M26 22h12l3 20H23z\" fill=\"#1E293B\"/><rect x=\"16\" y=\"44\" width=\"32\" height=\"10\" rx=\"3\" fill=\"#334155\"/><path d=\"M21 42h22\" stroke=\"#475569\" stroke-width=\"4\" stroke-linecap=\"round\"/>","shifo":"<rect x=\"8\" y=\"16\" width=\"48\" height=\"38\" rx=\"6\" fill=\"#FFF\" stroke=\"#475569\" stroke-width=\"2.5\"/><path d=\"M24 16v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2.5\"/><path d=\"M28 25h8v8h8v8h-8v8h-8v-8h-8v-8h8z\" fill=\"#EF4444\"/>","shirinlik":"<path d=\"M14 34h36l-5 22H19z\" fill=\"#F472B6\"/><path d=\"M20 34l3 22M28 34l1 22M36 34l-1 22M44 34l-3 22\" stroke=\"#DB2777\" stroke-width=\"2\"/><path d=\"M12 34c0-8 6-12 10-12 2-7 7-10 10-10s8 3 10 10c4 0 10 4 10 12z\" fill=\"#FEF3C7\" stroke=\"#F59E0B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"10\" r=\"4\" fill=\"#EF4444\"/>","soat":"<circle cx=\"32\" cy=\"32\" r=\"26\" fill=\"#FFF\" stroke=\"#2563EB\" stroke-width=\"5\"/><path d=\"M32 16v16l11 7\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"3\" fill=\"#FA4F28\"/>","sovga":"<rect x=\"9\" y=\"26\" width=\"46\" height=\"30\" rx=\"3\" fill=\"#EF4444\"/><rect x=\"6\" y=\"18\" width=\"52\" height=\"11\" rx=\"3\" fill=\"#F87171\"/><rect x=\"28\" y=\"18\" width=\"8\" height=\"38\" fill=\"#FBBF24\"/><path d=\"M32 18c-4-9-14-11-14-5s10 5 14 5zM32 18c4-9 14-11 14-5s-10 5-14 5z\" fill=\"none\" stroke=\"#FBBF24\" stroke-width=\"4\" stroke-linejoin=\"round\"/>","suv":"<path d=\"M4 26c7-7 14-7 21 0s14 7 21 0 11-7 14-4v10c-3-3-7-3-14 4s-14 7-21 0-14-7-21 0z\" fill=\"#38BDF8\"/><path d=\"M4 42c7-7 14-7 21 0s14 7 21 0 11-7 14-4v14H4z\" fill=\"#0284C7\"/>","telefon":"<path d=\"M17 6c4-1 7 2 9 8l2 6c1 3-1 5-4 7 2 6 7 11 13 13 2-3 4-5 7-4l6 2c6 2 9 5 8 9-1 6-6 10-12 10C29 57 7 35 7 18 7 12 11 7 17 6z\" fill=\"#22C55E\" stroke=\"#15803D\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>","top":"<circle cx=\"32\" cy=\"32\" r=\"26\" fill=\"#FFF\" stroke=\"#111827\" stroke-width=\"2.5\"/><path d=\"M32 22l9.5 7-3.6 11.2H26.1L22.5 29z\" fill=\"#111827\"/><path d=\"M32 22v-8M41.5 29l7.6-2.5M37.9 40.2l4.7 6.5M26.1 40.2l-4.7 6.5M22.5 29l-7.6-2.5\" stroke=\"#111827\" stroke-width=\"2\"/><path d=\"M26 7.5l6 6.5 6-6.5a26 26 0 0 0-12 0zM49.1 26.5l8.3 3.6a26 26 0 0 0-3.7-11.4zM42.6 46.7l.4 9a26 26 0 0 0 9.7-7.2zM21.4 46.7l-10.1 1.8a26 26 0 0 0 9.7 7.2zM14.9 26.5L10.3 18.7a26 26 0 0 0-3.7 11.4z\" fill=\"#111827\"/>","tort":"<rect x=\"10\" y=\"30\" width=\"44\" height=\"24\" rx=\"4\" fill=\"#F9A8D4\" stroke=\"#BE185D\" stroke-width=\"2.5\"/><path d=\"M10 38c6 4 10-4 15 0s10-4 15 0 10-4 14 0\" stroke=\"#FFF\" stroke-width=\"3\" fill=\"none\"/><rect x=\"22\" y=\"18\" width=\"4\" height=\"12\" fill=\"#60A5FA\"/><rect x=\"38\" y=\"18\" width=\"4\" height=\"12\" fill=\"#60A5FA\"/><path d=\"M24 10c2 3 2 5 0 7-2-2-2-4 0-7zM40 10c2 3 2 5 0 7-2-2-2-4 0-7z\" fill=\"#F59E0B\"/><rect x=\"6\" y=\"54\" width=\"52\" height=\"4\" rx=\"2\" fill=\"#CBD5E1\"/>","uchqun":"<path d=\"M26 6l5 16 16 5-16 5-5 16-5-16-16-5 16-5z\" fill=\"#FBBF24\"/><path d=\"M48 34l3 9 9 3-9 3-3 9-3-9-9-3 9-3z\" fill=\"#FDE047\"/><path d=\"M50 6l2 6 6 2-6 2-2 6-2-6-6-2 6-2z\" fill=\"#FCD34D\"/>","yulduz":"<path d=\"M32 4l8 17 18 2-13 13 4 19-17-9-17 9 4-19L6 23l18-2z\" fill=\"#FBBF24\" stroke=\"#F59E0B\" stroke-width=\"2\" stroke-linejoin=\"round\"/>","yurak":"<path d=\"M32 56S6 40 6 22C6 13 13 8 20 8c6 0 10 4 12 8 2-4 6-8 12-8 7 0 14 5 14 14 0 18-26 34-26 34z\" fill=\"#EF4444\" stroke=\"#B91C1C\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>"};
+const EMO_MAP = {"✅":"belgi","✔":"belgi","📞":"telefon","📱":"telefon","📍":"joy","🗺":"joy","🕘":"soat","🕒":"soat","⏰":"soat","🗓":"kalendar","📅":"kalendar","🔥":"olov","❓":"savol","🎁":"sovga","🧸":"sovga","🛡":"qalqon","📚":"kitob","📖":"kitob","📘":"kitob","📗":"kitob","📜":"kitob","📋":"kitob","📊":"kitob","🎮":"oyin","🕹":"oyin","👾":"oyin","🎨":"mold","🖌":"mold","✏":"mold","💳":"karta","🎟":"karta","💸":"pul","🏊":"suv","🌊":"suv","🏖":"suv","🎈":"shar","♟":"shaxmat","🧁":"shirinlik","🍪":"shirinlik","🍦":"shirinlik","🍫":"shirinlik","🎂":"tort","🍰":"tort","🍓":"meva","🍎":"meva","🍜":"ovqat","🍲":"ovqat","🍚":"ovqat","🍛":"ovqat","🥞":"ovqat","🥐":"ovqat","🍔":"ovqat","☕":"ichimlik","🥤":"ichimlik","🍵":"ichimlik","✨":"uchqun","⚡":"uchqun","💥":"uchqun","⭐":"yulduz","💡":"lampa","✈":"samolyot","🏎":"mashina","🛵":"mashina","🚚":"mashina","🌳":"barg","💊":"shifo","🦷":"shifo","🧑‍⚕":"shifo","🎵":"nota","💃":"nota","🕺":"nota","💬":"chat","⚽":"top","🏀":"top","🎾":"top","🛝":"top","🤖":"robot","🏆":"kubok","🏅":"kubok","🍕":"pitsa","⛺":"chodir","🐾":"it","🎤":"mikrofon","👟":"krossovka","🏃":"krossovka","🛒":"savat","🛍":"savat","🔧":"asbob","📐":"asbob","🧱":"asbob","🌌":"yulduz","🚀":"raketa","👩‍🏫":"murabbiy","🧑‍🏫":"murabbiy","👨‍🏫":"murabbiy","🧑‍🍳":"avatar","👩‍🍳":"avatar","👧":"avatar","👥":"avatar","🦸":"avatar","🤝":"qol","♥":"yurak","❤":"yurak","👉":null};
+// @/IKONKALAR-E@
+// Эмодзи на сайтах «ИИ» → рисунки (09.12.2026: «давай уберем в целом и это и эмодзи»). \u2630 \u2713 \u2715 \u2717 — текст, не эмодзи.
+const EMO_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}]\uFE0F?(?:\u200D[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?)*/gu;
+const emoSplit = (s) => {
+  const str = String(s); const out = []; let last = 0; let hit = false;
+  str.replace(EMO_RE, (m, off) => {
+    const key = m.replace(/\uFE0F/g, '');
+    if (/^[\u2630\u2713\u2715\u2717]$/.test(key)) return m;
+    hit = true;
+    let a = str.slice(last, off);
+    const name = EMO_MAP[key] || EMO_MAP[key.split('\u200D')[0]] || null;
+    if (!name && !a.trim() && out.length === 0) a = '';
+    if (a) out.push(a);
+    if (name) out.push({ emo: name });
+    last = off + m.length;
+    if (!name && str.charAt(last) === ' ' && (!a || /\s$/.test(a))) last += 1;
+    return m;
+  });
+  if (!hit) return null;
+  if (last < str.length) out.push(str.slice(last));
+  return out;
+};
+const EMO_URI = {};
+const emoSrc = (n) => EMO_URI[n] || (EMO_URI[n] = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' + (EMO_SVG[n] || '') + '</svg>'));
+const EMO_ST = { width: '1em', height: '1em', verticalAlign: '-0.15em', display: 'inline-block' };
+const emoR = (s, key) => {
+  if (typeof s !== 'string') return s;
+  const p = emoSplit(s);
+  if (!p) return s;
+  return p.map((x, i) => (typeof x === 'string' ? x : React.createElement('img', { key: (key || 'e') + i, className: 'emo', src: emoSrc(x.emo), alt: '', draggable: false, style: EMO_ST })));
+};
 
 // ── ФАЙЛЫ УРОКА: картинки сайта лагеря (свои SVG, имена — как у файлов сайта; как в уроке 4) ───────
 const svgUri = (s) => 'data:image/svg+xml,' + encodeURIComponent(s);
@@ -10450,6 +10498,9 @@ const titleOf = (what) => capS(String(what || '').replace(/\s*(sayti|saytini|say
 // Одна тема без вида («Futbol haqida sayt») — имя темы: «Futbol».
 const topicName = (what) => capS(titleOf(what).replace(/\s*haqida.*$/i, '').replace(/^(про|о|об)\s+/i, '').replace(/^(a|an|the)\s+/i, '').replace(/^about\s+/i, '').trim());
 const Q3 = (uz, ru, en) => L3(uz, ru, en);
+// 09.12.2026: эмодзи — отдельно от текста (в трёхъязычных строках, которые читает студия озвучки, эмодзи нет); на экране
+// он рисуется рисунком (emoR в движке). after — эмодзи после текста.
+const QE = (em, q, after) => ({ uz: after ? q.uz + ' ' + em : em + ' ' + q.uz, ru: after ? q.ru + ' ' + em : em + ' ' + q.ru, en: after ? q.en + ' ' + em : em + ' ' + q.en });
 const CARD = (ic, h, p) => ({ ic, h, p });
 // Виды продукта: меню, карточки, плашка и подзаголовок, которые ИИ сам придумывает под вид сайта.
 const KINDS = [
@@ -10509,10 +10560,10 @@ const AI_TXT = {
   subCome: Q3('Sizni kutamiz! Manzil va vaqt quyida.', 'Ждём тебя! Адрес и время ниже.', 'We’re waiting for you! Address and time below.'),
   subTell: Q3('Qachon, qayerda va qanday: hammasi shu yerda.', 'Когда, где и как: всё здесь.', 'When, where and how: it’s all here.'),
   gJoin: Q3("Ro'yxatdan o'tish", 'Запись', 'Sign up'), inName: Q3('Ismingiz', 'Твоё имя', 'Your name'), inClass: Q3('Sinfingiz', 'Твой класс', 'Your class'), send: Q3('Yuborish', 'Отправить', 'Send'),
-  gCall: Q3("Biz bilan bog'laning", 'Свяжись с нами', 'Contact us'), phone: Q3('📞 +998 90 123 45 67', '📞 +998 90 123 45 67', '📞 +998 90 123 45 67'), hours: Q3('🕘 Har kuni 9:00–18:00', '🕘 Каждый день 9:00–18:00', '🕘 Every day 9:00–18:00'),
+  gCall: Q3("Biz bilan bog'laning", 'Свяжись с нами', 'Contact us'), phone: QE('📞', Q3('+998 90 123 45 67', '+998 90 123 45 67', '+998 90 123 45 67')), hours: QE('🕘', Q3('Har kuni 9:00–18:00', 'Каждый день 9:00–18:00', 'Every day 9:00–18:00')),
   gOrder: Q3('Buyurtma', 'Заказ', 'Order'), orderBtn: Q3('Buyurtma', 'Заказать', 'Order'),
-  gTell: Q3('Qachon va qayerda', 'Когда и где', 'When and where'), date: Q3('📅 15-may, soat 10:00', '📅 15 мая, 10:00', '📅 May 15, 10:00'), place: Q3('📍 Maktab katta zali', '📍 Большой зал школы', '📍 The school main hall'),
-  gCome: Q3('Bizga keling', 'Приходи к нам', 'Come visit'), addr: Q3("📍 Toshkent, Navoiy ko'chasi 12", '📍 Ташкент, ул. Навои 12', '📍 Tashkent, 12 Navoi street'), map: Q3("Xaritada ko'rish", 'Открыть карту', 'Open the map'),
+  gTell: Q3('Qachon va qayerda', 'Когда и где', 'When and where'), date: QE('📅', Q3('15-may, soat 10:00', '15 мая, 10:00', 'May 15, 10:00')), place: QE('📍', Q3('Maktab katta zali', 'Большой зал школы', 'The school main hall')),
+  gCome: Q3('Bizga keling', 'Приходи к нам', 'Come visit'), addr: QE('📍', Q3("Toshkent, Navoiy ko'chasi 12", 'Ташкент, ул. Навои 12', 'Tashkent, 12 Navoi street')), map: Q3("Xaritada ko'rish", 'Открыть карту', 'Open the map'),
   foot: Q3('© 2026 {t}. Barcha huquqlar himoyalangan.', '© 2026 {t}. Все права защищены.', '© 2026 {t}. All rights reserved.'),
   noName: Q3('Sizning loyihangiz', 'Ваш проект', 'Your project')
 };
@@ -10572,8 +10623,8 @@ function audOf(who) {
 }
 const AUD_TXT = {
   sub: {
-    kids: Q3("Keling, birga o'ynaymiz va o'rganamiz! 🎈", 'Давай играть и учиться вместе! 🎈', 'Let’s play and learn together! 🎈'),
-    teens: Q3("Do'stlaringni chaqir, birga zo'rroq! 🔥", 'Зови друзей — вместе круче! 🔥', 'Bring your friends, it’s better together! 🔥'),
+    kids: QE('🎈', Q3("Keling, birga o'ynaymiz va o'rganamiz!", 'Давай играть и учиться вместе!', 'Let’s play and learn together!'), 1),
+    teens: QE('🔥', Q3("Do'stlaringni chaqir, birga zo'rroq!", 'Зови друзей — вместе круче!', 'Bring your friends, it’s better together!'), 1),
     parents: Q3('Farzandingiz uchun xavfsiz, foydali va qulay.', 'Безопасно, полезно и удобно для вашего ребёнка.', 'Safe, useful and convenient for your child.'),
     old: Q3("Hammasi oddiy va tushunarli. Savol bo'lsa, qo'ng'iroq qiling.", 'Всё просто и понятно. Есть вопросы — позвоните.', 'Simple and clear. Questions? Just give us a call.'),
     teach: Q3('Dars uchun tayyor reja va materiallar.', 'Готовый план и материалы для урока.', 'A ready plan and materials for your class.'),
@@ -10587,11 +10638,11 @@ const AUD_TXT = {
     all: Q3('Hamma uchun', 'Для всех', 'For everyone'), age: Q3('{a} yosh uchun', 'Для {a} лет', 'Ages {a}'), grade: Q3('{a}-sinflar uchun', 'Для {a} классов', 'Grades {a}')
   },
   parH: Q3('Ota-onalar uchun', 'Родителям', 'For parents'),
-  par: [Q3('🛡️ Tajribali ustozlar va xavfsiz joy', '🛡️ Опытные наставники и безопасное место', '🛡️ Experienced staff and a safe place'),
-    Q3('💳 Narxlar ochiq va tushunarli', '💳 Понятные и открытые цены', '💳 Clear and open prices'),
-    Q3('🕒 Jadval: darsdan keyin, 15:00–17:00', '🕒 Расписание: после уроков, 15:00–17:00', '🕒 Schedule: after school, 3–5 pm')],
+  par: [QE('🛡️', Q3('Tajribali ustozlar va xavfsiz joy', 'Опытные наставники и безопасное место', 'Experienced staff and a safe place')),
+    QE('💳', Q3('Narxlar ochiq va tushunarli', 'Понятные и открытые цены', 'Clear and open prices')),
+    QE('🕒', Q3('Jadval: darsdan keyin, 15:00–17:00', 'Расписание: после уроков, 15:00–17:00', 'Schedule: after school, 3–5 pm'))],
   telH: Q3("Savolingiz bormi?", 'Есть вопросы?', 'Got questions?'),
-  tel: Q3("📞 +998 90 123 45 67: qo'ng'iroq qiling, hammasini tushuntiramiz.", '📞 +998 90 123 45 67 — позвоните, всё объясним.', '📞 +998 90 123 45 67: call us and we’ll explain everything.')
+  tel: QE('📞', Q3("+998 90 123 45 67: qo'ng'iroq qiling, hammasini tushuntiramiz.", '+998 90 123 45 67 — позвоните, всё объясним.', '+998 90 123 45 67: call us and we’ll explain everything.'))
 };
 // Облик под зрителя: шрифт, цвета, размеры (как настоящий ИИ меняет дизайн под аудиторию).
 const audCss = (key, C1, C2, bg) => ({
@@ -10654,13 +10705,13 @@ function insOf(inside) {
   return { blocks: found, vague: !found.length && RE_VAGUE_IN.test(t), price: pm ? pm[1].trim() + ' ' + pm[2] : null, phone: ph ? ph[0].trim() : null, text: String(inside).trim() };
 }
 const INS_TXT = {
-  menu: [Q3("🍕 Margarita · 45 000 so'm", '🍕 Маргарита · 45 000 сум', '🍕 Margherita · 45,000 sum'), Q3("🍔 Burger · 35 000 so'm", '🍔 Бургер · 35 000 сум', '🍔 Burger · 35,000 sum'), Q3("🥤 Sharbat · 10 000 so'm", '🥤 Сок · 10 000 сум', '🥤 Juice · 10,000 sum')],
+  menu: [QE('🍕', Q3("Margarita · 45 000 so'm", 'Маргарита · 45 000 сум', 'Margherita · 45,000 sum')), QE('🍔', Q3("Burger · 35 000 so'm", 'Бургер · 35 000 сум', 'Burger · 35,000 sum')), QE('🥤', Q3("Sharbat · 10 000 so'm", 'Сок · 10 000 сум', 'Juice · 10,000 sum'))],
   // Меню по теме сайта (13.11.2026: пицца в книжном магазине и у сладостей сбивала с толку).
   menus: [
-    { re: /shirinlik|tort|novvoy|pishiriq|сладост|торт|пекар|кондитер|выпечк|sweet|cake|bak/, items: [Q3("🎂 Tort · 120 000 so'm", '🎂 Торт · 120 000 сум', '🎂 Cake · 120,000 sum'), Q3("🧁 Keks · 15 000 so'm", '🧁 Кекс · 15 000 сум', '🧁 Cupcake · 15,000 sum'), Q3("🍪 Pechene · 8 000 so'm", '🍪 Печенье · 8 000 сум', '🍪 Cookies · 8,000 sum')] },
-    { re: /muzqaymoq|морожен|ice cream/, items: [Q3("🍦 Vanilli · 12 000 so'm", '🍦 Ванильное · 12 000 сум', '🍦 Vanilla · 12,000 sum'), Q3("🍫 Shokoladli · 14 000 so'm", '🍫 Шоколадное · 14 000 сум', '🍫 Chocolate · 14,000 sum'), Q3("🍓 Qulupnayli · 14 000 so'm", '🍓 Клубничное · 14 000 сум', '🍓 Strawberry · 14,000 sum')] },
-    { re: /kitob|книг|book/, items: [Q3("📖 Sarguzasht kitobi · 45 000 so'm", '📖 Приключения · 45 000 сум', '📖 Adventure book · 45,000 sum'), Q3("📘 Ensiklopediya · 90 000 so'm", '📘 Энциклопедия · 90 000 сум', '📘 Encyclopedia · 90,000 sum'), Q3("📗 Ertaklar · 30 000 so'm", '📗 Сказки · 30 000 сум', '📗 Fairy tales · 30,000 sum')] },
-    { re: /oshxona|milliy|choyxona|столов|национ|чайхан|canteen|national/, items: [Q3("🍚 Osh · 30 000 so'm", '🍚 Плов · 30 000 сум', '🍚 Plov · 30,000 sum'), Q3("🍜 Lag'mon · 28 000 so'm", '🍜 Лагман · 28 000 сум', '🍜 Lagman · 28,000 sum'), Q3("🍵 Choy · 5 000 so'm", '🍵 Чай · 5 000 сум', '🍵 Tea · 5,000 sum')] }
+    { re: /shirinlik|tort|novvoy|pishiriq|сладост|торт|пекар|кондитер|выпечк|sweet|cake|bak/, items: [QE('🎂', Q3("Tort · 120 000 so'm", 'Торт · 120 000 сум', 'Cake · 120,000 sum')), QE('🧁', Q3("Keks · 15 000 so'm", 'Кекс · 15 000 сум', 'Cupcake · 15,000 sum')), QE('🍪', Q3("Pechene · 8 000 so'm", 'Печенье · 8 000 сум', 'Cookies · 8,000 sum'))] },
+    { re: /muzqaymoq|морожен|ice cream/, items: [QE('🍦', Q3("Vanilli · 12 000 so'm", 'Ванильное · 12 000 сум', 'Vanilla · 12,000 sum')), QE('🍫', Q3("Shokoladli · 14 000 so'm", 'Шоколадное · 14 000 сум', 'Chocolate · 14,000 sum')), QE('🍓', Q3("Qulupnayli · 14 000 so'm", 'Клубничное · 14 000 сум', 'Strawberry · 14,000 sum'))] },
+    { re: /kitob|книг|book/, items: [QE('📖', Q3("Sarguzasht kitobi · 45 000 so'm", 'Приключения · 45 000 сум', 'Adventure book · 45,000 sum')), QE('📘', Q3("Ensiklopediya · 90 000 so'm", 'Энциклопедия · 90 000 сум', 'Encyclopedia · 90,000 sum')), QE('📗', Q3("Ertaklar · 30 000 so'm", 'Сказки · 30 000 сум', 'Fairy tales · 30,000 sum'))] },
+    { re: /oshxona|milliy|choyxona|столов|национ|чайхан|canteen|national/, items: [QE('🍚', Q3("Osh · 30 000 so'm", 'Плов · 30 000 сум', 'Plov · 30,000 sum')), QE('🍜', Q3("Lag'mon · 28 000 so'm", 'Лагман · 28 000 сум', 'Lagman · 28,000 sum')), QE('🍵', Q3("Choy · 5 000 so'm", 'Чай · 5 000 сум', 'Tea · 5,000 sum'))] }
   ],
   plan: [Q3('Asosiy', 'Базовый', 'Basic'), Q3('Standart', 'Стандарт', 'Standard'), Q3('Premium', 'Премиум', 'Premium')],
   planP: ["50 000", "90 000", "150 000"],
@@ -10669,12 +10720,12 @@ const INS_TXT = {
   rev: [Q3("«Juda zo'r! Yana kelamiz.»", '«Очень круто! Придём ещё.»', '“Really great! We’ll be back.”'), Q3("«Hammasi tez va mazali.»", '«Всё быстро и вкусно.»', '“Everything was quick and tasty.”'),
     Q3("«Bolalarim juda xursand.»", '«Дети очень довольны.»', '“My kids loved it.”'), Q3("«Do'stlarimga ham aytdim.»", '«Рассказал и друзьям.»', '“I told my friends too.”')],
   days: [Q3('Dushanba · 16:00', 'Понедельник · 16:00', 'Monday · 4 pm'), Q3('Chorshanba · 16:00', 'Среда · 16:00', 'Wednesday · 4 pm'), Q3('Juma · 16:00', 'Пятница · 16:00', 'Friday · 4 pm')],
-  team: [Q3('🧑‍🏫 Bosh murabbiy', '🧑‍🏫 Главный тренер', '🧑‍🏫 Head coach'), Q3('👩‍🏫 Yordamchi murabbiy', '👩‍🏫 Помощник тренера', '👩‍🏫 Assistant coach'), Q3('🧑‍⚕️ Shifokor', '🧑‍⚕️ Врач', '🧑‍⚕️ Doctor')],
-  faq: [Q3("❓ Qancha turadi? Narxlar bo'limida.", '❓ Сколько стоит? Смотри в ценах.', '❓ How much is it? See prices.'), Q3("❓ Qachon ochiq? Har kuni.", '❓ Когда открыто? Каждый день.', '❓ When are you open? Every day.'), Q3("❓ Qanday yozilaman? Formani to'ldiring.", '❓ Как записаться? Заполни форму.', '❓ How do I sign up? Fill in the form.')],
-  rules: [Q3("✅ Halol o'yin", '✅ Честная игра', '✅ Fair play'), Q3("✅ Bir-birini hurmat qilish", '✅ Уважать друг друга', '✅ Respect each other'), Q3("✅ Spam yo'q", '✅ Без спама', '✅ No spam')],
+  team: [QE('🧑‍🏫', Q3('Bosh murabbiy', 'Главный тренер', 'Head coach')), QE('👩‍🏫', Q3('Yordamchi murabbiy', 'Помощник тренера', 'Assistant coach')), QE('🧑‍⚕️', Q3('Shifokor', 'Врач', 'Doctor'))],
+  faq: [QE('❓', Q3("Qancha turadi? Narxlar bo'limida.", 'Сколько стоит? Смотри в ценах.', 'How much is it? See prices.')), QE('❓', Q3("Qachon ochiq? Har kuni.", 'Когда открыто? Каждый день.', 'When are you open? Every day.')), QE('❓', Q3("Qanday yozilaman? Formani to'ldiring.", 'Как записаться? Заполни форму.', 'How do I sign up? Fill in the form.'))],
+  rules: [QE('✅', Q3("Halol o'yin", 'Честная игра', 'Fair play')), QE('✅', Q3("Bir-birini hurmat qilish", 'Уважать друг друга', 'Respect each other')), QE('✅', Q3("Spam yo'q", 'Без спама', 'No spam'))],
   phone: '+998 90 123 45 67',
-  addr: Q3("📍 Toshkent, Navoiy ko'chasi 12", '📍 Ташкент, ул. Навои 12', '📍 Tashkent, 12 Navoi street'),
-  hours: Q3('🕘 Har kuni 9:00–20:00', '🕘 Каждый день 9:00–20:00', '🕘 Every day 9:00–20:00'),
+  addr: QE('📍', Q3("Toshkent, Navoiy ko'chasi 12", 'Ташкент, ул. Навои 12', 'Tashkent, 12 Navoi street')),
+  hours: QE('🕘', Q3('Har kuni 9:00–20:00', 'Каждый день 9:00–20:00', 'Every day 9:00–20:00')),
   about: Q3("Biz 2015-yildan beri ishlaymiz va har bir mehmonni xursand qilishga harakat qilamiz.", 'Мы работаем с 2015 года и стараемся порадовать каждого гостя.', 'We’ve been working since 2015 and try to make every visitor happy.')
 };
 // Блок страницы из «Ichida nima?»: заголовок (bh0, bh1 … — для меток) и содержимое.
@@ -10901,10 +10952,10 @@ function behOf(beh) {
 }
 // Текст сообщения после нажатия: из кавычек или по цели сайта.
 const BEH_TXT = {
-  join: Q3("✅ Rahmat! Siz ro'yxatdan o'tdingiz", '✅ Спасибо! Ты записан', '✅ Thanks! You’re signed up'),
-  order: Q3("🛒 Savatga qo'shildi", '🛒 Добавлено в корзину', '🛒 Added to the cart'),
-  call: Q3("📞 Tez orada qo'ng'iroq qilamiz", '📞 Скоро перезвоним', '📞 We’ll call you soon'),
-  any: Q3('✅ Rahmat!', '✅ Спасибо!', '✅ Thank you!'),
+  join: QE('✅', Q3("Rahmat! Siz ro'yxatdan o'tdingiz", 'Спасибо! Ты записан', 'Thanks! You’re signed up')),
+  order: QE('🛒', Q3("Savatga qo'shildi", 'Добавлено в корзину', 'Added to the cart')),
+  call: QE('📞', Q3("Tez orada qo'ng'iroq qilamiz", 'Скоро перезвоним', 'We’ll call you soon')),
+  any: QE('✅', Q3('Rahmat!', 'Спасибо!', 'Thank you!')),
   ans: Q3("Javob: hammasi narxlar bo'limida yozilgan.", 'Ответ: всё написано в разделе цен.', 'Answer: it’s all in the prices section.'),
   menu: Q3('Menyu', 'Меню', 'Menu')
 };
@@ -11104,8 +11155,8 @@ function rulesOf(rules) {
   return out;
 }
 const RULE_TXT = {
-  promoH: Q3("🎁 Obuna bo'ling!", '🎁 Подпишись!', '🎁 Subscribe!'), promoP: Q3("Birinchi buyurtmaga sovg'a", 'Подарок к первому заказу', 'A gift with your first order'),
-  sale: Q3('−50% CHEGIRMA!', '−50% СКИДКА!', '−50% OFF!'), tg: Q3('✈️ Telegram', '✈️ Telegram', '✈️ Telegram'),
+  promoH: QE('🎁', Q3("Obuna bo'ling!", 'Подпишись!', 'Subscribe!')), promoP: Q3("Birinchi buyurtmaga sovg'a", 'Подарок к первому заказу', 'A gift with your first order'),
+  sale: Q3('−50% CHEGIRMA!', '−50% СКИДКА!', '−50% OFF!'), tg: QE('✈️', Q3('Telegram', 'Telegram', 'Telegram')),
   addr: Q3("Navoiy ko'chasi 12", 'ул. Навои 12', '12 Navoi street'), hours: '9:00–20:00'
 };
 // Правила → страница: «обязательное» — строка сведений под баннером; «нельзя» убирает то, что ИИ добавил бы сам.
@@ -15236,6 +15287,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .kz-s15 .kz-s15-left:has(> .kz-br) { display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
   .r28 .kz-s15 .kz-s15-left > .kz-br { flex: 1 0 auto; height: auto; max-height: none; aspect-ratio: 16 / 9.5; max-width: 100%; width: 100%; }
 }
+/* Область нажатия не меньше 44 px (аудит CSS, 01.12.2026): «Yordam», «Pauza» 34 × 34 и символьные кнопки шириной 34 px —
+   невидимое поле вокруг, внешне кнопки прежние. */
+.r28.b-stage .cc-row2 .ctl-btn { position: relative; }
+.r28.b-stage .cc-row2 .ctl-btn::before { content: ''; position: absolute; inset: -5px; }
+.r28 .keys .key-b { position: relative; }
+.r28 .keys .key-b::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: -5px; right: -5px; }
 /* ── УРОК 4 «Ссылки и атрибуты» — свои части в облике «Редактор» (классы c17-*) ─────────────
    Весь CSS урока — здесь (основа — CSS уроков 2–3), поверх r28.css эталона. Бумаги нет нигде.
    Страница в Chrome — как браузер по умолчанию: шрифт с засечками, ссылка — синяя с подчёркиванием
@@ -16398,6 +16455,11 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (max-width: 759px) and (min-height: 700px) and (max-height: 799px) {
   .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .r28 .c17-sheet .kz-br.c17-br, .r28 .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok .c17-sheet .kz-br.c17-br,
   .b-stage.has-sheet.is-sheet-ok.is-sheet-ok.is-sheet-ok.r28 .c17-sheet .kz-br.c17-br { --brh: 21dvh !important; }
+}
+/* Высокий телефон (от 800 px): окно станции 25dvh срезало заголовок сайта лагеря, а над кодом и под окном оставалось
+   пусто (аудит CSS, 30.11.2026, экраны 2, 4, 6, 10, 16). Окно выше. */
+@media (max-width: 759px) and (min-height: 800px) {
+  .r28 .c17-sheet:not(.c17-own):not(.c17-w1) .kz-scene.c17-pair:not(:has(.c17-wt)) .kz-br.c17-br.is-short { --brh: 36dvh; }
 }
 /* ══ ПРОБНЫЙ ЭКРАН МОДУЛЯ «ИИ» (11.11.2026) — «промпт в редакторе»: тёмный редактор курса (вкладки prompt.txt и
    index.html), строки промпта с метками вопросов формулы, рядом Chrome. Цвета — как у редактора r28 (VS Code). */

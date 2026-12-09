@@ -37,3 +37,36 @@ if (!wre.test(ws)) throw new Error('web-kit.jsx: нет меток @IKONKALAR-W@
 writeFileSync(wp, ws.replace(wre, () => wb));
 console.log('WQ_ICONS → tools/webtest/web-kit.jsx');
 
+
+// Сайты модуля «ИИ» (09.12.2026): эмодзи → рисунки. Блок EMO_SVG / EMO_MAP между метками «// @IKONKALAR-E@» и
+// «// @/IKONKALAR-E@» — в движке уроков «ИИ», наборе тестов и тренажёре (там же помощники emoSplit / emoR / emoHtml).
+import { EMO_MAP } from './ikonkalar.mjs';
+import { readdirSync, statSync } from 'node:fs';
+// В каждый файл — только рисунки тех эмодзи, что встречаются в его исходниках (вес уроков «ИИ» близок к 400 КБ).
+const EMO_RX = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}]\uFE0F?(?:\u200D[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?)*/gu;
+const filesOf = (d) => readdirSync(join(root, d)).map((f) => join(d, f)).filter((f) => /\.(jsx|mjs|js)$/.test(f) && statSync(join(root, f)).isFile());
+const namesIn = (files) => {
+  const used = new Set();
+  for (const f of files) {
+    const src = readFileSync(join(root, f), 'utf8').replace(/\/\/ @IKONKALAR-E@[\s\S]*?\/\/ @\/IKONKALAR-E@/, '');
+    for (const m of src.match(EMO_RX) || []) { const k = m.replace(/\uFE0F/g, ''); const n = EMO_MAP[k] || EMO_MAP[k.split('\u200D')[0]]; if (n) used.add(n); }
+  }
+  return [...used].sort();
+};
+const TARGETS = {
+  'tools/ai1/ai1-engine.jsx': ['tools/ai1', 'tools/ai2', 'tools/ai3', 'tools/ai4', 'tools/ai5', 'tools/ai6', 'tools/ai7', 'tools/ai8', 'tools/aiprobe', 'tools/kirish', 'tools/kirish2'].flatMap(filesOf),
+  'tools/aitest/kit.jsx': filesOf('tools/aitest'),
+  'tools/trenajor/trenajor.jsx': ['tools/trenajor/trenajor.jsx', ...filesOf('tools/trenajor/ai')]
+};
+const ere = /\/\/ @IKONKALAR-E@[\s\S]*?\/\/ @\/IKONKALAR-E@/;
+for (const [f, srcs] of Object.entries(TARGETS)) {
+  const names = namesIn(srcs);
+  const map = Object.fromEntries(Object.entries(EMO_MAP).filter(([, n]) => !n || names.includes(n)));
+  const eb = '// @IKONKALAR-E@ — рисунки вместо эмодзи сайтов «ИИ» (09.12.2026); вставляет node tools/ikonkalar/build.mjs.\n' +
+    'const EMO_SVG = ' + JSON.stringify(Object.fromEntries(names.map((k) => [k, body(ICONS[k])]))) + ';\n' +
+    'const EMO_MAP = ' + JSON.stringify(map) + ';\n// @/IKONKALAR-E@';
+  const fp = join(root, f); const fs0 = readFileSync(fp, 'utf8');
+  if (!ere.test(fs0)) throw new Error(f + ': нет меток @IKONKALAR-E@');
+  writeFileSync(fp, fs0.replace(ere, () => eb));
+  console.log('EMO →', f, names.length, 'рисунков');
+}

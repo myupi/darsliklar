@@ -45,3 +45,27 @@
   .r28 .j30-s8 .j6b-check * { font-size: inherit; line-height: inherit; }
   .r28 .j30-s8 .j14b-goal { padding-top: 4px; padding-bottom: 4px; font-size: 14px; }
 }
+/* Маленький телефон (360×640), показы: без строки «Код закончился» и журнала слушателей под окном, «Hisob» — последний шаг; иначе значения и журнал уходят под нижние кнопки (09.12.2026) */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j27-show .j30-side .je5-wait, .r28 .j27-show .j30-side .je5-ls { display: none; }
+  .r28 .j27-show.j30-s4 .j4-calc-row > .j4-calc-g:not(:last-child),
+  .r28 .j27-show .j4-calc-row > .j4-calc-g:not(:last-child) { display: none; }
+  .r28 .j27-show .j30-side .je6-vl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .r28 .j27-show .j30-side .je6-vr { min-width: 0; overflow: hidden; white-space: nowrap; }
+  .r28 .j27-show .kz-code .kz-line { line-height: 15px; }
+  .r28 .j27-show .j30-side .je-pagearea { zoom: .88; }
+  .r28 .j27-show .j30-side .je4-dt { height: 56px; min-height: 0; }
+}
+/* Ноутбук до 760 px высотой (1280×720), задания с полем: таблица действий после запуска занимает оставшееся место колонки и листается — иначе она уходит под ряд кнопок «Стереть / Запустить» (09.12.2026) */
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j1-sheet .kz-scene.j13-gap > .kz-col > .j29-tbl { min-height: 0; overflow: auto; }
+}
+/* Там же: после запуска строки value и журнал слушателей — в один ряд, без строки «Код закончился», страница чуть мельче; иначе они уходят под нижнюю полосу (09.12.2026) */
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j13-gap .j30-side { flex-flow: row wrap; align-content: flex-start; }
+  .r28 .j13-gap .j30-side > .kz-br, .r28 .j13-gap .j30-side > .je-dmem { flex: 0 0 100%; }
+  .r28 .j13-gap .j30-side > .je6-vl, .r28 .j13-gap .j30-side > .je5-ls { flex: 1 1 0; min-width: 0; }
+  .r28 .j13-gap .j30-side .je5-wait { display: none; }
+  .r28 .j13-gap .j30-side .je-pagearea { zoom: .88; }
+  .r28 .j1-sheet:has(.kz-scene.j13-gap .j30-side) .kz-sheet-body > .keys { width: calc(50% - 4px); align-self: flex-start; }
+}

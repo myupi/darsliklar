@@ -259,3 +259,10 @@
   .r28 .j14-show .je-page.j13b-shop button.je-el, .r28 .j14-s7 .je-page.j13b-shop button.je-el { min-height: 28px; padding-top: 3px; padding-bottom: 3px; }
   .r28 .j14-s7 .je-page.j13b-shop p.je-el { line-height: 1.22; }
 }
+/* Маленький телефон (360×640), показы: «Hisob» — первый и последний шаг, index.html — найденная строка и соседние; иначе страница и консоль уходят под нижние кнопки (09.12.2026) */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j14-show .j9-calc .j4-calc-row > .j4-calc-g:not(:last-child) { display: none; }
+  .r28 .j14-show .je-lcell { flex-direction: row; align-items: center; gap: 3px; }
+  .r28 .j14-show .je-html:has(.je-found + .je-found) .je-hrow:not(.je-found) { display: none; }
+  .r28 .j14-show .je-html:has(.je-found) .je-hrow:not(.je-found):not(:has(+ .je-found)):not(.je-found + .je-hrow) { display: none; }
+}

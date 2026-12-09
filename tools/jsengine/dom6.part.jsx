@@ -231,6 +231,7 @@ function DomFrame6({ html, css, cls, onLive, cur, press, resetKey, blurKey }) {
       tmp.innerHTML = html;
       const same = (a, b) => a.nodeType === b.nodeType && (a.nodeType !== 1 || (a.tagName === b.tagName && a.getAttribute('data-ji') === b.getAttribute('data-ji') && a.childNodes.length === b.childNodes.length));
       const walk = (a, b) => {
+        if (a.childNodes.length !== b.childNodes.length) return false;   // число узлов body изменилось — перерисовать целиком (иначе b.childNodes[i] — undefined, вылет; 09.12.2026, Урок 28 экран 4)
         for (let i = 0; i < a.childNodes.length; i += 1) if (!same(a.childNodes[i], b.childNodes[i])) return false;
         return true;
       };

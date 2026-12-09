@@ -127,3 +127,13 @@
   .r28.has-sheet .j1-sheet .j13-own.j14b-s7 > .kz-col:first-child > .j6b-check { grid-column: 1 / -1; }
   .r28.has-sheet .j14b-s7 .j14b-side .je4-dt { display: none; }
 }
+/* Ноутбук до 760 px высотой (1280×720), крючок: после ответа файлы — вкладками (style.css впереди); иначе варианты уходят под нижнюю полосу (09.12.2026) */
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j14b-h2 .j14b-files { gap: 0; }
+  .r28 .j14b-h2 .j14b-ftabs { display: flex; gap: 2px; height: 24px; padding: 0 2px; }
+  .r28 .j14b-h2 .j14b-ftabs button { flex: none; min-height: 0; height: 100%; padding: 0 10px; border: 0; border-radius: 7px 7px 0 0; background: #E5E7EB; font: 600 11.5px/1 var(--r-mono); color: #4B5563; cursor: pointer; }
+  .r28 .j14b-h2 .j14b-ftabs button.is-on { background: #1E1E1E; color: #F3F4F6; }
+  .r28 .j14b-h2 .j14b-files.is-html .j14b-fc, .r28 .j14b-h2 .j14b-files.is-css .j14b-fh { display: none; }
+  .r28 .j14b-h2 .j14b-files .kz-code { border-top-left-radius: 0; }
+  .r28 .j14b-h2 .j14b-files .kz-code::before { display: none; }
+}

@@ -43,6 +43,9 @@ const titleOf = (what) => capS(String(what || '').replace(/\s*(sayti|saytini|say
 // Одна тема без вида («Futbol haqida sayt») — имя темы: «Futbol».
 const topicName = (what) => capS(titleOf(what).replace(/\s*haqida.*$/i, '').replace(/^(про|о|об)\s+/i, '').replace(/^(a|an|the)\s+/i, '').replace(/^about\s+/i, '').trim());
 const Q3 = (uz, ru, en) => L3(uz, ru, en);
+// 09.12.2026: эмодзи — отдельно от текста (в трёхъязычных строках, которые читает студия озвучки, эмодзи нет); на экране
+// он рисуется рисунком (emoR в движке). after — эмодзи после текста.
+const QE = (em, q, after) => ({ uz: after ? q.uz + ' ' + em : em + ' ' + q.uz, ru: after ? q.ru + ' ' + em : em + ' ' + q.ru, en: after ? q.en + ' ' + em : em + ' ' + q.en });
 const CARD = (ic, h, p) => ({ ic, h, p });
 // Виды продукта: меню, карточки, плашка и подзаголовок, которые ИИ сам придумывает под вид сайта.
 const KINDS = [
@@ -102,10 +105,10 @@ const AI_TXT = {
   subCome: Q3('Sizni kutamiz! Manzil va vaqt quyida.', 'Ждём тебя! Адрес и время ниже.', 'We’re waiting for you! Address and time below.'),
   subTell: Q3('Qachon, qayerda va qanday: hammasi shu yerda.', 'Когда, где и как: всё здесь.', 'When, where and how: it’s all here.'),
   gJoin: Q3("Ro'yxatdan o'tish", 'Запись', 'Sign up'), inName: Q3('Ismingiz', 'Твоё имя', 'Your name'), inClass: Q3('Sinfingiz', 'Твой класс', 'Your class'), send: Q3('Yuborish', 'Отправить', 'Send'),
-  gCall: Q3("Biz bilan bog'laning", 'Свяжись с нами', 'Contact us'), phone: Q3('📞 +998 90 123 45 67', '📞 +998 90 123 45 67', '📞 +998 90 123 45 67'), hours: Q3('🕘 Har kuni 9:00–18:00', '🕘 Каждый день 9:00–18:00', '🕘 Every day 9:00–18:00'),
+  gCall: Q3("Biz bilan bog'laning", 'Свяжись с нами', 'Contact us'), phone: QE('📞', Q3('+998 90 123 45 67', '+998 90 123 45 67', '+998 90 123 45 67')), hours: QE('🕘', Q3('Har kuni 9:00–18:00', 'Каждый день 9:00–18:00', 'Every day 9:00–18:00')),
   gOrder: Q3('Buyurtma', 'Заказ', 'Order'), orderBtn: Q3('Buyurtma', 'Заказать', 'Order'),
-  gTell: Q3('Qachon va qayerda', 'Когда и где', 'When and where'), date: Q3('📅 15-may, soat 10:00', '📅 15 мая, 10:00', '📅 May 15, 10:00'), place: Q3('📍 Maktab katta zali', '📍 Большой зал школы', '📍 The school main hall'),
-  gCome: Q3('Bizga keling', 'Приходи к нам', 'Come visit'), addr: Q3("📍 Toshkent, Navoiy ko'chasi 12", '📍 Ташкент, ул. Навои 12', '📍 Tashkent, 12 Navoi street'), map: Q3("Xaritada ko'rish", 'Открыть карту', 'Open the map'),
+  gTell: Q3('Qachon va qayerda', 'Когда и где', 'When and where'), date: QE('📅', Q3('15-may, soat 10:00', '15 мая, 10:00', 'May 15, 10:00')), place: QE('📍', Q3('Maktab katta zali', 'Большой зал школы', 'The school main hall')),
+  gCome: Q3('Bizga keling', 'Приходи к нам', 'Come visit'), addr: QE('📍', Q3("Toshkent, Navoiy ko'chasi 12", 'Ташкент, ул. Навои 12', 'Tashkent, 12 Navoi street')), map: Q3("Xaritada ko'rish", 'Открыть карту', 'Open the map'),
   foot: Q3('© 2026 {t}. Barcha huquqlar himoyalangan.', '© 2026 {t}. Все права защищены.', '© 2026 {t}. All rights reserved.'),
   noName: Q3('Sizning loyihangiz', 'Ваш проект', 'Your project')
 };
@@ -165,8 +168,8 @@ function audOf(who) {
 }
 const AUD_TXT = {
   sub: {
-    kids: Q3("Keling, birga o'ynaymiz va o'rganamiz! 🎈", 'Давай играть и учиться вместе! 🎈', 'Let’s play and learn together! 🎈'),
-    teens: Q3("Do'stlaringni chaqir, birga zo'rroq! 🔥", 'Зови друзей — вместе круче! 🔥', 'Bring your friends, it’s better together! 🔥'),
+    kids: QE('🎈', Q3("Keling, birga o'ynaymiz va o'rganamiz!", 'Давай играть и учиться вместе!', 'Let’s play and learn together!'), 1),
+    teens: QE('🔥', Q3("Do'stlaringni chaqir, birga zo'rroq!", 'Зови друзей — вместе круче!', 'Bring your friends, it’s better together!'), 1),
     parents: Q3('Farzandingiz uchun xavfsiz, foydali va qulay.', 'Безопасно, полезно и удобно для вашего ребёнка.', 'Safe, useful and convenient for your child.'),
     old: Q3("Hammasi oddiy va tushunarli. Savol bo'lsa, qo'ng'iroq qiling.", 'Всё просто и понятно. Есть вопросы — позвоните.', 'Simple and clear. Questions? Just give us a call.'),
     teach: Q3('Dars uchun tayyor reja va materiallar.', 'Готовый план и материалы для урока.', 'A ready plan and materials for your class.'),
@@ -180,11 +183,11 @@ const AUD_TXT = {
     all: Q3('Hamma uchun', 'Для всех', 'For everyone'), age: Q3('{a} yosh uchun', 'Для {a} лет', 'Ages {a}'), grade: Q3('{a}-sinflar uchun', 'Для {a} классов', 'Grades {a}')
   },
   parH: Q3('Ota-onalar uchun', 'Родителям', 'For parents'),
-  par: [Q3('🛡️ Tajribali ustozlar va xavfsiz joy', '🛡️ Опытные наставники и безопасное место', '🛡️ Experienced staff and a safe place'),
-    Q3('💳 Narxlar ochiq va tushunarli', '💳 Понятные и открытые цены', '💳 Clear and open prices'),
-    Q3('🕒 Jadval: darsdan keyin, 15:00–17:00', '🕒 Расписание: после уроков, 15:00–17:00', '🕒 Schedule: after school, 3–5 pm')],
+  par: [QE('🛡️', Q3('Tajribali ustozlar va xavfsiz joy', 'Опытные наставники и безопасное место', 'Experienced staff and a safe place')),
+    QE('💳', Q3('Narxlar ochiq va tushunarli', 'Понятные и открытые цены', 'Clear and open prices')),
+    QE('🕒', Q3('Jadval: darsdan keyin, 15:00–17:00', 'Расписание: после уроков, 15:00–17:00', 'Schedule: after school, 3–5 pm'))],
   telH: Q3("Savolingiz bormi?", 'Есть вопросы?', 'Got questions?'),
-  tel: Q3("📞 +998 90 123 45 67: qo'ng'iroq qiling, hammasini tushuntiramiz.", '📞 +998 90 123 45 67 — позвоните, всё объясним.', '📞 +998 90 123 45 67: call us and we’ll explain everything.')
+  tel: QE('📞', Q3("+998 90 123 45 67: qo'ng'iroq qiling, hammasini tushuntiramiz.", '+998 90 123 45 67 — позвоните, всё объясним.', '+998 90 123 45 67: call us and we’ll explain everything.'))
 };
 // Облик под зрителя: шрифт, цвета, размеры (как настоящий ИИ меняет дизайн под аудиторию).
 const audCss = (key, C1, C2, bg) => ({
@@ -247,13 +250,13 @@ function insOf(inside) {
   return { blocks: found, vague: !found.length && RE_VAGUE_IN.test(t), price: pm ? pm[1].trim() + ' ' + pm[2] : null, phone: ph ? ph[0].trim() : null, text: String(inside).trim() };
 }
 const INS_TXT = {
-  menu: [Q3("🍕 Margarita · 45 000 so'm", '🍕 Маргарита · 45 000 сум', '🍕 Margherita · 45,000 sum'), Q3("🍔 Burger · 35 000 so'm", '🍔 Бургер · 35 000 сум', '🍔 Burger · 35,000 sum'), Q3("🥤 Sharbat · 10 000 so'm", '🥤 Сок · 10 000 сум', '🥤 Juice · 10,000 sum')],
+  menu: [QE('🍕', Q3("Margarita · 45 000 so'm", 'Маргарита · 45 000 сум', 'Margherita · 45,000 sum')), QE('🍔', Q3("Burger · 35 000 so'm", 'Бургер · 35 000 сум', 'Burger · 35,000 sum')), QE('🥤', Q3("Sharbat · 10 000 so'm", 'Сок · 10 000 сум', 'Juice · 10,000 sum'))],
   // Меню по теме сайта (13.11.2026: пицца в книжном магазине и у сладостей сбивала с толку).
   menus: [
-    { re: /shirinlik|tort|novvoy|pishiriq|сладост|торт|пекар|кондитер|выпечк|sweet|cake|bak/, items: [Q3("🎂 Tort · 120 000 so'm", '🎂 Торт · 120 000 сум', '🎂 Cake · 120,000 sum'), Q3("🧁 Keks · 15 000 so'm", '🧁 Кекс · 15 000 сум', '🧁 Cupcake · 15,000 sum'), Q3("🍪 Pechene · 8 000 so'm", '🍪 Печенье · 8 000 сум', '🍪 Cookies · 8,000 sum')] },
-    { re: /muzqaymoq|морожен|ice cream/, items: [Q3("🍦 Vanilli · 12 000 so'm", '🍦 Ванильное · 12 000 сум', '🍦 Vanilla · 12,000 sum'), Q3("🍫 Shokoladli · 14 000 so'm", '🍫 Шоколадное · 14 000 сум', '🍫 Chocolate · 14,000 sum'), Q3("🍓 Qulupnayli · 14 000 so'm", '🍓 Клубничное · 14 000 сум', '🍓 Strawberry · 14,000 sum')] },
-    { re: /kitob|книг|book/, items: [Q3("📖 Sarguzasht kitobi · 45 000 so'm", '📖 Приключения · 45 000 сум', '📖 Adventure book · 45,000 sum'), Q3("📘 Ensiklopediya · 90 000 so'm", '📘 Энциклопедия · 90 000 сум', '📘 Encyclopedia · 90,000 sum'), Q3("📗 Ertaklar · 30 000 so'm", '📗 Сказки · 30 000 сум', '📗 Fairy tales · 30,000 sum')] },
-    { re: /oshxona|milliy|choyxona|столов|национ|чайхан|canteen|national/, items: [Q3("🍚 Osh · 30 000 so'm", '🍚 Плов · 30 000 сум', '🍚 Plov · 30,000 sum'), Q3("🍜 Lag'mon · 28 000 so'm", '🍜 Лагман · 28 000 сум', '🍜 Lagman · 28,000 sum'), Q3("🍵 Choy · 5 000 so'm", '🍵 Чай · 5 000 сум', '🍵 Tea · 5,000 sum')] }
+    { re: /shirinlik|tort|novvoy|pishiriq|сладост|торт|пекар|кондитер|выпечк|sweet|cake|bak/, items: [QE('🎂', Q3("Tort · 120 000 so'm", 'Торт · 120 000 сум', 'Cake · 120,000 sum')), QE('🧁', Q3("Keks · 15 000 so'm", 'Кекс · 15 000 сум', 'Cupcake · 15,000 sum')), QE('🍪', Q3("Pechene · 8 000 so'm", 'Печенье · 8 000 сум', 'Cookies · 8,000 sum'))] },
+    { re: /muzqaymoq|морожен|ice cream/, items: [QE('🍦', Q3("Vanilli · 12 000 so'm", 'Ванильное · 12 000 сум', 'Vanilla · 12,000 sum')), QE('🍫', Q3("Shokoladli · 14 000 so'm", 'Шоколадное · 14 000 сум', 'Chocolate · 14,000 sum')), QE('🍓', Q3("Qulupnayli · 14 000 so'm", 'Клубничное · 14 000 сум', 'Strawberry · 14,000 sum'))] },
+    { re: /kitob|книг|book/, items: [QE('📖', Q3("Sarguzasht kitobi · 45 000 so'm", 'Приключения · 45 000 сум', 'Adventure book · 45,000 sum')), QE('📘', Q3("Ensiklopediya · 90 000 so'm", 'Энциклопедия · 90 000 сум', 'Encyclopedia · 90,000 sum')), QE('📗', Q3("Ertaklar · 30 000 so'm", 'Сказки · 30 000 сум', 'Fairy tales · 30,000 sum'))] },
+    { re: /oshxona|milliy|choyxona|столов|национ|чайхан|canteen|national/, items: [QE('🍚', Q3("Osh · 30 000 so'm", 'Плов · 30 000 сум', 'Plov · 30,000 sum')), QE('🍜', Q3("Lag'mon · 28 000 so'm", 'Лагман · 28 000 сум', 'Lagman · 28,000 sum')), QE('🍵', Q3("Choy · 5 000 so'm", 'Чай · 5 000 сум', 'Tea · 5,000 sum'))] }
   ],
   plan: [Q3('Asosiy', 'Базовый', 'Basic'), Q3('Standart', 'Стандарт', 'Standard'), Q3('Premium', 'Премиум', 'Premium')],
   planP: ["50 000", "90 000", "150 000"],
@@ -262,12 +265,12 @@ const INS_TXT = {
   rev: [Q3("«Juda zo'r! Yana kelamiz.»", '«Очень круто! Придём ещё.»', '“Really great! We’ll be back.”'), Q3("«Hammasi tez va mazali.»", '«Всё быстро и вкусно.»', '“Everything was quick and tasty.”'),
     Q3("«Bolalarim juda xursand.»", '«Дети очень довольны.»', '“My kids loved it.”'), Q3("«Do'stlarimga ham aytdim.»", '«Рассказал и друзьям.»', '“I told my friends too.”')],
   days: [Q3('Dushanba · 16:00', 'Понедельник · 16:00', 'Monday · 4 pm'), Q3('Chorshanba · 16:00', 'Среда · 16:00', 'Wednesday · 4 pm'), Q3('Juma · 16:00', 'Пятница · 16:00', 'Friday · 4 pm')],
-  team: [Q3('🧑‍🏫 Bosh murabbiy', '🧑‍🏫 Главный тренер', '🧑‍🏫 Head coach'), Q3('👩‍🏫 Yordamchi murabbiy', '👩‍🏫 Помощник тренера', '👩‍🏫 Assistant coach'), Q3('🧑‍⚕️ Shifokor', '🧑‍⚕️ Врач', '🧑‍⚕️ Doctor')],
-  faq: [Q3("❓ Qancha turadi? Narxlar bo'limida.", '❓ Сколько стоит? Смотри в ценах.', '❓ How much is it? See prices.'), Q3("❓ Qachon ochiq? Har kuni.", '❓ Когда открыто? Каждый день.', '❓ When are you open? Every day.'), Q3("❓ Qanday yozilaman? Formani to'ldiring.", '❓ Как записаться? Заполни форму.', '❓ How do I sign up? Fill in the form.')],
-  rules: [Q3("✅ Halol o'yin", '✅ Честная игра', '✅ Fair play'), Q3("✅ Bir-birini hurmat qilish", '✅ Уважать друг друга', '✅ Respect each other'), Q3("✅ Spam yo'q", '✅ Без спама', '✅ No spam')],
+  team: [QE('🧑‍🏫', Q3('Bosh murabbiy', 'Главный тренер', 'Head coach')), QE('👩‍🏫', Q3('Yordamchi murabbiy', 'Помощник тренера', 'Assistant coach')), QE('🧑‍⚕️', Q3('Shifokor', 'Врач', 'Doctor'))],
+  faq: [QE('❓', Q3("Qancha turadi? Narxlar bo'limida.", 'Сколько стоит? Смотри в ценах.', 'How much is it? See prices.')), QE('❓', Q3("Qachon ochiq? Har kuni.", 'Когда открыто? Каждый день.', 'When are you open? Every day.')), QE('❓', Q3("Qanday yozilaman? Formani to'ldiring.", 'Как записаться? Заполни форму.', 'How do I sign up? Fill in the form.'))],
+  rules: [QE('✅', Q3("Halol o'yin", 'Честная игра', 'Fair play')), QE('✅', Q3("Bir-birini hurmat qilish", 'Уважать друг друга', 'Respect each other')), QE('✅', Q3("Spam yo'q", 'Без спама', 'No spam'))],
   phone: '+998 90 123 45 67',
-  addr: Q3("📍 Toshkent, Navoiy ko'chasi 12", '📍 Ташкент, ул. Навои 12', '📍 Tashkent, 12 Navoi street'),
-  hours: Q3('🕘 Har kuni 9:00–20:00', '🕘 Каждый день 9:00–20:00', '🕘 Every day 9:00–20:00'),
+  addr: QE('📍', Q3("Toshkent, Navoiy ko'chasi 12", 'Ташкент, ул. Навои 12', 'Tashkent, 12 Navoi street')),
+  hours: QE('🕘', Q3('Har kuni 9:00–20:00', 'Каждый день 9:00–20:00', 'Every day 9:00–20:00')),
   about: Q3("Biz 2015-yildan beri ishlaymiz va har bir mehmonni xursand qilishga harakat qilamiz.", 'Мы работаем с 2015 года и стараемся порадовать каждого гостя.', 'We’ve been working since 2015 and try to make every visitor happy.')
 };
 // Блок страницы из «Ichida nima?»: заголовок (bh0, bh1 … — для меток) и содержимое.
@@ -494,10 +497,10 @@ function behOf(beh) {
 }
 // Текст сообщения после нажатия: из кавычек или по цели сайта.
 const BEH_TXT = {
-  join: Q3("✅ Rahmat! Siz ro'yxatdan o'tdingiz", '✅ Спасибо! Ты записан', '✅ Thanks! You’re signed up'),
-  order: Q3("🛒 Savatga qo'shildi", '🛒 Добавлено в корзину', '🛒 Added to the cart'),
-  call: Q3("📞 Tez orada qo'ng'iroq qilamiz", '📞 Скоро перезвоним', '📞 We’ll call you soon'),
-  any: Q3('✅ Rahmat!', '✅ Спасибо!', '✅ Thank you!'),
+  join: QE('✅', Q3("Rahmat! Siz ro'yxatdan o'tdingiz", 'Спасибо! Ты записан', 'Thanks! You’re signed up')),
+  order: QE('🛒', Q3("Savatga qo'shildi", 'Добавлено в корзину', 'Added to the cart')),
+  call: QE('📞', Q3("Tez orada qo'ng'iroq qilamiz", 'Скоро перезвоним', 'We’ll call you soon')),
+  any: QE('✅', Q3('Rahmat!', 'Спасибо!', 'Thank you!')),
   ans: Q3("Javob: hammasi narxlar bo'limida yozilgan.", 'Ответ: всё написано в разделе цен.', 'Answer: it’s all in the prices section.'),
   menu: Q3('Menyu', 'Меню', 'Menu')
 };
@@ -697,8 +700,8 @@ function rulesOf(rules) {
   return out;
 }
 const RULE_TXT = {
-  promoH: Q3("🎁 Obuna bo'ling!", '🎁 Подпишись!', '🎁 Subscribe!'), promoP: Q3("Birinchi buyurtmaga sovg'a", 'Подарок к первому заказу', 'A gift with your first order'),
-  sale: Q3('−50% CHEGIRMA!', '−50% СКИДКА!', '−50% OFF!'), tg: Q3('✈️ Telegram', '✈️ Telegram', '✈️ Telegram'),
+  promoH: QE('🎁', Q3("Obuna bo'ling!", 'Подпишись!', 'Subscribe!')), promoP: Q3("Birinchi buyurtmaga sovg'a", 'Подарок к первому заказу', 'A gift with your first order'),
+  sale: Q3('−50% CHEGIRMA!', '−50% СКИДКА!', '−50% OFF!'), tg: QE('✈️', Q3('Telegram', 'Telegram', 'Telegram')),
   addr: Q3("Navoiy ko'chasi 12", 'ул. Навои 12', '12 Navoi street'), hours: '9:00–20:00'
 };
 // Правила → страница: «обязательное» — строка сведений под баннером; «нельзя» убирает то, что ИИ добавил бы сам.

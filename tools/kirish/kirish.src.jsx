@@ -79,7 +79,7 @@ const ORBIT = {
   sub: L3("Robot bilan galaktika bo'ylab sakrang!", 'Прыгай по галактике вместе с роботом!', 'Jump across the galaxy with your robot!'),
   spec: L3("3 olam · 60 daraja · do'stlar bilan", '3 мира · 60 уровней · с друзьями', '3 worlds · 60 levels · with friends'),
   price: L3('Telefon va kompyuterda', 'На телефоне и компьютере', 'On phone and computer'),
-  band: L3("BEPUL ✦ 60 DARAJA ✦ 3 OLAM ✦ ONLAYN JANG ✦ YANGI SKINLAR", 'БЕСПЛАТНО ✦ 60 УРОВНЕЙ ✦ 3 МИРА ✦ ОНЛАЙН-БИТВЫ ✦ НОВЫЕ СКИНЫ', 'FREE ✦ 60 LEVELS ✦ 3 WORLDS ✦ ONLINE BATTLES ✦ NEW SKINS'),
+  band: L3("BEPUL · 60 DARAJA · 3 OLAM · ONLAYN JANG · YANGI SKINLAR", 'БЕСПЛАТНО · 60 УРОВНЕЙ · 3 МИРА · ОНЛАЙН-БИТВЫ · НОВЫЕ СКИНЫ', 'FREE · 60 LEVELS · 3 WORLDS · ONLINE BATTLES · NEW SKINS'),
   kicker: L3("O'YIN HAQIDA", 'ОБ ИГРЕ', 'ABOUT THE GAME'),
   feat: L3('Har kuni yangi sarguzasht.', 'Каждый день — новое приключение.', 'A new adventure every day.'),
   cards: [['60', L3('daraja', 'уровней', 'levels'), L3('Har birida yashirin sir', 'В каждом — секрет', 'A secret in each one')],

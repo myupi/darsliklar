@@ -58,3 +58,10 @@
   .r28 .j29-s4.is-norun .j29-side .je4-pane { min-height: 0; overflow: auto; }
   .r28 .j29-s4.is-norun .j29-side .je-pagearea { min-height: 0; }
 }
+/* Маленький телефон (360×640), показы: в index.html — подсвеченная строка и соседние, без строки «Код закончился» — иначе value и консоль уходят под нижние кнопки (09.12.2026) */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j27-show .j29-src:has(.is-hl) .j29-ln:not(.is-hl):not(:has(+ .is-hl)):not(.is-hl + .j29-ln) { display: none; }
+  .r28 .j27-show .j29-side .je5-wait { display: none; }
+  .r28 .j27-show .j29-src:not(:has(.is-hl)) .j29-ln:nth-child(n+4) { display: none; }
+  .r28 .j27-show .j4-calc-row > .j4-calc-g:not(:last-child) { display: none; }
+}

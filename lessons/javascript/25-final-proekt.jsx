@@ -894,6 +894,16 @@ const ttsPlain = (s, lang) => {
     .replace(/\bU L\b/g, 'ul').replace(/\bO L\b/g, 'ol').replace(/\bL I\b/g, 'li');
   // 25.11.2026 (v4 turbo): узбекское «HTML» — как в разборе «Голос Коди» (имя файла index.html не трогаем).
   if (lang === 'uz') t = t.replace(/(^|[^.\w/<])HTML(?![\w.])/gi, '$1eych-ti-em-el');
+  // 09.12.2026: ☰ — словами («кнопка ☰» → «кнопка меню»), эмодзи — прочь (swapTtsSymbols в tools/build-canon.mjs).
+  if (t.indexOf('\u2630') >= 0) {
+    const menuW = lang === 'ru' ? 'меню' : lang === 'en' ? 'menu' : 'menyu';
+    t = t.replace(/\u2630(\s+)(tugma|кнопк|button)/gi, menuW + '$1$2')
+      .replace(/(tugma\S*|кнопк\S*|button)(\s+)\u2630/gi, '$1$2' + menuW)
+      .replace(/(нажа\S*|нажм\S*|жм\S*)(\s+)\u2630/gi, '$1$2кнопку меню')
+      .replace(/\u2630/g, lang === 'ru' ? 'кнопка меню' : lang === 'en' ? 'the menu button' : 'menyu tugmasi')
+      .replace(/(^\s*|[.!?]\s+)(menyu|меню|кнопк|the menu)/g, (all, p, w) => p + w.charAt(0).toUpperCase() + w.slice(1));
+  }
+  t = t.replace(/[ \t]*[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}\u{FE0F}\u{200D}\u{20E3}]+/gu, '');
   return t.replace(/[ \t]+([.,!?;:])/g, '$1').replace(/[ \t]{2,}/g, ' ');
 };
 const sanitizeForTts = (text, lang) =>
@@ -21822,8 +21832,34 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .g28-sc.g28-long:not(.is-norun) .g28-code .kz-line { padding-top: 0; padding-bottom: 0; }
 }
 @media (max-width: 759px) and (max-height: 700px) {
+  .r28 .g28-sc .g28-map { display: none; }
+  .r28 .keys .key-b { min-height: 34px !important; height: 34px !important; }
+  .r28 .keys .key-go { min-height: 38px !important; height: 38px !important; }
+  .r28 .g28-fix .je4-dt, .r28 .g28-k7 .j14b-goal { display: none; }
+  .r28 .g28-sc .g28-code .kz-line { padding-top: 0; padding-bottom: 0; }
   .r28 .g28-endpair .kz-br { display: none; }
   .g28-lines { max-height: 250px; }
+}
+.r28 .g28-sc .je-dmem, .r28 .g28-play .je-dmem { display: none; }
+@media (min-width: 760px) {
+  .r28 .g28-end .kz-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 860px; gap: 6px 8px; }
+  .r28 .g28-end .kz-role { width: auto; min-width: 0; }
+}
+@media (min-width: 760px) and (max-width: 1100px) and (orientation: portrait) {
+  .r28 .g28-sc .je4-panes, .r28 .g28-play .je4-panes { height: 80px; min-height: 0; }
+}
+@media (max-width: 1100px) and (orientation: portrait) {
+  .r28 .g28-endpair .kz-br { display: none; }
+}
+@media (min-width: 760px) and (max-width: 1100px) and (orientation: portrait) {
+  .r28 .g28-long .je4-panes { height: 44px; }
+}
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .g28-fix .je4-panes { height: 56px; }
+  .r28 .g28-fix .je5-wait { display: none; }
+}
+@media (max-width: 759px) and (min-height: 701px) and (max-height: 900px) {
+  .g28-lines { max-height: 150px; }
 }
 .r28 .j1-sheet .kz-code { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #5B6478 transparent; overscroll-behavior-x: contain; }
 .r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)), .r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }

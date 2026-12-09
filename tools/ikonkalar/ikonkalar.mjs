@@ -102,5 +102,79 @@ export const ICONS = {
   yangilash: S('<path d="M50 22A21 21 0 1 0 53 36" fill="none" stroke="#0EA5E9" stroke-width="6" stroke-linecap="round"/><path d="M38 20h14V6" fill="none" stroke="#0EA5E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'),
 };
 
+// ── Значки сайтов модуля «ИИ» (09.12.2026: «давай уберем в целом и это и эмодзи») — вместо эмодзи на сайтах, которые
+// «собирает ИИ» (уроки, тесты, тренажёр). Какой эмодзи каким рисунком — EMO_MAP ниже.
+Object.assign(ICONS, {
+  belgi: S('<circle cx="32" cy="32" r="27" fill="#22C55E"/><path d="M19 33l9 9 18-19" fill="none" stroke="#FFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'),
+  telefon: S('<path d="M17 6c4-1 7 2 9 8l2 6c1 3-1 5-4 7 2 6 7 11 13 13 2-3 4-5 7-4l6 2c6 2 9 5 8 9-1 6-6 10-12 10C29 57 7 35 7 18 7 12 11 7 17 6z" fill="#22C55E" stroke="#15803D" stroke-width="2.5" stroke-linejoin="round"/>'),
+  joy: S('<path d="M32 60C20 45 12 34 12 24a20 20 0 0 1 40 0c0 10-8 21-20 36z" fill="#EF4444" stroke="#B91C1C" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="24" r="8" fill="#FFF"/>'),
+  soat: S('<circle cx="32" cy="32" r="26" fill="#FFF" stroke="#2563EB" stroke-width="5"/><path d="M32 16v16l11 7" fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="3" fill="#FA4F28"/>'),
+  kalendar: S('<rect x="8" y="12" width="48" height="44" rx="6" fill="#FFF" stroke="#475569" stroke-width="2.5"/><path d="M8 18a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v8H8z" fill="#EF4444"/>' +
+    '<path d="M20 6v12M44 6v12" stroke="#475569" stroke-width="4" stroke-linecap="round"/><g fill="#94A3B8"><rect x="16" y="32" width="7" height="6" rx="1"/><rect x="29" y="32" width="7" height="6" rx="1"/><rect x="42" y="32" width="7" height="6" rx="1"/><rect x="16" y="43" width="7" height="6" rx="1"/><rect x="29" y="43" width="7" height="6" rx="1"/></g><rect x="42" y="43" width="7" height="6" rx="1" fill="#FA4F28"/>'),
+  rasm: S('<rect x="6" y="10" width="52" height="44" rx="5" fill="#E0F2FE" stroke="#475569" stroke-width="2.5"/><circle cx="44" cy="23" r="5" fill="#FBBF24"/>' +
+    '<path d="M8 50l16-20 12 13 7-7 13 14v1a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#22C55E"/>'),
+  olov: S('<path d="M32 4c4 10 16 16 16 32a16 16 0 0 1-32 0c0-8 4-12 7-16 0 6 3 9 6 9-3-9 0-18 3-25z" fill="#F97316"/><path d="M32 30c3 6 8 8 8 16a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 2 4 3 4-1-4 0-8 1-12z" fill="#FDE047"/>'),
+  savol: S('<circle cx="32" cy="32" r="27" fill="#8B5CF6"/><path d="M23 24a9 9 0 1 1 13 8c-3 2-4 3-4 7" fill="none" stroke="#FFF" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="48" r="3.8" fill="#FFF"/>'),
+  sovga: S('<rect x="9" y="26" width="46" height="30" rx="3" fill="#EF4444"/><rect x="6" y="18" width="52" height="11" rx="3" fill="#F87171"/><rect x="28" y="18" width="8" height="38" fill="#FBBF24"/>' +
+    '<path d="M32 18c-4-9-14-11-14-5s10 5 14 5zM32 18c4-9 14-11 14-5s-10 5-14 5z" fill="none" stroke="#FBBF24" stroke-width="4" stroke-linejoin="round"/>'),
+  qalqon: S('<path d="M32 4l22 8v16c0 14-9 25-22 32C19 53 10 42 10 28V12z" fill="#2563EB" stroke="#1E3A8A" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 31l7 7 13-14" fill="none" stroke="#FFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'),
+  kitob: S('<path d="M8 12c8-3 17-3 24 3v41c-7-6-16-6-24-3z" fill="#3B82F6"/><path d="M56 12c-8-3-17-3-24 3v41c7-6 16-6 24-3z" fill="#60A5FA"/>' +
+    '<path d="M14 22c5-1 9-1 13 1M14 30c5-1 9-1 13 1M37 23c4-2 8-2 13-1M37 31c4-2 8-2 13-1" stroke="#DBEAFE" stroke-width="2.5" stroke-linecap="round"/>'),
+  oyin: S('<path d="M18 18h28c8 0 13 8 14 20 1 9-3 14-8 14-4 0-6-4-9-8H21c-3 4-5 8-9 8-5 0-9-5-8-14 1-12 6-20 14-20z" fill="#334155"/>' +
+    '<path d="M19 27v12M13 33h12" stroke="#FFF" stroke-width="4" stroke-linecap="round"/><circle cx="43" cy="29" r="3.5" fill="#22C55E"/><circle cx="49" cy="35" r="3.5" fill="#EF4444"/>'),
+  mold: S('<path d="M32 6C17 6 6 17 6 30c0 12 9 19 17 17 5-1 5 4 3 7-2 4 2 6 7 6 15 0 25-13 25-28C58 18 47 6 32 6z" fill="#FDE68A" stroke="#B45309" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<circle cx="20" cy="26" r="5" fill="#EF4444"/><circle cx="31" cy="17" r="5" fill="#3B82F6"/><circle cx="44" cy="22" r="5" fill="#22C55E"/><circle cx="46" cy="37" r="5" fill="#A855F7"/>'),
+  karta: S('<rect x="5" y="14" width="54" height="36" rx="6" fill="#6366F1"/><rect x="5" y="22" width="54" height="7" fill="#1E1B4B"/><rect x="11" y="36" width="12" height="8" rx="2" fill="#FBBF24"/><path d="M30 40h20" stroke="#C7D2FE" stroke-width="3" stroke-linecap="round"/>'),
+  pul: S('<rect x="4" y="16" width="56" height="32" rx="4" fill="#22C55E" stroke="#15803D" stroke-width="2.5"/><circle cx="32" cy="32" r="9" fill="#BBF7D0"/><path d="M32 26v12M29 29h5a2 2 0 0 1 0 4h-4a2 2 0 0 0 0 4h5" fill="none" stroke="#15803D" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<circle cx="13" cy="32" r="3" fill="#BBF7D0"/><circle cx="51" cy="32" r="3" fill="#BBF7D0"/>'),
+  suv: S('<path d="M4 26c7-7 14-7 21 0s14 7 21 0 11-7 14-4v10c-3-3-7-3-14 4s-14 7-21 0-14-7-21 0z" fill="#38BDF8"/><path d="M4 42c7-7 14-7 21 0s14 7 21 0 11-7 14-4v14H4z" fill="#0284C7"/>'),
+  shar: S('<ellipse cx="32" cy="24" rx="17" ry="20" fill="#EF4444"/><path d="M29 44h6l-3 4z" fill="#B91C1C"/><path d="M32 48c-4 4 4 7 0 12" fill="none" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="25" cy="16" rx="4" ry="6" fill="#FCA5A5"/>'),
+  shaxmat: S('<circle cx="32" cy="14" r="8" fill="#1E293B"/><path d="M26 22h12l3 20H23z" fill="#1E293B"/><rect x="16" y="44" width="32" height="10" rx="3" fill="#334155"/><path d="M21 42h22" stroke="#475569" stroke-width="4" stroke-linecap="round"/>'),
+  shirinlik: S('<path d="M14 34h36l-5 22H19z" fill="#F472B6"/><path d="M20 34l3 22M28 34l1 22M36 34l-1 22M44 34l-3 22" stroke="#DB2777" stroke-width="2"/>' +
+    '<path d="M12 34c0-8 6-12 10-12 2-7 7-10 10-10s8 3 10 10c4 0 10 4 10 12z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="10" r="4" fill="#EF4444"/>'),
+  meva: S('<path d="M32 18c-6-4-22-3-22 15s11 25 17 25c2 0 3-1 5-1s3 1 5 1c6 0 17-7 17-25S38 14 32 18z" fill="#EF4444"/><path d="M32 18c0-6 2-10 6-12" stroke="#7C2D12" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '<path d="M36 12c4-5 11-5 13-2-3 4-9 5-13 2z" fill="#22C55E"/><ellipse cx="21" cy="30" rx="3" ry="6" fill="#FCA5A5"/>'),
+  ovqat: S('<path d="M6 30h52c0 14-11 24-26 24S6 44 6 30z" fill="#FB923C" stroke="#C2410C" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 30h48" stroke="#FDE68A" stroke-width="6" stroke-linecap="round"/>' +
+    '<path d="M22 22c-3-4 3-6 0-11M32 22c-3-4 3-6 0-11M42 22c-3-4 3-6 0-11" fill="none" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>'),
+  ichimlik: S('<path d="M12 24h34v14c0 10-7 16-17 16s-17-6-17-16z" fill="#FFF" stroke="#7C2D12" stroke-width="3"/><path d="M46 28h4a7 7 0 0 1 0 14h-5" fill="none" stroke="#7C2D12" stroke-width="3"/>' +
+    '<path d="M16 28h26v8c0 7-5 12-13 12s-13-5-13-12z" fill="#92400E"/><path d="M22 18c-2-3 2-5 0-9M32 18c-2-3 2-5 0-9" fill="none" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>'),
+  uchqun: S('<path d="M26 6l5 16 16 5-16 5-5 16-5-16-16-5 16-5z" fill="#FBBF24"/><path d="M48 34l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#FDE047"/><path d="M50 6l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#FCD34D"/>'),
+  lampa: S('<path d="M32 4a18 18 0 0 0-10 33c2 2 3 4 3 7h14c0-3 1-5 3-7A18 18 0 0 0 32 4z" fill="#FDE047" stroke="#CA8A04" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<rect x="24" y="46" width="16" height="6" rx="2" fill="#94A3B8"/><rect x="26" y="54" width="12" height="5" rx="2" fill="#64748B"/><path d="M28 30l4 6 4-6" fill="none" stroke="#CA8A04" stroke-width="2.5"/>'),
+  samolyot: S('<path d="M56 8c-3-3-8-1-11 2L35 20 12 14l-5 5 19 11-9 10-7-1-4 4 10 5 5 10 4-4-1-7 10-9 11 19 5-5-6-23 10-10c3-3 5-8 2-11z" fill="#0EA5E9" stroke="#0369A1" stroke-width="2.5" stroke-linejoin="round"/>'),
+  mashina: S('<path d="M8 40v-8l6-12c1-3 4-4 7-4h22c3 0 6 1 7 4l6 12v8z" fill="#EF4444" stroke="#991B1B" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 30l4-9h22l4 9z" fill="#BAE6FD"/>' +
+    '<rect x="6" y="38" width="52" height="8" rx="3" fill="#B91C1C"/><circle cx="18" cy="48" r="7" fill="#1E293B"/><circle cx="46" cy="48" r="7" fill="#1E293B"/><circle cx="18" cy="48" r="3" fill="#CBD5E1"/><circle cx="46" cy="48" r="3" fill="#CBD5E1"/>'),
+  gul: S('<path d="M32 36v24" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/><path d="M32 50c-8-1-12-6-12-11 6 0 11 4 12 11zM32 46c7-1 11-6 11-10-5 0-10 4-11 10z" fill="#22C55E"/>' +
+    '<g fill="#F472B6"><circle cx="32" cy="12" r="8"/><circle cx="43" cy="20" r="8"/><circle cx="39" cy="32" r="8"/><circle cx="25" cy="32" r="8"/><circle cx="21" cy="20" r="8"/></g><circle cx="32" cy="23" r="6" fill="#FBBF24"/>'),
+  kompyuter: S('<rect x="10" y="10" width="44" height="30" rx="3" fill="#1E293B"/><rect x="14" y="14" width="36" height="22" fill="#38BDF8"/><path d="M4 46h56l-4 8H8z" fill="#94A3B8"/><path d="M26 50h12" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>'),
+  maska: S('<path d="M8 12c10 4 24 4 34 0v18c0 12-8 20-17 20S8 42 8 30z" fill="#FBBF24" stroke="#B45309" stroke-width="2.5"/><path d="M15 24c2-2 5-2 7 0M28 24c2-2 5-2 7 0" fill="none" stroke="#7C2D12" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M16 35c4 5 13 5 18 0" fill="none" stroke="#7C2D12" stroke-width="3" stroke-linecap="round"/><path d="M44 22c6 0 12-2 14-4v16c0 9-6 15-13 16" fill="#A78BFA" stroke="#5B21B6" stroke-width="2.5"/>'),
+  dino: S('<path d="M10 50c0-12 8-20 20-20h6l4-14c1-5 5-8 10-8s8 4 8 8-3 6-7 6l-3 12c4 4 6 10 6 16z" fill="#22C55E" stroke="#15803D" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<path d="M18 50v8M40 50v8" stroke="#15803D" stroke-width="5" stroke-linecap="round"/><circle cx="51" cy="13" r="2.5" fill="#14532D"/><path d="M22 34l3-5 3 4 3-5 3 4" fill="none" stroke="#86EFAC" stroke-width="2.5"/>'),
+  shifo: S('<rect x="8" y="16" width="48" height="38" rx="6" fill="#FFF" stroke="#475569" stroke-width="2.5"/><path d="M24 16v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5" fill="none" stroke="#475569" stroke-width="2.5"/>' +
+    '<path d="M28 25h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#EF4444"/>'),
+  nota: S('<path d="M24 46V12l28-6v32" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linejoin="round"/><ellipse cx="17" cy="47" rx="9" ry="7" fill="#7C3AED"/><ellipse cx="45" cy="40" rx="9" ry="7" fill="#7C3AED"/><path d="M24 20l28-6" stroke="#7C3AED" stroke-width="5"/>'),
+  xat: S('<rect x="6" y="14" width="52" height="36" rx="5" fill="#FFF" stroke="#475569" stroke-width="2.5"/><path d="M8 17l24 19 24-19" fill="none" stroke="#FA4F28" stroke-width="3.5" stroke-linejoin="round"/>'),
+  chat: S('<path d="M10 10h44a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H28l-12 10v-10h-6a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5z" fill="#FA4F28"/><g fill="#FFF"><circle cx="21" cy="27" r="3.5"/><circle cx="32" cy="27" r="3.5"/><circle cx="43" cy="27" r="3.5"/></g>')
+});
+
+// Эмодзи → рисунок (сайты модуля «ИИ», тесты, тренажёр; 09.12.2026). Незнакомое эмодзи рисунком не заменяется — убирается.
+export const EMO_MAP = {
+  '✅': 'belgi', '✔': 'belgi', '📞': 'telefon', '📱': 'telefon', '📍': 'joy', '🗺': 'joy', '🕘': 'soat', '🕒': 'soat', '⏰': 'soat',
+  '🗓': 'kalendar', '📅': 'kalendar', '🖼': 'rasm', '📸': 'rasm', '🎬': 'rasm', '🏺': 'rasm', '🔥': 'olov', '❓': 'savol',
+  '🎁': 'sovga', '🧸': 'sovga', '🛡': 'qalqon', '📚': 'kitob', '📖': 'kitob', '📘': 'kitob', '📗': 'kitob', '📜': 'kitob', '📋': 'kitob', '📊': 'kitob',
+  '🎮': 'oyin', '🕹': 'oyin', '👾': 'oyin', '🎨': 'mold', '🖌': 'mold', '✏': 'mold', '💳': 'karta', '🎟': 'karta', '💸': 'pul',
+  '🏊': 'suv', '🌊': 'suv', '🏖': 'suv', '🎈': 'shar', '♟': 'shaxmat', '🧁': 'shirinlik', '🍪': 'shirinlik', '🍦': 'shirinlik', '🍫': 'shirinlik',
+  '🎂': 'tort', '🍰': 'tort', '🍓': 'meva', '🍎': 'meva', '🍜': 'ovqat', '🍲': 'ovqat', '🍚': 'ovqat', '🍛': 'ovqat', '🥞': 'ovqat', '🥐': 'ovqat', '🍔': 'ovqat',
+  '☕': 'ichimlik', '🥤': 'ichimlik', '🍵': 'ichimlik', '✨': 'uchqun', '⚡': 'uchqun', '💥': 'uchqun', '⭐': 'yulduz', '💡': 'lampa', '✈': 'samolyot',
+  '🏎': 'mashina', '🛵': 'mashina', '🚚': 'mashina', '🌷': 'gul', '🌸': 'gul', '💐': 'gul', '🌳': 'barg', '💻': 'kompyuter', '📺': 'kompyuter',
+  '🎭': 'maska', '🎪': 'maska', '🦖': 'dino', '🦕': 'dino', '💊': 'shifo', '🦷': 'shifo', '🧑‍⚕': 'shifo', '🎵': 'nota', '💃': 'nota', '🕺': 'nota',
+  '✉': 'xat', '💬': 'chat', '⚽': 'top', '🏀': 'top', '🎾': 'top', '🛝': 'top', '🤖': 'robot', '🏆': 'kubok', '🏅': 'kubok', '🍕': 'pitsa',
+  '⛺': 'chodir', '🐾': 'it', '🦁': 'sher', '🎤': 'mikrofon', '🎹': 'pianino', '🎸': 'gitara', '👟': 'krossovka', '🏃': 'krossovka',
+  '🛒': 'savat', '🛍': 'savat', '🔧': 'asbob', '📐': 'asbob', '🧱': 'asbob', '🔭': 'antenna', '🪐': 'sayyora', '🌌': 'yulduz', '🚀': 'raketa',
+  '👩‍🏫': 'murabbiy', '🧑‍🏫': 'murabbiy', '👨‍🏫': 'murabbiy', '🧑‍🍳': 'avatar', '👩‍🍳': 'avatar', '👧': 'avatar', '👥': 'avatar', '🦸': 'avatar',
+  '🤝': 'qol', '♥': 'yurak', '❤': 'yurak', '👉': null
+};
+
 // data:-адрес картинки — для страниц в iframe (srcdoc), где свой файл не загрузить.
 export const iconUri = (name) => 'data:image/svg+xml,' + encodeURIComponent(ICONS[name]);

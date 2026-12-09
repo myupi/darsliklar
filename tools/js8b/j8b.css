@@ -184,3 +184,14 @@
 /* S8 с открытой клавиатурой (замер 05.12.2026, 390×844 с --vvh): вид награды уже выбран, чек-лист — на фоне; прячем их, чтобы
    задание не налезало на кнопки и строка вызова с полем была над клавишами */
 .is-kbd .r28 .j8-own .j7-evs, .is-kbd .r28 .j8-own .j6b-check { display: none; }
+/* Маленький телефон (360×640): рамка вызова функции — рядом с коробкой функции, а не строкой ниже; иначе вывод консоли уходит под нижние кнопки (09.12.2026) */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j1-sheet .kz-scene.j1-pair .j2-side .j2-mem:has(> .je-frame) { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 6px; }
+  .r28 .j2-mem:has(> .je-frame) > .j2-mem-h { flex-basis: 100%; }
+  .r28 .j2-mem:has(> .je-frame) > .j2-mem-row { flex: 0 1 auto; }
+  .r28 .j2-mem > .je-frame { flex: 1 1 150px; margin-top: 0; }
+  .r28 .j8-show .j4-calc-row > .j4-calc-g:not(:last-child) { display: none; }
+  .r28 .j8-show .j2-side { gap: 4px; }
+  .r28 .j8-show .j8-chip { padding-top: 1px; padding-bottom: 1px; }
+  .r28 .j8-show .kz-code .kz-line { line-height: 15px; }
+}

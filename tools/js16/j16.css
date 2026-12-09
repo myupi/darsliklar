@@ -53,3 +53,11 @@
   .r28 .j28-side .je4-panes { height: 80px; min-height: 0; }
   .r28 .j28-side .je4-pane { min-height: 0; overflow: auto; }
 }
+/* Ноутбук до 760 px высотой (1280×720), показы Урока 28: строка value и журнал слушателей — справа от «Памяти», без строки «Код закончился»; иначе они уходят под нижнюю полосу (09.12.2026). Уроки 29+ (j29-side) не трогает */
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j27-show .j28-side:not(.j29-side) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; }
+  .r28 .j27-show .j28-side:not(.j29-side) > .kz-br { grid-column: 1 / -1; }
+  .r28 .j27-show .j28-side:not(.j29-side) > .je-dmem { grid-column: 1; grid-row: 2 / span 2; }
+  .r28 .j27-show .j28-side:not(.j29-side) > .je6-vl, .r28 .j27-show .j28-side:not(.j29-side) > .je5-ls { grid-column: 2; min-width: 0; }
+  .r28 .j27-show .j28-side:not(.j29-side) .je5-wait { display: none; }
+}

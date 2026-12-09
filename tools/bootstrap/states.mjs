@@ -25,6 +25,10 @@ const screens = scr.includes('-') ? (() => { const [x, y] = scr.split('-').map(N
 const out = opt('--out', 'scratch-states'), base = opt('--base', 'http://localhost:5173'), wait = +opt('--wait', '3500');
 const course = opt("--course", "bootstrap");   // курс уроков: bootstrap по умолчанию, можно javascript, css, html (02.12.2026)
 const VVH = 460;
+// JavaScript (07.12.2026): кнопка «Запустить» (.key-go) — проверка поля; варианты, карточки, кусочки и строки «найди и почини» — кнопки с data-v
+// (перебором); ответ поля из подсказки курс не даёт — состояние «верно» у полей не снимается, остальные (лампочка, ошибка, клавиатура) — да.
+const JS = course === 'javascript';
+const NO_KBD = a.includes('--no-kbd');   // ноутбук: без состояний с клавиатурой
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const chrome = await launchChrome();
@@ -41,8 +45,8 @@ const KBD_JS = `(() => { const r = document.documentElement; const fix = () => {
 // Помощники в странице: поиск полей, кнопок, вариантов; чтение панели.
 const HELP = `window.__st = window.__st || {
   fields: () => [...document.querySelectorAll('.kz-gap textarea, .kz-gap input, .kz-sheet-body textarea.tk-input')].filter((e) => e.offsetHeight > 0 && !e.disabled),
-  check: () => [...document.querySelectorAll('.kz-sheet-body button.kz-btn.is-coral, .kz-ready-row button, .kz-sheet-body .kz-row button')].find((b) => b.offsetHeight > 0),
-  opts: () => [...document.querySelectorAll('.kz-sheet-body .kz-pick button, .kz-sheet-body .b1-why button, .kz-sheet-body .b2-codes button')].filter((b) => b.offsetHeight > 0),
+  check: () => [...document.querySelectorAll('.kz-sheet-body button.kz-btn.is-coral, .kz-ready-row button, .kz-sheet-body .kz-row button${JS ? ', .kz-sheet-body .key-go' : ''}')].find((b) => b.offsetHeight > 0),
+  opts: () => [...document.querySelectorAll('.kz-sheet-body .kz-pick button, .kz-sheet-body .b1-why button, .kz-sheet-body .b2-codes button${JS ? ', .kz-sheet-body button[data-v]' : ''}')].filter((b) => b.offsetHeight > 0),
   pieces: () => [...document.querySelectorAll('.kz-sheet-body .b4-piece, .kz-sheet-body .b5-piece')].filter((b) => b.offsetHeight > 0),
   // панель: ok — «Barakalla!» (is-sheet-ok у сцены); err — ошибка (is-err у панели); hint — подсказка лампочки или сама (is-hint)
   sheet: () => { const st = document.querySelector('.stage'), nav = document.querySelector('.stage-nav'); if (st && / is-sheet-ok/.test(st.className)) return 'ok'; if (nav && nav.classList.contains('is-err')) return 'err'; if (nav && nav.classList.contains('is-hint')) return 'hint'; return null; },
@@ -70,7 +74,7 @@ const MEASURE = (kb) => `(() => {
   if (row && row.offsetHeight > 0 && sc && !${kb}) { const d = bot - row.getBoundingClientRect().top; if (d > 1) out.push('кнопки на сцене ' + Math.round(d) + 'px'); }
   // нижняя граница видимого: панель (встаёт на место нижней полосы) или клавиатура
   const sh = document.querySelector('.stage-nav.b-sheet');
-  const lim = Math.min(Hh, sh ? sh.getBoundingClientRect().top : Hh);
+  const lim = Math.min(Hh, sh && sh.offsetHeight > 0 && sh.getBoundingClientRect().top > 0 ? sh.getBoundingClientRect().top : Hh);   // спрятанная панель (клавиатура) не в счёт
   const S = window.__st;
   const f = S && S.fields()[0];
   if (f) { const r = f.getBoundingClientRect(); if (r.bottom > lim + 1) out.push('поле закрыто ' + (${kb} ? 'клавиатурой/панелью' : 'панелью') + ' на ' + Math.round(r.bottom - lim) + 'px'); if (r.top < -1) out.push('поле выше экрана'); }
@@ -206,7 +210,7 @@ try {
           if (go) { await snap(dir, file, n, lang, kind, 'done', false); break; }
         }
         // открытая клавиатура — только поле
-        if (kind === 'fill') {
+        if (kind === 'fill' && !NO_KBD) {
           await open(file, lang, n, true);
           await ev('(() => { const f = window.__st.fields()[0]; f && f.focus(); })()');
           await snap(dir, file, n, lang, kind, 'kbd', true);
