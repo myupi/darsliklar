@@ -171,3 +171,8 @@
 .r28 .j7-end.j8 .je-frame { margin-top: 4px; padding-bottom: 5px; }
 /* S8 R3 (решение по оценке, п. 1): строка вызова с полем — красная, пока поломка не исправлена (как строка ошибки) */
 .r28 .j8-r3 .kz-line.j8-redl { box-shadow: inset 3px 0 0 #EF4444; background: rgba(239, 68, 68, .12); }
+
+/* Телефон до 820 px высотой (375×740): в выводе без «Памяти», как на 360×640 — иначе «Следующий урок» уходит под нижние кнопки (07.12.2026) */
+@media (max-width: 759px) and (max-height: 820px) {
+  .r28 .j1-end .j2-side .j2-mem { display: none; }
+}

@@ -12,6 +12,11 @@ groups.push(...(await import('./dom2.mjs')).run()); // DOM, querySelectorAll (У
 groups.push(...(await import('./dom3.mjs')).run()); // DOM, текст элемента (Урок 25)
 groups.push(...(await import('./dom4.mjs')).run()); // Урок 26
 groups.push(...(await import('./dom5.mjs')).run()); // Урок 27
+groups.push(...(await import('./dom6.mjs')).run()); // Урок 28
+groups.push(...(await import('./dom7.mjs')).run()); // Урок 29
+groups.push(...(await import('./dom8.mjs')).run()); // Урок 30
+groups.push(...(await import('./dom9.mjs')).run()); // Урок 32
+groups.push(...(await import('./dom10.mjs')).run()); // Урок 33
 let ok = 0, bad = 0;
 for (const g of groups) {
   ok += g.pass; bad += g.fails.length;

@@ -29,7 +29,7 @@ const DOM5_TYPES = {};
 const dom5Key = (o) => (o.$dom === 'el' ? o.n.ix : o.$dom === 'doc' ? 'd' : 'w');
 const dom5Fid = (f) => (f.$user ? 'u' + f.$user.ln : 'b' + f.$fn);
 const dom5Name = (f) => (f.$user ? f.$user.name || 'function' : String(f.$fn).replace(/^Math\./, ''));
-const dom5Iface = (t) => (/^pointer/.test(t) || t === 'click' ? 'PointerEvent' : /^(mouse|dblclick|contextmenu)/.test(t) ? 'MouseEvent' : /^touch/.test(t) ? 'TouchEvent' : 'Event');
+const dom5Iface = (t) => (t === 'submit' ? 'SubmitEvent' : /^pointer/.test(t) || t === 'click' ? 'PointerEvent' : /^(mouse|dblclick|contextmenu)/.test(t) ? 'MouseEvent' : /^touch/.test(t) ? 'TouchEvent' : /^key/.test(t) ? 'KeyboardEvent' : /input$/.test(t) ? 'InputEvent' : /^(focus|blur)$/.test(t) ? 'FocusEvent' : 'Event');
 const dom5Val = (pg, key) => (key === 'd' ? pg.doc : key === 'w' ? pg.win : domEl(pg, pg.nodes[key]));
 function dom5Reg(ctx, W, line, key, type, f, add, none) {
   W.regs.push({ st: ctx.steps.length, line, key, type, fname: f ? dom5Name(f) : '', fid: f ? dom5Fid(f) : '', add: !!add, none: !!none });
@@ -45,11 +45,16 @@ Object.assign(JE_EXT, {
       if (/^on[a-z]+$/.test(String(key)) && DOM5_TYPES[String(key).slice(2)]) { const e = W.ls.find((x) => x.prop && x.key === dom5Key(o) && x.type === String(key).slice(2)); return e ? e.fn : null; }
     }
     if (W && o.$dom === 'ev') {
+      if (key === 'preventDefault' || key === 'stopPropagation' || key === 'stopImmediatePropagation') return { $fn: key, $dom: 'fn', $this: o }; // команды события (Урок 30)
+      if (key === 'defaultPrevented') return !!o.prevented;
+      if (key === 'returnValue') return !o.prevented;
+      if (key === 'submitter') return o.type === 'submit' ? (o.p && o.p.submitter != null ? dom5Val(JE_EXT.page, o.p.submitter) : null) : undefined;
       if (key === 'type') return o.type;
       if (key === 'target') return o.tgt;
       if (key === 'currentTarget') return o.cur;
       if (key === 'isTrusted' || key === 'bubbles') return true;
       if (key === 'detail') return o.detail;
+      if (o.p && Object.prototype.hasOwnProperty.call(o.p, key)) return o.p[key]; // ввод (Урок 28): key, data, inputType
       return undefined;
     }
     return DOM5_GET0(o, key);
@@ -66,12 +71,17 @@ Object.assign(JE_EXT, {
       } else if (i >= 0) { W.ls.splice(i, 1); dom5Reg(ctx, W, ctx.cur, kk, type, null, false); }
       return;
     }
-    if (W && o.$dom === 'ev') return;
+    if (W && o.$dom === 'ev') { if (k === 'returnValue' && v === false) o.prevented = true; return; } // returnValue = false отменяет (Урок 30); остальное — свойство без действия
     if (DOM5_SET0) DOM5_SET0(ctx, o, key, v);
   },
   call: (ctx, f, vals, line, nodeSrc) => {
     const W = JE_EXT.w5;
     const o = f && f.$this;
+    if (W && o && o.$dom === 'ev' && f.$dom === 'fn') { // команды события (Урок 30)
+      if (f.$fn === 'preventDefault') o.prevented = true; else if (f.$fn === 'stopPropagation') o.stopped = true; else if (f.$fn === 'stopImmediatePropagation') { o.stopped = true; o.now = true; }
+      ctx.rec(undefined);
+      return undefined;
+    }
     if (!W || !o || (f.$fn !== 'addEventListener' && f.$fn !== 'removeEventListener') || (o.$dom !== 'el' && o.$dom !== 'doc' && o.$dom !== 'win')) return DOM5_CALL0(ctx, f, vals, line, nodeSrc);
     const nm = f.$fn;
     if (vals.length < 2) throw rtErr("TypeError: Failed to execute '" + nm + "' on 'EventTarget': 2 arguments required, but only " + vals.length + ' present.');
@@ -96,11 +106,14 @@ Object.assign(JE_EXT, {
   after: (ctx, fail, reset, file) => {
     const W = JE_EXT.w5;
     const pg = JE_EXT.page;
-    const mk = (n, extra) => Object.assign({ n, ix: null, text: '', touch: false, dbl: false, st0: ctx.steps.length, st1: ctx.steps.length, out0: ctx.out.length, out1: ctx.out.length, types: [], fns: [], calls: 0, err: false }, extra || {});
-    const fire = (rec, type, tgt, detail) => {
+    const mk = (n, extra) => Object.assign({ n, ix: null, text: '', touch: false, dbl: false, st0: ctx.steps.length, st1: ctx.steps.length, out0: ctx.out.length, out1: ctx.out.length, types: [], fns: [], calls: 0, err: false, evs: [] }, extra || {});
+    // props — свойства события (Урок 28: key, data, inputType); nob — без всплытия (focus); evs — события для журнала «Hodisalar» (click и input всегда, остальные — при слушателе)
+    const fire = (rec, type, tgt, detail, props, nob) => {
       const path = [];
-      if (typeof tgt === 'number') { for (let n = pg.nodes[tgt]; n; n = n.par) path.push(n.ix); path.push('d', 'w'); } else if (tgt === 'd') path.push('d', 'w'); else path.push('w');
-      const ev = { $dom: 'ev', type, iface: dom5Iface(type), detail: detail || 0, tgt: dom5Val(pg, tgt), cur: null, toString: () => '[object ' + dom5Iface(type) + ']', toJSON: () => 'ev:' + type };
+      if (typeof tgt === 'number') { if (nob) path.push(tgt); else { for (let n = pg.nodes[tgt]; n; n = n.par) path.push(n.ix); path.push('d', 'w'); } } else if (tgt === 'd') path.push('d', 'w'); else path.push('w');
+      const ev = { $dom: 'ev', type, iface: dom5Iface(type), detail: detail || 0, p: props || null, tgt: dom5Val(pg, tgt), cur: null, prevented: false, stopped: false, now: false, toString: () => '[object ' + dom5Iface(type) + ']', toJSON: () => 'ev:' + type };
+      const names = [];
+      let stop = false;
       for (const key of path) {
         for (const l of W.ls.filter((x) => x.key === key && x.type === type)) {
           if (W.ls.indexOf(l) < 0) continue;
@@ -108,12 +121,17 @@ Object.assign(JE_EXT, {
           rec.calls += 1;
           const nm = dom5Name(l.fn);
           if (rec.fns.indexOf(nm) < 0) rec.fns.push(nm);
+          if (names.indexOf(nm) < 0) names.push(nm);
           if (rec.types.indexOf(type) < 0) rec.types.push(type);
           ctx.recs = [];
-          try { callFn(ctx, l.fn, [ev], 0, { as: 'function' }); } catch (e) { reset(); rec.err = true; if (fail(e) && e.inf) return true; }
+          try { callFn(ctx, l.fn, [ev], 0, { as: 'function' }); } catch (e) { reset(); rec.err = true; if (fail(e) && e.inf) { stop = true; break; } }
+          if (ev.now) break;
         }
+        if (stop || ev.stopped) break;
       }
-      return false;
+      ctx.lastEv8 = ev;
+      if (type === 'click' || type === 'input' || type === 'submit' || names.length) rec.evs.push({ type, fns: names, ix: typeof tgt === 'number' ? tgt : undefined, val: JE_EXT.w6 && typeof tgt === 'number' ? JE_EXT.w6.valOf(tgt) : undefined });
+      return stop;
     };
     const done = (rec) => { rec.st1 = ctx.steps.length; rec.out1 = ctx.out.length; W.clicks.push(rec); };
     let r = mk(0, { types: [] });
@@ -124,6 +142,7 @@ Object.assign(JE_EXT, {
     const cl = (W.opts && W.opts.clicks) || [];
     for (let i = 0; i < cl.length; i += 1) {
       const c = cl[i], node = pg.nodes[c.ix];
+      if (c.act && JE_EXT.act6) { if (JE_EXT.act6(c, i, { ctx, mk, done, fire, pg, fail, reset })) return true; prev = null; continue; } // ввод в поле (Урок 28, dom6.part.jsx)
       if (!node) continue;
       const dt = c.dt == null ? 1000 : c.dt;
       const dbl = !!prev && prev.ix === c.ix && dt < 500 && !prev.dbl;
@@ -164,7 +183,7 @@ function domTrace5(lines, page, file, opts) {
 // Слушатели после первых k шагов: [{ key, type, fname, fid }] (key — номер узла, 'd' — document, 'w' — window).
 function dom5Ls(T, k) {
   let out = [];
-  ((T && T.steps) || []).slice(0, k).forEach((s) => (s.domReg || []).forEach((e) => {
+  ((T && T.steps) || []).slice(dom8From(T, k), k).forEach((s) => (s.domReg || []).forEach((e) => {
     if (e.none) return;
     const same = (x) => x.key === e.key && x.type === e.type && x.fid === e.fid;
     if (e.add) { if (!out.some(same)) out.push({ key: e.key, type: e.type, fname: e.fname, fid: e.fid }); } else { const i = out.findIndex(same); if (i >= 0) out.splice(i, 1); }
@@ -268,7 +287,7 @@ function useDevTab5(A) {
   return [tab, setTab];
 }
 // Окно Chrome: страница сверху, под ней DevTools — Elements, Konsol, Bosishlar (от 768 px — все три сразу); статус под страницей.
-function DomWin5({ title, frame, els, items, empty, found, tab, onTab, labels, rows, waiting, cls }) {
+function DomWin5({ title, frame, els, items, empty, found, tab, onTab, labels, rows, waiting, cls, journal }) {
   const pick = usePick();
   const [a, b] = [pick(UI.done), pick(UI.waiting)];
   return (
@@ -285,7 +304,7 @@ function DomWin5({ title, frame, els, items, empty, found, tab, onTab, labels, r
           <div className="je4-panes">
             <div className="je4-pane is-el">{els}</div>
             <div className="je4-pane is-con"><DomConsole items={items} empty={empty} found={found} /></div>
-            <div className="je4-pane is-clk"><Dom5Journal rows={rows} /></div>
+            <div className="je4-pane is-clk">{journal || <Dom5Journal rows={rows} />}</div>
           </div>
         </div>
       </div>

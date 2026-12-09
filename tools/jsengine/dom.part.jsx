@@ -331,10 +331,12 @@ function cssMatchAt(n, sel, k, ci) {
 }
 const cssMatch = (n, sel, ci) => cssMatchAt(n, sel, sel.parts.length - 1, ci);
 // Поиск: root — узел или null (весь документ). → { found: [узлы], scan: [номера проверенных] }; first — до первого.
+// Узлы для поиска по всему документу: по умолчанию все узлы index.html; в прогоне со вставкой (Урок 32) — те, что в дереве сейчас.
+const domPool = (pg) => { if (!JE_EXT.w9) return pg.nodes; const a = []; const w = (x) => { a.push(x); x.kids.forEach(w); }; w(pg.html); return a; };
 function domQuery(page, root, sel, first, ci) {
   const list = typeof sel === 'string' ? cssList(sel) : sel;
   if (!list) return null;
-  const pool = root ? [] : page.nodes;
+  const pool = root ? [] : domPool(page); // Урок 32: domPool — живое дерево, если страницу правят (JE_EXT.w9)
   if (root) { const w = (x) => x.kids.forEach((k) => { pool.push(k); w(k); }); w(root); }
   const found = [], scan = [];
   for (const n of pool) {
@@ -421,7 +423,7 @@ Object.assign(JE_EXT, {
     }
     need();
     const arg = domStr(vals[0]);
-    const pool = o.$dom === 'doc' ? pg.nodes : (() => { const a = []; const w = (x) => x.kids.forEach((k) => { a.push(k); w(k); }); w(o.n); return a; })();
+    const pool = o.$dom === 'doc' ? domPool(pg) : (() => { const a = []; const w = (x) => x.kids.forEach((k) => { a.push(k); w(k); }); w(o.n); return a; })();
     let res;
     if (nm === 'getElementById') res = domEl(pg, pool.find((n) => n.id === arg) || null);
     else if (nm === 'getElementsByClassName') { const ks = arg.split(/\s+/).filter(Boolean); res = domList(pg, 'HTMLCollection', ks.length ? pool.filter((n) => ks.every((k) => n.cls.indexOf(k) >= 0)) : []); } else if (nm === 'getElementsByTagName') { const t = arg.toLowerCase(); res = domList(pg, 'HTMLCollection', pool.filter((n) => t === '*' || n.tag === t)); } else res = domList(pg, 'NodeList', pool.filter((n) => n.attr('name') === arg));
@@ -695,4 +697,11 @@ function useDomAnim(tr, key, ms, scanMs) {
     return () => { alive = false; tms.forEach(clearTimeout); };
   }, [sig]); // eslint-disable-line react-hooks/exhaustive-deps
   return domView(T, st.k > T.n ? 99999 : st.k, st.s);
+}
+
+// Начало отрезка после последнего «страница открылась заново» (Урок 30, dom8.part.jsx): состояние страницы и слушатели считаются с него.
+function dom8From(T, k) {
+  const st = (T && T.steps) || [];
+  for (let x = Math.min(k, st.length) - 1; x >= 0; x -= 1) if (st[x].reload8) return x;
+  return 0;
 }

@@ -24,7 +24,7 @@
 @media (max-width: 759px) and (max-height: 760px) {
   .r28 .j7-end .kz-role { font-size: 12.5px; }
 }
-@media (max-width: 759px) and (max-height: 700px) {
+@media (max-width: 759px) and (max-height: 820px) {
   .r28 .j1-sheet .kz-scene.j1-pair.j7-build.is-part > .kz-col:last-child { display: none !important; }
   .r28 .j1-sheet .j7-build > .kz-col { gap: 6px; }
   .r28 .j7-build .j7-cards { gap: 4px; }

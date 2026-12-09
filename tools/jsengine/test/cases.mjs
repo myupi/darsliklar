@@ -292,5 +292,15 @@ export const THEMES = {
     c('let s = " hi ";\nconsole.log(s.trim() + "!");'),
     c('const f = function () {};\nf = 2;'),
     c('let new = 3;')
+  ],
+  'фильтрация filter (урок 36)': [
+    c('let team = [{ name: "Madina", coins: 60 }, { name: "Vali", coins: 120 }];\nfunction isRich(p) {\n  return p.coins >= 100;\n}\nlet rich = team.filter(isRich);\nconsole.log(rich.length, team.length);'),
+    c('let team = [{ name: "Madina", coins: 60 }];\nfunction isRich(p) {\n  return p.coins >= 100;\n}\nlet rich = team.filter(isRich);\nconsole.log(rich.length);\nconsole.log(rich);'),
+    c('let team = [{ name: "Vali", coins: 120 }];\nfunction isRich(p) {\n  return p.coins >= 100;\n}\nteam.filter(isRich);\nconsole.log(rich.length);'),
+    c('let team = [{ name: "Vali", coins: 120 }];\nfunction isRich(p) {\n  return p.coins >= 100;\n}\nlet rich = team.filter(isRich);\nconsole.log(rich.name);\nconsole.log(rich[0].name);'),
+    c('let team = [{ name: "Madina", coins: 60 }];\nfunction isRich(p) {\n  return p.coins >= 100;\n}\nlet rich = team.filter(isRich);\nconsole.log(rich[0].name);'),
+    c('let team = [{ name: "Vali", coins: 120 }];\nfunction isRich(p) {\n  return p.coins >= 100;\n}\nlet rich = team.filter(isRich());'),
+    c('let team = [{ name: "Vali", coins: 120 }, { name: "Ali", coins: 130 }];\nfunction isRich(p) {\n  return p.coins >= 100;\n}\nlet rich = team.find(isRich);\nconsole.log(rich.length, rich.name);'),
+    c('let team = [{ name: "Madina" }, { name: "Vali" }, { name: "Ali" }];\nfunction notVali(p) {\n  return p.name !== "Vali";\n}\nlet rest = team.filter(notVali);\nrest.forEach((p) => {\n  console.log(p.name);\n});\nconsole.log(team.length);')
   ]
 };

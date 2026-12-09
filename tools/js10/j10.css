@@ -276,3 +276,8 @@
 @media (max-width: 759px) and (max-height: 700px) {
   .r28 .j1-sheet .kz-scene.j1-pair.j9-fix .j1-concard { height: 88px !important; }
 }
+
+/* Телефон до 820 px высотой (375×740): в выводе без «Памяти», как на 360×640 — иначе «Следующий урок» уходит под нижние кнопки (07.12.2026) */
+@media (max-width: 759px) and (max-height: 820px) {
+  .r28 .j1-end .j2-side .j2-mem { display: none; }
+}

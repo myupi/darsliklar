@@ -105,7 +105,7 @@ function domTrace3(lines, page, file, opts) {
 // Наложение текста после первых c шагов.
 function domTxAt(T, c) {
   const tx = {};
-  ((T && T.steps) || []).slice(0, c).forEach((s) => (s.domSets || []).forEach((e) => { if (!e.exp) tx[e.ix] = e.o; }));
+  ((T && T.steps) || []).slice(dom8From(T, c), c).forEach((s) => (s.domSets || []).forEach((e) => { if (!e.exp) tx[e.ix] = e.o; }));
   return tx;
 }
 // Страница с наложением: копия узлов body (модель и index.html не трогаются).

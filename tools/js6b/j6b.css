@@ -116,8 +116,9 @@
   .r28 .j6b-tsd { display: none; }
   .r28 .j6b-tsv, .r28 .j6b-tsl { display: block; }
 }
-/* Итог на маленьком телефоне: плашки и «Следующий урок» плотнее — экран в высоту окна на трёх языках */
-@media (max-width: 759px) and (max-height: 700px) {
+/* Итог на телефоне до 820 px высотой: плашки, код и «Следующий урок» плотнее — экран в высоту окна на трёх языках
+   (было до 700 px; 07.12.2026 — на 375×740 «Следующий урок» уходил под нижние кнопки на 47 px) */
+@media (max-width: 759px) and (max-height: 820px) {
   .r28 .j6b-end .j1-endroles .kz-role { padding: 3px 8px; font-size: 12px; }
   .r28 .j6b-end .kz-next { padding: 6px 10px; }
   .r28 .j6b-end .j1-endpair { gap: 6px; }

@@ -15154,6 +15154,11 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j1-sheet .kz-scene.j1-pair .kz-helpcode { padding-top: 3px; padding-bottom: 3px; }
   .r28 .j6-s8:has(.kz-helpcode) .j6-plate { padding-top: 0; padding-bottom: 0; line-height: 1.25; }
 }
+
+/* Телефон до 820 px высотой (375×740): в выводе без «Памяти», как на 360×640 — иначе «Следующий урок» уходит под нижние кнопки (07.12.2026) */
+@media (max-width: 759px) and (max-height: 820px) {
+  .r28 .j1-end .j2-side .j2-mem { display: none; }
+}
 /* ══ JavaScript: правки раскладки по UX-прогону 02.12.2026 (заказчик: «да, всё») — для всех уроков курса, подключается
    последним (после j1.css … j5.css). Телефон, планшет, ноутбук, открытая клавиатура; uz, ru, en. ══ */
 

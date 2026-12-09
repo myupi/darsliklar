@@ -1,0 +1,60 @@
+/* Урок 29: список выбора и флажок — index.html, таблица действий, мини-консоли. Остальное — классы Уроков 27–28 и j13b. */
+.r28 .j29-src { display: flex; flex-direction: column; gap: 1px; padding: 6px 10px; border-radius: 10px; background: #F9FAFB; border: 1px solid #E5E7EB; font: 500 11.5px/1.35 Menlo, Consolas, ui-monospace, monospace; overflow-x: auto; }
+.r28 .j29-sn { font: 700 10.5px/1.2 var(--r-font); color: #6B7280; margin-bottom: 2px; }
+.r28 .j29-ln { white-space: pre; color: #111827; padding: 0 4px; border-radius: 4px; }
+.r28 .j29-ln.is-hl { background: #FFF1C2; }
+.r28 .j29-tbl { display: flex; flex-direction: column; gap: 3px; }
+.r28 .j29-tcap { font: 700 10.5px/1.2 var(--r-font); color: #6B7280; }
+.r28 .j29-st { display: block; font: 600 10.5px/1.25 Menlo, Consolas, ui-monospace, monospace; color: #6B7280; }
+.r28 .j29-cells { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+.r28 .j29-cells > span { display: inline-flex; gap: 4px; }
+.r28 .j29-cells > span b { color: #6B7280; }
+.r28 .j29-none { color: #6B7280; font-weight: 600; }
+.r28 .j29-note { font: 600 12px/1.35 var(--r-font); color: #0A7A68; padding: 4px 8px; border-radius: 8px; background: #E6F7F3; }
+.r28 .j29-s2 .j28-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.r28 .j29-s2.j29-cellrow .j28-opts .j1-opt { flex: 1 1 100%; }
+.r28 .j29-s7 .j7-evs .j7-ev { flex: 1 1 0; min-width: 0; }
+@media (max-width: 759px) {
+  .r28 .j29-src { font-size: 11px; padding: 4px 8px; }
+  .r28 .j1-sheet .j29-s4 .kz-code > .kz-line:has(.kz-gap) { flex-wrap: wrap; row-gap: 2px; }
+  .r28 .j1-sheet .j29-s4 .kz-code > .kz-line:has(.kz-gap) > .j10-gw { margin-left: 1.2em; }
+  .r28 .j1-sheet .j28-s5 .kz-code > .kz-line:has(.kz-gap) { flex-wrap: wrap; row-gap: 2px; }
+}
+@media (max-width: 759px) and (max-height: 760px) {
+  .r28 .j29-s2 .j28-opts { gap: 5px; }
+  .r28 .j29-s2 .j28-opts .j1-opt { padding: 4px 8px; }
+  .r28 .j29-s2 .j29-src, .r28 .j29-s4 .j29-src, .r28 .j29-s7 .j29-src { display: none; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j29-s7.is-norun .j6b-check { display: none; }
+  .r28 .j29-s4 .j27-side .je-pagearea, .r28 .j29-s7 .j27-side .je-pagearea { min-height: 70px; }
+  .r28 .j29-end .j29-side .je6-vl, .r28 .j29-end .j29-side .je5-ls { display: none; }
+}
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j29-side .je-pagearea { min-height: 70px; }
+  .r28 .j29-side .je4-panes { height: 80px; min-height: 0; }
+  .r28 .j29-side .je4-pane { min-height: 0; overflow: auto; }
+}
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-scene.j29-s6.is-norun > .kz-col:last-child { display: none !important; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j27-show .j29-src { padding: 3px 8px; font-size: 10.5px; line-height: 1.2; }
+  .r28 .j27-show .j29-sn { display: none; }
+  .r28 .j27-show .j29-side .je-pagearea { min-height: 52px; }
+}
+@media (min-width: 760px) and (max-width: 1100px) and (orientation: portrait) {
+  .r28 :is(.j29-s2, .j29-s5, .j29-s6, .j27-show) .j29-side .je4-panes { height: 68px; min-height: 0; }
+  .r28 :is(.j29-s2, .j29-s5, .j29-s6, .j27-show) .j29-side .je4-pane { min-height: 0; overflow: auto; }
+  .r28 :is(.j29-s2, .j29-s5, .j29-s6, .j27-show) .j29-src { padding: 4px 8px; font-size: 10.5px; line-height: 1.2; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j27-show .j29-side .je4-panes { height: 46px; min-height: 0; }
+  .r28 .j27-show .j29-side .je4-pane { min-height: 0; overflow: auto; }
+  .r28 .j27-show .j29-src { font-size: 10px; line-height: 1.1; padding: 2px 8px; gap: 0; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j29-s4.is-norun .j29-side .je4-panes { height: 34px; min-height: 0; }
+  .r28 .j29-s4.is-norun .j29-side .je4-pane { min-height: 0; overflow: auto; }
+  .r28 .j29-s4.is-norun .j29-side .je-pagearea { min-height: 0; }
+}

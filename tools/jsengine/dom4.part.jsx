@@ -264,7 +264,7 @@ function domTrace4(lines, page, file, opts) {
 // Состояние элементов после первых k шагов: { ix: { c, s, ord } }.
 function dom4At(T, k) {
   const S = {};
-  ((T && T.steps) || []).slice(0, k).forEach((s) => (s.domSets4 || []).forEach((e) => { S[e.ix] = { c: e.c, s: e.s, ord: e.ord }; }));
+  ((T && T.steps) || []).slice(dom8From(T, k), k).forEach((s) => (s.domSets4 || []).forEach((e) => { S[e.ix] = { c: e.c, s: e.s, ord: e.ord }; }));
   return S;
 }
 const dom4W = (S) => { const c = {}; Object.keys(S || {}).forEach((ix) => { c[ix] = S[ix].c; }); return { c }; };
@@ -317,6 +317,7 @@ function dom4PageHtml(page, S, V) {
   const keep = (n) => !v.only || has(v.only, n.ix) || n.kids.some(keep);
   const one = (v.found || []).length === 1;
   const el = (n) => {
+    if (n.tag === '#text') return dom3Esc(n.text); // Урок 32: createTextNode / append("текст")
     const a = dom4AttrsOf(n, S).map(([k, x]) => ' ' + k + (x == null ? '' : '="' + dom4EscA(x) + '"')).join('');
     const f = has(v.found, n.ix);
     let o = '';
@@ -363,10 +364,11 @@ function DomFrame({ html, css, cls, mini }) {
   return <iframe ref={ref} className={'je4-frame' + (cls ? ' ' + cls : '')} srcDoc={src} sandbox="allow-same-origin" onLoad={put} style={{ height: h + 'px' }} tabIndex={-1} aria-hidden="true" title="page" scrolling="no" />;
 }
 // Вкладка Elements: элементы body с текущими class и style; изменённое — is-new, снятый класс на миг зачёркнут (is-old).
-function DomEls({ page, S, ev, hot }) {
+function DomEls({ page, S, ev, hot, txt }) {
   const rows = [];
   const evOf = (ix) => (ev || []).filter((e) => e.ix === ix);
   const walk = (n, d) => {
+    if (n.tag === '#text') { rows.push(<div key={n.ix} className={'je4-er' + (evOf(n.ix).length ? ' is-ch' : '')} style={{ '--d': d }}><span className="je-htxt">"{n.text}"</span></div>); return; } // Урок 32
     const es = evOf(n.ix);
     const e = es[es.length - 1];
     const fresh = (e && e.ord) || [];
@@ -387,6 +389,7 @@ function DomEls({ page, S, ev, hot }) {
         {kids.length ? null : <><span className="je-htxt">{n.text}</span><span className="j1-tb">&lt;/</span><span className="j1-tn">{n.tag}</span><span className="j1-tb">&gt;</span></>}
       </div>
     );
+    if (kids.length && txt && n.text) rows.push(<div key={'t' + n.ix} className="je4-er" style={{ '--d': d + 1 }}><span className="je-htxt">{n.text}</span></div>); // Урок 32: текст родителя перед детьми
     if (kids.length) { kids.forEach((x) => walk(x, d + 1)); rows.push(<div key={'c' + n.ix} className="je4-er" style={{ '--d': d }}><span className="j1-tb">&lt;/</span><span className="j1-tn">{n.tag}</span><span className="j1-tb">&gt;</span></div>); }
   };
   page.body.kids.forEach((n) => walk(n, 0));

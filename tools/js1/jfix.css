@@ -119,3 +119,11 @@
 @media (max-width: 759px) and (max-height: 760px) {
   .r28.has-sheet .j1-sheet .kz-ask-wrap { display: none; }
 }
+
+/* ── 14. Телефон любой высоты (390×844 тоже, 07.12.2026): в сборке из кусочков правая колонка («Память», окно страницы) — только после сборки,
+   в «своём» задании — после первого запуска; иначе она уходит под нижние кнопки, а ряд знаков налезает на «Память» (как на 360×640) ── */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-scene.j1-pair.j7-build.is-part > .kz-col:last-child,
+  .r28 .j1-sheet .kz-scene.j1-pair.j8-build.is-part > .kz-col:last-child,
+  .r28 .j1-sheet .kz-scene.j1-pair.j9-own.is-norun > .kz-col:last-child { display: none !important; }
+}

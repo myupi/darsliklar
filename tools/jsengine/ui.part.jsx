@@ -80,6 +80,7 @@ function traceView(T, k) {
   for (let j = 0; j < c; j += 1) {
     const s = steps[j];
     if (j < c - 1 || k > n) past[s.line] = 1;
+    if (s.call != null && s.clk != null) { [skip, cond, unasked].forEach((o) => { Object.keys(o).forEach((x) => { delete o[x]; }); }); } // Урок 31: каждая отправка (вызов от события) начинает метки веток заново
     if (s.cond != null) { cond[s.line] = s.cond; (s.skip || []).forEach((x) => { skip[x] = 1; }); (s.unchecked || []).forEach((x) => { unasked[x] = 1; }); }
     if (s.loop === 'test' || s.loop === 'while') loops[s.line] = s.cond ? s.iter + 1 : s.iter;
   }

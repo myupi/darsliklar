@@ -1,0 +1,4 @@
+/* Слой Урока 30: перезагрузка страницы, разделитель в «Hodisalar», метка submit. */
+.je8-rl { margin: 3px 0; padding: 2px 8px; border-radius: 6px; background: #FEF3C7; color: #92400E; font: 700 11.5px/1.35 var(--r-font); }
+.je5-fw.is-rl .je4-frame { animation: je8-blink .9s ease; }
+@keyframes je8-blink { 0% { opacity: 1; } 12% { opacity: .15; } 45% { opacity: .15; } 100% { opacity: 1; } }

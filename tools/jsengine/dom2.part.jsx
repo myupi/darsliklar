@@ -135,7 +135,7 @@ function useDomAnim2(tr, key, ms, scanMs, code) {
     const later = (f, t) => tms.push(setTimeout(() => { if (alive) f(); }, t));
     let k = 0;
     setSt({ k: 0, s: -1 });
-    const gap = () => (T.view && k >= T.slow ? (k === T.jump ? 650 : 130) : ms || 560);
+    const gap = () => (T.steps[k - 1] && T.steps[k - 1].reload8 ? 1100 : T.steps[k - 1] && T.steps[k - 1].rl ? 40 : T.view && k >= T.slow ? (k === T.jump ? 650 : 130) : ms || 560);
     const next = () => {
       k += 1;
       if (k > T.n) { setSt({ k: 99999, s: -1 }); return; }
@@ -153,7 +153,7 @@ function useDomAnim2(tr, key, ms, scanMs, code) {
   return Object.assign(A, { fresh: !!tr && st.k <= T.n });
 }
 // Сколько длится ход (для реплики после запуска).
-const domMs2 = (tr, ms, scanMs) => (reduceMotion() ? 150 : (tr && tr.steps ? tr.steps.reduce((a, s, j) => a + (tr.view && j + 1 >= tr.slow ? 130 : ms || 560) + (s.scan && tr.page ? domScanVis(tr.page, s.scan).length * (scanMs || 230) : 0), 0) : 0) + 400);
+const domMs2 = (tr, ms, scanMs) => (reduceMotion() ? 150 : (tr && tr.steps ? tr.steps.reduce((a, s, j) => a + (s.reload8 ? 1100 : s.rl ? 40 : tr.view && j + 1 >= tr.slow ? 130 : ms || 560) + (s.scan && tr.page ? domScanVis(tr.page, s.scan).length * (scanMs || 230) : 0), 0) : 0) + 400);
 // Цикл, который не кончается: первые круги и остановка (как viewTr Уроков 20–22); шаг с поиском остаётся.
 function domViewTr(tr, shown) {
   if (!tr || tr.view) return tr;

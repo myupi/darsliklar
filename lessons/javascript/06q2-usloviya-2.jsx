@@ -15408,6 +15408,11 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j1-sheet .kz-scene.j1-pair .kz-helpcode { padding-top: 3px; padding-bottom: 3px; }
   .r28 .j6-s8:has(.kz-helpcode) .j6-plate { padding-top: 0; padding-bottom: 0; line-height: 1.25; }
 }
+
+/* Телефон до 820 px высотой (375×740): в выводе без «Памяти», как на 360×640 — иначе «Следующий урок» уходит под нижние кнопки (07.12.2026) */
+@media (max-width: 759px) and (max-height: 820px) {
+  .r28 .j1-end .j2-side .j2-mem { display: none; }
+}
 /* ── Урок 12 JavaScript «И и ИЛИ: && и ||» (поверх j1.css … j6.css; ../js1/jfix.css — после) ── */
 /* «Расчёт»: сторона, чей вопрос не задавался, — серая, с меткой «so'ralmadi»; небулев итог — пометка «true kabi» */
 .r28 .j4-calc-st .j6b-skip { display: inline-flex; align-items: center; gap: 5px; opacity: .55; }
@@ -15526,8 +15531,9 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j6b-tsd { display: none; }
   .r28 .j6b-tsv, .r28 .j6b-tsl { display: block; }
 }
-/* Итог на маленьком телефоне: плашки и «Следующий урок» плотнее — экран в высоту окна на трёх языках */
-@media (max-width: 759px) and (max-height: 700px) {
+/* Итог на телефоне до 820 px высотой: плашки, код и «Следующий урок» плотнее — экран в высоту окна на трёх языках
+   (было до 700 px; 07.12.2026 — на 375×740 «Следующий урок» уходил под нижние кнопки на 47 px) */
+@media (max-width: 759px) and (max-height: 820px) {
   .r28 .j6b-end .j1-endroles .kz-role { padding: 3px 8px; font-size: 12px; }
   .r28 .j6b-end .kz-next { padding: 6px 10px; }
   .r28 .j6b-end .j1-endpair { gap: 6px; }

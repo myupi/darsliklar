@@ -1,0 +1,19 @@
+/* Урок 34 · метка вызовов у заголовка функции (как в Уроках 13–14), таблица вызовов, E2 с кодом прошлого урока */
+.r28 .kz-line .j7-hlab { margin-left: 10px; padding: 1px 7px; border-radius: 6px; background: rgba(156, 163, 175, .22); color: #D1D5DB; font: 700 11.5px/1.5 var(--r-font); white-space: nowrap; animation: r28Pop .2s ease-out; }
+.r28 .kz-line .j7-hlab.is-n { background: rgba(167, 139, 250, .28); color: #DDD6FE; }
+.r28 .j19-calls { margin-top: 6px; }
+.r28 .j19-calls .j6-tbl-h, .r28 .j19-calls .j6-tbl-r { grid-template-columns: 54px minmax(0, 1fr) minmax(0, 1.4fr); }
+.r28 .j19-calls .j6-tbl-r > span { overflow-wrap: anywhere; }
+.r28 .j19-prev, .r28 .j19-end .j4-endcode { min-width: 0; }
+.r28 .j19-cap { display: block; margin-bottom: 4px; font: 800 11px/1.2 var(--r-font); letter-spacing: .04em; text-transform: uppercase; color: #6B7280; }
+.r28 .j19-end.is-then .j1-endpair > :last-child { display: none; }
+.r28 .j19-s6 .j19-calls, .r28 .j19-s7 .j19-calls { max-width: 100%; }
+@media (max-width: 759px) {
+  .r28 .kz-line .j7-hlab { margin-left: 6px; font-size: 10.5px; }
+  .r28 .j19-calls .j6-tbl-h, .r28 .j19-calls .j6-tbl-r { grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.3fr); font-size: 12px; }
+  .r28 :is(.j19-s4, .j19-s5, .j19-s6, .j19-s7) .j33-side :is(.je6-vl, .je5-ls) { display: none; }
+  .r28 .j19-s7 .j6b-check { font-size: 12px; line-height: 1.25; padding-top: 3px; padding-bottom: 3px; }
+  .r28 .j19-s7 .j6b-check * { font-size: inherit; line-height: inherit; }
+  .r28 .j19-s7 .j14b-goal { padding-top: 4px; padding-bottom: 4px; font-size: 14px; }
+  .r28 .j19-end.is-then .j19-prev .kz-code { max-height: 150px; overflow: auto; }
+}

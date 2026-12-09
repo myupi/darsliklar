@@ -1,0 +1,6 @@
+/* Слой DOM, часть 10 (Урок 33): убранная строка в Elements — зачёркнута и гаснет; убранный элемент в списке «Памяти» — пунктиром. */
+.r28 .je4-els .je4-er.is-gone s{color:#9CA3AF;text-decoration:line-through}
+.r28 .je4-els .je4-er.is-gone{overflow:hidden;animation:je10Gone 1.6s ease-in .5s forwards}
+@keyframes je10Gone{0%{opacity:1;max-height:2.4em}85%{opacity:0;max-height:2.4em}100%{opacity:0;max-height:0}}
+.je-dmem9 .je-lcell.is-off{border-style:dashed}
+@media (prefers-reduced-motion:reduce){.r28 .je4-els .je4-er.is-gone{animation:none;display:none}}

@@ -87,7 +87,7 @@
 }
 /* S6 на низком телефоне (ниже 700 px): пока функция не собрана, справа показывать нечего — консоль пуста, «Память» скрыта;
    колонка прячется, карточки плотнее — по нескольку в ряд, шрифт меньше. После сборки консоль возвращается. */
-@media (max-width: 759px) and (max-height: 700px) {
+@media (max-width: 759px) and (max-height: 820px) {
   .r28 .j1-sheet .kz-scene.j1-pair.j7-build.is-part > .kz-col:last-child { display: none !important; }
   .r28 .j1-sheet .j7-build > .kz-col { gap: 6px; }
   .r28 .j7-build .j7-cards { gap: 4px; }

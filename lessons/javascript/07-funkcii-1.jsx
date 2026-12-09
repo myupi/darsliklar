@@ -10674,7 +10674,7 @@ function jsTrace(lines, file, opts) {
   if (dup) return synRes("Identifier '" + dup.name + "' has already been declared", dup.ln);
   const L = Object.assign({}, JS_LIMITS, o.limits || {});
   const rnd = o.random ? (() => { let j = 0; const a = o.random; return () => a[(j++) % a.length]; })() : jsRng(o.seed == null ? 7 : o.seed);
-  const global = mkScope(null, 0, 'global');
+  let global = mkScope(null, 0, 'global');
   const ctx = { global, sc: global, frames: [{ name: '', scopes: [global] }], callStack: [], out: [], ch: {}, steps: [], fstack: [], now: 0, tid: 0, seq: 0, timers: [], cleared: {}, rand: rnd, recs: [], lastMem: [] };
   ctx.fstack = ctx.callStack;
   ctx.L = L; // пределы (opts.limits) видны и вызовам функций
@@ -10702,7 +10702,7 @@ function jsTrace(lines, file, opts) {
     const rec = own && ctx.recs.length ? { calls: ctx.recs } : {};
     if (own) ctx.recs = [];
 
-    ctx.steps.push(Object.assign({ line: st.line, mem: memSnap(ctx) }, fx, tm, rec, st));
+    ctx.steps.push(Object.assign({ line: st.line, mem: memSnap(ctx) }, fx, tm, ctx.rl ? { rl: true } : {}, rec, st));
   };
   const step = (ln, extra) => ctx.pushStep(Object.assign({ line: ln }, extra || {}), !!extra);
   // Блок со своей областью (let / const внутри видны только в нём).
@@ -10798,6 +10798,7 @@ function jsTrace(lines, file, opts) {
     }
   };
   ctx.run = run;
+  ctx.prog = prog;
   const result = () => ({ items: ctx.out, steps: ctx.steps, mem: ctx.steps.map((x) => x.mem), n: ctx.steps.length, fns, timers: ctx.timerLog || [], end: ctx.now });
   const fail = (e) => {
     if (e && e.rt) {
@@ -10821,9 +10822,22 @@ function jsTrace(lines, file, opts) {
   };
   // Ошибка основного кода останавливает его, но уже поставленные таймеры в Chrome всё равно срабатывают.
   const resetStack = () => { ctx.callStack.length = 0; ctx.frames.length = 1; ctx.frames[0].scopes.length = 1; ctx.sc = global; ctx.inTimer = null; };
+  // Страница открылась заново (Урок 30, dom8.part.jsx): скрипт выполняется с нуля — новая область переменных, свои шаги с пометкой rl, слушатели ставит сам код.
+  ctx.rerun = () => {
+    const g = mkScope(null, 0, 'global');
+    global = g; ctx.global = g; ctx.sc = g; ctx.frames = [{ name: '', scopes: [g] }]; ctx.callStack.length = 0; ctx.inTimer = null;
+    ctx.timers = []; ctx.ch = {}; ctx.recs = [];
+    ctx.rl = true;
+    ctx.steps.push({ line: 0, mem: memSnap(ctx), reload8: true, rl: true });
+    let stop = false;
+    try { hoist(ctx, prog, g, true); run(prog); } catch (e) { if (fail(e) && e.inf) stop = true; else resetStack(); }
+    ctx.rl = false;
+    return stop;
+  };
   // События (Урок 27): JE_EXT.evOn — прогон со слушателями (dom5.part.jsx); после основного кода (даже с ошибкой) слушатели живут и ждут нажатий.
-  try { run(prog); } catch (e) { if (fail(e) && (e.inf || (!ctx.timers.length && !(JE_EXT.evOn && JE_EXT.evOn())))) return result(); resetStack(); }
-  if (JE_EXT.after && JE_EXT.evOn && JE_EXT.evOn() && JE_EXT.after(ctx, fail, resetStack, f)) return result(); // «События (Урок 27)»
+  const ev = JE_EXT.evOn && JE_EXT.evOn();
+  try { run(prog); } catch (e) { if (fail(e) && (e.inf || (!ctx.timers.length && !ev))) return result(); resetStack(); }
+  if (ev && JE_EXT.after(ctx, fail, resetStack, f)) return result(); // «События (Урок 27)»
   // Таймеры: после основного кода — по виртуальному времени (раньше — раньше; одно время — по порядку создания).
   ctx.timerLog = [];
   let fired = 0;
@@ -11273,6 +11287,7 @@ function traceView(T, k) {
   for (let j = 0; j < c; j += 1) {
     const s = steps[j];
     if (j < c - 1 || k > n) past[s.line] = 1;
+    if (s.call != null && s.clk != null) { [skip, cond, unasked].forEach((o) => { Object.keys(o).forEach((x) => { delete o[x]; }); }); } // Урок 31: каждая отправка (вызов от события) начинает метки веток заново
     if (s.cond != null) { cond[s.line] = s.cond; (s.skip || []).forEach((x) => { skip[x] = 1; }); (s.unchecked || []).forEach((x) => { unasked[x] = 1; }); }
     if (s.loop === 'test' || s.loop === 'while') loops[s.line] = s.cond ? s.iter + 1 : s.iter;
   }
@@ -18388,6 +18403,14 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
    консоль и «Расчёт» уходят под панель (360×640, оценка 02.12.2026). ── */
 @media (max-width: 759px) and (max-height: 760px) {
   .r28.has-sheet .j1-sheet .kz-ask-wrap { display: none; }
+}
+
+/* ── 14. Телефон любой высоты (390×844 тоже, 07.12.2026): в сборке из кусочков правая колонка («Память», окно страницы) — только после сборки,
+   в «своём» задании — после первого запуска; иначе она уходит под нижние кнопки, а ряд знаков налезает на «Память» (как на 360×640) ── */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-scene.j1-pair.j7-build.is-part > .kz-col:last-child,
+  .r28 .j1-sheet .kz-scene.j1-pair.j8-build.is-part > .kz-col:last-child,
+  .r28 .j1-sheet .kz-scene.j1-pair.j9-own.is-norun > .kz-col:last-child { display: none !important; }
 }
 `;
 

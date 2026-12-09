@@ -1,0 +1,35 @@
+/* Урок 35 · метка вызовов у заголовка функции, таблица «Проверка» (find), итог */
+.r28 .kz-line .j7-hlab { margin-left: 10px; padding: 1px 7px; border-radius: 6px; background: rgba(156, 163, 175, .22); color: #D1D5DB; font: 700 11.5px/1.5 var(--r-font); white-space: nowrap; animation: r28Pop .2s ease-out; }
+.r28 .kz-line .j7-hlab.is-n { background: rgba(167, 139, 250, .28); color: #DDD6FE; }
+.r28 .j20-chk { margin-top: 6px; }
+.r28 .j20-chk .j6-tbl-h, .r28 .j20-chk .j6-tbl-r { grid-template-columns: 86px minmax(0, 1fr) minmax(0, 1.4fr); }
+.r28 .j20-chk .j6-tbl-r > span { overflow-wrap: anywhere; }
+.r28 .j20-chk .j20-r-found { background: rgba(15, 163, 142, .14); }
+.r28 .j20-chk .j20-r-skip { opacity: .55; }
+.r28 .j20-chk .j20-r-now { background: rgba(250, 79, 40, .08); }
+.r28 .j20-found { margin-left: 8px; padding: 1px 7px; border-radius: 6px; background: #0FA38E; color: #fff; font: 700 11px/1.5 var(--r-font); font-style: normal; white-space: nowrap; }
+.r28 .j20-end .j4-endcode { min-width: 0; }
+@media (max-width: 759px) {
+  .r28 .kz-line .j7-hlab { margin-left: 6px; font-size: 10.5px; }
+  .r28 .j20-chk .j6-tbl-h, .r28 .j20-chk .j6-tbl-r { grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.3fr); font-size: 12px; }
+  .r28 :is(.j20-s3, .j20-s5, .j20-s6, .j20-s7) .j33-side :is(.je6-vl, .je5-ls) { display: none; }
+  .r28 .j20-s7 .j6b-check { font-size: 12px; line-height: 1.25; padding-top: 3px; padding-bottom: 3px; }
+  .r28 .j20-s7 .j6b-check * { font-size: inherit; line-height: inherit; }
+  .r28 .j20-s7 .j14b-goal { padding-top: 4px; padding-bottom: 4px; font-size: 14px; }
+}
+/* Телефон: исходник страницы — строки в поток, имя файла прячется (иначе кусочки S5 уходят под нижнюю полосу) */
+@media (max-width: 760px) and (max-height: 700px) {
+  .r28 :is(.j20-s5, .j20-s7) .j29-src { flex-direction: row; flex-wrap: wrap; gap: 0 10px; padding: 3px 8px; font-size: 10.5px; line-height: 1.25; }
+  .r28 :is(.j20-s5, .j20-s7) .j29-sn { display: none; }
+}
+/* S7 на телефоне: три карточки — одним рядом, не столбиком */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .j20-s7.j13-own > .kz-col:first-child > .j7-evs, .r28 .j20-s7 .j7-evs { flex-direction: row; flex-wrap: nowrap; gap: 4px; grid-column: 1 / -1; }
+  .r28 .j20-s7 .j7-evs .j7-ev { flex: 1 1 0; min-width: 0; padding: 4px 3px; text-align: center; min-height: 32px; }
+}
+/* Ряд знаков в S7 (десять знаков, «стереть» и «запустить») не шире экрана: переносится на вторую строку */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .keys:has(.key-b:nth-child(10)) { flex-wrap: wrap; gap: 4px; }
+  .r28 .j1-sheet .keys:has(.key-b:nth-child(10)) > .key-b:not(.key-go) { flex: 0 0 36px; min-width: 36px; min-height: 38px; }
+  .r28 .j1-sheet .keys:has(.key-b:nth-child(10)) > .key-go { flex: 1 1 auto; min-width: 0; }
+}

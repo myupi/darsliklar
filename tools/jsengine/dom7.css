@@ -1,0 +1,10 @@
+.r28 .je7-dd { position: absolute; z-index: 6; padding: 4px 0; background: #fff; border: 1px solid #CBD5E1; border-radius: 8px; box-shadow: 0 6px 18px rgba(15, 23, 42, .22); font: 500 13px/26px Inter, system-ui, sans-serif; color: #111827; pointer-events: none; animation: je7o .18s ease-out; }
+.r28 .je7-di { display: flex; align-items: center; gap: 6px; padding: 0 12px 0 6px; white-space: nowrap; }
+.r28 .je7-di i { width: 12px; font-style: normal; font-weight: 800; color: #FA4F28; }
+.r28 .je7-di.is-hl { background: #FA4F28; color: #fff; }
+.r28 .je7-di.is-hl i { color: #fff; }
+.r28 .je6-vr code.je7-b.is-true { color: #1D4ED8; }
+.r28 .je6-vr code.je7-b.is-false { color: #1D4ED8; }
+.r28 .je6-vr code.je7-on { color: #6B7280; }
+@keyframes je7o { 0% { opacity: 0; transform: translateY(-3px); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .r28 .je7-dd { animation: none; } }
