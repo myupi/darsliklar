@@ -4,6 +4,7 @@
 // Запуск: node tools/eksport-html.mjs [html|css] → eksport/HTML — 17 тем.zip, eksport/CSS — 33 темы.zip
 // (CSS — 30.11.2026, «точно так же css собрать»: уроки 1–16 по частям — темы 1–32, финальный урок 17 — тема 33).
 // Bootstrap — 30.11.2026: уроки 1–10 по частям — темы 1–20, финальный урок 11 — тема 21.
+// ИИ — 09.12.2026: 8 уроков целиком, практик нет, к урокам 1–7 по 5 тестов.
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,8 +14,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const COURSE = process.argv[2] || 'html';
 const SRC = join(ROOT, 'lessons', COURSE);
 const OUT_DIR = join(ROOT, 'eksport');
-const FINAL = { html: { n: 9, seq: 17, name: 'HTML — 17 тем' }, css: { n: 17, seq: 33, name: 'CSS — 33 темы' }, bootstrap: { n: 11, seq: 21, name: 'Bootstrap — 21 тема' } }[COURSE];
-if (!FINAL) throw new Error('курс: html, css или bootstrap');
+const FINAL = { html: { n: 9, seq: 17, name: 'HTML — 17 тем' }, css: { n: 17, seq: 33, name: 'CSS — 33 темы' }, bootstrap: { n: 11, seq: 21, name: 'Bootstrap — 21 тема' }, ai: { n: 8, seq: 8, name: 'ИИ — 8 уроков' } }[COURSE];
+if (!FINAL) throw new Error('курс: html, css, bootstrap или ai');
 const NAME = FINAL.name;
 const OUT = join(OUT_DIR, NAME);
 
@@ -29,6 +30,11 @@ const all = readdirSync(SRC).filter((f) => f.endsWith('.jsx'));
 const items = [];
 for (const f of all) {
   let m;
+  if (COURSE === 'ai') {   // ИИ (09.12.2026): уроки не делятся, практик нет, после урока 1–7 — 5 тестов <NN>t<K>-…
+    if ((m = /^(\d\d)-/.exec(f))) items.push({ f, seq: +m[1], kind: 0 });
+    else if ((m = /^(\d\d)t(\d)-/.exec(f))) items.push({ f, seq: +m[1], kind: 2, t: +m[2] });
+    continue;
+  }
   if ((m = /^(\d\d)q(\d)-/.exec(f))) items.push({ f, seq: 2 * (+m[1] - 1) + +m[2], kind: 0 });
   else if ((m = /^(\d\d)p(\d)-/.exec(f))) items.push({ f, seq: 2 * (+m[1] - 1) + +m[2], kind: 1 });
   else if ((m = /^(\d\d)q(\d)t(\d)-/.exec(f))) items.push({ f, seq: 2 * (+m[1] - 1) + +m[2], kind: 2, t: +m[3] });
@@ -50,7 +56,7 @@ for (const it of items) {
   let name;
   if (it.kind === 0) name = `1 Урок — ${topic[it.seq]}.jsx`;
   else if (it.kind === 1) name = `2 Практика — ${safe(metaRu(src).replace(/^Практика \d+\.\s*/, ''))}.jsx`;
-  else name = `3 Тест ${it.t} из 5.jsx`;
+  else name = `${COURSE === 'ai' ? 2 : 3} Тест ${it.t} из 5.jsx`;
   copyFileSync(join(SRC, it.f), join(dir, name));
   list.push(`${pad(it.seq)} ${topic[it.seq]} / ${name}   ←   lessons/${COURSE}/${it.f}`);
   const a = join(SRC, 'assets', it.f.replace(/\.jsx$/, ''));

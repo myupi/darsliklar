@@ -1,25 +1,39 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Bosh sahifa</title>
+    <title>Kodi Academy</title>
     <style>
-      body { font-family: Arial, sans-serif; text-align: center; background-color: #1B1F2E; color: white; padding-bottom: 24px; }
-      @keyframes sakrash {
-        from { transform: translate(0px, 0px); }
-        to { transform: translate(0px, 14px); }
+      body { font-family: Arial, sans-serif; margin: 0; text-align: center; color: #1E293B; background-color: #F8FAFC; }
+      .banner { background-color: #EDE9FE; padding: 18px 16px 22px; }
+      .logo { color: #7C3AED; font-weight: bold; font-size: 18px; }
+      h1 { font-size: 26px; margin: 14px 0 6px; }
+      p { color: #475569; margin: 0 0 16px; }
+      @keyframes tebranish {
+        from { transform: rotate(-10deg); }
+        to { transform: rotate(10deg); }
       }
-      .strelka {
-        display: inline-block;
-        font-size: 34px;
-        color: #FFB74D;
-        animation: sakrash 0.6s infinite alternate;
+      @keyframes urish {
+        from { transform: scale(1); }
+        to { transform: scale(1.1); }
       }
+      @keyframes aylanish {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      .yangi { display: inline-block; margin-top: 14px; padding: 4px 12px; font-size: 13px; font-weight: bold; color: white; background-color: #22C55E; border-radius: 12px; animation: tebranish 0.5s infinite alternate; }
+      .tugma { padding: 12px 28px; font-size: 18px; font-weight: bold; color: white; background-color: #FA4F28; border: none; border-radius: 24px; box-shadow: 0 4px 10px #FDBA74; animation: urish 0.8s infinite alternate; }
+      .yuklash { display: inline-block; width: 30px; height: 30px; margin-top: 18px; border: 5px solid #E2E8F0; border-top: 5px solid #7C3AED; border-radius: 50%; animation: aylanish 1s linear infinite; }
     </style>
   </head>
   <body>
-    <h1>Kodi lageri 2026</h1>
-    <p>Yozni dasturlash bilan o'tkazing!</p>
-    <p>Pastga aylantiring</p>
-    <div class="strelka">↓</div>
+    <div class="banner">
+      <div class="logo">Kodi Academy</div>
+      <div class="yangi">YANGI KURS</div>
+      <h1>O'yin yaratishni o'rganing</h1>
+      <p>Birinchi dars — bepul!</p>
+      <button class="tugma">Kursga yozilish</button>
+    </div>
+    <div class="yuklash"></div>
+    <p>Kurslar yuklanmoqda...</p>
   </body>
 </html>

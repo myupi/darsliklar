@@ -619,19 +619,18 @@ The name, values, file name and text content do not matter; the image does not h
 НАЗВАНИЕ (RU): Практика. animation: скорость, направление и поломки
 НАЗВАНИЕ (EN): Practice. animation: speed, direction and broken code
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Sayt bosh sahifasidagi «Pastga» strelkasini sakratib qo'ying.
-- Nomli `@keyframes` yozing, masalan `sakrash`
-- `from` da `transform: translate(0px, 0px)`, `to` da pastroq
-- Strelka ↓ ga `display: inline-block` va `animation`: nom va vaqt
-- `animation` ga `infinite` va `alternate` qo'shing
-(RU: Заставь стрелку «Вниз» на главной странице сайта прыгать: напиши `@keyframes` с именем, например `jump`; в `from` — `transform: translate(0px, 0px)`, в `to` — ниже;
-стрелке ↓ — `display: inline-block` и `animation`: имя и время; в `animation` добавь `infinite` и `alternate`.)
-(EN: Make the "Down" arrow on the home page jump: write `@keyframes` with a name, for example `jump`; in `from` — `transform: translate(0px, 0px)`, in `to` — lower; the arrow ↓ — `display: inline-block` and `animation`: name and time; add `infinite` and `alternate` to `animation`.)
+«Kodi Academy» saytini jonlantiring: «YANGI KURS» belgisi tebransin, tugma urib tursin, yuklanish doirasi aylansin.
+- «YANGI KURS» belgisi: `@keyframes tebranish` — `rotate(-10deg)` dan `rotate(10deg)` gacha; `animation`: `0.5s infinite alternate`
+- «Kursga yozilish» tugmasi: `@keyframes urish` va `scale(1.1)`; `animation`: `0.8s infinite alternate`
+- Doira: `@keyframes aylanish` va `rotate(360deg)`; `animation`: `1s linear infinite`
+(RU: Оживи сайт «Kodi Academy»: значок «НОВЫЙ КУРС» качается, кнопка пульсирует, кружок загрузки вращается: значок «НОВЫЙ КУРС» — `@keyframes swing` от `rotate(-10deg)` до `rotate(10deg)`; `animation`: `0.5s infinite alternate`;
+кнопка «Записаться» — `@keyframes pulse` и `scale(1.1)`; `animation`: `0.8s infinite alternate`; кружок — `@keyframes spin` и `rotate(360deg)`; `animation`: `1s linear infinite`.)
+(EN: Bring the "Kodi Academy" site to life: the "NEW COURSE" badge swings, the button pulses, the loading circle spins: the "NEW COURSE" badge — `@keyframes swing` from `rotate(-10deg)` to `rotate(10deg)`; `animation`: `0.5s infinite alternate`; the "Sign up" button — `@keyframes pulse` and `scale(1.1)`; `animation`: `0.8s infinite alternate`; the circle — `@keyframes spin` and `rotate(360deg)`; `animation`: `1s linear infinite`.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
-Use @keyframes with a name.
-Use from and to with transform: translate() inside it.
-Use animation with the same name and a time on an element with display: inline-block.
-Use infinite and alternate in animation.
+Use three named @keyframes with from and to: one with transform: rotate() from a negative to a positive angle, one with transform: scale(), one with transform: rotate() up to 360deg.
+Use a badge element with an animation with the swing keyframes name, a time, infinite and alternate.
+Use a <button> with an animation with the scale keyframes name, a time, infinite and alternate.
+Use a round element (border-radius: 50%, a border and a different border-top color) with an animation with the 360deg keyframes name, a time, linear and infinite.
 Names, values and text content do not matter.
 
 ======================================================================
