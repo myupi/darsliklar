@@ -81,8 +81,6 @@ export async function renderSlide(slide) {
   }
   // Рамка с результатом.
   const res = slide.querySelector('.cmp-slide-res');
-  const frame = slide.querySelector('.cmp-slide-view iframe');
-  const view = slide.querySelector('.cmp-slide-view');
   const shot = res && res.classList.contains('is-img') ? res.querySelector('img') : null;
   if (shot) {
     // Результат картинкой (Tilda): картинка со своей красной рамкой.
@@ -94,22 +92,26 @@ export async function renderSlide(slide) {
     ctx.strokeStyle = css(shot).borderTopColor; ctx.lineWidth = bw;
     roundRect(ctx, r.x + bw / 2, r.y + bw / 2, r.w - bw, r.h - bw, rad); ctx.stroke();
   } else if (res) {
-    const r = R(res), bw = 0.2 * cq, rad = 0.5 * cq;
-    ctx.fillStyle = '#fff'; roundRect(ctx, r.x, r.y, r.w, r.h, rad); ctx.fill();
-    if (frame && view) {
-      try {
-        const v = R(view);
-        const fr = frame.getBoundingClientRect();   // уже уменьшенная страница
-        const dw = Math.round(fr.width * k), dh = Math.round(fr.height * k);
-        const img = await pageImage(frame, dw, dh);
-        ctx.save(); ctx.beginPath(); ctx.rect(v.x, v.y, v.w, v.h); ctx.clip();
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.drawImage(img, Math.round((fr.left - S.left) * k), Math.round((fr.top - S.top) * k), dw, dh);
-        ctx.restore();
-      } catch (e) { /* без страницы — пустая рамка */ }
+    // Рамок может быть две («было — стало», DUO в CompilerPage.jsx) — рисуем каждую со своей страницей.
+    for (const box of slide.querySelectorAll('.cmp-slide-res')) {
+      const r = R(box), bw = 0.2 * cq, rad = 0.5 * cq;
+      ctx.fillStyle = '#fff'; roundRect(ctx, r.x, r.y, r.w, r.h, rad); ctx.fill();
+      const fr0 = box.querySelector('.cmp-slide-view iframe'), vw0 = box.querySelector('.cmp-slide-view');
+      if (fr0 && vw0) {
+        try {
+          const v = R(vw0);
+          const fr = fr0.getBoundingClientRect();   // уже уменьшенная страница
+          const dw = Math.round(fr.width * k), dh = Math.round(fr.height * k);
+          const img = await pageImage(fr0, dw, dh);
+          ctx.save(); ctx.beginPath(); ctx.rect(v.x, v.y, v.w, v.h); ctx.clip();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.drawImage(img, Math.round((fr.left - S.left) * k), Math.round((fr.top - S.top) * k), dw, dh);
+          ctx.restore();
+        } catch (e) { /* без страницы — пустая рамка */ }
+      }
+      ctx.strokeStyle = css(box).borderTopColor; ctx.lineWidth = bw;
+      roundRect(ctx, r.x + bw / 2, r.y + bw / 2, r.w - bw, r.h - bw, rad); ctx.stroke();
     }
-    ctx.strokeStyle = css(res).borderTopColor; ctx.lineWidth = bw;
-    roundRect(ctx, r.x + bw / 2, r.y + bw / 2, r.w - bw, r.h - bw, rad); ctx.stroke();
   }
   // Тексты: каждое слово — там же, где на экране, своим шрифтом и цветом.
   const walker = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT);

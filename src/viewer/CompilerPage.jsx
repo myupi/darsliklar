@@ -26,6 +26,57 @@ const RES_TITLE = { uz: "Amaliy ish ko'rinishi", ru: 'Как выглядит р
 // Окно, открытое на слайде результата (страница без скриптов — открывает просмотрщик): задание → селектор <dialog>.
 const RES_OPEN = { 'bootstrap:10': '#buyurtma' };   // 23.11.2026: пиццерия — задание 10 (урок 7 «Navbar и Pagination» встал после сетки)
 const RES_MIN_H = 600;   // высота страницы с открытым окном — чтобы окно встало на фоне страницы
+// «Было — стало» в рамке результата (заказчик, 09.12.2026, CSS 32: «прям показать как было до и как будет после»):
+// две страницы-примера рядом в ширину телефона (PAGE_W): слева та же страница без блоков @media (как до задания),
+// справа — как есть. Блоки @media вырезаются из текста <style>, чтобы и выгрузка PNG/PDF рисовала страницу «до».
+const DUO = new Set(['css:32']);
+const DUO_LABEL = { uz: ['Oldin', 'Keyin'], ru: ['Было', 'Стало'], en: ['Before', 'After'] };
+function stripMedia(css) {
+  let out = '', i = 0;
+  for (let at = css.indexOf('@media', i); at >= 0; at = css.indexOf('@media', i)) {
+    const open = css.indexOf('{', at);
+    if (open < 0) break;
+    let depth = 1, j = open + 1;
+    for (; j < css.length && depth; j++) depth += css[j] === '{' ? 1 : css[j] === '}' ? -1 : 0;
+    out += css.slice(i, at); i = j;
+  }
+  return out + css.slice(i);
+}
+function DuoPage({ url, before, label }) {
+  const frame = useRef(null);
+  const view = useRef(null);
+  const [fit, setFit] = useState(null);   // { s, ch, x }
+  const measure = () => {
+    const f = frame.current, v = view.current;
+    const d = f && f.contentDocument;
+    if (!d || !d.body || d.readyState !== 'complete' || !v) return;
+    d.documentElement.style.overflow = 'hidden';
+    if (before && !d.documentElement.dataset.noMedia) {
+      d.documentElement.dataset.noMedia = '1';
+      d.querySelectorAll('style').forEach((st) => { st.textContent = stripMedia(st.textContent); });
+    }
+    const ch = Math.ceil(d.documentElement.getBoundingClientRect().height);
+    const slide = v.closest('.cmp-slide');
+    const maxH = (slide ? slide.clientWidth : 1000) * 0.3;
+    const w = v.parentElement.clientWidth;
+    const s = Math.min(w / PAGE_W, maxH / ch);
+    setFit({ s, ch, x: Math.max(0, Math.round((w - PAGE_W * s) / 2)) });
+  };
+  useEffect(() => { setFit(null); }, [url]);
+  useEffect(() => { const onResize = () => measure(); window.addEventListener('resize', onResize); return () => window.removeEventListener('resize', onResize); }, []);
+  return (
+    <div className="cmp-duo-col">
+      <div className={'cmp-duo-label' + (before ? ' is-before' : '')}>{label}</div>
+      <div className="cmp-slide-res">
+        <div ref={view} className="cmp-slide-view" style={fit ? { height: Math.ceil(fit.ch * fit.s) } : undefined}>
+          <iframe ref={frame} title={label} src={url} sandbox="allow-same-origin" scrolling="no" onLoad={() => requestAnimationFrame(measure)}
+            style={fit ? { width: PAGE_W, height: fit.ch, left: fit.x, transform: 'scale(' + fit.s + ')' } : { width: PAGE_W }} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Страница-пример на языке слайда (16.11.2026: «результат везде узбекский, сделай соответствующими языками»):
 // узбекская — <NN>/index.html, русская и английская — <NN>/ru/index.html и <NN>/en/index.html (картинки рядом, те же имена).
 const exampleUrl = (it, lang) => '/kompilyator/' + it.module + '/' + String(it.n).padStart(2, '0') + '/' + (lang && lang !== 'uz' ? lang + '/' : '') + 'index.html';
@@ -72,6 +123,7 @@ function StudentView({ it, lang }) {
   const withImg = imgMode && !imgBad;
   const noRes = (NO_RESULT.has(it.module) && !withImg) || two;
   const tabBar = TAB_BAR.has(it.module + ':' + it.n);
+  const duo = DUO.has(it.module + ':' + it.n);
   const [tabTitle, setTabTitle] = useState('');
   const measure = () => {
     const f = frame.current, v = view.current;
@@ -113,7 +165,7 @@ function StudentView({ it, lang }) {
       <div className="cmp-slide-top">{String(it.module).toUpperCase()}</div>
       <div className="cmp-slide-junior">JUNIOR</div>
       <div className="cmp-slide-title">{SLIDE_TITLE[lang] || SLIDE_TITLE.uz}</div>
-      <div className={'cmp-slide-card' + (noRes ? ' is-text' : withImg ? ' has-img' : '')}>
+      <div className={'cmp-slide-card' + (noRes ? ' is-text' : withImg ? ' has-img' : duo ? ' is-duo' : '')}>
         <div className="cmp-slide-text">
           <p className="cmp-slide-intro">{hl(T.intro)}</p>
           {T.steps.length ? <ol className="cmp-slide-list">{T.steps.map((x, i) => <li key={i}>{hl(x)}</li>)}</ol> : null}
@@ -122,6 +174,11 @@ function StudentView({ it, lang }) {
           <div className="cmp-slide-res is-img">
             <img src={imageUrl(it)} alt="" onError={() => setImgBad(true)}
               style={IMG_MAX_W[it.module + ':' + it.n] ? { maxWidth: IMG_MAX_W[it.module + ':' + it.n] + 'cqw' } : undefined} />
+          </div>
+        ) : duo ? (
+          <div className="cmp-duo">
+            <DuoPage url={url} before label={(DUO_LABEL[lang] || DUO_LABEL.uz)[0]} />
+            <DuoPage url={url} label={(DUO_LABEL[lang] || DUO_LABEL.uz)[1]} />
           </div>
         ) : <div className="cmp-slide-res">
           {tabBar ? <div className="cmp-slide-tabbar"><span className="cmp-slide-tab"><i aria-hidden="true" />{tabTitle}</span></div> : null}
@@ -134,7 +191,7 @@ function StudentView({ it, lang }) {
     </div>
     <div className="cmp-slide-dl">
       {[['png', 'Скачать PNG'], ['pdf', 'Скачать PDF']].map(([k, t]) => (
-        <button key={k} type="button" className="cmp-dl-btn" disabled={!!busy || (!fit && !noRes && !withImg)} onClick={() => save(k)}>
+        <button key={k} type="button" className="cmp-dl-btn" disabled={!!busy || (!fit && !noRes && !withImg && !duo)} onClick={() => save(k)}>
           <Download size={15} aria-hidden="true" /> {busy === k ? 'Готовлю…' : t}
         </button>
       ))}

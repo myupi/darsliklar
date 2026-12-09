@@ -592,3 +592,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .stage.dual { overflow: auto; }
 .stage.dual > .dual-row { flex: none; margin: auto; }
 .stage.dual .device { flex: none; }
+/* «Было — стало» (DUO в CompilerPage.jsx, CSS 32): две страницы рядом, над каждой — подпись. */
+.cmp-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqw; align-items: start; }
+.cmp-duo-col { min-width: 0; }
+.cmp-duo-label { margin-bottom: .5cqw; font-size: 1.25cqw; font-weight: 700; color: #16A34A; text-align: center; }
+.cmp-duo-label.is-before { color: #E8141B; }
+.cmp-slide-card.is-duo { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1.6cqw; }
