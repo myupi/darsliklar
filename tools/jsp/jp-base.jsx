@@ -113,7 +113,7 @@ const FB = {
   undefProp: L3("Konsolda qizil yozuv: bu yerda qiymat undefined, ya'ni hech narsa yo'q. Undan hech narsani o'qib bo'lmaydi. Nom va raqamni tekshiring.",
     'В консоли красная строка: здесь значение undefined, то есть ничего нет. Из него ничего не прочитать. Проверь имя и номер.',
     'There’s a red line in the console: the value here is undefined, which means nothing is there. You can’t read anything from it. Check the name and the number.'),
-  styleDash: L3("Konsolda qizil yozuv: JavaScript style dagi chiziqchani ayirish deb tushundi. CSS xossasini bir so'z qilib yozing: chiziqchasiz, keyingi so'z katta harf bilan, masalan backgroundColor.",
+  styleDash: L3("Konsolda qizil yozuv: JavaScript style ichidagi chiziqchani ayirish deb tushundi. CSS xossasini bir so'z qilib yozing: chiziqchasiz, keyingi so'z katta harf bilan, masalan backgroundColor.",
     'Красная строка в консоли: JavaScript понял дефис в style как минус. Напиши свойство CSS одним словом: без дефиса, следующее слово с большой буквы, например backgroundColor.',
     'A red line in the console: JavaScript read the hyphen in style as minus. Write the CSS property as one word: no hyphen, the next word capitalized, like backgroundColor.'),
   nullProp: L3("Konsolda qizil yozuv: bu yerda null, ya'ni querySelector sahifada hech narsa topmadi. Selektorni index.html bilan solishtiring: panjara, nuqta, harflar.",

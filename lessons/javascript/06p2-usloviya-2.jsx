@@ -6950,7 +6950,7 @@ const FB = {
   undefProp: L3("Konsolda qizil yozuv: bu yerda qiymat undefined, ya'ni hech narsa yo'q. Undan hech narsani o'qib bo'lmaydi. Nom va raqamni tekshiring.",
     'В консоли красная строка: здесь значение undefined, то есть ничего нет. Из него ничего не прочитать. Проверь имя и номер.',
     'There’s a red line in the console: the value here is undefined, which means nothing is there. You can’t read anything from it. Check the name and the number.'),
-  styleDash: L3("Konsolda qizil yozuv: JavaScript style dagi chiziqchani ayirish deb tushundi. CSS xossasini bir so'z qilib yozing: chiziqchasiz, keyingi so'z katta harf bilan, masalan backgroundColor.",
+  styleDash: L3("Konsolda qizil yozuv: JavaScript style ichidagi chiziqchani ayirish deb tushundi. CSS xossasini bir so'z qilib yozing: chiziqchasiz, keyingi so'z katta harf bilan, masalan backgroundColor.",
     'Красная строка в консоли: JavaScript понял дефис в style как минус. Напиши свойство CSS одним словом: без дефиса, следующее слово с большой буквы, например backgroundColor.',
     'A red line in the console: JavaScript read the hyphen in style as minus. Write the CSS property as one word: no hyphen, the next word capitalized, like backgroundColor.'),
   nullProp: L3("Konsolda qizil yozuv: bu yerda null, ya'ni querySelector sahifada hech narsa topmadi. Selektorni index.html bilan solishtiring: panjara, nuqta, harflar.",
@@ -16473,5 +16473,10 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 }
 @media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
   .r28 .cp-work.has-list .jp-br:not(:has(iframe)) { flex: none; aspect-ratio: 16 / 5 !important; }   /* своё задание: чек-лист над низом */
+}
+/* Замер 10.12.2026 (QA практик 1–42, 1280×720 ru): в своём задании «Нужно» из шести меток переносилось на вторую строку,
+   и чек-лист уходил под низ на 12 px — на низком ноутбуке окно с одной консолью ниже. */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .r28 .cp-side:has(.cp-list) .jp-br:not(:has(iframe)) { aspect-ratio: 16 / 8 !important; }
 }
 `;
