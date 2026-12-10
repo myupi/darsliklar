@@ -37,3 +37,7 @@
 @media (max-width: 759px) and (max-height: 760px) {
   .r28 .j27-s3 .j27-side .kz-br.je-br .je4-dt .je-con, .r28 .j27-s3 .j27-side .je4-els { height: 44px; }
 }
+
+/* Урок 27 (класс j15-x — только его экраны, 10.12.2026): S3 на телефоне 360×640 (uz, ru, +7 px) — варианты плотнее; S8 на планшете стоя (+6 px) — список «готово» в две колонки */
+@media (max-width: 759px) and (max-height: 700px) { .r28 .j15-x.j27-s3 .j1-opt * { line-height: 1.12 !important; } }
+@media (min-width: 700px) and (max-width: 900px) and (orientation: portrait) { .r28 .j15-x.j27-s8 .j6b-check { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; } }

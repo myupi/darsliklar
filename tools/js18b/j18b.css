@@ -16,3 +16,6 @@
   .r28 .j33-s7 .j6b-check * { font-size: inherit; line-height: inherit; }
   .r28 .j33-s7 .j14b-goal { padding-top: 4px; padding-bottom: 4px; font-size: 14px; }
 }
+
+/* Урок 33, S7, низкий ноутбук (1280×720): ряд знаков налезал на код (11 px) — строки плотнее (10.12.2026) */
+@media (min-width: 1000px) and (max-height: 760px) { .r28 .j18b-own .kz-code-sm .kz-line { line-height: 15px !important; } }

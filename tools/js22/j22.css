@@ -50,3 +50,15 @@
   .r28 .j22-s1 .j22-chk .j29-tcap { display: none; }
   .r28 .j22-s1 .j22-chk .j6-tbl-r { min-height: 0; padding-top: 2px; padding-bottom: 2px; line-height: 1.25; }
 }
+
+/* Низкий ноутбук, угадайка после ответа (09.12.2026): с таблицей «Проверка» варианты уходили под нижнюю полосу на 22–27 px */
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j22-h2.is-on .kz-code .kz-line { line-height: 13px; }
+}
+
+/* Урок 37, S4 (показ), низкий ноутбук (1280×720): на третьем запуске «Память» (team, rich, richNames) уходила за край на 126 px — без краткого index.html и шапки страницы, «Память» мельче (10.12.2026) */
+@media (min-width: 1000px) and (max-height: 760px) {
+  .r28 .kz-scene.j22-s4 .j29-src { display: none !important; }
+  .r28 .kz-scene.j22-s4 .je-pagearea { display: none; }
+  .r28 .kz-scene.j22-s4 .j2-mem { zoom: .78; }
+}

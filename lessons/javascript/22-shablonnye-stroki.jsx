@@ -907,7 +907,7 @@ const ttsPlain = (s, lang) => {
   return t.replace(/[ \t]+([.,!?;:])/g, '$1').replace(/[ \t]{2,}/g, ' ');
 };
 const sanitizeForTts = (text, lang) =>
-  ttsPlain(sayHideCut(String(text || '')), lang)
+  ttsPlain(sayHideCut(String(text || '').replace(/\u2060/g, '')), lang)
     .replace(/\*\*/g, '')
     .replace(/[«»"“”]/g, '')
     .replace(/\s*→\s*/g, ', ')
@@ -1318,7 +1318,11 @@ function useAudioEngine(ttsApiBase, lang) {
     list.forEach((fn) => { try { fn(); } catch (e) { /* no-op */ } });
   }, []);
 
+  // 10.12.2026: поколение реплики из частей (joinL) — stop() и abort() обрывают и её хвост (swapSayParts).
+  const partGen = useRef(0);
+  const speakSelf = useRef(null);
   const stop = useCallback(() => {
+    partGen.current += 1;
     const a = elRef.current;
     if (a) { try { a.onended = null; a.onerror = null; a.pause(); } catch (e) { /* no-op */ } }
     // резервный голос обрывается вместе с основным, иначе он договаривает
@@ -1332,6 +1336,7 @@ function useAudioEngine(ttsApiBase, lang) {
   // резольвятся, а выбрасываются. stop() их закрывает, и урок думает, что
   // реплика договорена, — экран уехал бы вперёд вместо перезапуска.
   const abort = useCallback(() => {
+    partGen.current += 1;
     const a = elRef.current;
     if (a) { try { a.onended = null; a.onerror = null; a.pause(); } catch (e) { /* no-op */ } }
     if (localVoiceOk()) { try { stopSpeechKeepAlive(); window.speechSynthesis.cancel(); } catch (e) { /* no-op */ } }
@@ -1350,6 +1355,13 @@ function useAudioEngine(ttsApiBase, lang) {
   mutedRef.current = muted;
 
   const speak = useCallback((text, gender) => {
+    // 10.12.2026: реплика из частей (joinL) — части подряд, каждая своей записью (swapSayParts).
+    const raw = String(text || '');
+    if (raw.indexOf('\u2060') >= 0 && speakSelf.current) {
+      const parts = raw.split('\u2060').map((x) => x.trim()).filter(Boolean);
+      const gen = partGen.current;
+      return parts.reduce((p, x) => p.then(() => (partGen.current === gen ? speakSelf.current(x, gender) : undefined)), Promise.resolve());
+    }
     const clean = sanitizeForTts(text, lang);
     if (!clean) return Promise.resolve();
     const est = estimateMs(clean) / TTS_RATE;   // КУРС HTML: реплика звучит медленнее — и страховка дольше
@@ -1595,6 +1607,7 @@ function useAudioEngine(ttsApiBase, lang) {
       play();
     });
   }, [ttsApiBase, lang, el]);
+  speakSelf.current = speak;
 
   // ПРОГРЕВ РЕПЛИК. Сервис озвучки синтезирует фразу при первом запросе и
   // кладёт в кэш: новая фраза отвечает за 2–6 с, уже синтезированная — за
@@ -1616,7 +1629,7 @@ function useAudioEngine(ttsApiBase, lang) {
     if (!ttsApiBase || typeof fetch !== 'function') return;
     warmQ.current.forEach((u) => warmed.current.delete(u));
     warmQ.current = [];
-    (texts || []).forEach((t) => {
+    [].concat(...(texts || []).map((t0) => String(t0 || '').split('\u2060'))).forEach((t) => {
       const clean = sanitizeForTts(t, lang);
       if (!clean) return;
       const u = buildTtsUrl(ttsApiBase, markLang(clean, lang), 'f', lang);
@@ -2251,18 +2264,22 @@ function useAdvanceGate(solved, spoken) {
 // и ребёнок за урок не слышит одну похвалу дважды подряд (приём из Dars01).
 // Подбадривание НИКОГДА не выдаёт ответ — оно называет способ.
 // ─────────────────────────────────────────────────────────────────────────────
-const PRAISE = {
-  uz: ['Voy, zo‘r!', 'Ana! Chiqdi!', 'Super!', 'Qoyil!', 'Ura!', 'Zo‘r-ku!'],
-  ru: ['Вау, классно!', 'Есть! Получилось!', 'Супер!', 'Огонь!', 'Ура!', 'Вот это да!'],
-  en: ['Wow, awesome!', 'Yes! You did it!', 'Super!', 'Brilliant!', 'Hooray!', 'Amazing!']
-};
+// 10.12.2026 (контракт ZIP v2): каждая фраза — своя тройка { uz, ru, en }, чтобы сборщик платформы её записал.
+const PRAISE = [
+  { uz: "Voy, zo'r!", ru: 'Вау, классно!', en: 'Wow, awesome!' },
+  { uz: 'Ana! Chiqdi!', ru: 'Есть! Получилось!', en: 'Yes! You did it!' },
+  { uz: 'Super!', ru: 'Супер!', en: 'Super!' },
+  { uz: 'Qoyil!', ru: 'Огонь!', en: 'Brilliant!' },
+  { uz: 'Ura!', ru: 'Ура!', en: 'Hooray!' },
+  { uz: "Zo'r-ku!", ru: 'Вот это да!', en: 'Amazing!' }
+];
 // Слов «нет», «неправильно», «ошибка» здесь нет и быть не может: ошибка в этом
 // курсе означает «попробуй ещё», а не «ты не смог» (требование заказчика).
-const ENCOURAGE = {
-  uz: ['Yana bir bor urinib ko‘ring.', 'Diqqat bilan qarang.', 'Yaqin qoldingiz. Shoshilmang.'],
-  ru: ['Попробуй ещё раз.', 'Посмотри внимательно.', 'Уже близко. Не спеши.'],
-  en: ['Try once more.', 'Take a closer look.', 'You are close. No rush.']
-};
+const ENCOURAGE = [
+  { uz: "Yana bir bor urinib ko'ring.", ru: 'Попробуй ещё раз.', en: 'Try once more.' },
+  { uz: 'Diqqat bilan qarang.', ru: 'Посмотри внимательно.', en: 'Take a closer look.' },
+  { uz: 'Yaqin qoldingiz. Shoshilmang.', ru: 'Уже близко. Не спеши.', en: 'You are close. No rush.' }
+];
 let _praiseIdx = 0;
 let _encIdx = 0;
 
@@ -2271,16 +2288,13 @@ let _encIdx = 0;
 // и если положить туда одну строку текущего языка, то после переключения языка
 // ребёнок услышит застрявшую фразу с прошлого. Индекс ротации при этом один на
 // все языки — иначе счётчик убегал бы втрое быстрее.
-const pickAll = (bank, idx) => {
-  const out = {};
-  LANGS.forEach((l) => { const a = bank[l] || bank.ru; out[l] = a[idx % a.length]; });
-  return out;
-};
+const pickAll = (bank, idx) => Object.assign({}, bank[idx % bank.length]);
 const nextPraiseL = () => { const p = pickAll(PRAISE, _praiseIdx); _praiseIdx += 1; return p; };
 const nextEncourageL = () => { const p = pickAll(ENCOURAGE, _encIdx); _encIdx += 1; return p; };
 
-// Склеить две многоязычные реплики в одну, по языкам. Нужно, чтобы похвала и
-// разбор звучали одной фразой, а не двумя запросами к сервису озвучки подряд.
+// Склеить две многоязычные реплики в одну, по языкам. На экране — одна строка; между частями невидимый SAY_PART
+// (U+2060): голос проигрывает части подряд, каждую отдельной записью (10.12.2026, контракт ZIP v2 — swapSayParts).
+const SAY_PART = '\u2060';
 const joinL = (a, b) => {
   const out = {};
   const one = (node, l) => {
@@ -2288,7 +2302,7 @@ const joinL = (a, b) => {
     if (typeof node === 'string') return node;
     return node[l] !== undefined ? node[l] : (node.ru || '');
   };
-  LANGS.forEach((l) => { out[l] = [one(a, l), one(b, l)].filter(Boolean).join(' '); });
+  LANGS.forEach((l) => { out[l] = [one(a, l), one(b, l)].filter(Boolean).join(' ' + SAY_PART); });
   return out;
 };
 
@@ -4103,6 +4117,35 @@ function useLessonRoot({ meta, total, studentName, lang: rawLang, ttsApiBase, tt
 // оборонительно: одна повреждённая запись не должна ронять урок.
 const seenOf = (v) => (v && Array.isArray(v.seen) ? v.seen : []);
 
+// 10.12.2026 (контракт ZIP v2, swapSayParts): реплика → записи очереди. Части joinL — отдельные реплики, слово ученика
+// вырезано (sayHideCut): голос получает фразу ровно такой, какой она записана в исходнике. Реплики без частей и без
+// скрытого слова проходят как были (тот же объект).
+const voiceItems = (text) => {
+  const has = (v) => typeof v === 'string' && (v.indexOf('\u2060') >= 0 || v.indexOf('\u2063') >= 0);
+  if (text == null) return [text];
+  if (typeof text === 'string') {
+    if (!has(text)) return [text];
+    const a = text.split('\u2060').map((x) => sayHideCut(x).trim()).filter(Boolean);
+    return a.length ? a : [''];
+  }
+  if (typeof text !== 'object' || !Object.keys(text).some((k) => has(text[k]))) return [text];
+  const ks = Object.keys(text);
+  let n = 1;
+  ks.forEach((k) => { if (typeof text[k] === 'string') n = Math.max(n, text[k].split('\u2060').length); });
+  const out = [];
+  for (let j = 0; j < n; j += 1) {
+    const o = {};
+    ks.forEach((k) => {
+      const v = text[k];
+      if (typeof v !== 'string') { o[k] = v; return; }
+      const a = v.split('\u2060');
+      o[k] = sayHideCut(a[j] || '').trim();
+    });
+    out.push(o);
+  }
+  return out;
+};
+
 function useVoice(initial) {
   const [list, setList] = useState(() => initial || []);
   const [i, setI] = useState(0);
@@ -4135,7 +4178,7 @@ function useVoice(initial) {
   // (когда предыдущая фраза договорена), либо эффект ниже — если очередь
   // пополнилась в момент, когда всё уже было сказано.
   const say = useCallback((text, pose, who) => {
-    setList((l) => l.concat([{ text, pose: pose || 'rule', who: who || 'bot' }]));
+    setList((l) => l.concat(voiceItems(text).map((t) => ({ text: t, pose: pose || 'rule', who: who || 'bot' }))));
   }, []);
 
   // ПРЕРЫВАЮЩАЯ РЕПЛИКА — реакция на действие ребёнка.
@@ -4150,7 +4193,7 @@ function useVoice(initial) {
   // накопившийся долг. Для итогов экрана по-прежнему say(): их место в конце
   // очереди, и вытеснять они ничего не должны.
   const sayNow = useCallback((text, pose, who) => {
-    const item = { text, pose: pose || 'point', who: who || 'bot' };
+    const items = voiceItems(text).map((t) => ({ text: t, pose: pose || 'point', who: who || 'bot' }));
     // КУРС HTML: похвала героя — с хлопушками и аплодисментами.
     if (pose === 'cheer' || pose === 'celebrate') celebrate();
     const i0 = iRef.current;
@@ -4168,7 +4211,7 @@ function useVoice(initial) {
     // долг из комментариев к давно пройденным действиям не копится — в очереди
     // никогда не больше одной ждущей реакции.
     const busy = spokenRef.current < i0;
-    setList((l) => l.slice(0, busy ? i0 + 1 : i0).concat([item]));
+    setList((l) => l.slice(0, busy ? i0 + 1 : i0).concat(items));
     if (!busy) {
       // Место освободилось — подменяем текущую. Счётчик подмен двигаем, иначе
       // пузырь не заметит, что содержимое стало другим.
@@ -13532,6 +13575,7 @@ function DomFrame6({ html, css, cls, onLive, cur, press, resetKey, blurKey }) {
       tmp.innerHTML = html;
       const same = (a, b) => a.nodeType === b.nodeType && (a.nodeType !== 1 || (a.tagName === b.tagName && a.getAttribute('data-ji') === b.getAttribute('data-ji') && a.childNodes.length === b.childNodes.length));
       const walk = (a, b) => {
+        if (a.childNodes.length !== b.childNodes.length) return false;   // число узлов body изменилось — перерисовать целиком (иначе b.childNodes[i] — undefined, вылет; 09.12.2026, Урок 28 экран 4)
         for (let i = 0; i < a.childNodes.length; i += 1) if (!same(a.childNodes[i], b.childNodes[i])) return false;
         return true;
       };
@@ -14964,6 +15008,38 @@ function jssRuns(code, sets, ln) {
 //   JssFinal  — вывод / итог: программа ученика, таблица, плашки «что умеем», следующий урок
 //   JssLesson — корень урока по реестру экранов
 // =============================================================================
+// Ноутбук с панелями браузера (1366×657, 10.12.2026, снимки проверяющих): по ходу экрана сцена растёт (запуск кода, «Память»,
+// таблицы, страница после нажатий) и уходила под нижнюю полосу. Если не помещается — сцена чуть уменьшается (zoom, не меньше 0.8),
+// на новом экране — снова полный размер. Только ширина от 760 px (планшет и ноутбук): на телефоне своя раскладка.
+(function jssFitScene() {
+  if (typeof window === 'undefined' || typeof document === 'undefined' || window.__jssFit) return;
+  window.__jssFit = true;
+  let busy = false;
+  const clipped = (e, sc) => { for (let p = e.parentElement; p && p !== sc; p = p.parentElement) { const o = getComputedStyle(p).overflowY; if (o !== 'visible') return true; } return false; };
+  const fit = () => {
+    busy = false;
+    const st = document.querySelector('.stage-content'), sc = st && st.querySelector('.r28 .j1-sheet .kz-scene');
+    if (!sc) return;
+    if (window.innerWidth < 760) { if (sc.style.zoom) sc.style.zoom = ''; return; }
+    const key = (document.querySelector('.b-count') || {}).textContent;   // номер экрана «5/9»: на новом экране — с полного размера
+    if (sc.__fitKey !== key) { sc.__fitKey = key; if (sc.style.zoom) { sc.style.zoom = ''; ask(); return; } }
+    const z = +sc.style.zoom || 1, top = sc.getBoundingClientRect().top;
+    let sb = st.getBoundingClientRect().bottom - 4;
+    for (let n = sc.nextElementSibling; n; n = n.nextElementSibling) { if (n.offsetHeight && getComputedStyle(n).position !== 'absolute') { sb = Math.min(sb, n.getBoundingClientRect().top - 6); break; } }   // ряд кнопок под сценой
+    let m = top; for (const e of sc.querySelectorAll('*')) { if (!e.offsetHeight) continue; const b = e.getBoundingClientRect().bottom; if (b > m && !clipped(e, sc)) m = b; }
+    const have = sb - top, need = m - top; if (have < 120 || need < 1) return;
+    if (need <= have + 1) return;   // только уменьшение: обратный рост перестраивал сцену и раскачивал её (новый экран — новая сцена, с полного размера)
+    const nz = Math.max(0.8, Math.min(1, Math.floor(z * have / need * 100) / 100));
+    if (Math.abs(nz - z) >= 0.01) sc.style.zoom = nz === 1 ? '' : String(nz);
+  };
+  const ask = () => { if (!busy) { busy = true; setTimeout(fit, 120); } };
+  const start = () => {
+    new MutationObserver(ask).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', ask);
+    ask();
+  };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
 const sp1 = () => <span className="c1-sp">{' '}</span>;
 const spaced1 = (parts) => (parts || []).map((x) => (x === ' ' ? sp1() : x));
 const codeLine = (k, parts, extra) => Object.assign({ k, d: 0, place: k, parts: spaced1(parts) }, extra || {});
@@ -14979,7 +15055,9 @@ const JSS_UI = {
 const jssUi = (k) => (UI[k] !== undefined ? UI[k] : JSS_UI[k]);
 function HelpCode({ code }) {
   const pick = usePick();
-  return <div className="kz-helpcode" translate="no"><span>{pick(HELP_CODE)}</span><code>{code}</code></div>;
+  // Образец может прийти трёхъязычным (L3) — без выбора языка React падал (Урок 15, S2, третья ступень; 10.12.2026).
+  const txt = code && typeof code === 'object' && !Array.isArray(code) && !code.$$typeof ? pick(code) : code;
+  return <div className="kz-helpcode" translate="no"><span>{pick(HELP_CODE)}</span><code>{txt}</code></div>;
 }
 // Помощь 1-2-3 на показе (лампочка): help — три L3.
 function useShowHelp(help) {
@@ -21170,6 +21248,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j14-show .je-page.j13b-shop button.je-el, .r28 .j14-s7 .je-page.j13b-shop button.je-el { min-height: 28px; padding-top: 3px; padding-bottom: 3px; }
   .r28 .j14-s7 .je-page.j13b-shop p.je-el { line-height: 1.22; }
 }
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j14-show .j9-calc .j4-calc-row > .j4-calc-g:not(:last-child) { display: none; }
+  .r28 .j14-show .je-lcell { flex-direction: row; align-items: center; gap: 3px; }
+  .r28 .j14-show .je-html:has(.je-found + .je-found) .je-hrow:not(.je-found) { display: none; }
+  .r28 .j14-show .je-html:has(.je-found) .je-hrow:not(.je-found):not(:has(+ .je-found)):not(.je-found + .je-hrow) { display: none; }
+}
 .r28 .je4-frame.j14b-mpf { pointer-events: none; }
 .r28 .j7-opt .je4-frame, .r28 .j14b-goal .je4-frame { pointer-events: none; }
 .r28 .j14b-files { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -21287,6 +21371,15 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28.has-sheet .j1-sheet .j13-own.j14b-s7 > .kz-col:first-child > .j6b-check { grid-column: 1 / -1; }
   .r28.has-sheet .j14b-s7 .j14b-side .je4-dt { display: none; }
 }
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j14b-h2 .j14b-files { gap: 0; }
+  .r28 .j14b-h2 .j14b-ftabs { display: flex; gap: 2px; height: 24px; padding: 0 2px; }
+  .r28 .j14b-h2 .j14b-ftabs button { flex: none; min-height: 0; height: 100%; padding: 0 10px; border: 0; border-radius: 7px 7px 0 0; background: #E5E7EB; font: 600 11.5px/1 var(--r-mono); color: #4B5563; cursor: pointer; }
+  .r28 .j14b-h2 .j14b-ftabs button.is-on { background: #1E1E1E; color: #F3F4F6; }
+  .r28 .j14b-h2 .j14b-files.is-html .j14b-fc, .r28 .j14b-h2 .j14b-files.is-css .j14b-fh { display: none; }
+  .r28 .j14b-h2 .j14b-files .kz-code { border-top-left-radius: 0; }
+  .r28 .j14b-h2 .j14b-files .kz-code::before { display: none; }
+}
 .r28 .j27-solo > .kz-col:first-child { display: none; }
 .r28 .j27-solo > .kz-col:last-child { flex: 1 1 auto; max-width: 560px; margin: 0 auto; width: 100%; }
 .r28 .j27-opts { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -21324,6 +21417,8 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (max-width: 759px) and (max-height: 760px) {
   .r28 .j27-s3 .j27-side .kz-br.je-br .je4-dt .je-con, .r28 .j27-s3 .j27-side .je4-els { height: 44px; }
 }
+@media (max-width: 759px) and (max-height: 700px) { .r28 .j15-x.j27-s3 .j1-opt * { line-height: 1.12 !important; } }
+@media (min-width: 700px) and (max-width: 900px) and (orientation: portrait) { .r28 .j15-x.j27-s8 .j6b-check { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; } }
 .r28 .j28-opts { display: flex; flex-wrap: wrap; gap: 8px; }
 .r28 .j28-opts .j1-opt { flex: 1 1 150px; min-width: 0; padding: 6px 8px; }
 .r28 .j28-mini { display: flex; flex-direction: column; gap: 3px; width: 100%; text-align: left; font: 500 12px/1.3 var(--r-font); }
@@ -21377,6 +21472,17 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (min-width: 760px) and (max-height: 760px) {
   .r28 .j28-side .je4-panes { height: 80px; min-height: 0; }
   .r28 .j28-side .je4-pane { min-height: 0; overflow: auto; }
+}
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j27-show .j28-side:not(.j29-side) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; }
+  .r28 .j27-show .j28-side:not(.j29-side) > .kz-br { grid-column: 1 / -1; }
+  .r28 .j27-show .j28-side:not(.j29-side) > .je-dmem { grid-column: 1; grid-row: 2 / span 2; }
+  .r28 .j27-show .j28-side:not(.j29-side) > .je6-vl, .r28 .j27-show .j28-side:not(.j29-side) > .je5-ls { grid-column: 2; min-width: 0; }
+  .r28 .j27-show .j28-side:not(.j29-side) .je5-wait { display: none; }
+}
+@media (min-width: 700px) and (max-width: 900px) and (orientation: portrait) {
+  .j16-end .je4-dt { display: none; }
+  .j16-end .j4-endcode .kz-line { line-height: 20px; }
 }
 .r28 .j29-src { display: flex; flex-direction: column; gap: 1px; padding: 6px 10px; border-radius: 10px; background: #F9FAFB; border: 1px solid #E5E7EB; font: 500 11.5px/1.35 Menlo, Consolas, ui-monospace, monospace; overflow-x: auto; }
 .r28 .j29-sn { font: 700 10.5px/1.2 var(--r-font); color: #6B7280; margin-bottom: 2px; }
@@ -21437,6 +21543,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j29-s4.is-norun .j29-side .je4-pane { min-height: 0; overflow: auto; }
   .r28 .j29-s4.is-norun .j29-side .je-pagearea { min-height: 0; }
 }
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j27-show .j29-src:has(.is-hl) .j29-ln:not(.is-hl):not(:has(+ .is-hl)):not(.is-hl + .j29-ln) { display: none; }
+  .r28 .j27-show .j29-side .je5-wait { display: none; }
+  .r28 .j27-show .j29-src:not(:has(.is-hl)) .j29-ln:nth-child(n+4) { display: none; }
+  .r28 .j27-show .j4-calc-row > .j4-calc-g:not(:last-child) { display: none; }
+}
 .r28 .j30-strip { display: flex; align-items: center; gap: 6px; width: 100%; font: 500 12px/1.3 var(--r-font); text-align: left; }
 .r28 .j30-strip.is-err { color: #B91C1C; font-weight: 700; }
 .r28 .j30-strip i { font-style: normal; color: #6B7280; }
@@ -21483,6 +21595,41 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j30-s8 .j6b-check { font-size: 12px; line-height: 1.25; padding-top: 3px; padding-bottom: 3px; }
   .r28 .j30-s8 .j6b-check * { font-size: inherit; line-height: inherit; }
   .r28 .j30-s8 .j14b-goal { padding-top: 4px; padding-bottom: 4px; font-size: 14px; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j27-show .j30-side .je5-wait, .r28 .j27-show .j30-side .je5-ls { display: none; }
+  .r28 .j27-show.j30-s4 .j4-calc-row > .j4-calc-g:not(:last-child),
+  .r28 .j27-show .j4-calc-row > .j4-calc-g:not(:last-child) { display: none; }
+  .r28 .j27-show .j30-side .je6-vl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .r28 .j27-show .j30-side .je6-vr { min-width: 0; overflow: hidden; white-space: nowrap; }
+  .r28 .j27-show .kz-code .kz-line { line-height: 15px; }
+  .r28 .j27-show .j30-side .je-pagearea { zoom: .88; }
+  .r28 .j27-show .j30-side .je4-dt { height: 56px; min-height: 0; }
+}
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j1-sheet .kz-scene.j13-gap > .kz-col > .j29-tbl { min-height: 0; overflow: auto; }
+}
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j13-gap .j30-side { flex-flow: row wrap; align-content: flex-start; }
+  .r28 .j13-gap .j30-side > .kz-br, .r28 .j13-gap .j30-side > .je-dmem { flex: 0 0 100%; }
+  .r28 .j13-gap .j30-side > .je6-vl, .r28 .j13-gap .j30-side > .je5-ls { flex: 1 1 0; min-width: 0; }
+  .r28 .j13-gap .j30-side .je5-wait { display: none; }
+  .r28 .j13-gap .j30-side .je-pagearea { zoom: .88; }
+  .r28 .j1-sheet:has(.kz-scene.j13-gap .j30-side) .kz-sheet-body > .keys { width: calc(50% - 4px); align-self: flex-start; }
+}
+@media (max-width: 759px) and (max-height: 700px), (min-width: 760px) and (max-height: 760px) {
+  .r28 .j1-opts.is-answered > .j1-opt:not(.is-ok):not(.is-bad) { display: none; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j1-sheet:has(.j1-opts.is-answered) .j4-calc-row > .j4-calc-g:not(:last-child) { display: none; }
+  .r28 .j1-sheet:has(.j1-opts.is-answered) .je4-dt { display: none; }
+}
+@media (max-width: 759px) {
+  .r28 .j1-sheet .keys:has(.key-b:nth-child(10)) { flex-wrap: wrap; gap: 4px; }
+  .r28 .j1-sheet .keys:has(.key-b:nth-child(10)) > .key-b:not(.key-go) { flex: 0 0 36px; min-width: 36px; min-height: 38px; }
+  .r28 .j1-sheet .keys:has(.key-b:nth-child(10)) > .key-go { flex: 1 1 auto; min-width: 0; }
+  .r28 .j1-sheet .j13-own > .kz-col:first-child > .j7-evs, .r28 .j13-own .j7-evs { flex-direction: row; flex-wrap: nowrap; gap: 4px; grid-column: 1 / -1; }
+  .r28 .j13-own .j7-evs .j7-ev { flex: 1 1 0; min-width: 0; padding: 4px 3px; text-align: center; min-height: 32px; }
 }
 .r28 .j32-mini { display: flex; flex-direction: column; gap: 3px; width: 100%; }
 .r28 .j32-ul { display: flex; flex-direction: column; gap: 2px; padding: 3px 6px; border-radius: 6px; background: #F3F4F6; }
@@ -21538,6 +21685,7 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j33-s7 .j6b-check * { font-size: inherit; line-height: inherit; }
   .r28 .j33-s7 .j14b-goal { padding-top: 4px; padding-bottom: 4px; font-size: 14px; }
 }
+@media (min-width: 1000px) and (max-height: 760px) { .r28 .j18b-own .kz-code-sm .kz-line { line-height: 15px !important; } }
 .r28 .j23-end .j4-endcode { min-width: 0; }
 @media (max-width: 759px) {
   .r28 :is(.j23-s3, .j23-s5, .j23-s6, .j23-s7) .j33-side :is(.je6-vl, .je5-ls) { display: none; }
@@ -21566,15 +21714,23 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 :is(.j23-s3, .j23-s7).has-tbl .kz-col:last-child { display: none; }
 }
 .r28 .j1-sheet .kz-code { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #5B6478 transparent; overscroll-behavior-x: contain; }
-.r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)), .r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
-.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { flex-wrap: nowrap; }
-.r28 .j1-sheet .kz-line .kz-gap { flex: 0 1 auto; min-width: 3.4em; }
+.r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { display: block; }
+.r28 .j1-sheet .kz-line:has(.kz-gap) .c1-sp { white-space: pre-wrap; }
+@media (min-width: 760px), (min-height: 701px) {
+  .r28 .j1-sheet .kz-code > .kz-line { display: block; overflow-wrap: anywhere; }
+  .r28 .j1-sheet .kz-code > .kz-line .c1-sp { white-space: pre-wrap; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)) { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+}
+.r28 .j1-sheet .kz-line .kz-gap { display: inline-block; vertical-align: middle; max-width: 100%; min-width: 3.4em; }
+.r28 .j1-sheet .kz-line .j10-gw { max-width: 100%; vertical-align: middle; }
 .r28 .j1-sheet .kz-line .kz-gap .tk-input { max-width: 100%; }
 .r28 .j1-sheet .kz-line .kz-gap:not(.j1-wide) .tk-input { min-width: 0; }
 .r28 .j1-sheet .kz-line .kz-gap.j1-wide .tk-input { min-width: min(12em, 100%); }
 .r28 .j1-sheet .kz-line .kz-gap .tk-input { font-family: var(--r-mono); }
 .r28 .j1-sheet .kz-line .kz-gap .tk-input:focus { box-shadow: inset 0 -2px 0 #FA4F28; }
-.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { align-items: center; }
 .r28 .j1-sheet .kz-ask, .r28 .j1-sheet .kz-role, .r28 .j1-sheet .kz-next span, .r28 .j1-sheet .j5-rule { text-wrap: balance; }
 .r28:has(.j1-sheet) .b-sheet-tx { text-wrap: pretty; }
 .r28 .j1-endroles .kz-role { --c: var(--jc, #9CA3AF) !important; }
@@ -21651,6 +21807,37 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j1-sheet .kz-scene.j1-pair.j7-build.is-part > .kz-col:last-child,
   .r28 .j1-sheet .kz-scene.j1-pair.j8-build.is-part > .kz-col:last-child,
   .r28 .j1-sheet .kz-scene.j1-pair.j9-own.is-norun > .kz-col:last-child { display: none !important; }
+}
+.r28 .j1-sheet .kz-line .kz-gap .tk-input { background: rgba(255, 255, 255, .07) !important; box-shadow: inset 0 -2px 0 rgba(250, 79, 40, .8); border-radius: 4px 4px 0 0; }
+.r28 .j1-sheet .j29-tbl > .j6-tbl { max-height: min(16vh, 150px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.r28 .j1-sheet .kz-scene.has-tbl .j29-src { display: none !important; }
+@media (min-width: 901px) {
+  .r28 .j1-sheet .kz-scene.j1-pair:has(> .kz-col:first-child > .j5-runs:first-child) > .kz-col:last-child { padding-top: 30px; }
+  .r28 .j1-sheet .kz-scene.j1-pair:has(> .kz-col:first-child > .j1-dots:first-child) > .kz-col:last-child { padding-top: 13px; }
+}
+.r28 .j1-sheet .j2-mem, .r28 .j1-sheet .j4-calc { background: #fff; border-color: #E5E7EB; }
+.r28 .j1-sheet .j2-mem-h, .r28 .j1-sheet .j4-calc-h { color: #6B7280; }
+.r28 .j1-sheet .j4-calc-h { display: inline-flex; align-items: center; gap: 6px; }
+.r28 .j1-sheet .j4-calc-h::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: #16A34A; }
+@media (min-width: 1000px) and (max-height: 760px) { .r28 .j1-sheet :where(.kz-code-sm > .kz-line) { line-height: 16px; } }   
+@media (min-width: 1000px) and (max-height: 760px) {
+  .r28 .j1-sheet .kz-scene.j1-end .je4-dt { display: none; }
+  .r28 .j1-sheet .kz-scene.j1-end .kz-role { font-size: 13px; line-height: 16px; }
+  .r28 .j1-sheet .kz-scene.j1-end .j4-endcode .kz-line { line-height: 15px !important; }
+}
+@media (min-width: 1000px) and (max-height: 760px) {
+  .r28 .j1-sheet .kz-scene.j7-build .kz-code > .kz-line:not(:has(.kz-gap)) { display: flex; flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+  .r28 .j1-sheet .kz-scene.j7-build .kz-code > .kz-line .c1-sp { white-space: pre; }
+}
+.r28 .j1-sheet .kz-code > button.kz-line, .r28 .j1-sheet .kz-code > button.kz-line span { font-family: var(--r-mono); }
+@media (min-width: 760px) {
+  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child { min-height: 0; }
+  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child > .j13-side { min-height: 0; max-height: 100%; }
+  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child > .j13-side > .j2-mem { flex: 0 1 auto; min-height: 64px; overflow-y: auto; scrollbar-width: thin; }
+}
+@media (min-width: 760px) and (max-height: 700px) {
+  .r28 .j1-sheet .kz-scene.j1-pair:has(.j6-tbl) > .kz-col:first-child .kz-code > .kz-line { line-height: 14px !important; }
+  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:first-child .j6-tbl { max-height: min(13vh, 150px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 }
 `;
 

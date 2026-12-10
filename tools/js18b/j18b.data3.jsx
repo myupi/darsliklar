@@ -378,7 +378,7 @@ function S7({ p }) {
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
         <KzAsk text={ok ? c.ok : c.ask} hint={ok ? null : T.now()} err={!!T.msg} />
-        <Scene cls={'j7-own j13-own j27-s8 j29-s7 j32-s8 j33-s7' + (tr ? '' : ' is-norun')} left={<>
+        <Scene cls={'j7-own j13-own j27-s8 j29-s7 j32-s8 j33-s7 j18b-own' + (tr ? '' : ' is-norun')} left={<>
           <div className="j7-evs" translate="no">
             {S7_CARDS.map((x, i) => (
               <button key={i} type="button" data-v={'e' + i} disabled={!canTap || ok} onClick={() => pickCard(i)} className={'j7-ev' + (card === i ? ' is-on' : '')}>{pick(c.cards[i])}</button>

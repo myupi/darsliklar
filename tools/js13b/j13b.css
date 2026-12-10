@@ -255,3 +255,10 @@
 @media (min-width: 760px) and (max-height: 760px) {
   .r28 .j13b-end .je-dmem { display: none; }
 }
+
+/* Планшет стоя (768×1024), S7: окно страницы не помещалось под кодом (выход за край 56 px) — как на телефоне: до запуска окно спрятано (цели — пунктиром в index.html), после запуска прячется index.html; список «готово» — в две колонки (10.12.2026) */
+@media (min-width: 700px) and (max-width: 900px) and (orientation: portrait) {
+  .r28 .j1-sheet .j13-own.j13b-s7 .j6b-check { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  .r28 .j1-sheet .kz-scene.j1-pair.j13b-s7.is-norun > .kz-col:last-child { display: none !important; }
+  .r28 .j1-sheet .kz-scene.j1-pair.j13b-s7:not(.is-norun) > .kz-col:first-child > .kz-code-sm { display: none; }
+}

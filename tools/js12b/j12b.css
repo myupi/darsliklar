@@ -385,3 +385,11 @@
 @media (max-width: 759px) and (max-height: 700px) {
   .r28 .j1-sheet .kz-scene.j1-pair.j12b-s3.j12b-r1 .j2-side .j2-mem { display: none; }
 }
+
+/* Планшет стоя (768×1024): «Память» и консоль — рядом, иначе консоль уходит под нижнюю полосу (S5) или под ряд знаков (S8); список «готово» в S8 — в две колонки (10.12.2026) */
+@media (min-width: 700px) and (max-width: 900px) and (orientation: portrait) {
+  .j12b .j2-side { flex-direction: row !important; min-height: 0 !important; }
+  .j12b .j2-side > .j2-mem { flex: 0 0 auto; max-width: 60%; }
+  .j12b .j2-side > .j1-concard { flex: 1 1 0; min-height: 0 !important; }
+  .j12b-own .j6b-check { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+}

@@ -61,3 +61,9 @@
   .r28 .j27-show .j28-side:not(.j29-side) > .je6-vl, .r28 .j27-show .j28-side:not(.j29-side) > .je5-ls { grid-column: 2; min-width: 0; }
   .r28 .j27-show .j28-side:not(.j29-side) .je5-wait { display: none; }
 }
+
+/* Урок 28, итог (E1), планшет стоя (768×1024): плашки уходили под нижнюю полосу (51 px) — без панели DevTools и с плотными строками кода (10.12.2026) */
+@media (min-width: 700px) and (max-width: 900px) and (orientation: portrait) {
+  .j16-end .je4-dt { display: none; }
+  .j16-end .j4-endcode .kz-line { line-height: 20px; }
+}

@@ -344,12 +344,13 @@ function S4({ p }) {
     const nk = k + 1; setK(nk);
     if (nk === N) { sfx('win', true); put({ done: true }); log(T.logRec('s4', 'assemble-if')); sayNow(c.ok, 'cheer'); }
   };
+  const askNow = pick(c.ask).replace('{n}', pick(c.nth)[Math.min(k, N - 1)]);
   const lines = code.slice(0, k).map((t, i) => jsL('l' + i, 0, t, { cls: (k >= N ? execCls(A, i + 1) : '') + (i === k - 1 && k < N ? ' is-new' : '') }));
   if (k < N) lines.push(codeLine('cur', [<span key="cur" className="j2-caret" aria-hidden="true" />], { cls: 'is-hl j1-line' }));
   return (
-    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={k >= N ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
+    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={k >= N ? null : (T.next() || askNow)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
-        <KzAsk text={k >= N ? c.ok : c.ask} hint={k >= N ? null : T.now()} err={!!T.msg} />
+        <KzAsk text={k >= N ? c.ok : askNow} hint={k >= N ? null : T.now()} err={!!T.msg} />
         <div className="kz-scene j1-scene j1-pair">
           <div className="kz-col">
             <KzCode lines={lines} cls="kz-code-sm j1-js j1-num" />

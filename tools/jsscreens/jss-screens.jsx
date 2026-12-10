@@ -13,6 +13,38 @@
 //   JssFinal  — вывод / итог: программа ученика, таблица, плашки «что умеем», следующий урок
 //   JssLesson — корень урока по реестру экранов
 // =============================================================================
+// Ноутбук с панелями браузера (1366×657, 10.12.2026, снимки проверяющих): по ходу экрана сцена растёт (запуск кода, «Память»,
+// таблицы, страница после нажатий) и уходила под нижнюю полосу. Если не помещается — сцена чуть уменьшается (zoom, не меньше 0.8),
+// на новом экране — снова полный размер. Только ширина от 760 px (планшет и ноутбук): на телефоне своя раскладка.
+(function jssFitScene() {
+  if (typeof window === 'undefined' || typeof document === 'undefined' || window.__jssFit) return;
+  window.__jssFit = true;
+  let busy = false;
+  const clipped = (e, sc) => { for (let p = e.parentElement; p && p !== sc; p = p.parentElement) { const o = getComputedStyle(p).overflowY; if (o !== 'visible') return true; } return false; };
+  const fit = () => {
+    busy = false;
+    const st = document.querySelector('.stage-content'), sc = st && st.querySelector('.r28 .j1-sheet .kz-scene');
+    if (!sc) return;
+    if (window.innerWidth < 760) { if (sc.style.zoom) sc.style.zoom = ''; return; }
+    const key = (document.querySelector('.b-count') || {}).textContent;   // номер экрана «5/9»: на новом экране — с полного размера
+    if (sc.__fitKey !== key) { sc.__fitKey = key; if (sc.style.zoom) { sc.style.zoom = ''; ask(); return; } }
+    const z = +sc.style.zoom || 1, top = sc.getBoundingClientRect().top;
+    let sb = st.getBoundingClientRect().bottom - 4;
+    for (let n = sc.nextElementSibling; n; n = n.nextElementSibling) { if (n.offsetHeight && getComputedStyle(n).position !== 'absolute') { sb = Math.min(sb, n.getBoundingClientRect().top - 6); break; } }   // ряд кнопок под сценой
+    let m = top; for (const e of sc.querySelectorAll('*')) { if (!e.offsetHeight) continue; const b = e.getBoundingClientRect().bottom; if (b > m && !clipped(e, sc)) m = b; }
+    const have = sb - top, need = m - top; if (have < 120 || need < 1) return;
+    if (need <= have + 1) return;   // только уменьшение: обратный рост перестраивал сцену и раскачивал её (новый экран — новая сцена, с полного размера)
+    const nz = Math.max(0.8, Math.min(1, Math.floor(z * have / need * 100) / 100));
+    if (Math.abs(nz - z) >= 0.01) sc.style.zoom = nz === 1 ? '' : String(nz);
+  };
+  const ask = () => { if (!busy) { busy = true; setTimeout(fit, 120); } };
+  const start = () => {
+    new MutationObserver(ask).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', ask);
+    ask();
+  };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
 const sp1 = () => <span className="c1-sp">{' '}</span>;
 const spaced1 = (parts) => (parts || []).map((x) => (x === ' ' ? sp1() : x));
 const codeLine = (k, parts, extra) => Object.assign({ k, d: 0, place: k, parts: spaced1(parts) }, extra || {});
@@ -28,7 +60,9 @@ const JSS_UI = {
 const jssUi = (k) => (UI[k] !== undefined ? UI[k] : JSS_UI[k]);
 function HelpCode({ code }) {
   const pick = usePick();
-  return <div className="kz-helpcode" translate="no"><span>{pick(HELP_CODE)}</span><code>{code}</code></div>;
+  // Образец может прийти трёхъязычным (L3) — без выбора языка React падал (Урок 15, S2, третья ступень; 10.12.2026).
+  const txt = code && typeof code === 'object' && !Array.isArray(code) && !code.$$typeof ? pick(code) : code;
+  return <div className="kz-helpcode" translate="no"><span>{pick(HELP_CODE)}</span><code>{txt}</code></div>;
 }
 // Помощь 1-2-3 на показе (лампочка): help — три L3.
 function useShowHelp(help) {

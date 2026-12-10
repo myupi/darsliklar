@@ -38,3 +38,21 @@
   .r28 .j21-s7.is-norun .j6b-check { display: none; }
   .r28 .j21-s7 .kz-code .kz-line { line-height: 13px; }
 }
+
+/* Телефон 360×640, показы (09.12.2026): консоль уходила под нижнюю полосу на 14 px — строки кода плотнее */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j27-show .kz-code .kz-line { line-height: 15px; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j27-show.j21-s1 .je4-dt { height: 58px; min-height: 0; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j27-show.j21-s1 .je-pagearea { display: none; }
+}
+
+/* Урок 36, итог на низком ноутбуке (1280×720): после переноса длинных строк кода (10.12.2026) выходил за край на 40 px — без DevTools, строки плотнее */
+@media (min-width: 1000px) and (max-height: 760px) {
+  .r28 .j21-end .je4-dt { display: none; }
+  .r28 .j21-end .j4-endcode .kz-line { line-height: 15px !important; }
+  .r28 .j21-end .kz-role { font-size: 13px; line-height: 16px; }
+}

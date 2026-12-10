@@ -106,3 +106,6 @@
 @media (max-width: 759px) and (max-height: 820px) {
   .r28 .j1-end .j2-side .j2-mem { display: none; }
 }
+
+/* S8, этап «проверь жизни» (10.12.2026): третья ступень помощи — горит карточка-путь, потом нужное число жизней */
+.r28 .j6-platebtn.is-led, .r28 .j6-livesbar .key-b.is-led { border-color: #FA4F28; animation: tlRing 1.4s ease-in-out infinite; }

@@ -367,7 +367,7 @@ function S3({ p }) {
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={solved ? null : (hintAt(Math.min(3, lad.lv + 1), hints) || c.ask)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
         <KzAsk text={c.ask} hint={solved ? null : (msg || zwN(hintAt(lad.lv, hints), r))} err={!!msg} />
-        <Scene cls={'j27-s3' + (ans != null ? ' is-ans' : ' is-norun')} left={<>
+        <Scene cls={'j27-s3 j15-x' + (ans != null ? ' is-ans' : ' is-norun')} left={<>
           <Dots RS={RS} r={r} done={ans != null} />
           <KzCode key={r} lines={codeLines(code, AA)} cls="kz-code-sm j1-js j1-num" />
           {AA ? <Hisob code={code} tr={tr} A={A} /> : null}
@@ -940,7 +940,7 @@ function S8({ p }) {
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
         <KzAsk text={ok ? c.ok : c.ask} hint={ok ? null : T.now()} err={!!T.msg} />
-        <Scene cls={'j7-own j13-own j27-s8' + (tr ? '' : ' is-norun')} left={<>
+        <Scene cls={'j7-own j13-own j27-s8 j15-x' + (tr ? '' : ' is-norun')} left={<>
           <div className="j7-evs" translate="no">
             {S8_CARDS.map((x, i) => (
               <button key={i} type="button" data-v={'e' + i} disabled={!canTap || ok} onClick={() => pickCard(i)} className={'j7-ev' + (card === i ? ' is-on' : '')}>{pick(c.cards[i])}</button>

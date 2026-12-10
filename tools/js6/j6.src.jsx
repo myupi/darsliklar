@@ -340,6 +340,14 @@ const C = {
     eyebrow: L3("Jonlar uchun uch yo'l", 'Три пути для жизней', 'Three paths for lives'),
     ask: L3("Ikkala bo'sh joyni to'ldiring, keyin jonlarni sinang", 'Заполни оба пропуска, потом проверь жизни', 'Fill both gaps, then test the lives'),
     askTry: L3("Oldin yo'lni, keyin jon sonini bosing", 'Нажми путь, потом число жизней', 'Tap a path, then a number of lives'),
+    // Этап «проверь жизни» — по шагу и со своей помощью (Navruz, 10.12.2026: не понял, что пути — карточки над кодом; подсказка звала писать).
+    askTry1: L3("Kod ustidagi kartochkalardan birini bosing: bu yo'l", 'Нажми одну из карточек над кодом: это путь', 'Tap one of the cards above the code: that’s a path'),
+    askTry2: L3("Endi pastdan jon sonini bosing: shu yo'l yonsin", 'Теперь нажми внизу число жизней, чтобы этот путь загорелся', 'Now tap a number of lives below so this path lights up'),
+    hintsTry: [
+      L3("Kod endi tayyor. Yo'llar — kod ustidagi uchta kartochka. Bittasini bosing.", 'Код уже готов. Пути — это три карточки над кодом. Нажми одну.', 'The code is ready now. The paths are the three cards above the code. Tap one.'),
+      L3("Kartochkani tanlagach, pastdagi 0, 1, 2 yoki 3 tugmasini bosing. Qaysi jon sonida shu xabar chiqadi?", 'Выбрав карточку, нажми внизу 0, 1, 2 или 3. При каком числе жизней выйдет это сообщение?', 'Once you’ve picked a card, tap 0, 1, 2 or 3 below. Which number of lives prints that message?'),
+      L3("Yonib turgan kartochkani, keyin yonib turgan sonni bosing.", 'Нажми подсвеченную карточку, потом подсвеченное число.', 'Tap the highlighted card, then the highlighted number.')
+    ],
     goal: L3(["Ikkitadan ko'p jon: Oldinga!", "Kamida bitta jon: Ehtiyot bo'ling!", "Jon yo'q: Game over"],
       ['Больше двух жизней: «Вперёд!»', 'Хоть одна жизнь: «Осторожно!»', 'Жизней нет: Game over'],
       ['More than two lives: Go for it!', 'At least one life: Careful!', 'No lives: Game over']),

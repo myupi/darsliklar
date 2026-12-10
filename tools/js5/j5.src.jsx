@@ -147,8 +147,10 @@ const C = {
   s4: {
     eyebrow: L3("if shartini yig'ing", 'Собери if', 'Build the if'),
     code: L3(['let score = 80;', 'if (score > 50) {', '  console.log("Yulduz oldingiz!");', '}'], ['let score = 80;', 'if (score > 50) {', '  console.log("Звезда твоя!");', '}'], ['let score = 80;', 'if (score > 50) {', '  console.log("You got a star!");', '}']),
-    say: L3("Voy, qatorlar aralashib ketdi! Ularni to'g'ri tartibda bosing va if shartini qayta yig'ing.", 'Ой, строки перепутались! Нажимай их в правильном порядке и собери if заново.', 'Oops, the lines got mixed up! Tap them in the right order and rebuild the if.'),
-    ask: L3('Qatorlarni tartib bilan bosing', 'Нажимай строки по порядку', 'Tap the lines in order'),
+    say: L3("Voy, qatorlar aralashib ketdi! Ularni bittadan bosing: dasturda birinchi turadigan qatordan boshlang. Bosilgan qator script.js ga tushadi.", 'Ой, строки перепутались! Нажимай их по одной: начни с той, что в программе стоит первой. Нажатая строка встаёт в script.js.', 'Oops, the lines got mixed up! Tap them one by one, starting with the line that comes first in the program. Each tapped line drops into script.js.'),
+    // Задание по шагу (Ollobergan, 10.12.2026: «tap the lines in order» непонятно — какой порядок и куда идёт строка).
+    ask: L3('Qaysi qator {n} turadi? Uni bosing', 'Какая строка идёт {n}? Нажми её', 'Which line comes {n}? Tap it'),
+    nth: L3(['birinchi', 'ikkinchi', 'uchinchi', 'oxirida'], ['первой', 'второй', 'третьей', 'последней'], ['first', 'second', 'third', 'last']),
     // Промах: сначала — почему нажатая строка ещё не может стоять здесь (early[j]); второй промах на том же месте — piece[k].
     early: [
       null,

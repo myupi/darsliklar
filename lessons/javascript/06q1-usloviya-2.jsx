@@ -909,7 +909,7 @@ const ttsPlain = (s, lang) => {
   return t.replace(/[ \t]+([.,!?;:])/g, '$1').replace(/[ \t]{2,}/g, ' ');
 };
 const sanitizeForTts = (text, lang) =>
-  ttsPlain(sayHideCut(String(text || '')), lang)
+  ttsPlain(sayHideCut(String(text || '').replace(/\u2060/g, '')), lang)
     .replace(/\*\*/g, '')
     .replace(/[«»"“”]/g, '')
     .replace(/\s*→\s*/g, ', ')
@@ -1320,7 +1320,11 @@ function useAudioEngine(ttsApiBase, lang) {
     list.forEach((fn) => { try { fn(); } catch (e) { /* no-op */ } });
   }, []);
 
+  // 10.12.2026: поколение реплики из частей (joinL) — stop() и abort() обрывают и её хвост (swapSayParts).
+  const partGen = useRef(0);
+  const speakSelf = useRef(null);
   const stop = useCallback(() => {
+    partGen.current += 1;
     const a = elRef.current;
     if (a) { try { a.onended = null; a.onerror = null; a.pause(); } catch (e) { /* no-op */ } }
     // резервный голос обрывается вместе с основным, иначе он договаривает
@@ -1334,6 +1338,7 @@ function useAudioEngine(ttsApiBase, lang) {
   // резольвятся, а выбрасываются. stop() их закрывает, и урок думает, что
   // реплика договорена, — экран уехал бы вперёд вместо перезапуска.
   const abort = useCallback(() => {
+    partGen.current += 1;
     const a = elRef.current;
     if (a) { try { a.onended = null; a.onerror = null; a.pause(); } catch (e) { /* no-op */ } }
     if (localVoiceOk()) { try { stopSpeechKeepAlive(); window.speechSynthesis.cancel(); } catch (e) { /* no-op */ } }
@@ -1352,6 +1357,13 @@ function useAudioEngine(ttsApiBase, lang) {
   mutedRef.current = muted;
 
   const speak = useCallback((text, gender) => {
+    // 10.12.2026: реплика из частей (joinL) — части подряд, каждая своей записью (swapSayParts).
+    const raw = String(text || '');
+    if (raw.indexOf('\u2060') >= 0 && speakSelf.current) {
+      const parts = raw.split('\u2060').map((x) => x.trim()).filter(Boolean);
+      const gen = partGen.current;
+      return parts.reduce((p, x) => p.then(() => (partGen.current === gen ? speakSelf.current(x, gender) : undefined)), Promise.resolve());
+    }
     const clean = sanitizeForTts(text, lang);
     if (!clean) return Promise.resolve();
     const est = estimateMs(clean) / TTS_RATE;   // КУРС HTML: реплика звучит медленнее — и страховка дольше
@@ -1597,6 +1609,7 @@ function useAudioEngine(ttsApiBase, lang) {
       play();
     });
   }, [ttsApiBase, lang, el]);
+  speakSelf.current = speak;
 
   // ПРОГРЕВ РЕПЛИК. Сервис озвучки синтезирует фразу при первом запросе и
   // кладёт в кэш: новая фраза отвечает за 2–6 с, уже синтезированная — за
@@ -1618,7 +1631,7 @@ function useAudioEngine(ttsApiBase, lang) {
     if (!ttsApiBase || typeof fetch !== 'function') return;
     warmQ.current.forEach((u) => warmed.current.delete(u));
     warmQ.current = [];
-    (texts || []).forEach((t) => {
+    [].concat(...(texts || []).map((t0) => String(t0 || '').split('\u2060'))).forEach((t) => {
       const clean = sanitizeForTts(t, lang);
       if (!clean) return;
       const u = buildTtsUrl(ttsApiBase, markLang(clean, lang), 'f', lang);
@@ -2253,18 +2266,22 @@ function useAdvanceGate(solved, spoken) {
 // и ребёнок за урок не слышит одну похвалу дважды подряд (приём из Dars01).
 // Подбадривание НИКОГДА не выдаёт ответ — оно называет способ.
 // ─────────────────────────────────────────────────────────────────────────────
-const PRAISE = {
-  uz: ['Voy, zo‘r!', 'Ana! Chiqdi!', 'Super!', 'Qoyil!', 'Ura!', 'Zo‘r-ku!'],
-  ru: ['Вау, классно!', 'Есть! Получилось!', 'Супер!', 'Огонь!', 'Ура!', 'Вот это да!'],
-  en: ['Wow, awesome!', 'Yes! You did it!', 'Super!', 'Brilliant!', 'Hooray!', 'Amazing!']
-};
+// 10.12.2026 (контракт ZIP v2): каждая фраза — своя тройка { uz, ru, en }, чтобы сборщик платформы её записал.
+const PRAISE = [
+  { uz: "Voy, zo'r!", ru: 'Вау, классно!', en: 'Wow, awesome!' },
+  { uz: 'Ana! Chiqdi!', ru: 'Есть! Получилось!', en: 'Yes! You did it!' },
+  { uz: 'Super!', ru: 'Супер!', en: 'Super!' },
+  { uz: 'Qoyil!', ru: 'Огонь!', en: 'Brilliant!' },
+  { uz: 'Ura!', ru: 'Ура!', en: 'Hooray!' },
+  { uz: "Zo'r-ku!", ru: 'Вот это да!', en: 'Amazing!' }
+];
 // Слов «нет», «неправильно», «ошибка» здесь нет и быть не может: ошибка в этом
 // курсе означает «попробуй ещё», а не «ты не смог» (требование заказчика).
-const ENCOURAGE = {
-  uz: ['Yana bir bor urinib ko‘ring.', 'Diqqat bilan qarang.', 'Yaqin qoldingiz. Shoshilmang.'],
-  ru: ['Попробуй ещё раз.', 'Посмотри внимательно.', 'Уже близко. Не спеши.'],
-  en: ['Try once more.', 'Take a closer look.', 'You are close. No rush.']
-};
+const ENCOURAGE = [
+  { uz: "Yana bir bor urinib ko'ring.", ru: 'Попробуй ещё раз.', en: 'Try once more.' },
+  { uz: 'Diqqat bilan qarang.', ru: 'Посмотри внимательно.', en: 'Take a closer look.' },
+  { uz: 'Yaqin qoldingiz. Shoshilmang.', ru: 'Уже близко. Не спеши.', en: 'You are close. No rush.' }
+];
 let _praiseIdx = 0;
 let _encIdx = 0;
 
@@ -2273,16 +2290,13 @@ let _encIdx = 0;
 // и если положить туда одну строку текущего языка, то после переключения языка
 // ребёнок услышит застрявшую фразу с прошлого. Индекс ротации при этом один на
 // все языки — иначе счётчик убегал бы втрое быстрее.
-const pickAll = (bank, idx) => {
-  const out = {};
-  LANGS.forEach((l) => { const a = bank[l] || bank.ru; out[l] = a[idx % a.length]; });
-  return out;
-};
+const pickAll = (bank, idx) => Object.assign({}, bank[idx % bank.length]);
 const nextPraiseL = () => { const p = pickAll(PRAISE, _praiseIdx); _praiseIdx += 1; return p; };
 const nextEncourageL = () => { const p = pickAll(ENCOURAGE, _encIdx); _encIdx += 1; return p; };
 
-// Склеить две многоязычные реплики в одну, по языкам. Нужно, чтобы похвала и
-// разбор звучали одной фразой, а не двумя запросами к сервису озвучки подряд.
+// Склеить две многоязычные реплики в одну, по языкам. На экране — одна строка; между частями невидимый SAY_PART
+// (U+2060): голос проигрывает части подряд, каждую отдельной записью (10.12.2026, контракт ZIP v2 — swapSayParts).
+const SAY_PART = '\u2060';
 const joinL = (a, b) => {
   const out = {};
   const one = (node, l) => {
@@ -2290,7 +2304,7 @@ const joinL = (a, b) => {
     if (typeof node === 'string') return node;
     return node[l] !== undefined ? node[l] : (node.ru || '');
   };
-  LANGS.forEach((l) => { out[l] = [one(a, l), one(b, l)].filter(Boolean).join(' '); });
+  LANGS.forEach((l) => { out[l] = [one(a, l), one(b, l)].filter(Boolean).join(' ' + SAY_PART); });
   return out;
 };
 
@@ -4105,6 +4119,35 @@ function useLessonRoot({ meta, total, studentName, lang: rawLang, ttsApiBase, tt
 // оборонительно: одна повреждённая запись не должна ронять урок.
 const seenOf = (v) => (v && Array.isArray(v.seen) ? v.seen : []);
 
+// 10.12.2026 (контракт ZIP v2, swapSayParts): реплика → записи очереди. Части joinL — отдельные реплики, слово ученика
+// вырезано (sayHideCut): голос получает фразу ровно такой, какой она записана в исходнике. Реплики без частей и без
+// скрытого слова проходят как были (тот же объект).
+const voiceItems = (text) => {
+  const has = (v) => typeof v === 'string' && (v.indexOf('\u2060') >= 0 || v.indexOf('\u2063') >= 0);
+  if (text == null) return [text];
+  if (typeof text === 'string') {
+    if (!has(text)) return [text];
+    const a = text.split('\u2060').map((x) => sayHideCut(x).trim()).filter(Boolean);
+    return a.length ? a : [''];
+  }
+  if (typeof text !== 'object' || !Object.keys(text).some((k) => has(text[k]))) return [text];
+  const ks = Object.keys(text);
+  let n = 1;
+  ks.forEach((k) => { if (typeof text[k] === 'string') n = Math.max(n, text[k].split('\u2060').length); });
+  const out = [];
+  for (let j = 0; j < n; j += 1) {
+    const o = {};
+    ks.forEach((k) => {
+      const v = text[k];
+      if (typeof v !== 'string') { o[k] = v; return; }
+      const a = v.split('\u2060');
+      o[k] = sayHideCut(a[j] || '').trim();
+    });
+    out.push(o);
+  }
+  return out;
+};
+
 function useVoice(initial) {
   const [list, setList] = useState(() => initial || []);
   const [i, setI] = useState(0);
@@ -4137,7 +4180,7 @@ function useVoice(initial) {
   // (когда предыдущая фраза договорена), либо эффект ниже — если очередь
   // пополнилась в момент, когда всё уже было сказано.
   const say = useCallback((text, pose, who) => {
-    setList((l) => l.concat([{ text, pose: pose || 'rule', who: who || 'bot' }]));
+    setList((l) => l.concat(voiceItems(text).map((t) => ({ text: t, pose: pose || 'rule', who: who || 'bot' }))));
   }, []);
 
   // ПРЕРЫВАЮЩАЯ РЕПЛИКА — реакция на действие ребёнка.
@@ -4152,7 +4195,7 @@ function useVoice(initial) {
   // накопившийся долг. Для итогов экрана по-прежнему say(): их место в конце
   // очереди, и вытеснять они ничего не должны.
   const sayNow = useCallback((text, pose, who) => {
-    const item = { text, pose: pose || 'point', who: who || 'bot' };
+    const items = voiceItems(text).map((t) => ({ text: t, pose: pose || 'point', who: who || 'bot' }));
     // КУРС HTML: похвала героя — с хлопушками и аплодисментами.
     if (pose === 'cheer' || pose === 'celebrate') celebrate();
     const i0 = iRef.current;
@@ -4170,7 +4213,7 @@ function useVoice(initial) {
     // долг из комментариев к давно пройденным действиям не копится — в очереди
     // никогда не больше одной ждущей реакции.
     const busy = spokenRef.current < i0;
-    setList((l) => l.slice(0, busy ? i0 + 1 : i0).concat([item]));
+    setList((l) => l.slice(0, busy ? i0 + 1 : i0).concat(items));
     if (!busy) {
       // Место освободилось — подменяем текущую. Счётчик подмен двигаем, иначе
       // пузырь не заметит, что содержимое стало другим.
@@ -7171,6 +7214,14 @@ const C = {
     eyebrow: L3("Jonlar uchun uch yo'l", 'Три пути для жизней', 'Three paths for lives'),
     ask: L3("Ikkala bo'sh joyni to'ldiring, keyin jonlarni sinang", 'Заполни оба пропуска, потом проверь жизни', 'Fill both gaps, then test the lives'),
     askTry: L3("Oldin yo'lni, keyin jon sonini bosing", 'Нажми путь, потом число жизней', 'Tap a path, then a number of lives'),
+    // Этап «проверь жизни» — по шагу и со своей помощью (Navruz, 10.12.2026: не понял, что пути — карточки над кодом; подсказка звала писать).
+    askTry1: L3("Kod ustidagi kartochkalardan birini bosing: bu yo'l", 'Нажми одну из карточек над кодом: это путь', 'Tap one of the cards above the code: that’s a path'),
+    askTry2: L3("Endi pastdan jon sonini bosing: shu yo'l yonsin", 'Теперь нажми внизу число жизней, чтобы этот путь загорелся', 'Now tap a number of lives below so this path lights up'),
+    hintsTry: [
+      L3("Kod endi tayyor. Yo'llar — kod ustidagi uchta kartochka. Bittasini bosing.", 'Код уже готов. Пути — это три карточки над кодом. Нажми одну.', 'The code is ready now. The paths are the three cards above the code. Tap one.'),
+      L3("Kartochkani tanlagach, pastdagi 0, 1, 2 yoki 3 tugmasini bosing. Qaysi jon sonida shu xabar chiqadi?", 'Выбрав карточку, нажми внизу 0, 1, 2 или 3. При каком числе жизней выйдет это сообщение?', 'Once you’ve picked a card, tap 0, 1, 2 or 3 below. Which number of lives prints that message?'),
+      L3("Yonib turgan kartochkani, keyin yonib turgan sonni bosing.", 'Нажми подсвеченную карточку, потом подсвеченное число.', 'Tap the highlighted card, then the highlighted number.')
+    ],
     goal: L3(["Ikkitadan ko'p jon: Oldinga!", "Kamida bitta jon: Ehtiyot bo'ling!", "Jon yo'q: Game over"],
       ['Больше двух жизней: «Вперёд!»', 'Хоть одна жизнь: «Осторожно!»', 'Жизней нет: Game over'],
       ['More than two lives: Go for it!', 'At least one life: Careful!', 'No lives: Game over']),
@@ -10701,7 +10752,8 @@ function S8({ p }) {
   const [tr, setTr] = useState(solved ? jsTrace(livesCode(rec.v[0], rec.v[1], rec.v[2], lang)) : null);
   const [runN, setRunN] = useState(0);
   const A = useTraceAnim(tr, runN);
-  const T = useRunTask(c.hints);
+  const T1 = useRunTask(c.hints), T2 = useRunTask(c.hintsTry);
+  const T = stage === 2 ? T2 : T1;
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const done = solved || !!(lit.top && lit.mid && lit.low);
@@ -10747,14 +10799,14 @@ function S8({ p }) {
     sfx('pop', true); setCv([cv[0], cv[1], n]); setTr(t); setRunN((x) => x + 1);
     const out = jsLogs(t.items)[0];
     const b = out === pick(OUT.go) ? 'top' : out === pick(OUT.careful) ? 'mid' : 'low';
-    if (b !== sel) { T.miss(fillL(M.otherPath, { n: n }), sayNow); return; }
-    T.hit(); setSel(null);
+    if (b !== sel) { T2.miss(fillL(M.otherPath, { n: n }), sayNow); return; }
+    T2.hit(); setSel(null);
     const nl = Object.assign({}, lit, { [b]: true });
     setLit(nl);
     if (nl.top && nl.mid && nl.low) {
       sfx('win', true); put({ done: true, v: [cv[0], cv[1], n] });
       store.set('j6Prog', { f1: cv[0], f2: cv[1], n: n });
-      log(T.logRec('s8', 'own-ladder'));
+      log(T1.logRec('s8', 'own-ladder'));
       sayNow(joinL(c.lit[b], c.ok), 'cheer');
       return;
     }
@@ -10769,7 +10821,11 @@ function S8({ p }) {
       : i === 3 ? gapLine('l3', '} ¤ {', f(t2, 'f2', c.ph[1], 30, true, false), { cls: 'is-hl j1-line' + execCls(tr ? A : null, 4) }) : x));
   })();
   const goal = arrOf(pick, c.goal);
-  const ask = done ? c.ok : stage === 2 ? c.askTry : c.ask;
+  const ask = done ? c.ok : stage === 2 ? (sel ? c.askTry2 : c.askTry1) : c.ask;
+  // Третья ступень помощи на этапе 2: горит первая незажжённая карточка, после выбора — нужное число жизней.
+  const ledOn = stage === 2 && !done && T2.lad.lv >= 3;
+  const ledPlate = ledOn && !sel ? S8_BR.find((b) => !lit[b]) : null;
+  const ledN = ledOn && sel ? { top: 3, mid: 1, low: 0 }[sel] : null;
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={done ? null : (T.next() || ask)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
@@ -10781,7 +10837,7 @@ function S8({ p }) {
                 const b = S8_BR[i];
                 const cls = 'j6-plate is-' + b + (lit[b] ? ' is-lit' : '') + (sel === b ? ' is-sel' : '');
                 return stage === 2 && !done
-                  ? <button key={i} type="button" data-v={'p' + b} className={cls + ' j6-platebtn'} disabled={!canTap || busy || !!lit[b]} onClick={() => tapPlate(b)}>{g}</button>
+                  ? <button key={i} type="button" data-v={'p' + b} className={cls + ' j6-platebtn' + (ledPlate === b ? ' is-led' : '')} disabled={!canTap || busy || !!lit[b]} onClick={() => tapPlate(b)}>{g}</button>
                   : <span key={i} className={cls}>{g}</span>;
               })}
             </div>
@@ -10795,7 +10851,7 @@ function S8({ p }) {
           <div className="keys j1-runbar j6-livesbar" translate="no">
             <span className="j6-livesl">{pick(UI.livesBtns)}</span>
             {[0, 1, 2, 3].map((n) => (
-              <button key={n} type="button" data-v={'n' + n} className={'key-b key-go' + (cv && cv[2] === n ? ' is-ready' : '')} disabled={!canTap || busy || !sel} onClick={() => tryN(n)}>{n}</button>
+              <button key={n} type="button" data-v={'n' + n} className={'key-b key-go' + (cv && cv[2] === n ? ' is-ready' : '') + (ledN === n ? ' is-led' : '')} disabled={!canTap || busy || !sel} onClick={() => tryN(n)}>{n}</button>
             ))}
           </div>
         ) : null}
@@ -15169,23 +15225,37 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (max-width: 759px) and (max-height: 820px) {
   .r28 .j1-end .j2-side .j2-mem { display: none; }
 }
+
+/* S8, этап «проверь жизни» (10.12.2026): третья ступень помощи — горит карточка-путь, потом нужное число жизней */
+.r28 .j6-platebtn.is-led, .r28 .j6-livesbar .key-b.is-led { border-color: #FA4F28; animation: tlRing 1.4s ease-in-out infinite; }
 /* ══ JavaScript: правки раскладки по UX-прогону 02.12.2026 (заказчик: «да, всё») — для всех уроков курса, подключается
    последним (после j1.css … j5.css). Телефон, планшет, ноутбук, открытая клавиатура; uz, ru, en. ══ */
 
 /* ── 1. Строки кода не рвутся посреди выражения: окно кода листается вбок (как в Bootstrap, заказчик 23.11.2026).
-   Строка с полем ввода не переносится: поле ужимается, хвост «");» не отрывается от строки. ── */
+   Строка с полем ввода течёт как текст в VS Code с переносом (Ollobergan, 10.12.2026: «2 ta column, 2 ta row bo'lmasin»):
+   не колонками, а одной строкой; не влезло — продолжается на следующей. ── */
 .r28 .j1-sheet .kz-code { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #5B6478 transparent; overscroll-behavior-x: contain; }
-.r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)), .r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
-.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { flex-wrap: nowrap; }
-.r28 .j1-sheet .kz-line .kz-gap { flex: 0 1 auto; min-width: 3.4em; }
+/* 10.12.2026 (Ollobergan: «o'nga chapga scroll qilgandan ko'ra, kodni 2-3 qatorga yozib»): длинная строка кода тоже переносится,
+   окно кода больше не листается вбок. */
+.r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { display: block; }
+.r28 .j1-sheet .kz-line:has(.kz-gap) .c1-sp { white-space: pre-wrap; }
+@media (min-width: 760px), (min-height: 701px) {
+  .r28 .j1-sheet .kz-code > .kz-line { display: block; overflow-wrap: anywhere; }
+  .r28 .j1-sheet .kz-code > .kz-line .c1-sp { white-space: pre-wrap; }
+}
+/* Маленький телефон (до 700 px высотой): места нет — строка без поля, как раньше, листается вбок. */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)) { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+}
+.r28 .j1-sheet .kz-line .kz-gap { display: inline-block; vertical-align: middle; max-width: 100%; min-width: 3.4em; }
+.r28 .j1-sheet .kz-line .j10-gw { max-width: 100%; vertical-align: middle; }
 .r28 .j1-sheet .kz-line .kz-gap .tk-input { max-width: 100%; }
 .r28 .j1-sheet .kz-line .kz-gap:not(.j1-wide) .tk-input { min-width: 0; }
 .r28 .j1-sheet .kz-line .kz-gap.j1-wide .tk-input { min-width: min(12em, 100%); }
 /* Поле — тем же шрифтом, что код (размер 16 px остаётся: iPhone иначе увеличивает страницу); в фокусе — оранжевая черта. */
 .r28 .j1-sheet .kz-line .kz-gap .tk-input { font-family: var(--r-mono); }
 .r28 .j1-sheet .kz-line .kz-gap .tk-input:focus { box-shadow: inset 0 -2px 0 #FA4F28; }
-/* Поле стоит на линии строки, а не выше неё */
-.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { align-items: center; }
 
 /* ── 2. Строки задания, плашки и подсказки без одинокого последнего слова ── */
 .r28 .j1-sheet .kz-ask, .r28 .j1-sheet .kz-role, .r28 .j1-sheet .kz-next span, .r28 .j1-sheet .j5-rule { text-wrap: balance; }
@@ -15289,5 +15359,59 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
    консоль и «Расчёт» уходят под панель (360×640, оценка 02.12.2026). ── */
 @media (max-width: 759px) and (max-height: 760px) {
   .r28.has-sheet .j1-sheet .kz-ask-wrap { display: none; }
+}
+
+/* ── 14. Телефон любой высоты (390×844 тоже, 07.12.2026): в сборке из кусочков правая колонка («Память», окно страницы) — только после сборки,
+   в «своём» задании — после первого запуска; иначе она уходит под нижние кнопки, а ряд знаков налезает на «Память» (как на 360×640) ── */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-scene.j1-pair.j7-build.is-part > .kz-col:last-child,
+  .r28 .j1-sheet .kz-scene.j1-pair.j8-build.is-part > .kz-col:last-child,
+  .r28 .j1-sheet .kz-scene.j1-pair.j9-own.is-norun > .kz-col:last-child { display: none !important; }
+}
+
+/* ── 10.12.2026, отзывы учеников и проверяющих ──
+   Пустое поле в строке кода видно сразу: светлый фон и оранжевая черта (Navruz: «кодга hamma joyiga bosib chiqdim»). */
+.r28 .j1-sheet .kz-line .kz-gap .tk-input { background: rgba(255, 255, 255, .07) !important; box-shadow: inset 0 -2px 0 rgba(250, 79, 40, .8); border-radius: 4px 4px 0 0; }
+/* Таблицы действий после ответа не уходят под кнопки: своя прокрутка; краткий index.html прячется (Урок 32, S6). */
+.r28 .j1-sheet .j29-tbl > .j6-tbl { max-height: min(16vh, 150px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.r28 .j1-sheet .kz-scene.has-tbl .j29-src { display: none !important; }
+/* Верх левой и правой колонки — вровень по окну кода (Ollobergan: «componentlarni boshlanish pointini tenglashtirish»):
+   над кодом слева ярлыки запусков или точки раундов — правая колонка опускается на их высоту. */
+@media (min-width: 901px) {
+  .r28 .j1-sheet .kz-scene.j1-pair:has(> .kz-col:first-child > .j5-runs:first-child) > .kz-col:last-child { padding-top: 30px; }
+  .r28 .j1-sheet .kz-scene.j1-pair:has(> .kz-col:first-child > .j1-dots:first-child) > .kz-col:last-child { padding-top: 13px; }
+}
+/* Панели «Hisob», «Xotira» и консоль — в одном облике: белые, серая рамка, серый заголовок с цветной меткой
+   (Ollobergan: «ranglar bir biriga tushmayapti»). Цвета значений по типу остаются — их учат в Уроке 5. */
+.r28 .j1-sheet .j2-mem, .r28 .j1-sheet .j4-calc { background: #fff; border-color: #E5E7EB; }
+.r28 .j1-sheet .j2-mem-h, .r28 .j1-sheet .j4-calc-h { color: #6B7280; }
+.r28 .j1-sheet .j4-calc-h { display: inline-flex; align-items: center; gap: 6px; }
+.r28 .j1-sheet .j4-calc-h::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: #16A34A; }
+/* Низкий ноутбук (1280×720): строки кода плотнее — длинные теперь переносятся, иначе часть экранов выходила за край на 2–40 px. */
+@media (min-width: 1000px) and (max-height: 760px) { .r28 .j1-sheet :where(.kz-code-sm > .kz-line) { line-height: 16px; } }   /* :where — правила уроков (15px и т. п.) важнее */
+/* Итоговые экраны на низком ноутбуке: без DevTools, строки и плашки плотнее (после переноса строк кода, 10.12.2026). */
+@media (min-width: 1000px) and (max-height: 760px) {
+  .r28 .j1-sheet .kz-scene.j1-end .je4-dt { display: none; }
+  .r28 .j1-sheet .kz-scene.j1-end .kz-role { font-size: 13px; line-height: 16px; }
+  .r28 .j1-sheet .kz-scene.j1-end .j4-endcode .kz-line { line-height: 15px !important; }
+}
+/* Сборка из карточек (j7-build) на низком ноутбуке: под кодом ряды карточек, места нет — строки без поля, как раньше, листаются вбок. */
+@media (min-width: 1000px) and (max-height: 760px) {
+  .r28 .j1-sheet .kz-scene.j7-build .kz-code > .kz-line:not(:has(.kz-gap)) { display: flex; flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+  .r28 .j1-sheet .kz-scene.j7-build .kz-code > .kz-line .c1-sp { white-space: pre; }
+}
+/* «Найди и почини»: строки кода — кнопки, им доставался шрифт кнопок урока, а не моноширинный, как в остальном коде (10.12.2026). */
+.r28 .j1-sheet .kz-code > button.kz-line, .r28 .j1-sheet .kz-code > button.kz-line span { font-family: var(--r-mono); }
+/* Ноутбук с панелями браузера (1366×657, 10.12.2026, снимки проверяющих): по ходу экрана «Память» растёт (запуск) и уходила под нижнюю полосу —
+   правая колонка не выше сцены, окно браузера и «Память» ужимаются, «Память» листается внутри. */
+@media (min-width: 760px) {
+  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child { min-height: 0; }
+  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child > .j13-side { min-height: 0; max-height: 100%; }
+  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child > .j13-side > .j2-mem { flex: 0 1 auto; min-height: 64px; overflow-y: auto; scrollbar-width: thin; }
+}
+/* Там же: после ответа под кодом появляется таблица — на низком окне строки кода плотнее, таблица ниже (листается), варианты остаются на экране. */
+@media (min-width: 760px) and (max-height: 700px) {
+  .r28 .j1-sheet .kz-scene.j1-pair:has(.j6-tbl) > .kz-col:first-child .kz-code > .kz-line { line-height: 14px !important; }
+  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:first-child .j6-tbl { max-height: min(13vh, 150px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 }
 `;

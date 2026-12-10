@@ -151,6 +151,11 @@ swapTtsV4Turbo();
 swapTtsFresh();
 // ЗНАЧКИ И ЭМОДЗИ НЕ УХОДЯТ В ГОЛОС (заказчик, 09.12.2026: «давай уберем в целом и это и эмодзи»). См. swapTtsSymbols.
 swapTtsSymbols();
+// ПОХВАЛА И РАЗБОР — ДВЕ ЗАПИСАННЫЕ РЕПЛИКИ (заказчик, 10.12.2026: разбор «Озвучка похвалы» команды платформы, «Да, переделай»).
+// На платформе (контракт ZIP v2) звучит только фраза, записанная заранее целиком; склейка «похвала + разбор» молчала.
+// Банки похвал — тройки { uz, ru, en }; joinL ставит между частями невидимый разделитель, speak() проигрывает части
+// подряд, каждую своим запросом. См. swapSayParts.
+swapSayParts();
 
 swap("  ui: '#1E88E5',", "  // КУРС HTML: интерфейс — #FF4F28 (заказчик, 12.10.2026), а не голубой.\n  ui: '#FF4F28',");
 swap("  uiSoft: '#E3F2FD',", "  uiSoft: '#FFE8E1',");
@@ -970,6 +975,127 @@ function swapTtsSymbols() {
   }
   t = t.replace(/[ \\t]*[\\u{1F000}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{2B50}\\u{2B55}\\u{FE0F}\\u{200D}\\u{20E3}]+/gu, '');
   return t.replace(`);
+}
+
+// ── ПОХВАЛА И РАЗБОР — ДВЕ РЕПЛИКИ (10.12.2026) ─────────────────────────────────────────────────────────────────
+// Разбор команды платформы «Озвучка похвалы»: по контракту ZIP v2 звучит только фраза, которая целиком записана в
+// исходнике урока. Урок склеивал похвалу с разбором (joinL) в одну строку — такой строки в исходнике нет, и после
+// ответа Коди молчал. Теперь:
+//   · банки PRAISE и ENCOURAGE — массивы троек { uz, ru, en } (сборщик платформы находит каждую фразу), апостроф ASCII;
+//   · joinL на экране даёт тот же текст, а между частями ставит невидимый U+2060 (SAY_PART);
+//   · speak() режет реплику по SAY_PART и проигрывает части подряд, каждую отдельным запросом — каждая часть есть в
+//     исходнике целиком; stop() и abort() обрывают и хвост частей;
+//   · warm() греет части по отдельности; в сам сервис U+2060 не уходит.
+function swapSayParts() {
+  swap(`const PRAISE = {
+  uz: ['Voy, zo‘r!', 'Ana! Chiqdi!', 'Super!', 'Qoyil!', 'Ura!', 'Zo‘r-ku!'],
+  ru: ['Вау, классно!', 'Есть! Получилось!', 'Супер!', 'Огонь!', 'Ура!', 'Вот это да!'],
+  en: ['Wow, awesome!', 'Yes! You did it!', 'Super!', 'Brilliant!', 'Hooray!', 'Amazing!']
+};`, `// 10.12.2026 (контракт ZIP v2): каждая фраза — своя тройка { uz, ru, en }, чтобы сборщик платформы её записал.
+const PRAISE = [
+  { uz: "Voy, zo'r!", ru: 'Вау, классно!', en: 'Wow, awesome!' },
+  { uz: 'Ana! Chiqdi!', ru: 'Есть! Получилось!', en: 'Yes! You did it!' },
+  { uz: 'Super!', ru: 'Супер!', en: 'Super!' },
+  { uz: 'Qoyil!', ru: 'Огонь!', en: 'Brilliant!' },
+  { uz: 'Ura!', ru: 'Ура!', en: 'Hooray!' },
+  { uz: "Zo'r-ku!", ru: 'Вот это да!', en: 'Amazing!' }
+];`);
+  swap(`const ENCOURAGE = {
+  uz: ['Yana bir bor urinib ko‘ring.', 'Diqqat bilan qarang.', 'Yaqin qoldingiz. Shoshilmang.'],
+  ru: ['Попробуй ещё раз.', 'Посмотри внимательно.', 'Уже близко. Не спеши.'],
+  en: ['Try once more.', 'Take a closer look.', 'You are close. No rush.']
+};`, `const ENCOURAGE = [
+  { uz: "Yana bir bor urinib ko'ring.", ru: 'Попробуй ещё раз.', en: 'Try once more.' },
+  { uz: 'Diqqat bilan qarang.', ru: 'Посмотри внимательно.', en: 'Take a closer look.' },
+  { uz: 'Yaqin qoldingiz. Shoshilmang.', ru: 'Уже близко. Не спеши.', en: 'You are close. No rush.' }
+];`);
+  swap(`const pickAll = (bank, idx) => {
+  const out = {};
+  LANGS.forEach((l) => { const a = bank[l] || bank.ru; out[l] = a[idx % a.length]; });
+  return out;
+};`, `const pickAll = (bank, idx) => Object.assign({}, bank[idx % bank.length]);`);
+  swap(`// Склеить две многоязычные реплики в одну, по языкам. Нужно, чтобы похвала и
+// разбор звучали одной фразой, а не двумя запросами к сервису озвучки подряд.
+const joinL = (a, b) => {`, `// Склеить две многоязычные реплики в одну, по языкам. На экране — одна строка; между частями невидимый SAY_PART
+// (U+2060): голос проигрывает части подряд, каждую отдельной записью (10.12.2026, контракт ZIP v2 — swapSayParts).
+const SAY_PART = '\\u2060';
+const joinL = (a, b) => {`);
+  swap(`  LANGS.forEach((l) => { out[l] = [one(a, l), one(b, l)].filter(Boolean).join(' '); });
+  return out;
+};`, `  LANGS.forEach((l) => { out[l] = [one(a, l), one(b, l)].filter(Boolean).join(' ' + SAY_PART); });
+  return out;
+};`);
+  swap(`const sanitizeForTts = (text, lang) =>
+  ttsPlain(sayHideCut(String(text || '')), lang)`, `const sanitizeForTts = (text, lang) =>
+  ttsPlain(sayHideCut(String(text || '').replace(/\\u2060/g, '')), lang)`);
+  swap(`  const stop = useCallback(() => {
+    const a = elRef.current;`, `  // 10.12.2026: поколение реплики из частей (joinL) — stop() и abort() обрывают и её хвост (swapSayParts).
+  const partGen = useRef(0);
+  const speakSelf = useRef(null);
+  const stop = useCallback(() => {
+    partGen.current += 1;
+    const a = elRef.current;`);
+  swap(`  const abort = useCallback(() => {
+    const a = elRef.current;`, `  const abort = useCallback(() => {
+    partGen.current += 1;
+    const a = elRef.current;`);
+  swap(`  const speak = useCallback((text, gender) => {
+    const clean = sanitizeForTts(text, lang);`, `  const speak = useCallback((text, gender) => {
+    // 10.12.2026: реплика из частей (joinL) — части подряд, каждая своей записью (swapSayParts).
+    const raw = String(text || '');
+    if (raw.indexOf('\\u2060') >= 0 && speakSelf.current) {
+      const parts = raw.split('\\u2060').map((x) => x.trim()).filter(Boolean);
+      const gen = partGen.current;
+      return parts.reduce((p, x) => p.then(() => (partGen.current === gen ? speakSelf.current(x, gender) : undefined)), Promise.resolve());
+    }
+    const clean = sanitizeForTts(text, lang);`);
+  swap(`    (texts || []).forEach((t) => {
+      const clean = sanitizeForTts(t, lang);`, `    [].concat(...(texts || []).map((t0) => String(t0 || '').split('\\u2060'))).forEach((t) => {
+      const clean = sanitizeForTts(t, lang);`);
+  // Очередь реплик: реплика из частей (joinL) — несколько записей подряд; слово ученика (sayHide) вырезано уже здесь —
+  // в голос уходит та же фраза, что записана в исходнике (шаблон без вставки), где бы её ни озвучивали.
+  swap(`function useVoice(initial) {`, `// 10.12.2026 (контракт ZIP v2, swapSayParts): реплика → записи очереди. Части joinL — отдельные реплики, слово ученика
+// вырезано (sayHideCut): голос получает фразу ровно такой, какой она записана в исходнике. Реплики без частей и без
+// скрытого слова проходят как были (тот же объект).
+const voiceItems = (text) => {
+  const has = (v) => typeof v === 'string' && (v.indexOf('\\u2060') >= 0 || v.indexOf('\\u2063') >= 0);
+  if (text == null) return [text];
+  if (typeof text === 'string') {
+    if (!has(text)) return [text];
+    const a = text.split('\\u2060').map((x) => sayHideCut(x).trim()).filter(Boolean);
+    return a.length ? a : [''];
+  }
+  if (typeof text !== 'object' || !Object.keys(text).some((k) => has(text[k]))) return [text];
+  const ks = Object.keys(text);
+  let n = 1;
+  ks.forEach((k) => { if (typeof text[k] === 'string') n = Math.max(n, text[k].split('\\u2060').length); });
+  const out = [];
+  for (let j = 0; j < n; j += 1) {
+    const o = {};
+    ks.forEach((k) => {
+      const v = text[k];
+      if (typeof v !== 'string') { o[k] = v; return; }
+      const a = v.split('\\u2060');
+      o[k] = sayHideCut(a[j] || '').trim();
+    });
+    out.push(o);
+  }
+  return out;
+};
+
+function useVoice(initial) {`);
+  swap(`    setList((l) => l.concat([{ text, pose: pose || 'rule', who: who || 'bot' }]));`,
+    `    setList((l) => l.concat(voiceItems(text).map((t) => ({ text: t, pose: pose || 'rule', who: who || 'bot' }))));`);
+  swap(`    const item = { text, pose: pose || 'point', who: who || 'bot' };`,
+    `    const items = voiceItems(text).map((t) => ({ text: t, pose: pose || 'point', who: who || 'bot' }));`);
+  swap(`    setList((l) => l.slice(0, busy ? i0 + 1 : i0).concat([item]));`,
+    `    setList((l) => l.slice(0, busy ? i0 + 1 : i0).concat(items));`);
+  swap(`  }, [ttsApiBase, lang, el]);
+
+  // ПРОГРЕВ РЕПЛИК.`, `  }, [ttsApiBase, lang, el]);
+  speakSelf.current = speak;
+
+  // ПРОГРЕВ РЕПЛИК.`);
 }
 
 // ПРЕДОХРАНИТЕЛЬ ОТВЕТОВ СЧИТАЕТ ТИШИНУ (заказчик, 19.10.2026) — см. комментарий в функции.

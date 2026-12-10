@@ -69,3 +69,22 @@
   .r28 .j13-gap .j30-side .je-pagearea { zoom: .88; }
   .r28 .j1-sheet:has(.kz-scene.j13-gap .j30-side) .kz-sheet-body > .keys { width: calc(50% - 4px); align-self: flex-start; }
 }
+
+/* Уроки 30–43, угадайки и предсказания после ответа (09.12.2026): остаются выбранный и верный варианты; на маленьком телефоне ещё
+   «Расчёт» — последним шагом, без полосы DevTools — иначе таблица, страница и варианты уходили под нижнюю полосу на 50–130 px */
+@media (max-width: 759px) and (max-height: 700px), (min-width: 760px) and (max-height: 760px) {
+  .r28 .j1-opts.is-answered > .j1-opt:not(.is-ok):not(.is-bad) { display: none; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j1-sheet:has(.j1-opts.is-answered) .j4-calc-row > .j4-calc-g:not(:last-child) { display: none; }
+  .r28 .j1-sheet:has(.j1-opts.is-answered) .je4-dt { display: none; }
+}
+/* Телефон, «своя программа» Уроков 30–34 (09.12.2026): ряд знаков (11–12 знаков, «стереть», «запустить») уходил за правый край
+   вместе с кнопкой запуска, карточки стояли столбиком — как в Уроках 35–36: ряд переносится, карточки одним рядом */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .keys:has(.key-b:nth-child(10)) { flex-wrap: wrap; gap: 4px; }
+  .r28 .j1-sheet .keys:has(.key-b:nth-child(10)) > .key-b:not(.key-go) { flex: 0 0 36px; min-width: 36px; min-height: 38px; }
+  .r28 .j1-sheet .keys:has(.key-b:nth-child(10)) > .key-go { flex: 1 1 auto; min-width: 0; }
+  .r28 .j1-sheet .j13-own > .kz-col:first-child > .j7-evs, .r28 .j13-own .j7-evs { flex-direction: row; flex-wrap: nowrap; gap: 4px; grid-column: 1 / -1; }
+  .r28 .j13-own .j7-evs .j7-ev { flex: 1 1 0; min-width: 0; padding: 4px 3px; text-align: center; min-height: 32px; }
+}

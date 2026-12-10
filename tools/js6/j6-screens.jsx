@@ -645,7 +645,8 @@ function S8({ p }) {
   const [tr, setTr] = useState(solved ? jsTrace(livesCode(rec.v[0], rec.v[1], rec.v[2], lang)) : null);
   const [runN, setRunN] = useState(0);
   const A = useTraceAnim(tr, runN);
-  const T = useRunTask(c.hints);
+  const T1 = useRunTask(c.hints), T2 = useRunTask(c.hintsTry);
+  const T = stage === 2 ? T2 : T1;
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);
   const done = solved || !!(lit.top && lit.mid && lit.low);
@@ -691,14 +692,14 @@ function S8({ p }) {
     sfx('pop', true); setCv([cv[0], cv[1], n]); setTr(t); setRunN((x) => x + 1);
     const out = jsLogs(t.items)[0];
     const b = out === pick(OUT.go) ? 'top' : out === pick(OUT.careful) ? 'mid' : 'low';
-    if (b !== sel) { T.miss(fillL(M.otherPath, { n: n }), sayNow); return; }
-    T.hit(); setSel(null);
+    if (b !== sel) { T2.miss(fillL(M.otherPath, { n: n }), sayNow); return; }
+    T2.hit(); setSel(null);
     const nl = Object.assign({}, lit, { [b]: true });
     setLit(nl);
     if (nl.top && nl.mid && nl.low) {
       sfx('win', true); put({ done: true, v: [cv[0], cv[1], n] });
       store.set('j6Prog', { f1: cv[0], f2: cv[1], n: n });
-      log(T.logRec('s8', 'own-ladder'));
+      log(T1.logRec('s8', 'own-ladder'));
       sayNow(joinL(c.lit[b], c.ok), 'cheer');
       return;
     }
@@ -713,7 +714,11 @@ function S8({ p }) {
       : i === 3 ? gapLine('l3', '} ¤ {', f(t2, 'f2', c.ph[1], 30, true, false), { cls: 'is-hl j1-line' + execCls(tr ? A : null, 4) }) : x));
   })();
   const goal = arrOf(pick, c.goal);
-  const ask = done ? c.ok : stage === 2 ? c.askTry : c.ask;
+  const ask = done ? c.ok : stage === 2 ? (sel ? c.askTry2 : c.askTry1) : c.ask;
+  // Третья ступень помощи на этапе 2: горит первая незажжённая карточка, после выбора — нужное число жизней.
+  const ledOn = stage === 2 && !done && T2.lad.lv >= 3;
+  const ledPlate = ledOn && !sel ? S8_BR.find((b) => !lit[b]) : null;
+  const ledN = ledOn && sel ? { top: 3, mid: 1, low: 0 }[sel] : null;
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={done ? null : (T.next() || ask)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
@@ -725,7 +730,7 @@ function S8({ p }) {
                 const b = S8_BR[i];
                 const cls = 'j6-plate is-' + b + (lit[b] ? ' is-lit' : '') + (sel === b ? ' is-sel' : '');
                 return stage === 2 && !done
-                  ? <button key={i} type="button" data-v={'p' + b} className={cls + ' j6-platebtn'} disabled={!canTap || busy || !!lit[b]} onClick={() => tapPlate(b)}>{g}</button>
+                  ? <button key={i} type="button" data-v={'p' + b} className={cls + ' j6-platebtn' + (ledPlate === b ? ' is-led' : '')} disabled={!canTap || busy || !!lit[b]} onClick={() => tapPlate(b)}>{g}</button>
                   : <span key={i} className={cls}>{g}</span>;
               })}
             </div>
@@ -739,7 +744,7 @@ function S8({ p }) {
           <div className="keys j1-runbar j6-livesbar" translate="no">
             <span className="j6-livesl">{pick(UI.livesBtns)}</span>
             {[0, 1, 2, 3].map((n) => (
-              <button key={n} type="button" data-v={'n' + n} className={'key-b key-go' + (cv && cv[2] === n ? ' is-ready' : '')} disabled={!canTap || busy || !sel} onClick={() => tryN(n)}>{n}</button>
+              <button key={n} type="button" data-v={'n' + n} className={'key-b key-go' + (cv && cv[2] === n ? ' is-ready' : '') + (ledN === n ? ' is-led' : '')} disabled={!canTap || busy || !sel} onClick={() => tryN(n)}>{n}</button>
             ))}
           </div>
         ) : null}

@@ -5,7 +5,10 @@
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildLesson } from '../jsscreens/build-lesson.mjs';
+import { minLessonCss } from '../jsscreens/min-css.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT_FILE = resolve(here, '../../lessons/javascript/10-izmenenie-massivov.jsx');
 const arg = process.argv.slice(2).find((x) => !x.startsWith('--'));
-buildLesson(join(here, 'j10.src.jsx'), arg || OUT_FILE, { genOnly: process.argv.includes('--gen-only') });
+const genOnly = process.argv.includes('--gen-only');
+buildLesson(join(here, 'j10.src.jsx'), arg || OUT_FILE, { genOnly });
+if (!genOnly) minLessonCss(arg || OUT_FILE);   // вес (10.12.2026)

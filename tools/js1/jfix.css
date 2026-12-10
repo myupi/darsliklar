@@ -2,19 +2,30 @@
    последним (после j1.css … j5.css). Телефон, планшет, ноутбук, открытая клавиатура; uz, ru, en. ══ */
 
 /* ── 1. Строки кода не рвутся посреди выражения: окно кода листается вбок (как в Bootstrap, заказчик 23.11.2026).
-   Строка с полем ввода не переносится: поле ужимается, хвост «");» не отрывается от строки. ── */
+   Строка с полем ввода течёт как текст в VS Code с переносом (Ollobergan, 10.12.2026: «2 ta column, 2 ta row bo'lmasin»):
+   не колонками, а одной строкой; не влезло — продолжается на следующей. ── */
 .r28 .j1-sheet .kz-code { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #5B6478 transparent; overscroll-behavior-x: contain; }
-.r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)), .r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
-.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { flex-wrap: nowrap; }
-.r28 .j1-sheet .kz-line .kz-gap { flex: 0 1 auto; min-width: 3.4em; }
+/* 10.12.2026 (Ollobergan: «o'nga chapga scroll qilgandan ko'ra, kodni 2-3 qatorga yozib»): длинная строка кода тоже переносится,
+   окно кода больше не листается вбок. */
+.r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { display: block; }
+.r28 .j1-sheet .kz-line:has(.kz-gap) .c1-sp { white-space: pre-wrap; }
+@media (min-width: 760px), (min-height: 701px) {
+  .r28 .j1-sheet .kz-code > .kz-line { display: block; overflow-wrap: anywhere; }
+  .r28 .j1-sheet .kz-code > .kz-line .c1-sp { white-space: pre-wrap; }
+}
+/* Маленький телефон (до 700 px высотой): места нет — строка без поля, как раньше, листается вбок. */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)) { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+}
+.r28 .j1-sheet .kz-line .kz-gap { display: inline-block; vertical-align: middle; max-width: 100%; min-width: 3.4em; }
+.r28 .j1-sheet .kz-line .j10-gw { max-width: 100%; vertical-align: middle; }
 .r28 .j1-sheet .kz-line .kz-gap .tk-input { max-width: 100%; }
 .r28 .j1-sheet .kz-line .kz-gap:not(.j1-wide) .tk-input { min-width: 0; }
 .r28 .j1-sheet .kz-line .kz-gap.j1-wide .tk-input { min-width: min(12em, 100%); }
 /* Поле — тем же шрифтом, что код (размер 16 px остаётся: iPhone иначе увеличивает страницу); в фокусе — оранжевая черта. */
 .r28 .j1-sheet .kz-line .kz-gap .tk-input { font-family: var(--r-mono); }
 .r28 .j1-sheet .kz-line .kz-gap .tk-input:focus { box-shadow: inset 0 -2px 0 #FA4F28; }
-/* Поле стоит на линии строки, а не выше неё */
-.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { align-items: center; }
 
 /* ── 2. Строки задания, плашки и подсказки без одинокого последнего слова ── */
 .r28 .j1-sheet .kz-ask, .r28 .j1-sheet .kz-role, .r28 .j1-sheet .kz-next span, .r28 .j1-sheet .j5-rule { text-wrap: balance; }
@@ -126,4 +137,50 @@
   .r28 .j1-sheet .kz-scene.j1-pair.j7-build.is-part > .kz-col:last-child,
   .r28 .j1-sheet .kz-scene.j1-pair.j8-build.is-part > .kz-col:last-child,
   .r28 .j1-sheet .kz-scene.j1-pair.j9-own.is-norun > .kz-col:last-child { display: none !important; }
+}
+
+/* ── 10.12.2026, отзывы учеников и проверяющих ──
+   Пустое поле в строке кода видно сразу: светлый фон и оранжевая черта (Navruz: «кодга hamma joyiga bosib chiqdim»). */
+.r28 .j1-sheet .kz-line .kz-gap .tk-input { background: rgba(255, 255, 255, .07) !important; box-shadow: inset 0 -2px 0 rgba(250, 79, 40, .8); border-radius: 4px 4px 0 0; }
+/* Таблицы действий после ответа не уходят под кнопки: своя прокрутка; краткий index.html прячется (Урок 32, S6). */
+.r28 .j1-sheet .j29-tbl > .j6-tbl { max-height: min(16vh, 150px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.r28 .j1-sheet .kz-scene.has-tbl .j29-src { display: none !important; }
+/* Верх левой и правой колонки — вровень по окну кода (Ollobergan: «componentlarni boshlanish pointini tenglashtirish»):
+   над кодом слева ярлыки запусков или точки раундов — правая колонка опускается на их высоту. */
+@media (min-width: 901px) {
+  .r28 .j1-sheet .kz-scene.j1-pair:has(> .kz-col:first-child > .j5-runs:first-child) > .kz-col:last-child { padding-top: 30px; }
+  .r28 .j1-sheet .kz-scene.j1-pair:has(> .kz-col:first-child > .j1-dots:first-child) > .kz-col:last-child { padding-top: 13px; }
+}
+/* Панели «Hisob», «Xotira» и консоль — в одном облике: белые, серая рамка, серый заголовок с цветной меткой
+   (Ollobergan: «ranglar bir biriga tushmayapti»). Цвета значений по типу остаются — их учат в Уроке 5. */
+.r28 .j1-sheet .j2-mem, .r28 .j1-sheet .j4-calc { background: #fff; border-color: #E5E7EB; }
+.r28 .j1-sheet .j2-mem-h, .r28 .j1-sheet .j4-calc-h { color: #6B7280; }
+.r28 .j1-sheet .j4-calc-h { display: inline-flex; align-items: center; gap: 6px; }
+.r28 .j1-sheet .j4-calc-h::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: #16A34A; }
+/* Низкий ноутбук (1280×720): строки кода плотнее — длинные теперь переносятся, иначе часть экранов выходила за край на 2–40 px. */
+@media (min-width: 1000px) and (max-height: 760px) { .r28 .j1-sheet :where(.kz-code-sm > .kz-line) { line-height: 16px; } }   /* :where — правила уроков (15px и т. п.) важнее */
+/* Итоговые экраны на низком ноутбуке: без DevTools, строки и плашки плотнее (после переноса строк кода, 10.12.2026). */
+@media (min-width: 1000px) and (max-height: 760px) {
+  .r28 .j1-sheet .kz-scene.j1-end .je4-dt { display: none; }
+  .r28 .j1-sheet .kz-scene.j1-end .kz-role { font-size: 13px; line-height: 16px; }
+  .r28 .j1-sheet .kz-scene.j1-end .j4-endcode .kz-line { line-height: 15px !important; }
+}
+/* Сборка из карточек (j7-build) на низком ноутбуке: под кодом ряды карточек, места нет — строки без поля, как раньше, листаются вбок. */
+@media (min-width: 1000px) and (max-height: 760px) {
+  .r28 .j1-sheet .kz-scene.j7-build .kz-code > .kz-line:not(:has(.kz-gap)) { display: flex; flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+  .r28 .j1-sheet .kz-scene.j7-build .kz-code > .kz-line .c1-sp { white-space: pre; }
+}
+/* «Найди и почини»: строки кода — кнопки, им доставался шрифт кнопок урока, а не моноширинный, как в остальном коде (10.12.2026). */
+.r28 .j1-sheet .kz-code > button.kz-line, .r28 .j1-sheet .kz-code > button.kz-line span { font-family: var(--r-mono); }
+/* Ноутбук с панелями браузера (1366×657, 10.12.2026, снимки проверяющих): по ходу экрана «Память» растёт (запуск) и уходила под нижнюю полосу —
+   правая колонка не выше сцены, окно браузера и «Память» ужимаются, «Память» листается внутри. */
+@media (min-width: 760px) {
+  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child { min-height: 0; }
+  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child > .j13-side { min-height: 0; max-height: 100%; }
+  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child > .j13-side > .j2-mem { flex: 0 1 auto; min-height: 64px; overflow-y: auto; scrollbar-width: thin; }
+}
+/* Там же: после ответа под кодом появляется таблица — на низком окне строки кода плотнее, таблица ниже (листается), варианты остаются на экране. */
+@media (min-width: 760px) and (max-height: 700px) {
+  .r28 .j1-sheet .kz-scene.j1-pair:has(.j6-tbl) > .kz-col:first-child .kz-code > .kz-line { line-height: 14px !important; }
+  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:first-child .j6-tbl { max-height: min(13vh, 150px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 }

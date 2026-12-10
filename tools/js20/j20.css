@@ -33,3 +33,35 @@
   .r28 .j1-sheet .keys:has(.key-b:nth-child(10)) > .key-b:not(.key-go) { flex: 0 0 36px; min-width: 36px; min-height: 38px; }
   .r28 .j1-sheet .keys:has(.key-b:nth-child(10)) > .key-go { flex: 1 1 auto; min-width: 0; }
 }
+
+/* Низкий ноутбук (1280×720), 09.12.2026: S5 — кусочки уходили под нижнюю полосу на 52 px (строки кода плотнее, без свёрнутого index.html);
+   S7 — ряд знаков ложился на код из 13 строк (чек-лист до запуска прячется, строки плотнее — как в Уроке 36) */
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j20-s5 .kz-code .kz-line { line-height: 14px; }
+  .r28 .j20-s5 .j29-src { display: none; }
+  .r28 .j20-s7.is-norun .j6b-check { display: none; }
+  .r28 .j20-s7 .kz-code .kz-line { line-height: 13px; }
+}
+
+/* Урок 35 (10.12.2026). S6 (сборка): на телефоне 360×640 и на планшете стоя экран выходил за край (34 и 54 px) — без краткого index.html (те же id — в коде) */
+@media (max-width: 900px) and (max-height: 700px), (min-width: 700px) and (max-width: 900px) and (orientation: portrait) {
+  .r28 .kz-scene.j20-s5 .j29-src { display: none !important; }
+}
+/* Итог на телефоне 360×640 (ru, +5 px): строки кода по 15 px */
+@media (max-width: 759px) and (max-height: 700px) { .r28 .j20-end .j4-endcode .kz-line { height: 15px; line-height: 15px !important; } }
+/* Итог на низком ноутбуке (1280×720): «Следующий урок» налезал на «Назад» (ru 27 px) — без панели DevTools, строки и плашки плотнее */
+@media (min-width: 1000px) and (max-height: 760px) {
+  .r28 .j20-end .je4-dt { display: none; }
+  .r28 .j20-end .j4-endcode .kz-line { line-height: 15px !important; }
+  .r28 .j20-end .kz-role { font-size: 13px; line-height: 16px; }
+}
+/* Урок 35, S6 на низком ноутбуке (1280×720): после переноса строк кода (10.12.2026) выходил за край — строки, цель и карточки плотнее */
+@media (min-width: 1000px) and (max-height: 760px) {
+  .r28 .kz-scene.j20-s5 .kz-code-sm > .kz-line { line-height: 14px !important; }
+  .r28 .kz-scene.j20-s5 .j7-cards { gap: 5px !important; }
+  .r28 .kz-scene.j20-s5 .j7-cards > * { padding-top: 3px !important; padding-bottom: 3px !important; min-height: 0 !important; }
+  .r28 .kz-scene.j20-s5 .j14b-goal { padding-top: 4px !important; padding-bottom: 4px !important; }
+}
+@media (min-width: 1000px) and (max-height: 760px) { .r28 .j20-s4 .kz-code .kz-line { line-height: 15px; } }
+/* Урок 35, S5 на низком ноутбуке: во время запуска «Память» переносит коробку look на новую строку (+7 px) — DevTools ниже */
+@media (min-width: 1000px) and (max-height: 760px) { .r28 .j20-s4 .je4-dt { height: 88px !important; max-height: 88px; } }

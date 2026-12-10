@@ -649,7 +649,7 @@ function E1({ p }) {
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={c.ask}
       nav={<><BackBtn onPrev={p.prev} /><NextBtn disabled={!canGo} onClick={p.finish} label={jssUi('finish')} /></>}>
       <Sheet cls="j1-sheet">
-        <div className="kz-scene j1-scene j1-end j7-end j9 j9m j13 j13-end j14b j14b-end j27 j27-end">
+        <div className="kz-scene j1-scene j1-end j7-end j9 j9m j13 j13-end j14b j14b-end j27 j27-end j16-end">
           <div className="j1-endpair">
             <div className={'j4-endcode' + (curK === 'own' ? ' is-on' : '')}>
               <KzCode lines={codeLines(prog, A)} cls="kz-code-sm j1-js j1-num" />

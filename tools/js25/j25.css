@@ -51,3 +51,14 @@
   .r28 .j1-sheet .keys:has(.key-b:nth-child(7)) > .key-b:not(.key-go) { flex: 0 0 36px; min-width: 36px; min-height: 38px; }
   .r28 .j1-sheet .keys:has(.key-b:nth-child(7)) > .key-go { flex: 1 1 auto; min-width: 0; }
 }
+
+/* Низкий ноутбук, показы (09.12.2026): журнал слушателя под «Памятью» уходил под нижнюю полосу на 40–65 px — без строки
+   «Код закончился», DevTools ниже */
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j27-show .je5-wait { display: none; }
+  .r28 .j27-show .je4-dt { height: 64px; min-height: 0; }
+}
+/* Итог на низком ноутбуке: коробки «Памяти» шли столбиком и уходили под нижнюю полосу на 150 px — главное здесь код и плашки */
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .j25-end .je-dmem, .r28 .j25-end .je5-wait { display: none; }
+}
