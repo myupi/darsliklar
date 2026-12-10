@@ -9,7 +9,7 @@
 // с input» сведены в урок 16 «Ввод и выбор» (части: .value и input | change), номера следующих уроков сдвинуты на один.
 // Готовые уроки 1–5 (по 17–18 экранов) разрезаны сборщиком частей: node tools/qism/build.mjs <NN>|all javascript.
 // Практики — по темам (09.12.2026, план docs/plan-praktik-js.md): каркас tools/jsp, файлы <NN>p<K>-<slug>.jsx,
-// practiceParts в строке урока; готовы темы 1–10 (уроки 1–5). Тесты — пока не решены.
+// practiceParts в строке урока; готовы темы 1–42 (уроки 1–24; финальному 25 практики нет). Тесты — пока не решены.
 
 export default {
   title: 'JavaScript',
@@ -44,73 +44,73 @@ export default {
         { k: 1, title: 'Условие if', topics: ['if', 'блок в фигурных скобках'] },
         { k: 2, title: 'if и else: одна ветка из двух', topics: ['else', 'одна ветка из двух'] },
       ] },
-    { n: 6, slug: 'usloviya-2', title: 'Условия — 2 часть', topics: ['else if', '&&', '||'],
+    { n: 6, slug: 'usloviya-2', title: 'Условия — 2 часть', topics: ['else if', '&&', '||'], practiceParts: [{ k: 1, title: 'Медали' }, { k: 2, title: 'Комната босса' }],
       parts: [
         { k: 1, title: 'else if: много веток', topics: ['else if'] },
         { k: 2, title: 'И и ИЛИ: && и ||', topics: ['&&', '||'] },
       ] },
-    { n: 7, slug: 'funkcii-1', title: 'Функции: создание и вызов', topics: ['что такое функция', 'зачем она нужна', 'создание и вызов'] },
-    { n: 8, slug: 'funkcii-2', title: 'Функции — 2 часть', topics: ['параметры', 'return'],
+    { n: 7, slug: 'funkcii-1', title: 'Функции: создание и вызов', topics: ['что такое функция', 'зачем она нужна', 'создание и вызов'], practiceTitle: 'Кнопка прыжка' },
+    { n: 8, slug: 'funkcii-2', title: 'Функции — 2 часть', topics: ['параметры', 'return'], practiceParts: [{ k: 1, title: 'Подарки' }, { k: 2, title: 'Счёт в лавке' }],
       parts: [
         { k: 1, title: 'Параметры функции', topics: ['параметры'] },
         { k: 2, title: 'return: функция отдаёт ответ', topics: ['return'] },
       ] },
-    { n: 9, slug: 'massivy', title: 'Массивы — основы', topics: ['несколько значений', 'индексы', 'length', 'получение элемента'],
+    { n: 9, slug: 'massivy', title: 'Массивы — основы', topics: ['несколько значений', 'индексы', 'length', 'получение элемента'], practiceParts: [{ k: 1, title: 'Сумка Коди' }, { k: 2, title: 'Последняя вещь' }],
       parts: [
         { k: 1, title: 'Массивы и индексы', topics: ['несколько значений', 'индексы', 'получение элемента'] },
         { k: 2, title: 'length и последний элемент', topics: ['length', 'последний элемент'] },
       ] },
-    { n: 10, slug: 'izmenenie-massivov', title: 'Изменение массивов: push и pop', topics: ['push()', 'pop()'] },
-    { n: 11, slug: 'cikly', title: 'Циклы', topics: ['for', 'повторение действий', 'перебор массива'],
+    { n: 10, slug: 'izmenenie-massivov', title: 'Изменение массивов: push и pop', topics: ['push()', 'pop()'], practiceTitle: 'Сумка растёт и худеет' },
+    { n: 11, slug: 'cikly', title: 'Циклы', topics: ['for', 'повторение действий', 'перебор массива'], practiceParts: [{ k: 1, title: 'Прыжки' }, { k: 2, title: 'Список вещей' }],
       parts: [
         { k: 1, title: 'Цикл for', topics: ['for', 'повторение действий'] },
         { k: 2, title: 'Перебор массива циклом', topics: ['перебор массива'] },
       ] },
-    { n: 12, slug: 'obekty', title: 'Объекты', topics: ['связанные данные', 'свойства: имя, цена, уровень, изображение'],
+    { n: 12, slug: 'obekty', title: 'Объекты', topics: ['связанные данные', 'свойства: имя, цена, уровень, изображение'], practiceParts: [{ k: 1, title: 'Герой Коди' }, { k: 2, title: 'Команда Коди' }],
       parts: [
         { k: 1, title: 'Объекты: свойства через точку', topics: ['связанные данные', 'свойства', 'изменение свойства'] },
         { k: 2, title: 'Массив объектов', topics: ['массив объектов', 'перебор циклом'] },
       ] },
-    { n: 13, slug: 'dom-1', title: 'DOM — находим элементы', topics: ['связь JS с HTML', 'querySelector()', 'querySelectorAll()'],
+    { n: 13, slug: 'dom-1', title: 'DOM — находим элементы', topics: ['связь JS с HTML', 'querySelector()', 'querySelectorAll()'], practiceParts: [{ k: 1, title: 'Меню игры' }, { k: 2, title: 'Список уровней' }],
       parts: [
         { k: 1, title: 'DOM: querySelector', topics: ['связь JS с HTML', 'querySelector()'] },
         { k: 2, title: 'DOM: querySelectorAll', topics: ['querySelectorAll()'] },
       ] },
-    { n: 14, slug: 'dom-2', title: 'DOM — изменяем страницу', topics: ['текст', 'CSS-классы', 'внешний вид элементов'],
+    { n: 14, slug: 'dom-2', title: 'DOM — изменяем страницу', topics: ['текст', 'CSS-классы', 'внешний вид элементов'], practiceParts: [{ k: 1, title: 'Табло лавки' }, { k: 2, title: 'Кнопка загорается' }],
       parts: [
         { k: 1, title: 'Меняем текст на странице', topics: ['текст'] },
         { k: 2, title: 'Меняем классы и вид', topics: ['CSS-классы', 'внешний вид элементов'] },
       ] },
-    { n: 15, slug: 'sobytiya-1', title: 'Клик: addEventListener', topics: ['click', 'addEventListener()'] },
-    { n: 16, slug: 'vvod-i-vybor', title: 'Ввод и выбор', topics: ['.value', 'input', 'change', 'данные пользователя'],   // прежние уроки 16 и 17 (02.12.2026)
+    { n: 15, slug: 'sobytiya-1', title: 'Клик: addEventListener', topics: ['click', 'addEventListener()'], practiceTitle: 'Кнопка «Начать»' },
+    { n: 16, slug: 'vvod-i-vybor', title: 'Ввод и выбор', topics: ['.value', 'input', 'change', 'данные пользователя'], practiceParts: [{ k: 1, title: 'Поле имени' }, { k: 2, title: 'Настройки игры' }],   // прежние уроки 16 и 17 (02.12.2026)
       parts: [
         { k: 1, title: 'Ввод: .value и событие input', topics: ['.value', 'input', 'данные пользователя'] },
         { k: 2, title: 'Выбор: событие change', topics: ['change', 'реакция на выбор'] },
       ] },
-    { n: 17, slug: 'formy', title: 'Формы', topics: ['данные формы', 'submit', 'простая проверка'],
+    { n: 17, slug: 'formy', title: 'Формы', topics: ['данные формы', 'submit', 'простая проверка'], practiceParts: [{ k: 1, title: 'Анкета турнира' }, { k: 2, title: 'Сторож анкеты' }],
       parts: [
         { k: 1, title: 'Формы: submit', topics: ['данные формы', 'submit'] },
         { k: 2, title: 'Простая проверка формы', topics: ['простая проверка'] },
       ] },
-    { n: 18, slug: 'sozdanie-elementov', title: 'Создание и удаление элементов', topics: ['createElement()', 'append()', 'remove()'],
+    { n: 18, slug: 'sozdanie-elementov', title: 'Создание и удаление элементов', topics: ['createElement()', 'append()', 'remove()'], practiceParts: [{ k: 1, title: 'Чат Коди' }, { k: 2, title: 'Чистим список' }],
       parts: [
         { k: 1, title: 'Создаём элементы: createElement и append', topics: ['createElement()', 'append()'] },
         { k: 2, title: 'Удаляем элементы: remove', topics: ['remove()'] },
       ] },
-    { n: 19, slug: 'foreach', title: 'forEach', topics: ['одно действие для каждого элемента массива'] },
-    { n: 20, slug: 'poisk-i-filtraciya', title: 'Поиск и фильтрация данных', topics: ['find()', 'filter()'],
+    { n: 19, slug: 'foreach', title: 'forEach', topics: ['одно действие для каждого элемента массива'], practiceTitle: 'Привет каждому' },
+    { n: 20, slug: 'poisk-i-filtraciya', title: 'Поиск и фильтрация данных', topics: ['find()', 'filter()'], practiceParts: [{ k: 1, title: 'Поиск в лавке' }, { k: 2, title: 'Список богачей' }],
       parts: [
         { k: 1, title: 'Поиск: find', topics: ['find()'] },
         { k: 2, title: 'Фильтрация: filter', topics: ['filter()'] },
       ] },
-    { n: 21, slug: 'preobrazovanie-massiva', title: 'Преобразование массива: map', topics: ['map()', 'новые данные из массива'] },
-    { n: 22, slug: 'shablonnye-stroki', title: 'Шаблонные строки', topics: ['${}', 'текст с переменными', 'данные объектов в строке'] },
-    { n: 23, slug: 'sluchajnye-znacheniya', title: 'Случайные значения', topics: ['Math.random()', 'Math.floor()', 'случайные числа, цвета, персонажи', 'мини-игры'],
+    { n: 21, slug: 'preobrazovanie-massiva', title: 'Преобразование массива: map', topics: ['map()', 'новые данные из массива'], practiceTitle: 'Новый массив' },
+    { n: 22, slug: 'shablonnye-stroki', title: 'Шаблонные строки', topics: ['${}', 'текст с переменными', 'данные объектов в строке'], practiceTitle: 'Карточка героя' },
+    { n: 23, slug: 'sluchajnye-znacheniya', title: 'Случайные значения', topics: ['Math.random()', 'Math.floor()', 'случайные числа, цвета, персонажи', 'мини-игры'], practiceParts: [{ k: 1, title: 'Волшебный кубик' }, { k: 2, title: 'Кто начинает?' }],
       parts: [
         { k: 1, title: 'Случайные числа: Math.random и Math.floor', topics: ['Math.random()', 'Math.floor()'] },
         { k: 2, title: 'Мини-игры со случайностью', topics: ['случайные цвета и персонажи', 'мини-игры'] },
       ] },
-    { n: 24, slug: 'tajmery', title: 'Таймеры', topics: ['setTimeout()', 'setInterval()', 'обратный отсчёт'],
+    { n: 24, slug: 'tajmery', title: 'Таймеры', topics: ['setTimeout()', 'setInterval()', 'обратный отсчёт'], practiceParts: [{ k: 1, title: 'Тайный сундук' }, { k: 2, title: 'Старт ракеты' }],
       parts: [
         { k: 1, title: 'Таймер setTimeout', topics: ['setTimeout()'] },
         { k: 2, title: 'setInterval и обратный отсчёт', topics: ['setInterval()', 'обратный отсчёт'] },

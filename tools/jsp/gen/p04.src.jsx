@@ -30,6 +30,7 @@ Object.assign(NOT_SPOKEN_IN, { roles: { a: 1, b: 1, c: 1, d: 1 } });
 
 /*@FILE:../jp-kit.jsx@*/
 
+
 const LESSON_CSS = CANON_SCREEN_CSS + `
 /*@L2_CSS@*/
 /*@FILE:kollazh.css@*/

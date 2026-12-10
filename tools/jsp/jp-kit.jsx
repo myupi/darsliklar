@@ -71,7 +71,14 @@ function jpHtmlParts(line) {
   });
   return parts;
 }
-const jpHl = (lines, mode) => lines.map((l) => (mode === 'html' ? jpHtmlParts(l) : jpJsParts(l)));
+// style.css (темы 26+): селектор — тег, свойство — атрибут, значение — строка.
+function jpCssParts(line) {
+  const m = /^(\s*)([\w-]+)(\s*:\s*)([^;]*)(;?)(.*)$/.exec(line);
+  if (m && /^\s/.test(line)) return [m[1], <span key="p" className="cp-ha">{m[2]}</span>, <span key="c" className="cp-tb">{m[3]}</span>, <span key="v" className="cp-hv">{m[4]}</span>, <span key="s" className="cp-tb">{m[5]}</span>, m[6]];
+  const k = /^([^{]*)(\{?.*)$/.exec(line) || ['', line, ''];
+  return [<span key="s" className="cp-tn">{k[1]}</span>, <span key="b" className="cp-tb">{k[2]}</span>];
+}
+const jpHl = (lines, mode) => lines.map((l) => (mode === 'html' ? jpHtmlParts(l) : mode === 'css' ? jpCssParts(l) : jpJsParts(l)));
 const CP_ZW = '​';
 
 // Символ в место курсора: фокус и клавиатура остаются, React узнаёт о вводе.
@@ -110,6 +117,7 @@ function jpSlotOf(a, b) {
 // ─────────────────────────────────────────────────────────────────────────────
 // ЗАПУСК: код ученика между неизменяемыми строками задания (pre / post) → движок. R — что вышло.
 // ─────────────────────────────────────────────────────────────────────────────
+let jpRunN = 0;
 function jpRun(spec, code, subs) {
   const pre = spec.pre || [], post = spec.post || [];
   if (PR.run) {
@@ -120,12 +128,31 @@ function jpRun(spec, code, subs) {
   (subs || []).forEach((s) => { full = full.split(s[0]).join(s[1]); });
   const lines = jpQuotes(full).split('\n');
   let tr;
-  try { tr = jsTrace(lines, PR.file || 'script.js'); } catch (e) { tr = { items: [{ type: 'err', text: 'Uncaught SyntaxError: Invalid or unexpected token', line: 1 }], mem: [] }; }
-  const items = (tr.items || []).map((x) => Object.assign({}, x, { file: PR.file || 'script.js' }));
+  try { tr = jsTrace(lines, PR.file || 'script.js', spec.seed != null ? { seed: spec.seed } : undefined); } catch (e) { tr = { items: [{ type: 'err', text: 'Uncaught SyntaxError: Invalid or unexpected token', line: 1 }], mem: [] }; }
+  // Таймеры (темы 41–42): у строки консоли, вышедшей позже, — время («3.0 s · script.js:2»), как в уроках 41–42.
+  const items = (tr.items || []).map((x) => Object.assign({}, x, { file: (x.t ? (x.t / 1000).toFixed(1) + ' s · ' : '') + (PR.file || 'script.js') }));
   const err = items.find((x) => x.type === 'err') || null;
   const nCode = String(code || '').split('\n').length;
   const at = err ? err.line - 1 - pre.length : null;
-  return Object.assign({ code, html: null, mark: at != null && at >= 0 && at < nCode ? at : null, errLine: err ? lines[err.line - 1] || '' : '' }, jpApi(items, tr, code, spec, subs));
+  const api = jpApi(items, tr, code, spec, subs);
+  // Цикл без конца (темы 19–20): в консоли — первые строки, «… ещё N» и спокойная серая строка остановки;
+  // R.out остаётся полным (для проверки), R.inf — признак.
+  if (err && err.inf) {
+    const logs = items.filter((x) => x.type !== 'err');
+    const head = logs.slice(0, 6);
+    api.items = head.concat(logs.length > 6 ? [{ type: 'more', text: jpL(fillL(UI.more, { n: logs.length - 6 })), line: '' }] : [],
+      [{ type: 'stop', text: jpL(UI.loopStop), line: err.line, file: err.file }]);
+    api.inf = true;
+  }
+  // Интервал без остановки (тема 42): движок прерывает его на 30-м срабатывании (timers[].cut) — в консоли первые строки,
+  // «… ещё N» и серая строка «наблюдение остановили мы»; R.out полный, R.endless — признак.
+  if (!err && tr && (tr.timers || []).some((t) => t.cut)) {
+    const logs = items.filter((x) => x.type !== 'err');
+    api.items = logs.slice(0, 6).concat(logs.length > 6 ? [{ type: 'more', text: jpL(fillL(UI.more, { n: logs.length - 6 })), line: '' }] : [],
+      [{ type: 'stop', text: jpL(UI.ivStop), line: '', file: '' }]);
+    api.endless = true;
+  }
+  return Object.assign({ code, html: null, mark: at != null && at >= 0 && at < nCode ? at : null, errLine: err ? lines[err.line - 1] || '' : '' }, api);
 }
 function jpApi(items, tr, code, spec, subs) {
   const logs = (items || []).filter((x) => x.type !== 'err');
@@ -139,6 +166,9 @@ function jpApi(items, tr, code, spec, subs) {
     val: (n) => { const b = tr ? memVal(tr, n) : null; return b ? b.val : undefined; },
     has: (n) => !!(tr && memVal(tr, n)),
     with: (s) => jpRun(spec, code, (subs || []).concat(s)),
+    // Случайность (темы 39–40): тот же код с n разными зёрнами Math.random — список выводов каждого прогона.
+    sample: (n) => { const o = []; for (let s = 1; s <= (n || 200); s += 1) { const r = jpRun(Object.assign({}, spec, { seed: s * 7919 + 13 }), code, subs); o.push(r.err ? null : r.out); } return o; },
+    times: (tr && tr.items ? tr.items.filter((x) => x.type !== 'err').map((x) => x.t || 0) : []),
     src: jpBare(code)
   };
 }
@@ -147,12 +177,19 @@ function jpErrMsg(e, ln) {
   const t = String(e.text || '');
   ln = String(ln || '');
   let m;
+  if (e.inf) return FB.inf;
+  if (/\.style\.\w+\s*-\s*\w/.test(ln)) return FB.styleDash;
   if ((m = /ReferenceError: (\S+) is not defined/.exec(t))) {
     const w = m[1];
     if (w !== 'console' && jpDist(w.toLowerCase(), 'console') <= 2) return fillL(FB.consoleTypo, { w: jpHide(w) });
     return fillL(FB.notDefined, { w: jpHide(w) });
   }
-  if ((m = /TypeError: (\S+) is not a function/.exec(t))) return fillL(FB.notFn, { w: jpHide(m[1]) });
+  if ((m = /TypeError: (\S+) is not a function/.exec(t))) return fillL(/^console\b|\.log$|^log$/i.test(m[1]) ? FB.notFn : FB.noMethod, { w: jpHide(m[1]) });
+  if (/Cannot read properties of null/.test(t)) return FB.nullProp;
+  if (/Cannot read properties of (undefined|null)/.test(t)) return FB.undefProp;
+  if (/Cannot set properties of null/.test(t)) return FB.nullProp;
+  if (/is not a valid selector|selector is empty/.test(t)) return FB.badSel;
+  if (/Private field '#/.test(t)) return FB.selQuote;
   if (/Assignment to constant/.test(t)) return FB.constSet;
   if (/Missing initializer in const/.test(t)) return FB.constInit;
   if ((m = /Identifier '([^']+)' has already been declared/.exec(t))) return fillL(FB.dupLet, { w: jpHide(m[1]) });
@@ -424,7 +461,8 @@ function JpPage({ html }) {
   );
 }
 // Результат во вкладке: страница (если есть) и консоль.
-function JpResult({ R, html, empty }) {
+function JpResult({ R, html, empty, spec }) {
+  if (PR.pages) return <JpDomResult R={R} spec={spec} empty={empty} />;
   return (
     <div className={'jp-res' + (html != null ? ' has-page' : '')}>
       {html != null ? <JpPage html={html} /> : null}
@@ -530,7 +568,8 @@ function useCpTask(cfg) {
     const code = String(st.code || '');
     if (spec.slot && !String(st.v == null ? spec.slot.v0 : st.v).trim()) return { ok: false, msg: FB.slotEmpty };
     if (!code.trim()) return { ok: false, msg: FB.empty };
-    const R = jpRun(spec, code);
+    // Случайность (темы 39–40, PR.rand): каждый запуск — новое зерно Math.random, как в браузере.
+    const R = jpRun(PR.rand ? Object.assign({}, spec, { seed: 7 + jpRunN++ * 104729 }) : spec, code);
     setRes(R);
     let g;
     try { g = spec.goal(R, st); } catch (e) { g = FB.notYet; }
@@ -574,7 +613,7 @@ const VT_OPTS = [{ v: 'code', label: L3("Kod", 'Код', 'Code') }, { v: 'result
 function useViewToggle(num, workRef, lineSel, done, drilling, msg, lv) {
   const [many, setMany] = useState(false);
   const [view, setView] = useState(done ? 'result' : 'code');
-  useLayoutEffect(() => { const el = workRef.current; if (!many && el && el.querySelectorAll(lineSel).length >= 7) setMany(true); });
+  useLayoutEffect(() => { const el = workRef.current; if (!many && el && (PR.pages || el.querySelectorAll(lineSel).length >= 7)) setMany(true); });   // страница (темы 23+) — всегда
   const first = useRef(true);
   useEffect(() => { if (first.current) { first.current = false; return; } setView(done ? 'result' : 'code'); }, [done, drilling]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (msg || lv > 0) setView('code'); }, [msg, lv]);
@@ -620,8 +659,9 @@ function CpTaskScreen({ p, cfg }) {
       <Sheet cls={'cp-sheet jp-sheet cp-' + cfg.id + (cfg.big ? ' is-big' : '')}>
         <KzAsk text={ask} hint={rec.done ? null : hint} err={!!t.msg} />
         <ViewToggle vt={vt} />
-        <div ref={workRef} className={'cp-work jp-work' + (cfg.big ? ' is-big' : '') + (vt.many ? ' has-vt is-v-' + vt.view : '') + (spec.list ? ' has-list' : '')} data-qa={qa}>
+        <div ref={workRef} className={'cp-work jp-work' + (cfg.big ? ' is-big' : '') + (vt.many ? ' has-vt is-v-' + vt.view : '') + (spec.list ? ' has-list' : '') + (spec.show0 ? ' is-show0' : '')} data-qa={qa}>
           <div className="cp-main">
+            {PR.pages ? <JpHtmlView spec={spec} /> : null}
             {slot ? (
               <CpSlotEditor key={drilling ? 'd' : 'm'} before={pre} after={post} slot={slot} value={sv} mode={mode} file={file} ph={spec.ph}
                 onChange={(v) => setCode({ v, code: slot.pre + v + slot.post })} inputRef={inRef} led={led || lv === 2 || dlv === 2} onEnter={t.check} />
@@ -635,10 +675,11 @@ function CpTaskScreen({ p, cfg }) {
           </div>
           <div className="cp-side">
             <CpBrowser tabs={tabs} cur={cfg.num - 1} flash={t.flash}>
-              <JpResult R={t.res} html={html} />
+              <JpResult R={t.res} html={html} spec={spec} />
             </CpBrowser>
             {PR.mem ? <JpMem R={t.res} /> : null}
             {spec.want ? <JpWant want={spec.want} R={t.res} /> : null}
+            {spec.wantPage ? <JpWantPage want={spec.wantPage} R={t.res} /> : null}
             {spec.list ? (
               <div className="cp-list">
                 {spec.list.map((x, i) => (
@@ -665,7 +706,7 @@ function jpTask(n, o) {
     const slot = n <= 2 && !o.big && x.slot !== false ? jpSlotOf(x.code0, x.answer) : null;
     return Object.assign({ init: () => (slot ? { code: x.code0 || '', v: slot.v0 } : { code: x.code0 || '' }), mode: PR.mode || 'js' }, x, { slot });
   };
-  return Object.assign(mk(o), { id, num: n, C: C[id], kind: o.kind || 'write-js', drill: o.drill ? mk(Object.assign({ pre: o.pre, post: o.post, files: o.files }, o.drill)) : null });
+  return Object.assign(mk(o), { id, num: n, C: C[id], kind: o.kind || 'write-js', drill: o.drill ? mk(Object.assign({ pre: o.pre, post: o.post, files: o.files, page: o.page, series: o.series }, o.drill)) : null });
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -683,7 +724,7 @@ function S1({ p }) {
   const tabs = useCpTabs(false);
   const lines = PR.hook.code(pick);
   const mode = PR.mode || 'js';
-  const spec = { pre: [], post: [], mode };
+  const spec = { pre: [], post: [], mode, page: PR.hook.page, series: PR.hook.series, seed: PR.hook.seed };
   const R = useMemo(() => (broke ? jpRun(spec, lines.join('\n')) : null), [broke]); // eslint-disable-line react-hooks/exhaustive-deps
   const tap = () => {
     if (broke) return;
@@ -698,8 +739,9 @@ function S1({ p }) {
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={c.ask} nav={navOf(p, canGo)}>
       <Sheet cls="cp-sheet jp-sheet cp-s1">
         <KzAsk text={broke ? c.askDone : c.ask} />
-        <div className="cp-work jp-work">
+        <div className={'cp-work jp-work' + (broke ? ' is-ran' : '')}>
           <div className="cp-main">
+            {PR.pages ? <JpHtmlView spec={spec} /> : null}
             <CpCode lines={lines} cls={boom ? 'cp-glitch' : ''} mode={mode} file={PR.hook.file || PR.file || 'script.js'} mark={R && R.mark != null ? R.mark : null} />
             {!broke ? (
               <div className="kz-row cp-row">
@@ -709,7 +751,7 @@ function S1({ p }) {
           </div>
           <div className="cp-side">
             <CpBrowser tabs={tabs} cur={0} cls={boom ? 'cp-glitch' : ''}>
-              <JpResult R={R} html={mode === 'html' ? (R && R.html != null ? R.html : lines.join('\n')) : null} empty={broke ? c.silent || UI.runFirst : UI.runFirst} />
+              <JpResult R={R} spec={spec} html={mode === 'html' ? (R && R.html != null ? R.html : lines.join('\n')) : null} empty={broke ? c.silent || UI.runFirst : UI.runFirst} />
             </CpBrowser>
           </div>
         </div>
@@ -732,7 +774,7 @@ function Fin({ p }) {
   const tabs = useCpTabs(true);
   const own = store.get('myCode') || PR.ownDefault(pick);
   const mode = PR.mode || 'js';
-  const ownSpec = { pre: PR.ownPre ? PR.ownPre(pick) : [], post: PR.ownPost ? PR.ownPost(pick) : [], mode, files: PR.ownFiles };
+  const ownSpec = { pre: PR.ownPre ? PR.ownPre(pick) : [], post: PR.ownPost ? PR.ownPost(pick) : [], mode, files: PR.ownFiles, page: PR.ownPage, series: PR.ownSeries };
   const R = useMemo(() => jpRun(ownSpec, own), [own]); // eslint-disable-line react-hooks/exhaustive-deps
   const keys = Object.keys(c.roles);
   const COLS = ['#FA4F28', '#7C5CFA', '#0FA38E', '#F59E0B'];
@@ -754,7 +796,7 @@ function Fin({ p }) {
             <div className="kz-next"><Icon name="doc" size={18} /><span>{pick(UI.nextLesson)}: <b>{pick(PR.next)}</b></span></div>
           </div>
           <div className="cp-side">
-            <CpBrowser tabs={tabs} cur={PR.tabs.length - 1}><JpResult R={R} html={mode === 'html' ? (R.html != null ? R.html : own) : null} /></CpBrowser>
+            <CpBrowser tabs={tabs} cur={PR.tabs.length - 1}><JpResult R={R} spec={ownSpec} html={mode === 'html' ? (R.html != null ? R.html : own) : null} /></CpBrowser>
             <div className="cp-ready"><Icon name="check" size={16} />{pick(UI.workReady)}</div>
           </div>
         </div>

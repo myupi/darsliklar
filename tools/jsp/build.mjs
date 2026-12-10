@@ -5,7 +5,7 @@
 // урок с одной темой — <LL>p-<slug> (LL — номер урока в lessons/javascript/_course.js).
 // Практика = канон курса + общее (jp-base.jsx: UI, FB) + данные практики (pNN.jsx: META, PR, C) + помощники
 // урока 2 + облик эталона «Редактор» (naborRedaktor → gen/) + движок tools/jsengine + каркас (jp-kit.jsx) + облик.
-import { mkdirSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -37,6 +37,11 @@ for (const nn of list) {
   if (!th) throw new Error('Нет темы ' + nn + ' в lessons/javascript/_course.js');
   if (!existsSync(join(here, 'p' + nn + '.jsx'))) throw new Error('Нет tools/jsp/p' + nn + '.jsx');
   const ll = String(th.n).padStart(2, '0');
+  // Практики про страницу (темы 23+): слои DOM движка и страница каркаса — только у них (вес остальных не растёт).
+  const dom = /@jsp-dom/.test(readFileSync(join(here, 'p' + nn + '.jsx'), 'utf8'));
+  const DOMN = ['', '2', '3', '4', '5', '6', '7', '8'].concat(/@jsp-dom9/.test(readFileSync(join(here, 'p' + nn + '.jsx'), 'utf8')) ? ['9', '10'] : []);
+  const domJs = dom ? DOMN.map((x) => '/*@FILE:../../jsengine/dom' + x + '.part.jsx@*/').join('\n') + '\n' : '';
+  const domCss = dom ? DOMN.filter((x) => x !== '9' && x !== '10').map((x) => '/*@FILE:../../jsengine/dom' + x + '.css@*/').join('\n') + '\n' : '';
   const out = join(root, 'lessons/javascript/' + ll + 'p' + (th.k || '') + '-' + th.slug + '.jsx');
   const src = `// =============================================================================
 // КУРС «JavaScript» · Практика ${Number(nn)} к теме «${th.title}» (облик «Редактор»). Дети 11–14, проходят сами.
@@ -67,8 +72,9 @@ Object.assign(NOT_SPOKEN_IN, { roles: { a: 1, b: 1, c: 1, d: 1 } });
 /*@FILE:kollazh-trans.jsx@*/
 
 /*@FILE:../../jsengine/jsengine.jsx@*/
-
+${domJs}
 /*@FILE:../jp-kit.jsx@*/
+${dom ? '/*@FILE:../jp-dom.jsx@*/' : ''}
 
 const LESSON_CSS = CANON_SCREEN_CSS + \`
 /*@L2_CSS@*/
@@ -81,7 +87,7 @@ const LESSON_CSS = CANON_SCREEN_CSS + \`
 /*@FILE:../../js2/j2.css@*/
 /*@FILE:../../js3/j3.css@*/
 /*@FILE:../../jsengine/jsengine.css@*/
-/*@FILE:../jp.css@*/
+${domCss}/*@FILE:../jp.css@*/
 \`;
 `;
   const srcPath = join(gen, 'p' + nn + '.src.jsx');

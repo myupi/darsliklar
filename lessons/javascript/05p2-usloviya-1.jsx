@@ -6870,6 +6870,9 @@ const UI = {
   writeHere: L3("Kodni shu yerga yozing", 'Пиши код здесь', 'Write the code here'),
   phCode: L3("kod", 'код', 'code'),
   runFirst: L3("Konsol bo'sh. Kodni ishga tushiring", 'Консоль пуста. Запусти код', 'The console is empty. Run the code'),
+  expectedPage: L3("Kerak, sahifada", 'Нужно на странице', 'Needed on the page'),
+  autoActs: L3("Sinov:", 'Проверка:', 'Test:'),
+  waitPage: L3("Kod tugadi. Sahifa bosishni kutyapti", 'Код закончился. Страница ждёт нажатий', 'The code is done. The page is waiting for clicks'),
   // Ключи, которых ждёт набор урока 1 (kollazh-kit, b16-chrome).
   up: L3("Yuqoriga", 'Вверх', 'Up'),
   down: L3("Pastga", 'Вниз', 'Down'),
@@ -6894,7 +6897,11 @@ const UI = {
   colLeft: L3('Chap tomon', 'Левая сторона', 'Left side'),
   colRight: L3("O'ng tomon", 'Правая сторона', 'Right side'),
   colRes: L3('Natija', 'Итог', 'Result'),
-  colOut: L3('Konsol', 'Консоль', 'Console')
+  colOut: L3('Konsol', 'Консоль', 'Console'),
+  // Цикл без конца — в консоли (темы 19–20).
+  more: L3("… yana {n} qator", '… ещё {n} строк', '… {n} more lines'),
+  ivStop: L3("Interval to'xtatilmadi: kuzatishni biz to'xtatdik", 'Интервал не остановлен: наблюдение остановили мы', 'The interval wasn’t stopped: we stopped watching it'),
+  loopStop: L3("Sikl to'xtatildi: u o'zi hech qachon tugamasdi", 'Цикл остановлен: сам он не закончился бы никогда', 'The loop was stopped: it would never end on its own')
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -6937,6 +6944,27 @@ const FB = {
   runtime: L3("Konsolda qizil yozuv chiqdi va dastur shu qatorda to'xtadi. Qizil yozuvni o'qing: u qaysi qatorda nima yoqmaganini aytadi.",
     'В консоли красная строка, и программа остановилась на этой строке. Прочитай её: она говорит, что не так и где.',
     'There’s a red line in the console and the program stopped on that line. Read it: it says what’s wrong and where.'),
+  noMethod: L3("Bunday buyruq topilmadi: ⁣{w}⁤. Nomini harfma-harf tekshiring: katta va kichik harf ham muhim, oxirida oddiy qavslar bo'lsin.",
+    'Такая команда не нашлась: ⁣{w}⁤. Проверь имя буква за буквой: большие и маленькие буквы тоже важны.',
+    'No such command was found: ⁣{w}⁤. Check the name letter by letter: capital and small letters matter too.'),
+  undefProp: L3("Konsolda qizil yozuv: bu yerda qiymat undefined, ya'ni hech narsa yo'q. Undan hech narsani o'qib bo'lmaydi. Nom va raqamni tekshiring.",
+    'В консоли красная строка: здесь значение undefined, то есть ничего нет. Из него ничего не прочитать. Проверь имя и номер.',
+    'There’s a red line in the console: the value here is undefined, which means nothing is there. You can’t read anything from it. Check the name and the number.'),
+  styleDash: L3("Konsolda qizil yozuv: JavaScript style dagi chiziqchani ayirish deb tushundi. CSS xossasini bir so'z qilib yozing: chiziqchasiz, keyingi so'z katta harf bilan, masalan backgroundColor.",
+    'Красная строка в консоли: JavaScript понял дефис в style как минус. Напиши свойство CSS одним словом: без дефиса, следующее слово с большой буквы, например backgroundColor.',
+    'A red line in the console: JavaScript read the hyphen in style as minus. Write the CSS property as one word: no hyphen, the next word capitalized, like backgroundColor.'),
+  nullProp: L3("Konsolda qizil yozuv: bu yerda null, ya'ni querySelector sahifada hech narsa topmadi. Selektorni index.html bilan solishtiring: panjara, nuqta, harflar.",
+    'В консоли красная строка: здесь null, то есть querySelector ничего не нашёл на странице. Сравни селектор с index.html: решётка, точка, буквы.',
+    'There’s a red line in the console: it’s null here, which means querySelector found nothing on the page. Compare the selector with index.html: the hash, the dot, the letters.'),
+  selQuote: L3("Konsolda qizil yozuv: selektor qo'shtirnoqsiz qoldi. Panjara va nomni qo'shtirnoq ichiga oling.",
+    'В консоли красная строка: селектор остался без кавычек. Возьми решётку и имя в кавычки.',
+    'There’s a red line in the console: the selector has no quotes. Put the hash and the name in quotes.'),
+  badSel: L3("Konsolda qizil yozuv: brauzer bu selektorni tushunmadi. Qo'shtirnoq ichida faqat selektor bo'lsin: teg nomi, panjara va id yoki nuqta va class.",
+    'В консоли красная строка: браузер не понял этот селектор. В кавычках — только селектор: имя тега, решётка и id или точка и class.',
+    'There’s a red line in the console: the browser didn’t understand this selector. Only the selector goes in the quotes: a tag name, a hash and an id, or a dot and a class.'),
+  inf: L3("Sikl hech qachon tugamasdi, shuning uchun uni to'xtatdik. Shartga qarang: aylanishlar sanalganda u qachondir false bo'lishi kerak. Qadam to'g'ri tomonga ketyaptimi?",
+    'Цикл никогда бы не закончился, поэтому мы его остановили. Посмотри на условие: когда круги считаются, оно когда-то должно стать false. Шаг идёт в нужную сторону?',
+    'The loop would never end, so we stopped it. Look at the condition: as the rounds are counted, it must become false at some point. Is the step going the right way?'),
   notYet: L3("Kod ishladi, qizil yozuv yo'q. Lekin konsolda hali kerakli narsa chiqmadi: vazifani yana bir o'qib chiqing-chi.", 'Код работает, красных строк нет. Но в консоли пока не то, что нужно. Перечитай задание.', 'The code runs with no red lines. But the console doesn’t show what’s needed yet. Read the task again.')
 };
 
@@ -11339,7 +11367,14 @@ function jpHtmlParts(line) {
   });
   return parts;
 }
-const jpHl = (lines, mode) => lines.map((l) => (mode === 'html' ? jpHtmlParts(l) : jpJsParts(l)));
+// style.css (темы 26+): селектор — тег, свойство — атрибут, значение — строка.
+function jpCssParts(line) {
+  const m = /^(\s*)([\w-]+)(\s*:\s*)([^;]*)(;?)(.*)$/.exec(line);
+  if (m && /^\s/.test(line)) return [m[1], <span key="p" className="cp-ha">{m[2]}</span>, <span key="c" className="cp-tb">{m[3]}</span>, <span key="v" className="cp-hv">{m[4]}</span>, <span key="s" className="cp-tb">{m[5]}</span>, m[6]];
+  const k = /^([^{]*)(\{?.*)$/.exec(line) || ['', line, ''];
+  return [<span key="s" className="cp-tn">{k[1]}</span>, <span key="b" className="cp-tb">{k[2]}</span>];
+}
+const jpHl = (lines, mode) => lines.map((l) => (mode === 'html' ? jpHtmlParts(l) : mode === 'css' ? jpCssParts(l) : jpJsParts(l)));
 const CP_ZW = '​';
 
 // Символ в место курсора: фокус и клавиатура остаются, React узнаёт о вводе.
@@ -11378,6 +11413,7 @@ function jpSlotOf(a, b) {
 // ─────────────────────────────────────────────────────────────────────────────
 // ЗАПУСК: код ученика между неизменяемыми строками задания (pre / post) → движок. R — что вышло.
 // ─────────────────────────────────────────────────────────────────────────────
+let jpRunN = 0;
 function jpRun(spec, code, subs) {
   const pre = spec.pre || [], post = spec.post || [];
   if (PR.run) {
@@ -11388,12 +11424,31 @@ function jpRun(spec, code, subs) {
   (subs || []).forEach((s) => { full = full.split(s[0]).join(s[1]); });
   const lines = jpQuotes(full).split('\n');
   let tr;
-  try { tr = jsTrace(lines, PR.file || 'script.js'); } catch (e) { tr = { items: [{ type: 'err', text: 'Uncaught SyntaxError: Invalid or unexpected token', line: 1 }], mem: [] }; }
-  const items = (tr.items || []).map((x) => Object.assign({}, x, { file: PR.file || 'script.js' }));
+  try { tr = jsTrace(lines, PR.file || 'script.js', spec.seed != null ? { seed: spec.seed } : undefined); } catch (e) { tr = { items: [{ type: 'err', text: 'Uncaught SyntaxError: Invalid or unexpected token', line: 1 }], mem: [] }; }
+  // Таймеры (темы 41–42): у строки консоли, вышедшей позже, — время («3.0 s · script.js:2»), как в уроках 41–42.
+  const items = (tr.items || []).map((x) => Object.assign({}, x, { file: (x.t ? (x.t / 1000).toFixed(1) + ' s · ' : '') + (PR.file || 'script.js') }));
   const err = items.find((x) => x.type === 'err') || null;
   const nCode = String(code || '').split('\n').length;
   const at = err ? err.line - 1 - pre.length : null;
-  return Object.assign({ code, html: null, mark: at != null && at >= 0 && at < nCode ? at : null, errLine: err ? lines[err.line - 1] || '' : '' }, jpApi(items, tr, code, spec, subs));
+  const api = jpApi(items, tr, code, spec, subs);
+  // Цикл без конца (темы 19–20): в консоли — первые строки, «… ещё N» и спокойная серая строка остановки;
+  // R.out остаётся полным (для проверки), R.inf — признак.
+  if (err && err.inf) {
+    const logs = items.filter((x) => x.type !== 'err');
+    const head = logs.slice(0, 6);
+    api.items = head.concat(logs.length > 6 ? [{ type: 'more', text: jpL(fillL(UI.more, { n: logs.length - 6 })), line: '' }] : [],
+      [{ type: 'stop', text: jpL(UI.loopStop), line: err.line, file: err.file }]);
+    api.inf = true;
+  }
+  // Интервал без остановки (тема 42): движок прерывает его на 30-м срабатывании (timers[].cut) — в консоли первые строки,
+  // «… ещё N» и серая строка «наблюдение остановили мы»; R.out полный, R.endless — признак.
+  if (!err && tr && (tr.timers || []).some((t) => t.cut)) {
+    const logs = items.filter((x) => x.type !== 'err');
+    api.items = logs.slice(0, 6).concat(logs.length > 6 ? [{ type: 'more', text: jpL(fillL(UI.more, { n: logs.length - 6 })), line: '' }] : [],
+      [{ type: 'stop', text: jpL(UI.ivStop), line: '', file: '' }]);
+    api.endless = true;
+  }
+  return Object.assign({ code, html: null, mark: at != null && at >= 0 && at < nCode ? at : null, errLine: err ? lines[err.line - 1] || '' : '' }, api);
 }
 function jpApi(items, tr, code, spec, subs) {
   const logs = (items || []).filter((x) => x.type !== 'err');
@@ -11407,6 +11462,9 @@ function jpApi(items, tr, code, spec, subs) {
     val: (n) => { const b = tr ? memVal(tr, n) : null; return b ? b.val : undefined; },
     has: (n) => !!(tr && memVal(tr, n)),
     with: (s) => jpRun(spec, code, (subs || []).concat(s)),
+    // Случайность (темы 39–40): тот же код с n разными зёрнами Math.random — список выводов каждого прогона.
+    sample: (n) => { const o = []; for (let s = 1; s <= (n || 200); s += 1) { const r = jpRun(Object.assign({}, spec, { seed: s * 7919 + 13 }), code, subs); o.push(r.err ? null : r.out); } return o; },
+    times: (tr && tr.items ? tr.items.filter((x) => x.type !== 'err').map((x) => x.t || 0) : []),
     src: jpBare(code)
   };
 }
@@ -11415,12 +11473,19 @@ function jpErrMsg(e, ln) {
   const t = String(e.text || '');
   ln = String(ln || '');
   let m;
+  if (e.inf) return FB.inf;
+  if (/\.style\.\w+\s*-\s*\w/.test(ln)) return FB.styleDash;
   if ((m = /ReferenceError: (\S+) is not defined/.exec(t))) {
     const w = m[1];
     if (w !== 'console' && jpDist(w.toLowerCase(), 'console') <= 2) return fillL(FB.consoleTypo, { w: jpHide(w) });
     return fillL(FB.notDefined, { w: jpHide(w) });
   }
-  if ((m = /TypeError: (\S+) is not a function/.exec(t))) return fillL(FB.notFn, { w: jpHide(m[1]) });
+  if ((m = /TypeError: (\S+) is not a function/.exec(t))) return fillL(/^console\b|\.log$|^log$/i.test(m[1]) ? FB.notFn : FB.noMethod, { w: jpHide(m[1]) });
+  if (/Cannot read properties of null/.test(t)) return FB.nullProp;
+  if (/Cannot read properties of (undefined|null)/.test(t)) return FB.undefProp;
+  if (/Cannot set properties of null/.test(t)) return FB.nullProp;
+  if (/is not a valid selector|selector is empty/.test(t)) return FB.badSel;
+  if (/Private field '#/.test(t)) return FB.selQuote;
   if (/Assignment to constant/.test(t)) return FB.constSet;
   if (/Missing initializer in const/.test(t)) return FB.constInit;
   if ((m = /Identifier '([^']+)' has already been declared/.exec(t))) return fillL(FB.dupLet, { w: jpHide(m[1]) });
@@ -11692,7 +11757,8 @@ function JpPage({ html }) {
   );
 }
 // Результат во вкладке: страница (если есть) и консоль.
-function JpResult({ R, html, empty }) {
+function JpResult({ R, html, empty, spec }) {
+  if (PR.pages) return <JpDomResult R={R} spec={spec} empty={empty} />;
   return (
     <div className={'jp-res' + (html != null ? ' has-page' : '')}>
       {html != null ? <JpPage html={html} /> : null}
@@ -11798,7 +11864,8 @@ function useCpTask(cfg) {
     const code = String(st.code || '');
     if (spec.slot && !String(st.v == null ? spec.slot.v0 : st.v).trim()) return { ok: false, msg: FB.slotEmpty };
     if (!code.trim()) return { ok: false, msg: FB.empty };
-    const R = jpRun(spec, code);
+    // Случайность (темы 39–40, PR.rand): каждый запуск — новое зерно Math.random, как в браузере.
+    const R = jpRun(PR.rand ? Object.assign({}, spec, { seed: 7 + jpRunN++ * 104729 }) : spec, code);
     setRes(R);
     let g;
     try { g = spec.goal(R, st); } catch (e) { g = FB.notYet; }
@@ -11842,7 +11909,7 @@ const VT_OPTS = [{ v: 'code', label: L3("Kod", 'Код', 'Code') }, { v: 'result
 function useViewToggle(num, workRef, lineSel, done, drilling, msg, lv) {
   const [many, setMany] = useState(false);
   const [view, setView] = useState(done ? 'result' : 'code');
-  useLayoutEffect(() => { const el = workRef.current; if (!many && el && el.querySelectorAll(lineSel).length >= 7) setMany(true); });
+  useLayoutEffect(() => { const el = workRef.current; if (!many && el && (PR.pages || el.querySelectorAll(lineSel).length >= 7)) setMany(true); });   // страница (темы 23+) — всегда
   const first = useRef(true);
   useEffect(() => { if (first.current) { first.current = false; return; } setView(done ? 'result' : 'code'); }, [done, drilling]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (msg || lv > 0) setView('code'); }, [msg, lv]);
@@ -11888,8 +11955,9 @@ function CpTaskScreen({ p, cfg }) {
       <Sheet cls={'cp-sheet jp-sheet cp-' + cfg.id + (cfg.big ? ' is-big' : '')}>
         <KzAsk text={ask} hint={rec.done ? null : hint} err={!!t.msg} />
         <ViewToggle vt={vt} />
-        <div ref={workRef} className={'cp-work jp-work' + (cfg.big ? ' is-big' : '') + (vt.many ? ' has-vt is-v-' + vt.view : '') + (spec.list ? ' has-list' : '')} data-qa={qa}>
+        <div ref={workRef} className={'cp-work jp-work' + (cfg.big ? ' is-big' : '') + (vt.many ? ' has-vt is-v-' + vt.view : '') + (spec.list ? ' has-list' : '') + (spec.show0 ? ' is-show0' : '')} data-qa={qa}>
           <div className="cp-main">
+            {PR.pages ? <JpHtmlView spec={spec} /> : null}
             {slot ? (
               <CpSlotEditor key={drilling ? 'd' : 'm'} before={pre} after={post} slot={slot} value={sv} mode={mode} file={file} ph={spec.ph}
                 onChange={(v) => setCode({ v, code: slot.pre + v + slot.post })} inputRef={inRef} led={led || lv === 2 || dlv === 2} onEnter={t.check} />
@@ -11903,10 +11971,11 @@ function CpTaskScreen({ p, cfg }) {
           </div>
           <div className="cp-side">
             <CpBrowser tabs={tabs} cur={cfg.num - 1} flash={t.flash}>
-              <JpResult R={t.res} html={html} />
+              <JpResult R={t.res} html={html} spec={spec} />
             </CpBrowser>
             {PR.mem ? <JpMem R={t.res} /> : null}
             {spec.want ? <JpWant want={spec.want} R={t.res} /> : null}
+            {spec.wantPage ? <JpWantPage want={spec.wantPage} R={t.res} /> : null}
             {spec.list ? (
               <div className="cp-list">
                 {spec.list.map((x, i) => (
@@ -11933,7 +12002,7 @@ function jpTask(n, o) {
     const slot = n <= 2 && !o.big && x.slot !== false ? jpSlotOf(x.code0, x.answer) : null;
     return Object.assign({ init: () => (slot ? { code: x.code0 || '', v: slot.v0 } : { code: x.code0 || '' }), mode: PR.mode || 'js' }, x, { slot });
   };
-  return Object.assign(mk(o), { id, num: n, C: C[id], kind: o.kind || 'write-js', drill: o.drill ? mk(Object.assign({ pre: o.pre, post: o.post, files: o.files }, o.drill)) : null });
+  return Object.assign(mk(o), { id, num: n, C: C[id], kind: o.kind || 'write-js', drill: o.drill ? mk(Object.assign({ pre: o.pre, post: o.post, files: o.files, page: o.page, series: o.series }, o.drill)) : null });
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -11951,7 +12020,7 @@ function S1({ p }) {
   const tabs = useCpTabs(false);
   const lines = PR.hook.code(pick);
   const mode = PR.mode || 'js';
-  const spec = { pre: [], post: [], mode };
+  const spec = { pre: [], post: [], mode, page: PR.hook.page, series: PR.hook.series, seed: PR.hook.seed };
   const R = useMemo(() => (broke ? jpRun(spec, lines.join('\n')) : null), [broke]); // eslint-disable-line react-hooks/exhaustive-deps
   const tap = () => {
     if (broke) return;
@@ -11966,8 +12035,9 @@ function S1({ p }) {
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={c.ask} nav={navOf(p, canGo)}>
       <Sheet cls="cp-sheet jp-sheet cp-s1">
         <KzAsk text={broke ? c.askDone : c.ask} />
-        <div className="cp-work jp-work">
+        <div className={'cp-work jp-work' + (broke ? ' is-ran' : '')}>
           <div className="cp-main">
+            {PR.pages ? <JpHtmlView spec={spec} /> : null}
             <CpCode lines={lines} cls={boom ? 'cp-glitch' : ''} mode={mode} file={PR.hook.file || PR.file || 'script.js'} mark={R && R.mark != null ? R.mark : null} />
             {!broke ? (
               <div className="kz-row cp-row">
@@ -11977,7 +12047,7 @@ function S1({ p }) {
           </div>
           <div className="cp-side">
             <CpBrowser tabs={tabs} cur={0} cls={boom ? 'cp-glitch' : ''}>
-              <JpResult R={R} html={mode === 'html' ? (R && R.html != null ? R.html : lines.join('\n')) : null} empty={broke ? c.silent || UI.runFirst : UI.runFirst} />
+              <JpResult R={R} spec={spec} html={mode === 'html' ? (R && R.html != null ? R.html : lines.join('\n')) : null} empty={broke ? c.silent || UI.runFirst : UI.runFirst} />
             </CpBrowser>
           </div>
         </div>
@@ -12000,7 +12070,7 @@ function Fin({ p }) {
   const tabs = useCpTabs(true);
   const own = store.get('myCode') || PR.ownDefault(pick);
   const mode = PR.mode || 'js';
-  const ownSpec = { pre: PR.ownPre ? PR.ownPre(pick) : [], post: PR.ownPost ? PR.ownPost(pick) : [], mode, files: PR.ownFiles };
+  const ownSpec = { pre: PR.ownPre ? PR.ownPre(pick) : [], post: PR.ownPost ? PR.ownPost(pick) : [], mode, files: PR.ownFiles, page: PR.ownPage, series: PR.ownSeries };
   const R = useMemo(() => jpRun(ownSpec, own), [own]); // eslint-disable-line react-hooks/exhaustive-deps
   const keys = Object.keys(c.roles);
   const COLS = ['#FA4F28', '#7C5CFA', '#0FA38E', '#F59E0B'];
@@ -12022,7 +12092,7 @@ function Fin({ p }) {
             <div className="kz-next"><Icon name="doc" size={18} /><span>{pick(UI.nextLesson)}: <b>{pick(PR.next)}</b></span></div>
           </div>
           <div className="cp-side">
-            <CpBrowser tabs={tabs} cur={PR.tabs.length - 1}><JpResult R={R} html={mode === 'html' ? (R.html != null ? R.html : own) : null} /></CpBrowser>
+            <CpBrowser tabs={tabs} cur={PR.tabs.length - 1}><JpResult R={R} spec={ownSpec} html={mode === 'html' ? (R.html != null ? R.html : own) : null} /></CpBrowser>
             <div className="cp-ready"><Icon name="check" size={16} />{pick(UI.workReady)}</div>
           </div>
         </div>
@@ -12082,6 +12152,7 @@ export default function JsPraktika({ studentName, lang, ttsApiBase, ttsKey, voic
     </R.Shell>
   );
 }
+
 
 const LESSON_CSS = CANON_SCREEN_CSS + `
 .lesson-root { --ind: 1.2em; --gut: 2.3em; --cv-fs: clamp(12px, 3.3vw, 15px); }
@@ -16217,5 +16288,130 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .cp-side .kz-br-tool { display: none; }
   .r28 .cp-side .cp-list { gap: 4px; padding: 6px; }
   .r28 .cp-side .cp-li { font-size: 11.5px; padding: 2px 7px 2px 3px; }
+  .r28 .jp-files { gap: 4px; }
+  .r28 .cp-side:has(.cp-list) .jp-br:has(iframe) { aspect-ratio: 16 / 6.5 !important; }   /* своя страница: место чек-листу */
+  .r28 .cp-side .cp-li b { width: 15px; height: 15px; font-size: 9.5px; }
+  .r28 .jp-files-l { display: none; }   /* подпись «Papkadagi fayllar» прячется — иначе файлы в две строки */
+  .r28 .jp-file { padding: 3px 6px; gap: 4px; font-size: 11px; }
+}
+/* Цикл без конца: «… ещё N строк» и серая строка остановки (темы 19–20) */
+.jp-con .is-more, .jp-con .is-stop { color: #6B7280; font-style: italic; }
+.jp-con .is-more > em, .jp-con .is-stop > em { display: none; }
+/* Замер 09.12.2026 (практики 11–20, 360×640): длинный код крючка и «найди и почини» уводили низ за край —
+   у крючка окно консоли ниже, в «найди и почини» главное — консоль, «Xotira» прячется. */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .cp-s1 .jp-br:not(:has(iframe)) { aspect-ratio: 16 / 8.5 !important; }
+  .r28 .jp-work.is-show0 .jp-mem { display: none; }
+}
+
+/* Практики про страницу (темы 23+, jp-dom.jsx): окно браузера по содержимому — страница своей высоты, под ней консоль;
+   над редактором index.html (и style.css) только для чтения, строки не переносятся — листаются вбок. */
+.r28 .jp-br:has(.jp-dres), .r28 .cp-s1 .jp-br:has(.jp-dres), .r28 .cp-fin .jp-br:has(.jp-dres) { aspect-ratio: auto !important; }
+.r28 .jp-br:has(.jp-dres) .cp-brpage { position: static !important; inset: auto; flex: none; height: auto; }
+.r28 .jp-dres { height: auto; }
+.r28 .jp-dres .jp-dpage { flex: none; border-bottom: 1px solid #D0D0D0; background: #fff; }
+.r28 .jp-dres .je5-fw { display: block; }
+.r28 .jp-dres .je4-frame { display: block; width: 100%; border: 0; background: #fff; }
+.r28 .jp-dres .jp-con { flex: none !important; height: clamp(74px, 15dvh, 132px); overflow: auto; }
+.r28 .jp-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 3px 8px; background: #FFF7ED; border-bottom: 1px solid #FED7AA; font: 600 11.5px/1.3 var(--r-font); color: #9A3412; }
+.r28 .jp-acts code { padding: 0 6px; border-radius: 4px; background: #fff; border: 1px solid #FDBA74; font: 600 11px/1.5 Menlo, Consolas, ui-monospace, monospace; color: #7C2D12; }
+.r28 .jp-hv { display: flex; flex-direction: column; gap: 6px; margin: 0 0 6px; }
+.r28 .jp-hv .jp-hv-code { overflow-x: auto; scrollbar-width: thin; }
+.r28 .jp-hv .jp-hv-code .cp-ln { white-space: pre; }
+@media (max-width: 759px) {
+  .r28 .jp-dres .jp-con { height: 72px; }
+  .r28 .jp-hv .jp-hv-code { font-size: 11.5px; }
+}
+/* index.html и style.css — вкладками одного окна (практика 26): так левая колонка не выходит за экран. */
+.r28 .jp-hv.has-tabs { gap: 0; }
+.r28 .jp-hv-tabs { display: flex; gap: 2px; padding: 0 8px; background: #1E1E1E; border-radius: 10px 10px 0 0; }
+.r28 .jp-hv-tab { appearance: none; border: 0; background: transparent; color: #9AA0A6; font: 600 12px/1 var(--r-font); padding: 9px 10px 8px; border-bottom: 2px solid transparent; cursor: pointer; }
+.r28 .jp-hv-tab.is-on { color: #fff; border-bottom-color: #FA4F28; }
+.r28 .jp-hv.has-tabs .jp-ed::before { display: none; }
+.r28 .jp-hv.has-tabs .jp-ed { border-top-left-radius: 0; border-top-right-radius: 0; }
+/* Окно браузера с живой страницей зажато по высоте (телефон, своя страница с чек-листом): страница ужимается и листается,
+   консоль остаётся видна — ничего не выходит из окна на соседние блоки. */
+.r28 .jp-br:has(.jp-dres) { flex-direction: column; overflow: hidden; }
+.r28 .jp-br:has(.jp-dres) .cp-brpage { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.r28 .jp-dres { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.r28 .jp-dres .jp-dpage { flex: 0 1 auto; min-height: 56px; overflow: auto; }
+.r28 .jp-hv.has-tabs .jp-ed::after { display: none; }
+.r28 .jp-br:has(.jp-dres) > .kz-br-frame { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.r28 .jp-br:has(.jp-dres) > .kz-br-frame > * { flex-shrink: 0; }
+.r28 .jp-br:has(.jp-dres) > .kz-br-frame > .cp-brpage { flex: 1 1 auto; min-height: 0; }
+.r28 .jp-br:has(.jp-dres) > .kz-br-body { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+/* «Xotira» с массивом объектов (практика 22) высокая: на ноутбуке и планшете она листается внутри, строка «Kerak» остаётся на экране. */
+@media (min-width: 760px) { .r28 .jp-mem { max-height: 30vh; overflow: auto; } }
+/* Только консоль, рядом «Xotira» (ноутбук, планшет): окно консоли ниже — «Xotira» и «Kerak» помещаются на экране. */
+@media (min-width: 760px) {
+  .r28 .cp-work:has(.jp-mem:not(.is-empty)) .jp-br:not(:has(iframe)) { aspect-ratio: 16 / 6 !important; }
+}
+@media (min-width: 760px) and (orientation: portrait) {
+  .r28 .jp-br:not(:has(iframe)) { aspect-ratio: 16 / 6 !important; }
+}
+@media (min-width: 760px) and (orientation: portrait) { .r28 .jp-mem { max-height: 18vh; } }
+@media (min-width: 760px) and (orientation: portrait) {
+  .r28 .jp-mem { max-height: 16vh; }
+  .r28 .cp-work:has(.jp-mem:not(.is-empty)) .jp-br:not(:has(iframe)) { aspect-ratio: 16 / 5 !important; }
+}
+/* Телефон: index.html — справка, не главное. Мелкий шрифт и не выше ~5 строк (листается); при клавиатуре — спрятан. */
+@media (max-width: 759px) {
+  .r28 .jp-hv { margin-bottom: 4px; }
+  .r28 .jp-hv .cp-ed.jp-hv-code { font-size: 11.5px; max-height: 92px; }
+  .r28 .jp-hv-tab { padding: 7px 8px 6px; font-size: 11px; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .jp-hv .cp-ed.jp-hv-code { max-height: 76px; }
+}
+.is-kbd .r28 .jp-hv { display: none; }
+/* Телефон, крючок со страницей: до запуска — код и «Ishga tushirish», после — страница с консолью и script.js (index.html прячется). */
+@media (max-width: 759px) {
+  .r28 .cp-s1 .jp-work:not(.is-ran):has(.jp-dres) .cp-side { display: none; }
+  .r28 .cp-s1 .jp-work.is-ran:has(.jp-dres) .jp-hv { display: none; }
+  .r28 .cp-s1 .jp-work.is-ran:has(.jp-dres) .cp-main .cp-ed { max-height: 26dvh; }
+}
+@media (max-width: 759px) { .r28 .jp-want { gap: 3px 4px; padding-top: 4px; padding-bottom: 4px; } .r28 .jp-want code { font-size: 10.5px; padding-top: 1px; padding-bottom: 1px; } }
+/* Планшет стоя, практики со страницей: index.html не выше ~5 строк, консоль ниже — своя страница с чек-листом помещается. */
+@media (min-width: 760px) and (orientation: portrait) {
+  .r28 .jp-hv .cp-ed.jp-hv-code { max-height: 132px; font-size: 13.5px; }
+  .r28 .jp-dres .jp-con { height: 84px; }
+}
+/* Планшет стоя: длинный script.js (от 9 строк) — index.html на 3 строки, консоль ниже. */
+@media (min-width: 760px) and (orientation: portrait) {
+  .r28 .jp-work:has(.cp-main > .cp-ed .cp-ln:nth-child(7)) .jp-hv .cp-ed.jp-hv-code { max-height: 72px; }
+  .r28 .jp-work:has(.cp-main > .cp-ed .cp-ln:nth-child(7)) .jp-dres .jp-con { height: 60px; }
+  .r28 .cp-fin .jp-dres .jp-con { height: 56px; }
+}
+@media (min-width: 760px) and (orientation: portrait) {
+  .r28 .jp-work:has(.cp-main > .cp-ed .cp-ln:nth-child(10)) .jp-dpage { max-height: 150px; }
+}
+/* Низкий ноутбук: длинный script.js — index.html на 3 строки. */
+@media (min-width: 760px) and (max-height: 800px) {
+  .r28 .jp-work:has(.cp-main > .cp-ed .cp-ln:nth-child(7)) .jp-hv .cp-ed.jp-hv-code { max-height: 72px; font-size: 14px; }
+}
+@media (max-width: 759px) { .r28 .cp-fin .jp-dres .jp-con { height: 46px; } }
+@media (min-width: 760px) and (max-height: 800px) {
+  .r28 .jp-hv .cp-ed.jp-hv-code { max-height: 96px; font-size: 14px; }
+}
+@media (min-width: 760px) and (max-height: 800px) {
+  .r28 .jp-work:has(.jp-hv) .cp-main > .cp-ed { font-size: 14px; }
+}
+/* Замер 10.12.2026 (практики 31–42): свои программы и выводы с длинным кодом (12–14 строк). */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .cp-side:has(.cp-list) .jp-br:not(:has(iframe)) { aspect-ratio: 16 / 5 !important; }   /* своё задание: окно консоли ниже — чек-лист над низом */
+}
+@media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
+  .r28 .cp-fin .jp-br:not(:has(iframe)) { flex: none; aspect-ratio: 16 / 5 !important; }
+  .r28 .cp-work:has(.cp-main > .cp-ed .cp-ln:nth-child(12)) .cp-main > .cp-ed,
+  .r28 .cp-fin:has(.cp-ed .cp-ln:nth-child(12)) .cp-ed { font-size: 14px; }
+  .r28 .cp-work:has(.cp-main > .cp-ed .cp-ln:nth-child(12)) .jp-mem { max-height: 11vh; }
+  .r28 .cp-work:has(.cp-main > .cp-ed .cp-ln:nth-child(12)) .jp-br:not(:has(iframe)) { aspect-ratio: 16 / 4 !important; }
+  .r28 .jp-work:has(.cp-main > .cp-ed .cp-ln:nth-child(12)) .jp-dpage { max-height: 116px; }
+}
+@media (min-width: 760px) and (max-height: 800px) {
+  .r28 .jp-work:has(.jp-hv):has(.cp-main > .cp-ed .cp-ln:nth-child(12)) .cp-main > .cp-ed { font-size: 13px; }
+}
+@media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
+  .r28 .cp-work.has-list .jp-br:not(:has(iframe)) { flex: none; aspect-ratio: 16 / 5 !important; }   /* своё задание: чек-лист над низом */
 }
 `;

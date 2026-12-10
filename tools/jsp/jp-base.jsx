@@ -33,6 +33,9 @@ const UI = {
   writeHere: L3("Kodni shu yerga yozing", 'Пиши код здесь', 'Write the code here'),
   phCode: L3("kod", 'код', 'code'),
   runFirst: L3("Konsol bo'sh. Kodni ishga tushiring", 'Консоль пуста. Запусти код', 'The console is empty. Run the code'),
+  expectedPage: L3("Kerak, sahifada", 'Нужно на странице', 'Needed on the page'),
+  autoActs: L3("Sinov:", 'Проверка:', 'Test:'),
+  waitPage: L3("Kod tugadi. Sahifa bosishni kutyapti", 'Код закончился. Страница ждёт нажатий', 'The code is done. The page is waiting for clicks'),
   // Ключи, которых ждёт набор урока 1 (kollazh-kit, b16-chrome).
   up: L3("Yuqoriga", 'Вверх', 'Up'),
   down: L3("Pastga", 'Вниз', 'Down'),
@@ -57,7 +60,11 @@ const UI = {
   colLeft: L3('Chap tomon', 'Левая сторона', 'Left side'),
   colRight: L3("O'ng tomon", 'Правая сторона', 'Right side'),
   colRes: L3('Natija', 'Итог', 'Result'),
-  colOut: L3('Konsol', 'Консоль', 'Console')
+  colOut: L3('Konsol', 'Консоль', 'Console'),
+  // Цикл без конца — в консоли (темы 19–20).
+  more: L3("… yana {n} qator", '… ещё {n} строк', '… {n} more lines'),
+  ivStop: L3("Interval to'xtatilmadi: kuzatishni biz to'xtatdik", 'Интервал не остановлен: наблюдение остановили мы', 'The interval wasn’t stopped: we stopped watching it'),
+  loopStop: L3("Sikl to'xtatildi: u o'zi hech qachon tugamasdi", 'Цикл остановлен: сам он не закончился бы никогда', 'The loop was stopped: it would never end on its own')
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -100,6 +107,27 @@ const FB = {
   runtime: L3("Konsolda qizil yozuv chiqdi va dastur shu qatorda to'xtadi. Qizil yozuvni o'qing: u qaysi qatorda nima yoqmaganini aytadi.",
     'В консоли красная строка, и программа остановилась на этой строке. Прочитай её: она говорит, что не так и где.',
     'There’s a red line in the console and the program stopped on that line. Read it: it says what’s wrong and where.'),
+  noMethod: L3("Bunday buyruq topilmadi: ⁣{w}⁤. Nomini harfma-harf tekshiring: katta va kichik harf ham muhim, oxirida oddiy qavslar bo'lsin.",
+    'Такая команда не нашлась: ⁣{w}⁤. Проверь имя буква за буквой: большие и маленькие буквы тоже важны.',
+    'No such command was found: ⁣{w}⁤. Check the name letter by letter: capital and small letters matter too.'),
+  undefProp: L3("Konsolda qizil yozuv: bu yerda qiymat undefined, ya'ni hech narsa yo'q. Undan hech narsani o'qib bo'lmaydi. Nom va raqamni tekshiring.",
+    'В консоли красная строка: здесь значение undefined, то есть ничего нет. Из него ничего не прочитать. Проверь имя и номер.',
+    'There’s a red line in the console: the value here is undefined, which means nothing is there. You can’t read anything from it. Check the name and the number.'),
+  styleDash: L3("Konsolda qizil yozuv: JavaScript style dagi chiziqchani ayirish deb tushundi. CSS xossasini bir so'z qilib yozing: chiziqchasiz, keyingi so'z katta harf bilan, masalan backgroundColor.",
+    'Красная строка в консоли: JavaScript понял дефис в style как минус. Напиши свойство CSS одним словом: без дефиса, следующее слово с большой буквы, например backgroundColor.',
+    'A red line in the console: JavaScript read the hyphen in style as minus. Write the CSS property as one word: no hyphen, the next word capitalized, like backgroundColor.'),
+  nullProp: L3("Konsolda qizil yozuv: bu yerda null, ya'ni querySelector sahifada hech narsa topmadi. Selektorni index.html bilan solishtiring: panjara, nuqta, harflar.",
+    'В консоли красная строка: здесь null, то есть querySelector ничего не нашёл на странице. Сравни селектор с index.html: решётка, точка, буквы.',
+    'There’s a red line in the console: it’s null here, which means querySelector found nothing on the page. Compare the selector with index.html: the hash, the dot, the letters.'),
+  selQuote: L3("Konsolda qizil yozuv: selektor qo'shtirnoqsiz qoldi. Panjara va nomni qo'shtirnoq ichiga oling.",
+    'В консоли красная строка: селектор остался без кавычек. Возьми решётку и имя в кавычки.',
+    'There’s a red line in the console: the selector has no quotes. Put the hash and the name in quotes.'),
+  badSel: L3("Konsolda qizil yozuv: brauzer bu selektorni tushunmadi. Qo'shtirnoq ichida faqat selektor bo'lsin: teg nomi, panjara va id yoki nuqta va class.",
+    'В консоли красная строка: браузер не понял этот селектор. В кавычках — только селектор: имя тега, решётка и id или точка и class.',
+    'There’s a red line in the console: the browser didn’t understand this selector. Only the selector goes in the quotes: a tag name, a hash and an id, or a dot and a class.'),
+  inf: L3("Sikl hech qachon tugamasdi, shuning uchun uni to'xtatdik. Shartga qarang: aylanishlar sanalganda u qachondir false bo'lishi kerak. Qadam to'g'ri tomonga ketyaptimi?",
+    'Цикл никогда бы не закончился, поэтому мы его остановили. Посмотри на условие: когда круги считаются, оно когда-то должно стать false. Шаг идёт в нужную сторону?',
+    'The loop would never end, so we stopped it. Look at the condition: as the rounds are counted, it must become false at some point. Is the step going the right way?'),
   notYet: L3("Kod ishladi, qizil yozuv yo'q. Lekin konsolda hali kerakli narsa chiqmadi: vazifani yana bir o'qib chiqing-chi.", 'Код работает, красных строк нет. Но в консоли пока не то, что нужно. Перечитай задание.', 'The code runs with no red lines. But the console doesn’t show what’s needed yet. Read the task again.')
 };
 
