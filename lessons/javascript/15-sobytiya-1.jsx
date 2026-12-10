@@ -19946,11 +19946,8 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j1-sheet .kz-scene.j7-build .kz-code > .kz-line .c1-sp { white-space: pre; }
 }
 .r28 .j1-sheet .kz-code > button.kz-line, .r28 .j1-sheet .kz-code > button.kz-line span { font-family: var(--r-mono); }
-@media (min-width: 760px) {
-  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child { min-height: 0; }
-  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child > .j13-side { min-height: 0; max-height: 100%; }
-  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child > .j13-side > .j2-mem { flex: 0 1 auto; min-height: 64px; overflow-y: auto; scrollbar-width: thin; }
-}
+@media (min-width: 760px) and (max-height: 760px) { .r28 .j1-sheet .j13-side > .j2-mem { max-height: 40vh; overflow-y: auto; scrollbar-width: thin; } }
+@media (min-width: 760px) and (max-height: 760px) { .r28 .j1-sheet .j13-side:has(> .je6-vl, > .je5-ls) > .kz-br { max-height: 36dvh; } }
 @media (min-width: 760px) and (max-height: 700px) {
   .r28 .j1-sheet .kz-scene.j1-pair:has(.j6-tbl) > .kz-col:first-child .kz-code > .kz-line { line-height: 14px !important; }
   .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:first-child .j6-tbl { max-height: min(13vh, 150px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }

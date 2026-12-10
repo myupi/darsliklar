@@ -87,3 +87,13 @@
 @media (max-width: 759px) and (min-height: 701px) and (max-height: 900px) {
   .g28-lines { max-height: 150px; }
 }
+
+/* Урок 43, H1 на ноутбуке и планшете (10.12.2026, Ollobergan: «browser elementlari cut bo'p qogan»): окно браузера стояло прямо в колонке
+   и получало общее ограничение облика (34dvh, 16:10.5) — поле игры 3×3 обрезалось. Окно выше. */
+@media (min-width: 760px) { .r28 .g28-h1 .kz-col > .kz-br { max-height: min(62dvh, 400px); aspect-ratio: 16 / 12; } }
+/* Там же, S9 (игра ученика): третий ряд клеток и кнопка «Boshlash» обрезались окном — окно выше, клетки ниже. */
+@media (min-width: 760px) { .r28 .g28-play .kz-br { aspect-ratio: 16 / 13; } .r28 .g28-play .kz-br-page { flex: 1 0 auto; height: auto; min-height: 342px; } .r28 .g28-play .g28-cell { height: 50px; } }
+/* Там же, итог (S12): «Boshlash» и строка сообщения уходили под край окна — пустые строки «Ochko», «Vaqt» и сообщения не занимают места,
+   пока игра не началась, клетки ниже, страница листается, если во время игры не помещается. */
+.r28 .g28-pg > p:empty, .r28 .g28-pg > .g28-info:empty { display: none; }
+@media (min-width: 760px) { .r28 .kz-scene.g28-end .g28-cell { height: 30px; } .r28 .kz-scene.g28-end .kz-br-page { overflow-y: auto; scrollbar-width: thin; } }

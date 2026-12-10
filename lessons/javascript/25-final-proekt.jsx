@@ -22016,6 +22016,10 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (max-width: 759px) and (min-height: 701px) and (max-height: 900px) {
   .g28-lines { max-height: 150px; }
 }
+@media (min-width: 760px) { .r28 .g28-h1 .kz-col > .kz-br { max-height: min(62dvh, 400px); aspect-ratio: 16 / 12; } }
+@media (min-width: 760px) { .r28 .g28-play .kz-br { aspect-ratio: 16 / 13; } .r28 .g28-play .kz-br-page { flex: 1 0 auto; height: auto; min-height: 342px; } .r28 .g28-play .g28-cell { height: 50px; } }
+.r28 .g28-pg > p:empty, .r28 .g28-pg > .g28-info:empty { display: none; }
+@media (min-width: 760px) { .r28 .kz-scene.g28-end .g28-cell { height: 30px; } .r28 .kz-scene.g28-end .kz-br-page { overflow-y: auto; scrollbar-width: thin; } }
 .r28 .j1-sheet .kz-code { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #5B6478 transparent; overscroll-behavior-x: contain; }
 .r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
 .r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { display: block; }
@@ -22133,11 +22137,8 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j1-sheet .kz-scene.j7-build .kz-code > .kz-line .c1-sp { white-space: pre; }
 }
 .r28 .j1-sheet .kz-code > button.kz-line, .r28 .j1-sheet .kz-code > button.kz-line span { font-family: var(--r-mono); }
-@media (min-width: 760px) {
-  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child { min-height: 0; }
-  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child > .j13-side { min-height: 0; max-height: 100%; }
-  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child > .j13-side > .j2-mem { flex: 0 1 auto; min-height: 64px; overflow-y: auto; scrollbar-width: thin; }
-}
+@media (min-width: 760px) and (max-height: 760px) { .r28 .j1-sheet .j13-side > .j2-mem { max-height: 40vh; overflow-y: auto; scrollbar-width: thin; } }
+@media (min-width: 760px) and (max-height: 760px) { .r28 .j1-sheet .j13-side:has(> .je6-vl, > .je5-ls) > .kz-br { max-height: 36dvh; } }
 @media (min-width: 760px) and (max-height: 700px) {
   .r28 .j1-sheet .kz-scene.j1-pair:has(.j6-tbl) > .kz-col:first-child .kz-code > .kz-line { line-height: 14px !important; }
   .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:first-child .j6-tbl { max-height: min(13vh, 150px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }

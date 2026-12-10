@@ -15402,13 +15402,11 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 }
 /* «Найди и почини»: строки кода — кнопки, им доставался шрифт кнопок урока, а не моноширинный, как в остальном коде (10.12.2026). */
 .r28 .j1-sheet .kz-code > button.kz-line, .r28 .j1-sheet .kz-code > button.kz-line span { font-family: var(--r-mono); }
-/* Ноутбук с панелями браузера (1366×657, 10.12.2026, снимки проверяющих): по ходу экрана «Память» растёт (запуск) и уходила под нижнюю полосу —
-   правая колонка не выше сцены, окно браузера и «Память» ужимаются, «Память» листается внутри. */
-@media (min-width: 760px) {
-  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child { min-height: 0; }
-  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child > .j13-side { min-height: 0; max-height: 100%; }
-  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:last-child > .j13-side > .j2-mem { flex: 0 1 auto; min-height: 64px; overflow-y: auto; scrollbar-width: thin; }
-}
+/* Ноутбук с панелями браузера (1366×657): по ходу экрана сцена растёт — с этим справляется подгонка сцены (tools/jsscreens/jss-screens.jsx). */
+/* …а «Память» на низком окне не выше 40% экрана и листается внутри — иначе с ней не справлялась и подгонка (предел 0.8). Колонку не ограничивать: окно браузера считает высоту от неё. */
+@media (min-width: 760px) and (max-height: 760px) { .r28 .j1-sheet .j13-side > .j2-mem { max-height: 40vh; overflow-y: auto; scrollbar-width: thin; } }
+/* Справа под окном ещё и значения полей, и список слушателей (уроки DOM): на низком окне само окно браузера ниже. */
+@media (min-width: 760px) and (max-height: 760px) { .r28 .j1-sheet .j13-side:has(> .je6-vl, > .je5-ls) > .kz-br { max-height: 36dvh; } }
 /* Там же: после ответа под кодом появляется таблица — на низком окне строки кода плотнее, таблица ниже (листается), варианты остаются на экране. */
 @media (min-width: 760px) and (max-height: 700px) {
   .r28 .j1-sheet .kz-scene.j1-pair:has(.j6-tbl) > .kz-col:first-child .kz-code > .kz-line { line-height: 14px !important; }
