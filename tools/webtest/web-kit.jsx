@@ -86,18 +86,57 @@ function wqCssLine(line, key) {
   }
   return out;
 }
+// JavaScript (тесты курса JavaScript, 10.12.2026): let/const и true/false — синие, if/for/return — сиреневые, строки — терракота,
+// числа — зелёные, вызов — жёлтый, имена — голубые, комментарий — зелёный; ___ — пустое место «?» (и внутри строки).
+function wqJsLine(line, key) {
+  const out = []; let n = 0;
+  const push = (c, t) => { if (t) out.push(<span key={key + '-' + n++} className={c}>{t}</span>); };
+  const slot = (c, t) => t.split(/(___)/).forEach((p) => (p === '___' ? out.push(<span key={key + '-' + n++} className="wq-slot">?</span>) : push(c, p)));
+  const re = /(\/\/.*$)|(`(?:\\.|[^`\\])*`?|"(?:\\.|[^"\\])*"?|'(?:\\.|[^'\\])*'?)|(___)|\b(let|const|var|function|true|false|null|undefined|typeof|new|this)\b|\b(if|else|for|while|of|in|return|break)\b|(\b\d+(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)(?=\s*\()|([A-Za-z_$][\w$]*)|(\s+)|([\s\S])/g;
+  let m;
+  while ((m = re.exec(line))) {
+    if (m[1]) push('wq-cm', m[1]);
+    else if (m[2]) slot('wq-str', m[2]);
+    else if (m[3]) out.push(<span key={key + '-' + n++} className="wq-slot">?</span>);
+    else if (m[4]) push('wq-tg', m[4]);
+    else if (m[5]) push('wq-kw', m[5]);
+    else if (m[6]) push('wq-num', m[6]);
+    else if (m[7]) push('wq-fn', m[7]);
+    else if (m[8]) push('wq-at', m[8]);
+    else if (m[9]) push('wq-tx', m[9]);
+    else push('wq-pn', m[10]);
+  }
+  return out;
+}
+// Консоль Chrome под кодом: строки con — что вывел console.log; «!…» — красная ошибка; «___» — пустое место «?».
+function WqCon({ lines, innerRef }) {
+  return (
+    <div className="wq-con" ref={innerRef} translate="no">
+      <div className="wq-con-tabs"><span>Elements</span><b>Console</b></div>
+      <div className="wq-con-list">
+        {lines.map((t0, i) => {
+          const err = /^!/.test(t0); const t = err ? t0.slice(1) : t0;
+          return <div key={i} className={'wq-con-row' + (err ? ' is-err' : '')}>{err ? <i aria-hidden="true">×</i> : null}{t === '___' ? <span className="wq-slot is-light">?</span> : <span>{t.split(/(___)/).map((p, j) => (p === '___' ? <span key={j} className="wq-slot is-light">?</span> : p))}</span>}</div>;
+        })}
+        {!lines.length ? <div className="wq-con-row is-empty">&nbsp;</div> : null}
+      </div>
+    </div>
+  );
+}
 function WqCode({ code, file, mark, fs, cut, innerRef }) {
   const lines = String(code).replace(/^\n+|\s+$/g, '').split('\n');
   const css = /\.css$/.test(file || '');
+  const isJs = /\.js$/.test(file || '');
   let inStyle = false;
   const marks = mark || [];
   return (
     <div className={'wq-ed' + (cut ? ' is-cut' : '')} ref={innerRef} style={Object.assign({}, fs ? { fontSize: fs } : null, cut ? { maxHeight: cut.max } : null)}>
-      <div className="wq-ed-tabs"><span className={'wq-ed-tab ' + (css ? 'is-css' : 'is-html')}>{file || 'index.html'}</span></div>
+      <div className="wq-ed-tabs"><span className={'wq-ed-tab ' + (css ? 'is-css' : isJs ? 'is-js' : 'is-html')}>{file || 'index.html'}</span></div>
       <div className="wq-ed-body" style={cut && cut.off ? { marginTop: -cut.off } : undefined}>
         {lines.map((ln, i) => {
           let toks;
-          if (css || inStyle) toks = /<\/style>/.test(ln) ? wqHtmlLine(ln, i) : wqCssLine(ln, i);
+          if (isJs) toks = wqJsLine(ln, i);
+          else if (css || inStyle) toks = /<\/style>/.test(ln) ? wqHtmlLine(ln, i) : wqCssLine(ln, i);
           else toks = wqHtmlLine(ln, i);
           if (!css) { if (/<style[\s>]/.test(ln) && !/<\/style>/.test(ln)) inStyle = true; else if (/<\/style>/.test(ln)) inStyle = false; }
           return <div key={i} className={'wq-ln' + (marks.indexOf(i + 1) >= 0 ? ' is-mark' : '')}><span className="wq-no">{i + 1}</span><span className="wq-code">{toks.length ? toks : ' '}</span></div>;
@@ -121,12 +160,14 @@ function wqDoc(html, css, bs) {
   }
   return '<!doctype html><html><head><meta charset="utf-8">' + base + own + '</head><body>' + wqFiles(body) + '</body></html>';
 }
-function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title }) {
+function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con }) {
   const box = useRef(null);
   const edRef = useRef(null);
   const frame = useRef(null);
   const ifr = useRef(null);
-  const tick = useAqFit(box, [code, html, css, bs]);
+  const conRef = useRef(null);
+  const hasCon = Array.isArray(con);
+  const tick = useAqFit(box, [code, html, css, bs, hasCon ? con.join('\n') : '']);
   const [docH, setDocH] = useState(0);
   const [docTitle, setDocTitle] = useState('');
   const [fit, setFit] = useState(null);
@@ -157,10 +198,12 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title }) {
     // Телефон, код и страница друг под другом: до ответа странице остаётся 90–170 px; после ответа, если обоим тесно,
     // окно страницы прячется, а код берёт всё место.
     const answered = !!(box.current && box.current.closest('.aq-main') && box.current.closest('.aq-main').querySelector('.aq-fb'));
-    let fs = null; let codeH = 0; let cut = null; let dropPage = false;
+    let fs = null; let codeH = 0; let cut = null; let dropPage = false; let conH = 0;
     if (hasCode && edRef.current) {
       const pageMin = Math.max(90, Math.min(170, Math.round(f.free * 0.42)));
-      let limit = both && !row ? f.free - pageMin - gap : f.free;
+      if (hasCon && conRef.current) conRef.current.style.maxHeight = '';   // мерить консоль без прошлого ужатия
+      conH = hasCon && conRef.current ? conRef.current.offsetHeight + gap + 4 : 0;   // +4 — рамка консоли (после ответа на 360×640 вылезала на 3 px)   // консоль под кодом (тесты JavaScript)
+      let limit = (both && !row ? f.free - pageMin - gap : f.free) - conH;
       edRef.current.style.maxHeight = 'none'; const body0 = edRef.current.querySelector('.wq-ed-body'); if (body0) body0.style.marginTop = '0px';
       const base = wide ? 15 : 13;
       edRef.current.style.fontSize = base + 'px';
@@ -169,14 +212,16 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title }) {
       if (h0 > limit) fs = Math.max(10, Math.floor(base * (limit - 34) / Math.max(1, h0 - 34) * 10) / 10);
       edRef.current.style.fontSize = fs + 'px';
       while (fs > 10 && edRef.current.offsetHeight > limit - 2) { fs = Math.max(10, Math.round((fs - 0.3) * 10) / 10); edRef.current.style.fontSize = fs + 'px'; }   // точная подгонка
-      if (both && !row && answered && edRef.current.offsetHeight > limit) {   // после ответа — код важнее окна
-        dropPage = true; limit = f.free;
+      // Тесты JavaScript (10.12.2026): на телефоне код + консоль + страница — если коду тесно (не влез или мельче 11.5 px),
+      // окно страницы прячется сразу: вопрос о консоли, а код — главное (иначе видны две строки кода).
+      if (both && !row && (answered || hasCon) && (edRef.current.offsetHeight > limit || (hasCon && fs < 11.5))) {   // после ответа — код важнее окна
+        dropPage = true; limit = f.free - conH;
         fs = base; edRef.current.style.fontSize = fs + 'px';
         while (fs > 10 && edRef.current.offsetHeight > limit - 2) { fs = Math.max(10, Math.round((fs - 0.3) * 10) / 10); edRef.current.style.fontSize = fs + 'px'; }
       }
       codeH = edRef.current.offsetHeight;
       if (codeH > limit) {
-        const max = Math.max(60, limit - 2);
+        const max = Math.max(hasCon ? 30 : 60, limit - 2);   // с консолью редактор может стать ниже 60 px — консоль важнее (360×640 после ответа)
         const ln = edRef.current.querySelector('.wq-ln.is-mark') || null;
         const body = edRef.current.querySelector('.wq-ed-body');
         const head = body ? body.offsetTop : 0;
@@ -185,6 +230,11 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title }) {
         if (ln && body) off = Math.max(0, Math.min(body.offsetHeight - (max - head), ln.offsetTop - body.offsetTop - lineH));
         cut = { max, off: Math.round(off) };
         codeH = max;
+      }
+      // Консоль не влезает даже при самом низком редакторе (после ответа, длинный вывод) — консоль ужимается, лишние строки уходят под край.
+      if (hasCon && conRef.current) {
+        const room = f.free - codeH - gap - 2;
+        conRef.current.style.maxHeight = conH - gap - 4 > room ? Math.max(40, room) + 'px' : '';
       }
       // те же стили — сразу в DOM: если расчёт не изменился, React не перерисует, а сброс выше уже стёр их
       edRef.current.style.maxHeight = cut ? cut.max + 'px' : '';
@@ -197,7 +247,7 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title }) {
       const maxW = row ? Math.floor((f.width - gap) * (wideDoc ? 0.6 : 0.5)) : Math.min(f.width, wide ? (big ? 820 : 640) : 480);
       // высота полос Chrome — по самим полосам: у спрятанного окна высота 0, и разность ушла бы в минус (окно мигало бы)
       const chrome = Array.prototype.reduce.call(frame.current.querySelectorAll('.aq-br-bar, .aq-br-tool'), (n, el) => n + el.offsetHeight, 0);
-      const freeH = (both && !row ? f.free - codeH - gap : f.free) - chrome;
+      const freeH = (both && !row ? f.free - codeH - gap - conH : f.free) - chrome;   // на телефоне консоль тоже над окном страницы (тесты JS, 10.12.2026)
       const kW = maxW / vw; const kH = freeH / docH;
       const kMin = Math.min(kW, wide ? 0.5 : 0.55);
       const k = Math.max(Math.min(kW, kH), kMin);
@@ -221,7 +271,9 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title }) {
   useEffect(() => { if (hasPage) measure(); }, [vw]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div ref={box} className={'wq-vis' + (bs ? ' is-bs' : '') + (fit && fit.row ? ' is-row' : '') + (fit && fit.wideDoc ? ' is-wide-doc' : '') + (hasCode && hasPage ? ' is-both' : '')}>
-      {hasCode ? <WqCode code={code} file={file} mark={mark} fs={fit && fit.fs} cut={fit && fit.cut} innerRef={edRef} /> : null}
+      {hasCode && hasCon ? (
+        <div className="wq-stack"><WqCode code={code} file={file} mark={mark} fs={fit && fit.fs} cut={fit && fit.cut} innerRef={edRef} /><WqCon lines={con} innerRef={conRef} /></div>
+      ) : hasCode ? <WqCode code={code} file={file} mark={mark} fs={fit && fit.fs} cut={fit && fit.cut} innerRef={edRef} /> : null}
       {hasPage ? (
         <AqBrowser title={tabTitle} innerRef={frame} style={pg ? (pg.hide ? { width: Math.round(vw * pg.k), visibility: 'hidden', height: 0, position: 'absolute' } : { width: Math.round(vw * pg.k) }) : { visibility: 'hidden', width: 240 }}>
           <div className="wq-page" style={{ height: pg ? pg.viewH : 1 }}>
@@ -253,6 +305,20 @@ const WQ_CSS = `
 .wq-ln.is-mark { background: rgba(250, 79, 40, .16); box-shadow: inset 3px 0 0 #FA4F28; }
 .wq-no { flex: 0 0 2.6em; padding-right: 1em; text-align: right; color: #6E7681; user-select: none; }
 .wq-code { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wq-fn { color: #DCDCAA; }
+.wq-ed-tab.is-js::before { content: 'JS'; color: #1E1E1E; background: #F7DF1E; padding: 1px 3px; border-radius: 2px; font: 800 9px/1.2 Inter, sans-serif; }
+.wq-stack { display: flex; flex-direction: column; gap: 12px; align-self: stretch; min-width: 0; }
+.wq-vis.is-row > .wq-stack { flex: 1 1 50%; }
+.wq-con { flex: none; overflow: hidden; border-radius: 12px; background: #fff; border: 1px solid #D9DEE7; box-shadow: 0 10px 26px rgba(15, 23, 42, .10); text-align: left; }
+.wq-con-tabs { display: flex; gap: 14px; padding: 5px 12px; background: #F1F3F4; border-bottom: 1px solid #DADCE0; font: 500 11.5px/1.3 Inter, system-ui, sans-serif; color: #5F6368; }
+.wq-con-tabs b { color: #1A73E8; font-weight: 600; box-shadow: inset 0 -2px 0 #1A73E8; padding-bottom: 2px; }
+.wq-con-list { padding: 2px 0; font: 500 13px/1.45 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #202124; }
+.wq-con-row { display: flex; align-items: baseline; gap: 6px; padding: 3px 12px; border-bottom: 1px solid #F1F3F4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wq-con-row.is-err { background: #FCEBEB; color: #C5221F; border-bottom-color: #F8D3D1; }
+.wq-con-row.is-err i { font-style: normal; font-weight: 800; }
+.wq-con-row.is-empty { color: #9AA0A6; }
+.wq-slot.is-light { color: #C2410C; background: #FFF4EE; }
+@media (max-width: 719px) { .wq-con-list { font-size: 12px; } .wq-con-row { padding: 2px 10px; } }
 .wq-tg { color: #569CD6; } .wq-at { color: #9CDCFE; } .wq-str { color: #CE9178; } .wq-num { color: #B5CEA8; }
 .wq-pn { color: #808080; } .wq-tx { color: #D4D4D4; } .wq-cm { color: #6A9955; } .wq-sel { color: #D7BA7D; } .wq-kw { color: #C586C0; }
 .wq-slot { display: inline-block; min-width: 2.2em; margin: 0 2px; padding: 0 6px; border: 1.5px dashed #FA4F28; border-radius: 5px; color: #FDBA74; text-align: center; line-height: 1.25; }
@@ -268,3 +334,17 @@ const WQ_CSS = `
   .aq:has(.wq-vis.is-bs) .aq-fb-in { max-width: 1040px; }
 }
 `;
+
+// Тесты JavaScript (10.12.2026): вопрос задаёт картинку полями, без JSX (файл вопросов читает и проверка запуском — jscheck.mjs):
+// code — script.js, con — консоль, html/css — страница, mark — выделенные строки; opts — общие варианты на всех языках.
+// Страница вопросов JS — плотнее обычной: заголовок не больше 22 px, поля и кнопки крупнее для глаза.
+const WQ_JS_PAGE = 'body{font:15px/1.35 Arial,sans-serif;margin:10px}h1{font-size:22px;margin:0 0 8px}h2{font-size:18px;margin:0 0 6px}p{margin:6px 0}ul,ol{margin:6px 0;padding-left:22px}button,input,select{font:inherit}';
+function wqAutoVis(list) {
+  list.forEach((q) => {
+    ['uz', 'ru', 'en'].forEach((L) => { if (q[L] && !q[L].opts && q.opts) q[L].opts = q.opts; });
+    if (!q.vis && (q.code != null || q.html != null)) {
+      q.vis = () => <WqVis file={q.file || 'script.js'} code={q.code} con={q.con} html={q.html} css={q.css != null ? q.css : WQ_JS_PAGE} mark={q.mark} vw={q.vw} title={q.title} />;
+    }
+  });
+  return list;
+}

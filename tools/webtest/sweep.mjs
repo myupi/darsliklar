@@ -1,4 +1,4 @@
-// Замер тестов HTML / CSS / «ИИ» без прокрутки (16.11.2026): node tools/webtest/sweep.mjs <курс> [NN|NN,NN…|all] [--base URL] [--langs uz,ru] [--shots DIR]
+// Замер тестов HTML / CSS / «ИИ» / JavaScript (консоль .wq-con — 10.12.2026) без прокрутки (16.11.2026): node tools/webtest/sweep.mjs <курс> [NN|NN,NN…|all] [--base URL] [--langs uz,ru] [--shots DIR]
 // Нужен dev-сервер (npm run dev). Каждый файл lessons/<курс>/NNtK-*.jsx открывается в плеере на 375×740, 360×640, 1280×720,
 // 1440×900 до ответа и после ответа (выбран вариант A, «Tekshirish»). Ошибки: экран прокручивается; код в редакторе обрезан;
 // окно браузера обрезано или спрятано; картинка вопроса спрятана (is-tight). Код выхода 1, если есть ошибки.
@@ -26,9 +26,9 @@ const MEASURE = (after) => `(() => {
   const vis = document.querySelector('.aq-vis');
   if (vis) {
     const vb = vis.getBoundingClientRect();
-    document.querySelectorAll('.wq-ed, .aq-br, .aq-prompt, .aq-msg').forEach((el) => {
+    document.querySelectorAll('.wq-ed, .wq-con, .aq-br, .aq-prompt, .aq-msg').forEach((el) => {
       const b = el.getBoundingClientRect();
-      if (b.height < 2 || getComputedStyle(el).visibility === 'hidden') { if (${after} || !el.closest('.aq-vis')) return; out.push(el.className.split(' ')[0] + ' спрятан'); return; }   // после ответа окно может спрятаться
+      if (b.height < 2 || getComputedStyle(el).visibility === 'hidden') { if (${after} || !el.closest('.aq-vis') || (el.matches('.aq-br') && document.querySelector('.wq-con'))) return; out.push(el.className.split(' ')[0] + ' спрятан'); return; }   // после ответа окно может спрятаться
       if (b.bottom > vb.bottom + 1.5) out.push(el.className.split(' ')[0] + ' обрезан на ' + Math.round(b.bottom - vb.bottom) + 'px');
       if (b.right > vb.right + 1.5) out.push(el.className.split(' ')[0] + ' шире на ' + Math.round(b.right - vb.right) + 'px');
     });

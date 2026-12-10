@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { jsTopics } from './js-topics.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../..');
 const kit = readFileSync(join(here, '../aitest/kit.jsx'), 'utf8');
@@ -13,7 +14,7 @@ const web = readFileSync(join(here, 'web-kit.jsx'), 'utf8');
 // «//» в строке записан кодом — иначе валидатор принял бы его за комментарий.
 const bsCss = () => '// Bootstrap v6.0.0-alpha.1 (MIT, getbootstrap.com) — bootstrap.min.css, встраивается сборкой.\nconst BS_CSS = '
   + JSON.stringify(readFileSync(join(root, 'tools/bootstrap/vendor/bootstrap-6.0.0-alpha.1.min.css'), 'utf8').replace(/\/\*# sourceMappingURL=[^*]*\*\/\s*$/, '')).split('http://').join('http:\\u002F\\u002F').split('https://').join('https:\\u002F\\u002F') + ';\n';
-const NAME = { html: 'HTML', css: 'CSS', bootstrap: 'Bootstrap' };
+const NAME = { html: 'HTML', css: 'CSS', bootstrap: 'Bootstrap', javascript: 'JavaScript' };
 const wantCourse = process.argv[2] || 'all';
 const want = process.argv[3] || 'all';
 for (const course of ['html', 'css', 'bootstrap'].filter((c) => wantCourse === 'all' || wantCourse === c)) {
@@ -40,6 +41,36 @@ ${course === 'bootstrap' ? bsCss() : ''}${src}
 export default function ${NAME[course]}Test${nn.replace('q', 'Q')}${byPart ? 't' : 'q'}${k}(props) { return <><style>{WQ_CSS}</style><AqTest Q={QS[${k - 1}]} {...props} /></>; }
 `;
       const path = join(root, 'lessons', course, `${nn}${byPart ? '' : ''}t${k}-${slug}.jsx`);
+      writeFileSync(path, out);
+      console.log('Собран', path.replace(root + '/', ''));
+    }
+  }
+}
+
+// ── JavaScript (10.12.2026, заказчик: «создай тесты для жс, так же как и в остальных модулях») ──
+// Вопросы темы — tools/webtest/javascript/tNN.jsx (NN — сквозной номер темы 1…42 из _course.js); файл вопросов без JSX:
+// картинку собирает wqAutoVis из полей code / con / html (её же читает проверка запуском tools/webtest/jscheck.mjs).
+// Тема урока с частями — lessons/javascript/<NN>q<K>t<J>-<slug>.jsx, урок одной темой — <NN>t<J>-<slug>.jsx.
+if (wantCourse === 'all' || wantCourse === 'javascript') {
+  const dir = join(here, 'javascript');
+  const topics = await jsTopics();
+  for (const t of topics) {
+    const f = 't' + String(t.seq).padStart(2, '0') + '.jsx';
+    if (!existsSync(join(dir, f)) || !(want === 'all' || +want === t.seq)) continue;
+    const src = readFileSync(join(dir, f), 'utf8');
+    const n = (src.match(/^\s*\{ id: /gm) || []).length;
+    for (let k = 1; k <= n; k += 1) {
+      const out = `// Тест ${k}/${n} к теме ${t.seq} курса JavaScript «${t.title}» — один вопрос в формате CRM «JSX savol / test» (10.12.2026).
+// Собрано: node tools/webtest/build.mjs javascript ${t.seq} — вручную не править; исходник — tools/webtest/javascript/${f},
+// набор — tools/aitest/kit.jsx и tools/webtest/web-kit.jsx.
+import React, { useEffect, useRef, useState } from 'react';
+${kit}
+${web}
+${src}
+wqAutoVis(QS);
+export default function JavaScriptTest${t.base.replace('q', 'Q')}t${k}(props) { return <><style>{WQ_CSS}</style><AqTest Q={QS[${k - 1}]} {...props} /></>; }
+`;
+      const path = join(root, 'lessons/javascript', `${t.base}t${k}-${t.slug}.jsx`);
       writeFileSync(path, out);
       console.log('Собран', path.replace(root + '/', ''));
     }

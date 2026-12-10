@@ -1,0 +1,56 @@
+// =============================================================================
+// ТЕСТЫ К ТЕМЕ 1 «Что такое JavaScript: подключаем к сайту» (урок 1, часть 1 курса JavaScript, 10.12.2026) — 5 вопросов.
+// Тема: HTML — скелет, CSS — одежда, JavaScript — мозг; код JS живёт в файле .js; строка script с src — в конце body;
+// console.log пишет в консоль, а не на страницу. Верные ответы: C, B, D, A, B. Апостроф — только ASCII «'».
+// Картинку собирает wqAutoVis из полей code / con / html (tools/webtest/web-kit.jsx); запуск — tools/webtest/jscheck.mjs.
+// =============================================================================
+const SLUG = 'chto-takoe-js';
+const QS = [
+  { id: 'javascript-01q1t1', target: 'javascript-01q1', ptype: 'JavaScript', tag: 'roles', correct: 2,
+    html: '<h1>Kodi Run</h1><p>Ochko: 0</p><button>Boshlash</button>', css: 'button{font:700 16px Arial;padding:8px 16px;background:#FA4F28;color:#fff;border:0;border-radius:8px}',
+    uz: { ctx: "Sahifada «Boshlash» tugmasi bor, lekin uni bossangiz, hech narsa bo'lmaydi.", q: "Tugma ishlashi uchun nima kerak?", opts: ['Yana bitta HTML teg', 'Yangi CSS rang', 'JavaScript kodi', 'Sahifa nomi title'],
+      ok: "Topdingiz! HTML skelet, CSS kiyim bo'ladi, JavaScript esa saytning miyasi: bosilganda nima bo'lishini aynan u aytadi.", hint: "Uch qismni eslang: skelet, kiyim va miya. Qaysi biri sayt nima qilishini boshqaradi?", alt: "Bosilmaydigan tugmali sahifa" },
+    ru: { ctx: 'На странице есть кнопка «Boshlash», но нажатие ничего не делает.', q: 'Что нужно, чтобы кнопка заработала?', opts: ['Ещё один HTML-тег', 'Новый цвет в CSS', 'Код на JavaScript', 'Название страницы title'],
+      ok: 'Точно! HTML — скелет, CSS — одежда, а JavaScript — мозг сайта: он говорит, что случится по нажатию.', hint: 'Вспомни три части: скелет, одежда и мозг. Кто из них управляет тем, что делает сайт?', alt: 'Страница с кнопкой, которая не нажимается' },
+    en: { ctx: 'The page has a “Boshlash” button, but clicking it does nothing.', q: 'What does the button need to work?', opts: ['One more HTML tag', 'A new CSS color', 'JavaScript code', 'A page title'],
+      ok: 'Exactly! HTML is the skeleton, CSS the clothes, and JavaScript the brain: it decides what happens on a click.', hint: 'Remember the three parts: skeleton, clothes and brain. Which one controls what the site does?', alt: 'A page with a button that does nothing' } },
+  { id: 'javascript-01q1t2', target: 'javascript-01q1', ptype: 'JavaScript', tag: 'file', correct: 1, mono: true,
+    opts: ['index.html', 'kodi.js', 'kodi.css', 'kodi.png'],
+    uz: { ctx: "Kodining sayt papkasida to'rtta fayl bor.", q: "JavaScript kodi qaysi faylda yoziladi?",
+      ok: "Ha, shunday! JavaScript kodi .js bilan tugaydigan faylda yashaydi.", hint: "Fayl nomining oxiriga qarang. HTML — .html, CSS — .css. JavaScript-chi?", alt: "Sayt papkasidagi to'rtta fayl nomi" },
+    ru: { ctx: 'В папке сайта Коди четыре файла.', q: 'В каком файле пишут код на JavaScript?',
+      ok: 'Да, так! Код JavaScript живёт в файле, который заканчивается на .js.', hint: 'Посмотри на конец имени. HTML — .html, CSS — .css. А JavaScript?', alt: 'Четыре файла в папке сайта' },
+    en: { ctx: 'Kodi’s site folder has four files.', q: 'Which file holds the JavaScript code?',
+      ok: 'That’s it! JavaScript code lives in a file that ends with .js.', hint: 'Look at the end of each name. HTML is .html, CSS is .css. What about JavaScript?', alt: 'Four files in the site folder' } },
+  { id: 'javascript-01q1t3', target: 'javascript-01q1', ptype: 'JavaScript', tag: 'place', correct: 3, mono: true,
+    file: 'index.html', code: '<html>\n<head>\n  <title>Kodi Run</title>\n</head>\n<body>\n  <h1>Kodi Run</h1>\n  <button>Boshlash</button>\n  ___\n</body>\n</html>', mark: [8],
+    opts: ['<script href="kodi.js"></script>', '<link src="kodi.js">', '<script>kodi.js</script>', '<script src="kodi.js"></script>'],
+    uz: { ctx: "kodi.js faylini sahifaga ulash kerak.", q: "Bo'sh joyga qaysi qator yoziladi?",
+      ok: "Qoyil! script tegi body oxirida turadi, fayl esa src atributida yoziladi.", hint: "Faylni qaysi teg ulaydi? Fayl nomi qaysi atributda yoziladi: href yoki src?", alt: "body oxirida bo'sh qatorli index.html" },
+    ru: { ctx: 'Нужно подключить к странице файл kodi.js.', q: 'Какую строку вписать на пустое место?',
+      ok: 'Здорово! Тег script стоит в конце body, а файл пишут в атрибуте src.', hint: 'Какой тег подключает файл? В каком атрибуте пишут имя файла: href или src?', alt: 'index.html с пустой строкой в конце body' },
+    en: { ctx: 'The file kodi.js has to be connected to the page.', q: 'Which line goes in the empty spot?',
+      ok: 'Nice! The script tag sits at the end of body, and the file goes in the src attribute.', hint: 'Which tag connects the file? Which attribute holds the file name: href or src?', alt: 'index.html with an empty line at the end of body' } },
+  { id: 'javascript-01q1t4', target: 'javascript-01q1', ptype: 'JavaScript', tag: 'where', correct: 0,
+    file: 'index.html', code: '<body>\n  <h1>Kodi Run</h1>\n  <button>Boshlash</button>\n  <script src="kodi.js"></script>\n</body>', mark: [4],
+    uz: { ctx: "Kodi script qatorini body ichida, eng oxiriga qo'ydi.", q: "Nega script body oxirida turadi?",
+      opts: ["Brauzer avval sahifani o'qib chiqadi, keyin kod ishlaydi", "Shunda script sahifada katta yozuv bo'lib chiqadi", "body oxirida kod tezroq yoziladi", "Boshqa joyda script umuman ishlamaydi"],
+      ok: "To'ppa-to'g'ri! Brauzer sahifani tepadan pastga o'qiydi: kod oxirida tursa, tugma va sarlavha allaqachon sahifada bo'ladi.", hint: "Brauzer sahifani qaysi tartibda o'qiydi? Kod ishlaganda tugma sahifada bo'lishi kerakmi?", alt: "body oxiridagi script qatori" },
+    ru: { ctx: 'Коди поставил строку script внутрь body, в самый конец.', q: 'Почему script стоит в конце body?',
+      opts: ['Браузер сначала читает страницу, а потом работает код', 'Тогда script выйдет на странице крупной надписью', 'В конце body код пишется быстрее', 'В другом месте script не работает совсем'],
+      ok: 'Верно! Браузер читает страницу сверху вниз: если код в конце, кнопка и заголовок уже на странице.', hint: 'В каком порядке браузер читает страницу? Нужна ли коду кнопка, когда он запускается?', alt: 'Строка script в конце body' },
+    en: { ctx: 'Kodi put the script line inside body, at the very end.', q: 'Why does script sit at the end of body?',
+      opts: ['The browser reads the page first, then the code runs', 'Then script shows up as big text on the page', 'Code is written faster at the end of body', 'Anywhere else script does not work at all'],
+      ok: 'Right! The browser reads the page top down: when the code runs at the end, the button is already there.', hint: 'In what order does the browser read the page? Does the code need the button to be there when it runs?', alt: 'The script line at the end of body' } },
+  { id: 'javascript-01q1t5', target: 'javascript-01q1', ptype: 'JavaScript', tag: 'console', correct: 1,
+    code: 'console.log("Salom");', html: '<h1>Kodi Run</h1>',
+    uz: { ctx: "kodi.js ichida bitta qator bor. Sahifa ochildi.", q: "Salom so'zi qayerda chiqadi?",
+      opts: ["Sahifada, sarlavha ostida", "Brauzer konsolida", "Brauzer varag'ining nomida", "Hech qayerda chiqmaydi"],
+      ok: "Mana, shunday! console.log sahifaga emas, konsolga yozadi. Sahifa esa o'zgarmaydi.", hint: "Buyruq nomini o'qing: console nima degani? Darsda sahifa o'zgargan edimi?", alt: "console.log qatori va Kodi Run sahifasi" },
+    ru: { ctx: 'В kodi.js одна строка. Страница открылась.', q: 'Где появится слово Salom?',
+      opts: ['На странице, под заголовком', 'В консоли браузера', 'В названии вкладки браузера', 'Нигде не появится'],
+      ok: 'Вот так! console.log пишет не на страницу, а в консоль. А страница не меняется.', hint: 'Прочитай название команды: что значит console? Менялась ли страница на уроке?', alt: 'Строка console.log и страница Kodi Run' },
+    en: { ctx: 'kodi.js has one line. The page has opened.', q: 'Where will the word Salom appear?',
+      opts: ['On the page, under the heading', 'In the browser console', 'In the browser tab title', 'Nowhere at all'],
+      ok: 'There you go! console.log writes not to the page but to the console. The page stays the same.', hint: 'Read the command’s name: what does console mean? Did the page change in the lesson?', alt: 'A console.log line and the Kodi Run page' } }
+];
