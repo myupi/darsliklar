@@ -1,0 +1,63 @@
+Редактор узбекского · Область: Урок 14 «Финальный проект: портфолио на GitHub Pages», шаг 2 «В0»
+Запуск: 11.12.2026 · Без агентов. Правила — `/uzbekcha`.
+
+## 1. Слова
+- portfolio — «portfolio» (на экране), в речи «portfolio sayti».
+- Станция — «bekat»; карта пути — «yo'l xaritasi».
+- Термины — как в курсе: commit, branch, push, pull, clone, Pull Request («so'rov»), «Tarix», «doiracha».
+
+## 2. Замечания (A–C)
+- **A.** H2: загадка Коди «Git faqat katta kompaniyalar uchun»; ответ в E2.
+- **B.** Номера уроков на станциях не звучат — только тема («fayl qutqarilgan bekat», а не «oltinchi dars»).
+- **C.** Своя ссылка ученика и подпись commit — `sayHide`.
+
+## 3. Тексты (uz / ru / en)
+
+**META:** «14-dars. Yakuniy loyiha: GitHub Pages saytidagi portfolio» / «Урок 14. Финальный проект: портфолио на GitHub Pages» / “Lesson 14. Final project: a portfolio on GitHub Pages”
+**UI:** station «Bekat» / «Станция» / “Stop” · map «Yo'l xaritasi» / «Карта пути» / “Route map”
+
+**H2.say[0]:** «Mana, bo'm-bo'sh portfolio papkasi. Bugun unda o'z portfolio saytingizni yaratamiz va internetga chiqaramiz. Lekin avval: Git bu papkani kuzatishi uchun nimadan boshlaymiz?» / «Вот пустая папка portfolio. Сегодня сделаем в ней твой сайт-портфолио и выложим в интернет. Но сначала: с чего начать, чтобы Git следил за этой папкой?» / “Here’s an empty portfolio folder. Today we’ll build your portfolio site in it and put it online. But first: how do we start so Git watches this folder?”
+**H2.opts:** «git init» · «git commit» · «git push» · «git pull» (на всех языках одинаково)
+**H2.say[1]:** «To'g'ri boshlash: git init. Lekin rostini aytsam, men o'ylayman: Git faqat katta kompaniyalardagi dasturchilarga kerak. Menga, oddiy o'quvchiga, nimaga kerak? Javobini dars oxirida topamiz.» / «Правильное начало — git init. Но, честно говоря, я думаю: Git нужен только программистам больших компаний. Зачем он мне, обычному школьнику? Ответ найдём в конце урока.» / “The right start is git init. But honestly, I think Git is only for programmers at big companies. Why would I, an ordinary student, need it? We’ll find out at the end of the lesson.”
+**H2.askDone:** «Topishmoq: Git faqat katta kompaniyalar uchunmi?» / «Загадка: Git только для больших компаний?» / “Riddle: is Git only for big companies?”
+
+**S1.say:** «Bu bizning yo'l xaritamiz. Yettita bekat: papka, saqlash, qutqarish, tajriba, konflikt, internet va jamoa. Har bekatda saytingiz bir qadam o'sadi. Oxirida esa o'zingizning havolangiz bo'ladi!» / «Это наша карта пути. Семь станций: папка, сохранение, спасение, эксперимент, конфликт, интернет и команда. На каждой станции сайт вырастает на шаг. А в конце у тебя будет своя ссылка!» / “This is our route map. Seven stops: folder, saving, rescue, experiment, conflict, internet and team. At each stop your site grows a step. And at the end you’ll have your own link!”
+**S1.help:** «Bekatlar va ularning belgilariga qarang.» / «Смотри на станции и их значки.» / “Look at the stops and their icons.” · «Har bekat kursdagi bitta mavzu, faqat yangi vaziyatda.» / «Каждая станция — одна тема курса, но в новой ситуации.» / “Each stop is one course topic, just in a new situation.” · «Haqiqiy loyiha ham shunday yo'ldan o'tadi: papkadan havolagacha.» / «Настоящий проект проходит такой же путь: от папки до ссылки.» / “A real project travels the same road: from a folder to a link.”
+
+**S2.ask.R1:** «portfolio papkasiga kiring» / «Зайди в папку portfolio» / “Go into the portfolio folder” · **R2:** «Git bu papkani kuzatsin» / «Пусть Git следит за папкой» / “Make Git watch this folder”
+**S2.say:** «Birinchi bekat: papka. Terminal hozir ish stolida, ya'ni Desktop papkasida.» / «Первая станция — папка. Терминал сейчас на рабочем столе, в папке Desktop.» / “First stop: the folder. The terminal is on the desktop right now, in the Desktop folder.”
+
+**S3.say:** «Ikkinchi bekat: saqlash. Birinchi sahifa tayyor, uni Tarixga qo'shamiz.» / «Вторая станция — сохранение. Первая страница готова, добавим её в историю.» / “Second stop: saving. The first page is ready; let’s add it to the history.”
+**S3.ask.R1:** «Faylni tayyorlov qutisiga qo'ying» / «Положи файл в подготовку» / “Put the file into staging” · **R2:** «Nom bilan saqlang» / «Сохрани с подписью» / “Save it with a message”
+
+**S4.say:** «Uchinchi bekat: qutqarish. Mushugim klaviatura ustidan yurib o'tdi! index.html faylida tushunarsiz harflar. Avval nima o'zgarganini ko'ramiz.» / «Третья станция — спасение. Мой кот прошёлся по клавиатуре! В index.html каша из букв. Сначала посмотрим, что изменилось.» / “Third stop: rescue. My cat walked across the keyboard! index.html is full of gibberish. First let’s see what changed.”
+**S4.ask.R1:** «O'zgarishni ko'rsatadigan buyruqni tanlang» / «Выбери команду, которая покажет изменения» / “Choose the command that shows the changes” · **R2:** «Faylni saqlangan holatiga qaytaring» / «Верни файл к сохранённому виду» / “Bring the file back to its saved state”
+**S4.right:** «Qutqarildi! Mushukning izi ham qolmadi.» / «Спасено! От кота и следа не осталось.» / “Rescued! Not a trace of the cat left.”
+
+**S5.say:** «To'rtinchi bekat: tajriba. Qora mavzuni sinab ko'ramiz, lekin ishlab turgan saytni buzmasdan. Qatorlarni tartibga qo'ying.» / «Четвёртая станция — эксперимент. Попробуем тёмную тему, не ломая рабочий сайт. Расставь строки по порядку.» / “Fourth stop: experiment. Let’s try a dark theme without breaking the working site. Put the lines in order.”
+**S5.why:** mergeHere «merge hali qora-tema ustida turganda yozildi. Oldin main ustiga o'tish kerak.» / «merge написали, ещё стоя на qora-tema. Сначала нужно перейти на main.» / “merge was typed while still on qora-tema. You need to switch to main first.” · noAdd «commit tayyorlov qutisi bo'sh paytda ishladi.» / «commit сработал при пустой подготовке.» / “commit ran while staging was empty.”
+
+**S6.say:** «Beshinchi bekat: konflikt. Ikkala branch ham sarlavhani o'zgartiribdi. Mening loyihalarim degan nom qolishi kerak.» / «Пятая станция — конфликт. Обе ветки поменяли заголовок. Должно остаться «Mening loyihalarim».» / “Fifth stop: conflict. Both branches changed the heading. The name Mening loyihalarim should stay.”
+**S6.ask.R1:** «Kerakli versiyani qoldiradigan tugmani bosing» / «Нажми кнопку, которая оставит нужную версию» / “Tap the button that keeps the right version” · **R2:** «Gitga hal bo'lganini ayting» / «Скажи Git, что решено» / “Tell Git it’s resolved” · **R3:** «Birlashtirishni yakunlang» / «Заверши слияние» / “Finish the merge”
+
+**S7.say:** «Oltinchi bekat: internet. GitHub saytida repozitoriy ochamiz, saytni yuboramiz va Pages xizmatini yoqamiz.» / «Шестая станция — интернет. Создаём репозиторий на GitHub, отправляем сайт и включаем Pages.» / “Sixth stop: the internet. We create a repository on GitHub, send the site and turn on Pages.”
+**S7.right:** «Mana u! Portfolio saytingiz endi internetda, havolasi ham bor.» / «Вот он! Твой сайт-портфолио теперь в интернете, и у него есть ссылка.» / “There it is! Your portfolio site is online now, and it has a link.”
+
+**S8.say:** «Yettinchi bekat: jamoa. Do'stingiz saytingizga aloqa bo'limini qo'shmoqchi va so'rov yubordi.» / «Седьмая станция — команда. Друг хочет добавить на твой сайт раздел контактов и прислал запрос.» / “Seventh stop: the team. Your friend wants to add a contact section to your site and sent a request.”
+**S8.no.R1:** «Bu bo'limda o'zgargan qatorlar yo'q. Files changed bo'limini oching.» / «В этом разделе нет изменённых строк. Открой Files changed.» / “That section doesn’t show the changed lines. Open Files changed.” · R2 «Yangi so'rov shart emas: do'stingizning commiti o'sha so'rovda.» / «Новый запрос не нужен: commit друга уже в том же запросе.» / “No new request needed: your friend’s commit is already in the same request.” · R3 «GitHub saytida birlashtirildi. Uyga olib kelish uchun pull kerak.» / «Слили на GitHub. Чтобы забрать домой, нужен pull.» / “It was merged on GitHub. To bring it home you need pull.”
+
+**S9.say:** «Endi katta sinov: men vaziyat aytaman, siz kerakli buyruqni tanlaysiz.» / «Теперь большая проверка: я называю ситуацию, ты выбираешь команду.» / “Now the big check: I describe a situation, you choose the command.”
+**S9.cases:** «Maktabdagi yangi kompyuter, sayt yo'q» / «Новый компьютер в школе, сайта нет» / “A new computer at school, no site” · «Saqladim, lekin GitHub saytida ko'rinmayapti» / «Сохранил, но на GitHub не видно» / “I saved, but it doesn’t show on GitHub” · «Git push ni qabul qilmadi» / «Git не принял push» / “Git rejected the push” · «Saytni buzmasdan g'oyani sinamoqchiman» / «Хочу попробовать идею, не ломая сайт» / “I want to try an idea without breaking the site” · «Qanday versiyalar borligini ko'rmoqchiman» / «Хочу увидеть, какие версии уже есть» / “I want to see which versions exist”
+**S9.no:** clone «Bu buyruq butun loyihani yangi kompyuterga ko'chiradi. Bu yerda boshqa narsa kerak.» / «Эта команда копирует весь проект на новый компьютер. Здесь нужно другое.» / “This command copies the whole project to a new computer. Something else is needed here.” · push «Bu buyruq saqlangan versiyalarni GitHub saytiga yuboradi. Bu yerda boshqa narsa kerak.» / «Эта команда отправляет сохранённые версии на GitHub. Здесь нужно другое.» / “This command sends saved versions to GitHub. Something else is needed here.” · pull «Bu buyruq GitHub saytidagi yangilikni olib keladi. Bu yerda boshqa narsa kerak.» / «Эта команда забирает новое с GitHub. Здесь нужно другое.» / “This command brings the new changes from GitHub. Something else is needed here.” · switch «Bu buyruq yangi branch ochadi. Bu yerda boshqa narsa kerak.» / «Эта команда создаёт новую ветку. Здесь нужно другое.» / “This command makes a new branch. Something else is needed here.” · log «Bu buyruq Tarixni ko'rsatadi. Bu yerda boshqa narsa kerak.» / «Эта команда показывает историю. Здесь нужно другое.» / “This command shows the history. Something else is needed here.” · restore «Bu buyruq faylni saqlangan holatiga qaytaradi. Bu yerda boshqa narsa kerak.» / «Эта команда возвращает файл к сохранённому виду. Здесь нужно другое.» / “This command brings a file back to its saved state. Something else is needed here.”
+
+**S10.say:** «Oxirgi vazifa. Endi buyruqlarni aytmayman. Portfolioga to'rtinchi kartochkani qo'shing va uni internetdagi saytda chiqaring. Butun yo'l sizning qo'lingizda!» / «Последнее задание. Команды я больше не подсказываю. Добавь в портфолио четвёртую карточку и выведи её на сайт в интернете. Весь путь — в твоих руках!» / “The last task. I won’t tell you the commands anymore. Add a fourth card to the portfolio and get it onto the site online. The whole path is in your hands!”
+**S10.check:** «O'zgarish nom bilan saqlandi» / «Изменение сохранено с подписью» / “The change is saved with a message” · «GitHub saytiga yuborildi» / «Отправлено на GitHub» / “Sent to GitHub” · «Havola kartochkani ko'rsatyapti» / «Ссылка показывает карточку» / “The link shows the card”
+**S10.right:** «Bravo! Butun yo'lni o'zingiz bosib o'tdingiz.» / «Браво! Весь путь ты прошёл сам.» / “Bravo! You walked the whole path yourself.”
+
+**E2.say[0]:** «Darsning boshida men Git faqat katta kompaniyalar uchun degan edim. Endi bilamiz: unday emas. Siz o'zingiz versiyalarni saqlaysiz, buzilgan faylni qutqarasiz, g'oyani branch ustida sinaysiz, do'st bilan birga ishlaysiz va saytingiz internetda turibdi.» / «В начале урока я сказал, что Git — только для больших компаний. Теперь знаем: это не так. Ты сам сохраняешь версии, спасаешь испорченный файл, пробуешь идеи в ветке, работаешь вместе с другом, и твой сайт есть в интернете.» / “At the start I said Git was only for big companies. Now we know that’s not true. You save versions yourself, rescue a broken file, try ideas on a branch, work with a friend, and your site is online.”
+**E2.say[1]:** «Bu havolani ota-onangizga, do'stlaringizga yuboring: bu sizning birinchi haqiqiy portfolio saytingiz! Keyingi kurs React. U yerda Git har kuni yoningizda bo'ladi.» / «Отправь эту ссылку родителям и друзьям: это твой первый настоящий сайт-портфолио! Следующий курс — React. Там Git будет рядом с тобой каждый день.» / “Send this link to your parents and friends: it’s your first real portfolio site! The next course is React. There, Git will be with you every day.”
+**E2.roles:** «papka va init» · «add va commit» · «diff va restore» · «branch va merge» · «konflikt» · «push va Pages» · «so'rov va pull» (ru/en — тот же смысл)
+**E2.eyebrow:** «Kurs tugadi: Git va GitHub» / «Курс пройден: Git и GitHub» / “Course complete: Git and GitHub”
+
+## 4. Итог
+passed — правки A–C предлагаю принять.

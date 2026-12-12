@@ -1,0 +1,522 @@
+/* Урок 2, экран «Ставим Git» (12.12.2026): Google, gitforwindows.org, установщик Git, VS Code с Git Bash. */
+.r28 .kz-scene.g2-scene, .r28 .g2-scene { display: flex !important; justify-content: center; align-items: center; }
+.r28 .g2-scene > .g2-win, .r28 .g2-scene > .g2-uac { margin: 0 auto; }
+/* указатель — как в уроках 10–14 (gk-hub.css): курсор на компьютере, палец на телефоне */
+.r28 .gk-pt { position: relative; box-shadow: 0 0 0 3px rgba(250, 79, 40, .45) !important; border-radius: 6px; z-index: 2; }
+.r28 .gk-ptr { position: absolute; right: 6px; bottom: -14px; width: 22px; height: 26px; pointer-events: none; z-index: 3; animation: gk-ptr 1.2s ease-in-out infinite;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath d='M3 2l15 11-7 1.2 4.2 8.2-3.3 1.6-4.2-8.2L3 20z' fill='%23111' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.r28 .gk-pt.is-press .gk-ptr { animation: gk-ptr-press .5s ease-out; }
+@keyframes gk-ptr { 50% { transform: translate(3px, 3px); } }
+@keyframes gk-ptr-press { 40% { transform: scale(.8); } }
+
+.r28 .g2-win { width: min(100%, 620px); border-radius: 10px; overflow: visible; background: #fff; border: 1px solid #D0D7DE; box-shadow: 0 10px 28px rgba(15, 23, 42, .14); font: 400 13px/1.35 var(--r-font, Inter, system-ui, sans-serif); color: #1F2328; }
+.r28 .g2-wbar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #EEF1F5; border-bottom: 1px solid #D0D7DE; border-radius: 10px 10px 0 0; font-size: 12px; min-width: 0; }
+.r28 .g2-tab { flex: none; padding: 3px 10px; background: #fff; border-radius: 6px 6px 0 0; font-weight: 600; max-width: 34%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r28 .g2-addr { flex: 1 1 auto; min-width: 0; padding: 3px 10px; background: #fff; border-radius: 12px; color: #424A53; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r28 .g2-wt { flex: 1 1 auto; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r28 .g2-wbtn { flex: none; color: #6E7781; letter-spacing: 6px; font-size: 11px; }
+.r28 .g2-wbody { position: relative; min-height: 300px; }
+.r28 .g2-caret { display: inline-block; width: 1.5px; height: 1.05em; margin-left: 1px; vertical-align: -2px; background: currentColor; animation: g2-blink .9s steps(1) infinite; }
+@keyframes g2-blink { 50% { opacity: 0; } }
+
+/* Google */
+.r28 .g2-goo { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 26px 16px; }
+.r28 .g2-gword { font: 700 34px/1 'Product Sans', Arial, sans-serif; letter-spacing: -1px; }
+.r28 .g2-gsearch { width: min(100%, 420px); min-height: 40px; padding: 10px 18px; border: 1px solid #DADCE0; border-radius: 22px; box-shadow: 0 1px 6px rgba(32, 33, 36, .18); font-size: 15px; }
+.r28 .g2-gres { display: flex; flex-direction: column; gap: 10px; width: min(100%, 440px); }
+.r28 .g2-gr { display: flex; flex-direction: column; gap: 1px; padding: 6px 8px; }
+.r28 .g2-gr small { color: #4D5156; font-size: 12px; }
+.r28 .g2-gr b { color: #1A0DAB; font-size: 17px; font-weight: 500; }
+.r28 .g2-gr span { color: #4D5156; font-size: 12.5px; }
+.r28 .g2-gr.is-dim { opacity: .55; }
+
+/* gitforwindows.org: серая шапка, ромб Git, синие кнопки */
+.r28 .g2-gfw { position: relative; background: linear-gradient(#E9E9E9, #D6D6D6); padding: 12px 16px 22px; border-radius: 0 0 10px 10px; font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif; }
+.r28 .g2-gfw-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.r28 .g2-gfw-logo { color: #757575; font-size: 15px; }
+.r28 .g2-gfw-logo b { font-size: 30px; color: #565656; letter-spacing: -1px; }
+.r28 .g2-gfw-nav { color: #2C76C9; font-size: 11px; font-weight: 600; }
+.r28 .g2-gfw-ver { color: #2C76C9; font-size: 11px; margin: 2px 0 10px; }
+.r28 .g2-gfw-hero { display: flex; align-items: center; gap: 18px; }
+.r28 .g2-gfw-hero p { margin: 0 0 12px; font-size: 22px; line-height: 1.3; color: #6D6D6D; font-weight: 300; }
+.r28 .g2-gfw-hero p b { color: #333; font-weight: 700; }
+.r28 .g2-gfw-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.r28 .g2-gfw-b { display: inline-block; padding: 8px 18px; border-radius: 4px; background: #4B8CE9; border: 1px solid #2C6BC4; color: #fff; font-size: 14px; }
+.r28 .g2-dl { position: absolute; top: 6px; right: 8px; width: min(78%, 300px); display: flex; flex-direction: column; gap: 6px; padding: 10px; background: #fff; border-radius: 10px; box-shadow: 0 6px 20px rgba(0, 0, 0, .22); font-family: var(--r-font, Inter, sans-serif); font-size: 12px; z-index: 4; }
+.r28 .g2-dl-row { display: flex; gap: 8px; align-items: center; padding: 4px; }
+.r28 .g2-dl-f { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; background: #EEF1F5; color: #57606A; font: 700 9px/1 var(--r-mono, monospace); }
+.r28 .g2-dl-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.r28 .g2-dl-t > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.r28 .g2-dl-t small { color: #1A73E8; font-weight: 600; }
+.r28 .g2-bar { display: block; height: 5px; border-radius: 3px; background: #E3E8EF; overflow: hidden; }
+.r28 .g2-bar > i { display: block; height: 100%; width: 100%; background: #1A73E8; transform-origin: left; animation: g2-fill 2.2s linear both; }
+.r28 .g2-bar.is-long > i { background: #06B025; animation-duration: 2.5s; }
+@keyframes g2-fill { from { transform: scaleX(.03); } to { transform: scaleX(1); } }
+
+/* Windows: окно «Контроль учётных записей» */
+.r28 .g2-uac { width: min(100%, 400px); background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 32px rgba(0, 0, 0, .25); border: 1px solid #C9D3E0; font: 400 13px/1.4 'Segoe UI', var(--r-font, sans-serif); }
+.r28 .g2-uac-h { padding: 8px 14px; background: #F3F3F3; font-size: 12px; color: #444; }
+.r28 .g2-uac-q { margin: 0; padding: 14px 16px 6px; font-size: 17px; font-weight: 600; color: #1F1F1F; }
+.r28 .g2-uac-app { display: flex; align-items: center; gap: 10px; padding: 8px 16px 14px; }
+.r28 .g2-uac-app span { display: flex; flex-direction: column; }
+.r28 .g2-uac-app small { color: #5F5F5F; }
+.r28 .g2-uac-b { display: flex; gap: 8px; padding: 12px 16px; background: #F3F3F3; }
+.r28 .g2-uac-btn { flex: 1; text-align: center; padding: 7px; border-radius: 4px; border: 1px solid #C4C4C4; background: #FDFDFD; }
+.r28 .g2-uac-btn.is-yes { background: #0067C0; border-color: #005BA8; color: #fff; }
+
+/* Установщик Git (мастер Inno Setup) */
+.r28 .g2-setup .g2-wbar { background: #fff; }
+.r28 .g2-st-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; background: #fff; border-bottom: 1px solid #DADADA; min-height: 62px; }
+.r28 .g2-st-h > span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.r28 .g2-st-h b { font-size: 13.5px; }
+.r28 .g2-st-h small { color: #555; font-size: 12px; }
+.r28 .g2-st-b { padding: 14px 18px; background: #F0F0F0; min-height: 150px; font-size: 12.5px; }
+.r28 .g2-st-txt { padding: 8px; background: #fff; border: 1px solid #C8C8C8; color: #333; font-size: 11.5px; }
+.r28 .g2-st-txt.is-dim { background: none; border: 0; color: #777; }
+.r28 .g2-st-in { position: relative; display: block; padding: 5px 8px; background: #fff; border: 1px solid #7A7A7A; font-size: 12px; }
+.r28 .g2-st-in.is-sel { padding-right: 24px; }
+.r28 .g2-st-in.is-sel > i { position: absolute; right: 7px; top: 4px; font-style: normal; color: #444; }
+.r28 .g2-st-in.is-br { width: 150px; margin: 4px 0 0 22px; }
+.r28 .g2-st-sel { position: relative; }
+.r28 .g2-st-list { position: absolute; left: 0; right: 0; top: 100%; z-index: 4; display: flex; flex-direction: column; background: #fff; border: 1px solid #7A7A7A; box-shadow: 0 6px 14px rgba(0, 0, 0, .18); }
+.r28 .g2-st-opt { padding: 5px 8px; font-size: 12px; }
+.r28 .g2-st-opt.is-on { background: #0078D7; color: #fff; }
+.r28 .g2-st-ch { display: flex; flex-direction: column; gap: 7px; }
+.r28 .g2-st-ch span, .r28 .g2-st-ch > .gk-pt { display: flex; gap: 7px; align-items: center; }
+.r28 .g2-st-ch i { flex: none; width: 13px; height: 13px; border: 1px solid #555; background: #fff; }
+.r28 .g2-st-ch.is-radio i { border-radius: 50%; }
+.r28 .g2-st-ch i.is-on { background: radial-gradient(#0078D7 45%, #fff 50%); }
+.r28 .g2-st-ch:not(.is-radio) i.is-on { background: #0078D7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.4 2.4 4.6-5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E") center / 11px no-repeat; border-color: #0078D7; }
+.r28 .g2-st-fin { font-weight: 600; margin-bottom: 4px; }
+.r28 .g2-st-inst { display: flex; flex-direction: column; gap: 8px; padding-top: 18px; }
+.r28 .g2-st-inst .g2-bar { height: 14px; border-radius: 0; border: 1px solid #BCBCBC; }
+.r28 .g2-st-f { display: flex; justify-content: flex-end; gap: 6px; padding: 10px 14px; background: #F0F0F0; border-top: 1px solid #DADADA; border-radius: 0 0 10px 10px; }
+.r28 .g2-st-btn { display: inline-block; min-width: 72px; text-align: center; padding: 4px 10px; border: 1px solid #ADADAD; background: #E1E1E1; font-size: 12px; }
+.r28 .g2-st-btn.is-main { border-color: #0078D7; box-shadow: inset 0 0 0 1px #0078D7; }
+.r28 .g2-st-btn.is-off { color: #9A9A9A; }
+.r28 .g2-st-n { position: absolute; left: 14px; bottom: 14px; font: 600 11px/1 var(--r-mono, monospace); color: #8C959F; }
+.r28 .g2-setup .g2-wbody { position: relative; }
+
+/* VS Code */
+.r28 .g2-code .g2-wbar { background: #DDDDDD; }
+.r28 .g2-vs-menu { position: relative; display: flex; gap: 2px; padding: 3px 6px; background: #F3F3F3; border-bottom: 1px solid #DDD; font-size: 12px; flex-wrap: wrap; }
+.r28 .g2-vs-menu > span { padding: 3px 6px; border-radius: 4px; }
+.r28 .g2-vs-menu > .is-open { background: #DADADA; }
+.r28 .g2-vs-drop { position: absolute; top: 100%; left: 150px; z-index: 4; display: flex; flex-direction: column; min-width: 210px; padding: 4px; background: #fff; border: 1px solid #CCC; border-radius: 6px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
+.r28 .g2-vs-item { display: flex; justify-content: space-between; gap: 12px; padding: 5px 10px; border-radius: 4px; font-size: 12.5px; }
+.r28 .g2-vs-item small { color: #777; }
+.r28 .g2-vs-item.is-dim { color: #888; }
+.r28 .g2-vs-ed { min-height: 92px; padding: 6px 10px; background: #FFFFFF; }
+.r28 .g2-vs-file { font-size: 11.5px; padding: 3px 10px; background: #F3F3F3; border-radius: 4px 4px 0 0; }
+.r28 .g2-vs-term { position: relative; background: #1E1E1E; color: #CCCCCC; border-radius: 0 0 10px 10px; font: 400 12.5px/1.5 var(--r-mono, ui-monospace, monospace); }
+.r28 .g2-vs-th { position: relative; display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-top: 1px solid #333; font: 600 11px/1 var(--r-font, sans-serif); }
+.r28 .g2-vs-sh { margin-left: auto; font-weight: 400; color: #AAA; }
+.r28 .g2-vs-plus { display: flex; align-items: center; gap: 2px; color: #CCC; font-size: 14px; }
+.r28 .g2-vs-arr { padding: 0 4px; font-size: 13px; }
+.r28 .g2-vs-list { position: absolute; right: 8px; bottom: 100%; z-index: 4; display: flex; flex-direction: column; min-width: 200px; padding: 4px; background: #fff; color: #1F2328; border: 1px solid #CCC; border-radius: 6px; box-shadow: 0 -4px 16px rgba(0, 0, 0, .2); }
+.r28 .g2-vs-tb { min-height: 96px; padding: 8px 12px 12px; }
+.r28 .g2-vs-tb .is-dim { color: #9DA5B4; }
+.r28 .g2-c-u { color: #6CC644; }
+.r28 .g2-c-m { color: #C678DD; }
+.r28 .g2-c-p { color: #E5C07B; }
+
+@media (max-width: 760px) {
+  .r28 .gk-ptr { width: 26px; height: 30px; right: 4px; bottom: -18px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30'%3E%3Cpath d='M9 3.5a2 2 0 0 1 4 0V13l1-.2a2 2 0 0 1 2.4 1.5l.1-.1a2 2 0 0 1 2.6 1.3 2 2 0 0 1 2.9 1.7V22c0 3.6-2.7 6.5-6.5 6.5h-2c-2.4 0-4-1-5.3-2.9L4 20a2 2 0 0 1 3.3-2.3L9 20z' fill='%23FFE0C2' stroke='%23111' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .r28 .g2-wbody { min-height: 0; }
+  .r28 .g2-gfw-hero { gap: 10px; }
+  .r28 .g2-gfw-hero .g2-glogo { width: 58px; height: 58px; }
+  .r28 .g2-gfw-hero p { font-size: 17px; }
+  .r28 .g2-gword { font-size: 28px; }
+  .r28 .g2-goo { padding: 16px 10px; gap: 10px; }
+  .r28 .g2-gr b { font-size: 15px; }
+  .r28 .g2-st-b { padding: 10px 12px; min-height: 130px; }
+  .r28 .g2-vs-drop { left: 60px; }
+  .r28 .g2-vs-ed { min-height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) { .r28 .gk-ptr, .r28 .g2-caret { animation: none; } }
+
+/* ── Движение «как на видео» (12.12.2026, заказчик: «почему без анимаций, как будто смена слайдов») ── */
+.r28 .g2-stage { position: relative; width: min(100%, 620px); margin: 0 auto; }
+.r28 .g2-stage > .g2-in { display: flex; justify-content: center; }
+.r28 .g2-stage .g2-win { width: 100%; }
+/* окно открывается: браузер и VS Code — из чуть меньшего, окно Windows — всплывает */
+.r28 .g2-in { animation: g2-open .42s cubic-bezier(.2, .8, .25, 1) both; transform-origin: 50% 40%; }
+.r28 .g2-in.is-uac { animation-name: g2-pop-big; }
+@keyframes g2-open { from { opacity: 0; transform: scale(.94) translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes g2-pop-big { 0% { opacity: 0; transform: scale(.8); } 70% { transform: scale(1.03); } 100% { opacity: 1; transform: none; } }
+/* страницы установщика перелистываются */
+.r28 .g2-pg { animation: g2-page .3s ease-out both; }
+@keyframes g2-page { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+/* выпадающее и всплывающее */
+.r28 .g2-st-list, .r28 .g2-vs-drop { animation: g2-drop .22s ease-out both; transform-origin: top; }
+.r28 .g2-vs-list { animation: g2-drop-up .22s ease-out both; transform-origin: bottom; }
+.r28 .g2-dl { animation: g2-slide-down .35s cubic-bezier(.2, .8, .25, 1) both; }
+.r28 .g2-vs-term { animation: g2-rise .38s cubic-bezier(.2, .8, .25, 1) both; }
+.r28 .g2-gres > * { animation: g2-fade-up .35s ease-out both; }
+.r28 .g2-gres > *:nth-child(2) { animation-delay: .12s; }
+@keyframes g2-drop { from { opacity: 0; transform: scaleY(.6); } to { opacity: 1; transform: none; } }
+@keyframes g2-drop-up { from { opacity: 0; transform: scaleY(.6); } to { opacity: 1; transform: none; } }
+@keyframes g2-slide-down { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@keyframes g2-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes g2-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* цель указателя: мягкая рамка, когда курсор подъехал */
+.r28 .g2-stage [data-pt] { transition: box-shadow .25s ease, background-color .25s ease; border-radius: 6px; }
+.r28 .g2-stage [data-pt].is-aim { box-shadow: 0 0 0 3px rgba(250, 79, 40, .35); }
+/* курсор: один на всю сцену, плавно едет к цели; кончик стрелки — в точке (left, top) */
+.r28 .g2-cur { position: absolute; z-index: 8; width: 22px; height: 26px; margin: -2px 0 0 -3px; pointer-events: none;
+  transition: left .62s cubic-bezier(.45, .05, .25, 1), top .62s cubic-bezier(.45, .05, .25, 1), transform .12s ease;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath d='M3 2l15 11-7 1.2 4.2 8.2-3.3 1.6-4.2-8.2L3 20z' fill='%23111' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .25)); }
+.r28 .g2-cur.is-press { transform: scale(.82); }
+.r28 .g2-click { position: absolute; z-index: 7; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; pointer-events: none;
+  border: 2px solid rgba(250, 79, 40, .7); animation: g2-ring .5s ease-out both; }
+@keyframes g2-ring { from { opacity: 1; transform: scale(.2); } to { opacity: 0; transform: scale(1.4); } }
+@media (max-width: 760px) {
+  .r28 .g2-cur { width: 26px; height: 30px; margin: -3px 0 0 -11px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30'%3E%3Cpath d='M9 3.5a2 2 0 0 1 4 0V13l1-.2a2 2 0 0 1 2.4 1.5l.1-.1a2 2 0 0 1 2.6 1.3 2 2 0 0 1 2.9 1.7V22c0 3.6-2.7 6.5-6.5 6.5h-2c-2.4 0-4-1-5.3-2.9L4 20a2 2 0 0 1 3.3-2.3L9 20z' fill='%23FFE0C2' stroke='%23111' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r28 .g2-in, .r28 .g2-pg, .r28 .g2-st-list, .r28 .g2-vs-drop, .r28 .g2-vs-list, .r28 .g2-dl, .r28 .g2-vs-term, .r28 .g2-gres > *, .r28 .g2-click { animation: none; }
+  .r28 .g2-cur { transition: none; }
+}
+
+/* ── Окно во всё свободное место (12.12.2026) ── */
+.r28 .kz-scene.g2-scene { position: relative; flex: 1 1 auto; min-height: 0; align-self: stretch; width: 100%; }
+.r28 .g2-stage { position: absolute; inset: 0; width: auto; margin: 0; display: flex; justify-content: center; align-items: center; }
+.r28 .g2-fit { position: relative; flex: none; display: flex; }
+.r28 .g2-fit > .g2-in { flex: 1; display: flex; align-items: stretch; justify-content: center; min-width: 0; }
+.r28 .g2-fit > .g2-in.is-uac { align-items: center; }
+.r28 .g2-fit .g2-win { width: 100%; height: 100%; display: flex; flex-direction: column; }
+.r28 .g2-fit .g2-wbody { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+/* Google: поиск по центру окна */
+.r28 .g2-fit .g2-goo { flex: 1; justify-content: center; }
+/* gitforwindows.org: серая шапка своей высоты, под ней белая страница с разделами — как на настоящем сайте */
+.r28 .g2-fit .g2-gfw { flex: none; border-radius: 0; }
+.r28 .g2-gfw-more { flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-content: start; padding: 18px 16px; background: #fff; border-radius: 0 0 10px 10px; font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif; overflow: hidden; }
+.r28 .g2-gfw-more > div { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 3px solid #E1E1E1; }
+.r28 .g2-gfw-more b { font-size: 15px; color: #333; }
+.r28 .g2-gfw-more span { font-size: 12px; line-height: 1.5; color: #6D6D6D; }
+@media (max-width: 760px) { .r28 .g2-gfw-more { grid-template-columns: 1fr; gap: 10px; } }
+/* установщик: шапка сверху, кнопки снизу, середина растягивается */
+.r28 .g2-fit .g2-pg { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.r28 .g2-fit .g2-st-b { flex: 1 1 auto; }
+/* VS Code: редактор растягивается, терминал внизу выше */
+.r28 .g2-fit .g2-code .g2-wbody > * { flex: none; }
+.r28 .g2-fit .g2-vs-ed { flex: 1 1 auto; }
+.r28 .g2-fit .g2-vs-tb { min-height: 130px; }
+.r28 .g2-fit .g2-uac { width: min(100%, 430px); }
+/* окно Windows — поверх затемнённого экрана во всю сцену, как в настоящей системе (светлое затемнение) */
+.r28 .g2-fit > .g2-in.is-uac { justify-content: center; padding: 16px; border-radius: 12px; background: radial-gradient(120% 90% at 50% 40%, #DCE6F3 0%, #C4D2E6 100%); box-shadow: inset 0 0 0 1px #B8C7DC; }
+.r28 .g2-fit .g2-uac { width: min(100%, 470px); }
+.r28 .g2-fit .g2-code .g2-wbody > .g2-vs-ed { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.r28 .g2-fit .g2-code .g2-wbody > .g2-vs-term { flex: 0 0 auto; min-height: 42%; display: flex; flex-direction: column; }
+.r28 .g2-fit .g2-vs-term .g2-vs-tb { flex: 1 1 auto; }
+.r28 .g2-vs-code { padding: 6px 0 0; font: 400 12px/1.55 var(--r-mono, ui-monospace, monospace); color: #1F2328; white-space: pre; }
+.r28 .g2-vs-code > div { display: flex; gap: 12px; }
+.r28 .g2-vs-code i { flex: none; width: 18px; text-align: right; font-style: normal; color: #A0A7B0; }
+.r28 .g2-vs-code span { color: #800000; }
+
+/* ── VS Code — копия окна, тема Dark Modern (12.12.2026) ── */
+.r28 .g2-stage [data-pt].is-aim { transition-delay: .5s; }
+.r28 .g2-vsc { background: #1F1F1F; color: #CCCCCC; border: 1px solid #2B2B2B; border-radius: 8px; overflow: visible; font: 400 12px/1.4 'Segoe UI', var(--r-font, Inter, system-ui, sans-serif); box-shadow: 0 12px 32px rgba(15, 23, 42, .28); }
+.r28 .g2-vsc .vs-ico { width: 15px; height: 15px; flex: none; }
+.r28 .vs-title { position: relative; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 0 0 8px; background: #181818; border-bottom: 1px solid #2B2B2B; border-radius: 8px 8px 0 0; flex: none; }
+.r28 .vs-logo { width: 16px; height: 16px; flex: none; }
+.r28 .vs-menu { position: relative; display: flex; align-items: center; min-width: 0; }
+.r28 .vs-m { padding: 3px 6px; border-radius: 5px; color: #CCCCCC; white-space: nowrap; }
+.r28 .vs-m.is-open { background: #3C3C3C; }
+.r28 .vs-m.is-narrow { display: none; }
+.r28 .vs-cc { flex: 0 1 260px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 6px; height: 22px; border: 1px solid #3C3C3C; border-radius: 6px; background: #222222; color: #9D9D9D; min-width: 0; }
+.r28 .vs-wb { display: flex; align-self: stretch; }
+.r28 .vs-wb span { display: grid; place-items: center; width: 40px; color: #CCCCCC; font-size: 11px; }
+.r28 .vs-drop, .r28 .vs-list { position: absolute; z-index: 6; display: flex; flex-direction: column; min-width: 250px; padding: 4px; background: #1F1F1F; border: 1px solid #454545; border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, .5); animation: g2-drop .18s ease-out both; transform-origin: top; }
+.r28 .vs-drop { top: calc(100% + 4px); left: 230px; }
+.r28 .vs-list { top: calc(100% + 2px); right: 70px; min-width: 230px; }
+.r28 .vs-di { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 3px 10px; border-radius: 4px; color: #CCCCCC; white-space: nowrap; }
+.r28 .vs-di small { color: #9D9D9D; font-size: 11.5px; }
+.r28 .vs-di.is-off { color: #6E6E6E; }
+.r28 .vs-di.is-aim { background: #0078D4; color: #fff; box-shadow: none; }
+.r28 .vs-di.is-aim small { color: #fff; }
+.r28 .vs-sep { display: block; height: 1px; margin: 4px 0; background: #454545; }
+.r28 .vs-main { flex: 1 1 auto; min-height: 0; display: flex; }
+.r28 .vs-act { flex: none; width: 40px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 4px; background: #181818; border-right: 1px solid #2B2B2B; color: #868686; }
+.r28 .vs-act i { display: grid; place-items: center; width: 40px; height: 36px; border-left: 2px solid transparent; }
+.r28 .vs-act i .vs-ico { width: 22px; height: 22px; }
+.r28 .vs-act i.is-on { color: #D7D7D7; border-left-color: #0078D4; }
+.r28 .vs-act-sp { flex: 1; }
+.r28 .vs-side { flex: none; width: 170px; background: #181818; border-right: 1px solid #2B2B2B; overflow: hidden; }
+.r28 .vs-sh { display: flex; justify-content: space-between; padding: 8px 10px 6px 18px; font-size: 11px; color: #CCCCCC; letter-spacing: .02em; }
+.r28 .vs-fold { padding: 2px 8px; font-size: 11px; font-weight: 700; color: #CCCCCC; }
+.r28 .vs-f { display: flex; align-items: center; gap: 6px; padding: 2px 8px 2px 22px; color: #CCCCCC; white-space: nowrap; }
+.r28 .vs-f.is-on { background: #37373D; box-shadow: inset 0 0 0 1px #0078D4; }
+.r28 .vs-chev { width: 10px; color: #CCCCCC; }
+.r28 .vs-fi { display: inline-grid; place-items: center; min-width: 14px; font: 700 9px/1 var(--r-mono, monospace); }
+.r28 .vs-fi.is-html { color: #E37933; }
+.r28 .vs-fi.is-css { color: #519ABA; font-size: 12px; }
+.r28 .vs-work { position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; background: #1F1F1F; }
+.r28 .vs-tabs { flex: none; display: flex; height: 32px; background: #181818; border-bottom: 1px solid #2B2B2B; }
+.r28 .vs-tab { display: flex; align-items: center; gap: 6px; padding: 0 10px; color: #9D9D9D; border-right: 1px solid #2B2B2B; }
+.r28 .vs-tab.is-on { background: #1F1F1F; color: #FFFFFF; box-shadow: inset 0 1px 0 #0078D4; margin-bottom: -1px; }
+.r28 .vs-tab i { font-style: normal; font-size: 10px; color: #CCCCCC; margin-left: 6px; }
+.r28 .vs-crumb { flex: none; padding: 3px 14px; color: #A9A9A9; font-size: 11.5px; }
+.r28 .vs-code { flex: 1 1 auto; min-height: 0; overflow: hidden; padding-top: 2px; font: 400 12.5px/1.6 Consolas, 'Courier New', var(--r-mono, monospace); white-space: pre; }
+.r28 .vs-code > div { display: flex; }
+.r28 .vs-code > div.is-cur { box-shadow: inset 0 1px 0 #282828, inset 0 -1px 0 #282828; }
+.r28 .vs-code i { flex: none; width: 44px; padding-right: 18px; text-align: right; font-style: normal; color: #6E7681; }
+.r28 .vs-code > div.is-cur i { color: #CCCCCC; }
+.r28 .vs-code .t-p { color: #808080; }
+.r28 .vs-code .t-t { color: #569CD6; }
+.r28 .vs-code .t-a { color: #9CDCFE; }
+.r28 .vs-code .t-x { color: #CCCCCC; }
+.r28 .vs-panel { flex: 0 0 auto; min-height: 44%; display: flex; flex-direction: column; background: #181818; border-top: 1px solid #2B2B2B; animation: g2-rise .38s cubic-bezier(.2, .8, .25, 1) both; }
+.r28 .vs-ph { position: relative; flex: none; display: flex; align-items: center; gap: 2px; height: 30px; padding: 0 6px 0 8px; }
+.r28 .vs-pt { padding: 6px 8px 4px; font-size: 11px; color: #9D9D9D; letter-spacing: .02em; white-space: nowrap; border-bottom: 1px solid transparent; }
+.r28 .vs-pt.is-on { color: #E7E7E7; border-bottom-color: #0078D4; }
+.r28 .vs-ph-sp { flex: 1; }
+.r28 .vs-tname { display: flex; align-items: center; gap: 4px; padding: 0 6px; color: #CCCCCC; font-size: 11.5px; }
+.r28 .vs-plus { display: flex; align-items: center; gap: 1px; padding: 0 4px; font-size: 15px; color: #CCCCCC; }
+.r28 .vs-arr { padding: 0 4px; font-size: 12px; line-height: 1; }
+.r28 .vs-pb { display: grid; place-items: center; min-width: 22px; color: #CCCCCC; font-size: 12px; }
+.r28 .vs-tb { flex: 1 1 auto; padding: 4px 18px 10px; color: #CCCCCC; font: 400 12.5px/1.55 Consolas, 'Courier New', var(--r-mono, monospace); }
+.r28 .vs-status { flex: none; display: flex; align-items: center; gap: 12px; height: 22px; padding-right: 10px; background: #181818; border-top: 1px solid #2B2B2B; border-radius: 0 0 8px 8px; color: #CCCCCC; font-size: 11.5px; white-space: nowrap; overflow: hidden; }
+.r28 .vs-remote { align-self: stretch; display: grid; place-items: center; padding: 0 10px; background: #0078D4; color: #fff; font: 700 10px/1 var(--r-mono, monospace); border-radius: 0 0 0 8px; }
+.r28 .vs-st-sp { flex: 1; }
+/* узкий холст (телефон): без проводника, часть меню — в «···», панель без лишних вкладок */
+.r28 .g2-fit[data-narrow="1"] .vs-side, .r28 .g2-fit[data-narrow="1"] .vs-cc, .r28 .g2-fit[data-narrow="1"] .vs-m.is-wide,
+.r28 .g2-fit[data-narrow="1"] .vs-pt.is-wide, .r28 .g2-fit[data-narrow="1"] .vs-pb.is-wide, .r28 .g2-fit[data-narrow="1"] .vs-status .is-wide,
+.r28 .g2-fit[data-narrow="1"] .vs-crumb { display: none; }
+.r28 .g2-fit[data-narrow="1"] .vs-m.is-narrow { display: inline; }
+.r28 .g2-fit[data-narrow="1"] .vs-menu { flex: 1; }
+.r28 .g2-fit[data-narrow="1"] .vs-wb span { width: 26px; }
+.r28 .g2-fit[data-narrow="1"] .vs-drop { left: 60px; min-width: 230px; }
+.r28 .g2-fit[data-narrow="1"] .vs-list { right: 8px; }
+.r28 .g2-fit[data-narrow="1"] .vs-pt { padding: 6px 5px 4px; }
+.r28 .g2-fit[data-narrow="1"] .vs-code i { width: 30px; padding-right: 10px; }
+.r28 .g2-fit[data-narrow="1"] .vs-tb { padding: 4px 10px 10px; }
+.r28 .vs-list { top: auto; bottom: calc(100% + 2px); transform-origin: bottom; }
+/* среднее окно (как настоящий VS Code в неширокой рамке): поле поиска убрано, вкладки DEBUG CONSOLE и PORTS спрятаны,
+   ничего не выходит за край окна */
+.r28 .g2-fit[data-mid="1"] .vs-cc, .r28 .g2-fit[data-mid="1"] .vs-pt.is-wide, .r28 .g2-fit[data-mid="1"] .vs-pb.is-wide { display: none; }
+.r28 .g2-fit[data-mid="1"] .vs-menu { flex: 1; }
+.r28 .g2-fit[data-mid="1"] .vs-side { width: 150px; }
+.r28 .vs-title, .r28 .vs-ph { overflow: visible; min-width: 0; }
+.r28 .vs-menu { flex-wrap: nowrap; overflow: visible; }
+.r28 .vs-pt { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: clip; }
+/* VS Code при первом запуске: без папки и файлов — бледный логотип и сочетания клавиш (12.12.2026: «один фиг не будет ни единого файла») */
+.r28 .vs-empty { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; overflow: hidden; }
+.r28 .vs-empty > .vs-logo { width: 92px; height: 92px; opacity: .16; filter: grayscale(1) brightness(1.6); }
+.r28 .vs-keys { display: flex; flex-direction: column; gap: 7px; color: #9D9D9D; font-size: 12px; }
+.r28 .vs-keys > div { display: grid; grid-template-columns: auto auto; gap: 14px; justify-content: center; align-items: center; }
+.r28 .vs-keys > div > span:first-child { text-align: right; }
+.r28 .vs-keys b { display: inline-flex; gap: 3px; margin-right: 6px; font-weight: 400; }
+.r28 .vs-keys kbd { padding: 1px 5px; border: 1px solid #3C3C3C; border-bottom-color: #2B2B2B; border-radius: 3px; background: #2A2A2A; color: #CCCCCC; font: 400 11px/1.4 'Segoe UI', var(--r-font, sans-serif); }
+.r28 .vs-bell { display: flex; align-items: center; padding-right: 2px; }
+.r28 .g2-fit[data-narrow="1"] .vs-keys { font-size: 11px; }
+.r28 .g2-fit[data-narrow="1"] .vs-keys > div { gap: 8px; }
+/* терминал открыт — над ним остаются логотип и две первые подсказки, как у VS Code в невысоком редакторе */
+.r28 .vs-empty.is-short { gap: 10px; }
+.r28 .vs-empty.is-short > .vs-logo { width: 60px; height: 60px; }
+.r28 .vs-empty.is-short .vs-keys > div:nth-child(n+3) { display: none; }
+.r28 .vs-pt-more { display: none; }
+/* телефон: на панели только TERMINAL, остальные вкладки — в «···» */
+.r28 .g2-fit[data-narrow="1"] .vs-pt.is-sm { display: none; }
+.r28 .g2-fit[data-narrow="1"] .vs-pt-more { display: inline; }
+
+/* ── Показ «Ставим VS Code»: сайт code.visualstudio.com (тёмный, как живой 12.12.2026) ── */
+.r28 .v2-site { position: relative; flex: 1 1 auto; display: flex; flex-direction: column; background: #0D1014; color: #CCCCCC; border-radius: 0 0 10px 10px; font: 400 13px/1.4 'Segoe UI', var(--r-font, Inter, system-ui, sans-serif); overflow: hidden; }
+.r28 .v2-top { display: flex; align-items: center; gap: 16px; padding: 10px 20px; border-bottom: 1px solid #22262C; font-size: 12.5px; color: #CCCCCC; }
+.r28 .v2-top .vs-logo { width: 20px; height: 20px; }
+.r28 .v2-sp { flex: 1; }
+.r28 .v2-dlb { display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 6px; background: #0078D4; color: #fff; font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+.r28 .v2-dlb > i { font-style: normal; padding-left: 8px; border-left: 1px solid rgba(255, 255, 255, .35); line-height: 1; }
+.r28 .v2-hero { flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; padding: 26px 20% 0 14%; min-height: 0; }
+.r28 .v2-hero h1 { margin: 0 0 10px; font: 600 26px/1.2 'Segoe UI', var(--r-font, sans-serif); color: #FFFFFF; }
+.r28 .v2-hero p { margin: 0 0 18px; font-size: 17px; line-height: 1.45; color: #E6E6E6; }
+.r28 .v2-hero p b { color: #4DAAFC; font-weight: 600; }
+.r28 .v2-shot { position: relative; flex: 1 1 auto; align-self: stretch; min-height: 60px; margin-right: -10%; border: 1px solid #2B2B2B; border-bottom: 0; border-radius: 8px 8px 0 0; background: #181818; display: grid; grid-template-columns: 1fr 30%; grid-template-rows: 18px 1fr; }
+.r28 .v2-shot > i:nth-child(1) { grid-column: 1 / -1; border-bottom: 1px solid #2B2B2B; background: #1F1F1F; border-radius: 8px 8px 0 0; }
+.r28 .v2-shot > i:nth-child(2) { background: repeating-linear-gradient(180deg, transparent 0 9px, rgba(86, 156, 214, .22) 9px 13px, transparent 13px 18px); margin: 10px 14px; }
+.r28 .v2-shot > i:nth-child(3) { border-left: 1px solid #2B2B2B; background: repeating-linear-gradient(180deg, transparent 0 10px, rgba(204, 204, 204, .12) 10px 14px, transparent 14px 22px); padding: 10px; background-clip: content-box; }
+.r28 .v2-shot > i:nth-child(n+4) { display: none; }
+.r28 .v2-acc { margin-top: 12px; }
+.r28 .v2-hl { box-shadow: 0 0 0 2px rgba(250, 79, 40, .5); border-radius: 4px; animation: g2-fade-up .4s ease-out both; }
+.r28 .g2-setup .g2-st-h .vs-logo { width: 34px; height: 34px; flex: none; }
+.r28 .g2-fit[data-narrow="1"] .v2-top > span { display: none; }
+.r28 .g2-fit[data-narrow="1"] .v2-hero { padding: 18px 16px 0; }
+.r28 .g2-fit[data-narrow="1"] .v2-shot { margin-right: 0; }
+.r28 .v2-top .vs-ico { width: 16px; height: 16px; flex: none; }
+.r28 .v2-top > span { white-space: nowrap; }
+/* меню File: слева колонка галочки, как в VS Code */
+.r28 .vs-drop.is-file { left: 20px; min-width: 270px; }
+.r28 .vs-di > span:first-child { display: inline-flex; align-items: center; }
+.r28 .vs-chk { display: inline-grid; place-items: center; width: 18px; margin-left: -4px; }
+.r28 .vs-chk .vs-ico { width: 13px; height: 13px; }
+.r28 .vs-drop.is-file { padding: 3px; }
+.r28 .vs-drop.is-file .vs-di { padding: 1px 10px; line-height: 1.32; font-size: 11.5px; }
+.r28 .vs-drop.is-file .vs-sep { margin: 3px 0; }
+
+/* ── Показ «Папка и файлы»: Explorer, новая вкладка файла, окно Windows, вопрос о доверии ── */
+.r28 .vs-side.is-on { display: flex; flex-direction: column; width: 210px; animation: g2-fade-up .35s ease-out both; }
+.r28 .vs-sec { display: flex; align-items: center; justify-content: space-between; padding: 3px 6px 3px 6px; font-size: 11px; font-weight: 700; color: #CCCCCC; }
+.r28 .vs-sec-b { display: inline-flex; gap: 2px; }
+.r28 .vs-sb { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; color: #CCCCCC; }
+.r28 .vs-sb .vs-ico { width: 15px; height: 15px; }
+.r28 .vs-sb.is-aim { background: #3C3C3C; box-shadow: none; }
+.r28 .vs-tree { display: flex; flex-direction: column; }
+.r28 .vs-tf { display: flex; align-items: center; gap: 6px; padding: 2px 8px 2px 20px; color: #CCCCCC; font-size: 12.5px; white-space: nowrap; animation: g2-fade-up .3s ease-out both; }
+.r28 .vs-tf.is-sel { background: #37373D; box-shadow: inset 0 0 0 1px #0078D4; }
+.r28 .vs-nin { flex: 1; min-width: 0; padding: 0 4px; background: #313131; border: 1px solid #0078D4; color: #FFFFFF; }
+.r28 .vs-ed { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; animation: g2-fade-up .3s ease-out both; }
+.r28 .vs-tab { font-size: 12.5px; }
+.r28 .vs-crumb .vs-fi { margin: 0 3px 0 2px; }
+.r28 .g2-fit[data-narrow="1"] .vs-side.is-on { display: flex; width: 140px; }
+
+/* окно Windows «Select Folder» — светлое, как в Windows 11 */
+.r28 .w2-back { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(0, 0, 0, .35); animation: g2-fade-up .25s ease-out both; }
+.r28 .w2-dlg { width: min(640px, 92%); height: min(400px, 84%); display: flex; flex-direction: column; background: #FFFFFF; color: #1B1B1B; border: 1px solid #C8C8C8; border-radius: 8px; box-shadow: 0 18px 50px rgba(0, 0, 0, .45); font: 400 12px/1.35 'Segoe UI', var(--r-font, Inter, sans-serif); overflow: hidden; animation: g2-pop-big .3s cubic-bezier(.2, .8, .3, 1.1) both; }
+.r28 .w2-t { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #F3F3F3; }
+.r28 .w2-t .vs-logo { width: 14px; height: 14px; }
+.r28 .w2-t span { flex: 1; }
+.r28 .w2-t i { font-style: normal; color: #444; }
+.r28 .w2-bar { display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: #F3F3F3; border-bottom: 1px solid #E5E5E5; }
+.r28 .w2-nav { color: #888; letter-spacing: 4px; white-space: nowrap; }
+.r28 .w2-addr { flex: 1; min-width: 0; padding: 4px 10px; background: #FFFFFF; border: 1px solid #E0E0E0; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r28 .w2-find { flex: 0 0 120px; padding: 4px 10px; background: #FFFFFF; border: 1px solid #E0E0E0; border-radius: 4px; color: #888; white-space: nowrap; }
+.r28 .w2-tools { display: flex; align-items: center; gap: 14px; padding: 5px 12px; border-bottom: 1px solid #E5E5E5; color: #333; }
+.r28 .w2-nf { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 4px; }
+.r28 .w2-nf .vs-ico { width: 15px; height: 15px; color: #C99A2E; }
+.r28 .w2-nf.is-aim { background: #E5F1FB; }
+.r28 .w2-main { flex: 1 1 auto; min-height: 0; display: flex; }
+.r28 .w2-left { flex: none; width: 120px; display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-right: 1px solid #E5E5E5; color: #333; }
+.r28 .w2-left span { padding: 3px 6px; border-radius: 4px; }
+.r28 .w2-left span.is-gap { margin-top: 8px; }
+.r28 .w2-list { flex: 1 1 auto; min-width: 0; padding: 2px 6px; overflow: hidden; }
+.r28 .w2-h, .r28 .w2-r { display: grid; grid-template-columns: 18px 1fr 110px; align-items: center; gap: 8px; padding: 3px 6px; }
+.r28 .w2-h { grid-template-columns: 1fr 110px; padding-left: 32px; color: #666; border-bottom: 1px solid #EEE; }
+.r28 .w2-r small { color: #777; font-size: 11px; }
+.r28 .w2-dir { width: 16px; height: 12px; border-radius: 2px; background: linear-gradient(#F8D775, #E9B949); box-shadow: inset 0 3px 0 #F3C64F; }
+.r28 .w2-r.is-new { animation: g2-fade-up .3s ease-out both; }
+.r28 .w2-r.is-sel, .r28 .w2-r.is-aim { background: #CCE8FF; box-shadow: none; border-radius: 3px; }
+.r28 .w2-ren { padding: 0 3px; border: 1px solid #0067C0; background: #FFFFFF; }
+.r28 .w2-foot { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #F3F3F3; border-top: 1px solid #E5E5E5; }
+.r28 .w2-in { flex: 1; min-width: 0; height: 24px; padding: 3px 8px; background: #FFFFFF; border: 1px solid #D0D0D0; border-bottom-color: #0067C0; border-radius: 4px; }
+.r28 .w2-btn { padding: 4px 14px; border: 1px solid #D0D0D0; border-radius: 4px; background: #FBFBFB; white-space: nowrap; }
+.r28 .w2-btn.is-main { background: #0067C0; border-color: #0067C0; color: #FFFFFF; }
+.r28 .w2-btn.is-main.is-aim { background: #1975C5; box-shadow: 0 0 0 2px rgba(0, 103, 192, .35); }
+
+/* вопрос VS Code о доверии к папке */
+.r28 .vs-tback { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(0, 0, 0, .45); animation: g2-fade-up .25s ease-out both; }
+.r28 .vs-trust { width: min(470px, 90%); padding: 18px 20px 16px; background: #252526; border: 1px solid #454545; border-radius: 8px; color: #CCCCCC; box-shadow: 0 18px 50px rgba(0, 0, 0, .5); font-size: 12.5px; animation: g2-pop-big .3s cubic-bezier(.2, .8, .3, 1.1) both; }
+.r28 .vs-tr-h { display: flex; align-items: center; gap: 12px; }
+.r28 .vs-tr-h b { color: #FFFFFF; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.r28 .vs-tr-i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; color: #3794FF; }
+.r28 .vs-tr-i .vs-ico { width: 32px; height: 32px; }
+.r28 .vs-trust p { margin: 10px 0 10px 48px; color: #BBBBBB; }
+.r28 .vs-tr-c { display: flex; align-items: center; gap: 8px; margin-left: 48px; color: #CCCCCC; }
+.r28 .vs-tr-c i { width: 12px; height: 12px; border: 1px solid #6B6B6B; border-radius: 3px; background: #313131; }
+.r28 .vs-tr-f { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.r28 .vs-tr-b { padding: 5px 12px; border-radius: 4px; background: #313131; border: 1px solid #454545; color: #CCCCCC; white-space: nowrap; }
+.r28 .vs-tr-b.is-main { background: #0078D4; border-color: #0078D4; color: #FFFFFF; }
+.r28 .w2-lk { display: flex; align-items: center; gap: 6px; }
+.r28 .w2-lk.is-on { background: #E5F1FB; }
+.r28 .w2-lk.is-aim { background: #E5F1FB; box-shadow: 0 0 0 1px #99C9EF; }
+.r28 .w2-dir.is-desk { width: 13px; height: 10px; border-radius: 1px; background: #3A96DD; box-shadow: inset 0 -2px 0 #1D6FB5; }
+.r28 .vs-ico { stroke-width: 1.2; }
+.r28 .vs-act i .vs-ico { width: 24px; height: 24px; }
+
+/* редактор: HTML и CSS печатаются по строке (12.12.2026: «покажи как написать структуру html и как подключить css») */
+.r28 .vs-ed .vs-code { padding: 4px 0 0; font-size: 13px; color: #CCCCCC; }
+.r28 .vs-ed .vs-code > div { min-height: 1.6em; }
+.r28 .vs-ed .vs-code .g2-caret { width: 2px; height: 16px; margin-left: 1px; padding: 0; background: #AEAFAD; vertical-align: -3px; }
+.r28 .vs-ed .vs-code .t-s { color: #CE9178; }
+.r28 .vs-ed .vs-code .t-sel { color: #D7BA7D; }
+.r28 .vs-ed .vs-code .t-v { color: #CE9178; }
+.r28 .vs-ed .vs-code > div.is-new { background: rgba(250, 79, 40, .1); box-shadow: inset 2px 0 0 #FA4F28; }
+.r28 .vs-tab.is-aim { box-shadow: inset 0 0 0 1px #FA4F28; }
+.r28 .vs-tf.is-aim { box-shadow: inset 0 0 0 1px #FA4F28; }
+/* сайт в браузере поверх VS Code */
+.r28 .vs-prev { position: absolute; right: 4%; bottom: 9%; z-index: 25; width: min(330px, 46%); height: min(190px, 52%); animation: g2-pop-big .35s cubic-bezier(.2, .8, .3, 1.1) both; }
+.r28 .vs-prev > .g2-win { width: 100%; height: 100%; box-shadow: 0 16px 40px rgba(0, 0, 0, .45); }
+.r28 .vs-prev .g2-addr { font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r28 .vs-site { padding: 14px 18px; background: #FFFFFF; height: 100%; }
+.r28 .vs-site h1 { margin: 0; font: 700 26px/1.2 'Times New Roman', serif; color: orange; }
+
+/* подсказка Emmet под строкой «!» */
+.r28 .vs-ed .vs-code { position: relative; }
+.r28 .vs-sug { position: absolute; left: 52px; top: calc(4px + 1.6em); z-index: 5; width: 300px; padding: 2px; background: #202020; border: 1px solid #454545; border-radius: 4px; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); animation: g2-fade-up .2s ease-out both; }
+.r28 .vs-sg { display: flex; align-items: center; gap: 8px; padding: 2px 8px; color: #CCCCCC; border-radius: 3px; }
+.r28 .vs-sg.is-on { background: #04395E; box-shadow: inset 0 0 0 1px #0078D4; }
+.r28 .vs-sg-i { font-weight: 400; color: #CCCCCC; width: 14px; text-align: center; }
+.r28 .vs-sg span { flex: 1; }
+.r28 .vs-sg span b { color: #2AAAFF; }
+.r28 .vs-sg small { color: #9D9D9D; font-size: 11.5px; }
+.r28 .vs-ed .vs-code { overflow: hidden; }
+.r28 .vs-ed .vs-code > div.vs-sug { display: block; min-height: 0; font-family: 'Segoe UI', var(--r-font, Inter, sans-serif); font-size: 12.5px; }
+.r28 .vs-sg-i { display: inline-grid; place-items: center; color: #CCCCCC; }
+.r28 .vs-sg-i .vs-ico { width: 13px; height: 13px; }
+.r28 .vs-prev { right: 3%; bottom: 3%; width: min(290px, 44%); height: min(130px, 34%); }
+.r28 .vs-site { padding: 10px 16px; }
+
+/* Extensions и Live Server */
+.r28 .vs-ai { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 4px; }
+.r28 .vs-ai.is-aim { box-shadow: inset 0 0 0 1px #FA4F28; }
+.r28 .vs-extp { width: 250px; }
+.r28 .vs-ext-q { margin: 2px 10px 8px; padding: 3px 8px; min-height: 22px; background: #313131; border: 1px solid #0078D4; border-radius: 2px; color: #CCCCCC; font-size: 12.5px; white-space: nowrap; overflow: hidden; }
+.r28 .vs-ph { color: #8B8B8B; }
+.r28 .vs-ext-list { display: flex; flex-direction: column; animation: g2-fade-up .3s ease-out both; }
+.r28 .vs-ext { display: flex; gap: 10px; padding: 8px 10px; color: #CCCCCC; }
+.r28 .vs-ext.is-sel { background: #37373D; }
+.r28 .vs-ext-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #41205F; color: #FFFFFF; }
+.r28 .vs-ext-ic .vs-ico { width: 24px; height: 24px; }
+.r28 .vs-ext-ic.is-dim { background: #1E4A7A; }
+.r28 .vs-ext-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.r28 .vs-ext-t b { font-size: 12.5px; color: #FFFFFF; font-weight: 600; }
+.r28 .vs-ext-t small { font-size: 11px; color: #9D9D9D; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r28 .vs-ext-f { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.r28 .vs-ext-f em { font-style: normal; font-size: 11px; color: #CCCCCC; font-weight: 600; }
+.r28 .vs-ext-b { padding: 1px 7px; border-radius: 2px; background: #0078D4; color: #FFFFFF; font-size: 11px; }
+.r28 .vs-ext-b.is-run { background: #2B5E8C; }
+.r28 .vs-ext-b.is-aim { box-shadow: 0 0 0 2px #FA4F28; }
+.r28 .vs-ext-g { display: grid; place-items: center; color: #CCCCCC; }
+.r28 .vs-ext-g .vs-ico { width: 14px; height: 14px; }
+.r28 .vs-golive { display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; height: 100%; color: #FFFFFF; white-space: nowrap; }
+.r28 .vs-golive .vs-ico { width: 13px; height: 13px; }
+.r28 .vs-golive.is-aim { background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1px #FA4F28; }
+.r28 .vs-golive.is-new { animation: g2-fade-up .4s ease-out both; }
+.r28 .vs-site.is-reload { animation: vs-reload .5s ease-out both; }
+@keyframes vs-reload { 0% { opacity: 0; } 100% { opacity: 1; } }
+.r28 .vs-side.is-on.vs-extp { width: 290px; }
+.r28 .vs-ext-f em, .r28 .vs-ext-b { white-space: nowrap; }
+.r28 .g2-fit[data-narrow="1"] .vs-side.is-on.vs-extp { width: 200px; }
+.r28 .vs-prev { right: 2.5%; bottom: calc(22px + 4%); width: min(260px, 40%); height: min(125px, 32%); }
+.r28 .vs-prev { top: 64px; bottom: auto; right: 2.5%; }
+/* после Go Live браузер — на всё окно, потом отъезжает в угол */
+.r28 .vs-prev { transition: top .5s ease, right .5s ease, width .5s ease, height .5s ease; }
+.r28 .vs-prev.is-full { top: 0; right: 0; width: 100%; height: 100%; z-index: 40; }
+.r28 .vs-prev.is-full > .g2-win { border-radius: 8px; }
+.r28 .vs-prev.is-full .vs-site { padding: 18px 24px; }
+.r28 .vs-prev.is-full .vs-site h1 { font-size: 32px; }
+.r28 .vs-prev.is-full .g2-addr { font-size: 12px; }
+/* 12.12.2026: «страшные сообщения» и Git Bash по умолчанию (экран sb), терминал в папке проекта (экран sk) */
+.r28 .vs-tb .g2-c-err { color: #F48771; white-space: pre-wrap; }
+.r28 .vs-tb > div { white-space: pre-wrap; }
+.r28 .vs-plus-b { padding: 0 3px; border-radius: 3px; }
+.r28 .g2-in { position: relative; }
+.r28 .g2-vsc { transition: opacity .35s ease, transform .35s ease; }
+.r28 .g2-vsc.is-off { opacity: 0; transform: scale(.96); pointer-events: none; }
+.r28 .w2-desk { position: absolute; inset: 0; z-index: 40; display: grid; grid-template-columns: repeat(auto-fill, 92px); grid-auto-rows: 92px; align-content: start; gap: 6px; padding: 18px;
+  background: radial-gradient(120% 90% at 70% 30%, #3B82C4 0%, #1E4F8A 55%, #123766 100%); border-radius: 8px; animation: g2-fade-up .3s ease-out both; }
+.r28 .w2-dicon { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 6px; color: #fff; font: 400 12px/1.2 'Segoe UI', var(--r-font, sans-serif); text-align: center; }
+.r28 .w2-dicon small { font-size: 11.5px; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+.r28 .w2-dicon.is-dim b.w2-dir { width: 42px; height: 32px; border-radius: 4px; }
+.r28 .w2-dlogo { display: grid; place-items: center; width: 44px; height: 44px; }
+.r28 .w2-dlogo svg { width: 42px !important; height: 42px !important; }
+.r28 .vs-qp { position: absolute; z-index: 25; top: 34px; left: 0; right: 0; margin: 0 auto; width: min(520px, 86%); padding: 6px; background: #222222; border: 1px solid #454545; border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .55); animation: g2-drop .18s ease-out both; transform-origin: top; }
+.r28 .vs-qp-in { padding: 5px 8px; margin-bottom: 4px; border: 1px solid #0078D4; border-radius: 4px; background: #313131; color: #9D9D9D; }
+.r28 .vs-qp-it { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 4px; color: #CCCCCC; }
+.r28 .vs-qp-it small { margin-left: auto; color: #8B949E; }
+.r28 .vs-qp-it.is-cur { background: #04395E; }
+.r28 .vs-tf.is-dir { color: #CCCCCC; }
+.r28 .vs-chev { display: inline-block; width: 14px; margin-right: 2px; font-style: normal; color: #8B949E; text-align: center; }

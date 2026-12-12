@@ -237,6 +237,9 @@ writeFileSync(root + 'canon/tilda/canon-v1.jsx', text);
 // Модуль JavaScript — тот же канон (26.11.2026: облик «Редактор», как HTML и CSS; голос по языку урока).
 mkdirSync(root + 'canon/javascript', { recursive: true });
 writeFileSync(root + 'canon/javascript/canon-v1.jsx', text);
+// Курс «Git и GitHub» — тот же канон (11.12.2026: облик «Редактор», голос по языку урока; курс идёт после JavaScript).
+mkdirSync(root + 'canon/git', { recursive: true });
+writeFileSync(root + 'canon/git/canon-v1.jsx', text);
 console.log('canon/html/canon-v1.jsx —', out.length, 'строк');
 
 function swapTts() {

@@ -1,0 +1,10 @@
+/* Урок 12: вкладки двух компьютеров */
+.r28 .g12-tabs { display: flex; gap: 6px; flex: none; }
+.r28 .g12-tab { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid #E5E7EB; background: #fff; font: 600 13.5px/1.2 var(--r-font); color: #374151; cursor: pointer; }
+.r28 .g12-tab:disabled { cursor: default; }
+.r28 .g12-tab.is-on { border-color: #FA4F28; background: #FFF1EC; color: #C2410C; }
+.r28 .g12-tab:not(:disabled):not(.is-on) { border-style: dashed; border-color: #FA4F28; }
+.r28 .g12-ico { width: 16px; height: 16px; background: currentColor; flex: none;
+  -webkit-mask: no-repeat center / contain; mask: no-repeat center / contain; }
+.r28 .g12-ico.is-home { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5 1 7.5h2v7h4v-4.5h2v4.5h4v-7h2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5 1 7.5h2v7h4v-4.5h2v4.5h4v-7h2z'/%3E%3C/svg%3E"); }
+.r28 .g12-ico.is-school { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1 0 5l8 4 6-3v4h2V5zM3 8.5V12c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V8.5L8 11z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1 0 5l8 4 6-3v4h2V5zM3 8.5V12c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V8.5L8 11z'/%3E%3C/svg%3E"); }

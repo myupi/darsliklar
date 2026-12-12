@@ -1,0 +1,38 @@
+/* Урок 4, экран sv (12.12.2026): окно VS Code с буквами Git — U, A, M у файлов, число на Source Control. Тема Dark Modern. */
+.r28 .kz-scene.gk-scene:has(> .v4-win) { grid-template-columns: minmax(0, 1fr); }
+.r28 .v4-win { grid-column: 1 / -1; width: min(100%, 920px); margin: 0 auto; background: #1F1F1F; color: #CCCCCC; border: 1px solid #2B2B2B; border-radius: 8px; overflow: hidden;
+  font: 400 13px/1.4 'Segoe UI', var(--r-font, Inter, system-ui, sans-serif); box-shadow: 0 12px 32px rgba(15, 23, 42, .28); }
+.r28 .v4-top { display: flex; align-items: center; gap: 12px; height: 32px; padding: 0 10px; background: #181818; border-bottom: 1px solid #2B2B2B; font-size: 12.5px; }
+.r28 .v4-logo { width: 14px; height: 14px; border-radius: 3px; background: linear-gradient(135deg, #1F9CF0, #0065A9); }
+.r28 .v4-cc { margin: 0 auto; padding: 2px 60px; border: 1px solid #3C3C3C; border-radius: 6px; background: #252526; color: #9D9D9D; }
+.r28 .v4-main { display: grid; grid-template-columns: 44px 250px minmax(0, 1fr); min-height: 300px; }
+.r28 .v4-act { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 6px; background: #181818; border-right: 1px solid #2B2B2B; }
+.r28 .v4-act > i { position: relative; display: grid; place-items: center; width: 44px; height: 40px; color: #858585; border-left: 2px solid transparent; transition: color .2s, background .2s; }
+.r28 .v4-act > i.is-on { color: #E7E7E7; border-left-color: #0078D4; }
+.r28 .v4-act > i.is-aim { background: rgba(250, 79, 40, .18); color: #fff; box-shadow: inset 0 0 0 2px #FA4F28; border-radius: 6px; }
+.r28 .v4-ico { width: 22px; height: 22px; }
+.r28 .v4-badge { position: absolute; right: 5px; bottom: 5px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #0078D4; color: #fff;
+  font: 700 10px/16px 'Segoe UI', var(--r-font, sans-serif); text-align: center; animation: v4-pop .35s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes v4-pop { from { transform: scale(.3); } to { transform: none; } }
+.r28 .v4-side { padding: 0 0 8px; background: #181818; border-right: 1px solid #2B2B2B; overflow: hidden; }
+.r28 .v4-sh { padding: 9px 14px 6px; font-size: 11px; letter-spacing: .04em; color: #BBBBBB; }
+.r28 .v4-sec { padding: 3px 10px; font-size: 11.5px; font-weight: 700; color: #CCCCCC; }
+.r28 .v4-sec b { margin-left: 6px; padding: 0 6px; border-radius: 9px; background: #616161; color: #fff; font-size: 10.5px; }
+.r28 .v4-f { display: flex; align-items: center; gap: 6px; padding: 2px 10px 2px 22px; color: #CCCCCC; white-space: nowrap; transition: color .3s; }
+.r28 .v4-f.is-deep { padding-left: 38px; }
+.r28 .v4-f.is-dir { padding-left: 10px; }
+.r28 .v4-f > span { overflow: hidden; text-overflow: ellipsis; }
+.r28 .v4-f small { color: #8B949E; font-size: 11px; }
+.r28 .v4-chev { font-style: normal; color: #8B949E; width: 12px; text-align: center; }
+.r28 .v4-l { margin-left: auto; font-style: normal; font-weight: 700; font-size: 12px; animation: v4-pop .3s ease-out both; }
+.r28 .v4-dot { margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.r28 .v4-f.is-U { color: #73C991; } .r28 .v4-f.is-A { color: #81B88B; } .r28 .v4-f.is-M { color: #E2C08D; } .r28 .v4-f.is-D { color: #C74E39; }
+.r28 .v4-fi { display: inline-grid; place-items: center; width: 16px; font: 700 10px/1 Consolas, monospace; }
+.r28 .v4-fi.is-html { color: #E37933; } .r28 .v4-fi.is-css { color: #519ABA; }
+.r28 .v4-fi.is-img { width: 11px; height: 9px; border-radius: 2px; background: #A074C4; margin: 0 2px; }
+.r28 .v4-msg { margin: 2px 12px 6px; padding: 4px 8px; border: 1px solid #3C3C3C; border-radius: 4px; background: #313131; color: #8B949E; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r28 .v4-cbtn { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 12px 8px; padding: 4px; border-radius: 4px; background: #0078D4; color: #fff; font-size: 12.5px; }
+.r28 .v4-cbtn .v4-ico { width: 15px; height: 15px; }
+.r28 .v4-panel { display: flex; min-width: 0; padding: 8px; background: #1F1F1F; }
+.r28 .v4-panel .gk-term { flex: 1; border-radius: 6px; }
+.r28 .v4-panel .gk-term-b { max-height: min(40dvh, 320px); }
