@@ -578,6 +578,9 @@ Object.assign(SPOKEN, { help: 1, hints: 1, hints1: 1, hints2: 1, hints3: 1, why:
 /*@FILE:gen/bs-css.jsx@*/
 
 /*@FILE:../mysh/mysh.jsx@*/
+/*@FILE:../bs1/bs-codeglide.jsx@*/
+
+/*@FILE:../bs1/bs-max.jsx@*/
 
 /*@FILE:bs2-kit.jsx@*/
 
@@ -593,5 +596,6 @@ const LESSON_CSS = CANON_SCREEN_CSS + `
 /*@FILE:gen/r28.css@*/
 /*@FILE:../mysh/mysh.css@*/
 /*@FILE:../bs1/bs1.css@*/
+/*@FILE:../bs1/bs-max.css@*/
 /*@FILE:bs2.css@*/
 `;

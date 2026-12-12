@@ -524,7 +524,10 @@ function BpPage({ full, frameRef, fit = true, flash, onApply, vw }) {
       // телефон целиком: вся страница видна, уменьшенная; что шире телефона — обрезано краем (красная черта)
       requestAnimationFrame(() => {
         const H = Math.max(80, Math.ceil(doc.body.getBoundingClientRect().height));
-        const k2 = Math.min(bw / vw, bh / H);
+        // Телефон, широкая страница (800 px): не мельче 0,55 — в 0,4 текст был 5–6 px; что не влезло, окно листается вбок
+        // и вниз (проход ученика по модулю, 11.12.2026).
+        const kMin = (window.innerWidth || 1000) < 760 && vw > 600 ? 0.55 : 0;
+        const k2 = Math.max(kMin, Math.min(bw / vw, bh / H));
         const over = doc.documentElement.scrollWidth > vw + 1;
         setPh((p) => (p && Math.abs(p.k - k2) < 0.004 && p.h === H && p.over === over ? p : { k: k2, h: H, over }));
       });
@@ -542,14 +545,35 @@ function BpPage({ full, frameRef, fit = true, flash, onApply, vw }) {
   useEffect(() => { apply(); }, [apply, ok]);
   const setRef = (el) => { fr.current = el; if (frameRef) frameRef.current = el; };
   const w = bw ? bw / k : 0;
-  const ml = vw && ph ? Math.max(0, Math.round((bw - vw * ph.k) / 2)) : 0;
+  const roll = !!(vw && ph && (vw * ph.k > bw + 1 || ph.h * ph.k > bh + 1));
+  const ml = vw && ph && !roll ? Math.max(0, Math.round((bw - vw * ph.k) / 2)) : 0;
+  // окно стало листаемым — один раз проехать вправо-вниз и обратно: видно, что дальше есть ещё (11.12.2026)
+  useEffect(() => {
+    const el = box.current;
+    if (!roll || !el || el.__glide || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return undefined;
+    el.__glide = 1;
+    const run = (tx, ty, ms, then) => {
+      const x0 = el.scrollLeft, y0 = el.scrollTop, t0 = performance.now();
+      const step = (t) => { const p = Math.min(1, (t - t0) / ms), e = 0.5 - Math.cos(Math.PI * p) / 2; el.scrollLeft = x0 + (tx - x0) * e; el.scrollTop = y0 + (ty - y0) * e; if (p < 1) requestAnimationFrame(step); else if (then) then(); };
+      requestAnimationFrame(step);
+    };
+    const t = setTimeout(() => run(el.scrollWidth - el.clientWidth, Math.min(el.scrollHeight - el.clientHeight, 160), 900, () => setTimeout(() => run(0, 0, 700), 500)), 800);
+    return () => clearTimeout(t);
+  }, [roll]);
   const style = vw ? (ph ? { width: vw + 'px', height: ph.h + 'px', transform: 'scale(' + ph.k + ')', transformOrigin: '0 0', marginLeft: ml + 'px' } : { width: vw + 'px', visibility: 'hidden' })
     : bw && k !== 1 ? { width: Math.round(w) + 'px', height: Math.max(80, Math.round(bh / k)) + 'px', transform: 'scale(' + k + ')', transformOrigin: '0 0' } : null;
   return (
-    <div ref={box} className={'cp-pagebox' + (flash ? ' cp-in' : '') + (vw ? ' bp-phone' : '')}>
-      <iframe ref={setRef} className="cp-frame" title="page" sandbox="allow-same-origin" srcDoc={BP_SRCDOC} style={style || undefined}
-        onLoad={() => setOk((x) => x + 1)} tabIndex={-1} />
-      {vw && ph ? <i className={'bp-edge' + (ph.over ? ' is-over' : '')} style={{ left: ml + Math.round(vw * ph.k) + 'px', height: Math.round(ph.h * ph.k) + 'px' }} aria-hidden="true" /> : null}
+    <div ref={box} className={'cp-pagebox' + (flash ? ' cp-in' : '') + (vw ? ' bp-phone' : '') + (roll ? ' is-roll' : '')}>
+      {vw ? (
+        <div className="bp-sz" style={roll ? { width: Math.ceil(vw * ph.k) + 'px', height: Math.ceil(ph.h * ph.k) + 'px' } : undefined}>
+          <iframe ref={setRef} className="cp-frame" title="page" sandbox="allow-same-origin" srcDoc={BP_SRCDOC} style={style || undefined}
+            onLoad={() => setOk((x) => x + 1)} tabIndex={-1} />
+          {ph ? <i className={'bp-edge' + (ph.over ? ' is-over' : '')} style={{ left: ml + Math.round(vw * ph.k) + 'px', height: Math.round(ph.h * ph.k) + 'px' }} aria-hidden="true" /> : null}
+        </div>
+      ) : (
+        <iframe ref={setRef} className="cp-frame" title="page" sandbox="allow-same-origin" srcDoc={BP_SRCDOC} style={style || undefined}
+          onLoad={() => setOk((x) => x + 1)} tabIndex={-1} />
+      )}
       {vw ? <span className={'cp-vw' + (vw < 600 ? ' is-phone' : '') + (ph && ph.over ? ' is-over' : '')}>{vw}px</span> : null}
     </div>
   );
@@ -1104,7 +1128,13 @@ function useViewToggle(num, workRef, lineSel, done, drilling, msg, lv, force) {
   useEffect(() => { if (msg || lv > 0) setView('code'); }, [msg, lv]);
   return { many, view, setView };
 }
-const ViewToggle = ({ vt }) => (vt.many ? <div className="vt-row"><SegToggle value={vt.view} onChange={vt.setView} options={VT_OPTS} /></div> : null);
+// QA 12.12.2026: на телефоне в «Kod» списка условий нет (он в «Natija»), а подсказка зовёт «посмотри на список» —
+// на кнопке «Natija» счёт условий «1/4», чтобы было видно, где список и сколько уже выполнено.
+const ViewToggle = ({ vt, badge }) => {
+  if (!vt.many) return null;
+  const opts = badge ? VT_OPTS.map((o) => (o.v === 'result' ? { ...o, label: L3(o.label.uz + ' · ' + badge, o.label.ru + ' · ' + badge, o.label.en + ' · ' + badge) } : o)) : VT_OPTS;
+  return <div className="vt-row"><SegToggle value={vt.view} onChange={vt.setView} options={opts} /></div>;
+};
 
 function CpTaskScreen({ p, cfg }) {
   const pick = usePick();
@@ -1153,7 +1183,7 @@ function CpTaskScreen({ p, cfg }) {
       hint={(drilling ? cpDrillHint(cfg, Math.min(3, dlv + 1)) : cfg.C.hints[Math.min(3, lv + 1) - 1]) || cfg.C.ask} nav={navOf(p, t.canGo)}>
       <Sheet cls={'cp-sheet cp-' + cfg.id + (cfg.big ? ' is-big' : '')}>
         <KzAsk text={ask} hint={rec.done ? null : hint} err={!!t.msg} />
-        <ViewToggle vt={vt} />
+        <ViewToggle vt={vt} badge={spec.list && !rec.done ? spec.list.filter((x, i) => marks[i]).length + '/' + spec.list.length : null} />
         <div ref={workRef} className={'cp-work' + (cfg.big ? ' is-big' : '') + (htmlAid ? ' has-html' : '') + (docs && !rec.done ? ' has-docs' : '') + (spec.vw || cfg.vw ? ' has-phone' : '') + (vt.many ? ' has-vt is-v-' + vt.view : '')} data-qa={qa}>
           <div className="cp-side">
             <CpBrowser tabs={tabs} cur={cfg.num - 1} flash={t.flash}>

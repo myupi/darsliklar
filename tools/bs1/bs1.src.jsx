@@ -385,6 +385,9 @@ Object.assign(NOT_SPOKEN_IN, { items: { k: 1 }, rounds: { k: 1, ask: 1 } });
 /*@FILE:gen/bs-css.jsx@*/
 
 /*@FILE:../mysh/mysh.jsx@*/
+/*@FILE:../bs1/bs-codeglide.jsx@*/
+
+/*@FILE:../bs1/bs-max.jsx@*/
 
 /*@FILE:bs1-screens.jsx@*/
 
@@ -398,4 +401,5 @@ const LESSON_CSS = CANON_SCREEN_CSS + `
 /*@FILE:gen/r28.css@*/
 /*@FILE:../mysh/mysh.css@*/
 /*@FILE:bs1.css@*/
+/*@FILE:bs-max.css@*/
 `;

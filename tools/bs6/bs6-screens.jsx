@@ -543,6 +543,9 @@ function W1({ p }) {
   const o = { cont: 'container', row: 'row', cols: COLS3(v || null) };
   const L = gridLines(pick, o);
   L[2] = { k: 'f', d: 2, cls: 'b1-line is-hl', parts: clsParts({ tag: 'div', attrs: [], field, text: '…' + pick(C.site.b1) + '…', close: true }) };
+  // Поле одно, а class встаёт во все три колонки: пока поле пустое, в строках 4–5 его бледная копия «col…» — видно, что
+  // написанное попадёт и сюда (проход ученика по модулю, 11.12.2026: «для всех трёх», а поле одно).
+  if (!solved && !v) [3, 4].forEach((i, j) => { L[i] = { k: 'g' + j, d: 2, cls: 'b1-line b2-cut', parts: clsParts({ tag: 'div', attrs: [], field: <span key="gh" className="b6-ghost">col…</span>, text: '…' + pick(C.site[BLOCK_KEYS[j + 1]]) + '…', close: true }) }; });
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={hintAt(Math.min(3, lad.lv + 1), c.hints) || c.ask} nav={navOf(p, canGo)}>
       <Sheet cls="b1-sheet kz-typed">

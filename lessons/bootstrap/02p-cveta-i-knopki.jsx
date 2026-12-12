@@ -907,7 +907,7 @@ const ttsPlain = (s, lang) => {
   return t.replace(/[ \t]+([.,!?;:])/g, '$1').replace(/[ \t]{2,}/g, ' ');
 };
 const sanitizeForTts = (text, lang) =>
-  ttsPlain(sayHideCut(String(text || '')), lang)
+  ttsPlain(sayHideCut(String(text || '').replace(/\u2060/g, '')), lang)
     .replace(/\*\*/g, '')
     .replace(/[«»"“”]/g, '')
     .replace(/\s*→\s*/g, ', ')
@@ -1318,7 +1318,11 @@ function useAudioEngine(ttsApiBase, lang) {
     list.forEach((fn) => { try { fn(); } catch (e) { /* no-op */ } });
   }, []);
 
+  // 10.12.2026: поколение реплики из частей (joinL) — stop() и abort() обрывают и её хвост (swapSayParts).
+  const partGen = useRef(0);
+  const speakSelf = useRef(null);
   const stop = useCallback(() => {
+    partGen.current += 1;
     const a = elRef.current;
     if (a) { try { a.onended = null; a.onerror = null; a.pause(); } catch (e) { /* no-op */ } }
     // резервный голос обрывается вместе с основным, иначе он договаривает
@@ -1332,6 +1336,7 @@ function useAudioEngine(ttsApiBase, lang) {
   // резольвятся, а выбрасываются. stop() их закрывает, и урок думает, что
   // реплика договорена, — экран уехал бы вперёд вместо перезапуска.
   const abort = useCallback(() => {
+    partGen.current += 1;
     const a = elRef.current;
     if (a) { try { a.onended = null; a.onerror = null; a.pause(); } catch (e) { /* no-op */ } }
     if (localVoiceOk()) { try { stopSpeechKeepAlive(); window.speechSynthesis.cancel(); } catch (e) { /* no-op */ } }
@@ -1350,6 +1355,13 @@ function useAudioEngine(ttsApiBase, lang) {
   mutedRef.current = muted;
 
   const speak = useCallback((text, gender) => {
+    // 10.12.2026: реплика из частей (joinL) — части подряд, каждая своей записью (swapSayParts).
+    const raw = String(text || '');
+    if (raw.indexOf('\u2060') >= 0 && speakSelf.current) {
+      const parts = raw.split('\u2060').map((x) => x.trim()).filter(Boolean);
+      const gen = partGen.current;
+      return parts.reduce((p, x) => p.then(() => (partGen.current === gen ? speakSelf.current(x, gender) : undefined)), Promise.resolve());
+    }
     const clean = sanitizeForTts(text, lang);
     if (!clean) return Promise.resolve();
     const est = estimateMs(clean) / TTS_RATE;   // КУРС HTML: реплика звучит медленнее — и страховка дольше
@@ -1595,6 +1607,7 @@ function useAudioEngine(ttsApiBase, lang) {
       play();
     });
   }, [ttsApiBase, lang, el]);
+  speakSelf.current = speak;
 
   // ПРОГРЕВ РЕПЛИК. Сервис озвучки синтезирует фразу при первом запросе и
   // кладёт в кэш: новая фраза отвечает за 2–6 с, уже синтезированная — за
@@ -1616,7 +1629,7 @@ function useAudioEngine(ttsApiBase, lang) {
     if (!ttsApiBase || typeof fetch !== 'function') return;
     warmQ.current.forEach((u) => warmed.current.delete(u));
     warmQ.current = [];
-    (texts || []).forEach((t) => {
+    [].concat(...(texts || []).map((t0) => String(t0 || '').split('\u2060'))).forEach((t) => {
       const clean = sanitizeForTts(t, lang);
       if (!clean) return;
       const u = buildTtsUrl(ttsApiBase, markLang(clean, lang), 'f', lang);
@@ -2251,18 +2264,22 @@ function useAdvanceGate(solved, spoken) {
 // и ребёнок за урок не слышит одну похвалу дважды подряд (приём из Dars01).
 // Подбадривание НИКОГДА не выдаёт ответ — оно называет способ.
 // ─────────────────────────────────────────────────────────────────────────────
-const PRAISE = {
-  uz: ['Voy, zo‘r!', 'Ana! Chiqdi!', 'Super!', 'Qoyil!', 'Ura!', 'Zo‘r-ku!'],
-  ru: ['Вау, классно!', 'Есть! Получилось!', 'Супер!', 'Огонь!', 'Ура!', 'Вот это да!'],
-  en: ['Wow, awesome!', 'Yes! You did it!', 'Super!', 'Brilliant!', 'Hooray!', 'Amazing!']
-};
+// 10.12.2026 (контракт ZIP v2): каждая фраза — своя тройка { uz, ru, en }, чтобы сборщик платформы её записал.
+const PRAISE = [
+  { uz: "Voy, zo'r!", ru: 'Вау, классно!', en: 'Wow, awesome!' },
+  { uz: 'Ana! Chiqdi!', ru: 'Есть! Получилось!', en: 'Yes! You did it!' },
+  { uz: 'Super!', ru: 'Супер!', en: 'Super!' },
+  { uz: 'Qoyil!', ru: 'Огонь!', en: 'Brilliant!' },
+  { uz: 'Ura!', ru: 'Ура!', en: 'Hooray!' },
+  { uz: "Zo'r-ku!", ru: 'Вот это да!', en: 'Amazing!' }
+];
 // Слов «нет», «неправильно», «ошибка» здесь нет и быть не может: ошибка в этом
 // курсе означает «попробуй ещё», а не «ты не смог» (требование заказчика).
-const ENCOURAGE = {
-  uz: ['Yana bir bor urinib ko‘ring.', 'Diqqat bilan qarang.', 'Yaqin qoldingiz. Shoshilmang.'],
-  ru: ['Попробуй ещё раз.', 'Посмотри внимательно.', 'Уже близко. Не спеши.'],
-  en: ['Try once more.', 'Take a closer look.', 'You are close. No rush.']
-};
+const ENCOURAGE = [
+  { uz: "Yana bir bor urinib ko'ring.", ru: 'Попробуй ещё раз.', en: 'Try once more.' },
+  { uz: 'Diqqat bilan qarang.', ru: 'Посмотри внимательно.', en: 'Take a closer look.' },
+  { uz: 'Yaqin qoldingiz. Shoshilmang.', ru: 'Уже близко. Не спеши.', en: 'You are close. No rush.' }
+];
 let _praiseIdx = 0;
 let _encIdx = 0;
 
@@ -2271,16 +2288,13 @@ let _encIdx = 0;
 // и если положить туда одну строку текущего языка, то после переключения языка
 // ребёнок услышит застрявшую фразу с прошлого. Индекс ротации при этом один на
 // все языки — иначе счётчик убегал бы втрое быстрее.
-const pickAll = (bank, idx) => {
-  const out = {};
-  LANGS.forEach((l) => { const a = bank[l] || bank.ru; out[l] = a[idx % a.length]; });
-  return out;
-};
+const pickAll = (bank, idx) => Object.assign({}, bank[idx % bank.length]);
 const nextPraiseL = () => { const p = pickAll(PRAISE, _praiseIdx); _praiseIdx += 1; return p; };
 const nextEncourageL = () => { const p = pickAll(ENCOURAGE, _encIdx); _encIdx += 1; return p; };
 
-// Склеить две многоязычные реплики в одну, по языкам. Нужно, чтобы похвала и
-// разбор звучали одной фразой, а не двумя запросами к сервису озвучки подряд.
+// Склеить две многоязычные реплики в одну, по языкам. На экране — одна строка; между частями невидимый SAY_PART
+// (U+2060): голос проигрывает части подряд, каждую отдельной записью (10.12.2026, контракт ZIP v2 — swapSayParts).
+const SAY_PART = '\u2060';
 const joinL = (a, b) => {
   const out = {};
   const one = (node, l) => {
@@ -2288,7 +2302,7 @@ const joinL = (a, b) => {
     if (typeof node === 'string') return node;
     return node[l] !== undefined ? node[l] : (node.ru || '');
   };
-  LANGS.forEach((l) => { out[l] = [one(a, l), one(b, l)].filter(Boolean).join(' '); });
+  LANGS.forEach((l) => { out[l] = [one(a, l), one(b, l)].filter(Boolean).join(' ' + SAY_PART); });
   return out;
 };
 
@@ -4103,6 +4117,35 @@ function useLessonRoot({ meta, total, studentName, lang: rawLang, ttsApiBase, tt
 // оборонительно: одна повреждённая запись не должна ронять урок.
 const seenOf = (v) => (v && Array.isArray(v.seen) ? v.seen : []);
 
+// 10.12.2026 (контракт ZIP v2, swapSayParts): реплика → записи очереди. Части joinL — отдельные реплики, слово ученика
+// вырезано (sayHideCut): голос получает фразу ровно такой, какой она записана в исходнике. Реплики без частей и без
+// скрытого слова проходят как были (тот же объект).
+const voiceItems = (text) => {
+  const has = (v) => typeof v === 'string' && (v.indexOf('\u2060') >= 0 || v.indexOf('\u2063') >= 0);
+  if (text == null) return [text];
+  if (typeof text === 'string') {
+    if (!has(text)) return [text];
+    const a = text.split('\u2060').map((x) => sayHideCut(x).trim()).filter(Boolean);
+    return a.length ? a : [''];
+  }
+  if (typeof text !== 'object' || !Object.keys(text).some((k) => has(text[k]))) return [text];
+  const ks = Object.keys(text);
+  let n = 1;
+  ks.forEach((k) => { if (typeof text[k] === 'string') n = Math.max(n, text[k].split('\u2060').length); });
+  const out = [];
+  for (let j = 0; j < n; j += 1) {
+    const o = {};
+    ks.forEach((k) => {
+      const v = text[k];
+      if (typeof v !== 'string') { o[k] = v; return; }
+      const a = v.split('\u2060');
+      o[k] = sayHideCut(a[j] || '').trim();
+    });
+    out.push(o);
+  }
+  return out;
+};
+
 function useVoice(initial) {
   const [list, setList] = useState(() => initial || []);
   const [i, setI] = useState(0);
@@ -4135,7 +4178,7 @@ function useVoice(initial) {
   // (когда предыдущая фраза договорена), либо эффект ниже — если очередь
   // пополнилась в момент, когда всё уже было сказано.
   const say = useCallback((text, pose, who) => {
-    setList((l) => l.concat([{ text, pose: pose || 'rule', who: who || 'bot' }]));
+    setList((l) => l.concat(voiceItems(text).map((t) => ({ text: t, pose: pose || 'rule', who: who || 'bot' }))));
   }, []);
 
   // ПРЕРЫВАЮЩАЯ РЕПЛИКА — реакция на действие ребёнка.
@@ -4150,7 +4193,7 @@ function useVoice(initial) {
   // накопившийся долг. Для итогов экрана по-прежнему say(): их место в конце
   // очереди, и вытеснять они ничего не должны.
   const sayNow = useCallback((text, pose, who) => {
-    const item = { text, pose: pose || 'point', who: who || 'bot' };
+    const items = voiceItems(text).map((t) => ({ text: t, pose: pose || 'point', who: who || 'bot' }));
     // КУРС HTML: похвала героя — с хлопушками и аплодисментами.
     if (pose === 'cheer' || pose === 'celebrate') celebrate();
     const i0 = iRef.current;
@@ -4168,7 +4211,7 @@ function useVoice(initial) {
     // долг из комментариев к давно пройденным действиям не копится — в очереди
     // никогда не больше одной ждущей реакции.
     const busy = spokenRef.current < i0;
-    setList((l) => l.slice(0, busy ? i0 + 1 : i0).concat([item]));
+    setList((l) => l.slice(0, busy ? i0 + 1 : i0).concat(items));
     if (!busy) {
       // Место освободилось — подменяем текущую. Счётчик подмен двигаем, иначе
       // пузырь не заметит, что содержимое стало другим.
@@ -6923,12 +6966,12 @@ const FB = {
   clsDot: L3("So'zdan oldin nuqta turibdi: \u2063{w}\u2064. Nuqta CSS faylida turadi, class ichida esa so'z nuqtasiz yoziladi.", 'Перед словом \u2063{w}\u2064 стоит точка. Точка нужна в CSS-файле, а в class слово пишут без точки.', 'There’s a dot before the word \u2063{w}\u2064. Dots belong in a CSS file; inside class the word goes without a dot.'),
   v5: L3("Bu eski nom, u Bootstrapning oldingi versiyalaridan qolgan: \u2063{w}\u2064. Oltinchisida u ishlamaydi: so'zni saytdan oling.", 'Это старое имя из прошлых версий Bootstrap: \u2063{w}\u2064. В шестой оно не работает: возьми слово с сайта.', 'That’s an old name from earlier Bootstrap versions: \u2063{w}\u2064. It doesn’t work in version 6: take the word from the site.'),
   cssInClass: L3("class ichiga CSS qoidasi yozilgan. Bootstrapda class ichiga qisqa so'z yoziladi, CSS esa Bootstrapning o'zida. So'zni saytdan oling.", 'В class написано CSS-правило. В Bootstrap в class пишут короткое слово, а сам CSS уже внутри Bootstrap. Возьми слово с сайта.', 'A CSS rule is written in class. In Bootstrap, class gets a short word; the CSS is already inside Bootstrap. Take the word from the site.'),
-  cssValue: L3("Bu so'zda CSS qiymati turibdi: \u2063{w}\u2064. Bootstrap so'zi qisqaroq: {n}.", 'В этом слове стоит значение из CSS: \u2063{w}\u2064. Слово Bootstrap короче: {n}.', 'This word contains a CSS value: \u2063{w}\u2064. The Bootstrap word is shorter: {n}.'),
+  cssValue: L3("Bu so'zda CSS qiymati turibdi: \u2063{w}\u2064. \u2060Bootstrap so'zi qisqaroq: {n}.", "В этом слове стоит значение из CSS: \u2063{w}\u2064. \u2060Слово Bootstrap короче: {n}.", "This word contains a CSS value: \u2063{w}\u2064. \u2060The Bootstrap word is shorter: {n}."),
   gapNum: L3("gap so'zidagi son piksel emas: \u2063{w}\u2064. Bu jadvaldagi o'rin, noldan o'n ikkigacha. Saytdagi Gap jadvaliga qarang.", 'Число в gap — не пиксели: \u2063{w}\u2064. Это место в таблице, от нуля до двенадцати. Посмотри таблицу Gap на сайте.', 'The number in gap isn’t pixels: \u2063{w}\u2064. It’s a place in the table, from zero to twelve. Check the Gap table on the site.'),
   bpColon: L3("Bu yerda ekran o'lchami chiziqcha bilan yozilgan: \u2063{w}\u2064. Oltinchi versiyada u so'z oldidan ikki nuqta bilan yoziladi: \u2063{n}\u2064.", 'Здесь размер экрана написан через дефис: \u2063{w}\u2064. В Bootstrap 6 его пишут перед словом через двоеточие: \u2063{n}\u2064.', 'Here the screen size is written with a dash: \u2063{w}\u2064. In Bootstrap 6 it goes before the word with a colon: \u2063{n}\u2064.'),
   col12: L3("Bunday ustun yo'q: \u2063{w}\u2064. Qator o'n ikki bo'lakka bo'linadi, ustun soni birdan o'n ikkigacha bo'ladi.", 'Такой колонки нет: \u2063{w}\u2064. Строка делится на двенадцать частей, у колонки число от одного до двенадцати.', 'There’s no such column: \u2063{w}\u2064. A row is split into twelve parts, so a column number goes from one to twelve.'),
   colorName: L3("Bootstrap rangni oddiy nomi bilan emas, o'z so'zi bilan ataydi. Bunday so'z yo'q: \u2063{w}\u2064. Rang so'zini saytdan oling.", 'Bootstrap называет цвета не обычными именами, а своими словами. Такого слова нет: \u2063{w}\u2064. Возьми слово цвета с сайта.', 'Bootstrap doesn’t use plain color names, it has its own words. There’s no such word: \u2063{w}\u2064. Take the color word from the site.'),
-  clsNear: L3("Bootstrap bunday so'zni bilmaydi: \u2063{w}\u2064. Balki {n} demoqchisiz? Harflarini solishtirib ko'ring.", 'Bootstrap не знает такого слова: \u2063{w}\u2064. Может быть, {n}? Сравни буквы.', 'Bootstrap doesn’t know this word: \u2063{w}\u2064. Did you mean {n}? Compare the letters.'),
+  clsNear: L3("Bootstrap bunday so'zni bilmaydi: \u2063{w}\u2064. \u2060Balki {n} demoqchisiz? \u2060Harflarini solishtirib ko'ring.", "Bootstrap не знает такого слова: \u2063{w}\u2064. \u2060Может быть, {n}? \u2060Сравни буквы.", "Bootstrap doesn’t know this word: \u2063{w}\u2064. \u2060Did you mean {n}? \u2060Compare the letters."),
   clsUnknown: L3("Bootstrap bunday so'zni bilmaydi: \u2063{w}\u2064. Shuning uchun hech narsa o'zgarmadi. So'zni saytdan oling.", 'Bootstrap не знает такого слова: \u2063{w}\u2064. Поэтому ничего не поменялось. Возьми слово с сайта.', 'Bootstrap doesn’t know this word: \u2063{w}\u2064. That’s why nothing changed. Take the word from the site.'),
   // атрибуты data-bs-* (урок 8: карусель, урок 9: меню и окно)
   bsHash: L3("data-bs-target atributida panjara yo'q. id nomiga ishora qilganda oldiga panjara qo'yiladi: \u2063{w}\u2064. Busiz tugma o'z narsasini topmaydi.", 'В data-bs-target нет решётки. Когда указываешь на id, впереди ставится решётка: \u2063{w}\u2064. Без неё кнопка не найдёт свою вещь.', 'There’s no hash in data-bs-target. When you point to an id, a hash goes in front: \u2063{w}\u2064. Without it the button can’t find its target.'),
@@ -9025,7 +9068,9 @@ function useKzLadder(active) {
   }, [pulse]);
   const bump = useCallback(() => setLv((l) => Math.min(3, l + 1)), []);
   const reset = useCallback(() => { setLv(0); asked.current = 0; }, []);
-  return { lv, bump, reset, asked };
+  // clear — новая ступень с нуля (следующий раунд), счёт подсказок для журнала остаётся
+  const clear = useCallback(() => setLv(0), []);
+  return { lv, bump, reset, clear, asked };
 }
 const hintAt = (lv, hints) => (lv > 0 && hints && hints[lv - 1] ? hints[lv - 1] : null);
 const navOf = (p, canGo) => <><BackBtn onPrev={p.prev} /><NextBtn disabled={!canGo} onClick={p.next} /></>;
@@ -9981,7 +10026,10 @@ function BpPage({ full, frameRef, fit = true, flash, onApply, vw }) {
       // телефон целиком: вся страница видна, уменьшенная; что шире телефона — обрезано краем (красная черта)
       requestAnimationFrame(() => {
         const H = Math.max(80, Math.ceil(doc.body.getBoundingClientRect().height));
-        const k2 = Math.min(bw / vw, bh / H);
+        // Телефон, широкая страница (800 px): не мельче 0,55 — в 0,4 текст был 5–6 px; что не влезло, окно листается вбок
+        // и вниз (проход ученика по модулю, 11.12.2026).
+        const kMin = (window.innerWidth || 1000) < 760 && vw > 600 ? 0.55 : 0;
+        const k2 = Math.max(kMin, Math.min(bw / vw, bh / H));
         const over = doc.documentElement.scrollWidth > vw + 1;
         setPh((p) => (p && Math.abs(p.k - k2) < 0.004 && p.h === H && p.over === over ? p : { k: k2, h: H, over }));
       });
@@ -9999,14 +10047,35 @@ function BpPage({ full, frameRef, fit = true, flash, onApply, vw }) {
   useEffect(() => { apply(); }, [apply, ok]);
   const setRef = (el) => { fr.current = el; if (frameRef) frameRef.current = el; };
   const w = bw ? bw / k : 0;
-  const ml = vw && ph ? Math.max(0, Math.round((bw - vw * ph.k) / 2)) : 0;
+  const roll = !!(vw && ph && (vw * ph.k > bw + 1 || ph.h * ph.k > bh + 1));
+  const ml = vw && ph && !roll ? Math.max(0, Math.round((bw - vw * ph.k) / 2)) : 0;
+  // окно стало листаемым — один раз проехать вправо-вниз и обратно: видно, что дальше есть ещё (11.12.2026)
+  useEffect(() => {
+    const el = box.current;
+    if (!roll || !el || el.__glide || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return undefined;
+    el.__glide = 1;
+    const run = (tx, ty, ms, then) => {
+      const x0 = el.scrollLeft, y0 = el.scrollTop, t0 = performance.now();
+      const step = (t) => { const p = Math.min(1, (t - t0) / ms), e = 0.5 - Math.cos(Math.PI * p) / 2; el.scrollLeft = x0 + (tx - x0) * e; el.scrollTop = y0 + (ty - y0) * e; if (p < 1) requestAnimationFrame(step); else if (then) then(); };
+      requestAnimationFrame(step);
+    };
+    const t = setTimeout(() => run(el.scrollWidth - el.clientWidth, Math.min(el.scrollHeight - el.clientHeight, 160), 900, () => setTimeout(() => run(0, 0, 700), 500)), 800);
+    return () => clearTimeout(t);
+  }, [roll]);
   const style = vw ? (ph ? { width: vw + 'px', height: ph.h + 'px', transform: 'scale(' + ph.k + ')', transformOrigin: '0 0', marginLeft: ml + 'px' } : { width: vw + 'px', visibility: 'hidden' })
     : bw && k !== 1 ? { width: Math.round(w) + 'px', height: Math.max(80, Math.round(bh / k)) + 'px', transform: 'scale(' + k + ')', transformOrigin: '0 0' } : null;
   return (
-    <div ref={box} className={'cp-pagebox' + (flash ? ' cp-in' : '') + (vw ? ' bp-phone' : '')}>
-      <iframe ref={setRef} className="cp-frame" title="page" sandbox="allow-same-origin" srcDoc={BP_SRCDOC} style={style || undefined}
-        onLoad={() => setOk((x) => x + 1)} tabIndex={-1} />
-      {vw && ph ? <i className={'bp-edge' + (ph.over ? ' is-over' : '')} style={{ left: ml + Math.round(vw * ph.k) + 'px', height: Math.round(ph.h * ph.k) + 'px' }} aria-hidden="true" /> : null}
+    <div ref={box} className={'cp-pagebox' + (flash ? ' cp-in' : '') + (vw ? ' bp-phone' : '') + (roll ? ' is-roll' : '')}>
+      {vw ? (
+        <div className="bp-sz" style={roll ? { width: Math.ceil(vw * ph.k) + 'px', height: Math.ceil(ph.h * ph.k) + 'px' } : undefined}>
+          <iframe ref={setRef} className="cp-frame" title="page" sandbox="allow-same-origin" srcDoc={BP_SRCDOC} style={style || undefined}
+            onLoad={() => setOk((x) => x + 1)} tabIndex={-1} />
+          {ph ? <i className={'bp-edge' + (ph.over ? ' is-over' : '')} style={{ left: ml + Math.round(vw * ph.k) + 'px', height: Math.round(ph.h * ph.k) + 'px' }} aria-hidden="true" /> : null}
+        </div>
+      ) : (
+        <iframe ref={setRef} className="cp-frame" title="page" sandbox="allow-same-origin" srcDoc={BP_SRCDOC} style={style || undefined}
+          onLoad={() => setOk((x) => x + 1)} tabIndex={-1} />
+      )}
       {vw ? <span className={'cp-vw' + (vw < 600 ? ' is-phone' : '') + (ph && ph.over ? ' is-over' : '')}>{vw}px</span> : null}
     </div>
   );
@@ -10561,7 +10630,13 @@ function useViewToggle(num, workRef, lineSel, done, drilling, msg, lv, force) {
   useEffect(() => { if (msg || lv > 0) setView('code'); }, [msg, lv]);
   return { many, view, setView };
 }
-const ViewToggle = ({ vt }) => (vt.many ? <div className="vt-row"><SegToggle value={vt.view} onChange={vt.setView} options={VT_OPTS} /></div> : null);
+// QA 12.12.2026: на телефоне в «Kod» списка условий нет (он в «Natija»), а подсказка зовёт «посмотри на список» —
+// на кнопке «Natija» счёт условий «1/4», чтобы было видно, где список и сколько уже выполнено.
+const ViewToggle = ({ vt, badge }) => {
+  if (!vt.many) return null;
+  const opts = badge ? VT_OPTS.map((o) => (o.v === 'result' ? { ...o, label: L3(o.label.uz + ' · ' + badge, o.label.ru + ' · ' + badge, o.label.en + ' · ' + badge) } : o)) : VT_OPTS;
+  return <div className="vt-row"><SegToggle value={vt.view} onChange={vt.setView} options={opts} /></div>;
+};
 
 function CpTaskScreen({ p, cfg }) {
   const pick = usePick();
@@ -10610,7 +10685,7 @@ function CpTaskScreen({ p, cfg }) {
       hint={(drilling ? cpDrillHint(cfg, Math.min(3, dlv + 1)) : cfg.C.hints[Math.min(3, lv + 1) - 1]) || cfg.C.ask} nav={navOf(p, t.canGo)}>
       <Sheet cls={'cp-sheet cp-' + cfg.id + (cfg.big ? ' is-big' : '')}>
         <KzAsk text={ask} hint={rec.done ? null : hint} err={!!t.msg} />
-        <ViewToggle vt={vt} />
+        <ViewToggle vt={vt} badge={spec.list && !rec.done ? spec.list.filter((x, i) => marks[i]).length + '/' + spec.list.length : null} />
         <div ref={workRef} className={'cp-work' + (cfg.big ? ' is-big' : '') + (htmlAid ? ' has-html' : '') + (docs && !rec.done ? ' has-docs' : '') + (spec.vw || cfg.vw ? ' has-phone' : '') + (vt.many ? ' has-vt is-v-' + vt.view : '')} data-qa={qa}>
           <div className="cp-side">
             <CpBrowser tabs={tabs} cur={cfg.num - 1} flash={t.flash}>
@@ -10809,6 +10884,92 @@ export default function BootstrapPraktika({ studentName, lang, ttsApiBase, ttsKe
     </R.Shell>
   );
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// КОД НА ВЕСЬ ЭКРАН — в уроках и практиках Bootstrap (заказчик, 12.12.2026: «добавь сюда кнопочку для кодов как добавили
+// в жс»; копия tools/jsp/jp-max.jsx). В шапке окна кода (от 3 строк) справа — значок; нажатие разворачивает то же окно
+// поверх урока: поле ввода, нажатия по строкам и подсветка работают, шрифт крупнее; закрыть — значок, Esc или щелчок
+// по затемнению; смена экрана закрывает само. Стили — tools/bs1/bs-max.css.
+// Дерево React не трогаем: только атрибуты data-jz-* и свои узлы (кнопка, затемнение).
+// ─────────────────────────────────────────────────────────────────────────────
+(function bsMaxCode() {
+  if (typeof document === 'undefined' || window.__bsMax) return;
+  window.__bsMax = true;
+  const ICON_MAX = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_MIN = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 3v5H3M12 3v5h5M8 17v-5H3M12 17v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const MAXL = { open: { uz: 'Kodni butun ekranda ochish', ru: 'Код на весь экран', en: 'Full-screen code' }, close: { uz: 'Kichraytirish', ru: 'Свернуть', en: 'Exit full screen' } };
+  let lang = 'uz', maxEl = null, maxKey = '', zoomTimer = 0;
+  const langOf = () => {
+    for (const b of document.querySelectorAll('button')) {
+      const t = (b.textContent || '').trim();
+      if (/^(Orqaga|Davom etish|Tekshirish|Darsni tugatish)/.test(t)) return 'uz';
+      if (/^(Назад|Дальше|Проверить|Завершить)/.test(t)) return 'ru';
+      if (/^(Back|Next|Check|Finish)/.test(t)) return 'en';
+    }
+    return lang;
+  };
+  const keyOf = () => (document.querySelector('.b-count') || {}).textContent || '';
+  function fixZoom() {
+    if (!maxEl) return;
+    let z = 1; for (let e = maxEl.parentElement; e; e = e.parentElement) z *= parseFloat(getComputedStyle(e).zoom) || 1;
+    const zz = Math.abs(z - 1) > 0.001 ? String(+(1 / z).toFixed(4)) : '';
+    for (const e of [maxEl, document.querySelector('.jz-maxbg')]) if (e && e.style.zoom !== zz) e.style.zoom = zz;
+  }
+  function setMax(code) {
+    const prev = maxEl;
+    if (prev) { prev.removeAttribute('data-jz-max'); prev.style.removeProperty('zoom'); maxEl = null; }
+    for (const e of document.querySelectorAll('[data-jz-up]')) e.removeAttribute('data-jz-up');
+    let bg = document.querySelector('.jz-maxbg');
+    if (code && code !== prev) {
+      code.setAttribute('data-jz-max', ''); maxEl = code; maxKey = keyOf();
+      if (!bg) { bg = document.createElement('div'); bg.className = 'jz-maxbg'; bg.addEventListener('click', () => setMax(null)); }
+      code.parentNode.insertBefore(bg, code);   // в том же слое, что и окно: затемняет практику, но не само окно
+      // предки окна со своим слоем (z-index, анимация появления) держали бы окно под шапкой — поднимаем их, пока окно открыто
+      for (let e = code.parentElement; e && e !== document.body && !e.classList.contains('stage-content'); e = e.parentElement) { const cs = getComputedStyle(e); if (cs.zIndex !== 'auto' || cs.position !== 'static') e.setAttribute('data-jz-up', ''); }
+      fixZoom();
+      if (!zoomTimer) zoomTimer = setInterval(fixZoom, 300);
+      const ta = code.querySelector('textarea, input');
+      if (ta && document.activeElement === ta) setTimeout(() => { const r = ta.getBoundingClientRect(), c = code.getBoundingClientRect(); if (r.bottom > c.bottom || r.top < c.top) code.scrollTop += r.top - c.top - 40; }, 60);
+    } else { if (bg) bg.remove(); if (zoomTimer) { clearInterval(zoomTimer); zoomTimer = 0; } }
+    for (const b of document.querySelectorAll('.jz-maxbtn')) paint(b);
+  }
+  function paint(b) {
+    const on = b.parentNode === maxEl;
+    const t = (on ? MAXL.close : MAXL.open)[lang];
+    if (b.__on !== on) { b.__on = on; b.innerHTML = on ? ICON_MIN : ICON_MAX; }
+    if (b.getAttribute('aria-label') !== t) { b.setAttribute('aria-label', t); b.title = t; }
+    const c = b.parentNode;
+    b.style.transform = on ? '' : 'translate(' + (c.scrollLeft || 0) + 'px,' + (c.scrollTop || 0) + 'px)';   // окно листается — значок остаётся в шапке
+  }
+  function tick() {
+    lang = langOf();
+    if (maxEl && (!maxEl.isConnected || !document.querySelector('.jz-maxbg') || maxKey !== keyOf())) setMax(null);
+    for (const code of document.querySelectorAll('.r28 .kz-code')) {
+      let b = code.querySelector(':scope > .jz-maxbtn');
+      const n = code.querySelectorAll(':scope > .kz-line, .cp-ln').length;
+      const ok = n >= 3 && (code.offsetParent !== null || code === maxEl);
+      if (!ok) { if (b) b.remove(); continue; }
+      if (!b) {
+        b = document.createElement('button'); b.type = 'button'; b.className = 'jz-maxbtn';
+        b.addEventListener('pointerdown', (ev) => ev.preventDefault());   // фокус остаётся в поле, клавиатура не прячется
+        b.addEventListener('click', (ev) => { ev.stopPropagation(); setMax(maxEl === code ? null : code); });
+        code.appendChild(b);
+      } else if (b.nextSibling) code.appendChild(b);
+      paint(b);
+    }
+  }
+  let busy = false;
+  const ask = () => { if (!busy) { busy = true; requestAnimationFrame(() => setTimeout(() => { busy = false; tick(); }, 30)); } };
+  document.addEventListener('scroll', (ev) => { const t = ev.target; if (t && t.classList && t.classList.contains('kz-code')) { const b = t.querySelector(':scope > .jz-maxbtn'); if (b) paint(b); } }, true);
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && maxEl) setMax(null); });
+  const start = () => {
+    new MutationObserver((ms) => { for (const m of ms) { if (m.target.closest && m.target.closest('.jz-maxbtn')) continue; ask(); return; } })
+      .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'], characterData: true });
+    window.addEventListener('resize', ask);
+    ask();
+  };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
 
 const LESSON_CSS = CANON_SCREEN_CSS + `
 .lesson-root { --ind: 1.2em; --gut: 2.3em; --cv-fs: clamp(12px, 3.3vw, 15px); }
@@ -13912,6 +14073,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .kz-s15 .kz-s15-left:has(> .kz-br) { display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
   .r28 .kz-s15 .kz-s15-left > .kz-br { flex: 1 0 auto; height: auto; max-height: none; aspect-ratio: 16 / 9.5; max-width: 100%; width: 100%; }
 }
+/* Область нажатия не меньше 44 px (аудит CSS, 01.12.2026): «Yordam», «Pauza» 34 × 34 и символьные кнопки шириной 34 px —
+   невидимое поле вокруг, внешне кнопки прежние. */
+.r28.b-stage .cc-row2 .ctl-btn { position: relative; }
+.r28.b-stage .cc-row2 .ctl-btn::before { content: ''; position: absolute; inset: -5px; }
+.r28 .keys .key-b { position: relative; }
+.r28 .keys .key-b::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: -5px; right: -5px; }
 /* ── ПРАКТИКИ КУРСА CSS (каркас cssp, 09.11.2026) — облик «Редактор» поверх .r28 (рамка B, стол, Chrome) ──
    Свои классы — с префиксом cp-. Бумаги нет: плоские панели, цвета облика (var(--r-…)). */
 
@@ -14394,6 +14561,15 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (max-width: 759px) and (max-height: 699px) {
   .r28 .cp-side:has(.cp-list) .cp-html-code { max-height: 2.65em; }
 }
+/* Высокий телефон (от 800 px: 390 × 844, 393 × 852, 414 × 896) — своя страница с кодом страницы (has-html) не помещалась:
+   08p2 т4 — на 80 px, 02p1 т4 — на 6 px (аудит CSS, 30.11.2026). Код страницы — до шести строк с прокруткой,
+   у большого редактора — меньшая высота, окно браузера ниже. */
+@media (max-width: 759px) and (min-height: 800px) {
+  .r28 .cp-work.has-html .cp-html-code { max-height: 8.6em; overflow: auto !important; }
+  .r28 .cp-work.is-big.has-html .cp-ed.is-big { max-height: 30dvh; }
+  .r28 .cp-work.is-big.has-html .cp-ed.is-big .cp-edit { min-height: 4.35em; }
+  .r28 .cp-work.is-big.has-html .cp-br { aspect-ratio: 16 / 6.2 !important; }
+}
 /* =============================================================================
    ПРАКТИКИ МОДУЛЯ BOOTSTRAP (bsp, 21.11.2026) — поверх облика практик CSS (../cssp/cp.css).
    Пример с сайта — светлая карточка, как блок кода на getbootstrap.com (страница светлая, тёмных плашек нет).
@@ -14516,4 +14692,90 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 /* Открытая клавиатура на маленьком телефоне (360×640, видно 330 px; 23.11.2026, прогон по состояниям): ряд «< > / = "»
    уходил за край на 2–4 px в заданиях с примером с сайта — кнопки чуть ниже. */
 .is-kbd .r28 .cp-keys .key-b, .is-kbd .r28 .cp-keys .key-go { height: 32px; min-height: 32px; }
+
+/* Образец третьей ступени (проход ученика по модулю, 11.12.2026). В практиках Bootstrap образец — HTML: подпись файла
+   «namuna.html» (из каркаса CSS приходило «namuna.css»). На телефоне образец и пустой редактор компактнее (образец
+   листается в своей рамке), а когда панель подсказки закрыта, ряд с «Tekshirish» прилипает к низу экрана — раньше после
+   «Tushunarli» кнопка оказывалась ниже края, и ученик её не находил. */
+.r28 .cp-sample .cp-sample-code::before { content: 'namuna.html'; }
+@media (max-width: 759px) {
+  .r28 .cp-main:has(.cp-sample) .cp-ed.is-big .cp-edit { min-height: 2.9em; }
+  .r28 .cp-main:has(.cp-sample) .cp-sample-code { max-height: 30dvh; overflow: auto !important; }
+}
+.b-stage:not(.has-sheet) .stage-content:has(.cp-sample) .cp-main > .cp-keys {
+  position: sticky; bottom: 0; z-index: 3; padding: 8px 0 6px; margin-top: -2px;
+  background: linear-gradient(to top, #F4F5F7 78%, rgba(244, 245, 247, 0));
+}
+/* Своя страница 800 px на телефоне (BpPage, 11.12.2026): не мельче 0,55, окно листается вбок и вниз. */
+.r28 .cp-pagebox.bp-phone .bp-sz { position: relative; }
+.r28 .cp-pagebox.bp-phone.is-roll { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.r28 .cp-pagebox.bp-phone.is-roll .bp-sz { overflow: hidden; }
+/* Телефон, верный ответ: строка задания прячется (её текст — в панели «Barakalla!»), но держала место — над окном
+   страницы оставалась пустая полоса ~110 px, а результат уходил под панель (11.12.2026). */
+@media (max-width: 759px) { .b-stage.is-sheet-ok .cp-sheet .kz-ask-wrap { display: none; } }
+/* Телефон, вид «Kod»: страницы и условий в этом виде нет — окно кода берёт всё свободное место по высоте
+   (QA 12.12.2026: в заданиях на 360×640 редактор был в 4–5 строк, под ним 90–200 px пустоты). Не числом, а гибко:
+   высота задания (1–3 строки) и карточки сайта бывает разной. Не при открытой панели, не с образцом, не с клавиатурой. */
+@media (max-width: 759px) {
+  :root:not(.is-kbd) .b-stage.r28:not(.has-sheet) .cp-work.has-vt.is-v-code:not(:has(.cp-sample)) { flex: 1 1 auto; min-height: 0; }
+  :root:not(.is-kbd) .b-stage.r28:not(.has-sheet) .cp-work.has-vt.is-v-code:not(:has(.cp-sample)) > .cp-main { flex: 1 1 auto; min-height: 0; }
+  :root:not(.is-kbd) .b-stage.r28:not(.has-sheet) .cp-work.has-vt.is-v-code:not(:has(.cp-sample)) > .cp-main > :not(.cp-ed) { flex-shrink: 0; }
+  :root:not(.is-kbd) .b-stage.r28:not(.has-sheet) .cp-work.has-vt.is-v-code:not(:has(.cp-sample)) > .cp-main > .cp-ed { max-height: none; flex: 0 1 auto; min-height: 96px; }
+}
+/* «Keyingi dars» — светлая плашка, как в уроках «ИИ» и JavaScript (QA 12.12.2026: тёмных плашек не ставить). */
+.r28 .kz-next { background: #FFF1EC; color: #7C2D12; border: 1px solid #FDBA74; }
+.r28 .kz-next b { color: #C2410C; }
+.r28 .kz-next svg { color: #FA4F28; }
+/* Телефон, вывод практики: окно своей страницы было 16:7 (страница 800 px в нём мелкая), под плашкой «Keyingi dars»
+   оставалось ~140 px пустоты (QA 12.12.2026) — окно выше. */
+@media (max-width: 759px) {
+  .b-stage.r28 .cp-fin .cp-br { aspect-ratio: 16 / 9.5 !important; }
+}
+@media (max-width: 759px) and (min-height: 780px) {
+  .b-stage.r28 .cp-fin .cp-br { aspect-ratio: 16 / 12.5 !important; }
+}
+/* код на весь экран (12.12.2026, «как добавили в жс»; логика — bs-max.jsx, как tools/jsp/jp.css) — уроки и практики Bootstrap */
+.r28 .kz-code > .jz-maxbtn { all: unset; box-sizing: border-box; position: absolute; top: 3px; right: 6px; z-index: 3; width: 26px; height: 24px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 6px; color: #9CA3AF; cursor: pointer; transition: color .15s, background .15s; touch-action: manipulation; }
+.r28 .kz-code > .jz-maxbtn::before { content: ""; position: absolute; inset: -10px -8px; }
+.r28 .kz-code > .jz-maxbtn:hover, .r28 .kz-code > .jz-maxbtn:focus-visible { color: #fff; background: rgba(255,255,255,.1); }
+.r28 .kz-code > .jz-maxbtn svg { display: block; pointer-events: none; }
+.is-kbd .r28 .kz-code:not([data-jz-max]) > .jz-maxbtn { display: none; }
+.r28 .kz-code[data-jz-max] { position: fixed !important; z-index: 2147483001 !important; top: 16px !important; left: 0 !important; right: 0 !important; bottom: auto !important;
+  transform: none !important; width: min(1100px, calc(100vw - 32px)) !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: calc(100dvh - 32px) !important;
+  margin: 0 auto !important; overflow: auto !important; font-size: 18px !important; box-shadow: 0 24px 64px rgba(15,23,42,.45) !important; animation: jzMaxIn .18s ease-out; flex: none !important; }
+.r28 .kz-code[data-jz-max]::before { display: block !important; }
+.r28 .kz-code[data-jz-max] > .kz-line, .r28 .kz-code[data-jz-max] .cp-ln, .r28 .kz-code[data-jz-max] .cp-ln::before { font-size: inherit !important; line-height: 1.45 !important; flex-shrink: 0; }
+.r28 .kz-code[data-jz-max] > .jz-maxbtn { position: fixed; top: 19px; right: calc((100vw - min(1100px, 100vw - 32px)) / 2 + 8px); width: 32px; height: 28px; color: #E5E7EB; background: rgba(255,255,255,.12); }
+.jz-maxbg { position: fixed; inset: 0; z-index: 2147483000; background: rgba(15,23,42,.55); animation: jzMaxBg .18s ease-out; }
+@keyframes jzMaxIn { from { opacity: 0; } }
+@keyframes jzMaxBg { from { opacity: 0; } }
+@media (max-width: 759px) {
+  .r28 .kz-code[data-jz-max] { top: 8px !important; width: calc(100vw - 16px) !important; max-height: calc(100dvh - 16px) !important; font-size: 15px !important; }
+  .r28 .kz-code[data-jz-max] > .jz-maxbtn { top: 11px; right: 16px; }
+  .is-kbd .r28 .kz-code[data-jz-max] { max-height: calc(var(--vvh, 100dvh) - 16px) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .r28 .kz-code[data-jz-max], .jz-maxbg { animation: none; } }
+[data-jz-up] { z-index: 2147483001 !important; }
 `;
+
+// @SAY_VOICE (tools/say-voice.mjs) — разборы со скрытым словом ученика в том виде, в каком они звучат (контракт ZIP v2).
+// eslint-disable-next-line no-unused-vars
+const SAY_VOICE = [
+  { uz: "Bitta teg oxirigacha yozilmagan. Uni yopuvchi burchakli qavs bilan tugating.", ru: "Тег не дописан: закончи его закрывающей угловой скобкой.", en: "The tag isn’t finished: end it with a closing angle bracket." },
+  { uz: "Bitta teg yopilmadi. Uning tarkibidan keyin yopuvchi tegini yozing.", ru: "Тег не закрыт. После его содержимого напиши закрывающий тег.", en: "The tag isn’t closed. After its content, write the closing tag." },
+  { uz: "Ortiqcha yopuvchi teg bor. Har bir ochuvchi tegga bitta yopuvchi teg kerak.", ru: "Есть лишний закрывающий тег. На каждый открывающий — один закрывающий.", en: "There’s an extra closing tag. Each opening tag gets one closing tag." },
+  { uz: "So'zdan oldin nuqta turibdi. Nuqta CSS faylida turadi, class ichida esa so'z nuqtasiz yoziladi.", ru: "Перед словом стоит точка. Точка нужна в CSS-файле, а в class слово пишут без точки.", en: "There’s a dot before the word. Dots belong in a CSS file; inside class the word goes without a dot." },
+  { uz: "Bu eski nom, u Bootstrapning oldingi versiyalaridan qolgan. Oltinchisida u ishlamaydi: so'zni saytdan oling.", ru: "Это старое имя из прошлых версий Bootstrap. В шестой оно не работает: возьми слово с сайта.", en: "That’s an old name from earlier Bootstrap versions. It doesn’t work in version 6: take the word from the site." },
+  { uz: "Bu so'zda CSS qiymati turibdi.", ru: "В этом слове стоит значение из CSS.", en: "This word contains a CSS value." },
+  { uz: "gap so'zidagi son piksel emas. Bu jadvaldagi o'rin, noldan o'n ikkigacha. Saytdagi Gap jadvaliga qarang.", ru: "Число в gap — не пиксели. Это место в таблице, от нуля до двенадцати. Посмотри таблицу Gap на сайте.", en: "The number in gap isn’t pixels. It’s a place in the table, from zero to twelve. Check the Gap table on the site." },
+  { uz: "Bu yerda ekran o'lchami chiziqcha bilan yozilgan. Oltinchi versiyada u so'z oldidan ikki nuqta bilan yoziladi.", ru: "Здесь размер экрана написан через дефис. В Bootstrap 6 его пишут перед словом через двоеточие.", en: "Here the screen size is written with a dash. In Bootstrap 6 it goes before the word with a colon." },
+  { uz: "Bunday ustun yo'q. Qator o'n ikki bo'lakka bo'linadi, ustun soni birdan o'n ikkigacha bo'ladi.", ru: "Такой колонки нет. Строка делится на двенадцать частей, у колонки число от одного до двенадцати.", en: "There’s no such column. A row is split into twelve parts, so a column number goes from one to twelve." },
+  { uz: "Bootstrap rangni oddiy nomi bilan emas, o'z so'zi bilan ataydi. Bunday so'z yo'q. Rang so'zini saytdan oling.", ru: "Bootstrap называет цвета не обычными именами, а своими словами. Такого слова нет. Возьми слово цвета с сайта.", en: "Bootstrap doesn’t use plain color names, it has its own words. There’s no such word. Take the color word from the site." },
+  { uz: "Bootstrap bunday so'zni bilmaydi.", ru: "Bootstrap не знает такого слова.", en: "Bootstrap doesn’t know this word." },
+  { uz: "Harflarini solishtirib ko'ring.", ru: "Сравни буквы.", en: "Compare the letters." },
+  { uz: "Bootstrap bunday so'zni bilmaydi. Shuning uchun hech narsa o'zgarmadi. So'zni saytdan oling.", ru: "Bootstrap не знает такого слова. Поэтому ничего не поменялось. Возьми слово с сайта.", en: "Bootstrap doesn’t know this word. That’s why nothing changed. Take the word from the site." },
+  { uz: "data-bs-target atributida panjara yo'q. id nomiga ishora qilganda oldiga panjara qo'yiladi. Busiz tugma o'z narsasini topmaydi.", ru: "В data-bs-target нет решётки. Когда указываешь на id, впереди ставится решётка. Без неё кнопка не найдёт свою вещь.", en: "There’s no hash in data-bs-target. When you point to an id, a hash goes in front. Without it the button can’t find its target." },
+  { uz: "Nuqta class uchun kerak. id nomiga esa panjara bilan ishora qilinadi.", ru: "Точка — для class. На id указывают решёткой.", en: "A dot is for class. You point to an id with a hash." }
+];
+// @SAY_VOICE_END

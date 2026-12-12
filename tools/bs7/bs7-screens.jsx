@@ -18,6 +18,8 @@ function useAim(root) {
   const aim = (sel) => {
     const r = root.current, x = find(sel);
     if (!r || !x || !g.current) return null;
+    const sc = x.f.closest('.b1-frame.is-roll');   // окно листается вбок (телефон): сначала подвезти вещь в окно
+    if (sc) { const k0 = x.f.getBoundingClientRect().width / (x.f.offsetWidth || 1), bb = box || x.el.getBoundingClientRect(); sc.scrollLeft = Math.max(0, Math.round((bb.left + bb.width / 2) * k0 - sc.clientWidth / 2)); const pg = sc.closest('.kz-br-page'); if (pg && pg.scrollHeight > pg.clientHeight + 1) pg.scrollTop = Math.max(0, Math.round(x.f.getBoundingClientRect().top - pg.getBoundingClientRect().top + pg.scrollTop + (bb.top + bb.height / 2) * k0 - pg.clientHeight / 2)); }
     const a = r.getBoundingClientRect(), fr = x.f.getBoundingClientRect(), k = fr.width / (x.f.offsetWidth || 1), b = x.el.getBoundingClientRect();
     Object.assign(g.current.style, { left: Math.round(fr.left - a.left + b.left * k) + 'px', top: Math.round(fr.top - a.top + b.top * k) + 'px', width: Math.round(b.width * k) + 'px', height: Math.round(b.height * k) + 'px' });
     return x;

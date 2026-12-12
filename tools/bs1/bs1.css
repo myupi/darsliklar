@@ -21,7 +21,7 @@
 .r28 .kz-line .b1-sel { color: #D7BA7D; font-family: var(--r-mono); }
 .r28 .kz-line.b1-css .b1-at { color: #9CDCFE; }
 .r28 .kz-line.b1-long { line-height: 1.35; }
-.r28 .kz-line.b1-long .b1-st { word-break: break-all; }
+.r28 .kz-line.b1-long .b1-st { word-break: normal; overflow-wrap: anywhere; }   /* QA 12.12.2026: было break-all — «btn-soli|d» рвалось посреди слова; теперь по пробелу, посреди слова — только длинный адрес */
 .r28 .b1-fold { padding: 0 4px; border-radius: 4px; background: rgba(255, 255, 255, .08); color: #CE9178; }
 .r28 .b1-fold.is-mk, .r28 .b1-mk { background: rgba(250, 79, 40, .32); color: #fff; border-radius: 3px; box-shadow: 0 0 0 2px rgba(250, 79, 40, .5); }
 /* Пустое место для вставки. */
@@ -298,7 +298,12 @@
 }
 @media (max-width: 759px) and (max-height: 700px) {
   .r28 .kz-pick.b1-why .kz-btn { min-height: 38px; padding-top: 4px; padding-bottom: 4px; font-size: 14px; }
-  .r28 .b1-sheet .kz-scene.b1-pair > .kz-col.b1-t4-page > .kz-br { --brh: 13dvh; }
+  .r28 .b1-sheet .kz-scene.b1-pair > .kz-col.b1-t4-page > .kz-br { --brh: 12dvh; }
+  /* «Почему не работает» на 360×640 (заказчик, 11.12.2026, снимок урока 2 экран 4: окно страницы вплотную к вариантам,
+     код под заданием): строки кода без отступов, окно ниже; пока открыта подсказка или разбор (has-sheet), окно страницы
+     прячется — ответ виден в коде, иначе код наезжал на задание, а окно — на первый вариант. */
+  .r28 .b1-sheet .kz-scene.b1-pair:has(> .b1-t4-page) .kz-code .kz-line { padding-top: 0; padding-bottom: 0; }
+  .r28.has-sheet .b1-sheet .kz-scene.b1-pair > .kz-col.b1-t4-page { display: none; }
 }
 
 /* Три окна на ноутбуке и планшете (заказчик, 21.11.2026, снимки урока 2 экран 8: «пустота между кодом и окном страницы,
@@ -374,3 +379,13 @@
 @media (max-width: 759px) {
   .stage.r28.has-sheet .kz-scene.b1-tri.is-ref > .b1-tri-docs > .kz-br.b1-docs { min-height: 0 !important; max-height: 11dvh !important; }
 }
+/* Ноутбук, открыта панель (подсказка или ошибка), задание со справкой сайта (b1-tri.is-ref): окно страницы ужимается в свою
+   колонку — иначе после ошибки (строка кода с полем стала выше) оно вылезало из сцены на кнопку проверки (урок 4 · 8,
+   проход ученика по модулю, 11.12.2026). Страница внутри уменьшается сама (BsFrame). */
+@media (min-width: 760px) {
+  .stage.r28.has-sheet .b1-sheet .kz-scene.b1-tri.is-ref > .b1-tri-page > .kz-br { min-height: 0; }
+}
+/* «Keyingi dars» — светлая плашка, как в уроках «ИИ» и JavaScript (QA 12.12.2026: тёмных плашек не ставить). */
+.r28 .kz-next { background: #FFF1EC; color: #7C2D12; border: 1px solid #FDBA74; }
+.r28 .kz-next b { color: #C2410C; }
+.r28 .kz-next svg { color: #FA4F28; }

@@ -1,0 +1,23 @@
+/* код на весь экран (12.12.2026, «как добавили в жс»; логика — bs-max.jsx, как tools/jsp/jp.css) — уроки и практики Bootstrap */
+.r28 .kz-code > .jz-maxbtn { all: unset; box-sizing: border-box; position: absolute; top: 3px; right: 6px; z-index: 3; width: 26px; height: 24px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 6px; color: #9CA3AF; cursor: pointer; transition: color .15s, background .15s; touch-action: manipulation; }
+.r28 .kz-code > .jz-maxbtn::before { content: ""; position: absolute; inset: -10px -8px; }
+.r28 .kz-code > .jz-maxbtn:hover, .r28 .kz-code > .jz-maxbtn:focus-visible { color: #fff; background: rgba(255,255,255,.1); }
+.r28 .kz-code > .jz-maxbtn svg { display: block; pointer-events: none; }
+.is-kbd .r28 .kz-code:not([data-jz-max]) > .jz-maxbtn { display: none; }
+.r28 .kz-code[data-jz-max] { position: fixed !important; z-index: 2147483001 !important; top: 16px !important; left: 0 !important; right: 0 !important; bottom: auto !important;
+  transform: none !important; width: min(1100px, calc(100vw - 32px)) !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: calc(100dvh - 32px) !important;
+  margin: 0 auto !important; overflow: auto !important; font-size: 18px !important; box-shadow: 0 24px 64px rgba(15,23,42,.45) !important; animation: jzMaxIn .18s ease-out; flex: none !important; }
+.r28 .kz-code[data-jz-max]::before { display: block !important; }
+.r28 .kz-code[data-jz-max] > .kz-line, .r28 .kz-code[data-jz-max] .cp-ln, .r28 .kz-code[data-jz-max] .cp-ln::before { font-size: inherit !important; line-height: 1.45 !important; flex-shrink: 0; }
+.r28 .kz-code[data-jz-max] > .jz-maxbtn { position: fixed; top: 19px; right: calc((100vw - min(1100px, 100vw - 32px)) / 2 + 8px); width: 32px; height: 28px; color: #E5E7EB; background: rgba(255,255,255,.12); }
+.jz-maxbg { position: fixed; inset: 0; z-index: 2147483000; background: rgba(15,23,42,.55); animation: jzMaxBg .18s ease-out; }
+@keyframes jzMaxIn { from { opacity: 0; } }
+@keyframes jzMaxBg { from { opacity: 0; } }
+@media (max-width: 759px) {
+  .r28 .kz-code[data-jz-max] { top: 8px !important; width: calc(100vw - 16px) !important; max-height: calc(100dvh - 16px) !important; font-size: 15px !important; }
+  .r28 .kz-code[data-jz-max] > .jz-maxbtn { top: 11px; right: 16px; }
+  .is-kbd .r28 .kz-code[data-jz-max] { max-height: calc(var(--vvh, 100dvh) - 16px) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .r28 .kz-code[data-jz-max], .jz-maxbg { animation: none; } }
+[data-jz-up] { z-index: 2147483001 !important; }

@@ -6,6 +6,11 @@
 .b1-frame.b3-vw iframe { box-shadow: 0 0 0 1px #D5DAE1; transition: margin-left .35s ease; }
 .b1-frame.b3-vw .b3-edge { position: absolute; top: 0; bottom: 0; left: calc(var(--vwx, 0px) + var(--vww, 100%) - 2px); width: 3px; background: transparent; pointer-events: none; }
 .b1-frame.b3-vw.is-wide .b3-edge { background: repeating-linear-gradient(#E11D48 0 8px, transparent 8px 14px); }
+/* Телефон, широкая страница (планшет, ноутбук): не мельче 0,55, остальное листается вбок (BsFrame, 11.12.2026). */
+.b1-frame.b3-vw .b3-sz { position: relative; overflow: hidden; }
+.b1-frame.b3-vw.is-roll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.b1-frame.b3-vw.is-roll iframe { transition: none; }
+.r28 .kz-br-page:has(> .b1-frame.b3-vw.is-roll), .r28 .kz-br-page:has(> * > .b1-frame.b3-vw.is-roll) { overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; }
 /* Плашка «не помещается / помещается» и «Загружается…» — в углу окна страницы. */
 .b3-badge, .b3-load { position: absolute; right: 8px; bottom: 8px; z-index: 2; display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; background: #fff; font: 700 12px var(--r-font); box-shadow: 0 0 0 1px var(--r-line), 0 2px 6px rgba(15, 23, 42, .1); }
 .b3-badge.is-wide { color: #BE123C; box-shadow: 0 0 0 2px #E11D48, 0 2px 8px rgba(225, 29, 72, .25); }

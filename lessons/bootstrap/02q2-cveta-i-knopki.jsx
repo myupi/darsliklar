@@ -909,7 +909,7 @@ const ttsPlain = (s, lang) => {
   return t.replace(/[ \t]+([.,!?;:])/g, '$1').replace(/[ \t]{2,}/g, ' ');
 };
 const sanitizeForTts = (text, lang) =>
-  ttsPlain(sayHideCut(String(text || '')), lang)
+  ttsPlain(sayHideCut(String(text || '').replace(/\u2060/g, '')), lang)
     .replace(/\*\*/g, '')
     .replace(/[«»"“”]/g, '')
     .replace(/\s*→\s*/g, ', ')
@@ -1320,7 +1320,11 @@ function useAudioEngine(ttsApiBase, lang) {
     list.forEach((fn) => { try { fn(); } catch (e) { /* no-op */ } });
   }, []);
 
+  // 10.12.2026: поколение реплики из частей (joinL) — stop() и abort() обрывают и её хвост (swapSayParts).
+  const partGen = useRef(0);
+  const speakSelf = useRef(null);
   const stop = useCallback(() => {
+    partGen.current += 1;
     const a = elRef.current;
     if (a) { try { a.onended = null; a.onerror = null; a.pause(); } catch (e) { /* no-op */ } }
     // резервный голос обрывается вместе с основным, иначе он договаривает
@@ -1334,6 +1338,7 @@ function useAudioEngine(ttsApiBase, lang) {
   // резольвятся, а выбрасываются. stop() их закрывает, и урок думает, что
   // реплика договорена, — экран уехал бы вперёд вместо перезапуска.
   const abort = useCallback(() => {
+    partGen.current += 1;
     const a = elRef.current;
     if (a) { try { a.onended = null; a.onerror = null; a.pause(); } catch (e) { /* no-op */ } }
     if (localVoiceOk()) { try { stopSpeechKeepAlive(); window.speechSynthesis.cancel(); } catch (e) { /* no-op */ } }
@@ -1352,6 +1357,13 @@ function useAudioEngine(ttsApiBase, lang) {
   mutedRef.current = muted;
 
   const speak = useCallback((text, gender) => {
+    // 10.12.2026: реплика из частей (joinL) — части подряд, каждая своей записью (swapSayParts).
+    const raw = String(text || '');
+    if (raw.indexOf('\u2060') >= 0 && speakSelf.current) {
+      const parts = raw.split('\u2060').map((x) => x.trim()).filter(Boolean);
+      const gen = partGen.current;
+      return parts.reduce((p, x) => p.then(() => (partGen.current === gen ? speakSelf.current(x, gender) : undefined)), Promise.resolve());
+    }
     const clean = sanitizeForTts(text, lang);
     if (!clean) return Promise.resolve();
     const est = estimateMs(clean) / TTS_RATE;   // КУРС HTML: реплика звучит медленнее — и страховка дольше
@@ -1597,6 +1609,7 @@ function useAudioEngine(ttsApiBase, lang) {
       play();
     });
   }, [ttsApiBase, lang, el]);
+  speakSelf.current = speak;
 
   // ПРОГРЕВ РЕПЛИК. Сервис озвучки синтезирует фразу при первом запросе и
   // кладёт в кэш: новая фраза отвечает за 2–6 с, уже синтезированная — за
@@ -1618,7 +1631,7 @@ function useAudioEngine(ttsApiBase, lang) {
     if (!ttsApiBase || typeof fetch !== 'function') return;
     warmQ.current.forEach((u) => warmed.current.delete(u));
     warmQ.current = [];
-    (texts || []).forEach((t) => {
+    [].concat(...(texts || []).map((t0) => String(t0 || '').split('\u2060'))).forEach((t) => {
       const clean = sanitizeForTts(t, lang);
       if (!clean) return;
       const u = buildTtsUrl(ttsApiBase, markLang(clean, lang), 'f', lang);
@@ -2253,18 +2266,22 @@ function useAdvanceGate(solved, spoken) {
 // и ребёнок за урок не слышит одну похвалу дважды подряд (приём из Dars01).
 // Подбадривание НИКОГДА не выдаёт ответ — оно называет способ.
 // ─────────────────────────────────────────────────────────────────────────────
-const PRAISE = {
-  uz: ['Voy, zo‘r!', 'Ana! Chiqdi!', 'Super!', 'Qoyil!', 'Ura!', 'Zo‘r-ku!'],
-  ru: ['Вау, классно!', 'Есть! Получилось!', 'Супер!', 'Огонь!', 'Ура!', 'Вот это да!'],
-  en: ['Wow, awesome!', 'Yes! You did it!', 'Super!', 'Brilliant!', 'Hooray!', 'Amazing!']
-};
+// 10.12.2026 (контракт ZIP v2): каждая фраза — своя тройка { uz, ru, en }, чтобы сборщик платформы её записал.
+const PRAISE = [
+  { uz: "Voy, zo'r!", ru: 'Вау, классно!', en: 'Wow, awesome!' },
+  { uz: 'Ana! Chiqdi!', ru: 'Есть! Получилось!', en: 'Yes! You did it!' },
+  { uz: 'Super!', ru: 'Супер!', en: 'Super!' },
+  { uz: 'Qoyil!', ru: 'Огонь!', en: 'Brilliant!' },
+  { uz: 'Ura!', ru: 'Ура!', en: 'Hooray!' },
+  { uz: "Zo'r-ku!", ru: 'Вот это да!', en: 'Amazing!' }
+];
 // Слов «нет», «неправильно», «ошибка» здесь нет и быть не может: ошибка в этом
 // курсе означает «попробуй ещё», а не «ты не смог» (требование заказчика).
-const ENCOURAGE = {
-  uz: ['Yana bir bor urinib ko‘ring.', 'Diqqat bilan qarang.', 'Yaqin qoldingiz. Shoshilmang.'],
-  ru: ['Попробуй ещё раз.', 'Посмотри внимательно.', 'Уже близко. Не спеши.'],
-  en: ['Try once more.', 'Take a closer look.', 'You are close. No rush.']
-};
+const ENCOURAGE = [
+  { uz: "Yana bir bor urinib ko'ring.", ru: 'Попробуй ещё раз.', en: 'Try once more.' },
+  { uz: 'Diqqat bilan qarang.', ru: 'Посмотри внимательно.', en: 'Take a closer look.' },
+  { uz: 'Yaqin qoldingiz. Shoshilmang.', ru: 'Уже близко. Не спеши.', en: 'You are close. No rush.' }
+];
 let _praiseIdx = 0;
 let _encIdx = 0;
 
@@ -2273,16 +2290,13 @@ let _encIdx = 0;
 // и если положить туда одну строку текущего языка, то после переключения языка
 // ребёнок услышит застрявшую фразу с прошлого. Индекс ротации при этом один на
 // все языки — иначе счётчик убегал бы втрое быстрее.
-const pickAll = (bank, idx) => {
-  const out = {};
-  LANGS.forEach((l) => { const a = bank[l] || bank.ru; out[l] = a[idx % a.length]; });
-  return out;
-};
+const pickAll = (bank, idx) => Object.assign({}, bank[idx % bank.length]);
 const nextPraiseL = () => { const p = pickAll(PRAISE, _praiseIdx); _praiseIdx += 1; return p; };
 const nextEncourageL = () => { const p = pickAll(ENCOURAGE, _encIdx); _encIdx += 1; return p; };
 
-// Склеить две многоязычные реплики в одну, по языкам. Нужно, чтобы похвала и
-// разбор звучали одной фразой, а не двумя запросами к сервису озвучки подряд.
+// Склеить две многоязычные реплики в одну, по языкам. На экране — одна строка; между частями невидимый SAY_PART
+// (U+2060): голос проигрывает части подряд, каждую отдельной записью (10.12.2026, контракт ZIP v2 — swapSayParts).
+const SAY_PART = '\u2060';
 const joinL = (a, b) => {
   const out = {};
   const one = (node, l) => {
@@ -2290,7 +2304,7 @@ const joinL = (a, b) => {
     if (typeof node === 'string') return node;
     return node[l] !== undefined ? node[l] : (node.ru || '');
   };
-  LANGS.forEach((l) => { out[l] = [one(a, l), one(b, l)].filter(Boolean).join(' '); });
+  LANGS.forEach((l) => { out[l] = [one(a, l), one(b, l)].filter(Boolean).join(' ' + SAY_PART); });
   return out;
 };
 
@@ -4105,6 +4119,35 @@ function useLessonRoot({ meta, total, studentName, lang: rawLang, ttsApiBase, tt
 // оборонительно: одна повреждённая запись не должна ронять урок.
 const seenOf = (v) => (v && Array.isArray(v.seen) ? v.seen : []);
 
+// 10.12.2026 (контракт ZIP v2, swapSayParts): реплика → записи очереди. Части joinL — отдельные реплики, слово ученика
+// вырезано (sayHideCut): голос получает фразу ровно такой, какой она записана в исходнике. Реплики без частей и без
+// скрытого слова проходят как были (тот же объект).
+const voiceItems = (text) => {
+  const has = (v) => typeof v === 'string' && (v.indexOf('\u2060') >= 0 || v.indexOf('\u2063') >= 0);
+  if (text == null) return [text];
+  if (typeof text === 'string') {
+    if (!has(text)) return [text];
+    const a = text.split('\u2060').map((x) => sayHideCut(x).trim()).filter(Boolean);
+    return a.length ? a : [''];
+  }
+  if (typeof text !== 'object' || !Object.keys(text).some((k) => has(text[k]))) return [text];
+  const ks = Object.keys(text);
+  let n = 1;
+  ks.forEach((k) => { if (typeof text[k] === 'string') n = Math.max(n, text[k].split('\u2060').length); });
+  const out = [];
+  for (let j = 0; j < n; j += 1) {
+    const o = {};
+    ks.forEach((k) => {
+      const v = text[k];
+      if (typeof v !== 'string') { o[k] = v; return; }
+      const a = v.split('\u2060');
+      o[k] = sayHideCut(a[j] || '').trim();
+    });
+    out.push(o);
+  }
+  return out;
+};
+
 function useVoice(initial) {
   const [list, setList] = useState(() => initial || []);
   const [i, setI] = useState(0);
@@ -4137,7 +4180,7 @@ function useVoice(initial) {
   // (когда предыдущая фраза договорена), либо эффект ниже — если очередь
   // пополнилась в момент, когда всё уже было сказано.
   const say = useCallback((text, pose, who) => {
-    setList((l) => l.concat([{ text, pose: pose || 'rule', who: who || 'bot' }]));
+    setList((l) => l.concat(voiceItems(text).map((t) => ({ text: t, pose: pose || 'rule', who: who || 'bot' }))));
   }, []);
 
   // ПРЕРЫВАЮЩАЯ РЕПЛИКА — реакция на действие ребёнка.
@@ -4152,7 +4195,7 @@ function useVoice(initial) {
   // накопившийся долг. Для итогов экрана по-прежнему say(): их место в конце
   // очереди, и вытеснять они ничего не должны.
   const sayNow = useCallback((text, pose, who) => {
-    const item = { text, pose: pose || 'point', who: who || 'bot' };
+    const items = voiceItems(text).map((t) => ({ text: t, pose: pose || 'point', who: who || 'bot' }));
     // КУРС HTML: похвала героя — с хлопушками и аплодисментами.
     if (pose === 'cheer' || pose === 'celebrate') celebrate();
     const i0 = iRef.current;
@@ -4170,7 +4213,7 @@ function useVoice(initial) {
     // долг из комментариев к давно пройденным действиям не копится — в очереди
     // никогда не больше одной ждущей реакции.
     const busy = spokenRef.current < i0;
-    setList((l) => l.slice(0, busy ? i0 + 1 : i0).concat([item]));
+    setList((l) => l.slice(0, busy ? i0 + 1 : i0).concat(items));
     if (!busy) {
       // Место освободилось — подменяем текущую. Счётчик подмен двигаем, иначе
       // пузырь не заметит, что содержимое стало другим.
@@ -9148,7 +9191,9 @@ function useKzLadder(active) {
   }, [pulse]);
   const bump = useCallback(() => setLv((l) => Math.min(3, l + 1)), []);
   const reset = useCallback(() => { setLv(0); asked.current = 0; }, []);
-  return { lv, bump, reset, asked };
+  // clear — новая ступень с нуля (следующий раунд), счёт подсказок для журнала остаётся
+  const clear = useCallback(() => setLv(0), []);
+  return { lv, bump, reset, clear, asked };
 }
 const hintAt = (lv, hints) => (lv > 0 && hints && hints[lv - 1] ? hints[lv - 1] : null);
 const navOf = (p, canGo) => <><BackBtn onPrev={p.prev} /><NextBtn disabled={!canGo} onClick={p.next} /></>;
@@ -9649,6 +9694,133 @@ function useMysh(root) {
   const both = cur ? <>{cardEl}{el}</> : null;
   return { go, click, hide, hold, follow, card: setCard, slow, el: both, on: !!cur };
 }
+// ─────────────────────────────────────────────────────────────────────────────
+// ОКНО КОДА ЛИСТАЕТСЯ ВБОК — ПОКАЗАТЬ, ЧТО ДАЛЬШЕ ЕСТЬ ЕЩЁ (проход ученика по модулю, 11.12.2026: на телефоне нужное
+// слово строки — theme-danger, md:col-4 — стояло за правым краем, а что окно листается, ученик не догадывался).
+// Окно кода, где строка не влезла (правило прокрутки вбок в конце bs1.css), один раз само проезжает вправо и обратно;
+// код сменился (новый раунд) — снова. Пока ученик пишет в этом окне, оно не двигается. Для всех уроков модуля.
+// ─────────────────────────────────────────────────────────────────────────────
+const BS_GLIDE_SEEN = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+function bsCodeGlide(el) {
+  const run = (to, ms, then) => {
+    const from = el.scrollLeft, t0 = performance.now();
+    const step = (t) => {
+      if (el.contains(document.activeElement)) return;
+      const p = Math.min(1, (t - t0) / ms);
+      el.scrollLeft = from + (to - from) * (0.5 - Math.cos(Math.PI * p) / 2);
+      if (p < 1) requestAnimationFrame(step); else if (then) then();
+    };
+    requestAnimationFrame(step);
+  };
+  const max = el.scrollWidth - el.clientWidth;
+  if (max > 8) run(max, Math.min(1400, 500 + max * 3), () => setTimeout(() => run(0, 700), 600));
+}
+function bsCodeGlideScan() {
+  if (!BS_GLIDE_SEEN || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  document.querySelectorAll('.r28 .kz-code').forEach((el) => {
+    const ox = getComputedStyle(el).overflowX;
+    if (ox !== 'auto' && ox !== 'scroll') return;
+    if (el.scrollWidth - el.clientWidth <= 8 || !el.offsetParent) return;
+    const key = el.textContent.length + ':' + el.textContent.slice(0, 80);
+    if (BS_GLIDE_SEEN.get(el) === key) return;
+    BS_GLIDE_SEEN.set(el, key);
+    if (el.contains(document.activeElement) || el.scrollLeft > 0) return;
+    setTimeout(() => bsCodeGlide(el), 900);
+  });
+}
+if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined' && !window.__bsCodeGlide) {
+  window.__bsCodeGlide = 1;
+  let t = 0;
+  const kick = () => { if (!t) t = setTimeout(() => { t = 0; bsCodeGlideScan(); }, 700); };   // не чаще раза в 0,7 с
+  const start = () => { new MutationObserver(kick).observe(document.body, { childList: true, subtree: true, characterData: true }); kick(); };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// КОД НА ВЕСЬ ЭКРАН — в уроках и практиках Bootstrap (заказчик, 12.12.2026: «добавь сюда кнопочку для кодов как добавили
+// в жс»; копия tools/jsp/jp-max.jsx). В шапке окна кода (от 3 строк) справа — значок; нажатие разворачивает то же окно
+// поверх урока: поле ввода, нажатия по строкам и подсветка работают, шрифт крупнее; закрыть — значок, Esc или щелчок
+// по затемнению; смена экрана закрывает само. Стили — tools/bs1/bs-max.css.
+// Дерево React не трогаем: только атрибуты data-jz-* и свои узлы (кнопка, затемнение).
+// ─────────────────────────────────────────────────────────────────────────────
+(function bsMaxCode() {
+  if (typeof document === 'undefined' || window.__bsMax) return;
+  window.__bsMax = true;
+  const ICON_MAX = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_MIN = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 3v5H3M12 3v5h5M8 17v-5H3M12 17v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const MAXL = { open: { uz: 'Kodni butun ekranda ochish', ru: 'Код на весь экран', en: 'Full-screen code' }, close: { uz: 'Kichraytirish', ru: 'Свернуть', en: 'Exit full screen' } };
+  let lang = 'uz', maxEl = null, maxKey = '', zoomTimer = 0;
+  const langOf = () => {
+    for (const b of document.querySelectorAll('button')) {
+      const t = (b.textContent || '').trim();
+      if (/^(Orqaga|Davom etish|Tekshirish|Darsni tugatish)/.test(t)) return 'uz';
+      if (/^(Назад|Дальше|Проверить|Завершить)/.test(t)) return 'ru';
+      if (/^(Back|Next|Check|Finish)/.test(t)) return 'en';
+    }
+    return lang;
+  };
+  const keyOf = () => (document.querySelector('.b-count') || {}).textContent || '';
+  function fixZoom() {
+    if (!maxEl) return;
+    let z = 1; for (let e = maxEl.parentElement; e; e = e.parentElement) z *= parseFloat(getComputedStyle(e).zoom) || 1;
+    const zz = Math.abs(z - 1) > 0.001 ? String(+(1 / z).toFixed(4)) : '';
+    for (const e of [maxEl, document.querySelector('.jz-maxbg')]) if (e && e.style.zoom !== zz) e.style.zoom = zz;
+  }
+  function setMax(code) {
+    const prev = maxEl;
+    if (prev) { prev.removeAttribute('data-jz-max'); prev.style.removeProperty('zoom'); maxEl = null; }
+    for (const e of document.querySelectorAll('[data-jz-up]')) e.removeAttribute('data-jz-up');
+    let bg = document.querySelector('.jz-maxbg');
+    if (code && code !== prev) {
+      code.setAttribute('data-jz-max', ''); maxEl = code; maxKey = keyOf();
+      if (!bg) { bg = document.createElement('div'); bg.className = 'jz-maxbg'; bg.addEventListener('click', () => setMax(null)); }
+      code.parentNode.insertBefore(bg, code);   // в том же слое, что и окно: затемняет практику, но не само окно
+      // предки окна со своим слоем (z-index, анимация появления) держали бы окно под шапкой — поднимаем их, пока окно открыто
+      for (let e = code.parentElement; e && e !== document.body && !e.classList.contains('stage-content'); e = e.parentElement) { const cs = getComputedStyle(e); if (cs.zIndex !== 'auto' || cs.position !== 'static') e.setAttribute('data-jz-up', ''); }
+      fixZoom();
+      if (!zoomTimer) zoomTimer = setInterval(fixZoom, 300);
+      const ta = code.querySelector('textarea, input');
+      if (ta && document.activeElement === ta) setTimeout(() => { const r = ta.getBoundingClientRect(), c = code.getBoundingClientRect(); if (r.bottom > c.bottom || r.top < c.top) code.scrollTop += r.top - c.top - 40; }, 60);
+    } else { if (bg) bg.remove(); if (zoomTimer) { clearInterval(zoomTimer); zoomTimer = 0; } }
+    for (const b of document.querySelectorAll('.jz-maxbtn')) paint(b);
+  }
+  function paint(b) {
+    const on = b.parentNode === maxEl;
+    const t = (on ? MAXL.close : MAXL.open)[lang];
+    if (b.__on !== on) { b.__on = on; b.innerHTML = on ? ICON_MIN : ICON_MAX; }
+    if (b.getAttribute('aria-label') !== t) { b.setAttribute('aria-label', t); b.title = t; }
+    const c = b.parentNode;
+    b.style.transform = on ? '' : 'translate(' + (c.scrollLeft || 0) + 'px,' + (c.scrollTop || 0) + 'px)';   // окно листается — значок остаётся в шапке
+  }
+  function tick() {
+    lang = langOf();
+    if (maxEl && (!maxEl.isConnected || !document.querySelector('.jz-maxbg') || maxKey !== keyOf())) setMax(null);
+    for (const code of document.querySelectorAll('.r28 .kz-code')) {
+      let b = code.querySelector(':scope > .jz-maxbtn');
+      const n = code.querySelectorAll(':scope > .kz-line, .cp-ln').length;
+      const ok = n >= 3 && (code.offsetParent !== null || code === maxEl);
+      if (!ok) { if (b) b.remove(); continue; }
+      if (!b) {
+        b = document.createElement('button'); b.type = 'button'; b.className = 'jz-maxbtn';
+        b.addEventListener('pointerdown', (ev) => ev.preventDefault());   // фокус остаётся в поле, клавиатура не прячется
+        b.addEventListener('click', (ev) => { ev.stopPropagation(); setMax(maxEl === code ? null : code); });
+        code.appendChild(b);
+      } else if (b.nextSibling) code.appendChild(b);
+      paint(b);
+    }
+  }
+  let busy = false;
+  const ask = () => { if (!busy) { busy = true; requestAnimationFrame(() => setTimeout(() => { busy = false; tick(); }, 30)); } };
+  document.addEventListener('scroll', (ev) => { const t = ev.target; if (t && t.classList && t.classList.contains('kz-code')) { const b = t.querySelector(':scope > .jz-maxbtn'); if (b) paint(b); } }, true);
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && maxEl) setMax(null); });
+  const start = () => {
+    new MutationObserver((ms) => { for (const m of ms) { if (m.target.closest && m.target.closest('.jz-maxbtn')) continue; ask(); return; } })
+      .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'], characterData: true });
+    window.addEventListener('resize', ask);
+    ask();
+  };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
 
 // =============================================================================
 // НАБОР УРОКА 2 МОДУЛЯ BOOTSTRAP «Цвета и кнопки» (20.11.2026). Основа — урок 1 (tools/bs1/bs1-screens.jsx, строки
@@ -14315,6 +14487,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .kz-s15 .kz-s15-left:has(> .kz-br) { display: flex; flex-direction: column; justify-content: center; align-self: stretch; }
   .r28 .kz-s15 .kz-s15-left > .kz-br { flex: 1 0 auto; height: auto; max-height: none; aspect-ratio: 16 / 9.5; max-width: 100%; width: 100%; }
 }
+/* Область нажатия не меньше 44 px (аудит CSS, 01.12.2026): «Yordam», «Pauza» 34 × 34 и символьные кнопки шириной 34 px —
+   невидимое поле вокруг, внешне кнопки прежние. */
+.r28.b-stage .cc-row2 .ctl-btn { position: relative; }
+.r28.b-stage .cc-row2 .ctl-btn::before { content: ''; position: absolute; inset: -5px; }
+.r28 .keys .key-b { position: relative; }
+.r28 .keys .key-b::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: -5px; right: -5px; }
 /* Курсор мыши для показов (tools/mysh): как в уроках 4–5 — стрелка с тенью, кольцо щелчка; над ссылкой — рука. */
 .r28 .kz-scene.ms-root { position: relative; }
 .r28 .ms-cur { position: absolute; z-index: 30; width: 24px; height: 24px; margin: -3px 0 0 -5px; pointer-events: none;
@@ -14361,7 +14539,7 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .kz-line .b1-sel { color: #D7BA7D; font-family: var(--r-mono); }
 .r28 .kz-line.b1-css .b1-at { color: #9CDCFE; }
 .r28 .kz-line.b1-long { line-height: 1.35; }
-.r28 .kz-line.b1-long .b1-st { word-break: break-all; }
+.r28 .kz-line.b1-long .b1-st { word-break: normal; overflow-wrap: anywhere; }   /* QA 12.12.2026: было break-all — «btn-soli|d» рвалось посреди слова; теперь по пробелу, посреди слова — только длинный адрес */
 .r28 .b1-fold { padding: 0 4px; border-radius: 4px; background: rgba(255, 255, 255, .08); color: #CE9178; }
 .r28 .b1-fold.is-mk, .r28 .b1-mk { background: rgba(250, 79, 40, .32); color: #fff; border-radius: 3px; box-shadow: 0 0 0 2px rgba(250, 79, 40, .5); }
 /* Пустое место для вставки. */
@@ -14638,7 +14816,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 }
 @media (max-width: 759px) and (max-height: 700px) {
   .r28 .kz-pick.b1-why .kz-btn { min-height: 38px; padding-top: 4px; padding-bottom: 4px; font-size: 14px; }
-  .r28 .b1-sheet .kz-scene.b1-pair > .kz-col.b1-t4-page > .kz-br { --brh: 13dvh; }
+  .r28 .b1-sheet .kz-scene.b1-pair > .kz-col.b1-t4-page > .kz-br { --brh: 12dvh; }
+  /* «Почему не работает» на 360×640 (заказчик, 11.12.2026, снимок урока 2 экран 4: окно страницы вплотную к вариантам,
+     код под заданием): строки кода без отступов, окно ниже; пока открыта подсказка или разбор (has-sheet), окно страницы
+     прячется — ответ виден в коде, иначе код наезжал на задание, а окно — на первый вариант. */
+  .r28 .b1-sheet .kz-scene.b1-pair:has(> .b1-t4-page) .kz-code .kz-line { padding-top: 0; padding-bottom: 0; }
+  .r28.has-sheet .b1-sheet .kz-scene.b1-pair > .kz-col.b1-t4-page { display: none; }
 }
 
 /* Три окна на ноутбуке и планшете (заказчик, 21.11.2026, снимки урока 2 экран 8: «пустота между кодом и окном страницы,
@@ -14714,6 +14897,39 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (max-width: 759px) {
   .stage.r28.has-sheet .kz-scene.b1-tri.is-ref > .b1-tri-docs > .kz-br.b1-docs { min-height: 0 !important; max-height: 11dvh !important; }
 }
+/* Ноутбук, открыта панель (подсказка или ошибка), задание со справкой сайта (b1-tri.is-ref): окно страницы ужимается в свою
+   колонку — иначе после ошибки (строка кода с полем стала выше) оно вылезало из сцены на кнопку проверки (урок 4 · 8,
+   проход ученика по модулю, 11.12.2026). Страница внутри уменьшается сама (BsFrame). */
+@media (min-width: 760px) {
+  .stage.r28.has-sheet .b1-sheet .kz-scene.b1-tri.is-ref > .b1-tri-page > .kz-br { min-height: 0; }
+}
+/* «Keyingi dars» — светлая плашка, как в уроках «ИИ» и JavaScript (QA 12.12.2026: тёмных плашек не ставить). */
+.r28 .kz-next { background: #FFF1EC; color: #7C2D12; border: 1px solid #FDBA74; }
+.r28 .kz-next b { color: #C2410C; }
+.r28 .kz-next svg { color: #FA4F28; }
+/* код на весь экран (12.12.2026, «как добавили в жс»; логика — bs-max.jsx, как tools/jsp/jp.css) — уроки и практики Bootstrap */
+.r28 .kz-code > .jz-maxbtn { all: unset; box-sizing: border-box; position: absolute; top: 3px; right: 6px; z-index: 3; width: 26px; height: 24px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 6px; color: #9CA3AF; cursor: pointer; transition: color .15s, background .15s; touch-action: manipulation; }
+.r28 .kz-code > .jz-maxbtn::before { content: ""; position: absolute; inset: -10px -8px; }
+.r28 .kz-code > .jz-maxbtn:hover, .r28 .kz-code > .jz-maxbtn:focus-visible { color: #fff; background: rgba(255,255,255,.1); }
+.r28 .kz-code > .jz-maxbtn svg { display: block; pointer-events: none; }
+.is-kbd .r28 .kz-code:not([data-jz-max]) > .jz-maxbtn { display: none; }
+.r28 .kz-code[data-jz-max] { position: fixed !important; z-index: 2147483001 !important; top: 16px !important; left: 0 !important; right: 0 !important; bottom: auto !important;
+  transform: none !important; width: min(1100px, calc(100vw - 32px)) !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: calc(100dvh - 32px) !important;
+  margin: 0 auto !important; overflow: auto !important; font-size: 18px !important; box-shadow: 0 24px 64px rgba(15,23,42,.45) !important; animation: jzMaxIn .18s ease-out; flex: none !important; }
+.r28 .kz-code[data-jz-max]::before { display: block !important; }
+.r28 .kz-code[data-jz-max] > .kz-line, .r28 .kz-code[data-jz-max] .cp-ln, .r28 .kz-code[data-jz-max] .cp-ln::before { font-size: inherit !important; line-height: 1.45 !important; flex-shrink: 0; }
+.r28 .kz-code[data-jz-max] > .jz-maxbtn { position: fixed; top: 19px; right: calc((100vw - min(1100px, 100vw - 32px)) / 2 + 8px); width: 32px; height: 28px; color: #E5E7EB; background: rgba(255,255,255,.12); }
+.jz-maxbg { position: fixed; inset: 0; z-index: 2147483000; background: rgba(15,23,42,.55); animation: jzMaxBg .18s ease-out; }
+@keyframes jzMaxIn { from { opacity: 0; } }
+@keyframes jzMaxBg { from { opacity: 0; } }
+@media (max-width: 759px) {
+  .r28 .kz-code[data-jz-max] { top: 8px !important; width: calc(100vw - 16px) !important; max-height: calc(100dvh - 16px) !important; font-size: 15px !important; }
+  .r28 .kz-code[data-jz-max] > .jz-maxbtn { top: 11px; right: 16px; }
+  .is-kbd .r28 .kz-code[data-jz-max] { max-height: calc(var(--vvh, 100dvh) - 16px) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .r28 .kz-code[data-jz-max], .jz-maxbg { animation: none; } }
+[data-jz-up] { z-index: 2147483001 !important; }
 /* =============================================================================
    УРОК 2 МОДУЛЯ BOOTSTRAP — свои стили поверх облика модуля (../bs1/bs1.css). Префикс b2-; bd- — похожий сайт.
    ============================================================================= */
@@ -14821,3 +15037,14 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .kz-sheet.b1-sheet .kz-scene.b1-tri.is-show:not(.has-clip):not(.is-nav) > .kz-col > .kz-br.b1-docs.is-short { --brh: 32dvh; }
 }
 `;
+
+// @SAY_VOICE (tools/say-voice.mjs) — разборы со скрытым словом ученика в том виде, в каком они звучат (контракт ZIP v2).
+// eslint-disable-next-line no-unused-vars
+const SAY_VOICE = [
+  { uz: "Bootstrap bunday so'zni bilmaydi. Shuning uchun rang chiqmadi. Saytdagi so'zlardan birini oling.", ru: "Bootstrap не знает такого слова. Поэтому цвета нет. Возьми одно из слов на сайте.", en: "Bootstrap doesn’t know this word. So there’s no color. Take one of the words from the site." },
+  { uz: "Bunday uslub yo'q. Tugmaning ikkita uslubi bor: btn-solid va btn-outline.", ru: "Такого стиля нет. У кнопки два стиля: btn-solid и btn-outline.", en: "There’s no such style. A button has two styles: btn-solid and btn-outline." },
+  { uz: "Bu so'z boshqa narsa uchun. Tugma va e'lon rangi theme so'zi bilan boshlanadi.", ru: "Это слово для другого. Цвет кнопки и объявления начинается со слова theme.", en: "This word is for something else. A button’s or notice’s color starts with theme." },
+  { uz: "Bu matn rangi emas. Matn rangi fg bilan boshlanadi.", ru: "Это не цвет текста. Цвет текста начинается с fg.", en: "That’s not a text color. Text color starts with fg." },
+  { uz: "Bu fon emas. Fon rangi bg bilan boshlanadi, fg esa matn rangi.", ru: "Это не фон. Фон начинается с bg, а fg — это цвет текста.", en: "That’s not a background. Background starts with bg, and fg is the text color." }
+];
+// @SAY_VOICE_END

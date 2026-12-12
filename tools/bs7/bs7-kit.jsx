@@ -98,6 +98,25 @@ const alertCode = (k, d, cls, text, close, extra) => alertSrc(cls, close).map((s
 // ── СТРАНИЦА: iframe без скриптов. bs — подключён ли CSS Bootstrap (строка link в коде); js — строка script:
 // без неё кнопка закрытия e'lon не работает (имитация скрипта Bootstrap). Страница ужимается целиком (scale), если не
 // влезает в окно.
+// Окно, которое листается вбок (телефон, широкая страница): один раз проезжает вправо и обратно — видно, что дальше
+// есть ещё. Своя пошаговая прокрутка: smooth в окне урока не работает (11.12.2026).
+function b3Glide(w) {
+  if (w.__glide || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  w.__glide = 1;
+  const run = (to, ms, then) => {
+    const from = w.scrollLeft, t0 = performance.now();
+    const step = (t) => { const p = Math.min(1, (t - t0) / ms); w.scrollLeft = from + (to - from) * (0.5 - Math.cos(Math.PI * p) / 2); if (p < 1) requestAnimationFrame(step); else if (then) then(); };
+    requestAnimationFrame(step);
+  };
+  const pg = w.closest('.kz-br-page');
+  const runY = (to, ms) => { if (!pg) return; const from = pg.scrollTop, t0 = performance.now(); const step = (t) => { const p = Math.min(1, (t - t0) / ms); pg.scrollTop = from + (to - from) * (0.5 - Math.cos(Math.PI * p) / 2); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  setTimeout(() => {
+    const max = w.scrollWidth - w.clientWidth, maxY = pg ? pg.scrollHeight - pg.clientHeight : 0;
+    if (maxY > 4) runY(maxY, 900);
+    if (max > 4) run(max, 900, () => setTimeout(() => { run(0, 700); if (maxY > 4) runY(0, 700); }, 500));
+    else if (maxY > 4) setTimeout(() => runY(0, 700), 1400);
+  }, 700);
+}
 function BsFrame({ body, bs, js, onDismiss, onDead, dep, zoom, onPick, vw, onWide, api }) {
   const ref = useRef(null);
   const wrap = useRef(null);
@@ -121,16 +140,28 @@ function BsFrame({ body, bs, js, onDismiss, onDead, dep, zoom, onPick, vw, onWid
     };
     if (zoom) { at(zoom); return; }   // примеры на сайте Bootstrap — свой масштаб, без подгонки под окно
     if (vw) {   // экран заданной ширины: страница vw px, уменьшается целиком, по центру окна; что шире — обрезано краем
+      // Телефон: широкая страница (планшет, ноутбук) не мельче 0,55 — в 0,3 текст был 5–6 px; что не влезло, окно
+      // листается вбок и один раз само проезжает вправо и обратно (проход ученика по модулю, 11.12.2026).
+      const kMin = (window.innerWidth || 1000) < 760 && vw > 600 && !w.closest('.b2-goal') ? 0.55 : 0.3;   // образец «Kerak» — маленький, как раньше
+      const sz = f.parentNode;
+      let roll = false;
       const atV = (k) => {
         f.style.width = vw + 'px'; f.style.height = '10px';
         const h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0);
-        f.style.height = h + 'px'; f.style.transform = 'scale(' + k + ')'; f.style.marginLeft = Math.max(0, Math.round((W - vw * k) / 2)) + 'px';
+        roll = vw * k > W + 1;
+        f.style.height = h + 'px'; f.style.transform = 'scale(' + k + ')'; f.style.marginLeft = roll ? '0px' : Math.max(0, Math.round((W - vw * k) / 2)) + 'px';
+        if (sz !== w) { sz.style.width = roll ? Math.ceil(vw * k) + 'px' : ''; sz.style.height = roll ? Math.ceil(h * k) + 'px' : ''; }
         w.style.height = Math.ceil(h * k) + 'px';
       };
-      let k = Math.min(1, W / vw);
+      let k = Math.max(kMin, Math.min(1, W / vw));
       atV(k);
-      while (page && page.scrollHeight > page.clientHeight + 1 && k > 0.3) { k -= 0.05; atV(k); }
-      w.style.setProperty('--vwk', String(k)); w.style.setProperty('--vwx', Math.round((W - vw * k) / 2) + 'px'); w.style.setProperty('--vww', Math.round(vw * k) + 'px');
+      while (page && page.scrollHeight > page.clientHeight + 1 && k > kMin + 0.001) { k = Math.max(kMin, k - 0.05); atV(k); }
+      const was = w.classList.contains('is-roll');
+      w.classList.toggle('is-roll', roll);
+      if (!roll) w.scrollLeft = 0;
+      else if (!was) b3Glide(w);
+      const x0 = roll ? 0 : Math.round((W - vw * k) / 2);
+      w.style.setProperty('--vwk', String(k)); w.style.setProperty('--vwx', x0 + 'px'); w.style.setProperty('--vww', Math.round(vw * k) + 'px');
       const wide = d.documentElement.scrollWidth > vw + 1;
       w.classList.toggle('is-wide', wide);
       if (live.current.onWide) live.current.onWide(wide);
@@ -168,7 +199,7 @@ function BsFrame({ body, bs, js, onDismiss, onDead, dep, zoom, onPick, vw, onWid
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const t = setTimeout(fit, 80); return () => clearTimeout(t); }, [dep]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const t = setTimeout(fit, 80); return () => clearTimeout(t); }, [vw]); // eslint-disable-line react-hooks/exhaustive-deps
-  return <div ref={wrap} className={'b1-frame' + (vw ? ' b3-vw' : '')}><iframe ref={ref} title="page" srcDoc={doc} sandbox="allow-same-origin" scrolling="no" tabIndex={-1} onLoad={onLoad} />{vw ? <i className="b3-edge" aria-hidden="true" /> : null}</div>;
+  return <div ref={wrap} className={'b1-frame' + (vw ? ' b3-vw' : '')}>{vw ? <div className="b3-sz"><iframe ref={ref} title="page" srcDoc={doc} sandbox="allow-same-origin" scrolling="no" tabIndex={-1} onLoad={onLoad} /><i className="b3-edge" aria-hidden="true" /></div> : <iframe ref={ref} title="page" srcDoc={doc} sandbox="allow-same-origin" scrolling="no" tabIndex={-1} onLoad={onLoad} />}</div>;
 }
 const Br = ({ title, short, cls, children, url }) => <PaperBrowser title={title} url={url || 'index.html'} short={short} cls={'b1-br' + (cls ? ' ' + cls : '')}>{children}</PaperBrowser>;
 // ── КАРТИНКИ САЙТА (урок 3): рисунки SVG вместо файлов; размеры — как у фото (robot.jpg 800×500 — шире телефона).

@@ -140,6 +140,8 @@ Object.assign(NOT_SPOKEN_IN, { roles: { a: 1, b: 1, c: 1, d: 1 } });
 
 /*@FILE:${kitName}@*/
 
+/*@FILE:../../bs1/bs-max.jsx@*/
+
 const LESSON_CSS = CANON_SCREEN_CSS + \`
 /*@L2_CSS@*/
 /*@FILE:kollazh.css@*/
@@ -148,6 +150,7 @@ const LESSON_CSS = CANON_SCREEN_CSS + \`
 /*@FILE:r28.css@*/
 /*@FILE:../../cssp/cp.css@*/
 /*@FILE:../bp.css@*/
+/*@FILE:../../bs1/bs-max.css@*/
 \`;
 `;
     const srcPath = join(gen, `p${NN}k${k}.src.jsx`);

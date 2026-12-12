@@ -120,3 +120,45 @@
 /* Открытая клавиатура на маленьком телефоне (360×640, видно 330 px; 23.11.2026, прогон по состояниям): ряд «< > / = "»
    уходил за край на 2–4 px в заданиях с примером с сайта — кнопки чуть ниже. */
 .is-kbd .r28 .cp-keys .key-b, .is-kbd .r28 .cp-keys .key-go { height: 32px; min-height: 32px; }
+
+/* Образец третьей ступени (проход ученика по модулю, 11.12.2026). В практиках Bootstrap образец — HTML: подпись файла
+   «namuna.html» (из каркаса CSS приходило «namuna.css»). На телефоне образец и пустой редактор компактнее (образец
+   листается в своей рамке), а когда панель подсказки закрыта, ряд с «Tekshirish» прилипает к низу экрана — раньше после
+   «Tushunarli» кнопка оказывалась ниже края, и ученик её не находил. */
+.r28 .cp-sample .cp-sample-code::before { content: 'namuna.html'; }
+@media (max-width: 759px) {
+  .r28 .cp-main:has(.cp-sample) .cp-ed.is-big .cp-edit { min-height: 2.9em; }
+  .r28 .cp-main:has(.cp-sample) .cp-sample-code { max-height: 30dvh; overflow: auto !important; }
+}
+.b-stage:not(.has-sheet) .stage-content:has(.cp-sample) .cp-main > .cp-keys {
+  position: sticky; bottom: 0; z-index: 3; padding: 8px 0 6px; margin-top: -2px;
+  background: linear-gradient(to top, #F4F5F7 78%, rgba(244, 245, 247, 0));
+}
+/* Своя страница 800 px на телефоне (BpPage, 11.12.2026): не мельче 0,55, окно листается вбок и вниз. */
+.r28 .cp-pagebox.bp-phone .bp-sz { position: relative; }
+.r28 .cp-pagebox.bp-phone.is-roll { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.r28 .cp-pagebox.bp-phone.is-roll .bp-sz { overflow: hidden; }
+/* Телефон, верный ответ: строка задания прячется (её текст — в панели «Barakalla!»), но держала место — над окном
+   страницы оставалась пустая полоса ~110 px, а результат уходил под панель (11.12.2026). */
+@media (max-width: 759px) { .b-stage.is-sheet-ok .cp-sheet .kz-ask-wrap { display: none; } }
+/* Телефон, вид «Kod»: страницы и условий в этом виде нет — окно кода берёт всё свободное место по высоте
+   (QA 12.12.2026: в заданиях на 360×640 редактор был в 4–5 строк, под ним 90–200 px пустоты). Не числом, а гибко:
+   высота задания (1–3 строки) и карточки сайта бывает разной. Не при открытой панели, не с образцом, не с клавиатурой. */
+@media (max-width: 759px) {
+  :root:not(.is-kbd) .b-stage.r28:not(.has-sheet) .cp-work.has-vt.is-v-code:not(:has(.cp-sample)) { flex: 1 1 auto; min-height: 0; }
+  :root:not(.is-kbd) .b-stage.r28:not(.has-sheet) .cp-work.has-vt.is-v-code:not(:has(.cp-sample)) > .cp-main { flex: 1 1 auto; min-height: 0; }
+  :root:not(.is-kbd) .b-stage.r28:not(.has-sheet) .cp-work.has-vt.is-v-code:not(:has(.cp-sample)) > .cp-main > :not(.cp-ed) { flex-shrink: 0; }
+  :root:not(.is-kbd) .b-stage.r28:not(.has-sheet) .cp-work.has-vt.is-v-code:not(:has(.cp-sample)) > .cp-main > .cp-ed { max-height: none; flex: 0 1 auto; min-height: 96px; }
+}
+/* «Keyingi dars» — светлая плашка, как в уроках «ИИ» и JavaScript (QA 12.12.2026: тёмных плашек не ставить). */
+.r28 .kz-next { background: #FFF1EC; color: #7C2D12; border: 1px solid #FDBA74; }
+.r28 .kz-next b { color: #C2410C; }
+.r28 .kz-next svg { color: #FA4F28; }
+/* Телефон, вывод практики: окно своей страницы было 16:7 (страница 800 px в нём мелкая), под плашкой «Keyingi dars»
+   оставалось ~140 px пустоты (QA 12.12.2026) — окно выше. */
+@media (max-width: 759px) {
+  .b-stage.r28 .cp-fin .cp-br { aspect-ratio: 16 / 9.5 !important; }
+}
+@media (max-width: 759px) and (min-height: 780px) {
+  .b-stage.r28 .cp-fin .cp-br { aspect-ratio: 16 / 12.5 !important; }
+}
