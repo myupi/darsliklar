@@ -909,11 +909,12 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con, 
     // Тесты JavaScript (заказчик, 11.12.2026: «код странно переносится»): строки кода не переносятся. Окно кода берёт ширину
     // своей самой длинной строки (не меньше половины), странице — остаток, но не меньше 36%; не влезает рядом
     // и при 11.5 px — код во всю ширину над страницей; не влезает и так (телефон, длинная строка) — перенос только по пробелам.
-    let codeW = null; let wrap = false; let fsW = null;
+    let codeW = null; let wrap = false; let fsW = null; let side = false;
     if (js && hasCode && edRef.current) {
       const ed = edRef.current; const b0 = wide ? 15 : 13;
       ed.style.fontSize = b0 + 'px'; ed.style.width = 'max-content'; ed.style.maxWidth = 'none'; ed.style.flex = 'none';
       const r = (ed.offsetWidth + 2) / b0;   // ширина окна кода на 1 px шрифта
+      const h0b = ed.offsetHeight;   // высота кода без переносов при b0
       ed.style.width = ''; ed.style.maxWidth = ''; ed.style.flex = '';
       if (row) {
         const half = Math.floor((f.width - gap) / 2);
@@ -921,7 +922,14 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con, 
         const fsRow = Math.min(b0, Math.floor((f.width - gap - pageMinW) / r * 10) / 10);
         if (fsRow >= 11.5) { fsW = fsRow; codeW = Math.max(half, Math.ceil(r * fsRow)); } else row = false;
       }
-      if (!row) { const fsCol = Math.floor(f.width / r * 10) / 10; if (fsCol >= 11) fsW = Math.min(b0, fsCol); else { wrap = true; fsW = b0; } }   // телефон: мельче 11 px не ужимаем — лучше перенос по пробелам с отступом
+      // Код и консоль без страницы (11.12.2026: после ответа «Maslahat» съедал место — код сжимался до шапки): если под кодом
+      // консоли тесно (код мельче 11.5 px не влез бы), на ноутбуке консоль встаёт справа от кода, как в уроках.
+      if (!row && hasCon && !hasPage && wide && conRef.current) {
+        conRef.current.style.maxHeight = '';
+        const cH = conRef.current.offsetHeight + gap + 4;
+        if (34 + (h0b - 34) * 11.5 / b0 + cH > f.free) side = true;
+      }
+      if (!row) { const fsCol = Math.floor((side ? (f.width - gap) * 0.62 : f.width) / r * 10) / 10; if (fsCol >= 11) fsW = Math.min(b0, fsCol); else { wrap = true; fsW = b0; } }   // телефон: мельче 11 px не ужимаем — лучше перенос по пробелам с отступом
     }
     // Код: шрифт уменьшается (не мельче 10 px), пока редактор не влезет в свою долю высоты; не влез и так — редактор
     // показывает часть кода от первой выделенной строки (как окно сайта в тестах «ИИ» — часть от focus).
@@ -932,12 +940,16 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con, 
     if (hasCode && edRef.current) {
       const pageMin = Math.max(90, Math.min(170, Math.round(f.free * 0.42)));
       if (hasCon && conRef.current) conRef.current.style.maxHeight = '';   // мерить консоль без прошлого ужатия
-      conH = hasCon && conRef.current ? conRef.current.offsetHeight + gap + 4 : 0;   // +4 — рамка консоли (после ответа на 360×640 вылезала на 3 px)   // консоль под кодом (тесты JavaScript)
+      conH = hasCon && conRef.current && !side ? conRef.current.offsetHeight + gap + 4 : 0;   // +4 — рамка консоли (после ответа на 360×640 вылезала на 3 px)   // консоль под кодом (тесты JavaScript)
       let limit = (both && !row ? f.free - pageMin - gap : f.free) - conH;
       edRef.current.style.maxHeight = 'none'; const body0 = edRef.current.querySelector('.wq-ed-body'); if (body0) body0.style.marginTop = '0px';
       const base = fsW || (wide ? 15 : 13);
       edRef.current.style.fontSize = base + 'px';
       const h0 = edRef.current.offsetHeight;
+      // код важнее консоли (11.12.2026: после «Maslahat» код сжимался до шапки): не влезает код хотя бы в 11 px — консоль под кодом
+      // получает не больше трети места (не меньше 60 px), лишние её строки уходят под край
+      const conCap = (n) => Math.min(n, Math.max(60, Math.round(f.free * 0.3)));
+      if (js && conH && 34 + (h0 - 34) * 11 / base > limit) limit += conH - conCap(conH);
       fs = base;
       if (h0 > limit) fs = Math.max(10, Math.floor(base * (limit - 34) / Math.max(1, h0 - 34) * 10) / 10);
       edRef.current.style.fontSize = fs + 'px';
@@ -946,6 +958,7 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con, 
       // окно страницы прячется сразу: вопрос о консоли, а код — главное (иначе видны две строки кода).
       if (both && !row && (answered || hasCon) && (edRef.current.offsetHeight > limit || (hasCon && fs < 11.5))) {   // после ответа — код важнее окна
         dropPage = true; limit = f.free - conH;
+        if (js && conH && 34 + (h0 - 34) * 11 / base > limit) limit += conH - conCap(conH);
         fs = base; edRef.current.style.fontSize = fs + 'px';
         while (fs > 10 && edRef.current.offsetHeight > limit - 2) { fs = Math.max(10, Math.round((fs - 0.3) * 10) / 10); edRef.current.style.fontSize = fs + 'px'; }
       }
@@ -962,7 +975,8 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con, 
         codeH = max;
       }
       // Консоль не влезает даже при самом низком редакторе (после ответа, длинный вывод) — консоль ужимается, лишние строки уходят под край.
-      if (hasCon && conRef.current) {
+      if (hasCon && conRef.current && side) conRef.current.style.maxHeight = f.free + 'px';
+      else if (hasCon && conRef.current) {
         const room = f.free - codeH - gap - 2;
         conRef.current.style.maxHeight = conH - gap - 4 > room ? Math.max(40, room) + 'px' : '';
       }
@@ -994,7 +1008,7 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con, 
       const viewH2 = bs && row && codeH ? Math.max(viewH, Math.min(freeH, codeH - chrome)) : js && row && codeH ? Math.max(viewH, Math.min(freeH, codeH + (conH ? conH - 4 : 0) - chrome)) : viewH;   // JS: окно страницы вровень с колонкой «код + консоль» (11.12.2026)
       pg = { vw, k, viewH: viewH2, off, hide: dropPage || viewH < Math.min(70, fullH - 1) };   // короткая страница видна целиком — не прячем (тесты Bootstrap, 20.11.2026)   // места на окно нет (телефон после ответа) — окно прячется, как в тестах «ИИ»
     }
-    const next = { row, wideDoc: row && wideDoc, fs, cut, pg, codeW: row ? codeW : null, wrap };
+    const next = { row, wideDoc: row && wideDoc, fs, cut, pg, codeW: row ? codeW : null, wrap, side };
     setFit((p) => (JSON.stringify(p) === JSON.stringify(next) ? p : next));
   }, [tick, docH, code, html, css]); // eslint-disable-line react-hooks/exhaustive-deps
   const pg = fit && fit.pg;
@@ -1003,7 +1017,7 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con, 
   return (
     <div ref={box} className={'wq-vis' + (bs ? ' is-bs' : '') + (js ? ' is-js' : '') + (fit && fit.row ? ' is-row' : '') + (fit && fit.wideDoc ? ' is-wide-doc' : '') + (hasCode && hasPage ? ' is-both' : '')}>
       {hasCode && hasCon ? (
-        <div className="wq-stack" style={fit && fit.codeW ? { flex: '0 0 ' + fit.codeW + 'px' } : undefined}><WqCode code={code} file={file} mark={mark} fs={fit && fit.fs} cut={fit && fit.cut} innerRef={edRef} wrap={fit && fit.wrap} /><WqCon lines={con} innerRef={conRef} fresh={conFresh} /></div>
+        <div className={'wq-stack' + (fit && fit.side ? ' is-side' : '')} style={fit && fit.codeW ? { flex: '0 0 ' + fit.codeW + 'px' } : undefined}><WqCode code={code} file={file} mark={mark} fs={fit && fit.fs} cut={fit && fit.cut} innerRef={edRef} wrap={fit && fit.wrap} /><WqCon lines={con} innerRef={conRef} fresh={conFresh} /></div>
       ) : hasCode ? <WqCode code={code} file={file} mark={mark} fs={fit && fit.fs} cut={fit && fit.cut} innerRef={edRef} w={fit && fit.codeW} wrap={fit && fit.wrap} /> : null}
       {hasPage ? (
         <AqBrowser title={tabTitle} innerRef={frame} style={pg ? (pg.hide ? { width: Math.round(vw * pg.k), visibility: 'hidden', height: 0, position: 'absolute' } : { width: Math.round(vw * pg.k) }) : { visibility: 'hidden', width: 240 }}>
@@ -1030,7 +1044,7 @@ const WQ_CSS = `
 .wq-ed-tab.is-css::before { content: '#'; color: #42A5F5; }
 .wq-ed-body { padding: 8px 0 10px; }
 .wq-ed.is-cut { position: relative; }
-.wq-ed.is-cut::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: linear-gradient(rgba(30, 30, 30, 0), #1E1E1E); }
+.wq-ed.is-cut::after { content: ''; pointer-events: none; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: linear-gradient(rgba(30, 30, 30, 0), #1E1E1E); }
 @media (max-width: 719px) { .wq-ed { line-height: 1.36; } .wq-ed-tab { padding: 4px 12px; font-size: 11.5px; } .wq-ed-body { padding: 5px 0 7px; } }
 .wq-ln { display: flex; padding: 0 12px 0 0; white-space: pre; }
 .wq-ln.is-mark { background: rgba(250, 79, 40, .16); box-shadow: inset 3px 0 0 #FA4F28; }
@@ -1041,6 +1055,9 @@ const WQ_CSS = `
 .wq-ed.is-js .wq-code { white-space: pre; overflow-wrap: normal; }
 .wq-ed.is-js.is-wrap .wq-code, .wq-ed.wq-ed-max.is-js .wq-code { white-space: pre-wrap; overflow-wrap: break-word; padding-left: 2ch; text-indent: -2ch; }
 .wq-vis.is-row.is-js { align-items: stretch; }
+.wq-stack.is-side { flex-direction: row; align-items: stretch; width: 100%; }
+.wq-stack.is-side > .wq-ed { flex: 1 1 auto; min-width: 0; align-self: stretch; }
+.wq-stack.is-side > .wq-con { flex: 0 0 calc(38% - 12px); min-width: 0; }
 .wq-vis.is-row.is-js > .wq-stack > .wq-ed { flex-grow: 1; }
 .wq-vis.is-row.is-js > .wq-ed { align-self: stretch; }
 .wq-con.is-fresh .wq-con-row { animation: wqConIn .6s ease-out; }
