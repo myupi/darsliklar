@@ -81,8 +81,8 @@ const lookSteps = (pick, c, list) => list.map((x, i) => {
 // S2. ПОКАЗ настроения — книжный клуб: пусто → современный → минимализм → весёлый.
 function S2({ p }) {
   const pick = usePick();
-  const c = C.s2;
-  return <AiShow p={p} c={c} id="s2" steps={lookSteps(pick, c, [null, c.l1, c.l2, c.l3])} />;
+  const c = Object.assign({}, C.s2, { asks: [C.s2.asks[0], C.s2.asks[2], C.s2.asks[3]] });   // 3 шага (11.12.2026)
+  return <AiShow p={p} c={c} id="s2" steps={lookSteps(pick, c, [null, c.l2, c.l3])} />;
 }
 // S3. САМ — праздник в детском саду: весёлое настроение.
 function S3({ p }) {
@@ -92,13 +92,6 @@ function S3({ p }) {
   return <TaskScreen p={p} c={c} T={T} rows={rows4(T).concat(fieldRow(T, 4, 4, c.ph, 120))} before={beforeOf(T)} pinOpts={PIN_LOOK} />;
 }
 // S4. ЗАКРЕПЛЕНИЕ — какое «Ko'rinishi?» точнее.
-function S4({ p }) {
-  const pick = usePick();
-  const c = C.s4;
-  return <RoundsScreen p={p} c={c} id="s4" keyOf={(it) => it.right} ansOf={(it) => pick(it[it.right])}
-    opts={() => ['a', 'b']} optLabel={(v, it) => pick(it[v])}
-    body={() => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>{pick(c.q)}</p></div>} />;
-}
 // S5. ПОКАЗ цветов — футбольный клуб: только стиль → синий и белый → красный и жёлтый → чёрный и золотой.
 function S5({ p }) {
   const pick = usePick();
@@ -120,13 +113,6 @@ function S6({ p }) {
   return <TaskScreen p={p} c={c} T={T} rows={rows4(T).concat(fieldRow(T, 4, 4, c.ph, 120))} before={beforeOf(T)} pinOpts={PIN_LOOK} />;
 }
 // S7. ЗАКРЕПЛЕНИЕ — какой стиль подходит сайту.
-function S7({ p }) {
-  const pick = usePick();
-  const c = C.s7;
-  return <RoundsScreen p={p} c={c} id="s7" keyOf={(it) => it.right} ansOf={(it) => pick(MOOD_L[it.right])}
-    opts={(it) => it.opts} optLabel={(v) => pick(MOOD_L[v])}
-    body={(it) => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>«{pick(it.t)}»</p></div>} />;
-}
 // S8. ПОКАЗ формы и шрифта — курс роботов: скругления → большие тени → острые углы, без теней, шрифт кода.
 function S8({ p }) {
   const pick = usePick();
@@ -134,18 +120,6 @@ function S8({ p }) {
   return <AiShow p={p} c={c} id="s8" steps={lookSteps(pick, c, [c.f0, c.f1, c.f2, c.f3])} />;
 }
 // S9. САМ — бабушкины сладости: рукописный шрифт, коричневый и золотой.
-function S9({ p }) {
-  const pick = usePick();
-  const c = C.s9;
-  const T = usePromptTask('s9', c, initOf(pick, c), (pr) => {
-    const e = lookIssue(pr.look, c);
-    if (e) return e;
-    const lk = lookOf(pr.look), ks = colorKeys(lk);
-    if (lk.font !== 'hand') return c.msgs.font;
-    return ks.indexOf('brown') >= 0 || ks.indexOf('gold') >= 0 ? null : c.msgs.color;
-  }, null, K5);
-  return <TaskScreen p={p} c={c} T={T} rows={rows4(T).concat(fieldRow(T, 4, 4, c.ph, 140))} before={beforeOf(T)} pinOpts={PIN_LOOK} />;
-}
 // S10. САМ (перенос) — киберспорт из крючка: тёмный неон, зелёный.
 function S10({ p }) {
   const pick = usePick();
@@ -160,22 +134,20 @@ function S10({ p }) {
   return <TaskScreen p={p} c={c} T={T} rows={rows4(T).concat(fieldRow(T, 4, 4, c.ph, 140, true))} before={beforeOf(T, pick(C.s1.look))} pinOpts={PIN_LOOK} />;
 }
 // G1. ГЛАВНЫЙ ЦВЕТ — Коди написал «жёлтый, красный и белый» → сайт жёлтый; главным должен быть красный.
-function G1({ p }) {
-  const pick = usePick();
-  const c = C.g1;
-  const T = usePromptTask('g1', c, initOf(pick, c, pick(c.bad)), (pr) => {
-    const e = lookIssue(pr.look, c);
-    if (e) return e;
-    const lk = lookOf(pr.look);
-    if (colorKeys(lk).indexOf('red') < 0) return c.msgs.noRed;
-    return mainColor(lk) === 'red' ? null : c.msgs.first;
-  }, 'embarrassed', K5);
-  return <TaskScreen p={p} c={c} T={T} rows={rows4(T).concat(fieldRow(T, 4, 4, c.ph, 120, true))} before={beforeOf(T, pick(c.bad))} pinOpts={PIN_LOOK} />;
-}
 // DET. ДЕТЕКТИВ: какое «Ko'rinishi?» дало сайт (A/B/C) и что это за стиль.
+// QZ. БЫСТРАЯ ПРОВЕРКА (11.12.2026): 2 раунда «что точнее» (s4) + 2 «какой стиль подходит» (s7).
+function Qz({ p }) {
+  const pick = usePick();
+  const c4 = C.s4, c7 = C.s7;
+  const card = (c, t) => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>{t}</p></div>;
+  return <MixScreen p={p} c={C.qz} id="qz" defs={[
+    { c: c4, take: [0, 1], keyOf: (it) => it.right, ansOf: (it) => pick(it[it.right]), opts: () => ['a', 'b'], optLabel: (v, it) => pick(it[v]), body: () => card(c4, pick(c4.q)) },
+    { c: c7, take: [0, 3], keyOf: (it) => it.right, ansOf: (it) => pick(MOOD_L[it.right]), opts: (it) => it.opts, optLabel: (v) => pick(MOOD_L[v]), body: (it) => card(c7, '«' + pick(it.t) + '»') }
+  ]} />;
+}
 function Det({ p }) {
   const pick = usePick();
-  const c = C.det;
+  const c = Object.assign({}, C.det, { items: C.det.items.slice(0, 3) });   // 3 раунда (11.12.2026)
   const base = C.s2;
   const siteOf = (look) => aiSite(pick, { what: pick(base.what), why: pick(base.why), inside: pick(base.inside), look: pick(look) });
   return <RoundsScreen pickCards={(it) => it.type === 'which'} p={p} c={c} id="det" keyOf={(it) => it.right}
@@ -198,33 +170,7 @@ function Det({ p }) {
     ))} />;
 }
 // S12. ИСПРАВЬ «chiroyli va zo'r» Коди — олимпиада: строгий, синий и белый, классический шрифт.
-function S12({ p }) {
-  const pick = usePick();
-  const c = C.s12;
-  const T = usePromptTask('s12', c, initOf(pick, c, pick(c.bad)), (pr) => {
-    const e = lookIssue(pr.look, c);
-    if (e) return e;
-    const lk = lookOf(pr.look);
-    if (lk.moods.indexOf('serious') < 0) return c.msgs.serious;
-    return mainColor(lk) === 'blue' ? null : c.msgs.blue;
-  }, 'embarrassed', K5);
-  return <TaskScreen p={p} c={c} T={T} rows={rows4(T).concat(fieldRow(T, 4, 4, c.ph, 120, true))} before={beforeOf(T, pick(c.bad))} pinOpts={PIN_LOOK} />;
-}
 // S13. ПОЛНОЕ ОПИСАНИЕ — музыкальный фестиваль: стиль, цвета, углы и тени.
-function S13({ p }) {
-  const pick = usePick();
-  const c = C.s13;
-  const T = usePromptTask('s13', c, initOf(pick, c), (pr) => {
-    const e = lookIssue(pr.look, c);
-    if (e) return e;
-    const lk = lookOf(pr.look);
-    if (!lk.moods.length) return c.msgs.mood;
-    if (!lk.colors.length) return c.msgs.color;
-    if (lk.shape !== 'round') return c.msgs.shape;
-    return lk.shadow === 'big' ? null : c.msgs.shadow;
-  }, null, K5);
-  return <TaskScreen p={p} c={c} T={T} rows={rows4(T).concat(fieldRow(T, 4, 4, c.ph, 160))} before={beforeOf(T)} pinOpts={PIN_LOOK} />;
-}
 // S14. СВОЙ САЙТ — все пять строк.
 function S14({ p }) {
   const pick = usePick();
@@ -247,13 +193,6 @@ function S14({ p }) {
 }
 const M3none = L3("«Ichida nima?» qatorida birorta ham blok topilmadi. Masalan, rasmlar, narxlar, aloqa deb yozing.", 'В «Что внутри?» не найдено блоков. Например: фото, цены, контакты.', 'No blocks found in “What’s inside?”. For example: photos, prices, contact.');
 // Q1. ВЕРНО ИЛИ НЕТ — пять фраз урока.
-function Q1({ p }) {
-  const pick = usePick();
-  const c = C.q1;
-  return <RoundsScreen p={p} c={c} id="q1" keyOf={(it) => it.right} ansOf={(it) => pick(it.right ? c.yes : c.no)}
-    opts={() => [true, false]} optLabel={(v) => pick(v ? c.yes : c.no)}
-    body={(it) => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>{pick(it.t)}</p></div>} />;
-}
 // FIN. ВЫВОД — разгадка: «красиво» у каждого своё; свой промпт из пяти строк; домашка.
 const QI = { what: 0, why: 1, who: 2, in: 3, look: 4 };
 function Fin({ p }) {
@@ -299,14 +238,17 @@ function Fin({ p }) {
 // =============================================================================
 // РЕЕСТР И КОРЕНЬ
 // =============================================================================
-const SCREENS = [
+const SCREENS = [   // 11 экранов (11.12.2026, docs/resheniya-ai/urok-04/03-reshenie.md)
   { id: 's1', code: 'HOOK', Comp: S1 },
-  { id: 's2', code: 'SHOW', Comp: S2 }, { id: 's3', code: 'LEVEL-1', Comp: S3 }, { id: 's4', code: 'CHECK-1', Comp: S4 },
-  { id: 's5', code: 'SHOW', Comp: S5 }, { id: 's6', code: 'LEVEL-2', Comp: S6 }, { id: 's7', code: 'CHECK-2', Comp: S7 },
-  { id: 's8', code: 'SHOW', Comp: S8 }, { id: 's9', code: 'LEVEL-3', Comp: S9 }, { id: 's10', code: 'LEVEL-3B', Comp: S10 },
-  { id: 'g1', code: 'LEVEL-G', Comp: G1 }, { id: 'det', code: 'CHECK-3', Comp: Det },
-  { id: 's12', code: 'LEVEL-4', Comp: S12 }, { id: 's13', code: 'LEVEL-W', Comp: S13 }, { id: 's14', code: 'LEVEL-5', Comp: S14 },
-  { id: 'q1', code: 'QUIZ', Comp: Q1 },
+  { id: 's2', code: 'SHOW', Comp: S2 },
+  { id: 's3', code: 'LEVEL-1', Comp: S3 },
+  { id: 's5', code: 'SHOW', Comp: S5 },
+  { id: 's6', code: 'LEVEL-2', Comp: S6 },
+  { id: 'qz', code: 'CHECK-1', Comp: Qz },
+  { id: 's8', code: 'SHOW', Comp: S8 },
+  { id: 's10', code: 'LEVEL-3', Comp: S10 },
+  { id: 'det', code: 'CHECK-3', Comp: Det },
+  { id: 's14', code: 'LEVEL-5', Comp: S14 },
   { id: 'fin', code: 'ACHIEVEMENT', Comp: Fin }
 ];
 // «Повторить» стирает только экран; свой промпт ученика (pr_s14) остаётся.

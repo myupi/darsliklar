@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { slimCss } from './css-slim.mjs';
 import { naborRedaktor } from '../redaktor28/nabor.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -25,3 +26,4 @@ naborRedaktor(gen);
   writeFileSync(f, must(readFileSync(f, 'utf8'), 'doctype|DOCTYPE|H (?:one|', 'doctype|DOCTYPE|Minecraft|Roblox|prompt|H (?:one|', 'en words'));
 }
 execFileSync('node', [join(root, '.claude/skills/novyy-urok/scripts/sobrat.mjs'), join(here, 'ai1.src.jsx'), join(root, 'lessons/ai/01-chto-i-zachem.jsx'), 'css'], { stdio: 'inherit' });
+slimCss(join(root, 'lessons/ai/01-chto-i-zachem.jsx'));

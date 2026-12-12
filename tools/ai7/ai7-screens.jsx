@@ -81,7 +81,7 @@ function S1({ p }) {
 // =============================================================================
 // S2. ПОКАЗ анализа — книжный клуб: пункты заказа отмечаются по очереди (✓ есть, ✗ нет), метки — на сайте.
 // =============================================================================
-function CheckShow({ p, c, id, pr }) {
+function CheckShow({ p, c, id, pr, groups }) {   // groups — пункты заказа на одну реплику ([[0, 1], [2, 3]], 11.12.2026)
   const pick = usePick();
   const [rec, put] = useRec(id);
   const solved = !!(rec && rec.done);
@@ -89,8 +89,8 @@ function CheckShow({ p, c, id, pr }) {
   const [k, setK] = useState(solved ? N : 0);
   const [speaker, say, spoken, sayNow] = useVoice(solved ? [{ text: c.done, pose: 'smile' }] : [{ text: c.say, pose: 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: [].concat(...c.says.map((t, i) => [
-    { act: () => { sfx(c.items[i].ok ? 'ok' : 'soft', true); setK(i + 1); }, wait: 700 },
-    { say: [{ text: t, pose: c.items[i].ok ? 'point' : 'wonder' }] }]),
+    { act: () => { const e = groups ? groups[i][groups[i].length - 1] : i; sfx(c.items[e].ok ? 'ok' : 'soft', true); setK(e + 1); }, wait: 700 },
+    { say: [{ text: t, pose: c.items[groups ? groups[i][0] : i].ok ? 'point' : 'wonder' }] }]),
   [{ say: [{ text: c.done, pose: 'smile' }] }, { act: () => put({ done: true }) }]) });
   const canGo = useAdvanceGate(solved || demo.done, spoken);
   const help = useShowHelp(c.help);
@@ -110,7 +110,7 @@ function CheckShow({ p, c, id, pr }) {
     </StageB>
   );
 }
-function S2({ p }) { return <CheckShow p={p} c={C.s2} id="s2" pr={PR.book} />; }
+function S2({ p }) { return <CheckShow p={p} c={C.s2} id="s2" pr={PR.book} groups={[[0, 1], [2, 3]]} />; }
 
 // =============================================================================
 // S3. САМ — кружок рисования: нажми пункты заказа, которых нет на сайте, потом «Проверить».
@@ -165,19 +165,12 @@ function S3({ p }) {
   );
 }
 // S4. ЗАКРЕПЛЕНИЕ — какое наблюдение точнее.
-function S4({ p }) {
-  const pick = usePick();
-  const c = C.s4;
-  return <RoundsScreen p={p} c={c} id="s4" keyOf={(it) => it.right} ansOf={(it) => pick(it[it.right])}
-    opts={() => ['a', 'b']} optLabel={(v, it) => pick(it[v])}
-    body={() => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>{pick(c.q)}</p></div>} />;
-}
 
 // =============================================================================
 // ПОКАЗ ПРАВОК: строки «2-prompt» («3-prompt») печатаются заново, ИИ пишет сайт, Коди говорит, когда сайт уже виден.
 // steps — правки по шагам (L3), slots — сколько строк правок в поле.
 // =============================================================================
-function FixShow({ p, c, id, pr, steps, slots }) {
+function FixShow({ p, c, id, pr, steps, slots, prs, cards }) {   // prs, cards — свой сайт и заказ у шага (показ из двух сайтов, 11.12.2026)
   const pick = usePick();
   const [rec, put] = useRec(id);
   const solved = !!(rec && rec.done);
@@ -185,13 +178,16 @@ function FixShow({ p, c, id, pr, steps, slots }) {
   const [n, setN] = useState(solved ? last : 0);
   const [pn, setPn] = useState(solved ? last : 0);
   const [busy, setBusy] = useState(false);
-  const P = prL(pick, pr);
+  const PP = (i) => prL(pick, prs ? prs[i] : pr);
   const fx = steps.map((s) => s.map((x) => pick(x)));
-  const rowsOf = (i) => [pRow(p1Text(P), 1)].concat(Array.from({ length: slots }, (_, j) => (fx[i][j] ? pRow(fx[i][j], j + 2) : pMiss(j + 2))));
+  const rowsOf = (i) => [pRow(p1Text(PP(i)), 1)].concat(Array.from({ length: slots }, (_, j) => (fx[i][j] ? pRow(fx[i][j], j + 2) : pMiss(j + 2))));
   const [speaker, say, spoken, sayNow] = useVoice(solved ? [{ text: c.done, pose: 'smile' }] : [{ text: c.say, pose: 'explain' }]);
   const typeOf = (i) => {
     const ta = rowsOf(i).map((r) => r.t), tb = rowsOf(i + 1).map((r) => r.t);
-    return Math.max(0, ...tb.map((t, j) => (t != null && ta[j] != null && t !== ta[j] ? typeMs(String(ta[j]), String(t)) : 0)));
+    // Сменился сайт показа (prs) — первая строка «1-prompt» другого заказа встаёт сразу, без печати: печать всей длинной строки
+    // давала ~17 с тишины, и помощник бездействия открывал подсказку поверх «Davom etish» (QA 11.12.2026).
+    const swap = prs && prs[i] !== prs[i + 1];
+    return Math.max(0, ...tb.map((t, j) => (swap && j === 0 ? 0 : t != null && ta[j] != null && t !== ta[j] ? typeMs(String(ta[j]), String(t)) : 0)));
   };
   const lead = (i) => typeOf(i) + (reduceMotion() ? 100 : 350);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: [].concat(...c.says.map((t, i) => [
@@ -203,7 +199,7 @@ function FixShow({ p, c, id, pr, steps, slots }) {
   [{ say: [{ text: c.done, pose: 'smile' }] }, { act: () => put({ done: true }) }]) });
   const canGo = useAdvanceGate(solved || demo.done, spoken);
   const help = useShowHelp(c.help);
-  const site = fixSite(pick, P, fx[n]);
+  const site = fixSite(pick, PP(n), fx[n]);
   const pins = n > 0 ? fixPins(site) : null;
   const askText = solved || demo.done ? c.askDone : c.asks[n];
   return (
@@ -211,7 +207,7 @@ function FixShow({ p, c, id, pr, steps, slots }) {
       <Sheet cls="a1-sheet a7-sheet">
         <KzAsk text={askText} hint={help.now} />
         <div className="kz-scene a1-scene">
-          <div className="kz-col a1-left">{c.card ? <TaskCard c={c} /> : null}<PromptEditor rows={rowsOf(pn)} /></div>
+          <div className="kz-col a1-left">{cards && cards[pn] ? <TaskCard c={{ card: cards[pn] }} /> : c.card ? <TaskCard c={c} /> : null}<PromptEditor rows={rowsOf(pn)} /></div>
           <div className="kz-col a1-right"><AiBrowser site={site} pins={pins} busy={busy} focus={pins && pins.length ? fixFocus(site) : null} /></div>
         </div>
       </Sheet>
@@ -258,42 +254,28 @@ function S6({ p }) {
   return <FixTask p={p} c={c} id="s6" pr={PR.dance} check={(t, f) => fixIssue(t, f) || (fxHas(f, 'add', 'reviews') ? null : c.msgs.add) || tailIssue(f)} />;
 }
 // S7. ЗАКРЕПЛЕНИЕ — какой промпт меняет только нужное.
-function S7({ p }) {
-  const pick = usePick();
-  const c = C.s7;
-  return <RoundsScreen p={p} c={c} id="s7" keyOf={(it) => it.right} ansOf={(it) => pick(it[it.right])}
-    opts={() => ['a', 'b']} optLabel={(v, it) => pick(it[v])}
-    body={() => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>{pick(c.q)}</p></div>} />;
-}
 // S8. ПОКАЗ «что и как» — мороженое: «yaxshiroq qil» → «tugmani o'zgartir» → «tugmani kattaroq va qizil qil».
-function S8({ p }) { const c = C.s8; return <FixShow p={p} c={c} id="s8" pr={PR.ice} steps={[[], [c.f1], [c.f2], [c.f3]]} slots={1} />; }
+// «Что + как» и третий промпт — один показ (11.12.2026): мороженое (кнопка: что → что + как) → баскетбол (второй промпт, снова проверка, третий).
+function S8({ p }) {
+  const c8 = C.s8, c10 = C.s10;
+  const c = Object.assign({}, c8, { asks: [c8.asks[0], c8.asks[2], c8.asks[3], c10.asks[1], c10.asks[2]] });
+  return <FixShow p={p} c={c} id="s8" pr={PR.ice} slots={2} steps={[[], [c8.f2], [c8.f3], [c10.f2], [c10.f2, c10.f3]]}
+    prs={[PR.ice, PR.ice, PR.ice, PR.ball, PR.ball]} cards={[c8.card, c8.card, c8.card, c10.card, c10.card]} />;
+}
 // S9. САМ — магазин велосипедов: заголовок больше.
-function S9({ p }) {
-  const c = C.s9;
-  return <FixTask p={p} c={c} id="s9" pr={PR.bike} check={(t, f) => fixIssue(t, f) || (fxHas(f, 'titleBig') ? null : fxHas(f, 'btnBig') ? c.msgs.btn : f.guess.length ? M7.guess : c.msgs.title) || tailIssue(f)} />;
-}
 // S10. ПОКАЗ второго и третьего промпта — баскетбол: номер, потом чат.
-function S10({ p }) { const c = C.s10; return <FixShow p={p} c={c} id="s10" pr={PR.ball} steps={[[], [c.f2], [c.f2, c.f3]]} slots={2} />; }
 // S11. САМ — пиццерия, второй промпт: кнопка больше.
-function S11({ p }) {
-  const c = C.s11;
-  return <FixTask p={p} c={c} id="s11" pr={PR.pizza} check={(t, f) => fixIssue(t, f) || (fxHas(f, 'btnBig') ? null : f.guess.length ? M7.guess : c.msgs.big) || tailIssue(f)} />;
-}
 // S12. САМ — пиццерия, третий промпт: Telegram (второй промпт ученика — в строке выше).
-function S12({ p }) {
-  const pick = usePick();
-  const c = C.s12;
-  const store = useStore();
-  const prev = store.get('pr_s11');
-  return <FixTask p={p} c={c} id="s12" pr={PR.pizza} hist={[prev && prev.fix ? prev.fix : pick(C.s11.sample)]} check={(t, f) => fixIssue(t, f) || (fxHas(f, 'tg') ? null : c.msgs.tg) || tailIssue(f)} />;
-}
 // G1. ОШИБКА КОДИ — «rangini o'zgartir»: ИИ выбрал цвет сам; клиенту нужен красный.
-function G1({ p }) {
-  const c = C.g1;
-  return <FixTask p={p} c={c} id="g1" pr={PR.gym} bad={c.bad} pose="embarrassed"
-    check={(t, f) => fixIssue(t, f) || (fxHas(f, 'color', 'red') ? null : f.ch.some((x) => x.k === 'color') ? c.msgs.wrong : f.ch.some((x) => x.k === 'btnColor') ? c.msgs.btn : c.msgs.color) || tailIssue(f)} />;
-}
 // DET. ДЕТЕКТИВ: какой второй промпт дал этот сайт (A/B/C) — по сайту и меткам.
+// QZ. БЫСТРАЯ ПРОВЕРКА (11.12.2026): 2 раунда «какая фраза точнее» (s4) + 2 «какой промпт меняет только нужное» (s7).
+function Qz({ p }) {
+  const pick = usePick();
+  const c4 = C.s4, c7 = C.s7;
+  const card = (c) => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>{pick(c.q)}</p></div>;
+  return <MixScreen p={p} c={C.qz} id="qz" defs={[c4, c7].map((cc) => ({ c: cc, take: [0, 1], keyOf: (it) => it.right, ansOf: (it) => pick(it[it.right]),
+    opts: () => ['a', 'b'], optLabel: (v, it) => pick(it[v]), body: () => card(cc) }))} />;
+}
 function Det({ p }) {
   const pick = usePick();
   const c = C.det;
@@ -315,10 +297,21 @@ function Det({ p }) {
     }} />;
 }
 // S13. ПОЧИНИ «yaxshiroq qil» Коди — магазин сладостей: цены и большая кнопка, остальное не меняй.
-function S13({ p }) {
+function S13({ p }) {   // два шага на одном экране (11.12.2026): второй промпт — цены; снова проверка — третий промпт — кнопка
+  const pick = usePick();
+  const store = useStore();
   const c = C.s13;
-  return <FixTask p={p} c={c} id="s13" pr={PR.sweets} bad={C.s1.bad} pose="embarrassed" max={200}
-    check={(t, f) => (f && f.vague ? c.msgs.vague : fixIssue(t, f)) || (fxHas(f, 'add', 'prices') ? null : c.msgs.prices) || (fxHas(f, 'btnBig') ? null : c.msgs.big) || tailIssue(f)} />;
+  const [r2] = useRec('s13b');
+  const [step, setStep] = useState(r2 && r2.done ? 2 : 1);
+  if (step === 1) {
+    const go2 = () => { const s1 = store.get('pr_s13'); if (s1 && s1.fix && fxHas(fixOf(s1.fix), 'btnBig')) p.next(); else setStep(2); };
+    return <FixTask key="a" p={Object.assign({}, p, { next: go2 })} c={c} id="s13" pr={PR.sweets} bad={C.s1.bad} pose="embarrassed" max={200}
+      check={(t, f) => (f && f.vague ? c.msgs.vague : fixIssue(t, f)) || (fxHas(f, 'add', 'prices') ? null : c.msgs.prices) || tailIssue(f)} />;
+  }
+  const prev = store.get('pr_s13');
+  const c2 = Object.assign({}, c, c.step2, { say: c.mid });
+  return <FixTask key="b" p={p} c={c2} id="s13b" pr={PR.sweets} hist={[prev && prev.fix ? prev.fix : pick(c.sample)]} max={200}
+    check={(t, f) => fixIssue(t, f) || (fxHas(f, 'btnBig') ? null : f.guess.length ? M7.guess : c.msgs.big) || tailIssue(f)} />;
 }
 // S14. УЛУЧШИ САМ — сайт Roblox-клуба: любая точная правка и «qolganini o'zgartirma».
 function S14({ p }) {
@@ -326,22 +319,16 @@ function S14({ p }) {
   return <FixTask p={p} c={c} id="s14" pr={PR.game} pose="point" max={200} check={(t, f) => fixIssue(t, f) || tailIssue(f)} />;
 }
 // Q1. ВЕРНО ИЛИ НЕТ — пять фраз урока.
-function Q1({ p }) {
-  const pick = usePick();
-  const c = C.q1;
-  return <RoundsScreen p={p} c={c} id="q1" keyOf={(it) => it.right} ansOf={(it) => pick(it.right ? c.yes : c.no)}
-    opts={() => [true, false]} optLabel={(v) => pick(v ? c.yes : c.no)}
-    body={(it) => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>{pick(it.t)}</p></div>} />;
-}
 // FIN. ВЫВОД — разгадка: ИИ не знает, что не понравилось; цепочка промптов ученика и сайт; домашка.
 function Fin({ p }) {
   const pick = usePick();
   const c = C.fin;
   const store = useStore();
-  const own = store.get('pr_s13');
-  const fix = own && own.fix ? own.fix : pick(C.s13.sample);
+  const own = store.get('pr_s13'), own2 = store.get('pr_s13b');   // второй и третий промпт задания s13 (третьего нет, если второй сделал всё сразу)
+  const fixes = own && own.fix ? [own.fix].concat(own2 && own2.fix ? [own2.fix] : []) : [pick(C.s13.sample), pick(C.s13.step2.sample)];
+  const fix = fixes.join('\n');
   const P = prL(pick, PR.sweets);
-  const site = fixSite(pick, P, [fix]);
+  const site = fixSite(pick, P, fixes);
   const [copied, setCopied] = useState(false);
   const [speaker, , spoken] = useVoice(c.say.map((x, i) => ({ text: x.text, pose: i === c.say.length - 1 ? 'celebrate' : i === 0 ? 'embarrassed' : 'point' })));
   const canGo = useAdvanceGate(true, spoken);
@@ -354,7 +341,7 @@ function Fin({ p }) {
       <Sheet cls="a1-sheet a7-sheet a1-fin">
         <div className="kz-scene a1-scene">
           <div className="kz-col a1-left">
-            <PromptEditor rows={[pRow(p1Text(P), 1), pRow(fix, 2)]} />
+            <PromptEditor rows={[pRow(p1Text(P), 1)].concat(fixes.map((f, i) => pRow(f, i + 2)))} />
             <div className="kz-roles">
               {['look', 'fix', 'keep', 'loop'].map((k) => (
                 <span key={k} className={'kz-role' + (curK === k ? ' is-on' : '')}><i aria-hidden="true" /><span><b>{pick(c.roleH[k])}</b> — {pick(c.roles[k])}</span></span>
@@ -379,15 +366,17 @@ function Fin({ p }) {
 // =============================================================================
 // РЕЕСТР И КОРЕНЬ
 // =============================================================================
-const SCREENS = [
+const SCREENS = [   // 11 экранов (11.12.2026, docs/resheniya-ai/urok-07/03-reshenie.md)
   { id: 's1', code: 'HOOK', Comp: S1 },
-  { id: 's2', code: 'SHOW', Comp: S2 }, { id: 's3', code: 'LEVEL-1', Comp: S3 }, { id: 's4', code: 'CHECK-1', Comp: S4 },
-  { id: 's5', code: 'SHOW', Comp: S5 }, { id: 's6', code: 'LEVEL-2', Comp: S6 }, { id: 's7', code: 'CHECK-2', Comp: S7 },
-  { id: 's8', code: 'SHOW', Comp: S8 }, { id: 's9', code: 'LEVEL-3', Comp: S9 },
-  { id: 's10', code: 'SHOW', Comp: S10 }, { id: 's11', code: 'LEVEL-3B', Comp: S11 }, { id: 's12', code: 'LEVEL-3C', Comp: S12 },
-  { id: 'g1', code: 'LEVEL-G', Comp: G1 }, { id: 'det', code: 'CHECK-3', Comp: Det },
-  { id: 's13', code: 'LEVEL-4', Comp: S13 }, { id: 's14', code: 'LEVEL-5', Comp: S14 },
-  { id: 'q1', code: 'QUIZ', Comp: Q1 },
+  { id: 's2', code: 'SHOW', Comp: S2 },
+  { id: 's3', code: 'LEVEL-1', Comp: S3 },
+  { id: 's5', code: 'SHOW', Comp: S5 },
+  { id: 's6', code: 'LEVEL-2', Comp: S6 },
+  { id: 'qz', code: 'CHECK-1', Comp: Qz },
+  { id: 's8', code: 'SHOW', Comp: S8 },
+  { id: 's13', code: 'LEVEL-3', Comp: S13 },
+  { id: 'det', code: 'CHECK-3', Comp: Det },
+  { id: 's14', code: 'LEVEL-5', Comp: S14 },
   { id: 'fin', code: 'ACHIEVEMENT', Comp: Fin }
 ];
 // «Повторить» стирает только экран; правки ученика (pr_s11, pr_s13, pr_s14) остаются.
@@ -395,8 +384,8 @@ const SCREEN_RESET = {};
 SCREENS.forEach((s) => { if (s.id !== 'fin') SCREEN_RESET[s.id] = [s.id]; });
 
 function lessonAi7Artifact(store) {
-  const a = store.get('pr_s13'), b = store.get('pr_s14');
-  return a || b ? { type: 'ai-fix', fix: a ? a.fix : null, own: b ? b.fix : null } : null;
+  const a = store.get('pr_s13'), a2 = store.get('pr_s13b'), b = store.get('pr_s14');
+  return a || b ? { type: 'ai-fix', fix: a ? a.fix : null, fix3: a2 ? a2.fix : null, own: b ? b.fix : null } : null;
 }
 
 export default function AiImproveResult({ studentName, lang, ttsApiBase, ttsKey, voiceGender, studentUuid, student_uuid, onFinished, startAt, onExit }) {

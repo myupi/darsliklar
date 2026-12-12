@@ -101,21 +101,21 @@ const M = {
 const C = {
   s1: {
     eyebrow: L3("Sayt qanday ko'rinadi?", 'Как выглядит сайт?', 'How does it look?'),
-    say: L3("Salom! Qarang, kimdan buyurtma keldi: kibersport turniridan! Promptning to'rtta qatorini yozib qo'ydim: nima, nega, kim uchun va ichida nima. Beshinchi qatorga esa qisqagina qilib «chiroyli bo'lsin» dedim. Bundan ortiq nima kerak? Qani, «Yuborish»ni bosing-chi.",
-      'Привет! В моём промпте уже четыре строки: что, зачем, для кого и что внутри. В пятую я написал «пусть будет красиво». Это для киберспортивного турнира! Нажми «Отправить».',
-      'Hi! My prompt now has four lines: what, why, who for and what’s inside. In the fifth I wrote “make it pretty”. It’s for an esports tournament! Tap “Send”.'),
+    say: L3("Salom! Kibersport turniridan buyurtma keldi. To'rtta qator tayyor, beshinchisiga «chiroyli bo'lsin» dedim. «Yuborish»ni bosing!",
+           'Привет! Заказ от киберспортивного турнира. Четыре строки готовы, в пятой я написал «пусть будет красиво». Нажми «Отправить»!',
+           'Hi! An order from an esports tournament. Four lines are ready, and in the fifth I wrote “make it pretty”. Tap “Send”!'),
     what: L3('Kibersport turniri sayti', 'Сайт киберспортивного турнира', 'An esports tournament site'),
     why: L3("o'yinchilar ro'yxatdan o'tsin", 'чтобы игроки записывались', 'get players to sign up'),
     who: L3("kompyuter o'yinlarini yaxshi ko'radigan o'smirlar", 'подростки, которые любят компьютерные игры', 'teens who love computer games'),
     inside: L3('jadval, qoidalar, aloqa', 'расписание, правила, контакты', 'schedule, rules, contact'),
     look: L3("chiroyli bo'lsin", 'пусть будет красиво', 'make it pretty'),
     empty: L3("Bu yerda sun'iy intellekt yaratgan sayt chiqadi", 'Здесь появится сайт, который сделает ИИ', 'The site the AI makes will appear here'),
-    magic: L3("Voy, bu nimasi? Sayt chiroyli-ku, lekin pushti rangda, yumshoqqina, xuddi gul do'koniga o'xshab qolibdi. «Taxmin» belgilarini ko'ryapsizmi? Chiroyli nima ekanini sun'iy intellekt o'zicha hal qilibdi. O'yinchilar esa qorong'i, neon chiroqli kibersport saytini kutgan edi.",
-      'Ого! Сайт красивый, но розовый и нежный — как цветочный магазин. Смотри, метки «Догадка»: ИИ сам решил, что такое «красиво». А игроки ждали тёмный неоновый киберспортивный дизайн.',
-      'Wow! The site is pretty, but pink and soft, like a flower shop. Look at the “Guess” labels: the AI decided by itself what “pretty” means. The players expected a dark neon esports design.'),
-    done: L3("Baribir, menimcha, gap «chiroyli» so'zida emas. «Chiroyli» desam, hamma bir xil narsani tushunadi-ku, chiroyli degani chiroyli-da! Siz-chi, bunga nima deysiz? Bugungi beshinchi savol aynan shu haqda: sayt qanday ko'rinadi? Kim haq ekanini bugun bir nechta buyurtmada sinab ko'ramiz.",
-      'По-моему, если сказать «красиво», все поймут одно и то же. Красиво — оно и есть красиво! А ты как думаешь? Сегодня разберём пятый вопрос: как выглядит сайт?',
-      'I think if I say “pretty”, everyone understands the same thing. Pretty is pretty! What do you think? Today we learn the fifth question: how does the site look?'),
+    magic: L3("Voy, pushti rang, xuddi gul do'koni! «Taxmin» belgilariga qarang — chiroylini sun'iy intellekt o'zi hal qildi.",
+           'Ого, розовый, как цветочный магазин! Посмотри на метки «Догадка» — что красиво, ИИ решил сам.',
+           'Whoa, pink, like a flower shop! Look at the “Guess” labels: the AI decided what “pretty” means itself.'),
+    done: L3("«Chiroyli» desam, hamma bir xil tushunadi-ku! Siz nima deysiz? Bugun beshinchi savol: sayt qanday ko'rinadi?",
+           'Скажу «красиво» — все поймут одинаково! Как думаешь? Сегодня пятый вопрос: как выглядит сайт?',
+           'If I say “pretty”, everyone understands the same thing! What do you think? Today’s fifth question: how does the site look?'),
     seen: { h: L3("O'yinchilar nima dedi", 'Что сказали игроки', 'What the players said'), t: L3("«Bu gul do'konimi? Kibersport qorong'i va neon bo'lishi kerak!»", '«Это что, цветочный магазин? Киберспорт должен быть тёмным и неоновым!»', '“Is this a flower shop? Esports should be dark and neon!”') },
     ask: L3('«Yuborish»ni bosing', 'Нажми «Отправить»', 'Tap “Send”'),
     askDone: L3("«Chiroyli» kibersportga mos chiqmadi", '«Красиво» не подошло киберспорту', '“Pretty” didn’t suit esports')
@@ -127,9 +127,9 @@ const C = {
       L3("Bu so'z saytning uslubini hal qiladi. Uslub esa saytning kayfiyati bo'ladi: quvnoqmi, jiddiymi yoki sokinmi. Shuning uchun bitta so'z butun dizaynni o'zgartirib yuboradi.", 'Стиль — это настроение сайта. Одно слово меняет весь дизайн.', 'Style is the site’s mood. One word changes the whole design.'),
       L3("To'yga bir xil, sport zaliga boshqacha, uyda esa umuman boshqacha kiyinasiz-ku. Sayt ham xuddi shunday: uslubiga qarab kiyinadi.", 'На праздник, на спорт и дома ты одеваешься по-разному. Сайт тоже «одевается» под настроение.', 'You dress differently for a party, for sport and for home. A site dresses for its mood too.')
     ],
-    say: L3("Xo'sh, beshinchi savol: sayt qanday ko'rinadi? Bunga javob berishni uslubdan boshlaymiz. Uslub, ya'ni saytning kayfiyati degani. Kitob klubi uchun bu qator hozircha bo'sh, shuning uchun sun'iy intellekt dizaynni o'zicha tanlab qo'ydi.",
-      'Пятый вопрос: как выглядит сайт? Первое — стиль, то есть настроение сайта. Смотри, строка пока пустая — и ИИ выбрал дизайн сам.',
-      'The fifth question: how does the site look? The first thing is style, that is, the site’s mood. Look, the line is empty for now, so the AI chose the design itself.'),
+    say: L3("Uslubdan, ya'ni saytning kayfiyatidan boshlaymiz. Kitob klubi uchun bu qator hozircha bo'sh.",
+             'Начнём со стиля, то есть настроения сайта. У книжного клуба эта строка пока пустая.',
+             'Let’s start with style, that is, the site’s mood. The book club’s line is still empty.'),
     what: L3('Kitob klubi sayti', 'Сайт книжного клуба', 'A book club site'),
     why: L3("kitobxonlar klubga yozilsin", 'чтобы читатели записывались в клуб', 'get readers to join the club'),
     who: L3("kitob o'qishni yaxshi ko'radigan o'smirlar", 'подростки, которые любят читать', 'teens who love reading'),
@@ -138,11 +138,10 @@ const C = {
     l2: L3('minimalist', 'минимализм', 'minimal'),
     l3: L3('quvnoq va yorqin', 'весёлый и яркий', 'playful and bright'),
     says: [
-      L3("Qatorga zamonaviy deb yozdik. Qarang-chi, silliq gradient, yumaloq kartochkalar va yengil soyalar chiqdi.", 'Пишем: современный. Смотри: плавный градиент, скруглённые карточки и мягкие тени.', 'We write: modern. Look: a smooth gradient, rounded cards and soft shadows.'),
-      L3("Endi o'rniga minimalist deb yozdik. Ko'rdingizmi? Hamma narsa oppoq va toza bo'lib qoldi, birorta ortiqcha bezak yo'q.", 'Теперь минимализм. Всё стало белым и чистым, ничего лишнего.', 'Now minimal. Everything became white and clean, nothing extra.'),
-      L3("Oxirida quvnoq va yorqin deb yozdik. Sayt birdan bayramga aylandi: rang-barang gradient, bayramona harflar, kartochkalar esa o'yinchoqqa o'xshaydi!", 'А «весёлый и яркий» — это разноцветный градиент, праздничный шрифт и карточки как игрушки.', 'And “playful and bright” gives a colourful gradient, a party font and toy-like cards.')
+      L3("«Minimalist» — hammasi oppoq va toza, ortiqcha bezak yo'q.", '«Минимализм» — всё белое и чистое, без лишних украшений.', '“Minimalist”: everything is white and clean, no extra decoration.'),
+      L3("«Quvnoq va yorqin» — sayt bayramga aylandi!", '«Весёлый и яркий» — сайт стал праздником!', '“Cheerful and bright”: the site turned into a party!')
     ],
-    done: L3("Demak, «Ko'rinishi?» qatoriga eng oldin saytning kayfiyatini yozamiz: zamonaviymi, minimalistmi, quvnoqmi yoki boshqasimi.", 'Значит, в строку «Как выглядит?» сначала пишем настроение сайта: современный, минимализм, весёлый или другое.', 'So in the “How it looks?” line we first write the site’s mood: modern, minimal, playful or another.'),
+    done: L3("«Ko'rinishi?»ga eng oldin saytning kayfiyatini yozamiz.", 'В «Как выглядит?» сначала пишем настроение сайта.', 'In “Look?” we write the site’s mood first.'),
     asks: [L3("Qarang: sun'iy intellekt o'zi tanladi", 'Смотри: ИИ выбрал сам', 'Watch: the AI chose itself'), L3('Qarang: zamonaviy', 'Смотри: современный', 'Watch: modern'),
       L3('Qarang: minimalist', 'Смотри: минимализм', 'Watch: minimal'), L3('Qarang: quvnoq', 'Смотри: весёлый', 'Watch: playful')],
     askDone: L3("Bitta so'z butun dizaynni o'zgartiradi", 'Одно слово меняет весь дизайн', 'One word changes the whole design')
@@ -150,9 +149,9 @@ const C = {
   s3: {
     eyebrow: L3('Kayfiyatni yozing', 'Напиши настроение', 'Write the mood'),
     card: { h: BUY, t: L3("Bog'cha bayrami sayti: kichkintoylar uchun, xuddi bayramdek kulgili va rang-barang tuyulsin.", 'Сайт праздника в детском саду: для малышей, пусть ощущается весёлым и разноцветным, как праздник.', 'A kindergarten party site: for little ones, it should feel fun and colourful, like a party.') },
-    say: L3("Bog'chadan buyurtma keldi: kichkintoylarning bayrami uchun sayt kerak ekan! To'rtta qatorni men yozib qo'ydim. Bayram qanday tuyulishi kerakligi buyurtmada aytilgan: uni o'qing-da, «Ko'rinishi?» qatoriga saytning kayfiyatini yozing.",
-      'Теперь ты. Детский сад попросил сайт праздника. Четыре строки готовы. Прочитай заказ и напиши в строку «Как выглядит?» настроение сайта.',
-      'Your turn. A kindergarten asked for a party site. Four lines are ready. Read the request and write the site’s mood in the “How it looks?” line.'),
+    say: L3("Bog'chadan buyurtma: kichkintoylar bayrami. Buyurtmaga qarang-da, «Ko'rinishi?»ga kayfiyatni yozing.",
+         'Заказ из детского сада: праздник малышей. Посмотри на заказ и напиши в «Как выглядит?» настроение.',
+         'An order from a kindergarten: a party for little ones. Look at the order and write the mood in “Look?”.'),
     what: L3("Bog'cha bayrami sayti", 'Сайт праздника в детском саду', 'A kindergarten party site'),
     why: L3('ota-onalar bayramga kelsin', 'чтобы родители пришли на праздник', 'get parents to come to the party'),
     who: L3('4–6 yoshli bolalar va ularning ota-onalari', 'дети 4–6 лет и их родители', 'kids aged 4–6 and their parents'),
@@ -196,9 +195,9 @@ const C = {
       L3("Birinchi yozilgan rang asosiy bo'ladi, sayt asosan shu rangga bo'yaladi. Ikkinchi rang esa tugmalarga o'tadi.", 'Первый цвет — главный, то есть сайт будет в этом цвете. Второй уходит на кнопки.', 'The first colour is the main one, that is, the site is in that colour. The second goes to the buttons.'),
       L3("Futbol jamoasining formasi o'z ranglarida bo'ladi: bitta rang asosiy, ikkinchisi esa raqam va chiziqlarda. Sayt ham o'z ranglarida xuddi shunday kiyinsin.", 'У футбольной команды форма своих цветов. Пусть и сайт будет в своих цветах.', 'A football team’s kit has its own colours. Let the site have its own colours too.')
     ],
-    say: L3("Uslubni bildik, endi navbat ranglarga. Futbol klubining saytiga qarang: qatorda faqat «zamonaviy» degan so'z turibdi. Ranglarni esa sun'iy intellekt o'zi tanlab olibdi.",
-      'После стиля — цвета. Смотри, сейчас написано только «современный», цвета ИИ выбрал сам.',
-      'After the style come the colours. Look, right now it only says “modern”, so the AI chose the colours itself.'),
+    say: L3("Endi ranglar. Futbol klubida faqat «zamonaviy» yozilgan — ranglarni sun'iy intellekt o'zi tanladi.",
+             'Теперь цвета. У футбольного клуба написано только «современный» — цвета ИИ выбрал сам.',
+             'Now colours. The football club only says “modern”, so the AI picked the colours itself.'),
     what: L3('Futbol klubimiz sayti', 'Сайт нашего футбольного клуба', 'Our football club site'),
     why: L3('bolalar klubga yozilsin', 'чтобы дети записывались в клуб', 'get kids to sign up for the club'),
     who: L3("futbolni yaxshi ko'radigan 10–12 yoshli bolalar", 'дети 10–12 лет, которые любят футбол', 'kids aged 10–12 who love football'),
@@ -208,11 +207,11 @@ const C = {
     k2: L3('zamonaviy, qizil va sariq', 'современный, красный и жёлтый', 'modern, red and yellow'),
     k3: L3('zamonaviy, qora va oltin', 'современный, чёрный и золотой', 'modern, black and gold'),
     says: [
-      L3("Zamonaviy so'zidan keyin ko'k va oq deb yozdik. Ko'rdingizmi? Sayt darrov ko'k bo'lib qoldi, chunki ko'k birinchi yozilgan. Demak, u asosiy rang bo'ladi.", 'Пишем: синий и белый. Сайт сразу стал синим: синий написан первым, значит, он главный.', 'We write blue and white. The site turned blue at once: blue comes first, so it’s the main colour.'),
-      L3("Endi ranglarni qizil va sariqqa almashtirdik. Qarang-chi, saytning tepasi qizil, tugmalari esa sariq bo'ldi.", 'Скажем «красный и жёлтый» — верх станет красным, а кнопки жёлтыми.', 'Say red and yellow, and the top turns red while the buttons turn yellow.'),
-      L3("Oxirida qora va oltin rangni sinab ko'rdik. Sayt birdan jiddiy va qimmatbaho ko'rinib qoldi! Ranglar o'zgarsa, saytning xarakteri ham o'zgarar ekan.", 'Чёрный и золотой — солидно и дорого. Цвета меняют характер сайта.', 'Black and gold looks serious and premium. Colours change a site’s character.')
+      L3("«Ko'k va oq» — sayt ko'k bo'ldi: birinchi yozilgan rang asosiy.", '«Синий и белый» — сайт стал синим: первый цвет главный.', '“Blue and white”: the site turned blue, because the first colour is the main one.'),
+      L3("Qizil va sariq — tepasi qizil, tugmalari sariq.", 'Красный и жёлтый — верх красный, кнопки жёлтые.', 'Red and yellow: a red top and yellow buttons.'),
+      L3("Qora va oltin — sayt jiddiy va qimmatbaho ko'rinadi!", 'Чёрный и золотой — сайт выглядит серьёзным и дорогим!', 'Black and gold: the site looks serious and fancy!')
     ],
-    done: L3("Shunday qilib, uslubdan keyin ranglarni ham yozamiz. Esingizda bo'lsin: birinchi rang asosiy bo'ladi, ikkinchisi tugmalarga ketadi.", 'Значит, цвета тоже пишем. Первый цвет — главный, второй — для кнопок.', 'So we write the colours too. The first is the main colour, the second goes to the buttons.'),
+    done: L3("Birinchi rang asosiy, ikkinchisi tugmalarga ketadi.", 'Первый цвет — главный, второй уходит на кнопки.', 'The first colour is the main one; the second goes to the buttons.'),
     asks: [L3("Qarang: ranglarni sun'iy intellekt tanladi", 'Смотри: цвета выбрал ИИ', 'Watch: the AI picked the colours'), L3("Qarang: ko'k va oq", 'Смотри: синий и белый', 'Watch: blue and white'),
       L3('Qarang: qizil va sariq', 'Смотри: красный и жёлтый', 'Watch: red and yellow'), L3('Qarang: qora va oltin', 'Смотри: чёрный и золотой', 'Watch: black and gold')],
     askDone: L3('Birinchi rang asosiy', 'Первый цвет — главный', 'The first colour is the main one')
@@ -220,9 +219,9 @@ const C = {
   s6: {
     eyebrow: L3('Ranglarni yozing', 'Напиши цвета', 'Write the colours'),
     card: { h: BUY, t: L3("Pitsa do'konining ranglari: qizil va yashil, xuddi Italiya bayrog'idek.", 'Цвета пиццерии: красный и зелёный, как на флаге Италии.', 'The pizza shop’s colours: red and green, like the Italian flag.') },
-    say: L3("Pitsa do'koni o'z ranglarini aytibdi, ular Italiya bayrog'ini eslatarkan. «Ko'rinishi?» qatoriga oldin uslubni, keyin shu ranglarni yozing. Qaysi rang birinchi turishi kerakligini ham o'ylab ko'ring.",
-      'Теперь ты. Пиццерия назвала свои цвета. Напиши в строку «Как выглядит?» стиль и эти цвета.',
-      'Your turn. The pizza shop named its colours. Write a style and those colours in the “How it looks?” line.'),
+    say: L3("Pitsa do'koni o'z ranglarini aytibdi. Oldin uslubni, keyin ranglarni yozing — qaysi biri birinchi?",
+         'Пиццерия назвала свои цвета. Сначала напиши стиль, потом цвета — какой первым?',
+         'The pizza shop named its colours. Write the style first, then the colours: which one goes first?'),
     what: L3("Pitsa do'koni sayti", 'Сайт пиццерии', 'A pizza shop site'),
     why: L3('odamlar pitsa buyurtma qilsin', 'чтобы люди заказывали пиццу', 'get people to order pizza'),
     who: L3("pitsani yaxshi ko'radigan talabalar", 'студенты, которые любят пиццу', 'students who love pizza'),
@@ -266,9 +265,9 @@ const C = {
       L3("Burchak, soya va shrift saytning mayda qismlari, lekin ular juda muhim. Aynan ular sayt yumshoq, jiddiy yoki texnik bo'lib ko'rinishini hal qiladi.", 'Углы, тени и шрифт — то есть вид букв — мелкие, но важные детали сайта.', 'Corners, shadows and the font, that is, how the letters look, are small but important details.'),
       L3("Ikkita bir xil ko'ylakni tasavvur qiling, faqat tugmalari va choklari har xil. Ular endi butunlay boshqacha ko'rinadi-ku! Burchak, soya va shrift ham sayt uchun xuddi shunday mayda bezaklar.", 'Одна и та же рубашка с другими пуговицами и швами выглядит совсем иначе.', 'The same shirt with different buttons and stitching looks completely different.')
     ],
-    say: L3("Endi mayda narsalarga o'tamiz: kartochkalarning burchagi, soyalar va shrift. Shrift, ya'ni harflarning ko'rinishi degani. Mayda bo'lsa ham, ular saytni butunlay o'zgartirib yuboradi. Robot kursining saytida hozircha faqat «zamonaviy» degan so'z turibdi.",
-      'Теперь детали: углы карточек, тени и шрифт. Они тоже сильно меняют сайт. Смотри, сейчас только «современный».',
-      'Now the details: card corners, shadows and the font. They change a site a lot too. Look, right now it’s just “modern”.'),
+    say: L3("Endi mayda narsalar: burchaklar, soyalar va shrift, ya'ni harflarning ko'rinishi.",
+             'Теперь мелочи: углы, тени и шрифт — то есть вид букв.',
+             'Now the small things: corners, shadows and font, that is, how the letters look.'),
     what: L3('Robot kursi sayti', 'Сайт курса роботов', 'A robot course site'),
     why: L3("o'quvchilar kursga yozilsin", 'чтобы школьники записывались на курс', 'get students to sign up for the course'),
     who: L3("12–14 yoshli o'quvchilar", 'школьники 12–14 лет', 'students aged 12–14'),
@@ -278,45 +277,21 @@ const C = {
     f2: L3('zamonaviy, yumaloq burchaklar, katta soyalar', 'современный, скруглённые углы, большие тени', 'modern, rounded corners, big shadows'),
     f3: L3("zamonaviy, to'g'ri burchaklar, soyasiz, kod shrifti", 'современный, острые углы, без теней, моноширинный шрифт', 'modern, square corners, no shadows, monospace font'),
     says: [
-      L3("Qatorga yumaloq burchaklar deb qo'shdik. Kartochkalar bilan tugmalarning burchagi yumshab, ular do'stona ko'rinib qoldi.", 'Скруглённые углы: карточки и кнопки стали мягкими и дружелюбными.', 'Rounded corners: the cards and buttons became soft and friendly.'),
-      L3("Keyin katta soyalar ham qo'shdik. Endi kartochkalar xuddi sahifadan sal ko'tarilib, havoda turgandek bo'ldi.", 'Добавим большие тени. Карточки будто приподнялись над страницей.', 'Let’s add big shadows. The cards seem to lift off the page.'),
-      L3("Endi hammasini teskarisiga o'zgartirdik: to'g'ri burchaklar, soyasiz kartochkalar va kod shrifti. Mana, robotlarga juda mos, texnik ko'rinishdagi sayt chiqdi!", 'А теперь наоборот: острые углы, без теней и шрифт как в коде. Получился технический вид — как раз для роботов.', 'Now the opposite: square corners, no shadows and a code font. A technical look, just right for robots.')
+      L3("Yumaloq burchaklar — kartochkalar do'stona bo'ldi.", 'Скруглённые углы — карточки стали дружелюбными.', 'Rounded corners: the cards look friendly.'),
+      L3("Katta soyalar — kartochkalar havoda turgandek!", 'Большие тени — карточки будто парят!', 'Big shadows: the cards seem to float!'),
+      L3("To'g'ri burchak, soyasiz, kod shrifti — robotlarga mos texnik sayt!", 'Прямые углы, без теней, шрифт кода — технический сайт для роботов!', 'Sharp corners, no shadows, a code font: a techy site for robots!')
     ],
-    done: L3("Ana endi bilasiz: «Ko'rinishi?» qatoriga burchaklarni, soyalarni va shriftni ham yozsa bo'ladi. Saytning xarakteri aynan shu mayda narsalardan yasaladi.", 'Значит, в «Как выглядит?» можно писать и углы, и тени, и шрифт. Они задают характер сайта.', 'So in “How it looks?” you can also write corners, shadows and the font. They set the site’s character.'),
+    done: L3("Saytning xarakteri shu mayda narsalardan yasaladi.", 'Характер сайта складывается из этих мелочей.', 'A site’s character is made of these small things.'),
     asks: [L3('Qarang: oddiy zamonaviy', 'Смотри: просто современный', 'Watch: plain modern'), L3('Qarang: yumaloq burchaklar', 'Смотри: скруглённые углы', 'Watch: rounded corners'),
       L3('Qarang: katta soyalar', 'Смотри: большие тени', 'Watch: big shadows'), L3('Qarang: kod shrifti', 'Смотри: шрифт как в коде', 'Watch: a code font')],
     askDone: L3('Burchak, soya va shrift ham muhim', 'Углы, тени и шрифт тоже важны', 'Corners, shadows and the font matter too')
   },
-  s9: {
-    eyebrow: L3('Shrift', 'Шрифт', 'Font'),
-    card: { h: BUY, t: L3("Buvijonning shirinliklari: iliq va uydagidek. Harflar qo'lyozmadek bo'lsin, ranglar jigarrang va oltin.", 'Бабушкины сладости: тепло и по-домашнему. Буквы — как написанные от руки, цвета — коричневый и золотой.', 'Grandma’s sweets: warm and homely. Letters that look handwritten, colours brown and gold.') },
-    say: L3("Shirinlik pishiradigan buvijon ham sayt so'rabdi. U saytning qanday bo'lishini juda aniq aytib beribdi: buyurtmani o'qing-da, «Ko'rinishi?» qatoriga kayfiyatni, shriftni va ranglarni yozing.",
-      'Теперь ты. Бабушкина кондитерская попросила сайт. Прочитай заказ и напиши в строку «Как выглядит?» настроение, шрифт и цвета.',
-      'Your turn. Grandma’s sweet kitchen asked for a site. Read the request and write the mood, font and colours in the “How it looks?” line.'),
-    what: L3("Shirinliklar oshxonasi sayti", 'Сайт домашней кондитерской', 'A home bakery site'),
-    why: L3('odamlar shirinlik buyurtma qilsin', 'чтобы люди заказывали сладости', 'get people to order sweets'),
-    who: L3("mahalladagi oilalar", 'семьи нашего района', 'families in our neighbourhood'),
-    inside: L3('menyu, rasmlar, aloqa', 'меню, фото, контакты', 'menu, photos, contact'),
-    ph: L3("kayfiyat, shrift, ranglar", 'настроение, шрифт, цвета', 'mood, font, colours'),
-    msgs: {
-      font: L3("Shrift qani? Buvijon harflar qo'lda yozilgandek bo'lsin, degan edi.", 'А шрифт? В заказе сказано: буквы как написанные от руки.', 'What about the font? The request says letters that look handwritten.'),
-      color: L3("Ranglar ham kerak-ku! Buyurtmada jigarrang va oltin rang so'ralgan.", 'А цвета? В заказе — коричневый и золотой.', 'Where are the colours? The request says brown and gold.')
-    },
-    hints: [
-      L3("Buyurtmada uchta narsa aytilgan: kayfiyat, harflar va ranglar. Har birini topib chiqing-chi.", 'В заказе три вещи: настроение, буквы и цвета.', 'The request has three things: mood, letters and colours.'),
-      L3("Kayfiyati iliq, shrifti qo'lyozma, ranglari esa jigarrang va oltin bo'lsin.", 'Тёплый, рукописный шрифт, коричневый и золотой.', 'Warm, handwritten font, brown and gold.'),
-      L3("Pastda namuna turibdi. Shularni vergul bilan ketma-ket yozib, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3("iliq, qo'lyozma shrift, jigarrang va oltin", 'тёплый, рукописный шрифт, коричневый и золотой', 'warm, handwritten font, brown and gold'),
-    ok: L3("Voy, qanday iliq sayt chiqdi! Harflar qo'lda yozilgandek, ranglari jigarrang va oltin. Xuddi buvijonning uyiga kirgandek bo'ldim!", 'Огонь! Буквы как от руки, цвета коричневый и золотой. Тёплый сайт, как бабушкин дом!', 'Awesome! Handwritten letters in brown and gold. A site as warm as grandma’s house!'),
-    ask: L3("Kayfiyat, shrift va ranglarni yozing", 'Напиши настроение, шрифт и цвета', 'Write the mood, font and colours')
-  },
   s10: {
     eyebrow: L3('Kibersport uslubi', 'Киберспортивный стиль', 'Esports style'),
     card: { h: BUY, t: L3("O'yinchilar so'raydi: «Qorong'i fon, yashil neon chiroqlar va kompyuter shrifti bo'lsin!»", 'Игроки просят: «Тёмный фон, зелёный неон и компьютерный шрифт!»', 'The players ask: “A dark background, green neon lights and a computer font!”') },
-    say: L3("Gul do'koniga o'xshab qolgan kibersport saytimizni unutmadingizmi? Endi uni tuzatish vaqti keldi! O'yinchilar qanday dizayn xohlashini aniq aytishdi. Mening «chiroyli bo'lsin» degan so'zlarim o'rniga aniq «Ko'rinishi?» qatorini yozing.",
-      'Теперь починим киберспортивный турнир! Игроки сказали, какой дизайн хотят. Вместо моего «пусть будет красиво» напиши точное «Как выглядит?».',
-      'Now let’s fix the esports tournament! The players said what design they want. Instead of my “make it pretty”, write a precise “How it looks?”.'),
+    say: L3("Gul do'koniga o'xshagan kibersport saytini tuzatamiz! O'yinchilar nima xohlashini o'qing va «chiroyli bo'lsin» o'rniga aniq yozing.",
+         'Чиним киберспорт, похожий на цветочный магазин! Прочитай, чего хотят игроки, и вместо «красиво» напиши точно.',
+         'Let’s fix the esports site that looks like a flower shop! Read what the players want and write it exactly instead of “pretty”.'),
     what: L3('Kibersport turniri sayti', 'Сайт киберспортивного турнира', 'An esports tournament site'),
     why: L3("o'yinchilar ro'yxatdan o'tsin", 'чтобы игроки записывались', 'get players to sign up'),
     who: L3("kompyuter o'yinlarini yaxshi ko'radigan o'smirlar", 'подростки, которые любят компьютерные игры', 'teens who love computer games'),
@@ -335,36 +310,11 @@ const C = {
     ok: L3("Mana bu boshqa gap! Qorong'i fon, yashil neon chiroqlar va kod shrifti. Endi o'yinchilar bu saytni gul do'koni bilan adashtirmaydi!", 'Ого, круто! Тёмный фон, зелёный неон и шрифт как в коде. Теперь это настоящий киберспорт!', 'Wow, great! A dark background, green neon and a code font. Now that’s a real esports site!'),
     ask: L3("Kibersport uslubini yozing", 'Опиши киберспортивный стиль', 'Describe the esports style')
   },
-  g1: {
-    eyebrow: L3('Asosiy rang', 'Главный цвет', 'Main colour'),
-    card: { h: BUY, t: L3("Klub murabbiyi: «Bizning rangimiz qizil, sariq esa faqat ozgina, oq esa fonda».", 'Тренер клуба: «Наш цвет — красный, жёлтого совсем чуть-чуть, белый — для фона».', 'The club coach: “Our colour is red, just a bit of yellow, and white for the background.”') },
-    say: L3("Futbol klubi uchun men ranglarni «sariq, qizil va oq» deb yozgan edim. Qarang, sayt sap-sariq bo'lib qolibdi! Sun'iy intellekt birinchi rangni asosiy qilib olgan-da. Murabbiy nima deyayotganini o'qing-da, ranglarning tartibini tuzating.",
-      'Я написал для сайта клуба «жёлтый, красный и белый». Смотри, сайт стал жёлтым! ИИ сделал главным первый цвет. Что говорит тренер? Исправь порядок цветов.',
-      'I wrote “yellow, red and white” for the club site. Look, the site turned yellow! The AI made the first colour the main one. What does the coach say? Fix the colour order.'),
-    what: L3('Futbol klubimiz sayti', 'Сайт нашего футбольного клуба', 'Our football club site'),
-    why: L3('bolalar klubga yozilsin', 'чтобы дети записывались в клуб', 'get kids to sign up for the club'),
-    who: L3("futbolni yaxshi ko'radigan 10–12 yoshli bolalar", 'дети 10–12 лет, которые любят футбол', 'kids aged 10–12 who love football'),
-    inside: L3('rasmlar, jadval, aloqa', 'фото, расписание, контакты', 'photos, schedule, contact'),
-    bad: L3('zamonaviy, sariq, qizil va oq', 'современный, жёлтый, красный и белый', 'modern, yellow, red and white'),
-    ph: L3("uslub va ranglar", 'стиль и цвета', 'style and colours'),
-    msgs: {
-      first: L3("Sayt hali ham qizil bo'lmadi. Murabbiy aytgan asosiy rangni eng oldinga qo'ying.", 'Сайт ещё не красный. Напиши главный цвет первым.', 'The site isn’t red yet. Write the main colour first.'),
-      noRed: L3("Qizil rang qatordan tushib qolibdi. Murabbiy aytgan ranglarning hammasini yozing.", 'Красный пропал. Напиши цвета, которые назвал тренер.', 'Red is gone. Write the colours the coach named.')
-    },
-    hints: [
-      L3("Esingizdami, sun'iy intellekt qaysi rangni asosiy qiladi: birinchisinimi yoki oxirgisinimi?", 'Какой цвет ИИ делает главным: первый или последний?', 'Which colour does the AI make the main one: the first or the last?'),
-      L3("Qizilni eng oldinga qo'ying, sariq bilan oq esa undan keyin kelsin.", 'Напиши красный первым, потом жёлтый и белый.', 'Write red first, then yellow and white.'),
-      L3("Namunada qizil eng oldinda turibdi. Siz ham shunday yozib, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3('zamonaviy, qizil, sariq va oq', 'современный, красный, жёлтый и белый', 'modern, red, yellow and white'),
-    ok: L3("Zo'r! Qizilni oldinga qo'ydingiz, sayt ham qizil bo'ldi. Sariq esa faqat tugmalarda qoldi, xuddi murabbiy aytgandek.", 'Огонь! Теперь сайт красный, а жёлтый — только на кнопках. Главный цвет пишут первым!', 'Awesome! Now the site is red, and yellow is only on the buttons. The main colour goes first!'),
-    ask: L3('Ranglar tartibini tuzating', 'Исправь порядок цветов', 'Fix the colour order')
-  },
   det: {
     eyebrow: L3('Detektiv', 'Детектив', 'Detective'),
-    say: L3("Endi saytlarni ko'zdan kechiramiz. Har bir saytning prompti yashirin, lekin dizaynning o'zi ko'p narsani aytib beradi. Rangiga, burchaklariga, harflariga qarab, qaysi «Ko'rinishi?» uni yasaganini va bu qanday uslub ekanini toping.",
-      'Теперь побудем детективами. По сайту найдём: какое «Как выглядит?» дало этот дизайн и что это за стиль?',
-      'Let’s be detectives. From the site we’ll work out which “How it looks?” gave this design and what style it is.'),
+    say: L3("Detektiv o'yini! Rang, burchak va harflarga qarang: qaysi «Ko'rinishi?» bu saytni yasagan?",
+         'Игра в детектива! Посмотри на цвета, углы и буквы: какое «Как выглядит?» сделало сайт?',
+         'Detective game! Look at the colours, corners and letters: which “Look?” made this site?'),
     ask: L3('Saytga qarab toping', 'Найди по сайту', 'Work it out from the site'),
     qWhich: L3("Qaysi «Ko'rinishi?» shu saytni berdi?", 'Какое «Как выглядит?» дало этот сайт?', 'Which “How it looks?” gave this site?'),
     qMood: L3('Bu qanday uslub?', 'Какой это стиль?', 'What style is this?'),
@@ -385,63 +335,11 @@ const C = {
     right: L3("Topdingiz!", 'Точно!', 'Exactly!'),
     ok: L3("Siz dizaynni xuddi kitobdek o'qiyapsiz! Faqat saytga qarab, uning uslubini ham, ranglarini ham topdingiz.", 'Класс! Ты читаешь стиль и цвета сайта по его виду.', 'Great! You can read a site’s style and colours just by looking.')
   },
-  s12: {
-    eyebrow: L3('Kodining xatosi', 'Ошибка Коди', 'Kodi’s mistake'),
-    card: { h: BUY, t: L3("Direktor: «Bu olimpiadaning rasmiy sahifasi: jiddiy, to'q ko'k va oq, klassik shrift».", 'Директор: «Это официальная страница олимпиады: строгий стиль, синий и белый, классический шрифт».', 'The principal: “This is the official olympiad page: serious, blue and white, a classic font.”') },
-    say: L3("Uf, men yana o'sha ishni qilibman! Maktab olimpiadasi uchun «chiroyli va zo'r bo'lsin» deb yozib qo'yibman, sun'iy intellekt esa yana pushti sayt yasabdi. Direktor nima deyayotganini o'qing-da, qatorimni tuzatib bering.",
-      'Ой, я написал для сайта олимпиады «пусть будет красиво и круто». ИИ опять сделал розовый сайт! Что говорит директор? Исправь мою строку.',
-      'Oops, for the olympiad site I wrote “make it pretty and cool”. The AI made a pink site again! What does the principal say? Fix my line.'),
-    what: L3('Maktab olimpiadasi sayti', 'Сайт школьной олимпиады', 'A school olympiad site'),
-    why: L3("o'quvchilar olimpiadaga yozilsin", 'чтобы ученики записывались на олимпиаду', 'get students to sign up for the olympiad'),
-    who: L3("12–16 yoshli o'quvchilar", 'школьники 12–16 лет', 'students aged 12–16'),
-    inside: L3('jadval, qoidalar, aloqa', 'расписание, правила, контакты', 'schedule, rules, contact'),
-    bad: L3("chiroyli va zo'r bo'lsin", 'пусть будет красиво и круто', 'make it pretty and cool'),
-    ph: L3("sayt qanday ko'rinsin?", 'каким будет сайт?', 'how should it look?'),
-    msgs: {
-      vague: L3("«Chiroyli va zo'r bo'lsin» hali ham qatorda turibdi. Uning o'rniga direktor aytgan uslubni va ranglarni yozing.", '«Красиво и круто» ещё на месте. Напиши стиль и цвета, которые назвал директор.', '“Pretty and cool” is still there. Write the style and colours the principal named.'),
-      serious: L3("Uslubni unutmang: direktor jiddiy uslub so'ragan edi.", 'А стиль? Директор просил строгий.', 'What about the style? The principal asked for serious.'),
-      blue: L3("Ranglar-chi? Direktor to'q ko'k va oq rangni so'radi.", 'А цвета? Директор просил синий и белый.', 'Where are the colours? The principal asked for blue and white.')
-    },
-    hints: [
-      L3("Direktorning gapida uchta narsa bor: uslub, ranglar va shrift. Ularni bittalab toping.", 'Директор назвал три вещи: стиль, цвета и шрифт.', 'The principal named three things: the style, colours and font.'),
-      L3("«Chiroyli va zo'r bo'lsin» degan so'zlarni o'chiring-da, o'rniga jiddiy, to'q ko'k va oq deb yozing.", 'Сотри «красиво и круто» и напиши: строгий, синий и белый.', 'Delete “pretty and cool” and write: serious, blue and white.'),
-      L3("Pastdagi namunada klassik shrift ham bor. Hammasini shunday yozib, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3("jiddiy, to'q ko'k va oq, klassik shrift", 'строгий, синий и белый, классический шрифт', 'serious, blue and white, classic font'),
-    ok: L3("Ajoyib! Pushti rang g'oyib bo'ldi, o'rniga jiddiy ko'k va oq, klassik harflar keldi. Endi bu chinakam rasmiy sahifaga o'xshaydi!", 'Класс! Розовый ушёл: строго, синий и белый, классические буквы. Настоящая официальная страница!', 'Great! The pink is gone: serious, blue and white, classic letters. A real official page!'),
-    ask: L3("«Chiroyli va zo'r»ni tuzating", 'Исправь «красиво и круто»', 'Fix “pretty and cool”')
-  },
-  s13: {
-    eyebrow: L3("To'liq ko'rinish", 'Полное описание вида', 'The full look'),
-    card: { h: BUY, t: L3("Yoshlar musiqa festivali: zamonaviy, binafsha va pushti, yumaloq burchaklar va katta soyalar.", 'Молодёжный музыкальный фестиваль: современный, фиолетовый и розовый, скруглённые углы и большие тени.', 'A youth music festival: modern, purple and pink, rounded corners and big shadows.') },
-    say: L3("Bugun o'rganganlarimizning hammasi bitta qatorga sig'adi! Yoshlar musiqa festivali buyurtma berdi. Uni o'qing-da, «Ko'rinishi?» qatoriga uslubni, ranglarni, burchaklarni va soyalarni yozing.",
-      'Теперь полное «Как выглядит?»: стиль, цвета, углы и тени. Прочитай заказ музыкального фестиваля.',
-      'Now write the full “How it looks?”: style, colours, corners and shadows. Read the music festival’s request.'),
-    what: L3('Musiqa festivali sayti', 'Сайт музыкального фестиваля', 'A music festival site'),
-    why: L3('yoshlar festivalga kelsin', 'чтобы молодёжь пришла на фестиваль', 'get young people to come to the festival'),
-    who: L3("musiqani yaxshi ko'radigan 14–18 yoshli yoshlar", 'молодёжь 14–18 лет, которая любит музыку', 'young people aged 14–18 who love music'),
-    inside: L3('rasmlar, jadval, narxlar', 'фото, расписание, цены', 'photos, schedule, prices'),
-    ph: L3("uslub, ranglar, burchaklar, soyalar", 'стиль, цвета, углы, тени', 'style, colours, corners, shadows'),
-    msgs: {
-      mood: L3("Uslubni yozish esdan chiqibdi. Buyurtmada zamonaviy deyilgan.", 'А стиль? В заказе — современный.', 'What about the style? The request says modern.'),
-      color: L3("Ranglar hali yo'q. Festival binafsha va pushti rangni so'ragan.", 'А цвета? В заказе — фиолетовый и розовый.', 'Where are the colours? The request says purple and pink.'),
-      shape: L3("Burchaklar qanday bo'lsin? Buyurtmada yumaloq burchaklar deyilgan.", 'Напиши углы: в заказе скруглённые.', 'Write the corners: the request says rounded.'),
-      shadow: L3("Soyalar qolib ketdi. Buyurtmada katta soyalar so'ralgan.", 'Напиши тени: в заказе большие тени.', 'Write the shadows: the request says big shadows.')
-    },
-    hints: [
-      L3("Buyurtmada nechta narsa so'ralganini sanab chiqing-chi: uslub, ranglar, burchaklar va soyalar.", 'В заказе четыре вещи: стиль, цвета, углы и тени.', 'The request has four things: style, colours, corners and shadows.'),
-      L3("Shu to'rtalasini bitta qatorga, vergul bilan ketma-ket yozing.", 'Напиши их через запятую по порядку.', 'Write them one after another, separated by commas.'),
-      L3("Namuna pastda. Buyurtmadagi tartibda yozganingizdan keyin «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3('zamonaviy, binafsha va pushti, yumaloq burchaklar, katta soyalar', 'современный, фиолетовый и розовый, скруглённые углы, большие тени', 'modern, purple and pink, rounded corners, big shadows'),
-    ok: L3("Barakalla! Sayt zamonaviy, binafsha va pushti chiqdi, burchaklari yumaloq, soyalari katta. Festivalga aynan shunday sayt kerak edi!", 'Молодец! Современный, фиолетово-розовый, скруглённый, с тенями. Сайт как раз для фестиваля!', 'Well done! Modern, purple and pink, rounded and with shadows. A site made for a festival!'),
-    ask: L3("To'liq ko'rinishni yozing", 'Опиши вид полностью', 'Write the full look')
-  },
   s14: {
     eyebrow: L3("O'z saytingiz", 'Твой сайт', 'Your site'),
-    say: L3("Endi navbat sizga: o'zingizning saytingizni o'ylab toping! Beshala qatorni ham yozing. «Ko'rinishi?» qatoriga esa saytingizning kayfiyatiga mos uslub va ranglarni tanlang.",
-      'А теперь твой сайт! Напиши все пять строк, а в «Как выглядит?» — подходящие твоему сайту стиль и цвета.',
-      'Now your own site! Write all five lines, and in “How it looks?” the style and colours that suit your site.'),
+    say: L3("Endi o'z saytingiz! Beshala qatorni yozing, «Ko'rinishi?»ga kayfiyatga mos uslub va ranglarni tanlang.",
+         'Теперь твой сайт! Напиши пять строк, а в «Как выглядит?» — стиль и цвета под настроение.',
+         'Now it’s your site! Write all five lines, and in “Look?” pick a style and colours that fit the mood.'),
     phWhat: L3('nima yaratasiz?', 'что создаёшь?', 'what are you making?'),
     phWhy: L3('sayt nima qilishi kerak?', 'что должен сделать сайт?', 'what should the site do?'),
     phWho: L3('sayt kim uchun?', 'для кого сайт?', 'who is the site for?'),
@@ -466,42 +364,17 @@ const C = {
     ok: L3("Qoyil! Besh qatorli prompt tayyor, saytingizning rangi ham, kayfiyati ham o'zingiz xohlagandek. Uyda uni haqiqiy sun'iy intellektga yuborib ko'rasiz.", 'Ого, классно! Это твой промпт из пяти строк. Дома отправишь его настоящему ИИ.', 'Wow, great! That’s your five-line prompt. At home you’ll send it to a real AI.'),
     ask: L3("O'z saytingiz uchun beshta qatorni yozing", 'Напиши пять строк для своего сайта', 'Write five lines for your own site')
   },
-  q1: {
-    eyebrow: L3("To'g'rimi?", 'Верно или нет?', 'True or false?'),
-    say: L3("Kartochkada beshta gap bor, ularning ba'zilari hatto meni ham chalg'itishi mumkin. Har birini o'qing-da, to'g'ri yoki noto'g'ri ekanini aniqlang.", 'Теперь быстрая проверка. Я говорю фразу, а ты выбираешь: верно или неверно?', 'Now a quick check. I say a sentence, and you choose: true or false?'),
-    ask: L3("To'g'rimi yoki noto'g'rimi?", 'Верно или неверно?', 'True or false?'),
-    card: L3('Gap', 'Фраза', 'Statement'),
-    yes: L3("To'g'ri", 'Верно', 'True'),
-    no: L3("Noto'g'ri", 'Неверно', 'False'),
-    right: L3('Barakalla!', 'Точно!', 'Exactly!'),
-    hint1: L3("Bu gap nima haqida ekan: uslubmi, rangmi yoki «chiroyli» degan so'zmi?", 'О чём фраза: о стиле, цвете или слове «красиво»?', 'What’s it about: style, colour or the word “pretty”?'),
-    hint2: L3("Esingizdami: «chiroyli» degan so'zni sun'iy intellekt o'zicha tushunadi, birinchi yozilgan rang esa asosiy bo'ladi.", 'Вспомни: «красиво» ИИ понимает по-своему, а первый цвет становится главным.', 'Remember: the AI interprets “pretty” its own way, and the first colour becomes the main one.'),
-    items: [
-      { t: L3("«Chiroyli» degan so'z sun'iy intellektga aniq dizaynni aytadi.", 'Слово «красиво» говорит ИИ точный дизайн.', 'The word “pretty” tells the AI an exact design.'), right: false,
-        why: L3("Pushti kibersport sayti yodingizdami? «Chiroyli» deganimizda, sun'iy intellekt o'zicha taxmin qilgan edi. Shuning uchun uslub va ranglarni aniq yozamiz.", 'На самом деле он гадает сам. Пиши стиль и цвета точно.', 'Actually it guesses on its own. Write the style and colours precisely.') },
-      { t: L3("Birinchi yozilgan rang saytning asosiy rangi bo'ladi.", 'Первый написанный цвет становится главным цветом сайта.', 'The first colour written becomes the site’s main colour.'), right: true,
-        why: L3("Birinchi rang butun saytni bo'yaydi, ikkinchisi esa tugmalarga ketadi.", 'Верно: второй уходит на кнопки.', 'Right: the second goes to the buttons.') },
-      { t: L3("Uslub, ranglar, burchaklar va shrift saytning ko'rinishini belgilaydi.", 'Стиль, цвета, углы и шрифт задают вид сайта.', 'Style, colours, corners and the font set how a site looks.'), right: true,
-        why: L3("Bularning hammasini «Ko'rinishi?» qatoriga yozsa bo'ladi, sayt ham shunga qarab o'zgaradi.", 'Верно: всё это можно написать в «Как выглядит?».', 'Right: you can write all of them in “How it looks?”.') },
-      { t: L3("Kibersport turniri uchun sokin pushti uslub eng yaxshisi.", 'Для киберспортивного турнира лучше всего спокойный розовый стиль.', 'A calm pink style is best for an esports tournament.'), right: false,
-        why: L3("Kibersport o'yinchilariga sokin pushti emas, qorong'i neon uslub yoqadi.", 'На самом деле игрокам подходит тёмный неон.', 'Actually gamers suit a dark neon style.') },
-      { t: L3("«Ko'rinishi?» yozilmasa, dizaynni sun'iy intellekt o'zi tanlaydi.", 'Если не написать «Как выглядит?», дизайн ИИ выберет сам.', 'If you don’t write “How it looks?”, the AI picks the design itself.'), right: true,
-        why: L3("Qator bo'sh qolsa, sun'iy intellekt dizaynni o'zi tanlaydi. Lekin u siz xohlagandek chiqmasligi mumkin.", 'Верно: и он может оказаться не таким, как ты хотел.', 'Right: and it might not be what you wanted.') }
-    ],
-    ok: L3("Birorta gap ham sizni aldolmadi! Endi saytning ko'rinishini sun'iy intellektga aniq tushuntira olasiz.", 'Всё верно! Ты правильно описываешь дизайн.', 'All correct! You describe design the right way.')
-  },
   fin: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
     say: [
-      { text: L3("Bugun bir narsaga ishonchim komil edi: «chiroyli» desam, hamma bir xil narsani tushunadi. Endi o'zingiz ko'rdingiz: men uchun chiroyli degani neon, buvijon uchun iliq jigarrang, kichkintoylar uchun esa rang-barang bayram. Sun'iy intellekt bo'lsa, pushtini tanladi! Kim o'ylabdi deysiz, chiroyli har kimga har xil ekan. Agar boshidanoq bunga shubha qilgan bo'lsangiz, siz haq chiqdingiz!",
-        'Вернёмся к загадке. Я думал, что «красиво» все понимают одинаково. Но мне красиво — неон, бабушке — тёплый коричневый, малышам — разноцветное! А ИИ выбрал розовый. «Красиво» у каждого своё. Я ошибся.',
-        'Back to the riddle. I thought everyone understands “pretty” the same way. But to me pretty is neon, to grandma it’s warm brown, to little kids it’s colourful! And the AI picked pink. Pretty is different for everyone. I was wrong.'), k: 'riddle' },
-      { text: L3("Bu esa sizning promptingiz: besh qator, sayt ham xuddi siz aytgandek chiqdi.", 'Смотри, это твой промпт из пяти строк и твой сайт.', 'Look, this is your five-line prompt and your site.'), k: 'own' },
-      { text: L3("«Nima?», «Nega?», «Kim uchun?» va «Ichida nima?» qatorlari sizga allaqachon tanish.", '«Что», «зачем», «для кого» и «что внутри» ты уже знаешь.', 'You already know what, why, who for and what’s inside.'), k: 'what' },
-      { text: L3("Yangi qator «Ko'rinishi?» esa saytning kiyimi bo'ladi: unga uslubni, ranglarni, burchaklarni, soyalarni va shriftni yozamiz. Birinchi yozilgan rang doim asosiy bo'ladi.", '«Как выглядит?» — это стиль, цвета, углы, тени и шрифт. Первый цвет — главный.', '“How it looks?” is the style, colours, corners, shadows and font. The first colour is the main one.'), k: 'look' },
-      { text: L3("Uyda promptingizni nusxalab, haqiqiy sun'iy intellektga yuboring-chi, sayt qanaqa chiqarkin? Keyingi darsda oltinchi savolga o'tamiz: sayt qanday ishlaydi? Ko'rishguncha!",
-        'Домашнее задание: скопируй свой промпт и отправь настоящему ИИ. На следующем уроке — шестой вопрос: как сайт ведёт себя? До встречи!',
-        'Homework: copy your prompt and send it to a real AI. Next lesson: the sixth question — how should the site behave? See you!') }
+      { text: L3("Endi bilaman: o'yinchilarga chiroylisi neon, kichkintoylarga — rang-barang bayram. Sun'iy intellekt faqat yozilganini tushunadi!",
+             'Теперь я знаю: игрокам красиво — неон, малышам — разноцветный праздник. ИИ понимает только написанное!',
+             'Now I know: for players, pretty means neon; for little ones, a colourful party. The AI only understands what’s written!'), k: 'riddle' },
+      { text: L3("Mana besh qatorli promptingiz va saytingiz!", 'Вот твой промпт из пяти строк и сайт!', 'Here’s your five-line prompt and your site!'), k: 'own' },
+      { text: L3("«Ko'rinishi?» — uslub, ranglar, burchaklar, soyalar va shrift. Birinchi rang — asosiy.", '«Как выглядит?» — стиль, цвета, углы, тени и шрифт. Первый цвет — главный.', '“Look?”: style, colours, corners, shadows and font. The first colour is the main one.'), k: 'look' },
+      { text: L3("Uyga: promptni haqiqiy sun'iy intellektga yuboring. Keyingi dars — sayt qanday ishlaydi?",
+             'Дома отправь промпт настоящему ИИ. На следующем уроке — как сайт работает?',
+             'At home, send the prompt to a real AI. Next lesson: how does the site work?') }
     ],
     roles: { what: L3("aniq narsa: turnir, klub, do'kon", 'конкретная вещь: турнир, клуб, магазин', 'a specific thing: tournament, club, shop'), why: L3('maqsad: sayt nima qilsin', 'цель: что сделает сайт', 'the goal: what the site should do'),
       who: L3("auditoriya: yoshi, kimligi, nimani yaxshi ko'radi", 'аудитория: возраст, кто они, что любят', 'the audience: age, who they are, what they love'),
@@ -509,6 +382,12 @@ const C = {
       look: L3("uslub, ranglar, burchaklar, soyalar, shrift", 'стиль, цвета, углы, тени, шрифт', 'style, colours, corners, shadows, font') },
     hw: L3("Promptingizni haqiqiy sun'iy intellektga yuboring va saytingizni yarating.", 'Отправь свой промпт настоящему ИИ и сделай свой сайт.', 'Send your prompt to a real AI and make your site.'),
     ask: L3('Promptingiz va saytingizga qarang', 'Посмотри на свой промпт и сайт', 'Look at your prompt and your site')
+  },
+  qz: {
+    eyebrow: L3("Tezkor tekshiruv", 'Быстрая проверка', 'Quick check'),
+    say: L3("Tezkor tekshiruv! Qaysi qator aniqroq va qaysi uslub saytga mos?",
+             'Быстрая проверка! Какая строка точнее и какой стиль подходит сайту?',
+             'Quick check! Which line is more exact, and which style suits the site?')
   }
 };
 

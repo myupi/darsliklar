@@ -360,3 +360,26 @@
 /* 19.11.2026 — место под полосу прокрутки окна сайта всегда занято (на Windows полоса отнимает ширину): ширина окна не
    скачет, когда полоса появляется и пропадает, и VwFrame не уходит в петлю (React #185 при смене масштаба). */
 .r28 .kz-br.c17-br .kz-br-page:has(> .c17-vwrap) { scrollbar-gutter: stable; }
+/* QA 11.12.2026. «Следующий урок» — светлая плашка (оформление только светлое), как в курсе JS. */
+.r28 .a1-sheet .kz-next { background: #FFF1EC; color: #7C2D12; border: 1px solid #FDBA74; }
+.r28 .a1-sheet .kz-next b { color: #C2410C; }
+.r28 .a1-sheet .kz-next svg { color: #FA4F28; }
+/* QA 11.12.2026. Телефон: вопрос с вариантами стоит под заданием, а не посередине — иначе панель подсказки
+   (сама открывается через 8 с тишины) сжимает сцену и варианты подпрыгивают под пальцем. */
+@media (max-width: 759px) {
+  .r28 .kz-scene.a1-rounds { justify-content: flex-start; padding-top: clamp(8px, 9dvh, 80px); }
+}
+/* QA 11.12.2026. Телефон, детектив «по сайту»: окно сайта по свободной высоте экрана (было 132 px на телефоне
+   до 700 px — видна была только шапка сайта), но так, чтобы варианты оставались над панелью подсказки. */
+@media (max-width: 759px) {
+  .r28 .kz-scene.a1-rounds:has(.a1-which-site) { padding-top: 6px; }
+  .r28 .a1-rounds .a1-which-site .kz-br.c17-br { min-height: 0; height: clamp(132px, calc(100dvh - 470px), 380px); }
+}
+/* QA 11.12.2026. Телефон с открытой клавиатурой: заказ клиента виден целиком (из него переписывают телефон, условия),
+   а окно сайта спрятано — пока ученик печатает, сайт не меняется. */
+@media (max-width: 759px) {
+  .is-kbd .r28 .a1-sheet .a1-card-t { -webkit-line-clamp: 4; line-height: 1.3; }
+  .is-kbd .r28 .a1-sheet .a1-scene .a1-right { display: none; }
+}
+/* QA 11.12.2026: подпись «ko'rish ▾» у свёрнутой полосы строк — заметная кнопка. */
+.r28 .a1-fold-more { flex: none; font: 600 11px/1 var(--r-font); color: #C2410C; background: #FFF1EC; border: 1px solid #FDBA74; border-radius: 999px; padding: 4px 9px; }

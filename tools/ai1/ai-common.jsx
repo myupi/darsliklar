@@ -16,12 +16,31 @@ function usePromptTask(id, c, init, issueOf, pose, keys) {
   const [sent, setSent] = useState(solved && saved ? saved : null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
-  const lad = useKzLadder(!solved);
+  // QA 11.12.2026: ученик уже пишет строку и задумался — подсказка сама не выскакивает (лампочка только мигает);
+  // открывает её нажатие на лампочку. Пустое поле — как раньше, помощник открывает подсказку сам.
+  const hintTap = useRef(0);
+  useEffect(() => {
+    const on = (e) => { if (e.target && e.target.closest && e.target.closest('.ctl-hint')) hintTap.current = Date.now(); };
+    window.addEventListener('pointerdown', on, true);
+    return () => window.removeEventListener('pointerdown', on, true);
+  }, []);
+  const typed = vals.some((x) => String(x || '').trim());
+  const lad = useKzLadder(!solved && (!typed || Date.now() - hintTap.current < 2000));
   const st = useRef({ tries: 0, misses: 0 });
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? c.ok : c.say, pose: solved ? 'smile' : (pose || 'explain') }]);
   const canTap = useCanAnswer(spoken);
   const canGo = useAdvanceGate(solved, spoken);
   const led = useIdleLed(canTap && !solved && !busy && !sent, 0);
+  // QA 11.12.2026: на ноутбуке курсор сразу в первом пустом поле, как только Коди договорил (на телефоне — нет:
+  // клавиатура сама закрыла бы пол-экрана).
+  useEffect(() => {
+    if (!canTap || solved || typeof window === 'undefined' || !window.matchMedia) return;
+    if (!window.matchMedia('(min-width: 760px) and (pointer: fine)').matches) return;
+    const a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return;
+    const el = [...document.querySelectorAll('.a1-slot input, .a1-slot textarea')].find((x) => !String(x.value || '').trim());
+    if (el) el.focus({ preventScroll: true });
+  }, [canTap, solved]); // eslint-disable-line react-hooks/exhaustive-deps
   const setVal = (i, x) => { setVals(vals.map((y, j) => (j === i ? x : y))); setMsg(null); };
   const send = () => {
     if (!canTap || solved || busy) return;
@@ -128,7 +147,7 @@ function AiShow({ p, c, id, steps }) {
       <Sheet cls="a1-sheet">
         <KzAsk text={askText} hint={help.now} />
         <div className="kz-scene a1-scene">
-          <div className="kz-col a1-left">{c.card ? <TaskCard c={c} /> : null}<PromptEditor rows={steps[pn].rows(pick)} /></div>
+          <div className="kz-col a1-left">{steps[pn].card ? <TaskCard c={{ card: steps[pn].card }} /> : c.card ? <TaskCard c={c} /> : null}<PromptEditor rows={steps[pn].rows(pick)} /></div>
           <div className="kz-col a1-right"><AiBrowser site={site} pins={pins} busy={busy} demo={demoOn} vw={s.vw} focus={pins && !demoOn ? pinFocus(pins) : null} /></div>
         </div>
       </Sheet>
@@ -157,9 +176,9 @@ function RoundsScreen({ p, c, id, keyOf, ansOf, body, opts, optLabel, pickCards,
     </div>
   );
   return (
-    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={R.speaker} done={R.canGo} hint={R.ch.next(R.hints) || c.ask} nav={navOf(p, R.canGo)}>
+    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={R.speaker} done={R.canGo} hint={R.ch.next(R.hints) || R.it.ask || c.ask} nav={navOf(p, R.canGo)}>
       <Sheet cls="a1-sheet">
-        <KzAsk text={R.done ? c.ok : c.ask} hint={R.ok ? null : R.ch.now(R.hints)} err={R.ch.err} n={(R.ii + 1) + '/' + c.items.length} />
+        <KzAsk text={R.done ? c.ok : (R.it.ask || c.ask)} hint={R.ok ? null : R.ch.now(R.hints)} err={R.ch.err} n={(R.ii + 1) + '/' + c.items.length} />
         <div className="kz-scene kz-scene-col a1-rounds a1-in" key={'i' + R.ii}>
           <div className="kz-col">
             {body(R.it, R, inBody ? O : null)}
@@ -183,3 +202,14 @@ function PickCard({ R, v, cls, children }) {
 // Куда прокрутить окно сайта: к первой метке; название, плашка и кнопка — в баннере, тогда к верху сайта.
 const pinFocus = (pins) => { const s = pins && pins[0] ? pins[0].sel : null; return !s ? null : /^\.(title|badge|cta|sub|logo|ch)$/.test(s) ? '.nav' : s; };
 
+// Быстрая проверка (qz, переделка модуля до 11 экранов, 11.12.2026): раунды двух прежних закреплений в одном экране.
+// defs — [{ c, take: [индексы c.items], keyOf, ansOf, opts, optLabel, body, pickCards? }]; у раунда свои ask, hint1, hint2, right.
+function MixScreen({ p, c, id, defs }) {
+  const items = useMemo(() => [].concat(...defs.map((d, di) => d.take.map((i) => Object.assign({}, typeof i === 'number' ? d.c.items[i] : i,
+    { _d: di, ask: d.c.ask, hint1: d.c.hint1, hint2: d.c.hint2, rightL: d.c.right })))), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const cc = Object.assign({}, c, { items, ok: c.ok || defs[defs.length - 1].c.ok, right: c.right || defs[0].c.right });
+  const D = (it) => defs[it._d];
+  return <RoundsScreen p={p} c={cc} id={id} keyOf={(it) => D(it).keyOf(it)} ansOf={(it) => D(it).ansOf(it)}
+    opts={(it) => D(it).opts(it)} optLabel={(v, it) => D(it).optLabel(v, it)} body={(it, R, O) => D(it).body(it, R, O)}
+    pickCards={(it) => (D(it).pickCards ? D(it).pickCards(it) : false)} />;
+}

@@ -218,16 +218,17 @@ const audCss = (key, C1, C2, bg) => ({
 // том порядке, в каком они написаны (лендинг — одна страница, блоки друг за другом). «3 ta sharh» — число карточек.
 // Настоящие данные (цена «150 000 so'm», телефон «+998 …») ИИ берёт из промпта; не написаны — придумывает сам
 // (на сайте у них метка «Taxmin»).
+// QA 11.12.2026: + обычные детские слова — «mashg'ulotlar vaqti / qachon» (расписание), «qayerda» (контакты), «qancha turadi» (цены).
 const BLOCKS = [
   { k: 'menu', re: /menyu|menu|меню|taom/, h: Q3('Menyu', 'Меню', 'Menu') },
   { k: 'gallery', re: /rasm|surat|foto|фото|галер|gallery|photo|picture|картин/, h: Q3('Rasmlar', 'Фото', 'Photos') },
-  { k: 'prices', re: /narx|цен|price|тариф|abonement/, h: Q3('Narxlar', 'Цены', 'Prices') },
-  { k: 'reviews', re: /sharh|fikr|отзыв|review|feedback/, h: Q3('Sharhlar', 'Отзывы', 'Reviews') },
-  { k: 'schedule', re: /jadval|расписан|schedule|timetable/, h: Q3('Jadval', 'Расписание', 'Schedule') },
-  { k: 'team', re: /murabbiy|ustoz|o'qituvchi|тренер|наставник|учител|coach|teacher|staff|jamoamiz/, h: Q3('Ustozlar', 'Наставники', 'Coaches') },
+  { k: 'prices', re: /narx|qancha tur|цен|стоим|сколько сто|price|cost|тариф|abonement/, h: Q3('Narxlar', 'Цены', 'Prices') },
+  { k: 'reviews', re: /sharh|fikr|izoh|отзыв|review|feedback|comment/, h: Q3('Sharhlar', 'Отзывы', 'Reviews') },
+  { k: 'schedule', re: /jadval|vaqt|qachon|soat|dars kun|расписан|время|когда|schedule|timetable|time|when/, h: Q3('Jadval', 'Расписание', 'Schedule') },
+  { k: 'team', re: /murabbiy|ustoz|o'qituvchi|oqituvchi|trener|тренер|наставник|учител|coach|teacher|mentor|staff|jamoamiz/, h: Q3('Ustozlar', 'Наставники', 'Coaches') },
   { k: 'faq', re: /savol|вопрос|faq|question/, h: Q3("Savol-javob", 'Вопросы и ответы', 'FAQ') },
   { k: 'rules', re: /qoida|правил|rule/, h: Q3('Qoidalar', 'Правила', 'Rules') },
-  { k: 'contact', re: /aloqa|manzil|kontakt|контакт|адрес|contact|address|xarita|карт|map|telefon|телефон|phone/, h: Q3('Aloqa', 'Контакты', 'Contact') },
+  { k: 'contact', re: /aloqa|manzil|qayerda|joylashuv|kontakt|контакт|адрес|где наход|contact|address|where|location|xarita|карт|map|telefon|телефон|phone/, h: Q3('Aloqa', 'Контакты', 'Contact') },
   { k: 'about', re: /biz haqimizda|о нас|about us|tarix|истори|history/, h: Q3('Biz haqimizda', 'О нас', 'About us') }
 ];
 const RE_VAGUE_IN = /hamma narsa|hammasi|barcha narsa|kerakli narsa|zo'r bo'lim|chiroyli bo'lim|всё|все нужн|everything|anything|all the|nice sections/;
@@ -891,6 +892,8 @@ function TypeSwap({ from, to, done, children }) {
 // Телефон (13.11.2026, заказчик: «многовато информации на телефонах»): готовые строки сворачиваются в одну полосу
 // цветных меток («Nima? ✓ Nega? ✓ …»), развёрнута только рабочая строка — поле, строка Коди с ошибкой, строка, которая
 // сейчас меняется или менялась последней (иначе — последняя строка с текстом). Нажатие на полосу раскрывает всё.
+// QA 11.12.2026: у свёрнутой полосы строк — подпись, что её можно раскрыть (одна стрелка была незаметной).
+const FOLD_L = { show: L3("ko'rish", 'показать', 'show'), hide: L3('yopish', 'скрыть', 'hide') };
 function PromptEditor({ rows, later, send }) {
   const pick = usePick();
   const narrow = useNarrow();
@@ -925,9 +928,9 @@ function PromptEditor({ rows, later, send }) {
         {fold ? (
           <button type="button" className="a1-fold" onClick={() => setOpen(true)}>
             {rows.map((r, i) => (foldable[i] ? <span key={i} className={'a1-fold-q' + (FORMULA.indexOf(r.q) >= 0 ? ' is-q' + FORMULA.indexOf(r.q) : '')}><span className={'a1-q' + (hasText(r) ? ' is-on' : '')}>{pick(r.q)}{hasText(r) ? ' ✓' : ''}</span></span> : null))}
-            <span className="a1-fold-more" aria-hidden="true">▾</span>
+            <span className="a1-fold-more">{pick(FOLD_L.show)} ▾</span>
           </button>
-        ) : narrow && open && foldable.filter(Boolean).length >= 3 ? <button type="button" className="a1-fold is-open" onClick={() => setOpen(false)}><span className="a1-fold-more" aria-hidden="true">▴</span></button> : null}
+        ) : narrow && open && foldable.filter(Boolean).length >= 3 ? <button type="button" className="a1-fold is-open" onClick={() => setOpen(false)}><span className="a1-fold-more">{pick(FOLD_L.hide)} ▴</span></button> : null}
         {rows.map((r, i) => {
           if (fold && foldable[i]) return null;
           const qi = r.q ? FORMULA.indexOf(r.q) : -1;
@@ -1174,7 +1177,9 @@ function AiBrowser({ site, pins, busy, small, focus, demo, vw: vw0 }) {
   }, [focus, site.title]); // eslint-disable-line react-hooks/exhaustive-deps
   const on = !!demo && !busy && site.demos && site.demos.length;
   const s2 = on && site.at && Object.keys(D.st).length ? site.at(D.st) : site;
-  const vw = vw0 || (narrow ? 390 : D.vw || 800);
+  // QA 11.12.2026: детектив на телефоне (small, без показа курсором) — сайт шириной 640, окно показывает его мельче, но больше
+  // целиком: видно шапку, баннер и первые блоки, а не одну шапку под всплывающими окнами.
+  const vw = vw0 || (narrow ? (small && !demo ? 640 : 390) : D.vw || 800);
   // Показ курсором — без подсветки (иначе страница прыгала бы к ней при каждом шаге курсора).
   const els = small || on ? noHl(s2.els) : narrow && (s2.look || s2.lookGuess || s2.beh || s2.demos) ? audHl(Object.assign({}, s2, { par: false, tel: false, likes: 0 })) : narrow && s2.blocks ? blkHl(s2.els) : narrow && s2.aud && s2.aud.key !== 'all' ? audHl(s2) : narrow && s2.btn ? goalHl(s2.els) : s2.els;
   return (

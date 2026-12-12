@@ -97,19 +97,19 @@ const M = {
 const C = {
   s1: {
     eyebrow: L3("Saytda nima bo'ladi?", 'Что на сайте?', 'What goes on it?'),
-    say: L3("Salom! Bugun pitsa do'koniga sayt yasaymiz. Promptimga uchta qatorni allaqachon yozib qo'ydim: nima, nega va kim uchun. Uchala savolga ham javob bor, demak, bu safar sayt zo'r chiqishi kerak! Qani, «Yuborish»ni bosing-chi.",
-      'Привет! В моём промпте уже три строки: что, зачем и для кого. Это промпт для пиццерии. Нажми «Отправить» — может, в этот раз сайт выйдет идеальным?',
-      'Hi! My prompt now has three lines: what, why and who for. This one is for a pizza shop. Tap “Send” and let’s see if the site is perfect this time!'),
+    say: L3("Salom! Bugun pitsa do'koniga sayt yasaymiz. Uchta qator tayyor — sayt zo'r chiqishi kerak! «Yuborish»ni bosing.",
+           'Привет! Сегодня делаем сайт пиццерии. Три строки готовы — сайт должен выйти отличным! Нажми «Отправить».',
+           'Hi! Today we build a site for a pizza shop. Three lines are ready, so the site should be great! Tap “Send”.'),
     what: L3("Pitsa do'koni sayti", 'Сайт пиццерии', 'A pizza shop site'),
     why: L3('odamlar pitsa buyurtma qilsin', 'чтобы люди заказывали пиццу', 'get people to order pizza'),
     who: L3("pitsani yaxshi ko'radigan talabalar", 'студенты, которые любят пиццу', 'students who love pizza'),
     empty: L3("Bu yerda sun'iy intellekt yaratgan sayt chiqadi", 'Здесь появится сайт, который сделает ИИ', 'The site the AI makes will appear here'),
-    magic: L3("Ana, sayt tayyor! Chiroyli chiqibdi, talabalarga ham mos. Lekin bir qarang-chi: ichida uchta umumiy kartochkadan boshqa hech narsa yo'q. Mehmon esa pitsalarning rasmini, boshqalarning fikrini va do'konning manzilini qidiryapti. Bularning birortasi ham yo'q ekan!",
-      'Сайт красивый и подходит студентам. Но смотри: в нём только три общие карточки. А гость ищет фото пицц, отзывы и адрес — их нет!',
-      'The site looks nice and suits students. But look: it only has three generic cards. The visitor is looking for pizza photos, reviews and the address, and they’re missing!'),
-    done: L3("Balki sun'iy intellektning shunchaki omadi kelmagandir. Menimcha, u qanday bloklar kerakligini baribir o'zi biladi, axir minglab saytlarni ko'rgan-ku! Keling, shu haqda bahslashamiz: siz men bilan rozimisiz yoki yo'qmi? Bugun to'rtinchi savol bilan tanishamiz: saytning ichida nima bo'ladi? Bahsda kim yutganini oxirgi ekranda aytaman.",
-      'По-моему, ИИ сам знает, какие блоки нужны на сайте. Он же видел тысячи сайтов! А ты как думаешь? Сегодня разберём четвёртый вопрос: что будет внутри сайта?',
-      'I think the AI knows by itself which blocks a site needs. It’s seen thousands of sites! What do you think? Today we learn the fourth question: what goes inside the site?'),
+    magic: L3("Chiroyli-ku, lekin ichida uchta umumiy kartochka, xolos. Mehmon pitsa rasmlari, fikrlar va manzilni qidiryapti!",
+           'Красиво, но внутри только три общие карточки. А гость ищет фото пицц, отзывы и адрес!',
+           'Pretty, but there are just three generic cards inside. The visitor is looking for pizza photos, reviews and the address!'),
+    done: L3("Menimcha, sun'iy intellekt kerakli bloklarni o'zi biladi — minglab saytlarni ko'rgan-ku! Siz-chi, rozimisiz?",
+           'По-моему, ИИ сам знает, какие блоки нужны, — он видел тысячи сайтов! А ты как думаешь?',
+           'I think the AI knows the right blocks itself; it’s seen thousands of sites! Do you agree?'),
     seen: { h: L3('Mehmon nima dedi', 'Что сказал гость', 'What the visitor said'), t: L3("Talaba: «Pitsalar qanday ko'rinadi? Boshqalar nima deydi? Do'kon qayerda?»", 'Студент: «Как выглядят пиццы? Что говорят другие? Где пиццерия?»', 'A student: “What do the pizzas look like? What do others say? Where’s the shop?”') },
     ask: L3('«Yuborish»ni bosing', 'Нажми «Отправить»', 'Tap “Send”'),
     askDone: L3("Saytda mehmonga kerakli bloklar yo'q", 'На сайте нет нужных гостю блоков', 'The site lacks the blocks the visitor needs')
@@ -121,18 +121,17 @@ const C = {
       L3("Saytning har bir shunday bo'limi blok deyiladi. «Ichida nima?» qatoriga qaysi bloklar kerakligini bittalab sanab chiqamiz, sun'iy intellekt esa ularni saytga qo'yib beradi.", 'Блок — это одна часть страницы. В строке «Что внутри?» перечисляем нужные блоки.', 'A block is one part of the page. In the “What’s inside?” line we list the blocks we need.'),
       L3("Kitobning mundarijasi bor-ku: boblar ro'yxatiga qarab, kitob ichida nima borligini darrov bilib olasiz. «Ichida nima?» qatori ham saytning mundarijasi bo'ladi.", 'Как оглавление книги: по списку глав сразу видно, что внутри.', 'It’s like a book’s table of contents: the chapter list shows what’s inside.')
     ],
-    say: L3("Endi to'rtinchi savolga keldik: saytning ichida nima bo'ladi? Har qanday sayt bloklardan yig'iladi. Blok, ya'ni sahifaning bitta bo'limi degani: menyu ham blok, rasmlar ham, sharhlar ham. Pitsa do'konining promptida bu qator hali bo'sh. Shuning uchun sun'iy intellekt o'zidan uchta umumiy kartochka qo'yib qo'ygan.",
-      'Четвёртый вопрос: что будет внутри сайта? Сайт собирается из блоков, то есть из разделов страницы: меню, фото, отзывы. Пока строка пустая — и ИИ поставил от себя три общие карточки.',
-      'The fourth question: what goes inside the site? A site is built from blocks, that is, sections of the page: a menu, photos, reviews. The line is empty for now, so the AI put three generic cards of its own.'),
+    say: L3("To'rtinchi savol: saytning ichida nima? Sayt bloklardan yig'iladi, ya'ni bo'limlardan. Hozir bu qator bo'sh.",
+             'Четвёртый вопрос: что внутри сайта? Сайт собирается из блоков, то есть разделов. Сейчас эта строка пустая.',
+             'Fourth question: what’s inside the site? A site is built from blocks, that is, sections. This line is empty now.'),
     i1: L3('menyu', 'меню', 'menu'),
     i2: L3('menyu, rasmlar', 'меню, фото', 'menu, photos'),
     i3: L3('menyu, rasmlar, sharhlar va manzil', 'меню, фото, отзывы и адрес', 'menu, photos, reviews and address'),
     says: [
-      L3("Qatorga bitta so'z yozdik: menyu. Qarang-chi, umumiy kartochkalar o'rniga haqiqiy menyu chiqdi, unda pitsalar ham, ularning narxi ham bor!", 'Пишем: меню. Вместо общих карточек появилось настоящее меню: пиццы и цены.', 'We write: menu. Instead of generic cards, a real menu appeared: pizzas and prices.'),
-      L3("Keyin vergul qo'yib, rasmlar deb yozdik. Ko'rdingizmi? Menyuning tagida rasmlar bloki ham paydo bo'ldi.", 'Добавим фото. После меню появился блок с фотографиями.', 'Let’s add photos. A photo block appeared after the menu.'),
-      L3("Oxiriga sharhlar bilan manzilni ham qo'shdik. Ko'ryapsizmi, har bir so'z saytda alohida blokka aylandi! Yana bir narsani sezdingizmi? Bloklarni qanday tartibda yozgan bo'lsak, saytda ham xuddi shunday tartibda turibdi.", 'Теперь отзывы и адрес. Каждое слово стало на сайте новым блоком — ровно в том порядке, как написано.', 'Now reviews and the address. Every word became a new block, in exactly the written order.')
+      L3("«Menyu» deb yozdik — ana, pitsalar va narxlar chiqdi!", 'Написали «меню» — вот пиццы и цены!', 'We wrote “menu”: here are the pizzas and prices!'),
+      L3("Sharhlar va manzilni qo'shdik — har bir so'z alohida blok bo'ldi.", 'Добавили отзывы и адрес — каждое слово стало отдельным блоком.', 'We added reviews and the address: each word became its own block.')
     ],
-    done: L3("Demak, «Ichida nima?» qatoriga saytda qaysi bloklar bo'lishini yozamiz. Sun'iy intellekt esa ularni xuddi biz yozgan tartibda ketma-ket qo'yib chiqadi.", 'Значит, в строку «Что внутри?» пишем, какие блоки будут на сайте. ИИ ставит их в написанном порядке.', 'So in the “What’s inside?” line we write which blocks the site has. The AI places them in the order written.'),
+    done: L3("«Ichida nima?»ga qaysi bloklar kerakligini yozamiz.", 'В «Что внутри?» пишем, какие блоки нужны.', 'In “What’s inside?” we write which blocks we need.'),
     asks: [L3("Qarang: umumiy kartochkalar", 'Смотри: общие карточки', 'Watch: generic cards'), L3('Qarang: menyu', 'Смотри: меню', 'Watch: a menu'),
       L3("Qarang: rasmlar qo'shildi", 'Смотри: добавились фото', 'Watch: photos added'), L3('Qarang: sharhlar va manzil', 'Смотри: отзывы и адрес', 'Watch: reviews and address')],
     askDone: L3("«Ichida nima?» — saytning bloklari", '«Что внутри?» — это блоки сайта', '“What’s inside?” is the site’s blocks')
@@ -140,9 +139,9 @@ const C = {
   s3: {
     eyebrow: L3('Qanday bloklar?', 'Какие блоки?', 'Which blocks?'),
     card: { h: BUY, t: L3("Ota-onalar doim so'raydi: «Mashg'ulotlar qachon? Murabbiylar kim? Klub qayerda?»", 'Родители всегда спрашивают: «Когда тренировки? Кто тренеры? Где клуб?»', 'Parents always ask: “When are practices? Who are the coaches? Where’s the club?”') },
-    say: L3("Navbatdagi buyurtma futbol klubidan keldi! Uchta qatorni men yozib qo'ydim, to'rtinchisi sizdan. Ota-onalar uchta savol berishyapti: ularni buyurtmada o'qing-da, «Ichida nima?» qatoriga har bir savolga javob beradigan blokni yozing.",
-      'Теперь ты. Футбольный клуб попросил сайт. Три строки готовы. Прочитай вопросы в заказе и напиши в строку «Что внутри?» блоки, которые на них отвечают.',
-      'Your turn. A football club asked for a site. Three lines are ready. Read the questions in the request and write in the “What’s inside?” line the blocks that answer them.'),
+    say: L3("Futbol klubi buyurtmasida ota-onalarning uchta savoli bor. Har biriga javob beradigan blokni yozing.",
+         'В заказе футбольного клуба три вопроса родителей. Напиши блок, который отвечает на каждый.',
+         'The football club order has three questions from parents. Write a block that answers each one.'),
     what: L3('Futbol klubimiz sayti', 'Сайт нашего футбольного клуба', 'Our football club site'),
     why: L3('bolalar klubga yozilsin', 'чтобы дети записывались в клуб', 'get kids to sign up for the club'),
     who: L3("futbolni yaxshi ko'radigan 10–12 yoshli bolalar", 'дети 10–12 лет, которые любят футбол', 'kids aged 10–12 who love football'),
@@ -187,9 +186,9 @@ const C = {
       L3("Bunday bitta sahifali saytni lending deyishadi. Lending xuddi hikoyaga o'xshaydi: oldin mehmonga nima borligini ko'rsatadi, keyin uni ishontiradi, oxirida esa nima qilishni aytadi.", 'Лендинг — одностраничный сайт — похож на рассказ: сначала что у нас есть, потом доверие, в конце действие.', 'A landing page, that is, a one-page site, is like a story: first what we offer, then trust, and finally action.'),
       L3("Do'stingizga kino haqida gapirib bersangiz, oxiridan boshlamaysiz-ku! Saytni ham mehmon tepadan pastga, xuddi hikoyadek o'qiydi.", 'Рассказывая другу про фильм, ты не начинаешь с конца. Сайт тоже читают сверху вниз.', 'When you tell a friend about a film, you don’t start at the end. A site is read top to bottom too.')
     ],
-    say: L3("Bloklar qaysi tartibda turishi ham muhim ekan. Yozgi lager saytida men aloqani birinchi yozib qo'ydim. Qarang-chi, mehmon hali lagerni ko'rmay turib, telefon raqamiga duch kelyapti. G'alati-ku, to'g'rimi?",
-      'Порядок блоков тоже важен. Смотри, я написал контакты первыми. Гость ещё не видел лагерь, а ему уже показывают телефон. Странно, правда?',
-      'Block order matters too. Look, I wrote the contact first. The visitor sees a phone number before they’ve even seen the camp. Odd, right?'),
+    say: L3("Bloklar tartibi ham muhim. Men aloqani birinchi yozdim — mehmon lagerni ko'rmay turib telefonni ko'ryapti.",
+             'Порядок блоков тоже важен. Я написал контакты первыми — гость видит телефон, ещё не увидев лагерь.',
+             'Block order matters too. I wrote contacts first, so the visitor sees the phone before seeing the camp.'),
     what: L3('Yozgi lager sayti', 'Сайт летнего лагеря', 'A summer camp site'),
     why: L3('bolalar lagerga yozilsin', 'чтобы детей записывали в лагерь', 'get kids signed up for camp'),
     who: L3('8–12 yoshli bolalar', 'дети 8–12 лет', 'kids aged 8–12'),
@@ -197,19 +196,19 @@ const C = {
     o1: L3('rasmlar, sharhlar, aloqa', 'фото, отзывы, контакты', 'photos, reviews, contact'),
     o2: L3('rasmlar, narxlar, sharhlar, aloqa', 'фото, цены, отзывы, контакты', 'photos, prices, reviews, contact'),
     says: [
-      L3("So'zlarning o'rnini almashtirdik: oldin rasmlar, keyin sharhlar, oxirida aloqa. Qarang, saytdagi bloklar ham xuddi shunday joy almashdi! Sun'iy intellekt bloklarni o'zicha surmaydi, qanday yozsak, shunday qo'yadi.", 'Меняем порядок: фото, отзывы, потом контакты. Смотри, блоки тоже поменялись местами. ИИ делает ровно написанный порядок.', 'We change the order: photos, reviews, then contact. Look, the blocks swapped places too. The AI follows exactly the written order.'),
-      L3("Endi rasmlardan keyin narxlarni ham qo'shdik. Sayt birdan hikoyaga o'xshab qoldi: oldin lagerni ko'ramiz, keyin narxini va boshqalarning fikrini bilamiz, oxirida esa qo'ng'iroq qilamiz. Shunday bitta sahifali saytni lending deyishadi.", 'Добавим цены после фото. Теперь это как рассказ: сначала видим лагерь, потом цены и отзывы, в конце связываемся. Такой одностраничный сайт называют лендингом.', 'Let’s add prices after the photos. Now it’s like a story: first we see the camp, then prices and reviews, and finally we get in touch. A one-page site like this is called a landing page.')
+      L3("O'rnini almashtirdik — saytdagi bloklar ham joy almashdi!", 'Поменяли местами — и блоки на сайте поменялись!', 'We swapped them, and the blocks on the site swapped too!'),
+      L3("Narxlarni qo'shdik — sayt hikoyadek bo'ldi. Bunday bir sahifali sayt — lending.", 'Добавили цены — сайт стал как рассказ. Такой одностраничный сайт — лендинг.', 'We added prices, and the site reads like a story. A one-page site like this is a landing page.')
     ],
-    done: L3("Xullas, bloklarni mehmon o'qiydigan tartibda yozamiz: oldin nima borligini ko'rsatamiz, keyin mehmonni ishontiramiz, eng oxirida esa nima qilishni aytamiz.", 'Значит, пиши блоки в том порядке, в каком их читает гость: сначала покажи, что есть, потом доверие, в конце действие.', 'So write the blocks in the order a visitor reads them: first show what you offer, then trust, finally action.'),
+    done: L3("Oldin nima borligini ko'rsatamiz, keyin ishontiramiz, oxirida nima qilishni aytamiz.", 'Сначала показываем, что есть, потом убеждаем, в конце говорим, что делать.', 'First show what there is, then convince, and finally say what to do.'),
     asks: [L3('Qarang: aloqa birinchi', 'Смотри: контакты первыми', 'Watch: contact first'), L3("Qarang: to'g'ri tartib", 'Смотри: правильный порядок', 'Watch: the right order'), L3('Qarang: lending', 'Смотри: лендинг', 'Watch: a landing page')],
     askDone: L3('Bloklar yozilgan tartibda chiqadi', 'Блоки идут в написанном порядке', 'Blocks follow the written order')
   },
   s6: {
     eyebrow: L3("Tartibni yig'ing", 'Собери порядок', 'Build the order'),
     card: { h: BUY, t: L3("Mehmon oldin hovuz rasmlarini ko'rsin, keyin narxni bilsin, keyin boshqa ota-onalar fikrini o'qisin, oxirida qo'ng'iroq qilsin.", 'Пусть гость сначала увидит фото бассейна, потом узнает цену, потом прочитает отзывы других родителей, а в конце позвонит.', 'The visitor should first see photos of the pool, then learn the price, then read other parents’ reviews, and finally call.') },
-    say: L3("Endi suzish kursining buyurtmasini o'qing, unda tartib aniq yozilgan. Prompt ostidagi bloklarni xuddi shu tartibda bittalab bosing: har biri «Ichida nima?» qatoriga borib tushadi. Hammasi joyida bo'lsa, «Yuborish»ni bosing.",
-      'Теперь ты. Курс плавания попросил сайт. Нажимай блоки в том порядке, как в заказе: они попадут в строку «Что внутри?». Потом нажми «Отправить».',
-      'Your turn. A swimming course asked for a site. Tap the blocks in the order from the request: they go into the “What’s inside?” line. Then tap “Send”.'),
+    say: L3("Suzish kursi tartibni aniq yozibdi. Bloklarni buyurtmadagi tartibda bosing.",
+         'Курс плавания точно написал порядок. Нажимай блоки в порядке из заказа.',
+         'The swimming course wrote the order exactly. Tap the blocks in the order from the request.'),
     what: L3('Suzish kursi sayti', 'Сайт курса плавания', 'A swimming course site'),
     why: L3('bolalar kursga yozilsin', 'чтобы детей записывали на курс', 'get kids signed up for the course'),
     who: L3('6–9 yoshli bolalar va ularning ota-onalari', 'дети 6–9 лет и их родители', 'kids aged 6–9 and their parents'),
@@ -246,30 +245,6 @@ const C = {
     right: L3("To'ppa-to'g'ri!", 'Точно!', 'Exactly!'),
     ok: L3("Beshala savolga ham kerakli blokni topdingiz. Endi mehmon nima deb so'rasa ham, qaysi blok kerakligini darrov bilasiz!", 'Класс! Ты находишь блок на каждый вопрос.', 'Great! You find the right block for every question.')
   },
-  s8: {
-    eyebrow: L3('Yangi buyurtma', 'Новый заказ', 'A new request'),
-    card: { h: BUY, t: L3("Yangi o'yinchilar doim so'raydi: «Server qanday ko'rinadi? Qanday qoidalar bor? Savollarimga javob qayerda?»", 'Новые игроки всегда спрашивают: «Как выглядит сервер? Какие правила? Где ответы на мои вопросы?»', 'New players always ask: “What does the server look like? What are the rules? Where are the answers to my questions?”') },
-    say: L3("Minecraft o'ynaysizmi? Unda bu buyurtma sizga yoqadi: Minecraft serveri sayt so'rabdi! Yangi o'yinchilar serverga kirishdan oldin uchta narsani bilmoqchi. Ularning savollarini o'qing-da, «Ichida nima?» qatoriga kerakli bloklarni o'zingiz o'ylab yozing.",
-      'Новый заказ! Сервер Minecraft попросил сайт. Прочитай вопросы игроков и напиши в строку «Что внутри?» нужные блоки.',
-      'A new request! A Minecraft server asked for a site. Read the players’ questions and write the blocks they need in the “What’s inside?” line.'),
-    what: L3('Minecraft serverimiz sayti', 'Сайт нашего сервера Minecraft', 'Our Minecraft server site'),
-    why: L3("o'yinchilar serverga qo'shilsin", 'чтобы игроки вступали на сервер', 'get players to join the server'),
-    who: L3("qurishni yaxshi ko'radigan 10–13 yoshli o'yinchilar", 'игроки 10–13 лет, которые любят строить', 'players aged 10–13 who love building'),
-    ph: L3('saytda qanday bloklar?', 'какие блоки на сайте?', 'which blocks?'),
-    msgs: {
-      gallery: L3("O'yinchilar serverni ko'rmoqchi-ku! Uning qanday ko'rinishini rasmlar bloki ko'rsatadi.", 'Как выглядит сервер? Это покажут фото.', 'What does the server look like? Photos show that.'),
-      rules: L3("«Qanday qoidalar bor?» degan savol javobsiz qoldi. Buning uchun qoidalar bloki kerak.", 'Какие правила? Нужен блок правил.', 'What are the rules? You need a rules block.'),
-      faq: L3("Yangi o'yinchilarning savollari ko'p bo'ladi. Ularga javob berish uchun savol-javob bloki kerak.", 'Где ответы на вопросы? Нужен блок вопросов и ответов.', 'Where are the answers? You need an FAQ block.')
-    },
-    hints: [
-      L3("O'yinchilar nechta savol beryapti? Sanab ko'ring-chi, har bir savolga bittadan blok yetadi.", 'У игроков три вопроса. На каждый — свой блок.', 'The players have three questions. One block for each.'),
-      L3("Server qanday ko'rinishini rasmlar ko'rsatadi, qoidalarni qoidalar bloki aytadi, savollarga esa savol-javob bloki javob beradi.", 'Как выглядит — фото. Правила — правила. Вопросы — вопросы и ответы.', 'Looks are photos. Rules are rules. Questions are an FAQ.'),
-      L3("Namunaga qarang, u pastda turibdi. Uchala blokni shunday yozib, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3('rasmlar, qoidalar, savol-javob', 'фото, правила, вопросы и ответы', 'photos, rules, FAQ'),
-    ok: L3("Endi yangi o'yinchilar xursand bo'ladi! Saytda rasmlar, qoidalar va savol-javob chiqdi, serverga kirishdan oldin hammasini bilib oladi.", 'Огонь! Появились фото, правила и вопросы с ответами. Теперь новичок найдёт всё на сайте.', 'Awesome! Photos, rules and an FAQ appeared. Now a new player finds everything on the site.'),
-    ask: L3("«Ichida nima?» qatorini yozing", 'Напиши строку «Что внутри?»', 'Write the “What’s inside?” line')
-  },
   s9: {
     eyebrow: L3('Kontent', 'Контент', 'Content'),
     help: [
@@ -277,9 +252,9 @@ const C = {
       L3("Bloklar ichidagi ma'lumotni kontent deyishadi. Promptda raqam yozilmasa, sun'iy intellekt kontentni o'zi to'qib chiqaradi, «Taxmin» belgisi aynan shuni bildiradi.", 'Контент — это то, что внутри блоков. Не написанные цифры ИИ придумывает сам.', 'Content is what’s inside the blocks. Numbers you don’t write, the AI makes up.'),
       L3("Do'stingizga telefon raqamingizni aytmasangiz, u taxmin qilib terib ko'radi-yu, boshqa odamga tushib qoladi. Sun'iy intellekt ham raqamni bilmasa, xuddi shunday taxmin qiladi.", 'Не скажешь другу свой номер — он наберёт наугад и попадёт не туда.', 'If you don’t tell a friend your number, they’ll guess and call the wrong one.')
     ],
-    say: L3("Bloklar ichida nima yozilgani ham muhim. Uni kontent deyishadi, ya'ni bloklar ichidagi ma'lumot degani. Rasm kursi uchun men qatorga faqat «narxlar va aloqa» deb yozdim. Natijaga bir qarang: saytda narx ham, telefon ham chiqdi. Lekin bu raqamlarni sun'iy intellekt o'zi o'ylab topibdi! Ularning hech biri haqiqiy emas.",
-      'Теперь про контент — то, что внутри блоков. Смотри, я написал только «цены и контакты». И цена, и телефон появились. Но их ИИ придумал сам! Эти цифры не настоящие.',
-      'Now about content, that is, what’s inside the blocks. Look, I wrote only “prices and contact”. A price and a phone number appeared. But the AI made them up! These numbers aren’t real.'),
+    say: L3("Blok ichidagi ma'lumot — kontent. Men faqat «narxlar va aloqa» deb yozdim. Raqamlarni sun'iy intellekt o'zi to'qibdi!",
+             'То, что внутри блока, — контент. Я написал только «цены и контакты». Цифры ИИ выдумал сам!',
+             'What’s inside a block is content. I only wrote “prices and contacts”. The AI made up the numbers itself!'),
     what: L3('Rasm kursi sayti', 'Сайт курса рисования', 'A drawing course site'),
     why: L3('bolalar kursga yozilsin', 'чтобы дети записывались на курс', 'get kids to sign up for the course'),
     who: L3('9–12 yoshli bolalar', 'дети 9–12 лет', 'kids aged 9–12'),
@@ -287,19 +262,19 @@ const C = {
     c1: L3("narxlar: oyiga 150 000 so'm, aloqa", 'цены: 150 000 сум в месяц, контакты', 'prices: 150,000 sum a month, contact'),
     c2: L3("narxlar: oyiga 150 000 so'm, aloqa: +998 90 555 11 22", 'цены: 150 000 сум в месяц, контакты: +998 90 555 11 22', 'prices: 150,000 sum a month, contact: +998 90 555 11 22'),
     says: [
-      L3("Endi qatorga haqiqiy narxni yozdik: oyiga yuz ellik ming so'm. Ko'rdingizmi? Saytda aynan shu narx turibdi, «Taxmin» belgisi esa yo'qoldi.", 'Пишем настоящую цену: сто пятьдесят тысяч сумов в месяц. Теперь на сайте именно она, без догадок.', 'We write the real price: one hundred and fifty thousand sum a month. Now the site shows exactly that, no guessing.'),
-      L3("Oxiriga telefon raqamini ham qo'shdik. Mana, endi saytdagi hamma raqam haqiqiy, demak, mehmon aynan kursga qo'ng'iroq qiladi.", 'Добавим и телефон. Теперь всё настоящее: гость позвонит по правильному номеру.', 'Let’s add the phone number too. Now everything is real: the visitor will call the right number.')
+      L3("Haqiqiy narxni yozdik — «Taxmin» belgisi yo'qoldi.", 'Написали настоящую цену — метка «Догадка» пропала.', 'We wrote the real price, and the “Guess” label disappeared.'),
+      L3("Telefonni ham qo'shdik — endi hamma raqam haqiqiy.", 'Добавили и телефон — теперь все цифры настоящие.', 'We added the phone too: now every number is real.')
     ],
-    done: L3("Shunday qilib, narx, telefon, manzil kabi aniq ma'lumotlarni promptga o'zimiz yozamiz. Yozmasak, sun'iy intellekt ularni o'zi to'qib chiqaradi, mehmon esa adashib qoladi.", 'Значит, точные данные — цену, телефон, адрес — пиши в промпт сам. Иначе ИИ их придумает.', 'So write exact details like the price, phone and address into the prompt yourself. Otherwise the AI makes them up.'),
+    done: L3("Narx, telefon, manzilni o'zimiz yozamiz. Aks holda sun'iy intellekt ularni to'qib chiqaradi.", 'Цену, телефон и адрес пишем сами. Иначе ИИ их выдумает.', 'We write the price, phone and address ourselves. Otherwise the AI makes them up.'),
     asks: [L3("Qarang: raqamlar o'ylab topilgan", 'Смотри: цифры придуманы', 'Watch: made-up numbers'), L3('Qarang: haqiqiy narx', 'Смотри: настоящая цена', 'Watch: the real price'), L3('Qarang: haqiqiy telefon', 'Смотри: настоящий телефон', 'Watch: the real phone')],
     askDone: L3("Aniq ma'lumotni o'zingiz yozing", 'Точные данные пиши сам', 'Write exact details yourself')
   },
   s10: {
     eyebrow: L3("Haqiqiy ma'lumot", 'Настоящие данные', 'Real details'),
     card: { h: BUY, t: L3("Robot kursi: oyiga 200 000 so'm, telefon +998 91 234 56 78. Saytda narx va aloqa bo'lsin, raqamlar to'g'ri bo'lsin.", 'Курс роботов: 200 000 сум в месяц, телефон +998 91 234 56 78. На сайте нужны цены и контакты — с правильными цифрами.', 'Robot course: 200,000 sum a month, phone +998 91 234 56 78. The site needs prices and contact, with the right numbers.') },
-    say: L3("Robot kursining buyurtmasida esa narxi ham, telefoni ham yozilgan. «Ichida nima?» qatoriga narxlar va aloqa bloklarini yozing. Ularning yoniga buyurtmadagi haqiqiy narx bilan telefon raqamini ham qo'shib qo'ying, toki sun'iy intellekt hech narsani o'ylab topmasin.",
-      'Теперь ты. Курс роботов попросил сайт. Напиши в строку «Что внутри?» блоки цен и контактов и добавь настоящие цену и телефон из заказа.',
-      'Your turn. A robot course asked for a site. In the “What’s inside?” line write the prices and contact blocks, and add the real price and phone from the request.'),
+    say: L3("Robot kursi narx va telefonni yozibdi. Bloklar yoniga buyurtmadagi haqiqiy raqamlarni qo'shing.",
+         'Курс роботов написал цену и телефон. Рядом с блоками добавь настоящие цифры из заказа.',
+         'The robot course wrote its price and phone. Next to the blocks, add the real numbers from the order.'),
     what: L3('Robot kursi sayti', 'Сайт курса роботов', 'A robot course site'),
     why: L3("o'quvchilar kursga yozilsin", 'чтобы школьники записывались на курс', 'get students to sign up for the course'),
     who: L3("12–14 yoshli o'quvchilar", 'школьники 12–14 лет', 'students aged 12–14'),
@@ -320,35 +295,11 @@ const C = {
     ok: L3("Barakalla! Saytda haqiqiy narx bilan telefon turibdi, «Taxmin» belgilari ham yo'qoldi. Endi ota-onalar kursga bemalol qo'ng'iroq qila oladi.", 'Молодец! На сайте настоящие цена и телефон, меток «Догадка» нет. Теперь родители позвонят по правильному номеру.', 'Well done! The site shows the real price and phone, with no “Guess” labels. Now parents will call the right number.'),
     ask: L3('Narx va telefonni yozing', 'Напиши цену и телефон', 'Write the price and phone')
   },
-  g1: {
-    eyebrow: L3('Ortiqcha bloklar', 'Лишние блоки', 'Too many blocks'),
-    card: { h: BUY, t: L3("Do'kon egasi: «Juda uzun! Bizda menyu ham, ustozlar ham, jadval ham yo'q. Mehmonga kitob rasmlari, narxlar va manzil kerak, xolos».", 'Владелец магазина: «Слишком длинно! У нас нет ни меню, ни наставников, ни расписания. Гостю нужны только фото книг, цены и адрес».', 'The shop owner: “Way too long! We have no menu, no teachers, no schedule. Visitors only need book photos, prices and the address.”') },
-    say: L3("Kitob do'koni uchun men bilgan hamma blokni yozib chiqdim: menyu ham, jadval ham, ustozlar ham bor. Qancha ko'p bo'lsa, shuncha yaxshi-da, deb o'ylagandim. Qarang, sayt cho'zilib ketdi, keraksiz narsa juda ko'p! Do'kon egasi nima deyayotganini o'qing-da, ortiqcha bloklarni o'chiring.",
-      'Я написал для книжного магазина все блоки подряд: меню, расписание, наставников и ещё много всего. Смотри, сайт стал очень длинным, лишнего полно. Что говорит владелец? Удали лишнее.',
-      'I wrote every block for the bookshop: a menu, a schedule, teachers and lots more. Look, the site got really long, full of useless stuff. What does the owner say? Delete the extras.'),
-    what: L3("Kitob do'koni sayti", 'Сайт книжного магазина', 'A bookshop site'),
-    why: L3('odamlar kitob buyurtma qilsin', 'чтобы люди заказывали книги', 'get people to order books'),
-    who: L3("kitob o'qishni yaxshi ko'radigan o'smirlar", 'подростки, которые любят читать', 'teens who love reading'),
-    bad: L3("menyu, rasmlar, jadval, narxlar, ustozlar, qoidalar, savol-javob, sharhlar, aloqa", 'меню, фото, расписание, цены, наставники, правила, вопросы и ответы, отзывы, контакты', 'menu, photos, schedule, prices, teachers, rules, FAQ, reviews, contact'),
-    ph: L3('saytda qanday bloklar?', 'какие блоки на сайте?', 'which blocks?'),
-    msgs: {
-      extra: L3("Qatorda hali ortiqcha bloklar qolibdi. Do'kon egasi faqat uchtasini so'ragan edi-ku.", 'Ещё остались лишние блоки. Владелец просил только три.', 'There are still extra blocks. The owner asked for only three.'),
-      missing: L3("Shoshilmang, kerakli blok ham o'chib ketibdi! Rasmlar, narxlar va aloqa qatorda qolishi kerak.", 'Ты удалил и нужный блок: пусть останутся фото, цены и контакты.', 'You deleted a needed block too: keep photos, prices and contact.')
-    },
-    hints: [
-      L3("Do'kon egasining gapini qayta o'qing-chi: mehmonga qaysi uchta narsa kerak ekan?", 'Какие три вещи назвал владелец?', 'Which three things did the owner name?'),
-      L3("Kitob do'konida menyu, jadval va ustozlar bo'lmaydi. Ularni ham, qoidalarni, savol-javobni va sharhlarni ham o'chirib tashlang.", 'Удали меню, расписание, наставников, правила, вопросы и отзывы.', 'Delete the menu, schedule, teachers, rules, FAQ and reviews.'),
-      L3("Pastdagi namunada faqat uchta blok bor. Qatorda ham shularni qoldiring-da, «Yuborish»ni bosing.", 'Оставь как в образце и нажми «Отправить».', 'Leave it like the example and tap Send.')
-    ],
-    sample: L3('rasmlar, narxlar, aloqa', 'фото, цены, контакты', 'photos, prices, contact'),
-    ok: L3("Mana, sayt ixcham va tushunarli bo'lib qoldi: rasmlar, narxlar va aloqa, xolos. Endi mehmon keraksiz bloklar ichida adashib yurmaydi.", 'Огонь! Сайт стал коротким и понятным: фото, цены и контакты. Гость больше не запутается.', 'Awesome! The site is short and clear now: photos, prices and contact. Visitors won’t get lost.'),
-    ask: L3("Ortiqcha bloklarni o'chiring", 'Удали лишние блоки', 'Delete the extra blocks')
-  },
   det: {
     eyebrow: L3('Detektiv', 'Детектив', 'Detective'),
-    say: L3("Endi sizga detektivlik ishi bor. Har safar tayyor sayt ko'rsataman, uning prompti esa yashirin. Saytdagi bloklarga qarab, qaysi «Ichida nima?» uni yasaganini toping. Ba'zan esa mehmonga qaysi blok yetishmayotganini qidirasiz.",
-      'Теперь побудем детективами. По сайту найдём: какое «Что внутри?» дало этот сайт и какого блока не хватает гостю?',
-      'Let’s be detectives. From the site we’ll work out which “What’s inside?” made it and which block the visitor is missing.'),
+    say: L3("Detektiv o'yini! Bloklarga qarang: qaysi «Ichida nima?» bu saytni yasagan?",
+         'Игра в детектива! Посмотри на блоки: какое «Что внутри?» сделало этот сайт?',
+         'Detective game! Look at the blocks: which “What’s inside?” made this site?'),
     ask: L3('Saytga qarab toping', 'Найди по сайту', 'Work it out from the site'),
     qWhich: L3("Qaysi «Ichida nima?» shu saytni yaratdi?", 'Какое «Что внутри?» дало этот сайт?', 'Which “What’s inside?” made this site?'),
     qMiss: L3('Mehmonga qaysi blok yetishmaydi?', 'Какого блока не хватает гостю?', 'Which block is the visitor missing?'),
@@ -372,66 +323,11 @@ const C = {
     right: L3("Topdingiz!", 'Точно!', 'Exactly!'),
     ok: L3("Haqiqiy detektiv ekansiz! Saytning o'zidan promptni ham, yetishmayotgan blokni ham topib oldingiz.", 'Класс! Ты читаешь блоки сайта и находишь, чего не хватает.', 'Great! You read a site’s blocks and spot what’s missing.')
   },
-  s12: {
-    eyebrow: L3('Kodining xatosi', 'Ошибка Коди', 'Kodi’s mistake'),
-    card: { h: BUY, t: L3("Ota-onalar so'raydi: «Lager qanday ko'rinadi? Narxi qancha? Qayerga qo'ng'iroq qilsa bo'ladi?»", 'Родители спрашивают: «Как выглядит лагерь? Сколько стоит? Куда звонить?»', 'Parents ask: “What does the camp look like? How much is it? Who do we call?”') },
-    say: L3("Voy, bu safar shoshilib qolibman. Yozgi lager uchun «Ichida nima?» qatoriga «hamma narsa bo'lsin» deb yozib qo'yibman. Sun'iy intellekt esa yana o'sha umumiy kartochkalarni qo'ydi, xolos. Ota-onalarning savollarini o'qing-da, mening qatorimni tuzatib bering.",
-      'Ой, я написал для сайта лагеря в строку «Что внутри?» «пусть будет всё». ИИ поставил только общие карточки. Прочитай вопросы родителей и исправь мою строку.',
-      'Oops, for the camp site I wrote “put everything” in the “What’s inside?” line. The AI just added generic cards. Read the parents’ questions and fix my line.'),
-    what: L3('Yozgi lager sayti', 'Сайт летнего лагеря', 'A summer camp site'),
-    why: L3('bolalar lagerga yozilsin', 'чтобы детей записывали в лагерь', 'get kids signed up for camp'),
-    who: L3('8–12 yoshli bolalarning ota-onalari', 'родители детей 8–12 лет', 'parents of kids aged 8–12'),
-    bad: L3("hamma narsa bo'lsin", 'пусть будет всё', 'put everything'),
-    ph: L3('saytda qanday bloklar?', 'какие блоки на сайте?', 'which blocks?'),
-    msgs: {
-      vague: L3("«Hamma narsa bo'lsin» hali ham qatorda turibdi. Uning o'rniga ota-onalarning uchta savoliga uchta blok yozing.", '«Всё» ещё на месте. Напиши три блока на три вопроса родителей.', '“Everything” is still there. Write three blocks for the parents’ three questions.'),
-      gallery: L3("Lager qanaqa ekanini ota-onalar hali ko'rmadi. Uni rasmlar bloki ko'rsatib beradi.", 'Как выглядит лагерь? Это покажут фото.', 'What does the camp look like? Photos show that.'),
-      prices: L3("«Narxi qancha?» degan savolga hali javob yo'q. Qatorga narxlar blokini qo'shing.", 'Сколько стоит? Нужен блок цен.', 'How much is it? You need a prices block.'),
-      contact: L3("Ota-onalar qayerga qo'ng'iroq qilishni bilmay qoladi. Telefon raqami aloqa blokida bo'ladi.", 'Куда звонить? Нужен блок контактов.', 'Who do they call? You need a contact block.')
-    },
-    hints: [
-      L3("Ota-onalar qanday savollar beryapti? Ularni sanab chiqing: har bir savolga bitta blok to'g'ri keladi.", 'У родителей три вопроса. На каждый — свой блок.', 'The parents have three questions. One block for each.'),
-      L3("«Hamma narsa bo'lsin» degan so'zlarni o'chiring-da, o'rniga rasmlar, narxlar, aloqa deb yozing.", 'Сотри «пусть будет всё» и напиши: фото, цены, контакты.', 'Delete “put everything” and write: photos, prices, contact.'),
-      L3("Pastdagi namunaga qarang. Mening qatorim o'rniga xuddi shuni yozib, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3('rasmlar, narxlar, aloqa', 'фото, цены, контакты', 'photos, prices, contact'),
-    ok: L3("Rahmat, qatorimni tuzatib berdingiz! Umumiy kartochkalar g'oyib bo'ldi, o'rniga rasmlar, narxlar va aloqa chiqdi. Endi ota-onalar uchala savoliga ham javob topadi.", 'Класс! Общие карточки ушли: появились фото, цены и контакты. Теперь родители найдут всё.', 'Great! The generic cards are gone: photos, prices and contact appeared. Now parents can find everything.'),
-    ask: L3("«Hamma narsa»ni tuzating", 'Исправь «всё»', 'Fix “everything”')
-  },
-  s13: {
-    eyebrow: L3("To'rtala qator", 'Все четыре строки', 'All four lines'),
-    card: { h: BUY, t: L3("Maktab oshxonasi sayt so'rayapti. O'quvchilar tushlikka buyurtma bersin. Sayt 10–14 yoshli o'quvchilar uchun. Saytda menyu, narxlar va savol-javob bo'lsin.", 'Школьная столовая просит сайт. Пусть ученики заказывают обед. Сайт для школьников 10–14 лет. На нём нужны меню, цены и вопросы с ответами.', 'The school canteen wants a site. Students should order lunch. The site is for students aged 10–14. It needs a menu, prices and an FAQ.') },
-    say: L3("Endi eng katta ish keldi: bu safar to'rtala qatorni ham o'zingiz yozasiz! Buyurtma maktab oshxonasidan keldi. Uni diqqat bilan o'qing: har bir savolning javobi o'sha yerda yashiringan.",
-      'Теперь все четыре строки пишешь ты. Школьная столовая попросила сайт. Прочитай заказ и ответь на каждый вопрос.',
-      'Now you write all four lines. The school canteen asked for a site. Read the request and answer each question.'),
-    phWhat: L3('nima yaratamiz?', 'что создаём?', 'what are we making?'),
-    phWhy: L3('sayt nima qilishi kerak?', 'что должен сделать сайт?', 'what should the site do?'),
-    phWho: L3('sayt kim uchun?', 'для кого сайт?', 'who is the site for?'),
-    phIn: L3('saytda qanday bloklar?', 'какие блоки на сайте?', 'which blocks?'),
-    msgs: {
-      noWhat: L3("Birinchi qatordan boshlaymiz: «Nima?» qatoriga qanday sayt yaratayotganimizni yozing.", 'Напиши строку «Что?»: какой сайт создаём?', 'Write the “What?” line: what site are we making?'),
-      kind: L3("Mavzuning o'zi kamlik qiladi. Aniqroq yozing: bizga maktab oshxonasining sayti kerak.", 'Это только тема. Напиши точно: сайт школьной столовой.', 'That’s just a topic. Be specific: a school canteen site.'),
-      noWhy: L3("Keyingisi «Nega?» qatori: bu sayt nima qilishi kerak?", 'Теперь напиши строку «Зачем?»: что должен сделать сайт?', 'Now write the “Why?” line: what should the site do?'),
-      goal: L3("Maqsad buyurtmaning o'zida yozilgan: o'quvchilar tushlikka buyurtma bersin. Shuni «Nega?» qatoriga yozing.", 'В заказе есть цель: чтобы ученики заказывали обед.', 'The request has a goal: students should order lunch.'),
-      noWho: L3("Navbat «Kim uchun?» qatoriga keldi: saytni kimlar ochib ko'radi?", 'Теперь напиши строку «Для кого?»: кто будет смотреть сайт?', 'Now write the “Who for?” line: who will look at the site?'),
-      who: L3("Buyurtmada o'quvchilarning yoshi ham aytilgan: o'n yoshdan o'n to'rt yoshgacha. Shuni «Kim uchun?» qatoriga yozing.", 'В заказе указан возраст: школьники от десяти до четырнадцати лет.', 'The request gives an age: students from ten to fourteen.'),
-      noIn: L3("Oxirgi qator qoldi, «Ichida nima?»: saytda qanday bloklar bo'ladi?", 'Теперь напиши строку «Что внутри?»: какие блоки на сайте?', 'Now write the “What’s inside?” line: which blocks?'),
-      inside: L3("Buyurtmada uchta blok so'ralgan: menyu, narxlar va savol-javob. Ularni «Ichida nima?» qatoriga yozing.", 'В заказе три блока: меню, цены и вопросы с ответами.', 'The request has three blocks: menu, prices and an FAQ.')
-    },
-    hints: [
-      L3("Buyurtmani gapma-gap o'qing-chi: unda to'rtala savolning javobi bor.", 'В заказе есть все четыре ответа: что, зачем, для кого и что внутри.', 'The request has all four answers: what, why, who for and what’s inside.'),
-      L3("Buyurtmadagi har bir gap promptning bitta qatoriga to'g'ri keladi: birinchi gap «Nima?» qatoriga, ikkinchisi «Nega?» qatoriga va hokazo.", 'Каждую фразу — в свою строку.', 'Put each phrase in its own line.'),
-      L3("To'rtala qatorning namunasi pastda turibdi. Har bir qismini o'z qatoriga yozib, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3("Maktab oshxonasi sayti · o'quvchilar tushlikka buyurtma bersin · 10–14 yoshli o'quvchilar · menyu, narxlar, savol-javob", 'Сайт школьной столовой · чтобы ученики заказывали обед · школьники 10–14 лет · меню, цены, вопросы и ответы', 'A school canteen site · get students to order lunch · students aged 10–14 · menu, prices, FAQ'),
-    ok: L3("Qoyil! To'rtala qatorni ham o'zingiz yozdingiz. O'quvchilar uchun menyusi, narxlari va savol-javobi bor sayt tayyor bo'ldi.", 'Молодец! Все четыре строки написаны тобой: сайт для школьников, с меню, ценами и вопросами.', 'Well done! You wrote all four lines: a site for students, with a menu, prices and an FAQ.'),
-    ask: L3("To'rtala qatorni yozing", 'Напиши все четыре строки', 'Write all four lines')
-  },
   s14: {
     eyebrow: L3("O'z saytingiz", 'Твой сайт', 'Your site'),
-    say: L3("Endi buyurtmachi siz bo'lasiz! O'zingiz yaxshi ko'radigan narsa haqida sayt o'ylab toping: klubmi, servermi, do'konmi. To'rtala qatorni yozing, «Ichida nima?» qatoriga esa mehmonga kerak bo'ladigan bloklarni to'g'ri tartibda qo'ying.",
-      'А теперь твой сайт! Придумай сайт для того, что тебе нравится. Напиши все четыре строки, а в «Что внутри?» — нужные гостю блоки по порядку.',
-      'Now your own site! Think of a site for something you love. Write all four lines, and in “What’s inside?” list the blocks the visitor needs, in order.'),
+    say: L3("Endi buyurtmachi — siz! To'rtala qatorni yozing, bloklarni mehmon o'qiydigan tartibda qo'ying.",
+         'Теперь заказчик — ты! Напиши четыре строки, а блоки поставь в том порядке, как их читает гость.',
+         'Now you’re the client! Write all four lines and put the blocks in the order a visitor reads them.'),
     phWhat: L3('nima yaratasiz?', 'что создаёшь?', 'what are you making?'),
     phWhy: L3('sayt nima qilishi kerak?', 'что должен сделать сайт?', 'what should the site do?'),
     phWho: L3('sayt kim uchun?', 'для кого сайт?', 'who is the site for?'),
@@ -455,48 +351,29 @@ const C = {
     ok: L3("Voy, zo'r chiqdi-ku! Bu to'rt qatorli prompt butunlay sizniki. Uyda uni haqiqiy sun'iy intellektga yuborib, nima chiqishini ko'rasiz.", 'Ого, классно! Это твой промпт из четырёх строк. Дома отправишь его настоящему ИИ.', 'Wow, great! That’s your four-line prompt. At home you’ll send it to a real AI.'),
     ask: L3("O'z saytingiz uchun to'rtta qatorni yozing", 'Напиши четыре строки для своего сайта', 'Write four lines for your own site')
   },
-  q1: {
-    eyebrow: L3("To'g'rimi?", 'Верно или нет?', 'True or false?'),
-    say: L3("Pitsa do'konidan boshlab bugun ko'p narsani bilib oldik. Kartochkada beshta gap chiqadi: har birini o'qing-da, to'g'ri yoki noto'g'ri ekanini tanlang.", 'Теперь быстрая проверка. Я говорю фразу, а ты выбираешь: верно или неверно?', 'Now a quick check. I say a sentence, and you choose: true or false?'),
-    ask: L3("To'g'rimi yoki noto'g'rimi?", 'Верно или неверно?', 'True or false?'),
-    card: L3('Gap', 'Фраза', 'Statement'),
-    yes: L3("To'g'ri", 'Верно', 'True'),
-    no: L3("Noto'g'ri", 'Неверно', 'False'),
-    right: L3('Barakalla!', 'Точно!', 'Exactly!'),
-    hint1: L3("Bu gap nima haqida ekan: bloklarmi, ularning tartibimi yoki ichidagi ma'lumotmi?", 'О чём фраза: о блоках, их порядке или данных внутри?', 'What’s it about: blocks, their order or the details inside?'),
-    hint2: L3("Esingizdami: sun'iy intellekt bloklarni biz yozgan tartibda qo'yadi, yozilmagan raqamlarni esa o'zi o'ylab topadi.", 'Вспомни: ИИ ставит написанные блоки в написанном порядке, а ненаписанные цифры придумывает.', 'Remember: the AI places the written blocks in the written order and makes up any numbers you didn’t write.'),
-    items: [
-      { t: L3("Sun'iy intellekt saytga qanday bloklar kerakligini doim o'zi biladi.", 'ИИ всегда сам знает, какие блоки нужны сайту.', 'The AI always knows by itself which blocks a site needs.'), right: false,
-        why: L3("Bu gap aynan bahsimiz haqida-ku! Pitsa do'konining sayti esingizdami? Bloklarni o'zimiz yozmagunimizcha, unda faqat umumiy kartochkalar turgan edi.", 'На самом деле он ставит общий шаблон. Блоки перечисляй сам.', 'Actually it uses a generic template. List the blocks yourself.') },
-      { t: L3("Bloklar promptda qanday tartibda yozilsa, saytda ham shunday chiqadi.", 'В каком порядке блоки написаны в промпте, в таком они и будут на сайте.', 'The blocks appear on the site in the order they’re written in the prompt.'), right: true,
-        why: L3("Sun'iy intellekt bloklarni o'zicha surmaydi, biz yozgan tartibni saqlaydi.", 'Верно: ИИ сохраняет написанный порядок.', 'Right: the AI keeps the written order.') },
-      { t: L3("Bloklar qancha ko'p bo'lsa, sayt shuncha yaxshi.", 'Чем больше блоков, тем лучше сайт.', 'The more blocks, the better the site.'), right: false,
-        why: L3("Kitob do'konida nima bo'lganini ko'rdingiz-ku: ortiqcha bloklar faqat mehmonni adashtirdi. Shuning uchun faqat keraklisini yozamiz.", 'На самом деле лишние блоки путают гостя. Пиши только нужные.', 'Actually extra blocks confuse visitors. Write only the ones needed.') },
-      { t: L3("Narx yozilmasa, sun'iy intellekt uni o'zi o'ylab topishi mumkin.", 'Если не написать цену, ИИ может придумать её сам.', 'If you don’t write the price, the AI may make one up.'), right: true,
-        why: L3("Rasm kursidagi «Taxmin» belgilari yodingizdami? Shuning uchun aniq raqamlarni o'zimiz yozamiz.", 'Верно: поэтому точные данные пиши сам.', 'Right: that’s why you write exact details yourself.') },
-      { t: L3("Lending ko'p sahifali katta sayt bo'ladi.", 'Лендинг — это большой многостраничный сайт.', 'A landing page is a big multi-page site.'), right: false,
-        why: L3("Lending bitta sahifali sayt bo'ladi, bloklar unda tepadan pastga ketma-ket keladi.", 'На самом деле лендинг — одна страница, блоки идут друг за другом.', 'Actually a landing page is one page with blocks one after another.') }
-    ],
-    ok: L3("Hech qaysi gap sizni chalg'itolmadi! Endi saytning ichida nima bo'lishini o'zingiz rejalashtira olasiz.", 'Всё верно! Ты правильно думаешь о структуре сайта.', 'All correct! You think about site structure the right way.')
-  },
   fin: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
     say: [
-      { text: L3("Xo'sh, bahsimizda kim yutdi? Men sun'iy intellekt qanday bloklar kerakligini o'zi biladi, deb turib olgandim. Lekin bugun o'z ko'zimiz bilan ko'rdik: bloklarni yozmasak, u faqat umumiy shablon qo'yadi, raqamlarni esa to'qib chiqaradi. Mehmonga nima kerakligini sun'iy intellekt emas, siz bilasiz. Demak, bloklarni ham siz yozasiz. Bu bahsda men yutqazdim!",
-        'Вернёмся к загадке. Я думал, что ИИ сам знает, какие блоки нужны. Но он ставит общий шаблон, а цифры придумывает! Что нужно гостю, знаешь ты — значит, и блоки пишешь ты. Я ошибся.',
-        'Back to the riddle. I thought the AI knew which blocks were needed. But it just uses a generic template and makes up the numbers! You know what the visitor needs, so you write the blocks. I was wrong.'), k: 'riddle' },
-      { text: L3("Ekranda sizning to'rt qatorli promptingiz va undan chiqqan sayt turibdi.", 'Смотри, это твой промпт из четырёх строк и твой сайт.', 'Look, this is your four-line prompt and your site.'), k: 'own' },
-      { text: L3("«Nima?», «Nega?» va «Kim uchun?» qatorlarini oldingi darslardan bilasiz.", '«Что?», «Зачем?» и «Для кого?» ты уже знаешь.', 'You already know “What?”, “Why?” and “Who for?”.'), k: 'what' },
-      { text: L3("Bugungi yangi qator «Ichida nima?» esa bloklar haqida bo'ladi: qaysi bo'limlar kerak, ular qanday tartibda turadi va ichida qanday haqiqiy ma'lumot yoziladi.", '«Что внутри?» — это блоки: какие разделы, в каком порядке и с настоящими данными внутри.', '“What’s inside?” is the blocks: which sections, in what order and with real details inside.'), k: 'in' },
-      { text: L3("Uyga vazifa sizga: promptingizni nusxalab oling-da, haqiqiy sun'iy intellektga yuboring. Keyingi darsda beshinchi savolni ochamiz: sayt qanday ko'rinadi? Ko'rishguncha!",
-        'Домашнее задание: скопируй свой промпт и отправь настоящему ИИ. На следующем уроке — пятый вопрос: как выглядит сайт? До встречи!',
-        'Homework: copy your prompt and send it to a real AI. Next lesson: the fifth question — how should the site look? See you!') }
+      { text: L3("Bahsda kim yutdi? Bloklarni yozmasak, sun'iy intellekt shablon qo'yadi va raqamlarni to'qiydi. Mehmonga nima kerakligini siz bilasiz!",
+             'Кто выиграл спор? Без блоков ИИ ставит шаблон и выдумывает цифры. Что нужно гостю, знаешь ты!',
+             'Who won the argument? Without blocks, the AI uses a template and makes up numbers. You know what the visitor needs!'), k: 'riddle' },
+      { text: L3("Mana to'rt qatorli promptingiz va saytingiz!", 'Вот твой промпт из четырёх строк и сайт!', 'Here’s your four-line prompt and your site!'), k: 'own' },
+      { text: L3("«Ichida nima?» — kerakli bloklar, to'g'ri tartib va haqiqiy raqamlar. Keraksiz blok yozmaymiz.", '«Что внутри?» — нужные блоки, верный порядок и настоящие цифры. Лишних блоков не пишем.', '“What’s inside?”: the right blocks, the right order and real numbers. No extra blocks.'), k: 'in' },
+      { text: L3("Uyga: promptni haqiqiy sun'iy intellektga yuboring. Keyingi dars — sayt qanday ko'rinadi?",
+             'Дома отправь промпт настоящему ИИ. На следующем уроке — как выглядит сайт?',
+             'At home, send the prompt to a real AI. Next lesson: how does the site look?') }
     ],
     roles: { what: L3("aniq narsa: turnir, klub, do'kon", 'конкретная вещь: турнир, клуб, магазин', 'a specific thing: tournament, club, shop'), why: L3('maqsad: sayt nima qilsin', 'цель: что сделает сайт', 'the goal: what the site should do'),
       who: L3("auditoriya: yoshi, kimligi, nimani yaxshi ko'radi", 'аудитория: возраст, кто они, что любят', 'the audience: age, who they are, what they love'),
       in: L3("bloklar: qaysi, qanday tartibda, haqiqiy ma'lumot bilan", 'блоки: какие, в каком порядке, с настоящими данными', 'blocks: which, in what order, with real details') },
     hw: L3("Promptingizni haqiqiy sun'iy intellektga yuboring va saytingizni yarating.", 'Отправь свой промпт настоящему ИИ и сделай свой сайт.', 'Send your prompt to a real AI and make your site.'),
     ask: L3('Promptingiz va saytingizga qarang', 'Посмотри на свой промпт и сайт', 'Look at your prompt and your site')
+  },
+  qz: {
+    eyebrow: L3("Tezkor tekshiruv", 'Быстрая проверка', 'Quick check'),
+    say: L3("Tezkor tekshiruv! Qaysi qator aniqroq va mehmonning savoliga qaysi blok javob beradi?",
+             'Быстрая проверка! Какая строка точнее и какой блок отвечает на вопрос гостя?',
+             'Quick check! Which line is more exact, and which block answers the visitor’s question?')
   }
 };
 

@@ -97,9 +97,9 @@ function MapShow({ p }) {
 // =============================================================================
 // СТАНЦИЯ «НАПИШИ СТРОКУ» i (0…6): прежние строки готовы, эта — поле, дальше — пустые. Сайт — как в уроке i+1.
 // =============================================================================
-function StWrite({ p, i, check, demo, init }) {
+function StWrite({ p, i, check, demo, init, cx }) {   // cx — своя реплика станции на экране из двух станций (11.12.2026)
   const pick = usePick();
-  const c = C['st' + (i + 1)];
+  const c = Object.assign({}, C['st' + (i + 1)], cx || {});
   const key = K7[i];
   const fest = useFest();
   const prev = fest(i);
@@ -124,9 +124,9 @@ function StWrite({ p, i, check, demo, init }) {
   );
 }
 // СТАНЦИЯ «ВЫБЕРИ СТРОКУ» i: три варианта, выбранный сразу встаёт в промпт, ИИ пишет сайт по нему.
-function StPick({ p, i }) {
+function StPick({ p, i, cx }) {
   const pick = usePick();
-  const c = C['st' + (i + 1)];
+  const c = Object.assign({}, C['st' + (i + 1)], cx || {});
   const id = 'st' + (i + 1);
   const key = K7[i];
   const fest = useFest();
@@ -161,11 +161,11 @@ function StPick({ p, i }) {
     </StageB>
   );
 }
-const ST1 = ({ p }) => { const pick = usePick(); const c = C.st1; return <StWrite p={p} i={0} init={pick(KODI_LINE)} check={(v) => (!v ? M8.empty : /robot|робот/i.test(v) && /festival|фестивал/i.test(v) ? null : c.msgs.robot)} />; };
-const ST2 = ({ p }) => <StPick p={p} i={1} />;
-const ST3 = ({ p }) => {
+const ST1 = ({ p, cx }) => { const pick = usePick(); const c = C.st1; return <StWrite p={p} cx={cx} i={0} init={pick(KODI_LINE)} check={(v) => (!v ? M8.empty : /robot|робот/i.test(v) && /festival|фестивал/i.test(v) ? null : c.msgs.robot)} />; };
+const ST2 = ({ p, cx }) => <StPick p={p} cx={cx} i={1} />;
+const ST3 = ({ p, cx }) => {
   const c = C.st3;
-  return <StWrite p={p} i={2} check={(v) => {
+  return <StWrite p={p} cx={cx} i={2} check={(v) => {
     if (!v) return M8.empty;
     const a = audOf(v);
     if (!a || a.key === 'all' || a.key === 'gen') return c.msgs.all;
@@ -173,9 +173,9 @@ const ST3 = ({ p }) => {
     return a.key === 'parents' || a.also === 'parents' ? null : c.msgs.par;
   }} />;
 };
-const ST4 = ({ p }) => {
+const ST4 = ({ p, cx }) => {
   const c = C.st4;
-  return <StWrite p={p} i={3} check={(v) => {
+  return <StWrite p={p} cx={cx} i={3} check={(v) => {
     if (!v) return M8.empty;
     const ins = insOf(v);
     if (!ins || !ins.blocks.length) return c.msgs.none;
@@ -183,10 +183,10 @@ const ST4 = ({ p }) => {
     return !hasB('schedule') ? c.msgs.schedule : !hasB('gallery') ? c.msgs.gallery : !hasB('contact') ? c.msgs.contact : null;
   }} />;
 };
-const ST5 = ({ p }) => <StPick p={p} i={4} />;
-const ST6 = ({ p }) => {
+const ST5 = ({ p, cx }) => <StPick p={p} cx={cx} i={4} />;
+const ST6 = ({ p, cx }) => {
   const c = C.st6;
-  return <StWrite p={p} i={5} demo check={(v) => {
+  return <StWrite p={p} cx={cx} i={5} demo check={(v) => {
     if (!v) return M8.empty;
     const b = behOf(v);
     if (!b || b.vague || b.chaos || b.none) return c.msgs.vague;
@@ -194,9 +194,9 @@ const ST6 = ({ p }) => {
     return b.hover.fx.indexOf('grow') >= 0 && !b.hover.guess ? null : c.msgs.grow;
   }} />;
 };
-const ST7 = ({ p }) => {
+const ST7 = ({ p, cx }) => {
   const c = C.st7;
-  return <StWrite p={p} i={6} check={(v) => {
+  return <StWrite p={p} cx={cx} i={6} check={(v) => {
     const r = rulesOf(v);
     if (!r) return c.msgs.empty;
     if (r.vague || r.none) return c.msgs.vague;
@@ -204,6 +204,17 @@ const ST7 = ({ p }) => {
     return !r.no.popup ? c.msgs.popup : !r.no.sale ? c.msgs.sale : null;
   }} />;
 };
+
+// ДВЕ СТАНЦИИ НА ОДНОМ ЭКРАНЕ (11.12.2026): первая → «Davom etish» → вторая; реплика экрана — у первой, `mid` — у второй.
+function StPair({ p, A, B, idB, cs }) {
+  const [rB] = useRec(idB);
+  const [step, setStep] = useState(rB && rB.done ? 2 : 1);
+  return step === 1 ? <A key="a" p={Object.assign({}, p, { next: () => setStep(2) })} cx={{ say: cs.say }} /> : <B key="b" p={p} cx={{ say: cs.mid }} />;
+}
+const STA = ({ p }) => <StPair p={p} A={ST1} B={ST2} idB="st2" cs={C.stA} />;
+const STB = ({ p }) => <StPair p={p} A={ST3} B={ST4} idB="st4" cs={C.stB} />;
+const STC = ({ p }) => <StPair p={p} A={ST5} B={ST6} idB="st6" cs={C.stC} />;
+const STD = ({ p }) => <ST7 p={p} cx={{ say: C.stD.say }} />;
 
 // =============================================================================
 // BIG. ПОКАЗ — одна строка Коди → полный промпт ученика: строки печатаются по очереди, сайт растёт, метки — у нового.
@@ -256,13 +267,6 @@ function ST8({ p }) {
   return <FixTask p={p} c={c} id="st8" P={fest(7)} check={(t, f) => fixIssue(t, f) || (fxHas(f, 'add', 'faq') ? null : c.msgs.faq) || tailIssue(f)} />;
 }
 // WHICH. ЗАКРЕПЛЕНИЕ — на какой вопрос формулы отвечает строка.
-function Which({ p }) {
-  const pick = usePick();
-  const c = C.which;
-  return <RoundsScreen p={p} c={c} id="which" keyOf={(it) => it.right} ansOf={(it) => pick(FORMULA[it.right])}
-    opts={(it) => it.opts} optLabel={(v) => pick(FORMULA[v])}
-    body={(it) => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>{pick(it.t)}</p></div>} />;
-}
 // DET. ДЕТЕКТИВ — у сайта фестиваля выпала одна строка: какая?
 function Det({ p }) {
   const pick = usePick();
@@ -320,19 +324,7 @@ const useOwn = () => {
   return o;
 };
 // OWNFIX. ВТОРОЙ ПРОМПТ К СВОЕМУ САЙТУ.
-function OwnFix({ p }) {
-  const c = C.ownfix;
-  const own = useOwn();
-  return <FixTask p={p} c={c} id="ownfix" P={own} pose="point" check={(t, f) => fixIssue(t, f) || tailIssue(f)} />;
-}
 // Q1. ВЕРНО ИЛИ НЕТ — пять фраз модуля.
-function Q1({ p }) {
-  const pick = usePick();
-  const c = C.q1;
-  return <RoundsScreen p={p} c={c} id="q1" keyOf={(it) => it.right} ansOf={(it) => pick(it.right ? c.yes : c.no)}
-    opts={() => [true, false]} optLabel={(v) => pick(v ? c.yes : c.no)}
-    body={(it) => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>{pick(it.t)}</p></div>} />;
-}
 // Промпт одной строкой — для домашки: семь строк и второй промпт.
 const promptAll = (pick, pr, fix) => {
   const t = (x) => String(x || '').trim().replace(/[.!]+$/, '');
@@ -386,21 +378,20 @@ function Fin({ p }) {
 // =============================================================================
 // РЕЕСТР И КОРЕНЬ
 // =============================================================================
-const SCREENS = [
+const SCREENS = [   // 11 экранов (11.12.2026, docs/resheniya-ai/urok-08/03-reshenie.md)
   { id: 's1', code: 'HOOK', Comp: S1 },
   { id: 'map', code: 'SHOW', Comp: MapShow },
-  { id: 'st1', code: 'LEVEL-1', Comp: ST1 }, { id: 'st2', code: 'CHECK-1', Comp: ST2 }, { id: 'st3', code: 'LEVEL-2', Comp: ST3 },
-  { id: 'st4', code: 'LEVEL-3', Comp: ST4 }, { id: 'st5', code: 'CHECK-2', Comp: ST5 }, { id: 'st6', code: 'LEVEL-4', Comp: ST6 },
-  { id: 'st7', code: 'LEVEL-5', Comp: ST7 },
-  { id: 'big', code: 'SHOW', Comp: BigShow }, { id: 'st8', code: 'LEVEL-6', Comp: ST8 },
-  { id: 'which', code: 'CHECK-3', Comp: Which }, { id: 'det', code: 'CHECK-4', Comp: Det },
-  { id: 'own', code: 'LEVEL-W', Comp: Own }, { id: 'ownfix', code: 'LEVEL-X', Comp: OwnFix },
-  { id: 'q1', code: 'QUIZ', Comp: Q1 },
+  { id: 'stA', code: 'LEVEL-1', Comp: STA }, { id: 'stB', code: 'LEVEL-2', Comp: STB }, { id: 'stC', code: 'LEVEL-3', Comp: STC },
+  { id: 'stD', code: 'LEVEL-4', Comp: STD },
+  { id: 'big', code: 'SHOW', Comp: BigShow }, { id: 'st8', code: 'LEVEL-5', Comp: ST8 },
+  { id: 'det', code: 'CHECK-1', Comp: Det },
+  { id: 'own', code: 'LEVEL-W', Comp: Own },
   { id: 'fin', code: 'ACHIEVEMENT', Comp: Fin }
 ];
 // «Повторить» стирает только экран; строки ученика (pr_st1…, pr_own, pr_ownfix) остаются.
 const SCREEN_RESET = {};
 SCREENS.forEach((s) => { if (s.id !== 'fin') SCREEN_RESET[s.id] = [s.id]; });
+Object.assign(SCREEN_RESET, { stA: ['st1', 'st2'], stB: ['st3', 'st4'], stC: ['st5', 'st6'], stD: ['st7'] });
 
 function lessonAi8Artifact(store) {
   const own = store.get('pr_own'), fx = store.get('pr_ownfix');

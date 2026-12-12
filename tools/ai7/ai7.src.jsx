@@ -145,15 +145,15 @@ const C = {
     eyebrow: L3('Natijani yaxshilash', 'Улучшаем результат', 'Improving the result'),
     card: { h: BUY, t: L3("«Sayt yoqdi! Faqat narxlar yo'q, buyurtma tugmasi ham juda kichkina.»", '«Сайт понравился! Только цен нет, и кнопка заказа совсем маленькая».', '“We like the site! Only there are no prices, and the order button is tiny.”') },
     bad: L3('yaxshiroq qil', 'сделай лучше', 'make it better'),
-    say: L3("Salom! Kayfiyatim zo'r: shirinliklar do'konining sayti birinchi promptdanoq tayyor bo'ldi! Mijozga deyarli hammasi yoqibdi. Faqat narxlar yo'q ekan, buyurtma tugmasi ham juda kichkina. Vaqtni tejash uchun bitta hiyla qildim: ikkinchi promptga ikkita so'z yozdim, «yaxshiroq qil». Nimani tuzatishni sun'iy intellekt o'zi tushunib oladi! Qani, «Yuborish»ni bosing.",
-      'Привет! По первому промпту сайт магазина сладостей готов. Клиенту почти всё нравится. Только цен нет и кнопка маленькая. Я написал второй промпт: «сделай лучше». ИИ сам поймёт! Нажми «Отправить».',
-      'Hi! The sweets shop site from the first prompt is ready. The client likes almost everything. Only there are no prices and the button is tiny. I wrote a second prompt: “make it better”. The AI will figure it out! Tap “Send”.'),
-    magic: L3("Voy, bu nimasi? Sun'iy intellekt saytni boshqatdan yasab qo'yibdi: rangi ham, sarlavhasi ham, bloklarning tartibi ham o'zgaribdi. Narxlar esa hali ham yo'q, tugma ham o'sha-o'sha kichkina! «O'zi o'zgartirdi» degan belgilarni ko'ryapsizmi?",
-      'Ого! ИИ сделал сайт заново: поменялись цвет, заголовок и порядок блоков. А цен всё нет, и кнопка всё такая же маленькая! Смотри, метки «Сам поменял».',
-      'Whoa! The AI rebuilt the site: the colour, the title and the order of blocks changed. But there are still no prices, and the button is still tiny! Look at the “Changed by itself” labels.'),
-    done: L3("Balki shunchaki omadim kelmagandir? Baribir hiylam yaxshi, deb o'ylayman: natija yoqmasa, «yaxshiroq qil» desangiz bas, nima yomonligini sun'iy intellekt o'zi biladi-ku! Siz bo'lsangiz-chi, mening hiylamni ishlatarmidingiz? Bugun natijani qanday yaxshilashni o'rganamiz, hiylam ishlaydimi, yo'qmi, o'shanda bilib olamiz.",
-      'По-моему, если результат не нравится, хватит сказать «сделай лучше». ИИ ведь сам знает, что плохо! А ты как думаешь? Сегодня учимся улучшать результат.',
-      'I think if you don’t like the result, “make it better” is enough. The AI knows by itself what’s wrong! What do you think? Today we learn how to improve the result.'),
+    say: L3("Salom! Shirinliklar do'koni sayti tayyor, faqat narxlar yo'q. Mening hiylam: «yaxshiroq qil» — va tamom! «Yuborish»ni bosing.",
+           'Привет! Сайт кондитерской готов, только цен нет. Моя хитрость: «сделай лучше» — и всё! Нажми «Отправить».',
+           'Hi! The sweet shop site is ready, only the prices are missing. My trick: “make it better”, and done! Tap “Send”.'),
+    magic: L3("Voy, sayt boshqacha bo'lib qoldi: rang, sarlavha, tartib... Narxlar esa hali ham yo'q!",
+           'Ой, сайт стал другим: цвет, заголовок, порядок... А цен всё ещё нет!',
+           'Whoa, the site changed: colour, title, order... And there are still no prices!'),
+    done: L3("Baribir «yaxshiroq qil» desam, nima yomonligini o'zi tushunishi kerak-ku! Siz-chi?",
+           'Всё равно: скажу «сделай лучше» — он сам должен понять, что плохо! А ты как думаешь?',
+           'Still, if I say “make it better”, it should figure out what’s wrong itself! What do you think?'),
     seen: { h: BUY, t: L3("«Hammasi o'zgarib ketdi! Rangimiz qani? Avvalgisi yoqqan edi. Narxlar esa hali ham yo'q!»", '«Всё стало другим! Где наш цвет? Прежний нам нравился. А цен так и нет!»', '“Everything is different! Where’s our colour? We liked the old one. And there are still no prices!”') },
     ask: L3('«Yuborish»ni bosing', 'Нажми «Отправить»', 'Tap “Send”'),
     askDone: L3("«Yaxshiroq qil» ishlamadi", '«Сделай лучше» не сработало', '“Make it better” didn’t work')
@@ -165,9 +165,9 @@ const C = {
       L3("Bunday tekshiruvni tahlil deyishadi: natijani buyurtma bilan band-band solishtirib chiqasiz. Shunda nimani tuzatish kerakligi o'zi ko'rinib qoladi.", 'Анализ — это сравнить результат с заказом по пунктам. Тогда ясно, что именно исправлять.', 'Analysis means comparing the result with the order point by point. Then it’s clear exactly what to fix.'),
       L3("Do'kondan qaytganingizda ham shunday qilasiz-ku: ro'yxatga qarab xaltani tekshirasiz. Non bor, sut esa yo'q, demak, sutga yana borasiz. Tahlil ham xuddi shunday, faqat ro'yxatning o'rnida buyurtma turadi.", 'Вернулся из магазина — сверяешь покупки со списком: хлеб есть, молока нет. За молоком идёшь снова.', 'Back from the shop, you check the bags against the list: bread is there, milk isn’t. So you go back for milk.')
     ],
-    say: L3("Hiylamga keyinroq qaytamiz. Oldin eng birinchi qadamdan boshlaylik: natijani tekshirish. Sun'iy intellekt kitob klubiga sayt yasab berdi. Ko'rinishi yaxshi, lekin u rostdan mijoz xohlagandekmi? Keling, buyurtmani band-band tekshirib chiqamiz.",
-      'Первая часть — проверяем результат. ИИ сделал сайт книжного клуба. Но такой ли он, как хотел клиент? Проверим заказ по пунктам.',
-      'The first part: checking the result. The AI made a book club site. But is it what the client wanted? Let’s check the order point by point.'),
+    say: L3("Birinchi qadam — natijani tekshirish. Kitob klubining sayti chiroyli, lekin buyurtmaga mosmi?",
+             'Первый шаг — проверить результат. Сайт книжного клуба красивый, но совпадает ли с заказом?',
+             'Step one: check the result. The book club site is pretty, but does it match the order?'),
     items: [
       { t: L3('Klub nomi', 'Название клуба', 'The club’s name'), ok: true, sel: '.title' },
       { t: L3('Uchrashuvlar jadvali', 'Расписание встреч', 'The meeting schedule'), ok: true, sel: '.bh1' },
@@ -175,21 +175,19 @@ const C = {
       { t: L3('Narxlar', 'Цены', 'Prices'), ok: false, sel: null }
     ],
     says: [
-      L3("Birinchi bandda klubning nomi so'ralgan. Saytga qarang: nomi sarlavhada turibdi! Unga belgi qo'yamiz.", 'Первый пункт — название клуба. На сайте есть. Ставим отметку.', 'The first point: the club’s name. It’s on the site. Tick.'),
-      L3("Ikkinchi band uchrashuvlar jadvalini so'raydi. U ham saytda alohida blok bo'lib turibdi, buni ham belgilaymiz.", 'Второй — расписание встреч. Тоже есть.', 'The second: the meeting schedule. That’s there too.'),
-      L3("Uchinchi bandda esa asosiy rang ko'k bo'lsin, deyilgan. Lekin saytga bir qarang-chi: u yashil-ku! Bu band bajarilmagan.", 'Третий — основной цвет синий. Смотри, сайт зелёный! Это не выполнено.', 'The third: the main colour should be blue. Look, the site is green! That’s not done.'),
-      L3("To'rtinchi bandda narxlar so'ralgan. Saytni oxirigacha ko'zdan kechiramiz-u, narxlar blokini hech qayerda topolmaymiz. Bu band ham bajarilmay qolibdi.", 'Четвёртый — цены. Смотрим сайт до конца: блока цен нет. Это тоже не выполнено.', 'The fourth: prices. We look through the whole site: there’s no prices block. That’s not done either.')
+      L3("Buyurtmani band-band solishtiramiz: nom bor, jadval bor...", 'Сверяем заказ по пунктам: название есть, расписание есть...', 'We compare the order point by point: name’s there, schedule’s there...'),
+      L3("Rang esa boshqa, narxlar yo'q — ikkita kamchilik.", 'А цвет другой и цен нет — два недочёта.', 'But the colour is different and there are no prices: two gaps.')
     ],
-    done: L3("Ko'rdingizmi, natijani buyurtma bilan band-band solishtirib chiqdik. Endi «sayt yoqmadi» deb o'tirmaymiz, nimani tuzatish kerakligini aniq bilamiz: rang va narxlar.", 'Значит, сравниваем результат с заказом по пунктам. Теперь точно знаем, что исправлять: цвет и цены.', 'So we compare the result with the order point by point. Now we know exactly what to fix: the colour and the prices.'),
+    done: L3("Endi «yoqmadi» demaymiz — nimani tuzatishni aniq bilamiz.", 'Теперь не говорим «не понравилось» — точно знаем, что исправить.', 'Now we don’t say “I don’t like it”: we know exactly what to fix.'),
     asks: [L3('Qarang: buyurtma va sayt', 'Смотри: заказ и сайт', 'Watch: the order and the site'), L3('Qarang: nomi', 'Смотри: название', 'Watch: the name'), L3('Qarang: jadval', 'Смотри: расписание', 'Watch: the schedule'),
       L3('Qarang: rang', 'Смотри: цвет', 'Watch: the colour'), L3('Qarang: narxlar', 'Смотри: цены', 'Watch: the prices')],
     askDone: L3('Natija buyurtma bilan solishtirildi', 'Результат сверен с заказом', 'The result is checked against the order')
   },
   s3: {
     eyebrow: L3('Natijani tekshirish', 'Проверяем результат', 'Checking the result'),
-    say: L3("Endi tekshiruvchi siz bo'lasiz. Rasm to'garagi ham buyurtma bergan edi, sun'iy intellekt ularga sayt yasab qo'ydi. Buyurtmani sayt bilan solishtiring-da, saytda bajarilmagan bandlarni tanlab chiqing. Keyin «Tekshirish»ni bosing.",
-      'Теперь ты. Сравни заказ кружка рисования с сайтом. Нажми пункты, которые на сайте не выполнены, потом «Проверить».',
-      'Your turn. Compare the art club’s order with the site. Tap the points the site hasn’t done, then “Check”.'),
+    say: L3("Endi tekshiruvchi — siz. Rasm to'garagi buyurtmasini sayt bilan solishtiring: nima yetishmayapti?",
+         'Теперь проверяешь ты. Сравни заказ кружка рисования с сайтом: чего не хватает?',
+         'Now you’re the checker. Compare the art club order with the site: what’s missing?'),
     items: [
       { t: L3('Bolalar rasmlari galereyasi', 'Галерея детских рисунков', 'A gallery of kids’ drawings'), ok: true,
         why: L3("Galereyaga bir qarang-chi: bolalarning rasmlari o'z joyida turibdi. Bu band bajarilgan-ku.", 'Рисунки на сайте есть: галерея на месте. Этот пункт выполнен.', 'The pictures are on the site: the gallery is there. This point is done.') },
@@ -239,29 +237,25 @@ const C = {
       L3("Sun'iy intellekt har bir yangi promptdan keyin saytni boshqatdan yozib yuborishi mumkin. «Qolganini o'zgartirma» degan so'zlar unga «Faqat aytilganini o'zgartir, boshqasiga tegma», deb aytadi.", 'ИИ может на каждый новый промпт писать сайт заново. «Остальное не меняй» — значит, меняй только сказанное, другого не трогай.', 'The AI may rewrite the site on every new prompt. “Don’t change anything else” means change only what was asked, leave the rest alone.'),
       L3("Sartaroshga borganingizda «Faqat uchini qisqartiring», deysiz-ku. Aytmasangiz, u butun soch turmagingizni o'zgartirib yuborishi mumkin. Promptdagi «qolganini o'zgartirma» ham xuddi shu ishni qiladi.", 'Парикмахеру говоришь: «только подровняйте кончики». Не скажешь — может поменять всю стрижку.', 'You tell a hairdresser “just trim the ends”. If you don’t, they might change the whole haircut.')
     ],
-    say: L3("Endi ikkinchi qadamga o'tamiz. Futbol klubining mijozi bittagina narsa so'radi: narxlar. Qolgani unga yoqqan. Qani, ikkinchi promptni ikki xil yozib, nima bo'lishini ko'ramiz.",
-      'Вторая часть — остальное не меняй. Клиент футбольного клуба просил только цены. Напишем второй промпт двумя способами.',
-      'The second part: don’t change anything else. The football club’s client only asked for prices. Let’s write the second prompt two ways.'),
+    say: L3("Ikkinchi qadam — ikkinchi prompt. Futbol klubi faqat narxlarni so'radi, qolgani yoqqan.",
+             'Второй шаг — второй промпт. Футбольный клуб попросил только цены, остальное понравилось.',
+             'Step two: the second prompt. The football club only asked for prices; they liked the rest.'),
     f1: L3("narxlar blokini qo'sh", 'добавь блок цен', 'add a prices block'),
     f2: L3("narxlar blokini qo'sh, qolganini o'zgartirma", 'добавь блок цен, остальное не меняй', 'add a prices block, don’t change anything else'),
     says: [
-      L3("Oldin oddiygina yozamiz: «narxlar blokini qo'sh». Ana, narxlar paydo bo'ldi! Lekin rangi ham, sarlavhasi ham, bloklar tartibi ham o'zgarib ketdi. Sun'iy intellekt saytni yana boshqatdan yozibdi.",
-        'Сначала пишем так: добавь блок цен. Смотри, цены появились! Но поменялись и цвет, и заголовок, и порядок блоков. ИИ написал сайт заново.',
-        'First we write: add a prices block. Look, the prices appeared! But the colour, the title and the order of blocks changed too. The AI rewrote the site.'),
-      L3("Endi shu promptning oxiriga «qolganini o'zgartirma» deb qo'shamiz. Bu safar faqat narxlar qo'shildi, rang, sarlavha va tartib esa joyidan ham qimirlamadi!",
-        'Теперь допишем в конце: остальное не меняй. Вот, добавились только цены. Цвет, заголовок и порядок — как были!',
-        'Now we add at the end: don’t change anything else. There, only the prices were added. The colour, title and order are as before!')
+      L3("«Narxlarni qo'sh» — narxlar chiqdi, lekin rang va tartib ham o'zgardi!", '«Добавь цены» — цены появились, но поменялись и цвет, и порядок!', '“Add prices”: prices appeared, but the colour and order changed too!'),
+      L3("«Qolganini o'zgartirma» qo'shdik — faqat narxlar qo'shildi.", 'Дописали «остальное не меняй» — добавились только цены.', 'We added “don’t change the rest”, and only the prices were added.')
     ],
-    done: L3("Demak, ikkinchi promptda oldin nimani o'zgartirishni yozamiz, oxirida esa «qolganini o'zgartirma» deymiz. Shunda mijozga yoqqan narsalar joyida qoladi.", 'Значит, во втором промпте пишем, что изменить, а в конце — «остальное не меняй». Тогда то, что нравилось, останется.', 'So in the second prompt we write what to change, and at the end “don’t change anything else”. Then the good parts stay.'),
+    done: L3("Oldin nimani o'zgartirishni yozamiz, oxirida — «qolganini o'zgartirma».", 'Сначала пишем, что поменять, в конце — «остальное не меняй».', 'First write what to change, and at the end, “don’t change the rest”.'),
     asks: [L3('Qarang: birinchi natija', 'Смотри: первый результат', 'Watch: the first result'), L3("Qarang: hammasi o'zgardi", 'Смотри: поменялось всё', 'Watch: everything changed'), L3('Qarang: faqat narxlar', 'Смотри: только цены', 'Watch: only the prices')],
     askDone: L3("«Qolganini o'zgartirma» yoqqanini saqlaydi", '«Остальное не меняй» сохраняет хорошее', '“Don’t change anything else” keeps the good parts')
   },
   s6: {
     eyebrow: L3("Qolganini o'zgartirma", 'Остальное не меняй', 'Don’t change the rest'),
     card: { h: BUY, t: L3("«Sharhlar blokini qo'shing. Qolgani menga juda yoqdi, hech narsani o'zgartirmang!»", '«Добавьте блок отзывов. Остальное нам очень нравится, ничего не меняйте!»', '“Add a reviews block. We really like the rest, don’t change anything!”') },
-    say: L3("Raqs to'garagidan ham xabar keldi: ular sharhlar blokini so'rashyapti, qolgani esa ularga juda yoqibdi. Ikkinchi promptni endi o'zingiz yozing: nima qo'shilsin va qolgani o'zgarmasin.",
-      'Теперь ты. Танцевальный кружок попросил отзывы. Напиши второй промпт: что добавить и чтобы остальное не менялось.',
-      'Your turn. The dance club asked for reviews. Write the second prompt: what to add, and that the rest stays the same.'),
+    say: L3("Raqs to'garagi sharhlar blokini so'rayapti. Ikkinchi promptni yozing: nima qo'shilsin va qolgani o'zgarmasin.",
+         'Танцевальный кружок просит блок отзывов. Напиши второй промпт: что добавить, а остальное не трогать.',
+         'The dance club wants a reviews block. Write the second prompt: what to add, and keep the rest the same.'),
     ph: L3("nimani o'zgartiramiz?", 'что изменить?', 'what to change?'),
     msgs: { add: L3("Sharhlar qo'shilmay qoldi-ku. Mijoz aynan sharhlar blokini so'ragan edi.", 'Отзывы не добавились. Клиент просил блок отзывов.', 'The reviews weren’t added. The client asked for a reviews block.') },
     hints: [
@@ -300,45 +294,22 @@ const C = {
       L3("Agar tuzatishda «nima» ham, «qanday» ham yozilgan bo'lsa, uni aniq tuzatish deyishadi. Bittasi tushib qolsa, yetishmaganini sun'iy intellekt o'zicha taxmin qiladi.", 'Точная правка — это сказать, что и как изменить. Не хватает одного — ИИ угадывает сам.', 'A precise fix says what to change and how. If one is missing, the AI guesses.'),
       L3("Yana o'sha sartaroshni eslaylik: unga «Sochimni o'zgartiring» desangiz, nima chiqishini oldindan bilmaysiz. «Ikki santimetr qisqartiring» desangiz, hammasi tushunarli bo'ladi. Promptda ham «nima» bilan «qanday» birga kelsa, natija aniq chiqadi.", 'Скажешь парикмахеру «измените мне причёску» — не знаешь, что получится. Скажешь «короче на два сантиметра» — ясно.', 'Tell a hairdresser “change my hair” and you don’t know what you’ll get. Say “two centimetres shorter”, and it’s clear.')
     ],
-    say: L3("Uchinchi qadamimiz «nima va qanday» haqida bo'ladi. Muzqaymoq do'konining mijozi saytdagi tugmani ko'rmayapti, u juda kichkina ekan. Keling, ikkinchi promptni uch xil yozib ko'ramiz-chi, qaysi biri ishlarkin?",
-      'Третья часть — что и как. Клиент магазина мороженого не видит кнопку. Попробуем три разных вторых промпта.',
-      'The third part: what and how. The ice cream shop’s client can’t see the button. Let’s try three different second prompts.'),
+    say: L3("Uchinchi qadam — nima va qanday. Muzqaymoq do'konida tugma juda kichkina.",
+             'Третий шаг — что и как. У магазина мороженого кнопка слишком маленькая.',
+             'Step three: what and how. The ice cream shop’s button is way too small.'),
     f1: L3("yaxshiroq qil, qolganini o'zgartirma", 'сделай лучше, остальное не меняй', 'make it better, don’t change anything else'),
     f2: L3("tugmani o'zgartir, qolganini o'zgartirma", 'измени кнопку, остальное не меняй', 'change the button, don’t change anything else'),
     f3: L3("tugmani kattaroq va qizil qil, qolganini o'zgartirma", 'сделай кнопку больше и красной, остальное не меняй', 'make the button bigger and red, don’t change anything else'),
     says: [
-      L3("Oldin mening sevimli hiylamni sinaymiz: «yaxshiroq qil». Ko'rdingizmi? Sun'iy intellekt nimani yaxshilashni bilmay, sarlavhaning shriftini almashtiribdi. Tugma esa haliyam o'sha-o'sha kichkina!",
-        'Сначала пишем «сделай лучше». ИИ не знал, что улучшать, и поменял шрифт заголовка. А кнопка всё такая же маленькая!',
-        'First we write “make it better”. The AI didn’t know what to improve and changed the title’s font. The button is still tiny!'),
-      L3("Endi «tugmani o'zgartir» deb yozamiz. Nimani o'zgartirishni u tushundi, lekin qanday qilishni bilmadi va tugmani o'zicha qora-sariq qilib qo'ydi. Mijoz esa qizil tugma so'ragan edi-ku!",
-        'Теперь «измени кнопку». Что менять, ИИ понял, а как — нет. Сделал её чёрно-жёлтой. А клиент просил красную!',
-        'Now “change the button”. The AI knew what to change, but not how. It made it black and yellow. But the client asked for red!'),
-      L3("Nihoyat, aniq yozamiz: «tugmani kattaroq va qizil qil». Tugma xuddi mijoz xohlagandek bo'ldi-ku!", 'А теперь точно: сделай кнопку больше и красной. Вот, как хотел клиент!', 'Now precisely: make the button bigger and red. There, just as the client wanted!')
+      L3("Faqat «tugmani o'zgartir» — sun'iy intellekt taxmin qildi, tugma baribir kichkina.", 'Только «поменяй кнопку» — ИИ угадывал, кнопка всё равно маленькая.', 'Just “change the button”: the AI guessed, and the button is still small.'),
+      L3("«Kattaroq va qizil qil» — endi aniq!", '«Сделай больше и красной» — теперь точно!', '“Make it bigger and red”: now it’s exact!'),
+      L3("Ikkinchi promptdan keyin yana tekshiramiz — yana bitta kamchilik topildi.", 'После второго промпта снова проверяем — нашёлся ещё один недочёт.', 'After the second prompt we check again, and there’s one more gap.'),
+      L3("Uchinchi prompt — endi hammasi joyida.", 'Третий промпт — теперь всё на месте.', 'A third prompt, and now everything’s in place.')
     ],
-    done: L3("Demak, ikkinchi promptga ikkita narsa kerak ekan: nimani o'zgartirish va qanday qilib. «Tugma» so'zi nimani o'zgartirishni aytadi, «kattaroq va qizil» esa qanday qilishni.", 'Значит, во втором промпте нужно двое: что изменить и как. «Кнопка» — это что, «больше и красной» — это как.', 'So the second prompt needs two things: what to change and how. “The button” is what, “bigger and red” is how.'),
+    done: L3("Tekshiramiz, aniq tuzatamiz, yana tekshiramiz.", 'Проверяем, точно исправляем, снова проверяем.', 'Check, fix it exactly, check again.'),
     asks: [L3('Qarang: tugma kichkina', 'Смотри: кнопка маленькая', 'Watch: the button is tiny'), L3('Qarang: «yaxshiroq qil»', 'Смотри: «сделай лучше»', 'Watch: “make it better”'),
       L3("Qarang: «tugmani o'zgartir»", 'Смотри: «измени кнопку»', 'Watch: “change the button”'), L3('Qarang: aniq tuzatish', 'Смотри: точная правка', 'Watch: a precise fix')],
     askDone: L3('Nima va qanday: aniq tuzatish', 'Что и как — точная правка', 'What and how: a precise fix')
-  },
-  s9: {
-    eyebrow: L3('Nima va qanday', 'Что и как', 'What and how'),
-    card: { h: BUY, t: L3("«Sarlavha juda kichkina, uzoqdan ko'rinmaydi. Uni kattaroq qiling. Qolgani yaxshi.»", '«Заголовок совсем маленький, издалека не видно. Сделайте его больше. Остальное хорошо».', '“The title is tiny, you can’t see it from afar. Make it bigger. The rest is fine.”') },
-    say: L3("Velosiped do'konining mijozi ham norozi: sarlavha juda kichkina, uzoqdan ko'rinmayapti. Shu safar ikkinchi promptni siz yozasiz. Nimani va qanday o'zgartirishni aniq ayting.",
-      'Теперь ты. Клиент магазина велосипедов не видит заголовок. Напиши во втором промпте точно, что и как изменить.',
-      'Your turn. The bike shop’s client can’t see the title. In the second prompt, write precisely what to change and how.'),
-    ph: L3('nima va qanday?', 'что и как?', 'what and how?'),
-    msgs: {
-      title: L3("Sarlavha hamon kichkina turibdi, mijoz esa uni uzoqdan ko'rishni xohlaydi. Uni kattaroq qilish kerak.", 'Заголовок всё ещё маленький. Клиент просил сделать его больше.', 'The title is still tiny. The client asked for it to be bigger.'),
-      btn: L3("Bu prompt tugmani o'zgartirib qo'ydi. Mijoz esa sarlavha haqida yozgan edi.", 'Это поменяло кнопку. А клиент просил заголовок.', 'That changed the button. But the client asked about the title.')
-    },
-    hints: [
-      L3("Mijozning xabarini o'qing-chi: qaysi narsa haqida yozgan-u, u qanday bo'lishi kerak?", 'Что сказал клиент: что именно и каким оно должно стать?', 'What did the client say: which thing, and how should it be?'),
-      L3("O'zgartiradigan narsamiz sarlavha bo'ladi, uni kattaroq qilish kerak. Oxirida esa «qolganini o'zgartirma» deb qo'shing.", 'Что: заголовок. Как: больше. В конце: остальное не меняй.', 'What: the title. How: bigger. At the end: don’t change anything else.'),
-      L3("Yordam uchun pastga namuna qo'ydim: unda sarlavha ham, «qolganini o'zgartirma» ham bor. Shuni yozib, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3("sarlavhani kattaroq qil, qolganini o'zgartirma", 'сделай заголовок больше, остальное не меняй', 'make the title bigger, don’t change anything else'),
-    ok: L3("Zo'r! Endi sarlavha katta, uni uzoqdan ham ko'rsa bo'ladi. Qolgani esa o'z joyida!", 'Огонь! Заголовок большой, видно издалека. Остальное как было!', 'Awesome! The title is big, you can see it from afar. The rest is as before!'),
-    ask: L3('Aniq tuzatish yozing', 'Напиши точную правку', 'Write a precise fix')
   },
   s10: {
     eyebrow: L3('Ikkinchi va uchinchi prompt', 'Второй и третий промпт', 'The second and third prompt'),
@@ -365,61 +336,11 @@ const C = {
     asks: [L3('Qarang: ikkita muammo', 'Смотри: две проблемы', 'Watch: two problems'), L3('Qarang: ikkinchi prompt', 'Смотри: второй промпт', 'Watch: the second prompt'), L3('Qarang: uchinchi prompt', 'Смотри: третий промпт', 'Watch: the third prompt')],
     askDone: L3('Tekshiring, tuzating, yana tekshiring', 'Проверь, исправь, проверь снова', 'Check, fix, check again')
   },
-  s11: {
-    eyebrow: L3('Ikkinchi prompt', 'Второй промпт', 'The second prompt'),
-    card: { h: BUY, t: L3("«Buyurtma tugmasi juda kichkina, uni hech kim ko'rmayapti. Kattaroq qiling! Qolgani zo'r.»", '«Кнопка заказа совсем маленькая, её никто не видит. Сделайте больше! Остальное отлично».', '“The order button is tiny, nobody sees it. Make it bigger! The rest is great.”') },
-    say: L3("Endi pitsa kafesiga yordam beramiz. Ularning buyurtma tugmasi shunchalik kichkinaki, uni hech kim ko'rmayapti. Qani, ikkinchi promptni yozib ko'ring.", 'Теперь ты. У пиццерии совсем маленькая кнопка. Напиши второй промпт.', 'Your turn. The pizza cafe’s button is tiny. Write the second prompt.'),
-    ph: L3('nima va qanday?', 'что и как?', 'what and how?'),
-    msgs: { big: L3("Tugma hali ham kichkina-ku, mijoz esa uni kattaroq qilishni iltimos qilgan.", 'Кнопка всё ещё маленькая. Клиент просил больше.', 'The button is still tiny. The client asked for it bigger.') },
-    hints: [
-      L3("Nimani o'zgartiramiz? Tugmani. Qanday qilib? Kattaroq qilib.", 'Что: кнопка. Как: больше.', 'What: the button. How: bigger.'),
-      L3("Oxirida «qolganini o'zgartirma» deb qo'shishni unutmang.", 'В конце допиши «остальное не меняй».', 'At the end add “don’t change anything else”.'),
-      L3("Namunaga qarang: oldin tugma haqida, keyin «qolganini o'zgartirma». Shu tartibda yozib, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3("tugmani kattaroq qil, qolganini o'zgartirma", 'сделай кнопку больше, остальное не меняй', 'make the button bigger, don’t change anything else'),
-    ok: L3("Barakalla! Tugma kattalashdi, endi uni hamma ko'radi. Qolgani esa avvalgidek turibdi.", 'Молодец! Кнопка большая, теперь её все видят. Остальное как было!', 'Well done! The button is big, and everyone sees it now. The rest is as before!'),
-    ask: L3('Ikkinchi promptni yozing', 'Напиши второй промпт', 'Write the second prompt')
-  },
-  s12: {
-    eyebrow: L3('Uchinchi prompt', 'Третий промпт', 'The third prompt'),
-    card: { h: BUY, t: L3("«Endi zo'r! Yana bitta iltimos: Telegram tugmasini ham qo'shing.»", '«Теперь отлично! Ещё одна просьба: добавьте кнопку Telegram».', '“Now it’s great! One more thing: add a Telegram button too.”') },
-    say: L3("Pitsa kafesi natijani ko'rib, yana bitta iltimos bilan keldi. Endi uchinchi promptni yozasiz. Qarang, ikkinchi promptingiz ham o'z qatorida turibdi.", 'Клиент посмотрел результат и попросил ещё одно. Напиши третий промпт. Смотри, второй промпт тоже на месте.', 'The client saw the result and asked for one more thing. Write the third prompt. Look, the second prompt is still there.'),
-    ph: L3('nima va qanday?', 'что и как?', 'what and how?'),
-    msgs: { tg: L3("Telegram tugmasi hali yo'q. Mijozning yangi iltimosi aynan shu tugma edi.", 'Кнопки Telegram нет. Клиент просил её.', 'There’s no Telegram button. The client asked for it.') },
-    hints: [
-      L3("Mijoz nimani so'rayapti? Telegram tugmasini.", 'Что просит клиент? Кнопку Telegram.', 'What does the client want? A Telegram button.'),
-      L3("«Telegram tugmasini qo'sh» deb yozing, oxiriga esa «qolganini o'zgartirma»ni qo'shing.", 'Добавь кнопку Telegram, остальное не меняй.', 'Add a Telegram button, don’t change anything else.'),
-      L3("Uchinchi promptning namunasi ham tayyor. Telegram so'zini adashtirmay yozing-da, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3("Telegram tugmasini qo'sh, qolganini o'zgartirma", 'добавь кнопку Telegram, остальное не меняй', 'add a Telegram button, don’t change anything else'),
-    ok: L3("Ajoyib! Telegram tugmasi paydo bo'ldi, katta tugma ham joyida. Uchinchi prompt ham ish berdi!", 'Класс! Кнопка Telegram есть, и большая кнопка на месте. Третий промпт тоже сработал!', 'Great! The Telegram button is there, and the big button stays. The third prompt worked too!'),
-    ask: L3('Uchinchi promptni yozing', 'Напиши третий промпт', 'Write the third prompt')
-  },
-  g1: {
-    eyebrow: L3('Kodining xatosi', 'Ошибка Коди', 'Kodi’s mistake'),
-    card: { h: BUY, t: L3("«Bizning rangimiz qizil. Saytning asosiy rangi qizil bo'lsin!»", '«Наш цвет — красный. Пусть основной цвет сайта будет красным!»', '“Our colour is red. Make the site’s main colour red!”') },
-    bad: L3("rangini o'zgartir, qolganini o'zgartirma", 'измени цвет, остальное не меняй', 'change the colour, don’t change anything else'),
-    say: L3("Voy, men ham shoshib qolibman. Sport klubi uchun ikkinchi promptga «rangini o'zgartir» deb yozibman. Sun'iy intellekt rangni o'zgartirdi-yu, saytni binafsha qilib qo'ydi! Mijoz qaysi rangni so'ragan edi? Qani, mening qatorimni tuzatib bering.",
-      'Я написал для спортивного клуба второй промпт: «измени цвет». ИИ поменял цвет, но сделал фиолетовым! А какой цвет просил клиент? Исправь мою строку.',
-      'I wrote a second prompt for the sports club: “change the colour”. The AI changed it, but made it purple! Which colour did the client ask for? Fix my line.'),
-    ph: L3('nima va qanday?', 'что и как?', 'what and how?'),
-    msgs: {
-      color: L3("Rangni sun'iy intellekt haliyam o'zi tanlayapti. Qanday rang kerakligini yozing: mijoz qizil degan.", 'ИИ всё ещё выбирает цвет сам. Какой цвет? Клиент: красный.', 'The AI is still choosing the colour itself. Which colour? The client says: red.'),
-      wrong: L3("Bu boshqa rang bo'lib qoldi. Mijoz qizil rang so'ragan edi.", 'Это другой цвет. Клиент просил красный.', 'That’s a different colour. The client asked for red.'),
-      btn: L3("Bu prompt faqat tugmani bo'yadi. Mijoz esa butun saytning asosiy rangini so'ragan.", 'Это покрасило только кнопку. Клиент просил основной цвет сайта.', 'That only coloured the button. The client asked for the site’s main colour.')
-    },
-    hints: [
-      L3("Mening qatorimda «nima» bor-u, «qanday» yo'q.", 'В строке Коди есть «что», но нет «как».', 'Kodi’s line has “what”, but not “how”.'),
-      L3("«Rangni» so'zidan keyin qaysi rang ekanini aniq yozing: qizil.", 'После слова «цвет» напиши точный цвет: красный.', 'After the word “colour”, write the exact colour: red.'),
-      L3("Mening qatorim qanday bo'lishi kerakligini pastda ko'rsatib qo'ydim. Shuni yozing-da, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3("asosiy rangni qizil qil, qolganini o'zgartirma", 'сделай основной цвет красным, остальное не меняй', 'make the main colour red, don’t change anything else'),
-    ok: L3("Rahmat, qatorimni tuzatdingiz! Sayt endi qizil, xuddi mijozning rangidek. Aniq aytilsa, sun'iy intellekt taxmin qilib o'tirmaydi!", 'Огонь! Теперь сайт красный, как цвет клиента. Когда сказано точно, ИИ не гадает!', 'Awesome! Now the site is red, just like the client’s colour. When you say it precisely, the AI doesn’t guess!'),
-    ask: L3('Kodining qatorini tuzating', 'Исправь строку Коди', 'Fix Kodi’s line')
-  },
   det: {
     eyebrow: L3('Detektiv', 'Детектив', 'Detective'),
-    say: L3("Endi bir oz izquvarlik qilamiz. Futbol klubining mijozi narxlarni so'ragan edi, kimdir unga ikkinchi prompt yuboribdi. Sayt bilan belgilarga qarab toping-chi: qaysi prompt yuborilgan ekan?", 'Теперь побудем детективами. Клиент футбольного клуба просил цены. Посмотри на сайт и на метки: какой второй промпт отправили?', 'Let’s be detectives. The football club’s client asked for prices. Look at the site and the labels: which second prompt was sent?'),
+    say: L3("Detektiv o'yini! Saytga va belgilarga qarang: qaysi ikkinchi prompt yuborilgan?",
+         'Игра в детектива! Посмотри на сайт и метки: какой второй промпт отправили?',
+         'Detective game! Look at the site and the labels: which second prompt was sent?'),
     ask: L3('Saytga qarab toping', 'Найди по сайту', 'Work it out from the site'),
     qWhich: L3('Qaysi ikkinchi prompt shu saytni berdi?', 'Какой второй промпт дал этот сайт?', 'Which second prompt gave this site?'),
     before: L3('Oldin: yashil sayt, bloklar: Rasmlar, Jadval, Aloqa', 'Было: зелёный сайт, блоки: Фото, Расписание, Контакты', 'Before: a green site, blocks: Photos, Schedule, Contact'),
@@ -439,9 +360,9 @@ const C = {
   s13: {
     eyebrow: L3('Kodining xatosi', 'Ошибка Коди', 'Kodi’s mistake'),
     card: { h: BUY, t: L3("«Narxlarni qo'shing va buyurtma tugmasini kattaroq qiling. Qolgani bizga yoqqan edi, o'zgartirmang!»", '«Добавьте цены и сделайте кнопку заказа больше. Остальное нам нравилось, не меняйте!»', '“Add the prices and make the order button bigger. We liked the rest, don’t change it!”') },
-    say: L3("Endi shirinliklar do'koniga qaytamiz: mijoz hali ham narxlarni kutyapti! Mening ikki so'zli hiylam o'rniga aniq ikkinchi prompt yozing. Mijoz nimalarni so'ragan edi, esingizdami?",
-      'Теперь починим магазин сладостей! Вместо моего «сделай лучше» напиши точный второй промпт. Что просил клиент?',
-      'Now let’s fix the sweets shop! Instead of my “make it better”, write a precise second prompt. What did the client ask for?'),
+    say: L3("Shirinliklar do'koni hali ham narx kutyapti! «Yaxshiroq qil» o'rniga aniq ikkinchi prompt yozing.",
+         'Кондитерская всё ещё ждёт цены! Вместо «сделай лучше» напиши точный второй промпт.',
+         'The sweet shop is still waiting for prices! Instead of “make it better”, write an exact second prompt.'),
     ph: L3('nima va qanday?', 'что и как?', 'what and how?'),
     msgs: {
       vague: L3("«Yaxshiroq qil» hali ham turibdi-ku. Uning o'rniga mijoz so'ragan ikkita narsani aniq yozing.", '«Сделай лучше» ещё на месте. Вместо него точно напиши две вещи, которые просил клиент.', '“Make it better” is still there. Instead, write precisely the two things the client asked for.'),
@@ -449,20 +370,35 @@ const C = {
       big: L3("Tugma o'zgarmabdi, haliyam mitti. Uni kattaroq qilish ham kerak edi.", 'Кнопка всё ещё маленькая. Клиент просил больше.', 'The button is still tiny. The client asked for it bigger.')
     },
     hints: [
-      L3("Mijoz ikkita narsa so'ragan: biri narxlar, biri tugma.", 'Клиент просил две вещи: цены и кнопку.', 'The client asked for two things: prices and the button.'),
-      L3("«Narxlar blokini qo'sh», «tugmani kattaroq qil» deb yozing, oxiriga esa «qolganini o'zgartirma»ni qo'shing.", 'Добавь блок цен, сделай кнопку больше, остальное не меняй.', 'Add a prices block, make the button bigger, don’t change anything else.'),
-      L3("Pastdagi namunada ikkala tuzatish ham bor. Ularni o'zingiz yozib chiqing, keyin «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
+      L3("Mijoz birinchi bo'lib narxlarni so'ragan.", 'Клиент первым делом просил цены.', 'The client asked for prices first.'),
+      L3("«Narxlar blokini qo'sh» deb yozing, oxiriga «qolganini o'zgartirma»ni qo'shing.", 'Напиши «добавь блок цен» и в конце — «остальное не меняй».', 'Write “add a prices block” and add “don’t change the rest” at the end.'),
+      L3("Namunani yozing-da, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
     ],
-    sample: L3("narxlar blokini qo'sh, tugmani kattaroq qil, qolganini o'zgartirma", 'добавь блок цен, сделай кнопку больше, остальное не меняй', 'add a prices block, make the button bigger, don’t change anything else'),
-    ok: L3("Ana endi boshqa gap! Narxlar bor, tugma katta, qolgani joy-joyida. Shirinliklar do'konining mijozi nihoyat xursand!", 'Класс! Цены есть, кнопка большая, остальное как было. Теперь клиент доволен!', 'Great! The prices are there, the button is big, and the rest is as before. The client is happy now!'),
-    ask: L3("«Yaxshiroq qil»ni tuzating", 'Исправь «сделай лучше»', 'Fix “make it better”')
+    sample: L3("narxlar blokini qo'sh, qolganini o'zgartirma", 'добавь блок цен, остальное не меняй', 'add a prices block, don’t change anything else'),
+    ok: L3("Narxlar chiqdi, qolgani joyida! Endi natijani yana tekshiramiz.", 'Цены появились, остальное на месте! Теперь снова проверим результат.', 'The prices are there and the rest is untouched! Now let’s check the result again.'),
+    ask: L3("«Yaxshiroq qil»ni tuzating", 'Исправь «сделай лучше»', 'Fix “make it better”'),
+    mid: L3("Narxlar chiqdi! Endi yana tekshiring: tugmaga qarang. Uchinchi promptni yozing.",
+         'Цены появились! Теперь снова проверь: посмотри на кнопку. Напиши третий промпт.',
+         'The prices are there! Now check again: look at the button. Write a third prompt.'),
+    // Шаг 2 (11.12.2026): после второго промпта — снова проверка, третий промпт про кнопку.
+    step2: {
+      eyebrow: L3('Uchinchi prompt', 'Третий промпт', 'Third prompt'),
+      hints: [
+        L3("Tugmaga qarang: u hali ham mitti.", 'Посмотри на кнопку: она всё ещё крошечная.', 'Look at the button: it’s still tiny.'),
+        L3("«Tugmani kattaroq qil» deb yozing, oxiriga «qolganini o'zgartirma»ni qo'shing.", 'Напиши «сделай кнопку больше» и в конце — «остальное не меняй».', 'Write “make the button bigger” and add “don’t change the rest” at the end.'),
+        L3("Namunani yozing-da, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
+      ],
+      sample: L3("tugmani kattaroq qil, qolganini o'zgartirma", 'сделай кнопку больше, остальное не меняй', 'make the button bigger, don’t change anything else'),
+      ok: L3("Ana endi boshqa gap! Narxlar bor, tugma katta, qolgani joy-joyida. Mijoz nihoyat xursand!", 'Вот теперь другое дело! Цены есть, кнопка большая, остальное на месте. Клиент наконец доволен!', 'Now that’s more like it! Prices, a big button, and the rest untouched. The client is finally happy!'),
+      ask: L3('Uchinchi promptni yozing', 'Напиши третий промпт', 'Write the third prompt')
+    }
   },
   s14: {
     eyebrow: L3("O'zingiz yaxshilang", 'Улучши сам', 'Improve it yourself'),
     card: { h: L3('Sizning tanlovingiz', 'Твой выбор', 'Your choice'), t: L3("Saytga qarang. Sizga nima yoqmadi? Bitta-ikkita narsani tanlab, aniq tuzating.", 'Посмотри на сайт. Что тебе не нравится? Выбери одну-две вещи и исправь их точно.', 'Look at the site. What don’t you like? Pick one or two things and fix them precisely.') },
-    say: L3("Endi navbat sizga! Mana, Roblox klubimizning sayti. Unga sinchiklab qarang: sizga nimasi yoqmadi? Ikkinchi promptda nimani va qanday o'zgartirishni yozing, qolganini esa saqlab qoling.",
-      'Теперь сам! Это сайт Roblox-клуба. Посмотри на него: что тебе не нравится? Напиши во втором промпте, что и как изменить, а остальное сохрани.',
-      'Now on your own! This is a Roblox club site. Look at it: what don’t you like? In the second prompt, write what to change and how, and keep the rest.'),
+    say: L3("Endi siz! Roblox klubi saytiga qarang: nimasi yoqmadi? Nimani va qanday o'zgartirishni yozing.",
+         'Теперь ты! Посмотри на сайт Roblox-клуба: что не нравится? Напиши, что и как поменять.',
+         'Your turn! Look at the Roblox club site: what don’t you like? Write what to change and how.'),
     ph: L3('nima va qanday?', 'что и как?', 'what and how?'),
     hints: [
       L3("Saytdan bitta narsani tanlab oling: rangmi, tugmami, sarlavhami, blokmi yoki reklama oynasimi.", 'Выбери на сайте одну вещь: цвет, кнопку, заголовок, блок или рекламное окно.', 'Pick one thing on the site: the colour, the button, the title, a block or the pop-up window.'),
@@ -473,44 +409,17 @@ const C = {
     ok: L3("Zo'r chiqdi! Bu sizning o'zingiz yozgan aniq ikkinchi promptingiz. Uyda haqiqiy sun'iy intellekt bilan ham xuddi shunday qilasiz.", 'Ого, классно! Это твой точный второй промпт. Дома сделаешь так же с настоящим ИИ.', 'Wow, great! That’s your own precise second prompt. At home you’ll do the same with a real AI.'),
     ask: L3("Saytni o'zingiz yaxshilang", 'Улучши сайт сам', 'Improve the site yourself')
   },
-  q1: {
-    eyebrow: L3("To'g'rimi?", 'Верно или нет?', 'True or false?'),
-    say: L3("Endi tezkor o'yin: kartochkada bittadan gap chiqadi, jami beshta. Har biri to'g'rimi yoki noto'g'rimi, o'zingiz hal qiling.", 'Теперь быстрая проверка. Я говорю фразу, а ты выбираешь: верно или неверно?', 'Now a quick check. I say a sentence, and you choose: true or false?'),
-    ask: L3("To'g'rimi yoki noto'g'rimi?", 'Верно или неверно?', 'True or false?'),
-    card: L3('Gap', 'Фраза', 'Statement'),
-    yes: L3("To'g'ri", 'Верно', 'True'),
-    no: L3("Noto'g'ri", 'Неверно', 'False'),
-    right: L3('Barakalla!', 'Точно!', 'Exactly!'),
-    hint1: L3("Gap nima haqida ekan: tekshirish haqidami, aniq tuzatish haqidami yoki «qolganini o'zgartirma» haqidami?", 'О чём фраза: о проверке, о точной правке или об «остальное не меняй»?', 'What’s it about: checking, a precise fix, or “don’t change anything else”?'),
-    hint2: L3("Esingizdami: nima yoqmaganini sun'iy intellekt bilmaydi, buni unga siz aytasiz.", 'Вспомни: ИИ не знает, что тебе не понравилось, — это говоришь ты.', 'Remember: the AI doesn’t know what you didn’t like — you tell it.'),
-    items: [
-      { t: L3("«Yaxshiroq qil» desangiz, sun'iy intellekt nima yoqmaganini biladi.", 'Если написать «сделай лучше», ИИ узнает, что тебе не понравилось.', 'If you write “make it better”, the AI knows what you didn’t like.'), right: false,
-        why: L3("Aslida u buni bilmaydi: nimani va qanday o'zgartirishni unga siz aytasiz.", 'На самом деле он не знает: что и как изменить, говоришь ты.', 'Actually it doesn’t know: you say what to change and how.') },
-      { t: L3("Natijani buyurtma bilan band-band solishtirish kerak.", 'Результат нужно сверять с заказом по пунктам.', 'You should check the result against the order point by point.'), right: true,
-        why: L3("Band-band solishtirsangiz, nimani tuzatish kerakligi aniq bilinadi.", 'Верно: тогда ясно, что исправлять.', 'Right: then it’s clear what to fix.') },
-      { t: L3("«Qolganini o'zgartirma» yoqqan narsalarni saqlab qoladi.", '«Остальное не меняй» сохраняет то, что нравилось.', '“Don’t change anything else” keeps the parts you liked.'), right: true,
-        why: L3("Bu so'zlar bilan sun'iy intellekt faqat aytilganini o'zgartiradi, qolganiga tegmaydi.", 'Верно: ИИ меняет только сказанное.', 'Right: the AI changes only what you asked for.') },
-      { t: L3("Natija yoqmasa, birinchi promptni boshidan yozish kerak.", 'Если результат не нравится, первый промпт надо писать с нуля.', 'If you don’t like the result, you must rewrite the first prompt from scratch.'), right: false,
-        why: L3("Ko'pincha qisqa ikkinchi prompt yetib qoladi: u faqat kerakli joyni tuzatadi, yoqqan narsalarga tegmaydi.", 'Чаще хватает короткого второго промпта: он исправит только нужное.', 'Usually a short second prompt is enough: it fixes only what’s needed.') },
-      { t: L3("Har bir promptdan keyin natijani yana tekshiramiz.", 'После каждого промпта снова проверяем результат.', 'After every prompt, we check the result again.'), right: true,
-        why: L3("Har bir promptdan keyin tekshiramiz, tuzatamiz va yana tekshiramiz: shunda hech narsa nazardan chetda qolmaydi.", 'Верно: проверяем, исправляем и снова проверяем.', 'Right: check, fix and check again.') }
-    ],
-    ok: L3("Beshta gapning hammasini to'g'ri ajratdingiz! Endi natijani qanday yaxshilashni bilasiz.", 'Всё верно! Ты умеешь улучшать результат.', 'All correct! You know how to improve the result.')
-  },
   fin: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
     say: [
-      { text: L3("Xo'sh, ikki so'zli hiylam nima bo'ldi? Men natija yoqmasa, «yaxshiroq qil» desam bas, deb o'ylagandim. Kim o'ylabdi deysiz: sun'iy intellekt nima yoqmaganini umuman bilmas ekan! U saytni boshqatdan yozib yubordi, mijozga yoqqan narsalar ham yo'qolib ketdi. Hiylam vaqtni tejamadi, aksincha, ishni ko'paytirdi. Shuning uchun endi oldin natijani tekshiramiz, keyin aniq yozamiz.",
-        'Вернёмся к загадке. Я думал, если результат не нравится, хватит сказать «сделай лучше». Но ИИ не знает, что тебе не понравилось! Он написал сайт заново, и пропало даже хорошее. Поэтому сначала проверяем результат, потом пишем точно. Я ошибся.',
-        'Back to the riddle. I thought if you don’t like the result, “make it better” is enough. But the AI doesn’t know what you didn’t like! It rewrote the site, and even the good parts were lost. So first we check the result, then we write precisely. I was wrong.'), k: 'riddle' },
-      { text: L3("Mana, shirinliklar do'koni va uni qutqargan ikkinchi promptingiz.", 'Смотри, это магазин сладостей и твой второй промпт.', 'Look, this is the sweets shop and your second prompt.'), k: 'own' },
-      { text: L3("Birinchi navbatda natijani buyurtma bilan band-band solishtirib chiqamiz.", 'Сначала сверяем результат с заказом по пунктам.', 'First we check the result against the order point by point.'), k: 'look' },
-      { text: L3("Keyin nimani va qanday o'zgartirishni aniq yozamiz.", 'Потом точно пишем, что и как изменить.', 'Then we write precisely what to change and how.'), k: 'fix' },
-      { text: L3("Oxirida «qolganini o'zgartirma» deymiz, shunda yoqqan narsalar joyida qoladi.", 'В конце — «остальное не меняй», тогда хорошее останется.', 'At the end, “don’t change anything else”, so the good parts stay.'), k: 'keep' },
-      { text: L3("Har bir promptdan keyin esa natijani yana tekshiramiz, kerak bo'lsa, uchinchisini ham yozamiz.", 'И после каждого промпта снова проверяем: второй, третий промпт.', 'And after every prompt we check again: a second, a third prompt.'), k: 'loop' },
-      { text: L3("Uyga vazifa ham bor: o'tgan darsda yozgan promptingizni haqiqiy sun'iy intellektga yuboring. Natijani tekshirib chiqing-da, aniq ikkinchi prompt yozing. Keyingi darsda esa yakuniy loyiha bizni kutyapti: butun formula bilan o'z saytingizni yaratasiz. Ko'rishguncha!",
-        'Домашнее задание: отправь свой промпт с прошлого урока настоящему ИИ. Проверь результат и напиши точный второй промпт. Следующий урок — финальный проект: сделаешь свой сайт по всей формуле. До встречи!',
-        'Homework: send your prompt from the last lesson to a real AI. Check the result and write a precise second prompt. The next lesson is the final project: you’ll make your own site with the whole formula. See you!') }
+      { text: L3("Hiylam ishlamadi: «yaxshiroq qil» desam, u nima yomonligini bilmaydi. Nimani va qanday — biz aytamiz!",
+             'Моя хитрость не сработала: на «сделай лучше» он не знает, что плохо. Что и как — говорим мы!',
+             'My trick didn’t work: with “make it better”, it doesn’t know what’s wrong. We say what and how!'), k: 'riddle' },
+      { text: L3("Mana ikkinchi promptingiz va yangi sayt!", 'Вот твой второй промпт и новый сайт!', 'Here’s your second prompt and the new site!'), k: 'own' },
+      { text: L3("Ish tartibi: tekshiramiz, aniq tuzatamiz, «qolganini o'zgartirma», yana tekshiramiz.", 'Порядок работы: проверяем, точно исправляем, «остальное не меняй», снова проверяем.', 'The routine: check, fix exactly, “don’t change the rest”, check again.'), k: 'loop' },
+      { text: L3("Uyga: haqiqiy sun'iy intellektga ikkinchi prompt yozing. Keyingi dars — yakuniy loyiha!",
+             'Дома напиши настоящему ИИ второй промпт. На следующем уроке — финальный проект!',
+             'At home, write a second prompt to a real AI. Next lesson: the final project!') }
     ],
     roles: {
       look: L3('tahlil: buyurtma bilan band-band solishtirish', 'анализ: сверить с заказом по пунктам', 'analysis: compare with the order point by point'),
@@ -521,6 +430,12 @@ const C = {
     roleH: { look: L3('Tekshiring', 'Проверь', 'Check'), fix: L3('Nima va qanday', 'Что и как', 'What and how'), keep: L3('Qolgani', 'Остальное', 'The rest'), loop: L3('Yana', 'Снова', 'Again') },
     hw: L3("Haqiqiy sun'iy intellektda saytingizni yarating, natijani tekshiring va ikkinchi prompt yozing.", 'Сделай свой сайт с настоящим ИИ, проверь результат и напиши второй промпт.', 'Make your site with a real AI, check the result and write a second prompt.'),
     ask: L3('Promptlaringiz va saytga qarang', 'Посмотри на свои промпты и сайт', 'Look at your prompts and the site')
+  },
+  qz: {
+    eyebrow: L3("Tezkor tekshiruv", 'Быстрая проверка', 'Quick check'),
+    say: L3("Tezkor tekshiruv! Qaysi gap aniqroq va qaysi prompt faqat keraklisini o'zgartiradi?",
+             'Быстрая проверка! Какая фраза точнее и какой промпт меняет только нужное?',
+             'Quick check! Which sentence is more exact, and which prompt changes only what’s needed?')
   }
 };
 // Детектив: два вторых промпта футбольного клуба (как в показе s5).

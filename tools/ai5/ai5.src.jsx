@@ -104,9 +104,9 @@ const M = {
 const C = {
   s1: {
     eyebrow: L3('Sayt qanday ishlaydi?', 'Как ведёт себя сайт?', 'How does it behave?'),
-    say: L3("Qalaysiz? Bugun men oilaviy kafe uchun sayt qilyapman. Promptimning beshta qatori sizga tanish, oltinchisi esa yangi: sayt qanday ishlaydi. Men unga «jonli va qiziqarli bo'lsin» deb yozdim. Oilaviy kafe-ku, hammaga qiziq bo'lsin-da! Qani, «Yuborish»ni bosing.",
-      'Привет! В моём промпте пять строк. Шестая — новая: как ведёт себя сайт. Я написал «пусть будет живым и интересным». Это для семейного кафе! Нажми «Отправить».',
-      'Hi! My prompt has five lines. The sixth is new: how the site behaves. I wrote “make it lively and fun”. It’s for a family cafe! Tap “Send”.'),
+    say: L3("Bugun oilaviy kafe sayti! Oltinchi qator yangi — «Qanday ishlaydi?». Men «jonli va qiziqarli bo'lsin» dedim. «Yuborish»ni bosing!",
+           'Сегодня сайт семейного кафе! Шестая строка новая — «Как работает?». Я написал «пусть будет живо и интересно». Нажми «Отправить»!',
+           'Today it’s a family café site! The sixth line is new: “How does it work?”. I wrote “make it lively and fun”. Tap “Send”!'),
     what: L3('Oilaviy kafe sayti', 'Сайт семейного кафе', 'A family cafe site'),
     why: L3('odamlar ovqat buyurtma qilsin', 'чтобы люди заказывали еду', 'get people to order food'),
     who: L3('mahalladagi oilalar', 'семьи нашего района', 'families in our neighbourhood'),
@@ -114,12 +114,12 @@ const C = {
     look: L3("iliq, to'q sariq va oq", 'тёплый, оранжевый и белый', 'warm, orange and white'),
     beh: L3("jonli va qiziqarli bo'lsin", 'пусть будет живым и интересным', 'make it lively and fun'),
     empty: L3("Bu yerda sun'iy intellekt yaratgan sayt chiqadi", 'Здесь появится сайт, который сделает ИИ', 'The site the AI makes will appear here'),
-    magic: L3("Voy-voy, bu nimasi? Saytdagi hamma narsa sakrab, aylanib yuribdi! «Buyurtma berish» tugmasi esa sichqonchadan qochib ketyapti, uni bosib bo'lmaydi-ku! «Taxmin» belgilarini ko'ryapsizmi? Demak, «jonli» degan so'zni sun'iy intellekt o'zicha tushunibdi.",
-      'Ого! Всё прыгает и крутится. А кнопка «Заказать» убегает, её не нажать! Смотри, метки «Догадка»: слово «живой» ИИ понял по-своему.',
-      'Whoa! Everything is jumping and spinning. And the “Order now” button runs away, you can’t press it! Look at the “Guess” labels: the AI understood “lively” its own way.'),
-    done: L3("Mijozlardan biri «Boshim aylanib ketdi», deb yozibdi. Menimcha, u hali bunaqa jonli saytni ko'rmagan, xolos. Sayt qancha ko'p qimirlasa, shuncha jonli va zo'r bo'ladi-da! Sizningcha, kim haq: mijozmi yoki menmi? Bugun oltinchi savolni, sayt qanday ishlashini o'rganamiz, shunda kim haqligi ham ma'lum bo'ladi.",
-      'По-моему, чем больше на сайте движения, тем он живее и круче! А ты как думаешь? Сегодня разберём шестой вопрос: как ведёт себя сайт?',
-      'I think the more a site moves, the livelier and cooler it is! What do you think? Today we learn the sixth question: how does the site behave?'),
+    magic: L3("Voy-voy, hamma narsa sakrayapti! «Buyurtma berish» tugmasi sichqonchadan qochib ketyapti!",
+           'Ой-ой, всё прыгает! Кнопка «Заказать» убегает от мышки!',
+           'Whoa, everything’s jumping! The “Order” button runs away from the mouse!'),
+    done: L3("Mijoz «Boshim aylanib ketdi» debdi. Menimcha, qancha ko'p qimirlasa, shuncha zo'r! Siz-chi?",
+           'Гость написал: «У меня голова закружилась». А по-моему, чем больше движется, тем круче! А ты как думаешь?',
+           'A visitor wrote, “My head is spinning.” I think the more it moves, the better! What about you?'),
     seen: { h: L3('Mijozlar nima dedi', 'Что сказали посетители', 'What the customers said'), t: L3("«Boshim aylanib ketdi! Buyurtma tugmasi qochib yuribdi, bosolmadim!»", '«У меня закружилась голова! Кнопка заказа убегает, я не смог нажать!»', '“My head is spinning! The order button keeps running away, I couldn’t press it!”') },
     ask: L3('«Yuborish»ni bosing', 'Нажми «Отправить»', 'Tap “Send”'),
     askDone: L3("«Jonli» degan so'z kafega mos chiqmadi", '«Живой» кафе не подошёл', '“Lively” didn’t suit the cafe')
@@ -131,9 +131,9 @@ const C = {
       L3("Sichqoncha ustiga kelgan bu payt hover deyiladi, ya'ni ustiga kelish degani. Shu payt tugma o'zgarsa, odam «Buni bosish mumkin ekan», deb darrov tushunadi.", 'Hover — это когда мышь наведена на элемент. Кнопка меняется — и человек понимает, что её можно нажать.', 'Hover means the mouse is over an element. When the button changes, people understand it can be pressed.'),
       L3("O'yinda qahramon tanlaydigan menyu esingizdami? Qahramon ustiga borsangiz, u yorishib, kattalashib ketadi, siz esa kimni tanlayotganingizni darrov bilasiz. Saytdagi hover ham xuddi shunday ishlaydi.", 'В меню игры выбранный герой подсвечивается и становится больше. Ты сразу видишь, кого выбираешь.', 'In a game menu the hero you point at lights up and grows. You see at once who you’re picking.')
     ],
-    say: L3("Oltinchi savol shunday: sayt qanday ishlaydi? Boshqacha aytganda, odam saytda biror narsa qilsa, sayt unga qanday javob berishini yozamiz. Hozircha bu qator bo'm-bo'sh. Qarang: sichqoncha tugma ustiga keldi, uni bosdi ham, lekin hech narsa bo'lmadi. Xo'sh, bu tugmami yoki shunchaki yozuvmi, bilib bo'ladimi?",
-      'Шестой вопрос: как ведёт себя сайт? То есть что делает сайт, когда человек что-то делает. Смотри, строка пока пустая. Мышь навелась на кнопку, нажала — и ничего. Это кнопка или просто надпись?',
-      'The sixth question: how does the site behave? That is, what the site does when a person does something. Look, the line is empty for now. The mouse went over the button and clicked, and nothing happened. Is it a button or just text?'),
+    say: L3("Odam saytda biror narsa qilsa, sayt qanday javob beradi? Hozir qator bo'sh — sichqoncha keldi, hech narsa bo'lmadi.",
+             'Что делает сайт, когда человек что-то делает на нём? Сейчас строка пустая — мышка навелась, ничего не случилось.',
+             'When a person does something on the site, how does it respond? The line is empty now: the mouse came over, and nothing happened.'),
     what: L3('Suzish klubi sayti', 'Сайт клуба плавания', 'A swimming club site'),
     why: L3('bolalar klubga yozilsin', 'чтобы дети записывались в клуб', 'get kids to sign up for the club'),
     who: L3('8–12 yoshli bolalar', 'дети 8–12 лет', 'kids aged 8–12'),
@@ -143,11 +143,11 @@ const C = {
     b2: L3("tugma ustiga sichqoncha kelganda rangi o'zgarsin va kattalashsin", 'кнопка меняет цвет и увеличивается при наведении мыши', 'the button changes colour and grows when the mouse is over it'),
     b3: L3("tugma ustiga sichqoncha kelganda rangi o'zgarsin va kattalashsin, kartochkalar ustiga kelganda ko'tarilsin", 'кнопка меняет цвет и увеличивается при наведении мыши, карточки приподнимаются при наведении', 'the button changes colour and grows when the mouse is over it, cards lift up on hover'),
     says: [
-      L3("Qatorga yozdik: tugma ustiga sichqoncha kelganda rangi o'zgarsin. Qarang-chi: sichqoncha kelishi bilan tugma sap-sariq bo'ldi! U go'yo «Meni bosing!» deb chaqirayotganday.", 'Пишем: кнопка меняет цвет при наведении. Смотри: мышь навелась — кнопка стала жёлтой! Теперь она говорит: «нажми меня».', 'We write: the button changes colour on hover. Look: the mouse came over and the button turned yellow! Now it says “press me”.'),
-      L3("Keyin yana bitta so'z qo'shdik: kattalashsin. Ko'rdingizmi? Endi tugma ham rangini o'zgartiryapti, ham kattalashyapti. Buni payqamay o'tib ketish qiyin!", 'Добавим: и увеличивается. Кнопка и цвет меняет, и растёт. Такое трудно не заметить.', 'Let’s add: and grows. The button changes colour and gets bigger. That’s hard to miss.'),
-      L3("Faqat tugma emas, kartochkalar ham javob bera oladi. Sichqoncha kelgan kartochka sal tepaga ko'tarilyapti, sezdingizmi? Shunda odam sichqonchasi qayerda turganini doim ko'rib turadi.", 'Карточки тоже могут отвечать: при наведении они приподнимаются. Человек всегда видит, где сейчас мышь.', 'Cards can respond too: they lift up on hover. People always see where the mouse is.')
+      L3("«Ustiga kelganda rangi o'zgarsin» — tugma sap-sariq bo'ldi!", '«Пусть меняет цвет при наведении» — кнопка стала ярко-жёлтой!', '“Change colour on hover”: the button turned bright yellow!'),
+      L3("«Kattalashsin»ni qo'shdik — endi u o'sadi ham.", 'Добавили «пусть растёт» — теперь она ещё и растёт.', 'We added “grow”, so now it grows too.'),
+      L3("Kartochkalar ham javob beradi — sal ko'tarilyapti, sezdingizmi?", 'Карточки тоже отвечают — видишь, чуть приподнимаются?', 'The cards respond too: they lift a little, did you notice?')
     ],
-    done: L3("Shunday qilib, birinchi holat sichqoncha ustiga kelgan payt ekan. Ingliz tilida uni hover deyishadi. Qatorga esa uch narsani yozamiz: qachon, nima va nima bo'ladi.", 'Итак, первый случай — при наведении мыши. По-английски это hover. В строку пишем: когда, что и что происходит.', 'So, the first case is when the mouse is over something. In English it’s called hover. In the line we write: when, what and what happens.'),
+    done: L3("Bu hover, ya'ni ustiga kelish. Qatorga uch narsa yozamiz: qachon, nima va nima bo'ladi.", 'Это hover, то есть наведение. В строку пишем три вещи: когда, что и что происходит.', 'This is hover, that is, mousing over. We write three things: when, what, and what happens.'),
     asks: [L3("Qarang: hozir hech narsa bo'lmaydi", 'Смотри: сейчас ничего не происходит', 'Watch: nothing happens now'), L3("Qarang: rangi o'zgaradi", 'Смотри: меняется цвет', 'Watch: the colour changes'),
       L3('Qarang: kattalashadi', 'Смотри: растёт', 'Watch: it grows'), L3("Qarang: kartochka ko'tariladi", 'Смотри: карточка приподнимается', 'Watch: the card lifts')],
     askDone: L3('Ustiga kelganda sayt javob beradi', 'При наведении сайт отвечает', 'The site responds on hover')
@@ -155,9 +155,9 @@ const C = {
   s3: {
     eyebrow: L3('Ustiga kelganda', 'При наведении', 'On hover'),
     card: { h: BUY, t: L3("Pitsa do'koni: menyu kartochkasi ustiga sichqoncha kelganda u kattalashsin. Mijoz qaysi pitsani tanlayotganini ko'rsin.", 'Пиццерия: пусть карточка меню увеличивается при наведении мыши. Пусть покупатель видит, какую пиццу выбирает.', 'Pizza shop: let a menu card grow when the mouse is over it, so customers see which pizza they’re choosing.') },
-    say: L3("Mana, birinchi buyurtma ham keldi: pitsa do'koni sayt so'rayapti. Beshta qatorni men yozib qo'ydim, oltinchisi sizdan. Buyurtmani o'qib chiqing-da, «Qanday ishlaydi?» qatoriga yozing: qachon, nima va nima bo'ladi.",
-      'Теперь ты. Пиццерия попросила сайт. Пять строк готовы. Прочитай заказ и напиши в строку «Как ведёт себя?»: когда, что и что происходит.',
-      'Your turn. A pizza shop asked for a site. Five lines are ready. Read the request and write in the “How it behaves?” line: when, what and what happens.'),
+    say: L3("Pitsa do'konidan buyurtma! Buyurtmaga qarang-da, qachon, nima va nima bo'lishini yozing.",
+         'Заказ от пиццерии! Посмотри на заказ и напиши: когда, что и что происходит.',
+         'An order from the pizza shop! Look at the order and write when, what, and what happens.'),
     what: L3("Pitsa do'koni sayti", 'Сайт пиццерии', 'A pizza shop site'),
     why: L3('odamlar pitsa buyurtma qilsin', 'чтобы люди заказывали пиццу', 'get people to order pizza'),
     who: L3("pitsani yaxshi ko'radigan talabalar", 'студенты, которые любят пиццу', 'students who love pizza'),
@@ -204,9 +204,9 @@ const C = {
       L3("Bu payt «bosilganda» deyiladi: odam sichqoncha bilan bosadimi yoki telefonda barmog'ini tekkizadimi, farqi yo'q. Shunda sayt javob qaytarsa, odam hammasi ishlaganini biladi.", 'При нажатии — то есть когда щёлкают мышью или касаются пальцем на телефоне. Сайт ответил — и человек знает, что всё сработало.', 'On click means pressing with the mouse or tapping with a finger on a phone. When the site answers, people know it worked.'),
       L3("Liftning tugmasini bossangiz, u darrov yonib qoladi-ku. Demak, lift sizni eshitdi. Saytdagi tugma ham bosilganda xuddi shunday javob berishi kerak.", 'Нажимаешь кнопку лифта — она загорается. Значит, лифт тебя услышал.', 'Press a lift button and it lights up. That means the lift heard you.')
     ],
-    say: L3("Endi ikkinchi holatga o'tamiz: bosilganda. Qarang, sichqoncha «Ro'yxatdan o'tish» tugmasini bosdi, lekin hech narsa chiqmadi. Odam yozildimi yoki yo'qmi? O'zi ham bilmaydi, shuning uchun tugmani yana-yana bosaveradi.",
-      'Второй случай — при нажатии. Смотри, сейчас мышь нажала «Записаться», но ничего не появилось. Записался или нет? Человек не знает и жмёт снова и снова.',
-      'The second case is on click. Look, the mouse just pressed “Sign up”, but nothing appeared. Signed up or not? People don’t know, so they press again and again.'),
+    say: L3("Ikkinchi holat — bosilganda. Sichqoncha tugmani bosdi, hech narsa chiqmadi. Yozildimi yoki yo'qmi?",
+             'Второй случай — при нажатии. Мышка нажала кнопку, ничего не вышло. Записался или нет?',
+             'Second case: on click. The mouse clicked the button, and nothing showed up. Signed up or not?'),
     what: L3("Shaxmat to'garagi sayti", 'Сайт шахматного кружка', 'A chess club site'),
     why: L3("o'quvchilar to'garakka yozilsin", 'чтобы школьники записывались в кружок', 'get students to sign up for the club'),
     who: L3("10–14 yoshli o'quvchilar", 'школьники 10–14 лет', 'students aged 10–14'),
@@ -215,10 +215,10 @@ const C = {
     c1: L3("tugma bosilganda «Rahmat, siz yozildingiz!» xabari chiqsin", 'при нажатии на кнопку появляется сообщение «Спасибо, ты записан!»', 'when the button is pressed, show the message “Thanks, you’re signed up!”'),
     c2: L3("tugma bosilganda «Rahmat, siz yozildingiz!» xabari chiqsin, savol bosilganda javob ochilsin", 'при нажатии на кнопку появляется сообщение «Спасибо, ты записан!», при нажатии на вопрос открывается ответ', 'when the button is pressed, show the message “Thanks, you’re signed up!”, clicking a question opens its answer'),
     says: [
-      L3("Bu safar qatorga boshqa narsa yozdik: tugma bosilganda «Rahmat» degan xabar chiqsin. Ana, sichqoncha tugmani bosdi, pastda esa xabar paydo bo'ldi! Endi odam yozilganini aniq biladi.", 'Пишем: при нажатии появляется сообщение «Спасибо». Смотри: нажала — и внизу появилось сообщение! Теперь человек знает, что записался.', 'We write: when pressed, show a thank-you message. Look: a click, and a message popped up at the bottom! Now people know they signed up.'),
-      L3("Savollar ham bosilganda ochila oladi. Mana, sichqoncha savolni bosdi, ostidan uning javobi ochildi. Sahifa ortiqcha yozuvsiz, toza turadi, javob esa faqat kerak bo'lganda chiqadi.", 'Вопросы тоже могут открываться по нажатию. Смотри: нажала на вопрос — открылся ответ. Страница остаётся чистой, а ответ появляется, когда нужен.', 'Questions can open on click too. Look: a click on the question, and its answer opened. The page stays tidy, and the answer shows up when it’s needed.')
+      L3("Bosilganda «Rahmat» chiqsin, dedik — ana, xabar paydo bo'ldi!", 'Написали: при нажатии пусть появится «Спасибо» — вот и сообщение!', 'We wrote: show “Thanks” on click. There’s the message!'),
+      L3("Savol bosilganda javobi ochildi — sahifa toza turadi.", 'Нажали на вопрос — открылся ответ, страница остаётся чистой.', 'Clicking a question opens its answer, and the page stays tidy.')
     ],
-    done: L3("Demak, odam bosganda sayt jim turmasligi kerak: yo xabar chiqarsin, yo biror narsani ochsin. Shunda odam hammasi ishlaganini biladi.", 'Значит, при нажатии сайт должен отвечать: показать сообщение или что-то открыть. Тогда человек знает, что всё сработало.', 'So on click the site should answer: show a message or open something. Then people know it worked.'),
+    done: L3("Odam bosganda sayt jim turmasin: xabar chiqarsin yoki biror narsani ochsin.", 'Когда человек нажимает, сайт не молчит: показывает сообщение или что-то открывает.', 'When someone clicks, the site shouldn’t stay silent: show a message or open something.'),
     asks: [L3("Qarang: bosildi, lekin javob yo'q", 'Смотри: нажали, а ответа нет', 'Watch: clicked, but no answer'), L3('Qarang: «Rahmat» xabari', 'Смотри: сообщение «Спасибо»', 'Watch: the thank-you message'),
       L3('Qarang: savol ochiladi', 'Смотри: вопрос раскрывается', 'Watch: the question opens')],
     askDone: L3('Bosilganda sayt javob beradi', 'При нажатии сайт отвечает', 'The site answers on click')
@@ -226,9 +226,9 @@ const C = {
   s6: {
     eyebrow: L3('Bosilganda', 'При нажатии', 'On click'),
     card: { h: BUY, t: L3("Kitob do'koni: tugma bosilganda «Savatga qo'shildi» degan xabar chiqsin. Shunda mijoz kitob qo'shilganini biladi.", 'Книжный магазин: при нажатии на кнопку пусть появляется сообщение «Добавлено в корзину». Тогда покупатель знает, что книга добавлена.', 'Book shop: when the button is pressed, show the message “Added to the cart”. Then customers know the book was added.') },
-    say: L3("Kitob do'konidan ham buyurtma keldi. Ularning mijozlari tugmani bosadi-yu, kitob qo'shildimi yoki yo'qmi, bilmay qolyapti. Buyurtmani o'qing-da, «Qanday ishlaydi?» qatoriga yozing.",
-      'Теперь ты. Покупатели книжного жмут кнопку и не понимают, добавилась книга или нет. Прочитай заказ и напиши в «Как ведёт себя?».',
-      'Your turn. Book shop customers press the button and can’t tell if the book was added. Read the request and write in “How it behaves?”.'),
+    say: L3("Kitob do'koni mijozlari kitob qo'shildimi, bilmay qolyapti. Buyurtmani o'qing-da, qatorni yozing.",
+         'Покупатели книжного не понимают, добавилась ли книга. Прочитай заказ и напиши строку.',
+         'The bookshop’s customers can’t tell if a book was added. Read the order and write the line.'),
     what: L3("Kitob do'koni sayti", 'Сайт книжного магазина', 'A book shop site'),
     why: L3('odamlar kitob buyurtma qilsin', 'чтобы люди заказывали книги', 'get people to order books'),
     who: L3("kitob o'qishni yaxshi ko'radigan o'smirlar", 'подростки, которые любят читать', 'teens who love reading'),
@@ -272,13 +272,15 @@ const C = {
     ok: L3("Endi har bir harakat qachon ishlashini bir qarashda topasiz!", 'Класс! Ты находишь, когда срабатывает каждое поведение.', 'Great! You can tell when each behaviour works.')
   },
   s8: {
-    eyebrow: L3('Sahifa ochilganda', 'При открытии страницы', 'When the page opens'),
+    eyebrow: L3('Ochilganda va telefonda', 'При открытии и на телефоне', 'On open and on a phone'),
     help: [
       L3("Sahifa ochilayotgan paytni kuzating-chi: sarlavha bilan bloklar qanday chiqib kelyapti?", 'Посмотри на момент открытия страницы: как появляются заголовок и блоки?', 'Watch the moment the page opens: how do the heading and blocks appear?'),
       L3("Bunday silliq harakatni animatsiya deyishadi. U ko'zni kerakli joyga boshlab boradi: oldin sarlavhaga, keyin bloklarga, oxirida tugmaga.", 'Анимация — это плавное движение. Она ведёт взгляд: сначала заголовок, потом блоки, потом кнопка.', 'Animation means smooth movement. It guides the eyes: first the heading, then the blocks, then the button.'),
       L3("Teatrda parda birdan emas, asta-sekin ochiladi-ku. Sayt ham animatsiya bilan xuddi shunday ochilsa, ko'zga yoqimli bo'ladi.", 'В театре занавес открывается медленно, а не рывком. Если сайт открывается так же — это приятно.', 'In a theatre the curtain opens slowly, not all at once. When a site opens like that, it feels nice.')
     ],
-    say: L3("Uchinchi holat esa sahifa ochilgan payt. Hozir qarang: sayt bir zumda, birdaniga paydo bo'ldi, hech qanday harakat yo'q. Buni qanday chiroyli qilsa bo'larkin?", 'Третий случай — при открытии страницы. Смотри, сейчас сайт появляется весь сразу, в одно мгновение. Никакого движения.', 'The third case is when the page opens. Look, right now the site appears all at once, in an instant. No movement at all.'),
+    say: L3("Yana ikki holat: sahifa ochilganda va telefonda. Hozir sayt bir zumda, harakatsiz chiqdi.",
+             'Ещё два случая: при открытии страницы и на телефоне. Сейчас сайт появился сразу, без движения.',
+             'Two more cases: when the page opens and on a phone. Right now the site appeared at once, without motion.'),
     what: L3('Musiqa festivali sayti', 'Сайт музыкального фестиваля', 'A music festival site'),
     why: L3('yoshlar festivalga kelsin', 'чтобы молодёжь пришла на фестиваль', 'get young people to come to the festival'),
     who: L3('14–18 yoshli yoshlar', 'молодёжь 14–18 лет', 'young people aged 14–18'),
@@ -288,39 +290,15 @@ const C = {
     l2: L3("sahifa ochilganda bloklar birin-ketin silliq paydo bo'lsin, sarlavha tepadan sirpanib tushsin", 'при открытии страницы блоки плавно появляются по очереди, заголовок выезжает сверху', 'when the page opens, blocks fade in one by one, the title slides in from the top'),
     l3: L3("sahifa ochilganda bloklar birin-ketin silliq paydo bo'lsin, sarlavha tepadan sirpanib tushsin, asosiy tugma lipillab tursin", 'при открытии страницы блоки плавно появляются по очереди, заголовок выезжает сверху, главная кнопка мигает', 'when the page opens, blocks fade in one by one, the title slides in from the top, the main button pulses'),
     says: [
-      L3("Oltinchi qatorga shunday yozdik: sahifa ochilganda bloklar birin-ketin silliq paydo bo'lsin. Ko'ryapsizmi? Oldin sarlavha chiqdi, keyin matn, undan keyin bloklar. Ko'z ham ularning ortidan o'zi kerakli joyga boryapti.", 'Пишем: при открытии страницы блоки плавно появляются по очереди. Смотри: сначала заголовок, потом текст, потом блоки. Взгляд сам идёт куда нужно.', 'We write: when the page opens, blocks fade in one by one. Look: first the heading, then the text, then the blocks. The eyes go where they should.'),
-      L3("Endi sarlavha tepadan sirpanib tushsin, deb qo'shdik. Ana, u xuddi sahnaga chiqqan qo'shiqchidek hammadan oldin kirib keldi.", 'Заголовок выезжает сверху. Он выходит первым, как певец на сцену.', 'The title slides in from the top. It arrives first, like a singer coming on stage.'),
-      L3("Oxirida asosiy tugmaga lipillab tursin, dedik. Endi u doim «Meni bosing!» deb chaqirib turadi. Lekin faqat bitta tugma lipillaydi, hammasi emas!", 'Главная кнопка мигает. Теперь она всё время зовёт: «нажми меня». Но только одна кнопка, а не всё подряд!', 'The main button pulses. Now it keeps calling “press me”. But only one button, not everything!')
+      L3("«Bloklar birin-ketin silliq chiqsin» — ko'z ham ularning ortidan boradi.", '«Пусть блоки появляются по очереди» — и взгляд идёт за ними.', '“Blocks appear one by one”: and your eyes follow them.'),
+      L3("Faqat asosiy tugma lipillaydi — u «Meni bosing!» deydi. Bu animatsiya, ya'ni silliq harakat.", 'Мигает только главная кнопка — она зовёт «Нажми меня!». Это анимация, то есть плавное движение.', 'Only the main button blinks: it says “Click me!”. This is animation, that is, smooth motion.'),
+      L3("Endi telefon: oyna toraydi — menyu yo'qoldi! «Telefonda menyu uch chiziqli tugmaga yig'ilsin».", 'Теперь телефон: окно узкое — меню пропало! «На телефоне меню прячется в кнопку с тремя полосками».', 'Now a phone: the window narrows, and the menu is gone! “On a phone, fold the menu into a three-line button.”'),
+      L3("Yozilish tugmasi doim pastda — barmoq darrov topadi.", 'Кнопка записи всегда внизу — палец сразу находит её.', 'The sign-up button stays at the bottom, so a finger finds it right away.')
     ],
-    done: L3("Sezdingizmi? Sahifa ochilganda ham sayt jim turmaydi: bloklar silliq chiqadi, asosiy tugma esa odamni chaqiradi. Bunday harakat animatsiya deyiladi, ya'ni silliq harakat degani.", 'Значит, и при открытии страницы сайт работает: блоки появляются плавно, главная кнопка зовёт. Это анимация — плавное движение.', 'So the site works when the page opens too: blocks appear smoothly, and the main button calls. That’s animation, smooth movement.'),
+    done: L3("Telefonda sichqoncha yo'q, ekran tor — shuning uchun telefonda nima bo'lishini alohida yozamiz.", 'На телефоне нет мышки, экран узкий — поэтому что будет на телефоне, пишем отдельно.', 'A phone has no mouse and a narrow screen, so we write what happens on a phone separately.'),
     asks: [L3('Qarang: sayt birdan chiqadi', 'Смотри: сайт появляется сразу', 'Watch: the site appears at once'), L3('Qarang: birin-ketin', 'Смотри: по очереди', 'Watch: one by one'),
       L3('Qarang: sarlavha sirpanadi', 'Смотри: заголовок выезжает', 'Watch: the title slides in'), L3('Qarang: tugma lipillaydi', 'Смотри: кнопка мигает', 'Watch: the button pulses')],
-    askDone: L3('Ochilganda sayt silliq chiqadi', 'При открытии сайт появляется плавно', 'The site appears smoothly when it opens')
-  },
-  s9: {
-    eyebrow: L3('Sahifa ochilganda', 'При открытии страницы', 'When the page opens'),
-    card: { h: BUY, t: L3("Rasm ko'rgazmasi: saytga kirganda rasmlar birin-ketin silliq paydo bo'lsin, xuddi ko'rgazmada chiroqlar yonganday.", 'Выставка рисунков: при открытии сайта картинки плавно появляются по очереди, как будто на выставке зажигается свет.', 'Art exhibition: when the site opens, the pictures fade in one by one, as if the lights were coming on at the show.') },
-    say: L3("Navbatdagi buyurtma rasm ko'rgazmasidan. Ular sayt ochilgan paytning o'zi o'zgacha bo'lishini xohlashyapti. Buyurtmani o'qing-chi, keyin «Qanday ishlaydi?» qatoriga yozing.",
-      'Теперь ты. Выставка рисунков попросила сайт. Они хотят, чтобы открытие сайта было особенным. Прочитай заказ и напиши в «Как ведёт себя?».',
-      'Your turn. An art exhibition asked for a site. They want the site’s opening to be special. Read the request and write in “How it behaves?”.'),
-    what: L3("Rasm ko'rgazmasi sayti", 'Сайт выставки рисунков', 'An art exhibition site'),
-    why: L3("odamlar ko'rgazmaga kelsin", 'чтобы люди пришли на выставку', 'get people to come to the exhibition'),
-    who: L3("san'atni yaxshi ko'radigan oilalar", 'семьи, которые любят искусство', 'families who love art'),
-    inside: L3('rasmlar, jadval, aloqa', 'картины, расписание, контакты', 'pictures, schedule, contact'),
-    look: L3('minimalist, qora va oq', 'минимализм, чёрный и белый', 'minimal, black and white'),
-    ph: L3("qachon? nima? nima bo'ladi?", 'когда? что? что происходит?', 'when? what? what happens?'),
-    msgs: {
-      noLoad: L3("Qachon bo'lishi-chi? Buyurtmada «saytga kirganda» deyilgan, bu sahifa ochilgan payt bo'ladi.", 'Когда? В заказе: при открытии сайта, то есть при открытии страницы.', 'When? The request says: when the site opens, that is, when the page opens.'),
-      noFx: L3("Rasmlar qanday paydo bo'lishi kerak? Buyurtmada aytilgan: birin-ketin va silliq.", 'Как появляются? В заказе: плавно, по очереди.', 'How should they appear? The request says: smoothly, one by one.')
-    },
-    hints: [
-      L3("Uchala javob ham buyurtmaning o'zida turibdi: qachon chiqishi, nima chiqishi va qanday chiqishi.", 'В заказе: когда (при открытии сайта), что (картинки) и как (плавно, по очереди).', 'The request has: when (the site opens), what (the pictures) and how (smoothly, one by one).'),
-      L3("Masalan, shunday yozing: saytga kirganda rasmlar birin-ketin silliq paydo bo'lsin.", 'При открытии страницы картинки плавно появляются по очереди.', 'When the page opens, the pictures fade in one by one.'),
-      L3("Endi namunani o'qing-da, xuddi shunday yozing. Keyin «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3("saytga kirganda rasmlar birin-ketin silliq paydo bo'lsin", 'при открытии страницы картинки плавно появляются по очереди', 'when the page opens, pictures fade in one by one'),
-    ok: L3("Qoyil! Rasmlar bittalab, silliq chiqib kelyapti, go'yo ko'rgazma zalida chiroqlar yonayotganday!", 'Класс! Картинки появились по очереди, плавно. Как будто на выставке зажёгся свет!', 'Great! The pictures appeared one by one, smoothly. Just like the lights coming on at the show!'),
-    ask: L3('Ochilgandagi harakatni yozing', 'Опиши, что происходит при открытии', 'Describe what happens when it opens')
+    askDone: L3('Sayt ochilganda ham, telefonda ham javob beradi', 'Сайт отвечает и при открытии, и на телефоне', 'The site responds on open and on a phone')
   },
   s10: {
     eyebrow: L3('Telefonda', 'На телефоне', 'On a phone'),
@@ -348,60 +326,11 @@ const C = {
       L3('Qarang: menyu ☰ tugmada', 'Смотри: меню в кнопке ☰', 'Watch: the menu is in the ☰ button'), L3('Qarang: tugma pastda', 'Смотри: кнопка внизу', 'Watch: the button at the bottom')],
     askDone: L3('Telefonda ham sayt qulay', 'И на телефоне сайт удобный', 'The site is easy to use on a phone too')
   },
-  s11: {
-    eyebrow: L3('Telefonda', 'На телефоне', 'On a phone'),
-    card: { h: BUY, t: L3("Lager: ota-onalar saytni ko'pincha telefondan ochadi. Telefonda menyu ☰ tugmasiga yig'ilsin.", 'Лагерь: родители чаще открывают сайт с телефона. Пусть на телефоне меню сворачивается в кнопку ☰.', 'Camp: parents usually open the site on a phone. On a phone, let the menu collapse into a ☰ button.') },
-    say: L3("Yozgi lagerning saytida ham shu muammo bor ekan: telefonda menyu yo'qolib qolyapti. Buyurtmani o'qing-da, telefonda nima bo'lishini yozing.",
-      'Теперь ты. На сайте лагеря меню на телефоне пропадает. Прочитай заказ и напиши, что происходит на телефоне.',
-      'Your turn. On the camp site the menu disappears on a phone. Read the request and write what happens on a phone.'),
-    what: L3('Yozgi lager sayti', 'Сайт летнего лагеря', 'A summer camp site'),
-    why: L3('bolalar lagerga yozilsin', 'чтобы дети записывались в лагерь', 'get kids to sign up for the camp'),
-    who: L3('10–14 yoshli bolalar va ularning ota-onalari', 'дети 10–14 лет и их родители', 'kids aged 10–14 and their parents'),
-    inside: L3('rasmlar, narxlar, aloqa', 'фото, цены, контакты', 'photos, prices, contact'),
-    look: L3('quvnoq, yashil va sariq', 'весёлый, зелёный и жёлтый', 'playful, green and yellow'),
-    ph: L3("qayerda? nima? nima bo'ladi?", 'где? что? что происходит?', 'where? what? what happens?'),
-    msgs: {
-      noPhone: L3("Bu harakat qayerda bo'lishi kerak? Buyurtmada gap telefon haqida ketyapti-ku.", 'Где? В заказе: на телефоне.', 'Where? The request says: on a phone.'),
-      noMenu: L3("Telefonda nima bo'lishi kerak? Buyurtmada menyu uch chiziqli tugmaga yig'ilsin, deyilgan.", 'Что происходит на телефоне? В заказе: меню сворачивается в кнопку ☰.', 'What happens on a phone? The request says: the menu collapses into a ☰ button.')
-    },
-    hints: [
-      L3("Buyurtmaga yana bir qarang: gap telefon haqida, u yerda menyu uch chiziqli tugmaga yig'ilishi kerak.", 'В заказе: где (на телефоне), что (меню) и что происходит (сворачивается в кнопку).', 'The request has: where (on a phone), what (the menu) and what happens (it folds into a button).'),
-      L3("Qatorga shunday deb yozsa bo'ladi: telefonda menyu uch chiziqli tugmaga yig'ilsin.", 'На телефоне меню сворачивается в кнопку ☰.', 'On a phone the menu collapses into a ☰ button.'),
-      L3("Kerakli so'zlar namunada turibdi. Ularni qatorga ko'chirib yozing-da, yuboring.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3("telefonda menyu ☰ tugmasiga yig'ilsin", 'на телефоне меню сворачивается в кнопку ☰', 'on a phone the menu collapses into a ☰ button'),
-    ok: L3("Zo'r chiqdi! Telefonda menyu uch chiziqli tugmaga yig'ildi, barmoq bosishi bilan ochilib ham ketdi. Endi ota-onalar kerakli narsani bemalol topishadi!", 'Огонь! На телефоне меню свернулось в кнопку с тремя полосками. Нажали — открылось. Родители всё найдут!', 'Awesome! On a phone the menu folded into a three-line button. A tap, and it opened. Parents will find everything!'),
-    ask: L3("Telefonda nima bo'lishini yozing", 'Напиши, что происходит на телефоне', 'Write what happens on a phone')
-  },
-  g1: {
-    eyebrow: L3('Qachon?', 'Когда?', 'When?'),
-    card: { h: BUY, t: L3("Murabbiy: «Tugma doim katta bo'lib turmasin. Faqat sichqoncha ustiga kelganda kattalashsin.»", 'Тренер: «Пусть кнопка не будет всё время огромной. Пусть растёт только при наведении мыши».', 'The coach: “The button shouldn’t be huge all the time. It should only grow when the mouse is over it.”') },
-    say: L3("Futbol klubimizning saytiga men «tugma kattalashsin» deb yozgandim. Qarang-chi, tugma doim katta bo'lib qolibdi! Sichqoncha ustiga keldi, lekin hech narsa o'zgarmadi. «Qachon?» degan savolni yozishni unutibman-da. Murabbiy nima deyapti, o'qing-chi? Keyin qatorimni tuzatib bering.",
-      'Я написал для сайта клуба «кнопка увеличивается». Смотри, кнопка просто всё время огромная! Мышь навелась, но ничего не изменилось. Я не написал «когда?». Что говорит тренер? Исправь мою строку.',
-      'I wrote “the button grows” for the club site. Look, the button is just huge all the time! The mouse came over, but nothing changed. I didn’t write “when?”. What does the coach say? Fix my line.'),
-    what: L3('Futbol klubimiz sayti', 'Сайт нашего футбольного клуба', 'Our football club site'),
-    why: L3('bolalar klubga yozilsin', 'чтобы дети записывались в клуб', 'get kids to sign up for the club'),
-    who: L3("futbolni yaxshi ko'radigan 10–12 yoshli bolalar", 'дети 10–12 лет, которые любят футбол', 'kids aged 10–12 who love football'),
-    inside: L3('rasmlar, jadval, aloqa', 'фото, расписание, контакты', 'photos, schedule, contact'),
-    look: L3('zamonaviy, yashil va oq', 'современный, зелёный и белый', 'modern, green and white'),
-    bad: L3('tugma kattalashsin', 'кнопка увеличивается', 'the button grows'),
-    ph: L3("qachon? nima? nima bo'ladi?", 'когда? что? что происходит?', 'when? what? what happens?'),
-    msgs: {
-      still: L3("Tugma hali ham doim katta bo'lib turibdi. Qatorga «qachon?» savolining javobini qo'shing: sichqoncha ustiga kelganda.", 'Кнопка всё ещё всегда огромная. Добавь «когда?»: при наведении мыши.', 'The button is still huge all the time. Add the “when?”: when the mouse is over it.'),
-      noGrow: L3("Sichqoncha ustiga kelganda tugma nima qilsin? Murabbiy «kattalashsin», deyapti.", 'Что происходит при наведении? Тренер: кнопка увеличивается.', 'What happens on hover? The coach says: it grows.')
-    },
-    hints: [
-      L3("Mening qatorimni o'qing-chi: unda «qachon?» savolining javobi yo'q.", 'В строке Коди нет «когда?».', 'Kodi’s line has no “when?”.'),
-      L3("Qatorga shu so'zlarni qo'shing: tugma ustiga sichqoncha kelganda.", 'Добавь: при наведении мыши на кнопку.', 'Add: when the mouse is over the button.'),
-      L3("Qatorimni namunadagidek tuzating-da, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3('tugma ustiga sichqoncha kelganda kattalashsin', 'кнопка увеличивается при наведении мыши', 'the button grows when the mouse is over it'),
-    ok: L3("Rahmat, qatorimni tuzatdingiz! Endi tugma oddiy turadi, sichqoncha kelgandagina kattalashadi. Ko'rdingizmi, «qachon?» qanchalik muhim ekan!", 'Огонь! Теперь кнопка обычная, а при наведении мыши растёт. «Когда?» очень важно!', 'Awesome! Now the button is normal and only grows on hover. The “when?” really matters!'),
-    ask: L3("«Qachon?»ni qo'shing", 'Добавь «когда?»', 'Add the “when?”')
-  },
   det: {
     eyebrow: L3('Detektiv', 'Детектив', 'Detective'),
-    say: L3("Endi biroz detektivlik qilamiz! Sichqoncha saytda nima qilayotganini, sayt esa unga qanday javob berayotganini kuzating. Xo'sh, bunday saytni qaysi «Qanday ishlaydi?» qatori bergan ekan?", 'Теперь побудем детективами. Смотри на мышь и на сайт. Какое «Как ведёт себя?» дало такой сайт?', 'Let’s be detectives. Watch the mouse and the site. Which “How it behaves?” gave this site?'),
+    say: L3("Detektiv o'yini! Sichqoncha nima qilayotganini kuzating: qaysi qator bu saytni bergan?",
+         'Игра в детектива! Следи за мышкой: какая строка дала этот сайт?',
+         'Detective game! Watch the mouse: which line gave this site?'),
     ask: L3('Saytga qarab toping', 'Найди по сайту', 'Work it out from the site'),
     qWhich: L3("Qaysi «Qanday ishlaydi?» shu saytni berdi?", 'Какое «Как ведёт себя?» дало этот сайт?', 'Which “How it behaves?” gave this site?'),
     hint1: L3("Saytga yaxshilab qarang-chi: sichqoncha nima qildi-yu, sayt unga nima qildi?", 'Смотри на сайт: что сделала мышь и что сделал сайт?', 'Watch the site: what did the mouse do, and what did the site do?'),
@@ -427,55 +356,37 @@ const C = {
     right: L3("Xuddi shunday!", 'Точно!', 'Exactly!'),
     ok: L3("Haqiqiy detektiv bo'ldingiz! Endi saytga bir qarashda qaysi qator ishlaganini topa olasiz.", 'Класс! По сайту ты находишь, какая строка сработала.', 'Great! You can tell from the site which line did the work.')
   },
-  s12: {
-    eyebrow: L3('Kodining xatosi', 'Ошибка Коди', 'Kodi’s mistake'),
-    card: { h: L3('Mijozlar', 'Посетители', 'Customers'), t: L3("Hech narsa sakramasin va aylanmasin. Tugma ustiga kelganda rangi o'zgarsin, bosilganda «Rahmat!» xabari chiqsin.", 'Пусть ничего не прыгает и не крутится. Кнопка меняет цвет при наведении, а при нажатии появляется сообщение «Спасибо!».', 'Nothing should jump or spin. The button changes colour on hover, and when pressed shows the message “Thank you!”.') },
-    say: L3("Endi kafening saytiga qaytamiz! Mijozlar nima xohlashlarini aniq yozib yuborishibdi. Mening «jonli va qiziqarli» qatorim o'rniga o'shalarni yozing-chi.",
-      'Теперь починим сайт кафе! Посетители сказали, чего хотят. Вместо моего «живым и интересным» напиши точное поведение.',
-      'Now let’s fix the cafe site! The customers said what they want. Instead of my “lively and fun”, write the exact behaviour.'),
-    msgs: {
-      vague: L3("Mening «jonli va qiziqarli» degan so'zlarim hali ham turibdi-ku. Ularni o'chirib, mijozlar aytgan aniq harakatlarni yozing.", '«Живым и интересным» всё ещё на месте. Напиши точное поведение, о котором просят посетители.', '“Lively and fun” is still there. Write the exact behaviour the customers asked for.'),
-      noHover: L3("Sichqoncha tugma ustiga kelganda nima bo'lishi kerak? Mijozlar «rangi o'zgarsin», deyishgan.", 'Что происходит при наведении? Посетители: кнопка меняет цвет.', 'What happens on hover? The customers say: the colour changes.'),
-      noClick: L3("Tugma bosilganda-chi? Mijozlar u yerda «Rahmat!» xabari chiqishini so'rashgan.", 'Что происходит при нажатии? Посетители: появляется «Спасибо!».', 'What happens on click? The customers say: show “Thank you!”.')
-    },
-    hints: [
-      L3("Mijozlarning gapini o'qing-chi: ular ikkita holatni aytishgan, ustiga kelganda va bosilganda.", 'Посетители назвали два случая: при наведении и при нажатии.', 'The customers named two cases: on hover and on click.'),
-      L3("Oldin «jonli va qiziqarli» degan so'zlarni o'chiring. O'rniga yozing: tugma ustiga kelganda rangi o'zgarsin, bosilganda «Rahmat!» xabari chiqsin.", 'Сотри «живым и интересным». Напиши: кнопка меняет цвет при наведении, при нажатии появляется «Спасибо!».', 'Delete “lively and fun”. Write: the button changes colour on hover, and when pressed shows “Thank you!”.'),
-      L3("Mijozlar so'ragan qator namunada tayyor. Uni yozing va «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3("tugma ustiga kelganda rangi o'zgarsin, bosilganda «Rahmat!» xabari chiqsin", 'кнопка меняет цвет при наведении, при нажатии появляется сообщение «Спасибо!»', 'the button changes colour on hover, and when pressed shows the message “Thank you!”'),
-    ok: L3("Ana endi boshqa gap! Hech narsa sakramayapti, sichqoncha kelganda tugma rangini o'zgartiryapti, bosilganda esa «Rahmat!» chiqyapti. Mijozlar ham xursand!", 'Класс! Ничего не прыгает. При наведении кнопка меняет цвет, при нажатии появляется «Спасибо!». Посетители довольны!', 'Great! Nothing jumps. On hover the button changes colour, and on click “Thank you!” appears. The customers are happy!'),
-    ask: L3("«Jonli va qiziqarli»ni tuzating", 'Исправь «живым и интересным»', 'Fix “lively and fun”')
-  },
   s13: {
     eyebrow: L3("To'liq «Qanday ishlaydi?»", 'Всё поведение', 'The full behaviour'),
-    card: { h: BUY, t: L3("Sport musobaqasi: tugma ustiga kelganda kattalashsin; savol bosilganda javob ochilsin; telefonda menyu ☰ tugmasiga yig'ilsin.", 'Спортивные соревнования: кнопка увеличивается при наведении; при нажатии на вопрос открывается ответ; на телефоне меню сворачивается в кнопку ☰.', 'Sports contest: the button grows on hover; clicking a question opens its answer; on a phone the menu collapses into a ☰ button.') },
-    say: L3("Endi kattaroq ish: sport musobaqasi sayti uchun to'liq «Qanday ishlaydi?» qatorini yozasiz, unda uchta holat bo'ladi. Oldin buyurtmani diqqat bilan o'qib chiqing.", 'Теперь полное «Как ведёт себя?»: три случая. Прочитай заказ спортивных соревнований.', 'Now write the full “How it behaves?”: three cases. Read the sports contest’s request.'),
+    card: { h: BUY, t: L3("Sport musobaqasi: tugma ustiga kelganda kattalashsin; telefonda menyu ☰ tugmasiga yig'ilsin.", 'Спортивные соревнования: кнопка увеличивается при наведении; на телефоне меню сворачивается в кнопку ☰.', 'Sports contest: the button grows on hover; on a phone the menu folds into a ☰ button.') },
+    say: L3("Sport musobaqasi ikkita holatni so'rayapti: biri kompyuterda, biri telefonda. Ikkalasini bitta qatorga yozing.",
+         'Спортивные соревнования просят два случая: один на компьютере, другой на телефоне. Напиши оба в одну строку.',
+         'The sports competition asks for two cases: one on a computer, one on a phone. Write both in one line.'),
     what: L3('Sport musobaqasi sayti', 'Сайт спортивных соревнований', 'A sports contest site'),
     why: L3("o'quvchilar musobaqaga yozilsin", 'чтобы школьники записывались на соревнования', 'get students to sign up for the contest'),
     who: L3("11–14 yoshli o'quvchilar", 'школьники 11–14 лет', 'students aged 11–14'),
     inside: L3('jadval, savol-javob, aloqa', 'расписание, вопросы и ответы, контакты', 'schedule, FAQ, contact'),
     look: L3("zamonaviy, to'q sariq va oq", 'современный, оранжевый и белый', 'modern, orange and white'),
-    ph: L3('uchta holatni yozing', 'напиши три случая', 'write the three cases'),
+    ph: L3('ikkita holatni yozing', 'напиши два случая', 'write the two cases'),
     msgs: {
       hover: L3("Buyurtmaga ko'ra, sichqoncha ustiga kelganda tugma kattalashishi kerak. Shu holatni ham yozing.", 'Что происходит при наведении? В заказе: кнопка увеличивается.', 'What happens on hover? The request says: the button grows.'),
       faq: L3("Savol bosilganda nima bo'lishi kerak? Buyurtmaga qarasangiz, uning javobi ochilishi kerak ekan.", 'Что происходит при нажатии на вопрос? В заказе: открывается ответ.', 'What happens when a question is clicked? The request says: its answer opens.'),
       phone: L3("Telefonda nima bo'lsin? Buyurtmada menyu uch chiziqli tugmaga yig'ilishi so'ralgan.", 'Что происходит на телефоне? В заказе: меню сворачивается в кнопку ☰.', 'What happens on a phone? The request says: the menu collapses into a ☰ button.')
     },
     hints: [
-      L3("Bu buyurtmada uchta holat yashiringan: ustiga kelganda, bosilganda va telefonda.", 'В заказе три случая: при наведении, при нажатии и на телефоне.', 'The request has three cases: on hover, on click and on a phone.'),
-      L3("Uchalasini vergul bilan ketma-ket yozing. Har birida qachon, nima va nima bo'lishi turishi kerak.", 'Напиши их через запятую: в каждом — когда, что и что происходит.', 'Write them one after another with commas: each with when, what and what happens.'),
-      L3("Uchala holat namunada vergul bilan yozilgan. Xuddi shunday yozing-da, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
+      L3("Bu buyurtmada ikkita holat bor: ustiga kelganda va telefonda.", 'В заказе два случая: при наведении и на телефоне.', 'The request has two cases: on hover and on a phone.'),
+      L3("Ikkalasini vergul bilan ketma-ket yozing. Har birida qachon, nima va nima bo'lishi turishi kerak.", 'Напиши их через запятую: в каждом — когда, что и что происходит.', 'Write them one after another with commas: each with when, what and what happens.'),
+      L3("Ikkala holat namunada vergul bilan yozilgan. Xuddi shunday yozing-da, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
     ],
-    sample: L3("tugma ustiga kelganda kattalashsin, savol bosilganda javob ochilsin, telefonda menyu ☰ tugmasiga yig'ilsin", 'кнопка увеличивается при наведении, при нажатии на вопрос открывается ответ, на телефоне меню сворачивается в кнопку ☰', 'the button grows on hover, clicking a question opens its answer, on a phone the menu collapses into a ☰ button'),
-    ok: L3("Barakalla! Uchta holatga uchta javob yozdingiz. Endi sayt sichqonchaga ham, barmoqqa ham, telefonga ham javob qaytaradi!", 'Молодец! Три случая — три ответа. Сайт отвечает и мыши, и пальцу, и телефону!', 'Well done! Three cases, three answers. The site responds to the mouse, a finger and a phone!'),
-    ask: L3('Uchta holatni yozing', 'Напиши три случая', 'Write the three cases')
+    sample: L3("tugma ustiga kelganda kattalashsin, telefonda menyu ☰ tugmasiga yig'ilsin", 'кнопка увеличивается при наведении, на телефоне меню сворачивается в кнопку ☰', 'the button grows on hover, on a phone the menu folds into a ☰ button'),
+    ok: L3("Barakalla! Ikkita holatga ikkita javob yozdingiz. Endi sayt sichqonchaga ham, telefonga ham javob qaytaradi!", 'Молодец! Два случая — два ответа. Теперь сайт отвечает и мышке, и телефону!', 'Well done! Two cases, two answers. Now the site responds to the mouse and to a phone!'),
+    ask: L3('Ikkita holatni yozing', 'Напиши два случая', 'Write the two cases')
   },
   s14: {
     eyebrow: L3("O'z saytingiz", 'Твой сайт', 'Your site'),
-    say: L3("Endi navbat sizga: o'zingiz xohlagan sayt uchun prompt yozasiz! Oltita qatorning hammasini o'zingiz to'ldiring. «Qanday ishlaydi?» qatoriga esa bir-ikkita holat kifoya: qachon, nima va nima bo'ladi.",
-      'А теперь твой сайт! Напиши все шесть строк, а в «Как ведёт себя?» — один-два случая: когда, что и что происходит.',
-      'Now your own site! Write all six lines, and in “How it behaves?” one or two cases: when, what and what happens.'),
+    say: L3("Endi o'z saytingiz! Oltita qatorni yozing. «Qanday ishlaydi?»ga bir-ikkita holat kifoya.",
+         'Теперь твой сайт! Напиши шесть строк. В «Как работает?» хватит одного-двух случаев.',
+         'Now it’s your site! Write all six lines. One or two cases in “How does it work?” are enough.'),
     phWhat: L3('nima yaratasiz?', 'что создаёшь?', 'what are you making?'),
     phWhy: L3('sayt nima qilishi kerak?', 'что должен сделать сайт?', 'what should the site do?'),
     phWho: L3('sayt kim uchun?', 'для кого сайт?', 'who is the site for?'),
@@ -506,42 +417,17 @@ const C = {
     ok: L3("Voy, zo'r chiqibdi! Mana, sizning olti qatorli promptingiz tayyor. Uyda uni haqiqiy sun'iy intellektga yuborib ko'rasiz.", 'Ого, классно! Это твой промпт из шести строк. Дома отправишь его настоящему ИИ.', 'Wow, great! That’s your six-line prompt. At home you’ll send it to a real AI.'),
     ask: L3("O'z saytingiz uchun oltita qatorni yozing", 'Напиши шесть строк для своего сайта', 'Write six lines for your own site')
   },
-  q1: {
-    eyebrow: L3("To'g'rimi?", 'Верно или нет?', 'True or false?'),
-    say: L3("Keling, o'rganganlarimizni tez bir tekshirib olamiz. Kartochkaga harakat haqida gaplar chiqadi: har birini o'qing-da, to'g'rimi yoki noto'g'rimi, tanlang.", 'Теперь быстрая проверка. Я говорю фразу, а ты выбираешь: верно или неверно?', 'Now a quick check. I say a sentence, and you choose: true or false?'),
-    ask: L3("To'g'rimi yoki noto'g'rimi?", 'Верно или неверно?', 'True or false?'),
-    card: L3('Gap', 'Фраза', 'Statement'),
-    yes: L3("To'g'ri", 'Верно', 'True'),
-    no: L3("Noto'g'ri", 'Неверно', 'False'),
-    right: L3('Barakalla!', 'Точно!', 'Exactly!'),
-    hint1: L3("Oldin o'ylab ko'ring-chi, bu gap nima haqida: «qachon?» haqidami, harakatning foydasi haqidami yoki «jonli» degan so'z haqidami?", 'О чём фраза: о «когда?», о пользе движения или о слове «живой»?', 'What’s it about: the “when?”, why movement helps, or the word “lively”?'),
-    hint2: L3("Esingizdami? «Jonli» degan so'zni sun'iy intellekt o'zicha tushunadi, «qachon?» yozilmasa esa harakat umuman bo'lmaydi.", 'Вспомни: «живой» ИИ понимает по-своему, а без «когда?» поведения нет.', 'Remember: the AI interprets “lively” its own way, and without “when?” there’s no behaviour.'),
-    items: [
-      { t: L3("«Jonli bo'lsin» desangiz, sun'iy intellekt aniq nima qilishni biladi.", 'Если написать «пусть будет живым», ИИ точно знает, что делать.', 'If you write “make it lively”, the AI knows exactly what to do.'), right: false,
-        why: L3("Sun'iy intellekt «jonli» so'zidan nima kerakligini o'zicha taxmin qiladi, kafening saytidagidek hammasini sakratib yuborishi ham mumkin.", 'На самом деле он гадает сам и может заставить прыгать всё подряд.', 'Actually it guesses on its own and might make everything jump.') },
-      { t: L3("Yaxshi harakat odamga yordam beradi: tugma «meni bosing» deydi.", 'Хорошее движение помогает человеку: кнопка говорит «нажми меня».', 'Good movement helps people: the button says “press me”.'), right: true,
-        why: L3("Bu gap rost: yaxshi harakat odamga qayerga qarash kerakligini ko'rsatib turadi.", 'Верно: движение показывает, куда смотреть.', 'Right: movement shows where to look.') },
-      { t: L3("«Tugma kattalashsin» desangiz, u faqat sichqoncha kelganda kattalashadi.", 'Если написать «кнопка увеличивается», она растёт только при наведении мыши.', 'If you write “the button grows”, it only grows when the mouse is over it.'), right: false,
-        why: L3("Unday bo'lmaydi: «qachon?» yozilmagani uchun tugma sichqonchani kutmaydi, doim katta bo'lib turaveradi.", 'Нет «когда?» — и кнопка просто всё время большая.', 'There’s no “when?”, so the button just stays big all the time.') },
-      { t: L3("Telefonda sayt boshqacha ishlashi mumkin, buni ham yozish kerak.", 'На телефоне сайт может вести себя иначе, и это тоже нужно написать.', 'On a phone a site can behave differently, and you should write that too.'), right: true,
-        why: L3("Haqiqatan ham shunday: telefonda sichqoncha yo'q, ekran esa tor.", 'Верно: на телефоне нет мыши, а экран узкий.', 'Right: a phone has no mouse, and the screen is narrow.') },
-      { t: L3("Hamma narsa sakrab tursa, sayt eng qulay bo'ladi.", 'Если всё прыгает, сайт самый удобный.', 'If everything jumps, the site is easiest to use.'), right: false,
-        why: L3("Aslida bunday saytda ko'z tez charchaydi, tugmani esa bosib bo'lmaydi.", 'На самом деле глаза устают, а кнопку не нажать.', 'Actually the eyes get tired and the button can’t be pressed.') }
-    ],
-    ok: L3("Beshala gapda ham adashmadingiz! Saytning harakatini endi aniq tasvirlay olasiz.", 'Всё верно! Ты правильно описываешь поведение сайта.', 'All correct! You describe a site’s behaviour the right way.')
-  },
   fin: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
     say: [
-      { text: L3("Kafe mijozi «Boshim aylanib ketdi» deganida, men unga ishonmagandim. Sayt qancha ko'p qimirlasa, shuncha zo'r, deb o'ylardim. Kim o'ylabdi deysiz, mijoz haq chiqdi! Hamma narsa sakrasa, ko'z charchaydi, tugmani esa bosib bo'lmaydi. Yaxshi harakat esa odamga yordam beradi: tugma «Meni bosing!» deydi, bosilganda sayt javob beradi, telefonda menyu ham topiladi.",
-        'Вернёмся к загадке. Я думал: чем больше движения, тем круче. Но когда прыгает всё, глаза устают, а кнопку не нажать! Хорошее движение помогает: кнопка говорит «нажми меня», после нажатия сайт отвечает, на телефоне меню находится. Я ошибся.',
-        'Back to the riddle. I thought the more movement, the cooler. But when everything jumps, eyes get tired and the button can’t be pressed! Good movement helps: the button says “press me”, the site answers a click, and the menu is easy to find on a phone. I was wrong.'), k: 'riddle' },
-      { text: L3("Ekranda sizning olti qatorli promptingiz turibdi, yonida esa shu promptdan chiqqan sayt.", 'Смотри, это твой промпт из шести строк и твой сайт.', 'Look, this is your six-line prompt and your site.'), k: 'own' },
-      { text: L3("Nima, nega, kim uchun, ichida nima va ko'rinishi degan savollar sizga oldingi darslardan tanish.", '«Что», «зачем», «для кого», «что внутри» и «как выглядит» ты уже знаешь.', 'You already know what, why, who for, what’s inside and how it looks.'), k: 'what' },
-      { text: L3("Bugun esa «Qanday ishlaydi?» savolini o'rgandik. Unga qachon, nima va nima bo'lishini yozamiz: ustiga kelganda, bosilganda, sahifa ochilganda va telefonda.", '«Как ведёт себя?» — это когда, что и что происходит: при наведении, при нажатии, при открытии страницы и на телефоне.', '“How it behaves?” is when, what and what happens: on hover, on click, when the page opens and on a phone.'), k: 'beh' },
-      { text: L3("Uyda promptingizni nusxalab, haqiqiy sun'iy intellektga yuboring-chi, u qanaqa sayt yasarkin? Keyingi darsda esa yettinchi savol bilan tanishamiz: qanday qoidalar? Ko'rishguncha!",
-        'Домашнее задание: скопируй свой промпт и отправь настоящему ИИ. На следующем уроке — седьмой вопрос: какие правила? До встречи!',
-        'Homework: copy your prompt and send it to a real AI. Next lesson: the seventh question — what rules? See you!') }
+      { text: L3("Mijoz haq chiqdi! Hamma narsa sakrasa, ko'z charchaydi, tugmani bosib bo'lmaydi. Yaxshi harakat yordam beradi.",
+             'Гость оказался прав! Когда прыгает всё, глаза устают и кнопку не нажать. Хорошее движение помогает.',
+             'The visitor was right! When everything jumps, your eyes get tired and you can’t click the button. Good motion helps.'), k: 'riddle' },
+      { text: L3("Mana olti qatorli promptingiz va saytingiz!", 'Вот твой промпт из шести строк и сайт!', 'Here’s your six-line prompt and your site!'), k: 'own' },
+      { text: L3("«Qanday ishlaydi?» — qachon, nima va nima bo'ladi: ustiga kelganda, bosilganda, ochilganda, telefonda.", '«Как работает?» — когда, что и что происходит: при наведении, нажатии, открытии, на телефоне.', '“How does it work?”: when, what and what happens — on hover, on click, on open, on a phone.'), k: 'beh' },
+      { text: L3("Uyga: promptni haqiqiy sun'iy intellektga yuboring. Keyingi dars — qanday qoidalar?",
+             'Дома отправь промпт настоящему ИИ. На следующем уроке — какие правила?',
+             'At home, send the prompt to a real AI. Next lesson: what rules?') }
     ],
     roles: { what: L3("aniq narsa: kafe, klub, do'kon", 'конкретная вещь: кафе, клуб, магазин', 'a specific thing: cafe, club, shop'), why: L3('maqsad: sayt nima qilsin', 'цель: что сделает сайт', 'the goal: what the site should do'),
       who: L3("auditoriya: yoshi, kimligi, nimani yaxshi ko'radi", 'аудитория: возраст, кто они, что любят', 'the audience: age, who they are, what they love'),
@@ -550,6 +436,12 @@ const C = {
       beh: L3("qachon, nima, nima bo'ladi: ustiga kelganda, bosilganda, telefonda", 'когда, что, что происходит: при наведении, при нажатии, на телефоне', 'when, what, what happens: on hover, on click, on a phone') },
     hw: L3("Promptingizni haqiqiy sun'iy intellektga yuboring va saytingizni yarating.", 'Отправь свой промпт настоящему ИИ и сделай свой сайт.', 'Send your prompt to a real AI and make your site.'),
     ask: L3('Promptingiz va saytingizga qarang', 'Посмотри на свой промпт и сайт', 'Look at your prompt and your site')
+  },
+  qz: {
+    eyebrow: L3("Tezkor tekshiruv", 'Быстрая проверка', 'Quick check'),
+    say: L3("Tezkor tekshiruv! Qaysi qator aniqroq va harakat qachon ishlagan?",
+             'Быстрая проверка! Какая строка точнее и когда сработало движение?',
+             'Quick check! Which line is more exact, and when did the action happen?')
   }
 };
 

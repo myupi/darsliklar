@@ -889,13 +889,14 @@ function useRounds(id, c, list, keyOf, whyOf, ansOf) {
   const led = useIdleLed(canTap && !ok, ii * 10 + off.length);
   const it = list[ii];
   const ch = useChoiceHints(!ok, ii);
-  const hints = choiceHints(c.hint1, c.hint2, it.why, ansOf(it));
+  // Быстрая проверка из раундов двух видов (qz): у раунда свои hint1/hint2/rightL.
+  const hints = choiceHints(it.hint1 || c.hint1, it.hint2 || c.hint2, it.why, ansOf(it));
   const choose = (v) => {
     if (!canTap || ok || off.indexOf(v) >= 0) return;
     st.current.tries += 1;
     if (v !== keyOf(it)) { st.current.misses += 1; sfx('soft', true); setOff(off.concat(v)); sayNow(ch.miss(it.why, hints), 'think'); return; }
     sfx('ok', true); setOk(true); ch.clear();
-    const line = joinL(c.right, it.why);
+    const line = joinL(it.rightL || c.right, it.why);
     if (ii === list.length - 1) {
       put({ done: true });
       log({ screenId: id, type: 'choose', correct: true, firstTry: st.current.misses === 0, attempts: st.current.tries, hints: ch.lad.asked.current, depth: ch.lad.lv });

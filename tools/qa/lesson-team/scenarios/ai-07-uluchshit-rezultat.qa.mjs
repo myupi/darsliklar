@@ -1,5 +1,6 @@
+// Обновлено 11.12.2026 под 11 экранов (крючок → показы и задания → быстрая проверка → детектив → свой сайт → вывод).
 // Сценарий проверки урока 7 модуля «ИИ» lessons/ai/07-uluchshit-rezultat.jsx («Как улучшить результат ИИ?», 12.11.2026).
-// Основной путь: все 18 экранов действиями ученика (второй промпт в строке поля → «Yuborish» → ИИ-симулятор правит сайт),
+// Основной путь: все 11 экранов действиями ученика (второй промпт в строке поля → «Yuborish» → ИИ-симулятор правит сайт),
 // снимок готового состояния каждого экрана; onFinished один раз, артефакт — правки ученика. Шаги выполняются в странице:
 // общие помощники — строкой H, шаги собираются через AsyncFunction (исходник «async function anonymous(qa) {…}»).
 const AF = Object.getPrototypeOf(async function () {}).constructor;
@@ -22,14 +23,25 @@ const task = (name, lines, check) => step(name, `
   await send();
   await qa.waitFor(() => qa.platform.nextEnabled(), 60000, 'засчитано');
   ${check || ''}`);
-const show = (name, check) => step(name, `
+const show = (name, check) => Object.assign(step(name, `
   await qa.platform.next(); await qa.platform.ready(30000);
   await qa.waitFor(() => qa.platform.nextEnabled(), 180000, 'показ закончен');
   await qa.sleep(1500);
-  ${check || ''}`);
-const rounds = (name, vals) => step(name, `
+  ${check || ''}`), { timeout: 300000 });   // показы в 11 экранах длиннее (два показа склеены)
+// Раунды (быстрая проверка, детектив, задания-выбор) — ответ находится перебором: вариант за вариантом, пока не «верно»
+// (11.12.2026: тексты раундов сменились при переделке в 11 экранов; проверяется, что каждый раунд проходится и урок доходит до конца).
+const rounds = (name) => step(name, `
   await qa.platform.next(); await qa.platform.ready(30000);
-  for (const v of ${JSON.stringify(vals)}) { await opt(v); await qa.sleep(900); }
+  for (let n = 0; n < 60 && !qa.platform.nextEnabled(); n++) {
+    await qa.waitFor(() => qa.platform.nextEnabled() || qa.q('.a1-opt:not(:disabled), .a1-pickcard:not(:disabled)'), 60000, 'варианты нажимаются');
+    if (qa.platform.nextEnabled()) break;
+    const b = qa.q('.a1-opt:not(:disabled), .a1-pickcard:not(:disabled)');
+    const v = b.getAttribute('data-v') || b.textContent.trim().slice(0, 20);
+    b.click();
+    await qa.waitFor(() => qa.q('.a1-opt.is-ok, .a1-pickcard.is-ok') || b.disabled, 8000, 'ответ ' + v).catch(() => {});
+    if (qa.q('.a1-opt.is-ok, .a1-pickcard.is-ok')) await qa.waitFor(() => !qa.q('.a1-opt.is-ok, .a1-pickcard.is-ok') || qa.platform.nextEnabled(), 30000, 'следующий раунд');
+    await qa.sleep(300);
+  }
   await qa.waitFor(() => qa.platform.nextEnabled(), 60000, 'засчитано');`);
 
 const STEPS = [
@@ -50,20 +62,14 @@ const STEPS = [
     await qa.click('.a7-chk-it[data-i="1"]', 'Цены'); await qa.click('.a7-chk-it[data-i="2"]', 'Телефон');
     await qa.click('.a7-chk-go', 'Проверить');
     await qa.waitFor(() => qa.platform.nextEnabled(), 60000, 'засчитано');`),
-  rounds('s4: что точнее', ['b', 'a', 'b']),
   show('s5: показ «остальное не меняй»', "qa.expect(/Narx/.test(bh()) && !/tanlov/.test(title()), 'только цены, название прежнее', { site: site() });"),
   task('s6: отзывы', ["sharhlar blokini qo'sh, qolganini o'zgartirma"], "qa.expect(/Sharh/.test(bh()) && /^Rasm/.test(bh()), 'отзывы добавлены, порядок прежний', { bh: bh() });"),
-  rounds('s7: что меняет только нужное', ['b', 'a', 'a']),
-  show('s8: показ «что и как»', "qa.expect(fs('.cta') >= 20, 'кнопка большая', { fs: fs('.cta') });"),
-  task('s9: заголовок', ["sarlavhani kattaroq qil, qolganini o'zgartirma"], "qa.expect(fs('.title') >= 40, 'заголовок большой', { fs: fs('.title') });"),
-  show('s10: показ второго и третьего промпта', "qa.expect(/100 20 30/.test(info()) && !has7('.chatb'), 'номер верный, чата нет', { info: info() });"),
-  task('s11: второй промпт', ["tugmani kattaroq qil, qolganini o'zgartirma"], "qa.expect(fs('.cta') >= 20, 'кнопка большая', { fs: fs('.cta') });"),
-  task('s12: третий промпт', ["Telegram tugmasini qo'sh, qolganini o'zgartirma"], "qa.expect(has7('.tg') && fs('.cta') >= 20, 'Telegram и большая кнопка');"),
-  task('g1: цвет Коди', ["asosiy rangni qizil qil, qolganini o'zgartirma"]),
-  rounds('det: детектив', ['b', 'a', 'c']),
-  task('s13: почини «yaxshiroq qil»', ["narxlar blokini qo'sh, tugmani kattaroq qil, qolganini o'zgartirma"], "qa.expect(/Narx/.test(bh()) && fs('.cta') >= 20 && !/tanlov/.test(title()), 'цены, большая кнопка, остальное прежнее', { site: site() });"),
+  rounds('qz: быстрая проверка'),
+  show('s8: показ «что и как» и второй-третий промпт', "qa.expect(/100 20 30/.test(info()) && !has7('.chatb'), 'в конце — номер верный, чата нет', { info: info() });"),
+  task('s13: второй промпт — цены', ["narxlar blokini qo'sh, qolganini o'zgartirma"], "qa.expect(/Narx/.test(bh()) && !/tanlov/.test(title()), 'цены добавлены, название прежнее', { site: site() });"),
+  task('s13: третий промпт — кнопка', ["tugmani kattaroq qil, qolganini o'zgartirma"], "qa.expect(fs('.cta') >= 20 && /Narx/.test(bh()), 'кнопка большая, цены остались', { fs: fs('.cta') });"),
+  rounds('det: детектив'),
   task('s14: улучши сам', ["reklama oynasini olib tashla, sarlavhani kattaroq qil, qolganini o'zgartirma"], "qa.expect(!has7('.promo') && fs('.title') >= 40, 'окна нет, заголовок большой');"),
-  rounds('q1: верно или нет', ['false', 'true', 'true', 'false', 'true']),
   step('fin: вывод', `
     await qa.platform.next();
     await qa.waitFor(() => qa.platform.nextEnabled(), 180000, '«Завершить урок»');
@@ -84,8 +90,8 @@ export default {
   langs: ['uz'],
   size: process.env.QA_SIZE || '1280x720',
   voice: 'fast',
-  screens: 18,
-  inputScreens: [6, 9, 11, 12, 13, 15, 16],
+  screens: 11,
+  inputScreens: [5, 8, 10],
   expectFinish: true,
   data: { ru: {}, uz: {}, en: {} },
   steps: STEPS,

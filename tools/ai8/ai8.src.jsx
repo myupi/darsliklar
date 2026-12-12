@@ -103,15 +103,15 @@ const C = {
     eyebrow: L3('Yakuniy loyiha', 'Финальный проект', 'Final project'),
     card: { h: BUY, t: L3("«Salom! Maktabimizda robotlar festivali bo'ladi. Bizga sayt kerak. Hammasini xabarlarda yozib beraman.»", '«Здравствуйте! В нашей школе будет фестиваль роботов. Нам нужен сайт. Всё подробно напишу в сообщениях».', '“Hello! Our school is holding a robot festival. We need a site. I’ll write all the details in messages.”') },
     seen: { h: BUY, t: L3("«Bu qaysi festival? Robotlar qani? Ro'yxatdan o'tish ham yo'q, ranglarimiz ham boshqa!»", '«Это какой фестиваль? Где роботы? И записаться нельзя, и цвета не наши!»', '“Which festival is this? Where are the robots? There’s no sign-up, and the colours aren’t ours!”') },
-    say: L3("Salom! Bugun yakuniy loyiha, men esa bir oz dam olmoqchiman! Maktab robotlar festivali uchun sayt so'radi. Sun'iy intellekt juda aqlli-ku, shuning uchun bitta qator yozdim, xolos: «festival sayti». Qolganini u o'zi qiladi, men esa choy ichib o'tiraman! Qani, «Yuborish»ni bosing.",
-      'Привет! Сегодня финальный проект! Школа просит сайт для фестиваля роботов. ИИ очень умный, я написал всего одну строку: фестиваль. Остальное он сделает сам! Нажми «Отправить».',
-      'Hi! Today is the final project! A school wants a site for its robot festival. The AI is really smart, so I wrote just one line: festival. It’ll do the rest! Tap “Send”.'),
-    magic: L3("Voy, bu qaysi festival bo'ldi? Sun'iy intellekt allaqanday boshqa bayramni yasabdi: robotlar yo'q, ro'yxatdan o'tish yo'q, ranglarni ham o'zicha tanlabdi. Qarang, hamma joyda «Taxmin» belgisi turibdi!",
-      'Ого! ИИ сделал какой-то другой фестиваль. Ни роботов, ни записи, и цвета он выбрал сам. Смотри, везде «Догадка».',
-      'Whoa! The AI made some other festival. No robots, no sign-up, and it picked the colours itself. Look, “Guess” everywhere.'),
-    done: L3("Balki sun'iy intellekt bugun charchagandir? Baribir o'z fikrimda qolaman: asosiy ishni u qiladi, menga faqat tugmani bosish qoladi. Siz mening o'rnimda bo'lsangiz-chi, bugun ham choy ichib o'tirarmidingiz? Keling, festival saytini butun formula bilan to'g'ri yig'amiz, kim haq ekani o'shanda bilinadi.",
-      'По-моему, главную работу делает ИИ, а мне остаётся только нажать кнопку. А ты как думаешь? Давай сегодня соберём сайт фестиваля правильно, по всей формуле.',
-      'I think the AI does the main work, and all I do is press the button. What do you think? Today let’s build the festival site properly, with the whole formula.'),
+    say: L3("Salom! Bugun yakuniy loyiha, men esa choy ichib dam olaman! Robotlar festivaliga bitta qator yozdim. «Yuborish»ni bosing.",
+           'Привет! Сегодня финальный проект, а я отдыхаю с чаем! Для фестиваля роботов я написал одну строку. Нажми «Отправить».',
+           'Hi! Today’s the final project, and I’m relaxing with tea! I wrote one line for the robot festival. Tap “Send”.'),
+    magic: L3("Voy, bu qaysi festival? Robotlar yo'q, ro'yxatdan o'tish yo'q!",
+           'Ой, это какой фестиваль? Ни роботов, ни записи!',
+           'Whoa, which festival is this? No robots, no sign-up!'),
+    done: L3("Baribir asosiy ishni u qiladi, menga tugmani bosish qoladi! Siz-chi, nima deysiz?",
+           'Всё равно главную работу делает он, мне только нажать! А ты как думаешь?',
+           'Still, it does the main work; I just press the button! What do you think?'),
     ask: L3('«Yuborish»ni bosing', 'Нажми «Отправить»', 'Tap “Send”'),
     askDone: L3('Bitta qator yetmadi', 'Одной строки не хватило', 'One line wasn’t enough')
   },
@@ -122,7 +122,7 @@ const C = {
       L3("Mana shu yettita savol birgalikda formula deyiladi. Har bir savol saytga o'zining bir bo'lagini qo'shadi.", 'Формула — это семь вопросов хорошего промпта. Каждый даёт свою часть сайта.', 'The formula means the seven questions of a good prompt. Each gives its own part of the site.'),
       L3("Uy qurishdan oldin uning rejasini chizishadi: nechta xona bo'ladi, qaysi rangda, eshik qayerda turadi. Prompt ham saytning xuddi shunday rejasi bo'ladi.", 'Перед стройкой дома рисуют план: сколько комнат, какой цвет, где дверь. Промпт — тоже план сайта.', 'Before building a house you draw a plan: how many rooms, which colour, where the door goes. A prompt is a site plan too.')
     ],
-    say: L3("Ishni boshlashdan oldin bir narsani eslab olaylik. Yaxshi promptda yettita savol bo'lishi esingizdami? Qani, ularni bittalab eslaymiz.", 'Помнишь, в хорошем промпте семь вопросов. Вспомним их по одному.', 'Remember, a good prompt has seven questions. Let’s recall them one by one.'),
+    say: L3("Yaxshi promptda yettita savol bor. Qani, eslaymiz!", 'В хорошем промпте семь вопросов. Давай вспомним!', 'A good prompt has seven questions. Let’s remember them!'),
     says: [
       L3("Birinchi bo'lib «Nima?» savoli keladi. U qanaqa sayt yasayotganimizni aniq aytib beradi.", 'Первый — что? То есть какой именно сайт.', 'The first: what? That is, exactly what site.'),
       L3("Undan keyin «Nega?» so'raydi: sayt nima qilishi kerak? Odamlar ro'yxatdan o'tsinmi, buyurtma bersinmi yoki qo'ng'iroq qilsinmi?", 'Второй — зачем? Что должен сделать сайт: записать, принять заказ или звонок.', 'The second: why? What the site should do: sign-ups, orders or calls.'),
@@ -132,7 +132,7 @@ const C = {
       L3("Oltinchi savol «Qanday ishlaydi?» saytni jonlantiradi: qachon, nima bilan va nima bo'lishini shu yerga yozamiz.", 'Шестой — как ведёт себя? Когда, что и что происходит.', 'The sixth: how it behaves? When, what and what happens.'),
       L3("Nihoyat, yettinchi savol «Qoidalar?» keladi: unda nima albatta bo'lishi shart-u, nima mumkin emasligi yoziladi.", 'Седьмой — правила. Что обязательно и что нельзя.', 'The seventh: rules. What is a must and what is not allowed.')
     ],
-    done: L3("Oxirida esa natijani tekshirib, ikkinchi prompt bilan yaxshilaymiz. Xo'sh, festival saytini yig'ishga tayyormisiz? Yo'limizda yettita bekat bor, har bir savol bitta bekat bo'ladi.", 'А в конце проверяем результат и улучшаем вторым промптом. Ну что, собираем сайт фестиваля! Каждый вопрос — одна станция.', 'And at the end we check the result and improve it with a second prompt. Let’s build the festival site! Each question is one station.'),
+    done: L3("Yo'lda yettita bekat — har birida bitta savol. Ketdik!", 'На пути семь станций — на каждой один вопрос. Поехали!', 'Seven stops on the way, one question at each. Let’s go!'),
     asks: [L3("Qarang: Kodining bitta qatori", 'Смотри: одна строка Коди', 'Watch: Kodi’s one line'), L3('Qarang: Nima?', 'Смотри: Что?', 'Watch: What?'), L3('Qarang: Nega?', 'Смотри: Зачем?', 'Watch: Why?'), L3('Qarang: Kim uchun?', 'Смотри: Для кого?', 'Watch: For whom?'),
       L3('Qarang: Ichida nima?', 'Смотри: Что внутри?', 'Watch: What’s inside?'), L3("Qarang: Ko'rinishi?", 'Смотри: Как выглядит?', 'Watch: How it looks?'), L3('Qarang: Qanday ishlaydi?', 'Смотри: Как ведёт себя?', 'Watch: How it behaves?'), L3('Qarang: Qoidalar?', 'Смотри: Какие правила?', 'Watch: What rules?')],
     askDone: L3('Yettita savol: sayt rejasi', 'Семь вопросов — план сайта', 'Seven questions: the site plan')
@@ -250,14 +250,18 @@ const C = {
       L3("Har bir belgi saytning shu qismini qaysi savol berganini ko'rsatib turadi.", 'Каждая метка показывает, какой вопрос дал эту часть сайта.', 'Each label shows which question gave that part of the site.'),
       L3("Tort pishirganda retseptdagi har bir masalliq muhim. Shakarni unutsangiz, tort shirin chiqmaydi. Promptda ham bitta savolni tashlab ketsangiz, saytning o'sha qismini sun'iy intellekt taxmin qilib qo'yadi.", 'В рецепте торта важен каждый продукт. Забудешь сахар — торт не будет сладким.', 'Every ingredient matters in a cake recipe. Forget the sugar, and the cake won’t be sweet.')
     ],
-    say: L3("Yettita bekatdan o'tdik, choyimga hatto qo'l ham tegmadi! Endi solishtirib ko'ramiz: mening bitta qatorimdan boshlaymiz, keyin sizning qatorlaringizni bittalab qo'shib boramiz. Sayt qanday o'sishini kuzatib turing.", 'Теперь сравним. Начнём с одной строки Коди и добавим твои семь строк по очереди. Смотри, как растёт сайт.', 'Now let’s compare. We start from Kodi’s one line and add your seven lines one by one. Watch the site grow.'),
+    say: L3("Choyim hali sovimadi! Mening bitta qatorimdan boshlab, qatorlaringizni bittalab qo'shamiz.",
+          'Мой чай ещё не остыл! Начинаем с моей одной строки и добавляем твои по одной.',
+          'My tea isn’t even cold! We start from my single line and add yours one by one.'),
     says: [
       L3("Oldin «Nima?» bilan «Nega?» qatorlarini qo'shdik. Sayt robotlar festivaliga aylandi, ro'yxatdan o'tish ham paydo bo'ldi. Endi bu chindan bizning festival!", 'Что и зачем: фестиваль роботов и запись. Теперь это наш фестиваль.', 'What and why: a robot festival and sign-ups. Now it’s our festival.'),
       L3("Keyin «Kim uchun?» bilan «Ichida nima?» qo'shildi. Ular saytga ota-onalar bo'limini, jadvalni, rasmlarni va aloqani olib keldi.", 'Для кого и что внутри: раздел для родителей, расписание, фото и контакты.', 'Who for and what’s inside: a parents’ section, the schedule, photos and contact.'),
       L3("«Ko'rinishi?» bilan «Qanday ishlaydi?» esa saytni maktab ranglariga bo'yadi, tugmani kattalashadigan qildi.", 'Как выглядит и как ведёт себя: цвета школы и растущая кнопка.', 'How it looks and how it behaves: the school colours and a growing button.'),
       L3("Oxirida «Qoidalar?» qo'shildi: haqiqiy raqam turibdi, reklama esa yo'q. Ko'rdingizmi, bitta qatordan butun boshli sayt o'sib chiqdi!", 'И правила: настоящий номер, никакой рекламы. Из одной строки вырос целый сайт!', 'And the rules: the real number, no ads. One line grew into a whole site!')
     ],
-    done: L3("Demak, har bir savol saytga o'z bo'lagini qo'shar ekan. Bittasini tashlab ketsangiz, o'sha bo'lakni sun'iy intellekt taxmin qilib qo'yadi.", 'Значит, каждый вопрос даёт сайту свою часть. Пропустишь один — ИИ будет угадывать.', 'So every question gives the site its own part. Skip one, and the AI will guess it.'),
+    done: L3("Har bir savol saytga o'z bo'lagini qo'shadi. Tashlab ketsangiz — sun'iy intellekt taxmin qiladi.",
+          'Каждый вопрос добавляет сайту свою часть. Пропустишь — ИИ будет гадать.',
+          'Each question adds its own piece to the site. Skip one, and the AI guesses.'),
     asks: [L3("Qarang: bitta qator", 'Смотри: одна строка', 'Watch: one line'), L3('Qarang: nima va nega', 'Смотри: что и зачем', 'Watch: what and why'), L3('Qarang: kim uchun va ichida nima', 'Смотри: для кого и что внутри', 'Watch: who for and what’s inside'),
       L3("Qarang: ko'rinishi va qanday ishlaydi", 'Смотри: как выглядит и как ведёт себя', 'Watch: how it looks and behaves'), L3('Qarang: qoidalar', 'Смотри: правила', 'Watch: the rules')],
     askDone: L3("Yettita savol: to'liq sayt", 'Семь вопросов — целый сайт', 'Seven questions: a whole site')
@@ -265,7 +269,9 @@ const C = {
   st8: {
     eyebrow: L3('Ikkinchi prompt', 'Второй промпт', 'The second prompt'),
     card: { h: BUY, t: L3("«Sayt ajoyib! Faqat savol-javob bloki ham kerak. Qolganiga tegmang.»", '«Сайт отличный! Нужен только ещё блок вопросов и ответов. Остальное не трогайте».', '“The site is great! We just need a FAQ block too. Don’t touch the rest.”') },
-    say: L3("Maktabdan yana xabar keldi: sayt ularga juda yoqibdi, faqat bitta narsa yetishmayapti. Ikkinchi promptni yozing: nima qo'shilsin va qolgani o'zgarmasin.", 'Клиент посмотрел сайт и попросил ещё одно. Напиши второй промпт: что добавить и чтобы остальное не менялось.', 'The client saw the site and asked for one more thing. Write the second prompt: what to add, and that the rest stays the same.'),
+    say: L3("Maktabga sayt yoqdi, bitta narsa yetishmayapti. Ikkinchi promptni yozing: nima qo'shilsin, qolgani o'zgarmasin.",
+         'Школе сайт понравился, не хватает одного. Напиши второй промпт: что добавить, остальное не менять.',
+         'The school liked the site, but one thing’s missing. Write a second prompt: what to add, keep the rest.'),
     ph: L3("nimani o'zgartiramiz?", 'что изменить?', 'what to change?'),
     msgs: { faq: L3("Savol-javob bloki qo'shilmay qoldi, maktab esa aynan shuni kutyapti.", 'Блок вопросов и ответов не добавился. Клиент просил его.', 'The FAQ block wasn’t added. The client asked for it.') },
     hints: [
@@ -277,31 +283,11 @@ const C = {
     ok: L3("Ish bitdi! Savol-javob qo'shildi, qolgani joy-joyida. Festival sayti tayyor!", 'Огонь! Вопросы и ответы добавились, остальное на месте. Сайт фестиваля готов!', 'Awesome! The FAQ was added, and the rest stays. The festival site is ready!'),
     ask: L3('Ikkinchi promptni yozing', 'Напиши второй промпт', 'Write the second prompt')
   },
-  which: {
-    eyebrow: L3('Qaysi savol?', 'Какой вопрос?', 'Which question?'),
-    say: L3("Endi formulani qanchalik yaxshi bilishingizni sinab ko'ramiz. Kartochkada promptdan bitta qator turadi. Uni o'qing-da, bu qator qaysi savolga javob berishini tanlang.", 'Теперь большая проверка. Я называю строку промпта, а ты выбираешь: на какой вопрос она отвечает?', 'Now the big check. I name a prompt line, and you choose: which question does it answer?'),
-    card: L3('Prompt qatori', 'Строка промпта', 'Prompt line'),
-    ask: L3('Savolni tanlang', 'Выбери вопрос', 'Pick the question'),
-    hint1: L3("Qator nima haqida gapiryapti: sayt kim uchunligi, qanday ko'rinishi yoki nima bo'lishi haqidami?", 'О чём строка: для кого сайт, как выглядит или что происходит?', 'What’s the line about: who it’s for, how it looks or what happens?'),
-    hint2: L3("Ikkita savolni adashtirmang: qachon va nima bo'lishi «Qanday ishlaydi?» savoliga kiradi. Nima majburiy-u, nima mumkin emasligi esa «Qoidalar?» savoliga yoziladi.", 'Вспомни: «когда и что происходит» — это поведение; «обязательно и нельзя» — правила.', 'Remember: “when and what happens” is behaviour; “must and not allowed” is rules.'),
-    items: [
-      { t: L3("tugma ustiga kelganda rangi o'zgarsin", 'кнопка меняет цвет при наведении', 'the button changes colour on hover'), opts: [4, 5, 6], right: 5,
-        why: L3("Bu qatorda qachon va nima bo'lishi yozilgan, bunday gaplar «Qanday ishlaydi?» savoliga javob beradi.", 'Когда и что происходит — это поведение.', 'When and what happens: that’s behaviour.') },
-      { t: L3("12–14 yoshli o'quvchilar", 'школьники 12–14 лет', 'students aged 12–14'), opts: [0, 2, 1], right: 2,
-        why: L3("Bu qator saytni kimlar ko'rishini aytadi. Bu esa «Kim uchun?» savolining ishi.", 'Кто будет смотреть сайт — это «для кого».', 'Who will look at the site: that’s who it’s for.') },
-      { t: L3("chat bo'lmasin", 'без чата', 'no chat'), opts: [3, 6, 5], right: 6,
-        why: L3("«Chat bo'lmasin» nima mumkin emasligini aytadi. Bunday gaplar «Qoidalar?» savoliga yoziladi.", 'Нельзя — это правила.', 'Not allowed: that’s rules.') },
-      { t: L3('jadval, narxlar, aloqa', 'расписание, цены, контакты', 'schedule, prices, contact'), opts: [3, 4, 0], right: 3,
-        why: L3("Bu yerda saytning bloklari sanalgan. Bloklar esa «Ichida nima?» savoliga yoziladi.", 'Блоки — это «что внутри».', 'Blocks: that’s what’s inside.') },
-      { t: L3("bolalar to'garakka yozilsin", 'чтобы дети записывались в кружок', 'get kids to sign up for the club'), opts: [1, 2, 6], right: 1,
-        why: L3("Qator saytning maqsadini aytadi: bolalar yozilsin. Maqsad esa «Nega?» savoliga yoziladi.", 'Что должен сделать сайт — это «зачем».', 'What the site should do: that’s why.') }
-    ],
-    right: L3("Juda zo'r!", 'Точно!', 'Exactly!'),
-    ok: L3("Beshta qatorning hammasini o'z savoliga topib qo'ydingiz! Formulani yoddan bilar ekansiz.", 'Всё верно! Ты знаешь формулу наизусть.', 'All correct! You know the formula by heart.')
-  },
   det: {
     eyebrow: L3('Detektiv', 'Детектив', 'Detective'),
-    say: L3("Keyingi topshiriq haqiqiy detektivlar uchun. Har bir saytning promptidan bitta qator tushib qolgan. Qaysi biri ekan, topa olasizmi?", 'Теперь побудем детективами. В каждом из этих сайтов из промпта выпала одна строка. Какая?', 'Let’s be detectives. In each of these sites, one line is missing from the prompt. Which one?'),
+    say: L3("Detektiv o'yini! Har bir promptdan bitta qator tushib qolgan. Qaysi biri?",
+         'Игра в детектива! Из каждого промпта выпала одна строка. Какая?',
+         'Detective game! One line fell out of each prompt. Which one?'),
     ask: L3("Qaysi qator yo'q?", 'Какой строки нет?', 'Which line is missing?'),
     qWhich: L3("Qaysi savolga javob yozilmagan?", 'На какой вопрос нет ответа?', 'Which question has no answer?'),
     order: L3("Mijoz: ro'yxatdan o'tish, ko'k va oq, reklama yo'q", 'Клиент: запись, синий и белый, без рекламы', 'Client: sign-ups, blue and white, no ads'),
@@ -317,7 +303,9 @@ const C = {
   },
   own: {
     eyebrow: L3("O'z saytingiz", 'Твой сайт', 'Your site'),
-    say: L3("Festival sayti tayyor. Endi navbat sizga: o'z saytingizni yarating! Qanday sayt xohlasangiz, o'shani tanlang va unga yettita qator yozing. Bu sizning yakuniy loyihangiz bo'ladi.", 'А теперь твой сайт! Напиши семь строк для сайта, какой хочешь сам. Это твой финальный проект.', 'Now your own site! Write seven lines for any site you like. This is your final project.'),
+    say: L3("Endi o'z saytingiz — yakuniy loyiha! Xohlagan saytni tanlang va yettita qator yozing.",
+         'Теперь твой сайт — финальный проект! Выбери любой сайт и напиши семь строк.',
+         'Now your own site, the final project! Pick any site and write all seven lines.'),
     phWhat: L3('nima yaratasiz?', 'что создаёшь?', 'what are you making?'),
     phWhy: L3('sayt nima qilishi kerak?', 'что должен сделать сайт?', 'what should the site do?'),
     phWho: L3('sayt kim uchun?', 'для кого сайт?', 'who is the site for?'),
@@ -352,58 +340,15 @@ const C = {
     ok: L3("Voy, ajoyib chiqdi! Bu sizning to'liq promptingiz va o'z saytingiz. Endi uni yana bir pog'ona yaxshilaymiz.", 'Ого, классно! Это твой полный промпт и твой сайт. Теперь улучшим его ещё на шаг.', 'Wow, great! That’s your full prompt and your site. Now let’s make it one step better.'),
     ask: L3("O'z saytingiz uchun yettita qatorni yozing", 'Напиши семь строк для своего сайта', 'Write seven lines for your own site')
   },
-  ownfix: {
-    eyebrow: L3("O'z saytingizni yaxshilang", 'Улучши свой сайт', 'Improve your site'),
-    card: { h: L3('Sizning tanlovingiz', 'Твой выбор', 'Your choice'), t: L3("Saytingizga qarang. Nimani yaxshilash mumkin? Bitta-ikkita narsani tanlab, aniq tuzating.", 'Посмотри на свой сайт. Что можно улучшить? Выбери одну-две вещи и исправь их точно.', 'Look at your site. What could be better? Pick one or two things and fix them precisely.') },
-    say: L3("Endi o'z saytingizga mijozning ko'zi bilan qarang. Nimani yaxshilasa bo'ladi? Ikkinchi promptda nimani va qanday o'zgartirishni yozing, qolganini esa saqlab qoling.", 'Посмотри на свой сайт внимательно. Что можно улучшить? Напиши во втором промпте, что и как изменить, а остальное сохрани.', 'Look at your site carefully. What could be better? In the second prompt, write what to change and how, and keep the rest.'),
-    ph: L3('nima va qanday?', 'что и как?', 'what and how?'),
-    hints: [
-      L3("Bitta narsani tanlang: tugmanimi, sarlavhanimi, rangnimi yoki biror blokni.", 'Выбери одну вещь: кнопку, заголовок, цвет или блок.', 'Pick one thing: the button, the title, the colour or a block.'),
-      L3("Oldin nimani va qanday o'zgartirishni yozing, oxiriga esa «qolganini o'zgartirma»ni qo'shing.", 'Напиши что и как, в конце — «остальное не меняй».', 'Write what and how, and at the end “don’t change anything else”.'),
-      L3("Namunada ikkita tuzatish va oxirida «qolganini o'zgartirma» bor. Shunga o'xshatib yozing-da, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3("sarlavhani kattaroq qil, sharhlar blokini qo'sh, qolganini o'zgartirma", 'сделай заголовок больше, добавь блок отзывов, остальное не меняй', 'make the title bigger, add a reviews block, don’t change anything else'),
-    ok: L3("Saytingiz yana ham yaxshilandi, qolgani esa joyida! Endi siz haqiqiy sayt muallifisiz!", 'Класс! Твой сайт стал ещё лучше, остальное на месте. Ты настоящий автор сайта!', 'Great! Your site got even better, and the rest stays. You’re a real site author!'),
-    ask: L3('Ikkinchi promptni yozing', 'Напиши второй промпт', 'Write the second prompt')
-  },
-  q1: {
-    eyebrow: L3("To'g'rimi?", 'Верно или нет?', 'True or false?'),
-    say: L3("Modul ham tugab qolyapti! Butun modul bo'yicha beshta gap tayyorladim, ular kartochkada chiqadi. Qaysi biri to'g'ri-yu, qaysi biri noto'g'ri, ajratib bering.", 'Последняя проверка. Я говорю фразу, а ты выбираешь: верно или неверно?', 'The last check. I say a sentence, and you choose: true or false?'),
-    ask: L3("To'g'rimi yoki noto'g'rimi?", 'Верно или неверно?', 'True or false?'),
-    card: L3('Gap', 'Фраза', 'Statement'),
-    yes: L3("To'g'ri", 'Верно', 'True'),
-    no: L3("Noto'g'ri", 'Неверно', 'False'),
-    right: L3('Barakalla!', 'Точно!', 'Exactly!'),
-    hint1: L3("Gap nima haqida ekan: qisqa prompt haqidami, aniq ma'lumot haqidami yoki natijani tekshirish haqidami?", 'О чём фраза: о коротком промпте, о точных данных или о проверке результата?', 'What’s it about: a short prompt, exact details, or checking the result?'),
-    hint2: L3("Esingizdami: promptda aytilmagan narsani sun'iy intellekt o'zicha taxmin qiladi.", 'Вспомни: то, что не сказано, ИИ угадывает.', 'Remember: whatever isn’t said, the AI guesses.'),
-    items: [
-      { t: L3("Qisqa prompt yetarli: sun'iy intellekt qolganini o'zi o'ylab topadi.", 'Короткого промпта хватит: остальное ИИ придумает сам.', 'A short prompt is enough: the AI will think up the rest.'), right: false,
-        why: L3("Qolganini u taxmin qiladi, natija esa mijoz xohlagandek chiqmaydi. Festival saytida buni o'z ko'zingiz bilan ko'rdingiz-ku!", 'Он угадывает, и результат выходит не таким, как хотел клиент.', 'It guesses, and the result isn’t what the client wanted.') },
-      { t: L3("Yaxshi promptda yettita savolga javob bor.", 'В хорошем промпте есть ответы на семь вопросов.', 'A good prompt answers seven questions.'), right: true,
-        why: L3("Yettita savol bor: nima, nega, kim uchun, ichida nima, ko'rinishi, qanday ishlaydi va qoidalar.", 'Верно: что, зачем, для кого, что внутри, как выглядит, как ведёт себя, правила.', 'Right: what, why, who for, what’s inside, how it looks, how it behaves, rules.') },
-      { t: L3("Telefon raqami va manzilni sun'iy intellekt o'zi to'g'ri biladi.", 'Номер телефона и адрес ИИ сам знает правильно.', 'The AI knows the right phone number and address by itself.'), right: false,
-        why: L3("Aslida u ularni o'zicha to'qib chiqaradi. Aniq raqam va manzilni promptga siz yozasiz.", 'На самом деле он их выдумает. Точные данные пишешь ты.', 'Actually it makes them up. You write the exact details.') },
-      { t: L3("Natijani buyurtma bilan solishtirib, ikkinchi promptda aniq tuzatamiz.", 'Сверяем результат с заказом и точно исправляем вторым промптом.', 'We check the result against the order and fix it precisely with a second prompt.'), right: true,
-        why: L3("Ish shunday boradi: tekshiramiz, tuzatamiz va yana tekshiramiz.", 'Верно: проверяем, исправляем, снова проверяем.', 'Right: check, fix, check again.') },
-      { t: L3("Saytning muallifi siz: siz o'ylaysiz, yozasiz va tekshirasiz.", 'Автор сайта — ты: ты думаешь, пишешь и проверяешь.', 'You are the site’s author: you think, write and check.'), right: true,
-        why: L3("Muallif siz, sun'iy intellekt esa bu ishda yordamchingiz.", 'Верно, а ИИ — помощник.', 'Right, and the AI is the helper.') }
-    ],
-    ok: L3("Birorta gapda adashmadingiz! Sun'iy intellekt bilan qanday ishlashni yaxshi bilasiz.", 'Всё верно! Ты правильно работаешь с ИИ.', 'All correct! You work with the AI the right way.')
-  },
   fin: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
     say: [
-      { text: L3("Choyim allaqachon sovib qoldi! Bugun dam olaman, asosiy ishni sun'iy intellekt qiladi, deb o'ylagandim. Mana sizga qiziq: bitta qatorimdan butunlay boshqa festival chiqdi! Asosiy ishni aslida siz qildingiz: mijozni tushundingiz, aniq yozdingiz, tekshirdingiz va yaxshiladingiz. Sun'iy intellekt esa yordamchi, xolos. Demak, men noto'g'ri o'ylagan ekanman.",
-        'Вернёмся к загадке. Я думал, главную работу делает ИИ, а мне остаётся нажать кнопку. Но из одной строки вышел чужой фестиваль! Главную работу сделал ты: понял клиента, написал точно, проверил и улучшил. А ИИ — помощник. Я ошибся.',
-        'Back to the riddle. I thought the AI does the main work and all I do is press the button. But one line gave us someone else’s festival! You did the main work: you understood the client, wrote precisely, checked and improved. The AI is the helper. I was wrong.'), k: 'riddle' },
-      { text: L3("Mana, sizning yakuniy loyihangiz: o'zingiz yozgan prompt va o'zingiz yaratgan sayt.", 'Смотри, это твой финальный проект: твой промпт и твой сайт.', 'Look, this is your final project: your prompt and your site.'), k: 'own' },
-      { text: L3("Oldin o'ylaymiz: mijoz aslida nimani xohlaydi?", 'Думай: чего хочет клиент?', 'Think: what does the client want?'), k: 'think' },
-      { text: L3("Keyin aniq yozamiz va yettita savolning hammasiga javob beramiz.", 'Пиши точно: семь вопросов.', 'Write precisely: seven questions.'), k: 'write' },
-      { text: L3("Natija chiqqach, tekshiramiz: hammasi buyurtmadagidekmi?", 'Проверяй: результат как в заказе?', 'Check: does the result match the order?'), k: 'check' },
-      { text: L3("Kerak bo'lsa, ikkinchi prompt bilan yaxshilaymiz va «qolganini o'zgartirma» deyishni unutmaymiz.", 'Улучшай: второй промпт и «остальное не меняй».', 'Improve: a second prompt and “don’t change anything else”.'), k: 'fix' },
-      { text: L3("Uyga vazifa: promptingizni haqiqiy sun'iy intellektga yuboring, saytingizni yarating va uni do'stlaringizga ko'rsating. Modul ham shu bilan tugadi, siz juda zo'r ishladingiz. Ko'rishguncha!",
-        'Домашнее задание: отправь свой промпт настоящему ИИ, сделай свой сайт и покажи друзьям. Модуль пройден — отличная работа! До встречи!',
-        'Homework: send your prompt to a real AI, make your site and show it to your friends. The module is complete, and you did a great job. See you!') }
+      { text: L3("Choyni ichib bo'ldim va tushundim: bitta qator — chala sayt. Yettita savol — sizning saytingiz!",
+             'Я допил чай и понял: одна строка — недоделанный сайт. Семь вопросов — твой сайт!',
+             'I finished my tea and got it: one line makes a half-done site. Seven questions make your site!'), k: 'riddle' },
+      { text: L3("Mana yakuniy promptingiz va saytingiz!", 'Вот твой финальный промпт и сайт!', 'Here’s your final prompt and your site!'), k: 'own' },
+      { text: L3("Siz endi sun'iy intellektga aniq topshiriq yozasiz va natijani yaxshilay olasiz.", 'Теперь ты пишешь ИИ точное задание и умеешь улучшать результат.', 'Now you can write the AI an exact task and improve the result.'), k: 'write' },
+      { text: L3("Modul tugadi, barakalla! Keyingi modul — Bootstrap.", 'Модуль закончен, молодец! Следующий модуль — Bootstrap.', 'The module is done, well done! Next module: Bootstrap.') }
     ],
     roles: {
       think: L3("o'ylang: mijoz nimani xohlaydi", 'думай: чего хочет клиент', 'think: what the client wants'),
@@ -414,6 +359,25 @@ const C = {
     roleH: { think: L3("O'ylang", 'Думай', 'Think'), write: L3('Yozing', 'Пиши', 'Write'), check: L3('Tekshiring', 'Проверяй', 'Check'), fix: L3('Yaxshilang', 'Улучшай', 'Improve') },
     hw: L3("Promptingizni haqiqiy sun'iy intellektga yuboring, saytingizni yarating va do'stlaringizga ko'rsating.", 'Отправь свой промпт настоящему ИИ, сделай свой сайт и покажи друзьям.', 'Send your prompt to a real AI, make your site and show it to your friends.'),
     ask: L3('Loyihangizga qarang', 'Посмотри на свой проект', 'Look at your project')
+  },
+  stA: {
+    say: L3("Birinchi bekatlar: «Nima?» va «Nega?». Mijozning xabarini o'qing: qanaqa festival?",
+         'Первые станции: «Что?» и «Зачем?». Прочитай сообщение клиента: какой фестиваль?',
+         'First stops: “What?” and “Why?”. Read the client’s message: what kind of festival?'),
+    mid: L3("Endi «Nega?» — sayt nima qilsin?", 'Теперь «Зачем?» — что должен делать сайт?', 'Now “Why?”: what should the site do?')
+  },
+  stD: {
+    say: L3("Oxirgi bekat — «Qoidalar?». Nima majburiy, nima mumkin emas? Xabardan toping.",
+         'Последняя станция — «Правила?». Что обязательно, что нельзя? Найди в сообщении.',
+         'Last stop: “Rules?”. What’s required, what’s not allowed? Find it in the message.')
+  },
+  stB: {
+    say: L3("«Kim uchun?» — xabardan yoshini va kimligini toping.", '«Для кого?» — найди в сообщении возраст и кто они.', '“Who for?”: find the age and who they are in the message.'),
+    mid: L3("Endi «Ichida nima?» — bloklarni xabardagi tartibda yozing.", 'Теперь «Что внутри?» — блоки в порядке из сообщения.', 'Now “What’s inside?”: write the blocks in the message’s order.')
+  },
+  stC: {
+    say: L3("Sayt kiyinadi: «Ko'rinishi?». Qaysi qator mijozga mos?", 'Сайт одевается: «Как выглядит?». Какая строка подходит клиенту?', 'The site gets dressed: “Look?”. Which line suits the client?'),
+    mid: L3("Endi «Qanday ishlaydi?» — qachon, nima va nima bo'ladi.", 'Теперь «Как работает?» — когда, что и что происходит.', 'Now “How does it work?”: when, what and what happens.')
   }
 };
 

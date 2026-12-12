@@ -81,13 +81,6 @@ function S3({ p }) {
   return <TaskScreen p={p} c={c} T={T} rows={[txtRow(T.vals[0], 0), txtRow(T.vals[1], 1), fieldRow(T, 2, 2, c.ph, 80)]} before={{ what: T.vals[0], why: T.vals[1], who: '' }} />;
 }
 // S4. ЗАКРЕПЛЕНИЕ — какое «Kim uchun?» точнее.
-function S4({ p }) {
-  const pick = usePick();
-  const c = C.s4;
-  return <RoundsScreen p={p} c={c} id="s4" keyOf={(it) => it.right} ansOf={(it) => pick(it[it.right])}
-    opts={() => ['a', 'b']} optLabel={(v, it) => pick(it[v])}
-    body={() => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>{pick(c.q)}</p></div>} />;
-}
 // S5. ПОКАЗ интересов — книжная выставка: возраст → + комиксы → + приключения → игры и подарки.
 function S5({ p }) {
   const pick = usePick();
@@ -110,25 +103,18 @@ function S6({ p }) {
 }
 // S7. ЗАКРЕПЛЕНИЕ — в какую строку фраза: «Nima?», «Nega?» или «Kim uchun?».
 const QI = { what: 0, why: 1, who: 2 };
-function S7({ p }) {
+// QZ. БЫСТРАЯ ПРОВЕРКА (11.12.2026): 2 раунда «что точнее» (s4) + 2 «в какую строку» (s7).
+function Qz({ p }) {
   const pick = usePick();
-  const c = C.s7;
-  return <RoundsScreen p={p} c={c} id="s7" keyOf={(it) => it.right} ansOf={(it) => pick(FORMULA[QI[it.right]])}
-    opts={() => ['what', 'why', 'who']} optLabel={(v) => pick(FORMULA[QI[v]])}
-    body={(it) => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>«{pick(it.t)}»</p></div>} />;
+  const c4 = C.s4, c7 = C.s7;
+  const card = (c, t) => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>{t}</p></div>;
+  return <MixScreen p={p} c={C.qz} id="qz" defs={[
+    { c: c4, take: [0, 1], keyOf: (it) => it.right, ansOf: (it) => pick(it[it.right]), opts: () => ['a', 'b'], optLabel: (v, it) => pick(it[v]), body: () => card(c4, pick(c4.q)) },
+    { c: c7, take: [c7.items.find((it) => it.right === 'why'), c7.items.find((it) => it.right === 'what')], keyOf: (it) => it.right,
+      ansOf: (it) => pick(FORMULA[QI[it.right]]), opts: () => ['what', 'why', 'who'], optLabel: (v) => pick(FORMULA[QI[v]]), body: (it) => card(c7, '«' + pick(it.t) + '»') }
+  ]} />;
 }
 // S8. САМ (перенос) — столовая района: заказывают бабушки и дедушки.
-function S8({ p }) {
-  const pick = usePick();
-  const c = C.s8;
-  const T = usePromptTask('s8', c, [pick(c.what), pick(c.why), ''], (pr) => {
-    const e = whoIssue(pr.who, c);
-    if (e) return e;
-    const a = audOf(pr.who);
-    return a.key === 'old' || a.also === 'old' ? null : c.msgs.other;
-  }, null, K3);
-  return <TaskScreen p={p} c={c} T={T} rows={[txtRow(T.vals[0], 0), txtRow(T.vals[1], 1), fieldRow(T, 2, 2, c.ph, 80)]} before={{ what: T.vals[0], why: T.vals[1], who: '' }} />;
-}
 // S9. ПОКАЗ двух аудиторий — лагерь: дети → родители → дети и родители.
 function S9({ p }) {
   const pick = usePick();
@@ -153,39 +139,10 @@ function S10({ p }) {
   return <TaskScreen p={p} c={c} T={T} rows={[txtRow(T.vals[0], 0), txtRow(T.vals[1], 1), fieldRow(T, 2, 2, c.ph, 110)]} before={{ what: T.vals[0], why: T.vals[1], who: '' }} />;
 }
 // G1. ИИ УГАДАЛ НЕ ТО — без «Kim uchun?» ИИ сам решил «для взрослых» (метки «Taxmin»), а кружок — для малышей 5–7.
-function G1({ p }) {
-  const pick = usePick();
-  const c = C.g1;
-  const T = usePromptTask('g1', c, [pick(c.what), pick(c.why), ''], (pr) => {
-    const e = whoIssue(pr.who, c);
-    if (e) return e;
-    const a = audOf(pr.who);
-    if (a.key === 'adult') return c.msgs.guess;
-    return a.key === 'kids' ? null : c.msgs.other;
-  }, null, K3);
-  const guess = aiSite(pick, { what: pick(c.what), why: pick(c.why), who: pick(c.guess) });
-  const shown = T.sent ? aiSite(pick, T.sent) : guess;
-  return (
-    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={T.speaker} done={T.canGo} hint={hintAt(Math.min(3, T.lad.lv + 1), c.hints) || c.ask} nav={navOf(p, T.canGo)}>
-      <Sheet cls="a1-sheet">
-        <KzAsk text={T.solved ? c.ok : c.ask} hint={T.solved ? null : (T.msg || hintAt(T.lad.lv, c.hints))} err={!!T.msg} />
-        <div className="kz-scene a1-scene">
-          <div className="kz-col a1-left">
-            <TaskCard c={c} />
-            <PromptEditor rows={[txtRow(T.vals[0], 0), txtRow(T.vals[1], 1), fieldRow(T, 2, 2, c.ph, 80)]} send={!T.solved ? <SendBtn T={T} /> : null} />
-            {!T.solved && T.lad.lv >= 3 ? <HelpCode code={pick(c.sample)} /> : null}
-          </div>
-          <div className="kz-col a1-right"><AiBrowser site={shown} busy={T.busy}
-            pins={T.sent ? pinsOf(shown) : [{ sel: '.badge', q: c.guessTag, cls: 'is-guess' }, { sel: '.sub', q: c.guessTag, cls: 'is-guess' }]} /></div>
-        </div>
-      </Sheet>
-    </StageB>
-  );
-}
 // DET. ДЕТЕКТИВ: для кого этот сайт (дети / родители / пожилые) и какое «Kim uchun?» дало сайт (A / B / C).
 function Det({ p }) {
   const pick = usePick();
-  const c = C.det;
+  const c = Object.assign({}, C.det, { items: C.det.items.filter((it) => it.right !== 'old') });   // 3 раунда (11.12.2026)
   const siteOf = (s) => aiSite(pick, { what: pick(s.what), why: pick(s.why), who: pick(s.who) });
   return <RoundsScreen pickCards={(it) => it.type === 'which'} p={p} c={c} id="det" keyOf={(it) => it.right}
     ansOf={(it) => (it.type === 'which' ? it.right.toUpperCase() : pick(c.whom[it.right]))}
@@ -208,37 +165,7 @@ function Det({ p }) {
     ))} />;
 }
 // S12. ИСПРАВЬ «hamma uchun» Коди — сервер Minecraft: игроки 10–13 лет, любят строить.
-function S12({ p }) {
-  const pick = usePick();
-  const c = C.s12;
-  const T = usePromptTask('s12', c, [pick(c.what), pick(c.why), pick(c.bad)], (pr) => {
-    const e = whoIssue(pr.who, c);
-    if (e) return e;
-    const a = audOf(pr.who);
-    if (!young(a)) return c.msgs.other;
-    if (!hasLike(a, ['build'])) return c.msgs.noLike;
-    return null;
-  }, 'embarrassed', K3);
-  return <TaskScreen p={p} c={c} T={T} rows={[txtRow(T.vals[0], 0), txtRow(T.vals[1], 1), fieldRow(T, 2, 2, c.ph, 110, true)]} before={{ what: pick(c.what), why: pick(c.why), who: pick(c.bad) }} />;
-}
 // S13. С НУЛЯ — выставка роботов: все три строки.
-function S13({ p }) {
-  const pick = usePick();
-  const c = C.s13;
-  const T = usePromptTask('s13', c, ['', '', ''], (pr) => {
-    if (!pr.what) return c.msgs.noWhat;
-    if (!has(pr.what, /robot|робот/)) return c.msgs.topic;
-    if (!has(pr.what, RE_KIND)) return c.msgs.kind;
-    if (!pr.why) return c.msgs.noWhy;
-    if (has(pr.why, RE_PRETTY) && !anyGoal(pr.why)) return c.msgs.pretty;
-    if (!(has(pr.why, RE_COME) || has(pr.why, RE_TELL) || has(pr.why, RE_JOIN))) return c.msgs.goal;
-    if (!pr.who) return c.msgs.noWho;
-    const e = whoIssue(pr.who, c);
-    if (e) return e;
-    return young(audOf(pr.who)) ? null : c.msgs.other;
-  }, null, K3);
-  return <TaskScreen p={p} c={c} T={T} rows={[fieldRow(T, 0, 0, c.phWhat, 60), fieldRow(T, 1, 1, c.phWhy, 90), fieldRow(T, 2, 2, c.phWho, 110)]} />;
-}
 // S14. СВОЙ САЙТ — все три строки, своя аудитория.
 function S14({ p }) {
   const pick = usePick();
@@ -255,13 +182,6 @@ function S14({ p }) {
   return <TaskScreen p={p} c={c} T={T} rows={[fieldRow(T, 0, 0, c.phWhat, 60), fieldRow(T, 1, 1, c.phWhy, 90), fieldRow(T, 2, 2, c.phWho, 110)]} later={3} />;
 }
 // Q1. ВЕРНО ИЛИ НЕТ — пять фраз урока.
-function Q1({ p }) {
-  const pick = usePick();
-  const c = C.q1;
-  return <RoundsScreen p={p} c={c} id="q1" keyOf={(it) => it.right} ansOf={(it) => pick(it.right ? c.yes : c.no)}
-    opts={() => [true, false]} optLabel={(v) => pick(v ? c.yes : c.no)}
-    body={(it) => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>{pick(it.t)}</p></div>} />;
-}
 // FIN. ВЫВОД — разгадка: сайт «для всех» — ни для кого; свой промпт из трёх строк и сайт; домашка.
 function Fin({ p }) {
   const pick = usePick();
@@ -306,14 +226,14 @@ function Fin({ p }) {
 // =============================================================================
 // РЕЕСТР И КОРЕНЬ
 // =============================================================================
-const SCREENS = [
+const SCREENS = [   // 11 экранов (11.12.2026, docs/resheniya-ai/urok-02/03-reshenie.md)
   { id: 's1', code: 'HOOK', Comp: S1 },
-  { id: 's2', code: 'SHOW', Comp: S2 }, { id: 's3', code: 'LEVEL-1', Comp: S3 }, { id: 's4', code: 'CHECK-1', Comp: S4 },
-  { id: 's5', code: 'SHOW', Comp: S5 }, { id: 's6', code: 'LEVEL-2', Comp: S6 }, { id: 's7', code: 'CHECK-2', Comp: S7 },
-  { id: 's8', code: 'LEVEL-3', Comp: S8 }, { id: 's9', code: 'SHOW', Comp: S9 }, { id: 's10', code: 'LEVEL-3B', Comp: S10 },
-  { id: 'g1', code: 'LEVEL-G', Comp: G1 }, { id: 'det', code: 'CHECK-3', Comp: Det },
-  { id: 's12', code: 'LEVEL-4', Comp: S12 }, { id: 's13', code: 'LEVEL-W', Comp: S13 }, { id: 's14', code: 'LEVEL-5', Comp: S14 },
-  { id: 'q1', code: 'QUIZ', Comp: Q1 },
+  { id: 's2', code: 'SHOW', Comp: S2 }, { id: 's3', code: 'LEVEL-1', Comp: S3 },
+  { id: 's5', code: 'SHOW', Comp: S5 }, { id: 's6', code: 'LEVEL-2', Comp: S6 },
+  { id: 'qz', code: 'CHECK-1', Comp: Qz },
+  { id: 's9', code: 'SHOW', Comp: S9 }, { id: 's10', code: 'LEVEL-3', Comp: S10 },
+  { id: 'det', code: 'CHECK-3', Comp: Det },
+  { id: 's14', code: 'LEVEL-5', Comp: S14 },
   { id: 'fin', code: 'ACHIEVEMENT', Comp: Fin }
 ];
 // «Повторить» стирает только экран; свой промпт ученика (pr_s14) остаётся.

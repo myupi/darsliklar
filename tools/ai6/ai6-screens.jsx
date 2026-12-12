@@ -83,8 +83,8 @@ const ruleSteps = (pick, c, list) => list.map((x, i) => {
 // S2. ПОКАЗ «нельзя» — кружок танцев: пусто → без окна → без скидки → без чата.
 function S2({ p }) {
   const pick = usePick();
-  const c = C.s2;
-  return <AiShow p={p} c={c} id="s2" steps={ruleSteps(pick, c, [null, c.r1, c.r2, c.r3])} />;
+  const c = Object.assign({}, C.s2, { asks: [C.s2.asks[0], C.s2.asks[1], C.s2.asks[3]] });   // 3 шага (11.12.2026)
+  return <AiShow p={p} c={c} id="s2" steps={ruleSteps(pick, c, [null, c.r1, c.r3])} />;
 }
 // S3. САМ — клуб плавания: без окна и скидки.
 function S3({ p }) {
@@ -100,18 +100,11 @@ function S3({ p }) {
   return <TaskScreen p={p} c={c} T={T} rows={rows6(T).concat(fieldRow(T, 6, 6, c.ph, 160))} before={beforeOf(T)} pinOpts={PIN_R.concat([false])} />;
 }
 // S4. ЗАКРЕПЛЕНИЕ — какое правило точнее.
-function S4({ p }) {
-  const pick = usePick();
-  const c = C.s4;
-  return <RoundsScreen p={p} c={c} id="s4" keyOf={(it) => it.right} ansOf={(it) => pick(it[it.right])}
-    opts={() => ['a', 'b']} optLabel={(v, it) => pick(it[v])}
-    body={() => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>{pick(c.q)}</p></div>} />;
-}
 // S5. ПОКАЗ «обязательно» — кафе: выдуманный номер → настоящий → адрес → Telegram.
 function S5({ p }) {
   const pick = usePick();
-  const c = C.s5;
-  return <AiShow p={p} c={c} id="s5" steps={ruleSteps(pick, c, [c.r0, c.r1, c.r2, c.r3])} />;
+  const c = Object.assign({}, C.s5, { asks: C.s5.asks.slice(0, 3) });   // 3 шага (11.12.2026)
+  return <AiShow p={p} c={c} id="s5" steps={ruleSteps(pick, c, [c.r0, c.r1, c.r2])} />;
 }
 // S6. САМ — курс роботов: телефон и адрес обязательно.
 function S6({ p }) {
@@ -127,64 +120,29 @@ function S6({ p }) {
   return <TaskScreen p={p} c={c} T={T} rows={rows6(T).concat(fieldRow(T, 6, 6, c.ph, 160))} before={beforeOf(T)} pinOpts={PIN_R.concat([false])} />;
 }
 // S7. ЗАКРЕПЛЕНИЕ — слова клиента: обязательно или нельзя.
-function S7({ p }) {
-  const pick = usePick();
-  const c = C.s7;
-  return <RoundsScreen p={p} c={c} id="s7" keyOf={(it) => it.right} ansOf={(it) => pick(SIDE_L[it.right])}
-    opts={() => ['must', 'no']} optLabel={(v) => pick(SIDE_L[v])}
-    body={(it) => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>{pick(it.t)}</p></div>} />;
-}
 // S8. ПОКАЗ ограничений — шахматный кружок: одна кнопка → не больше 3 блоков.
+// QZ. БЫСТРАЯ ПРОВЕРКА (11.12.2026, после показа s8): 2 раунда «что точнее» (s4) + 2 «majburiy, mumkin emas или chegara» (s7 + новый).
+function Qz({ p }) {
+  const pick = usePick();
+  const c4 = C.s4, c7 = Object.assign({}, C.s7, { ask: C.qz.ask3, hint1: C.qz.hint31, hint2: C.qz.hint32 });   // в проверке три ответа — задание и подсказки про все три
+  const card = (c, t) => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>{t}</p></div>;
+  return <MixScreen p={p} c={C.qz} id="qz" defs={[
+    { c: c4, take: [0, 1], keyOf: (it) => it.right, ansOf: (it) => pick(it[it.right]), opts: () => ['a', 'b'], optLabel: (v, it) => pick(it[v]), body: () => card(c4, pick(c4.q)) },
+    { c: c7, take: [0, C.qz.lim], keyOf: (it) => it.right, ansOf: (it) => pick(SIDE_L[it.right]), opts: () => ['must', 'no', 'lim'], optLabel: (v) => pick(SIDE_L[v]), body: (it) => card(c7, pick(it.t)) }
+  ]} />;
+}
 function S8({ p }) {
   const pick = usePick();
-  const c = C.s8;
-  return <AiShow p={p} c={c} id="s8" steps={ruleSteps(pick, c, [c.r0, c.r1, c.r2])} />;
+  // Ограничения и правила из письма клиента — один показ (11.12.2026): шахматный клуб → курс английского с письмом.
+  const c10 = C.s10;
+  const c = Object.assign({}, C.s8, { asks: C.s8.asks.slice(0, 3).concat(c10.asks[3]) });
+  const steps = ruleSteps(pick, C.s8, [C.s8.r0, C.s8.r1, C.s8.r2]).concat(ruleSteps(pick, c10, [c10.r3]).map((x) => Object.assign(x, { card: c10.card.t ? c10.card : null })));
+  return <AiShow p={p} c={c} id="s8" steps={steps} />;
 }
 // S9. САМ — выставка: не больше 2 блоков, одна кнопка.
-function S9({ p }) {
-  const pick = usePick();
-  const c = C.s9;
-  const T = usePromptTask('s9', c, initOf(pick, c), (pr) => {
-    const e = ruleIssue(pr.rules, c);
-    if (e) return e;
-    const r = rulesOf(pr.rules);
-    if (!r.max || r.max > 2) return c.msgs.max;
-    return r.one ? null : c.msgs.one;
-  }, null, K7);
-  return <TaskScreen p={p} c={c} T={T} rows={rows6(T).concat(fieldRow(T, 6, 6, c.ph, 160))} before={beforeOf(T)} pinOpts={PIN_R.concat([false])} />;
-}
 // S10. ПОКАЗ заказа клиента — сообщение курса английского превращается в правила.
-function S10({ p }) {
-  const pick = usePick();
-  const c = C.s10;
-  return <AiShow p={p} c={c} id="s10" steps={ruleSteps(pick, c, [null, c.r1, c.r2, c.r3])} />;
-}
 // S11. САМ — сообщение директора лагеря: номер, без скидки и чата, одна кнопка.
-function S11({ p }) {
-  const pick = usePick();
-  const c = C.s11;
-  const T = usePromptTask('s11', c, initOf(pick, c), (pr) => {
-    const e = ruleIssue(pr.rules, c);
-    if (e) return e;
-    const r = rulesOf(pr.rules);
-    if (!phoneIs(r, '+998 95 200 30 40')) return c.msgs.phone;
-    if (!r.no.sale) return c.msgs.sale;
-    if (!r.no.chat) return c.msgs.chat;
-    return r.one ? null : c.msgs.one;
-  }, null, K7);
-  return <TaskScreen p={p} c={c} T={T} rows={rows6(T).concat(fieldRow(T, 6, 6, c.ph, 200))} before={beforeOf(T)} pinOpts={PIN_R.concat([false])} />;
-}
 // G1. ВЫДУМАННЫЙ НОМЕР — Коди написал «telefon raqami» без номера; ИИ выдумал его.
-function G1({ p }) {
-  const pick = usePick();
-  const c = C.g1;
-  const T = usePromptTask('g1', c, initOf(pick, c, pick(c.bad)), (pr) => {
-    const e = ruleIssue(pr.rules, c);
-    if (e) return e;
-    return phoneIs(rulesOf(pr.rules), '+998 93 777 12 12') ? null : c.msgs.phone;
-  }, 'embarrassed', K7);
-  return <TaskScreen p={p} c={c} T={T} rows={rows6(T).concat(fieldRow(T, 6, 6, c.ph, 160, true))} before={beforeOf(T, pick(c.bad))} pinOpts={PIN_R.concat([false])} />;
-}
 // DET. ДЕТЕКТИВ: какие правила дали этот сайт (A/B/C).
 function Det({ p }) {
   const pick = usePick();
@@ -204,21 +162,6 @@ function Det({ p }) {
     )} />;
 }
 // S12. ИСПРАВЬ «hammasi tushunarli» Коди — цветочный магазин из крючка.
-function S12({ p }) {
-  const pick = usePick();
-  const c = C.s12;
-  const c1 = C.s1;
-  const T = usePromptTask('s12', c, initOf(pick, c1, pick(c1.rules)), (pr) => {
-    if (!pr.rules) return M.empty;
-    const r = rulesOf(pr.rules);
-    if (r.vague) return c.msgs.vague;
-    if (r.none) return M.none;
-    if (!r.no.sale) return c.msgs.sale;
-    if (!r.no.popup) return c.msgs.popup;
-    return phoneIs(r, '+998 97 300 40 50') ? null : c.msgs.phone;
-  }, 'embarrassed', K7);
-  return <TaskScreen p={p} c={c} T={T} rows={rows6(T).concat(fieldRow(T, 6, 6, C.s6.ph, 200, true))} before={beforeOf(T, pick(c1.rules))} pinOpts={PIN_R.concat([false])} />;
-}
 // S13. ВСЕ ПРАВИЛА — курс гитары: номер и Telegram, без чата и скидки, не больше 3 блоков.
 function S13({ p }) {
   const pick = usePick();
@@ -260,13 +203,6 @@ function S14({ p }) {
   return <TaskScreen p={p} c={c} T={T} rows={[fieldRow(T, 0, 0, c.phWhat, 60), fieldRow(T, 1, 1, c.phWhy, 90), fieldRow(T, 2, 2, c.phWho, 90), fieldRow(T, 3, 3, c.phIn, 120), fieldRow(T, 4, 4, c.phLook, 120), fieldRow(T, 5, 5, c.phBeh, 160), fieldRow(T, 6, 6, c.phRules, 200)]} later={7} />;
 }
 // Q1. ВЕРНО ИЛИ НЕТ — пять фраз урока.
-function Q1({ p }) {
-  const pick = usePick();
-  const c = C.q1;
-  return <RoundsScreen p={p} c={c} id="q1" keyOf={(it) => it.right} ansOf={(it) => pick(it.right ? c.yes : c.no)}
-    opts={() => [true, false]} optLabel={(v) => pick(v ? c.yes : c.no)}
-    body={(it) => <div className="a1-q-card kz-a-drop"><span className="a1-card-h">{pick(c.card)}</span><p>{pick(it.t)}</p></div>} />;
-}
 // FIN. ВЫВОД — разгадка: ИИ не знает клиента; свой промпт из семи строк; домашка.
 const QI = { what: 0, why: 1, who: 2, in: 3, look: 4, beh: 5, rules: 6 };
 function Fin({ p }) {
@@ -312,15 +248,17 @@ function Fin({ p }) {
 // =============================================================================
 // РЕЕСТР И КОРЕНЬ
 // =============================================================================
-const SCREENS = [
+const SCREENS = [   // 11 экранов (11.12.2026, docs/resheniya-ai/urok-06/03-reshenie.md)
   { id: 's1', code: 'HOOK', Comp: S1 },
-  { id: 's2', code: 'SHOW', Comp: S2 }, { id: 's3', code: 'LEVEL-1', Comp: S3 }, { id: 's4', code: 'CHECK-1', Comp: S4 },
-  { id: 's5', code: 'SHOW', Comp: S5 }, { id: 's6', code: 'LEVEL-2', Comp: S6 }, { id: 's7', code: 'CHECK-2', Comp: S7 },
-  { id: 's8', code: 'SHOW', Comp: S8 }, { id: 's9', code: 'LEVEL-3', Comp: S9 },
-  { id: 's10', code: 'SHOW', Comp: S10 }, { id: 's11', code: 'LEVEL-3B', Comp: S11 },
-  { id: 'g1', code: 'LEVEL-G', Comp: G1 }, { id: 'det', code: 'CHECK-3', Comp: Det },
-  { id: 's12', code: 'LEVEL-4', Comp: S12 }, { id: 's13', code: 'LEVEL-W', Comp: S13 }, { id: 's14', code: 'LEVEL-5', Comp: S14 },
-  { id: 'q1', code: 'QUIZ', Comp: Q1 },
+  { id: 's2', code: 'SHOW', Comp: S2 },
+  { id: 's3', code: 'LEVEL-1', Comp: S3 },
+  { id: 's5', code: 'SHOW', Comp: S5 },
+  { id: 's6', code: 'LEVEL-2', Comp: S6 },
+  { id: 's8', code: 'SHOW', Comp: S8 },
+  { id: 'qz', code: 'CHECK-1', Comp: Qz },
+  { id: 's13', code: 'LEVEL-3', Comp: S13 },
+  { id: 'det', code: 'CHECK-3', Comp: Det },
+  { id: 's14', code: 'LEVEL-5', Comp: S14 },
   { id: 'fin', code: 'ACHIEVEMENT', Comp: Fin }
 ];
 // «Повторить» стирает только экран; свой промпт ученика (pr_s14) остаётся.

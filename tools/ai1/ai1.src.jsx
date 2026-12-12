@@ -88,18 +88,18 @@ const BUY = L3('Buyurtma', 'Заказ', 'Request');
 const C = {
   s1: {
     eyebrow: L3('Nima va nega?', 'Что и зачем?', 'What and why?'),
-    say: L3("Salom! Bugundan boshlab saytlarni sun'iy intellekt bilan birga yaratamiz. Buning uchun unga topshiriq yozib beramiz, bunday topshiriqni prompt deyishadi. Men birinchi promptimni yozib qo'ydim: «Futbol haqida sayt qil». Qani, «Yuborish»ni bosing-chi, nima chiqarkin?",
-      'Привет! С сегодняшнего дня делаем сайты вместе с ИИ. Мы пишем ему задание, то есть промпт. Я уже написал свой первый промпт: «Сделай сайт про футбол». Нажми «Отправить» — посмотрим, что выйдет!',
-      'Hi! From today we build sites together with AI. We write it a task, that is, a prompt. I’ve written my first prompt: “Make a site about football.” Tap “Send” and let’s see what comes out!'),
+    say: L3("Salom! Bugun saytni sun'iy intellekt bilan yaratamiz. Unga prompt, ya'ni topshiriq yozamiz. Mening promptim tayyor — «Yuborish»ni bosing!",
+           'Привет! Сегодня делаем сайт вместе с ИИ. Ему пишут промпт — то есть задание. Мой промпт готов — нажми «Отправить»!',
+           'Hi! Today we build a site with AI. We write it a prompt, that is, a task. My prompt is ready: tap “Send”!'),
     vague: L3('Futbol haqida sayt qil.', 'Сделай сайт про футбол.', 'Make a site about football.'),
     topic: L3('Futbol', 'Футбол', 'Football'),
     empty: L3("Bu yerda sun'iy intellekt yaratgan sayt chiqadi", 'Здесь появится сайт, который сделает ИИ', 'The site the AI makes will appear here'),
-    magic: L3("Voy, sayt chiroyli chiqibdi-ku! Lekin bir qarang: bu shunchaki futbol haqidagi sahifa, unda tarix bilan qoidalar bor, xolos. Men esa maktabimizdagi futbol turniri uchun sayt xohlagandim, o'yinchilar unda ro'yxatdan o'tishi kerak edi. Bu yerda na turnir bor, na ro'yxatdan o'tish!",
-      'Ого, сайт получился красивым! Но смотри: это просто страница про футбол — история и правила. А я хотел сайт школьного футбольного турнира, чтобы игроки записывались. Тут нет ни турнира, ни записи!',
-      'Wow, the site looks great! But look: it’s just a page about football, its history and rules. I wanted a site for our school football tournament, where players sign up. There’s no tournament and no sign-up here!'),
-    done: L3("Baribir sun'iy intellekt aqlli-ku! Menga nima kerakligini o'zi topib olishi kerak edi, deb o'ylayman. Sizningcha, kim aybdor: menmi yoki u? Bugun shuni tekshirib ko'ramiz va to'g'ri prompt yozishni o'rganamiz: nima yaratamiz va nega.",
-      'По-моему, ИИ умный — он сам должен был догадаться, что мне нужно. Как думаешь? Сегодня это проверим и научимся писать правильный промпт: что создаём и зачем.',
-      'I think the AI is smart, it should have guessed what I needed. What do you think? Today we’ll check that and learn to write a proper prompt: what we’re making and why.'),
+    magic: L3("Voy, chiroyli! Lekin bu futbol haqida oddiy sahifa. Menga esa turnir sayti kerak edi: o'yinchilar yozilsin!",
+           'Ого, красиво! Но это просто страница про футбол. А мне нужен был сайт турнира: чтобы игроки записывались!',
+           'Wow, pretty! But it’s just a page about football. I needed a tournament site where players sign up!'),
+    done: L3("Sun'iy intellekt aqlli-ku, o'zi topishi kerak edi! Yoki men aybdormanmi? Bugun tekshiramiz.",
+           'ИИ же умный, мог сам догадаться! Или виноват я? Сегодня проверим.',
+           'The AI is smart, it should have guessed! Or is it my fault? Let’s find out today.'),
     wanted: { h: L3('Kodi aslida nimani xohlagan edi', 'Что на самом деле хотел Коди', 'What Kodi actually wanted'), t: L3("Maktab futbol turniri sayti. O'yinchilar ro'yxatdan o'tsin.", 'Сайт школьного футбольного турнира. Чтобы игроки записывались.', 'A site for the school football tournament. Players should sign up.') },
     ask: L3('«Yuborish»ni bosing', 'Нажми «Отправить»', 'Tap “Send”'),
     askDone: L3('Bu Kodi xohlagan sayt emas', 'Это не тот сайт, что хотел Коди', 'This isn’t the site Kodi wanted')
@@ -111,19 +111,19 @@ const C = {
       L3("Nega shunday bo'lyapti? Chunki «Nima?» qatori sun'iy intellektga saytimiz aynan nima ekanini aytadi: turnirmi, klubmi yoki do'konmi. Shuning uchun faqat mavzuni yozish yetmaydi.", '«Что?» — это для чего сайт: турнир, клуб или магазин. Одной темы мало.', '“What?” is the thing the site is for: a tournament, a club or a shop. A topic alone isn’t enough.'),
       L3("Novvoyxonaga kirib «Non bering» desangiz, sotuvchi qaysi nonni berishini bilmay qoladi. «Bitta patir bering» desangiz, darrov tushunadi. Sun'iy intellektga ham nima kerakligini «Nima?» qatorida shunday aniq aytamiz.", 'Скажешь продавцу «дайте хлеб» — он не знает, какой. Скажешь «один чёрный хлеб» — всё понятно.', 'Tell a shopkeeper “give me bread” and they don’t know which. Say “one loaf of rye bread” and it’s clear.')
     ],
-    say: L3("Birinchi savoldan boshlaymiz: nima yaratamiz? Promptimga qarang-chi: men unga faqat mavzuni, futbolni yozibman, xolos. Shuning uchun sun'iy intellekt chiroyli, lekin umumiy sahifa yasab qo'ydi: tarix, qoidalar, qiziq faktlar.",
-      'Первый вопрос: что создаём? Смотри, я написал только тему — футбол. ИИ сделал красивую, но общую страницу: история, правила, факты.',
-      'First question: what are we making? Look, I wrote only the topic: football. The AI made a nice but general page: history, rules, facts.'),
+    say: L3("Birinchi savol: nima yaratamiz? Men faqat mavzuni yozdim — futbol. Endi qatorni o'zgartiramiz.",
+             'Первый вопрос: что создаём? Я написал только тему — футбол. Теперь поменяем строку.',
+             'First question: what are we making? I only wrote the topic: football. Now let’s change the line.'),
     p0: L3('Futbol haqida sayt', 'Сайт про футбол', 'A site about football'),
     p1: L3('Futbol turniri sayti', 'Сайт футбольного турнира', 'A football tournament site'),
     p2: L3('Futbol klubi sayti', 'Сайт футбольного клуба', 'A football club site'),
     p3: L3("Futbol formasi do'koni sayti", 'Сайт магазина футбольной формы', 'A football kit shop site'),
     says: [
-      L3("Endi aniqroq yozdik: futbol turniri sayti. Ana, saytning nomi ham, bo'limlari ham o'zgarib qoldi: o'yinlar jadvali, jamoalar, sovrinlar chiqdi!", 'Теперь пишем точно: сайт футбольного турнира. Смотри, изменились и название, и разделы: расписание, команды, призы.', 'Now we write precisely: a football tournament site. Look, the name and the sections changed: schedule, teams, prizes.'),
-      L3("Endi «futbol klubi sayti» deb yozdik. Qarang-chi, butunlay boshqa sayt chiqdi: mashg'ulotlar, ustoz, yutuqlar.", 'Скажем «сайт футбольного клуба» — выйдет другой сайт: занятия, тренер, достижения.', 'Say “a football club site” and you get a different site: classes, coach, wins.'),
-      L3("Futbol formasi do'koni-chi? Bu safar yana boshqacha sayt chiqdi: mahsulotlar, narxlar, yetkazib berish. Ko'rdingizmi? Mavzu bitta, lekin saytlar uch xil bo'ldi!", 'А магазин футбольной формы — снова другой: товары, цены, доставка. Тема одна, а сайты разные!', 'And a football kit shop is different again: products, prices, delivery. One topic, but different sites!')
+      L3("Ana, turnir sayti: o'yinlar jadvali, jamoalar, sovrinlar!", 'Вот сайт турнира: расписание игр, команды, призы!', 'Here’s a tournament site: match schedule, teams, prizes!'),
+      L3("Klub sayti esa butunlay boshqa: mashg'ulotlar va ustoz.", 'А сайт клуба — совсем другой: тренировки и тренер.', 'A club site is totally different: practices and a coach.'),
+      L3("Do'kon sayti — mahsulotlar va narxlar. Mavzu bitta, saytlar uch xil!", 'Сайт магазина — товары и цены. Тема одна, а сайты три разных!', 'A shop site: products and prices. One topic, three different sites!')
     ],
-    done: L3("Demak, «Nima?» qatoriga faqat mavzuni yozish kam. U yerga aniq narsani yozamiz: turnir saytimi, klub saytimi yoki do'kon saytimi.", 'Значит, на вопрос «Что?» пишут не тему, а конкретную вещь: сайт турнира, клуба или магазина.', 'So for “What?” you write not a topic but a specific thing: a tournament, club or shop site.'),
+    done: L3("Demak, «Nima?» qatoriga mavzu emas, aniq narsa yoziladi.", 'Значит, в строку «Что?» пишут не тему, а конкретную вещь.', 'So the “What?” line needs a specific thing, not a topic.'),
     asks: [L3('Qarang: faqat mavzu', 'Смотри: только тема', 'Watch: just a topic'), L3('Qarang: turnir sayti', 'Смотри: сайт турнира', 'Watch: a tournament site'),
       L3('Qarang: klub sayti', 'Смотри: сайт клуба', 'Watch: a club site'), L3("Qarang: do'kon sayti", 'Смотри: сайт магазина', 'Watch: a shop site')],
     askDone: L3("«Nima?» — aniq narsa, faqat mavzu emas", '«Что?» — конкретная вещь, а не только тема', '“What?” is a specific thing, not just a topic')
@@ -131,9 +131,9 @@ const C = {
   s3: {
     eyebrow: L3('Nima yaratamiz?', 'Что создаём?', 'What are we making?'),
     card: { h: BUY, t: L3("Maktabimizdagi shaxmat to'garagi sayt so'rayapti. Bolalar to'garakka yozilsin.", 'Шахматный кружок нашей школы просит сайт. Чтобы дети записывались в кружок.', 'Our school chess club wants a site. Kids should sign up for the club.') },
-    say: L3("Mana, birinchi haqiqiy buyurtma keldi: maktabimizdagi shaxmat to'garagi sayt so'rayapti! «Nega?» qatorini men yozib qo'ydim. Siz «Nima?» qatoriga nima yaratishimizni aniq yozing-da, «Yuborish»ni bosing.",
-      'Теперь ты. Шахматный кружок школы попросил сайт. Строка «Зачем?» готова. В строку «Что?» точно напиши, что создаём, и нажми «Отправить».',
-      'Your turn. The school chess club asked for a site. The “Why?” line is ready. In the “What?” line write exactly what we’re making and tap “Send”.'),
+    say: L3("Birinchi buyurtma keldi! Buyurtmaga qarang-da, «Nima?» qatoriga aniq yozing.",
+         'Пришёл первый заказ! Посмотри на заказ и точно напиши строку «Что?».',
+         'The first order is here! Look at the order and write the “What?” line exactly.'),
     why: L3("bolalar to'garakka yozilsin", 'чтобы дети записывались в кружок', 'get kids to sign up for the club'),
     ph: L3('nima yaratamiz?', 'что создаём?', 'what are we making?'),
     msgs: {
@@ -179,20 +179,20 @@ const C = {
       L3("Bu qator saytning maqsadini aytadi: sayt mehmon uchun nima qiladi? Biror narsani aytib beradimi, ro'yxatga yozib oladimi yoki qo'ng'iroq qilishga chaqiradimi?", 'Цель — что сайт делает для гостя: рассказывает, записывает или просит позвонить.', 'The goal is what the site does for a visitor: tells them something, signs them up or gets them to call.'),
       L3("Do'kon eshigiga «Marhamat, kiring!» deb yozib qo'yishadi. Bu yozuvning maqsadi bor: odam ichkariga kirsin. Saytda bunday yozuv qaysi? Albatta, katta tugma: u mehmonni kerakli ishga chaqiradi.", 'Надпись «Входите!» на двери магазина — тоже цель: чтобы человек вошёл. Сайт — так же.', 'A “Come in!” sign on a shop door is a goal too: so people walk in. A site works the same way.')
     ],
-    say: L3("Endi ikkinchi savol: nega? Bu savol saytimiz mehmon uchun nima qilishi kerakligini so'raydi. Hozircha promptda maqsad yo'q, shuning uchun sun'iy intellekt «Batafsil» degan umumiy tugma qo'yib qo'ydi. U hech qayerga olib bormaydi-ku!",
-      'Второй вопрос: зачем? То есть что сайт должен сделать для гостя. Сейчас цели нет: ИИ поставил общую кнопку «Подробнее», которая никуда не ведёт.',
-      'Second question: why? That means what the site should do for a visitor. Right now there’s no goal: the AI added a generic “Learn more” button that leads nowhere.'),
+    say: L3("Ikkinchi savol: nega? Ya'ni sayt mehmon uchun nima qiladi. Hozir maqsad yo'q — tugma hech qayerga olib bormaydi.",
+             'Второй вопрос: зачем? То есть что сайт делает для гостя. Сейчас цели нет — кнопка никуда не ведёт.',
+             'Second question: why? That is, what the site does for a visitor. There’s no goal now, so the button leads nowhere.'),
     what: L3('Futbol turniri sayti', 'Сайт футбольного турнира', 'A football tournament site'),
     g0: null,
     g1: L3('turnir haqida aytib bersin', 'рассказать о турнире', 'tell about the tournament'),
     g2: L3("o'yinchilar ro'yxatdan o'tsin", 'чтобы игроки записались', 'get players to sign up'),
     g3: L3("ota-onalar tashkilotchiga qo'ng'iroq qilsin", 'чтобы родители позвонили организатору', 'get parents to call the organiser'),
     says: [
-      L3("«Nega?» qatoriga «turnir haqida aytib bersin» deb yozdik. Qarang, sun'iy intellekt pastga «Qachon va qayerda» degan bo'lim qo'shibdi.", 'Цель: рассказать о турнире. Смотри, ИИ добавил внизу раздел «Когда и где».', 'Goal: tell about the tournament. Look, the AI added a “When and where” section at the bottom.'),
-      L3("Endi maqsadni almashtirdik: o'yinchilar ro'yxatdan o'tsin. Voy, katta tugmaning yozuvi «Ro'yxatdan o'tish» bo'lib qoldi, pastda esa yozilish formasi paydo bo'ldi!", 'Меняем цель: чтобы игроки записались. Теперь большая кнопка — «Записаться», а внизу форма записи!', 'Change the goal: get players to sign up. Now the big button says “Sign up”, and there’s a sign-up form below!'),
-      L3("Maqsad «ota-onalar qo'ng'iroq qilsin» bo'lsa-chi? Tugma yana o'zgardi: endi unda «Qo'ng'iroq qilish» deb yozilgan, pastda esa telefon raqami turibdi. Ko'rdingizmi, sayt nima ish qilishini aynan maqsad hal qiladi.", 'Цель: чтобы родители позвонили. И кнопка изменилась: «Позвонить», а внизу — номер телефона. Цель решает, что сайт делает.', 'Goal: get parents to call. The button changed too: “Call us”, with a phone number below. The goal decides what the site does.')
+      L3("Ana, pastda «Qachon va qayerda» bo'limi chiqdi.", 'Вот, внизу появился раздел «Когда и где».', 'Look, a “When and where” section appeared below.'),
+      L3("Voy, tugma «Ro'yxatdan o'tish» bo'ldi, pastda forma paydo bo'ldi!", 'Ого, кнопка стала «Записаться», а внизу появилась форма!', 'Wow, the button says “Sign up” now, and a form appeared below!'),
+      L3("Endi tugmada «Qo'ng'iroq qilish», pastda telefon raqami.", 'Теперь на кнопке «Позвонить», а внизу номер телефона.', 'Now the button says “Call”, and the phone number is below.')
     ],
-    done: L3("Shunday qilib, «Nega?» qatori saytning vazifasini aytadi. Sun'iy intellekt esa shu vazifaga qarab kerakli tugma va bo'limni qo'yadi.", 'Значит, «Зачем?» говорит, какая у сайта задача, а ИИ по ней ставит разделы и кнопки.', 'So “Why?” states the site’s job, and the AI adds sections and buttons to match.'),
+    done: L3("«Nega?» saytning vazifasini aytadi. Tugma va bo'lim shunga qarab chiqadi.", '«Зачем?» говорит, какая у сайта задача. Кнопка и раздел выходят по ней.', '“Why?” states the site’s job. The button and section follow from it.'),
     asks: [L3("Qarang: maqsad yo'q", 'Смотри: цели нет', 'Watch: no goal'), L3('Qarang: aytib bersin', 'Смотри: рассказать', 'Watch: tell about it'),
       L3("Qarang: ro'yxatdan o'tsin", 'Смотри: записаться', 'Watch: sign up'), L3("Qarang: qo'ng'iroq qilsin", 'Смотри: позвонить', 'Watch: call')],
     askDone: L3("«Nega?» — sayt nima qilishi kerak", '«Зачем?» — что должен сделать сайт', '“Why?” is what the site should do')
@@ -200,9 +200,9 @@ const C = {
   s6: {
     eyebrow: L3('Nega kerak?', 'Зачем нужен?', 'Why is it needed?'),
     card: { h: BUY, t: L3("To'garak rahbari: «Bolalar to'garakka yozilsin».", 'Руководитель кружка: «Пусть дети записываются в кружок».', 'The club leader: “Kids should sign up for the club.”') },
-    say: L3("Shaxmat to'garagimiz esingizdami? Uning rahbari bizga yana xabar yubordi: u bolalar to'garakka yozilishini xohlaydi. Shu maqsadni o'z so'zlaringiz bilan «Nega?» qatoriga yozing-da, «Yuborish»ni bosing.",
-      'Теперь «Зачем?». Руководитель кружка хочет, чтобы дети записывались. Напиши эту цель своими словами и нажми «Отправить».',
-      'Now “Why?”. The club leader wants kids to sign up. Write that goal in your own words and tap “Send”.'),
+    say: L3("To'garak rahbari yana yozdi. Uning maqsadini «Nega?» qatoriga o'z so'zlaringiz bilan yozing.",
+         'Руководитель кружка написал ещё раз. Напиши его цель в строку «Зачем?» своими словами.',
+         'The club leader wrote again. Write the leader’s goal in the “Why?” line in your own words.'),
     what: L3("Shaxmat to'garagi sayti", 'Сайт шахматного кружка', 'Chess club website'),
     ph: L3('sayt nima qilishi kerak?', 'что должен сделать сайт?', 'what should the site do?'),
     msgs: {
@@ -240,53 +240,6 @@ const C = {
     right: L3("Topdingiz!", 'Точно!', 'Exactly!'),
     ok: L3("Zo'r! Endi «chiroyli bo'lsin» kabi istak maqsadga o'xshab ko'rinsa ham, sizni aldolmaydi.", 'Всё верно! Ты отличаешь цель от пожелания.', 'All correct! You can tell a goal from a wish.')
   },
-  s8: {
-    eyebrow: L3('Yangi buyurtma', 'Новый заказ', 'New request'),
-    card: { h: BUY, t: L3("Oyim: «Odamlar saytdan pitsa buyurtma qilsin».", 'Мама: «Пусть люди заказывают пиццу через сайт».', 'Mum: “People should order pizza through the site.”') },
-    say: L3("Uyimizdan ham buyurtma keldi! Oyim pitsa do'koni uchun sayt xohlayapti. Oyimning maqsadini «Nega?» qatoriga yozing-da, sayt qanday chiqishini ko'ring.",
-      'Новый заказ! Мама хочет сайт для пиццерии. Напиши её цель в строку «Зачем?» и посмотри на результат.',
-      'A new request! Mum wants a site for her pizza shop. Write her goal in the “Why?” line and see the result.'),
-    what: L3("Oyimning pitsa do'koni sayti", 'Сайт маминой пиццерии', 'My mum’s pizza shop site'),
-    ph: L3('sayt nima qilishi kerak?', 'что должен сделать сайт?', 'what should the site do?'),
-    msgs: {
-      empty: L3("Oyimning maqsadi hali yozilmabdi-ku. «Nega?» qatoriga sayt nima qilishi kerakligini yozing.", 'Напиши в строку «Зачем?»: что должен сделать сайт?', 'Write in the “Why?” line: what should the site do?'),
-      pretty: L3("Saytning chiroyli bo'lishi ko'rinishga kiradi, maqsadga emas. Oyim aslida nimani xohlayapti?", '«Красиво» — это внешний вид, а не цель. Чего хочет мама?', '“Pretty” is a look, not a goal. What does Mum want?'),
-      other: L3("Bunday maqsad ham bo'ladi, lekin oyimga boshqa narsa kerak: odamlar pitsa buyurtma qilishsin.", 'Это тоже цель, но мама хочет другого: чтобы заказывали.', 'That’s a goal too, but Mum wants something else: orders.'),
-      vague: L3("Sun'iy intellekt bu gapdan hech narsa tushunmadi: kim nima qilishi kerak? Oyimning so'zlarini o'qib ko'ring.", 'ИИ не понял: кто что должен сделать? Прочитай заказ.', 'The AI didn’t get it: who should do what? Read the request.')
-    },
-    hints: [
-      L3("Oyim buyurtmada nima deb yozganini o'qing-chi.", 'Прочитай слова мамы в заказе.', 'Read Mum’s words in the request.'),
-      L3("Oyimning maqsadi bitta: odamlar saytdan pitsa buyurtma qilsin.", 'Цель: чтобы люди заказывали пиццу.', 'The goal: people order pizza.'),
-      L3("Namunadagi gapni «Nega?» qatoriga yozing-da, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3("odamlar pitsa buyurtma qilsin", 'чтобы люди заказывали пиццу', 'get people to order pizza'),
-    ok: L3("Mana, oyim xursand bo'ladi! Sun'iy intellekt buyurtma tugmasini ham, pitsalar ro'yxatini ham qo'ydi. Maqsad aniq yozilsa, sayt ham kerakli ishni qiladi.", 'Огонь! ИИ поставил кнопку заказа и список пицц. Цель написана верно — и сайт работает верно.', 'Awesome! The AI added an order button and a pizza list. Write the goal right, and the site works right.'),
-    ask: L3("Oyimning maqsadini yozing", 'Напиши цель мамы', 'Write Mum’s goal')
-  },
-  s8b: {
-    eyebrow: L3('Ikki maqsad', 'Две цели', 'Two goals'),
-    card: { h: BUY, t: L3("Turnir tashkilotchisi: «Hamma turnir qachon va qayerda bo'lishini bilsin. O'yinchilar esa ro'yxatdan o'tsin».", 'Организатор турнира: «Пусть все знают, когда и где турнир. А игроки пусть записываются».', 'The tournament organiser: “Everyone should know when and where the tournament is. And players should sign up.”') },
-    say: L3("Ba'zan maqsad bitta emas, ikkita bo'ladi. Maktab futbol turnirining tashkilotchisi ham ikki narsani xohlayapti: hamma turnir qachon va qayerda bo'lishini bilsin, o'yinchilar esa ro'yxatdan o'tsin. Qani, ikkalasini bitta «Nega?» qatoriga sig'dira olasizmi?",
-      'Иногда цель не одна, а две. Организатор хочет двух вещей: чтобы все знали время и место турнира, а игроки записывались. Напиши обе в одну строку «Зачем?».',
-      'Sometimes there isn’t one goal but two. The organiser wants two things: everyone should know the time and place, and players should sign up. Write both in one “Why?” line.'),
-    what: L3('Maktab futbol turniri sayti', 'Сайт школьного футбольного турнира', 'School football tournament site'),
-    ph: L3('sayt nima qilishi kerak?', 'что должен сделать сайт?', 'what should the site do?'),
-    msgs: {
-      empty: L3("Qator bo'sh qolibdi. Tashkilotchining ikkala istagini ham «Nega?» qatoriga yozing.", 'Напиши в строку «Зачем?»: что должен сделать сайт?', 'Write in the “Why?” line: what should the site do?'),
-      pretty: L3("Bu shunchaki istak bo'lib qoldi. Tashkilotchi aslida nimani so'rayapti?", 'Это пожелание, а не цель. Чего хочет организатор?', 'That’s a wish, not a goal. What does the organiser want?'),
-      noJoin: L3("Vaqt bilan joy bor ekan, lekin o'yinchilar qayerda ro'yxatdan o'tadi? Ikkinchi maqsadni ham qo'shing.", 'Время и место есть, а записи игроков нет. Добавь и вторую цель.', 'The time and place are there, but not the sign-up. Add the second goal too.'),
-      noTell: L3("Ro'yxatdan o'tish bor ekan, lekin turnir qachon va qayerda bo'lishini hech kim bilmaydi-ku. Shu maqsadni ham qo'shing.", 'Запись есть, а цели «рассказать время и место» нет. Добавь и её.', 'Sign-up is there, but not “tell the time and place”. Add it too.'),
-      vague: L3("Bu gapdan sun'iy intellekt kim nima qilishini bilolmadi. Buyurtmada tashkilotchi nima deganiga qarang.", 'ИИ не понял: кто что должен сделать? Прочитай заказ.', 'The AI didn’t get it: who should do what? Read the request.')
-    },
-    hints: [
-      L3("Buyurtmada tashkilotchi ikki narsani so'rayapti: hamma bilsin va o'yinchilar yozilsin.", 'В заказе две просьбы: узнать и записаться.', 'The request asks two things: know and sign up.'),
-      L3("Birinchisi, sayt turnir qachon va qayerda bo'lishini aytsin. Ikkinchisi, o'yinchilar ro'yxatdan o'tsin.", 'Первое: рассказать, когда и где турнир. Второе: чтобы игроки записались.', 'First: tell when and where the tournament is. Second: get players to sign up.'),
-      L3("Namunadagidek ikkala maqsadni bitta qatorga yozing-da, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3("turnir qachon va qayerdaligini aytsin, o'yinchilar ro'yxatdan o'tsin", 'рассказать, когда и где турнир, и чтобы игроки записались', 'tell when and where the tournament is, and get players to sign up'),
-    ok: L3("Qoyil! Saytda ikkalasi ham chiqdi: «Qachon va qayerda» bo'limi ham, ro'yxatdan o'tish formasi ham. Ko'rdingizmi, bitta qatorga ikkita maqsad bemalol sig'di.", 'Отлично! На сайте есть и то и другое: «Когда и где» и форма записи. Две цели поместились в одну строку.', 'Great! The site has both: “When and where” and a sign-up form. Two goals fit in one line.'),
-    ask: L3("Ikki maqsadni «Nega?» qatoriga yozing", 'Впиши обе цели в «Зачем?»', 'Write both goals in “Why?”')
-  },
   s9: {
     eyebrow: L3('Har bir qator — iz', 'Каждая строка — след', 'Every line leaves a mark'),
     help: [
@@ -294,18 +247,18 @@ const C = {
       L3("Bu belgilar saytning har bir qismi qaysi qatordan kelganini ko'rsatib turadi.", 'Каждая метка показывает, какая часть сайта пришла из какой строки.', 'Each label shows which part of the site came from which line.'),
       L3("Tort retseptidan shakarni olib tashlasangiz, tort shirin chiqmaydi. Promptdan bitta qatorni olib tashlasangiz ham, saytdan nimadir yo'qolib qoladi.", 'Убери из рецепта сахар — и торт не будет сладким. Убери строку из промпта — и с сайта что-то пропадёт.', 'Take sugar out of a recipe and the cake isn’t sweet. Take a line out of a prompt and something disappears from the site.')
     ],
-    say: L3("Endi sizga bir sirni ochaman: promptning har bir qatori saytda o'z izini qoldiradi. Mana, rasm chizish kursi uchun ikki qatorli prompt va undan chiqqan sayt.",
-      'Покажу один секрет. Каждая строка промпта оставляет на сайте след. Смотри: промпт из двух строк и его сайт.',
-      'Let me show you a secret. Every line of a prompt leaves a mark on the site. Look: a two-line prompt and its site.'),
+    say: L3("Bir sirni ochaman: har bir qator saytda iz qoldiradi. Mana, rasm kursining sayti.",
+             'Открою секрет: каждая строка оставляет след на сайте. Вот сайт курса рисования.',
+             'Here’s a secret: every line leaves a trace on the site. Here’s an art course site.'),
     what: L3('Rasm chizish kursi sayti', 'Сайт курса рисования', 'A drawing course site'),
     why: L3("bolalar kursga yozilsin", 'чтобы дети записывались на курс', 'get kids to sign up for the course'),
     says: [
-      L3("Belgilarga bir qarang-chi: sayt nomi bilan kartochkalar «Nima?» qatoridan kelibdi. Yozilish tugmasi bilan formasi esa «Nega?» qatoridan.", 'Посмотри на метки: название и карточки пришли из «Что?», а кнопка и форма записи — из «Зачем?».', 'Look at the labels: the name and cards came from “What?”, the sign-up button and form from “Why?”.'),
-      L3("Endi «Nega?» qatorini olib tashladik. Voy, yozilish tugmasi ham, formasi ham g'oyib bo'ldi! Ularning o'rnida yana o'sha umumiy «Batafsil» turibdi.", 'Теперь уберём строку «Зачем?». Кнопка и форма записи пропали, вместо них — общее «Подробнее».', 'Now let’s remove the “Why?” line. The sign-up button and form vanished, replaced by a generic “Learn more”.'),
-      L3("Endi aksincha, «Nima?» qatorini olib tashladik. Sayt umumiy shablonga aylanib qoldi, chunki sun'iy intellekt nima yaratayotganini bilmay qoldi.", 'Уберём строку «Что?» — и сайт превратился в общий шаблон: ИИ не знает, что создаёт.', 'Remove the “What?” line and the site turns into a generic template: the AI doesn’t know what it’s making.'),
-      L3("Ikkala qatorni joyiga qaytardik, sayt ham yana butun bo'ldi. Bittasi ham ortiqcha emas ekan!", 'Обе строки вернулись — сайт снова целый. Нужна каждая строка!', 'Both lines are back, and the site is whole again. Every line matters!')
+      L3("Belgilarga qarang: nom «Nima?»dan, yozilish formasi «Nega?»dan keldi.", 'Посмотри на метки: название — из «Что?», форма записи — из «Зачем?».', 'Look at the labels: the name came from “What?”, the sign-up form from “Why?”.'),
+      L3("«Nega?»ni olib tashladik — forma g'oyib bo'ldi!", 'Убрали «Зачем?» — форма пропала!', 'We removed “Why?”, and the form vanished!'),
+      L3("«Nima?»siz-chi? Sayt umumiy shablonga aylandi.", 'А без «Что?»? Сайт стал общим шаблоном.', 'And without “What?”? The site turned into a generic template.'),
+      L3("Ikkalasini qaytardik — sayt yana butun. Bittasi ham ortiqcha emas!", 'Вернули обе — сайт снова целый. Ни одна не лишняя!', 'We put both back, and the site is whole again. Neither one is extra!')
     ],
-    done: L3("Xullas, promptdagi har bir qator saytda o'z izini qoldiradi. Qator bo'lmasa, iz ham bo'lmaydi.", 'Значит, каждая строка промпта оставляет на сайте свой след. Нет строки — нет и следа.', 'So every line of a prompt leaves its own mark on the site. No line, no mark.'),
+    done: L3("Qator bo'lmasa, saytda uning izi ham bo'lmaydi.", 'Нет строки — нет и её следа на сайте.', 'No line, no trace of it on the site.'),
     asks: [L3("Qarang: ikki qatorli prompt", 'Смотри: промпт из двух строк', 'Watch: a two-line prompt'), L3('Qarang: qayerdan keldi', 'Смотри: что откуда', 'Watch: where it came from'),
       L3("Qarang: «Nega?» siz", 'Смотри: без «Зачем?»', 'Watch: without “Why?”'), L3("Qarang: «Nima?» siz", 'Смотри: без «Что?»', 'Watch: without “What?”'), L3('Qarang: ikkalasi bilan', 'Смотри: с обеими', 'Watch: with both')],
     askDone: L3("Har bir qator — saytda iz", 'Каждая строка — след на сайте', 'Every line leaves a mark on the site')
@@ -313,9 +266,9 @@ const C = {
   g1: {
     eyebrow: L3('Taxmin', 'Догадка ИИ', 'The AI’s guess'),
     card: { h: BUY, t: L3("Murabbiy: «Bolalar jamoaga yozilsin».", 'Тренер: «Пусть ребята записываются в команду».', 'The coach: “Kids should sign up for the team.”') },
-    say: L3("Futbol jamoamiz uchun shoshib faqat «Nima?» qatorini yozibman. Qarang, sun'iy intellekt maqsadni o'zi o'ylab topibdi: chipta sotish! Haqiqiy sun'iy intellekt ham shunday qiladi: aytilmagan narsani o'zicha taxmin qiladi. Murabbiyimiz esa bolalar jamoaga yozilishini xohlaydi. «Nega?» qatorini yozing, shunda taxminga hojat qolmaydi.",
-      'Я написал для сайта команды только «Что?». Смотри, ИИ сам придумал цель — продавать билеты! Так бывает и у настоящего ИИ: чего не сказали, то он додумывает. А тренер хочет, чтобы ребята записывались в команду. Напиши «Зачем?», чтобы угадывать не пришлось.',
-      'I wrote only “What?” for the team site. Look, the AI invented the goal itself: selling tickets! Real AI does this too: whatever you don’t say, it guesses. But the coach wants kids to sign up for the team. Write “Why?” so it doesn’t have to guess.'),
+    say: L3("Men faqat «Nima?»ni yozdim. Sun'iy intellekt maqsadni taxmin qildi: chipta sotish! Murabbiyga esa yozilish kerak — «Nega?»ni yozing.",
+         'Я написал только «Что?». ИИ сам угадал цель: продавать билеты! А тренеру нужна запись — напиши «Зачем?».',
+         'I only wrote “What?”. The AI guessed a goal: selling tickets! But the coach needs sign-ups, so write “Why?”.'),
     what: L3('Futbol jamoamiz sayti', 'Сайт нашей футбольной команды', 'Our football team site'),
     guess: L3('muxlislar chipta buyurtma qilsin', 'чтобы болельщики заказывали билеты', 'get fans to order tickets'),
     guessTag: L3('Taxmin', 'Догадка', 'Guess'),
@@ -338,9 +291,9 @@ const C = {
   },
   det: {
     eyebrow: L3('Detektiv', 'Детектив', 'Detective'),
-    say: L3("Qani, bir detektivlik qilib ko'raylik! Oldimizda tayyor saytlar turibdi, ularning promptlari esa yashirilgan. Saytning o'ziga qarab topamiz: uni qaysi prompt yaratgan va promptda qaysi qator tushib qolgan?",
-      'Теперь побудем детективами. По сайту найдём промпт: какой промпт создал этот сайт и какой строки в промпте не хватает?',
-      'Let’s be detectives. We’ll work out the prompt from the site: which prompt made it, and which line is missing?'),
+    say: L3("Detektiv o'yini! Saytga qarang va toping: uni qaysi prompt yaratgan?",
+         'Игра в детектива! Посмотри на сайт и найди: какой промпт его сделал?',
+         'Detective game! Look at the site and find which prompt made it.'),
     ask: L3('Saytga qarab promptni toping', 'Найди промпт по сайту', 'Work out the prompt from the site'),
     qWhich: L3('Qaysi prompt shu saytni yaratdi?', 'Какой промпт создал этот сайт?', 'Which prompt made this site?'),
     qMiss: L3('Promptda qaysi qator yetishmaydi?', 'Какой строки не хватает в промпте?', 'Which line is missing from the prompt?'),
@@ -368,60 +321,11 @@ const C = {
     right: L3('Barakalla!', 'Точно!', 'Exactly!'),
     ok: L3("Haqiqiy detektiv ekansiz! Saytga bir qarab, uning promptini topa olyapsiz. Demak, prompt bilan sayt qanday bog'langanini yaxshi tushunasiz.", 'Класс! Ты находишь промпт по сайту — значит, понимаешь, как они связаны.', 'Great! You can work out the prompt from the site, so you understand how they’re connected.')
   },
-  s12: {
-    eyebrow: L3('Promptni tuzating', 'Почини промпт', 'Fix the prompt'),
-    card: { h: BUY, t: L3("To'garak rahbari: «Bolalar to'garakka yozilsin».", 'Руководитель кружка: «Пусть дети записываются в кружок».', 'The club leader: “Kids should sign up for the club.”') },
-    say: L3("Voy, robot to'garagi uchun prompt yozgandim: «Robot to'garagi sayti. Chiroyli bo'lsin». Sayt chiroyli chiqdi-yu, yozilish tugmasi yo'q! Rahbar esa bolalar to'garakka yozilsin, deyapti. Mening «Nega?» qatorimni tuzatib bering-chi.",
-      'Ой, я написал промпт для кружка робототехники: «Сайт кружка робототехники. Чтобы было красиво». Сайт вышел, а кнопки нет! А руководитель хочет, чтобы дети записывались. Исправь строку «Зачем?».',
-      'Oops, I wrote a prompt for the robotics club: “Robotics club site. Make it pretty.” The site came out, but there’s no button! And the leader wants kids to sign up. Fix the “Why?” line.'),
-    what: L3("Robot to'garagi sayti", 'Сайт кружка робототехники', 'Robotics club site'),
-    bad: L3("chiroyli bo'lsin", 'чтобы было красиво', 'make it pretty'),
-    ph: L3('sayt nima qilishi kerak?', 'что должен сделать сайт?', 'what should the site do?'),
-    msgs: {
-      empty: L3("Qator bo'shab qoldi-ku. Endi u yerga rahbarning maqsadini yozing: sayt nima qilishi kerak?", 'Напиши в строку «Зачем?»: что должен сделать сайт?', 'Write in the “Why?” line: what should the site do?'),
-      pretty: L3("Qatorda hali ham o'sha istak turibdi: «chiroyli bo'lsin». Rahbarga esa nima kerak?", 'Это всё ещё пожелание: «чтобы было красиво». Чего хочет руководитель?', 'That’s still a wish: “make it pretty”. What does the leader want?'),
-      other: L3("Maqsad-ku, lekin rahbar buni so'ramagan. Unga bolalar to'garakka yozilishi kerak.", 'Это тоже цель, но руководитель хочет другого: чтобы дети записывались.', 'That’s a goal too, but the leader wants something else: kids signing up.'),
-      vague: L3("Sun'iy intellekt baribir tushunmadi: kim nima qilsin? Rahbar buyurtmada nima deganiga qarang-chi.", 'ИИ не понял: кто что должен сделать? Прочитай заказ.', 'The AI didn’t get it: who should do what? Read the request.')
-    },
-    hints: [
-      L3("O'ylab ko'ring-chi, «chiroyli bo'lsin» maqsadmi? Sayt mehmon uchun nima qilishi kerak?", '«Чтобы было красиво» — это цель? Что сайт должен сделать для гостя?', 'Is “make it pretty” a goal? What should the site do for a visitor?'),
-      L3("Qatordagi «chiroyli bo'lsin»ni o'chiring-da, o'rniga rahbarning maqsadini yozing.", 'Сотри слова в поле и напиши цель руководителя.', 'Erase the words in the field and write the leader’s goal.'),
-      L3("Namunani ko'chirib yozing-da, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3("bolalar to'garakka yozilsin", 'чтобы дети записывались в кружок', 'get kids to sign up for the club'),
-    ok: L3("Ura, yozilish tugmasi ham, formasi ham joyida! Qarang, sayt baribir chiroyli bo'lib qoldi, buni sun'iy intellekt o'zi qiladi. «Chiroyli bo'lsin» maqsad emas ekan, men esa uni maqsad deb o'ylabman.", 'Ура! Теперь есть кнопка и форма записи. ИИ и так делает красиво: «красиво» — это не цель. Я ошибся.', 'Hooray! Now there’s a sign-up button and form. The AI makes it pretty anyway: “pretty” isn’t a goal. I was wrong.'),
-    ask: L3("«Nega?» qatorini tuzating", 'Исправь строку «Зачем?»', 'Fix the “Why?” line')
-  },
-  s13: {
-    eyebrow: L3('Ikkala qator', 'Обе строки', 'Both lines'),
-    card: { h: BUY, t: L3("Maktab kutubxonasi: «Hamma kitob ko'rgazmasi qachon va qayerda bo'lishini bilsin va kelsin».", 'Школьная библиотека: «Пусть все узнают, когда и где книжная выставка, и придут».', 'School library: “Everyone should know when and where the book fair is, and come.”') },
-    say: L3("Bu safar ikkala qatorni ham o'zingiz yozasiz, men faqat kuzatib turaman. Maktab kutubxonasi kitob ko'rgazmasi uchun sayt so'rayapti. Buyurtmani o'qing-da, «Nima?» bilan «Nega?» qatorlarini to'ldiring.",
-      'Теперь обе строки пишешь ты. Школьная библиотека попросила сайт для книжной выставки. Прочитай заказ и напиши «Что?» и «Зачем?».',
-      'Now you write both lines. The school library asked for a book fair site. Read the request and write “What?” and “Why?”.'),
-    phWhat: L3('nima yaratamiz?', 'что создаём?', 'what are we making?'),
-    phWhy: L3('sayt nima qilishi kerak?', 'что должен сделать сайт?', 'what should the site do?'),
-    msgs: {
-      noWhat: L3("Oldin «Nima?» qatorini yozing: qanday sayt yaratamiz?", 'Напиши строку «Что?»: какой сайт создаём?', 'Write the “What?” line: what site are we making?'),
-      topic: L3("Buyurtmani qayta o'qing: kutubxona kitob ko'rgazmasi uchun sayt so'rayapti.", 'В заказе просят сайт книжной выставки.', 'The request is for a book fair site.'),
-      kind: L3("Kitob shunchaki mavzu bo'ladi. Aniq nima kerak: ko'rgazma saytimi, do'kon saytimi yoki klub saytimi?", 'Книги — это тема. Что именно: выставка, магазин или клуб?', 'Books are a topic. What exactly: a fair, a shop or a club?'),
-      noWhy: L3("«Nima?» tayyor bo'ldi. Endi «Nega?» qatori qoldi: sayt nima qilishi kerak?", 'Теперь напиши строку «Зачем?»: что должен сделать сайт?', 'Now write the “Why?” line: what should the site do?'),
-      pretty: L3("Bu istakka o'xshaydi, maqsadga emas. Kutubxona nimani so'rayapti?", 'Это пожелание, а не цель. Чего хочет библиотека?', 'That’s a wish, not a goal. What does the library want?'),
-      goal: L3("Kutubxona ikki narsani xohlayapti: odamlar ko'rgazma qachon va qayerda bo'lishini bilsin, keyin kelsin. Ikkalasini ham yozing.", 'Библиотека хочет, чтобы люди узнали время и место и пришли.', 'The library wants people to know the time and place, and to come.')
-    },
-    hints: [
-      L3("Buyurtmani diqqat bilan o'qing: unda ikkala javob ham yashiringan, nima ham, nega ham.", 'В заказе есть оба ответа: что и зачем.', 'The request has both answers: what and why.'),
-      L3("«Nima?» qatoriga kitob ko'rgazmasi sayti kerak. «Nega?» qatoriga esa sayt qachon va qayerdaligini aytsin, odamlar kelsin, deb yozasiz.", 'Что: сайт книжной выставки. Зачем: рассказать, когда и где, чтобы люди пришли.', 'What: a book fair site. Why: tell when and where, so people come.'),
-      L3("Namunadagi ikki qatorni o'z joyiga yozing-da, «Yuborish»ni bosing.", 'Напиши как в образце и нажми «Отправить».', 'Write it like the example and tap Send.')
-    ],
-    sample: L3("Kitob ko'rgazmasi sayti · qachon va qayerdaligini aytsin, odamlar kelsin", 'Сайт книжной выставки · рассказать, когда и где, чтобы люди пришли', 'Book fair site · tell when and where, so people come'),
-    ok: L3("Barakalla! Ikkala qatorni ham o'zingiz yozdingiz, sayt esa kutubxona so'raganday chiqdi.", 'Молодец! Обе строки написаны тобой, и сайт подходит под заказ.', 'Well done! You wrote both lines, and the site matches the request.'),
-    ask: L3("Ikkala qatorni o'zingiz yozing", 'Напиши «Что?» и «Зачем?»', 'Write “What?” and “Why?”')
-  },
   s14: {
     eyebrow: L3("O'z saytingiz", 'Свой сайт', 'Your own site'),
-    say: L3("Endi navbat sizning saytingizga! Nima haqida bo'lishini o'zingiz tanlaysiz: o'yin, klub, bayram yoki o'zingizning kanalingiz. «Nima?» bilan «Nega?» qatorlarini yozing-da, natijaga qarang.",
-      'А теперь свой сайт! Любая тема: игра, клуб, праздник или твой канал. Напиши «Что?» и «Зачем?» и посмотри на результат.',
-      'Now your own site! Any topic: a game, a club, a party or your own channel. Write “What?” and “Why?” and see the result.'),
+    say: L3("Endi o'z saytingiz! Mavzuni o'zingiz tanlang: o'yin, klub yoki bayram. Ikki qatorni yozing.",
+              'Теперь твой сайт! Тему выбери сам: игра, клуб или праздник. Напиши две строки.',
+              'Now it’s your site! Pick the topic yourself: a game, a club or a party. Write both lines.'),
     phWhat: L3('nima yaratamiz?', 'что создаём?', 'what are we making?'),
     phWhy: L3('sayt nima qilishi kerak?', 'что должен сделать сайт?', 'what should the site do?'),
     msgs: {
@@ -433,53 +337,36 @@ const C = {
     },
     hints: [
       L3("Oldin o'zingizga yoqqan mavzuni tanlang, keyin aniq narsani: turnirmi, klubmi yoki do'konmi.", 'Сначала выбери тему, потом конкретную вещь: турнир, клуб или магазин.', 'First pick a topic, then a specific thing: a tournament, club or shop.'),
-      L3("Maqsadda kim nima qilishini yozasiz: masalan, yozilsin, kelsin yoki buyurtma qilsin.", 'Цель: кто что сделает — например, запишется, придёт или закажет.', 'The goal: who does what — sign up, come or place an order.'),
+      L3("Maqsadda kim nima qilishini yozing: yozilsin, kelsin yoki buyurtma qilsin. Maqsad ikkita bo'lsa ham bo'ladi.",
+              'В цели напиши, кто что делает: записывается, приходит или заказывает. Можно и две цели.',
+              'In the goal, write who does what: signs up, comes or orders. Two goals are fine too.'),
       L3("Namunadagi kabi yozsangiz ham bo'ladi, o'zingiznikini yozsangiz ham. Keyin «Yuborish»ni bosing.", 'Напиши как в образце или своё и нажми «Отправить».', 'Write it like the example or your own, and tap Send.')
     ],
     sample: L3("Roblox klubimiz sayti · o'yinchilar klubga yozilsin", 'Сайт нашего Roblox-клуба · чтобы игроки записывались в клуб', 'Our Roblox club site · get players to join the club'),
     ok: L3("Voy-voy, qanday zo'r sayt chiqdi! Mavzuni ham, maqsadni ham o'zingiz o'ylab topdingiz. Bu endi butunlay sizning promptingiz!", 'Ого, классно! Это твой первый правильный промпт. Дома отправишь его настоящему ИИ.', 'Wow, great! That’s your first proper prompt. At home you’ll send it to a real AI.'),
     ask: L3("O'z saytingiz uchun ikki qatorni yozing", 'Напиши две строки для своего сайта', 'Write two lines for your own site')
   },
-  q1: {
-    eyebrow: L3("To'g'rimi?", 'Верно или нет?', 'True or false?'),
-    say: L3("Endi tezkor viktorina! Kartochkadagi gapni o'qing-da, ayting-chi: u to'g'rimi yoki noto'g'rimi?", 'Теперь быстрая проверка. Я говорю фразу, а ты выбираешь: верно или неверно?', 'Now a quick check. I say a sentence, and you choose: true or false?'),
-    ask: L3("To'g'rimi yoki noto'g'rimi?", 'Верно или неверно?', 'True or false?'),
-    card: L3('Gap', 'Фраза', 'Statement'),
-    yes: L3("To'g'ri", 'Верно', 'True'),
-    no: L3("Noto'g'ri", 'Неверно', 'False'),
-    right: L3("Xuddi shunday!", 'Точно!', 'Exactly!'),
-    hint1: L3("Bu gap nima haqida ekan: sun'iy intellekt haqidami, «Nima?» haqidami yoki «Nega?» haqidami?", 'О чём фраза: об ИИ, о «Что?» или о «Зачем?»?', 'What’s it about: the AI, “What?” or “Why?”?'),
-    hint2: L3("Esingizdami? Sun'iy intellekt faqat yozilgan narsani biladi. «Nima?» qatoriga aniq narsa yoziladi, «Nega?» qatoriga esa sayt nima qilishi.", 'Вспомни: ИИ знает только то, что написано; «Что?» — конкретная вещь; «Зачем?» — что делает сайт.', 'Remember: the AI only knows what’s written; “What?” is a specific thing; “Why?” is what the site does.'),
-    items: [
-      { t: L3("Sun'iy intellekt fikrimizni o'qiy oladi.", 'ИИ умеет читать наши мысли.', 'The AI can read our minds.'), right: false,
-        why: L3("Yo'q, u fikr o'qiy olmaydi, faqat promptda yozilgan narsani biladi. Dars boshidagi savolimga ham shu yerda javob bor, uni xulosada aytaman.", 'На самом деле он знает только то, что написано в промпте.', 'Actually it only knows what’s written in the prompt.') },
-      { t: L3("«Futbol haqida sayt» faqat mavzuni aytadi, nima yaratishimiz esa aniq emas.", '«Сайт про футбол» — это тема, но что создаём, непонятно.', '“A site about football” is a topic, but what we’re making isn’t clear.'), right: true,
-        why: L3("Bu gap to'g'ri: turnirmi, klubmi yoki do'konmi, promptda aytilmagan.", 'Верно: турнир, клуб или магазин — не сказано.', 'Right: tournament, club or shop — it doesn’t say.') },
-      { t: L3("«Chiroyli bo'lsin» saytning maqsadi bo'ladi.", '«Чтобы было красиво» — это цель сайта.', '“Make it pretty” is the site’s goal.'), right: false,
-        why: L3("Unday emas: bu so'zlar saytning ko'rinishi haqida gapiradi. Maqsad esa sayt mehmon uchun nima qilishini aytadi.", 'На самом деле это внешний вид. А цель — что сайт делает для гостя.', 'Actually that’s a look. The goal is what the site does for a visitor.') },
-      { t: L3("Maqsad yozilsa, sun'iy intellekt saytga kerakli tugmani qo'yadi.", 'Если написать цель, ИИ поставит на сайт нужную кнопку.', 'If you write the goal, the AI adds the right button to the site.'), right: true,
-        why: L3("Rost: «yozilsin» desangiz, yozilish tugmasi bilan formasi chiqadi, «buyurtma qilsin» desangiz, buyurtma tugmasi chiqadi.", 'Верно: «записаться» — кнопка и форма записи, «заказать» — кнопка заказа.', 'Right: “sign up” gives a sign-up button and form, “order” gives an order button.') },
-      { t: L3("Promptdan bitta qatorni olib tashlasak, sayt o'zgarmaydi.", 'Если убрать из промпта одну строку, сайт не изменится.', 'If you remove one line from the prompt, the site won’t change.'), right: false,
-        why: L3("Unday emas: har bir qator saytda iz qoldiradi. Qator ketsa, izi ham birga ketadi.", 'На самом деле каждая строка оставляет след: уходит строка — уходит и след.', 'Actually every line leaves a mark: remove the line and the mark goes too.') }
-    ],
-    ok: L3("Viktorina ham tugadi! Endi prompt qanday ishlashini o'zingiz boshqalarga tushuntirib bera olasiz.", 'Всё верно! Ты правильно думаешь о промпте.', 'All correct! You think about prompts the right way.')
-  },
   fin: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
     say: [
-      { text: L3("Xo'sh, kim aybdor ekan: menmi yoki sun'iy intellekt? Men uni aqlli, o'zi topib oladi, deb o'ylagandim. Lekin u fikrimni o'qiy olmaydi! U faqat promptda yozilgan narsani qiladi: men «futbol haqida» dedim, u futbol haqida yozdi, xolos. Demak, aybdor o'zim ekanman!",
-        'Вернёмся к загадке. Я думал, что ИИ умный и сам догадается. Но он не умеет читать мысли! Он делает только то, что написано в промпте. Я сказал «про футбол» — он и написал про футбол. Я ошибся.',
-        'Back to the riddle. I thought the AI was smart and would guess by itself. But it can’t read minds! It only does what’s written in the prompt. I said “about football”, so it wrote about football. I was wrong.'), k: 'riddle' },
-      { text: L3("Endi o'zingizning promptingiz bilan saytingizga qarang. Ikkalasi ham sizniki!", 'Смотри, это твой промпт и твой сайт.', 'Look, this is your prompt and your site.'), k: 'own' },
-      { text: L3("«Nima?» qatori aniq narsani aytadi: turnir saytimi, klubmi yoki do'konmi.", '«Что?» — это конкретная вещь: сайт турнира, клуба или магазина.', '“What?” is a specific thing: a tournament, club or shop site.'), k: 'what' },
-      { text: L3("«Nega?» qatorida esa maqsad turadi: sayt mehmon uchun nima qilishi kerak.", '«Зачем?» — это цель: что сайт должен сделать для гостя.', '“Why?” is the goal: what the site should do for a visitor.'), k: 'why' },
-      { text: L3("Uyga vazifa ham bor: promptingizni nusxalab oling-da, haqiqiy sun'iy intellektga yuborib, o'z saytingizni yarating. Keyingi darsda uchinchi savolga o'tamiz: sayt kim uchun? Ko'rishguncha!",
-        'Домашнее задание: скопируй свой промпт, отправь его настоящему ИИ и сделай свой сайт. На следующем уроке — третий вопрос: для кого сайт? До встречи!',
-        'Homework: copy your prompt, send it to a real AI and make your site. Next lesson: the third question — who is the site for? See you!') }
+      { text: L3("Kim aybdor ekan? Sun'iy intellekt fikrni o'qimaydi — faqat yozilganini qiladi. Demak, aybdor men ekanman!",
+             'Так кто виноват? ИИ не читает мысли — он делает только написанное. Значит, виноват я!',
+             'So whose fault was it? The AI can’t read minds; it only does what’s written. So it was my fault!'), k: 'riddle' },
+      { text: L3("Mana sizning promptingiz va saytingiz!", 'Вот твой промпт и твой сайт!', 'Here’s your prompt and your site!'), k: 'own' },
+      { text: L3("«Nima?» — aniq narsa, «Nega?» — sayt nima qilishi.", '«Что?» — конкретная вещь, «Зачем?» — что делает сайт.', '“What?” is a specific thing, “Why?” is what the site does.'), k: 'what' },
+      { text: L3("Uyga: promptni haqiqiy sun'iy intellektga yuboring. Keyingi dars — sayt kim uchun?",
+             'Дома отправь промпт настоящему ИИ. На следующем уроке — для кого сайт?',
+             'At home, send your prompt to a real AI. Next lesson: who is the site for?') }
     ],
     roles: { what: L3("aniq narsa: turnir, klub, do'kon", 'конкретная вещь: турнир, клуб, магазин', 'a specific thing: tournament, club, shop'), why: L3('maqsad: sayt nima qilsin', 'цель: что сделает сайт', 'the goal: what the site should do') },
     hw: L3("Promptingizni haqiqiy sun'iy intellektga yuboring va saytingizni yarating.", 'Отправь свой промпт настоящему ИИ и сделай свой сайт.', 'Send your prompt to a real AI and make your site.'),
     ask: L3('Promptingiz va saytingizga qarang', 'Посмотри на свой промпт и сайт', 'Look at your prompt and your site')
+  },
+  qz: {
+    eyebrow: L3("Tezkor tekshiruv", 'Быстрая проверка', 'Quick check'),
+    say: L3("Tezkor tekshiruv! Qaysi prompt aniqroq va bu maqsadmi yoki istak — topamiz.",
+             'Быстрая проверка! Найдём, какой промпт точнее и где цель, а где пожелание.',
+             'Quick check! Let’s find which prompt is more exact and what’s a goal or just a wish.')
   }
 };
 

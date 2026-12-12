@@ -1,5 +1,6 @@
+// Обновлено 11.12.2026 под 11 экранов (крючок → показы и задания → быстрая проверка → детектив → свой сайт → вывод).
 // Сценарий проверки урока 5 модуля «ИИ» lessons/ai/05-kak-vedet-sebya.jsx («Как сайт должен вести себя?», 12.11.2026).
-// Основной путь: все 18 экранов действиями ученика (промпт в строках редактора → «Yuborish» → сайт от ИИ-симулятора),
+// Основной путь: все 11 экранов действиями ученика (промпт в строках редактора → «Yuborish» → сайт от ИИ-симулятора),
 // снимок готового состояния каждого экрана; onFinished один раз, артефакт — свой промпт. Шаги выполняются в странице:
 // общие помощники — строкой H, шаги собираются через AsyncFunction (исходник «async function anonymous(qa) {…}»).
 const AF = Object.getPrototypeOf(async function () {}).constructor;
@@ -22,14 +23,25 @@ const task = (name, lines, check) => step(name, `
   await send();
   await qa.waitFor(() => qa.platform.nextEnabled(), 60000, 'засчитано');
   ${check || ''}`);
-const show = (name, check) => step(name, `
+const show = (name, check) => Object.assign(step(name, `
   await qa.platform.next(); await qa.platform.ready(30000);
   await qa.waitFor(() => qa.platform.nextEnabled(), 180000, 'показ закончен');
   await qa.sleep(1500);
-  ${check || ''}`);
-const rounds = (name, vals) => step(name, `
+  ${check || ''}`), { timeout: 300000 });   // показы в 11 экранах длиннее (два показа склеены)
+// Раунды (быстрая проверка, детектив, задания-выбор) — ответ находится перебором: вариант за вариантом, пока не «верно»
+// (11.12.2026: тексты раундов сменились при переделке в 11 экранов; проверяется, что каждый раунд проходится и урок доходит до конца).
+const rounds = (name) => step(name, `
   await qa.platform.next(); await qa.platform.ready(30000);
-  for (const v of ${JSON.stringify(vals)}) { await opt(v); await qa.sleep(900); }
+  for (let n = 0; n < 60 && !qa.platform.nextEnabled(); n++) {
+    await qa.waitFor(() => qa.platform.nextEnabled() || qa.q('.a1-opt:not(:disabled), .a1-pickcard:not(:disabled)'), 60000, 'варианты нажимаются');
+    if (qa.platform.nextEnabled()) break;
+    const b = qa.q('.a1-opt:not(:disabled), .a1-pickcard:not(:disabled)');
+    const v = b.getAttribute('data-v') || b.textContent.trim().slice(0, 20);
+    b.click();
+    await qa.waitFor(() => qa.q('.a1-opt.is-ok, .a1-pickcard.is-ok') || b.disabled, 8000, 'ответ ' + v).catch(() => {});
+    if (qa.q('.a1-opt.is-ok, .a1-pickcard.is-ok')) await qa.waitFor(() => !qa.q('.a1-opt.is-ok, .a1-pickcard.is-ok') || qa.platform.nextEnabled(), 30000, 'следующий раунд');
+    await qa.sleep(300);
+  }
   await qa.waitFor(() => qa.platform.nextEnabled(), 60000, 'засчитано');`);
 
 const STEPS = [
@@ -44,20 +56,13 @@ const STEPS = [
     await qa.waitFor(() => qa.platform.nextEnabled(), 90000, 'рассказано');`),
   show('s2: показ наведения', "qa.expect(/Qanday ishlaydi/.test(pinTxt()), 'метки «Qanday ishlaydi?»', { pins: pinTxt() }); await qa.waitFor(() => qa.q('.kz-br-page [data-hover=\"1\"]'), 15000, 'курсор навёлся');"),
   task('s3: карточки пиццерии растут', ['menyu kartochkasi ustiga sichqoncha kelganda kattalashsin'], "await qa.waitFor(() => qa.q('.kz-br-page .h0[data-hover=\"1\"]') && /matrix/.test(tf('.h0')), 15000, 'карточка выросла под мышью');"),
-  rounds('s4: что точнее', ['b', 'a', 'b']),
   show('s5: показ нажатия', "await qa.waitFor(() => qa.q('.kz-br-page .ans') || /Rahmat/.test(toast()), 20000, 'ответ после нажатия');"),
   task('s6: «Savatga qo\'shildi»', ["tugma bosilganda «Savatga qo'shildi» xabari chiqsin"], "await qa.waitFor(() => /Savatga/.test(toast()), 15000, 'сообщение после нажатия');"),
-  rounds('s7: когда сработало', ['hover', 'click', 'load', 'phone', 'click']),
-  show('s8: показ открытия страницы', "qa.expect(/ai5pulse/.test(anim('.cta')), 'кнопка мигает', { a: anim('.cta') });"),
-  task('s9: выставка', ["saytga kirganda rasmlar birin-ketin silliq paydo bo'lsin"], "qa.expect(/ai5up/.test(anim('.title')), 'появление по очереди', { a: anim('.title') });"),
-  show('s10: показ телефона', "await qa.waitFor(() => qa.q('.kz-br-page .mnav') || qa.q('.kz-br-page .callbar'), 20000, 'телефонная версия');"),
-  task('s11: лагерь на телефоне', ["telefonda menyu ☰ tugmasiga yig'ilsin"], "await qa.waitFor(() => qa.q('.kz-br-page .mnav'), 20000, 'меню открылось по ☰');"),
-  task('g1: «когда?»', ['tugma ustiga sichqoncha kelganda kattalashsin'], "await qa.waitFor(() => qa.q('.kz-br-page .cta[data-hover=\"1\"]') && /matrix/.test(tf('.cta')), 15000, 'кнопка растёт под мышью');"),
-  rounds('det: детектив', ['b', 'a', 'c', 'b']),
-  task('s12: почини кафе', ["tugma ustiga kelganda rangi o'zgarsin, bosilganda «Rahmat!» xabari chiqsin"], "qa.expect(!/ai5run|ai5wob/.test(anim('.cta') + anim('.title')), 'ничего не прыгает'); await qa.waitFor(() => /Rahmat/.test(toast()), 20000, '«Rahmat!» после нажатия');"),
-  task('s13: три поведения', ["tugma ustiga kelganda kattalashsin, savol bosilganda javob ochilsin, telefonda menyu ☰ tugmasiga yig'ilsin"], "await qa.waitFor(() => qa.q('.kz-br-page .ans'), 25000, 'ответ на вопрос открылся');"),
+  show('s8: показ открытия страницы и телефона', "await qa.waitFor(() => qa.q('.kz-br-page .mnav') || qa.q('.kz-br-page .callbar'), 20000, 'в конце — телефонная версия');"),
+  rounds('qz: быстрая проверка'),
+  task('s13: два поведения', ["tugma ustiga kelganda kattalashsin, telefonda menyu ☰ tugmasiga yig'ilsin"], "await qa.waitFor(() => qa.q('.kz-br-page .mnav') || qa.q('.kz-br-page .burger, .kz-br-page .menu-btn'), 20000, 'телефонное меню');"),
+  rounds('det: детектив'),
   task('s14: свой сайт', ['Roblox klubimiz sayti', "o'yinchilar klubga yozilsin", "12–14 yoshli o'quvchilar", 'rasmlar, qoidalar, aloqa', "qorong'i, neon, binafsha", "tugma ustiga kelganda kattalashsin, bosilganda «Rahmat!» xabari chiqsin"]),
-  rounds('q1: верно или нет', ['false', 'true', 'false', 'true', 'false']),
   step('fin: вывод', `
     await qa.platform.next();
     await qa.waitFor(() => qa.platform.nextEnabled(), 180000, '«Завершить урок»');
@@ -78,8 +83,8 @@ export default {
   langs: ['uz'],
   size: process.env.QA_SIZE || '1280x720',
   voice: 'fast',
-  screens: 18,
-  inputScreens: [3, 6, 9, 11, 12, 14, 15, 16],
+  screens: 11,
+  inputScreens: [3, 5, 8, 10],
   expectFinish: true,
   data: { ru: {}, uz: {}, en: {} },
   steps: STEPS,

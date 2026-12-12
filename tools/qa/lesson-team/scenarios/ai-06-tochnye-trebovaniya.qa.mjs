@@ -1,5 +1,6 @@
+// Обновлено 11.12.2026 под 11 экранов (крючок → показы и задания → быстрая проверка → детектив → свой сайт → вывод).
 // Сценарий проверки урока 6 модуля «ИИ» lessons/ai/06-tochnye-trebovaniya.jsx («Как дать ИИ точные требования?», 12.11.2026).
-// Основной путь: все 18 экранов действиями ученика (промпт в строках редактора → «Yuborish» → сайт от ИИ-симулятора),
+// Основной путь: все 11 экранов действиями ученика (промпт в строках редактора → «Yuborish» → сайт от ИИ-симулятора),
 // снимок готового состояния каждого экрана; onFinished один раз, артефакт — свой промпт. Шаги выполняются в странице:
 // общие помощники — строкой H, шаги собираются через AsyncFunction (исходник «async function anonymous(qa) {…}»).
 const AF = Object.getPrototypeOf(async function () {}).constructor;
@@ -24,14 +25,25 @@ const task = (name, lines, check) => step(name, `
   await send();
   await qa.waitFor(() => qa.platform.nextEnabled(), 60000, 'засчитано');
   ${check || ''}`);
-const show = (name, check) => step(name, `
+const show = (name, check) => Object.assign(step(name, `
   await qa.platform.next(); await qa.platform.ready(30000);
   await qa.waitFor(() => qa.platform.nextEnabled(), 180000, 'показ закончен');
   await qa.sleep(1500);
-  ${check || ''}`);
-const rounds = (name, vals) => step(name, `
+  ${check || ''}`), { timeout: 300000 });   // показы в 11 экранах длиннее (два показа склеены)
+// Раунды (быстрая проверка, детектив, задания-выбор) — ответ находится перебором: вариант за вариантом, пока не «верно»
+// (11.12.2026: тексты раундов сменились при переделке в 11 экранов; проверяется, что каждый раунд проходится и урок доходит до конца).
+const rounds = (name) => step(name, `
   await qa.platform.next(); await qa.platform.ready(30000);
-  for (const v of ${JSON.stringify(vals)}) { await opt(v); await qa.sleep(900); }
+  for (let n = 0; n < 60 && !qa.platform.nextEnabled(); n++) {
+    await qa.waitFor(() => qa.platform.nextEnabled() || qa.q('.a1-opt:not(:disabled), .a1-pickcard:not(:disabled)'), 60000, 'варианты нажимаются');
+    if (qa.platform.nextEnabled()) break;
+    const b = qa.q('.a1-opt:not(:disabled), .a1-pickcard:not(:disabled)');
+    const v = b.getAttribute('data-v') || b.textContent.trim().slice(0, 20);
+    b.click();
+    await qa.waitFor(() => qa.q('.a1-opt.is-ok, .a1-pickcard.is-ok') || b.disabled, 8000, 'ответ ' + v).catch(() => {});
+    if (qa.q('.a1-opt.is-ok, .a1-pickcard.is-ok')) await qa.waitFor(() => !qa.q('.a1-opt.is-ok, .a1-pickcard.is-ok') || qa.platform.nextEnabled(), 30000, 'следующий раунд');
+    await qa.sleep(300);
+  }
   await qa.waitFor(() => qa.platform.nextEnabled(), 60000, 'засчитано');`);
 
 const STEPS = [
@@ -46,20 +58,13 @@ const STEPS = [
     await qa.waitFor(() => qa.platform.nextEnabled(), 90000, 'рассказано');`),
   show('s2: показ «нельзя»', "qa.expect(!has6('.promo') && !has6('.sale') && !has6('.chatb'), 'лишнего нет');"),
   task('s3: клуб плавания', ["reklama oynasi va chegirma bo'lmasin"], "qa.expect(!has6('.promo') && !has6('.sale'), 'ни окна, ни скидки');"),
-  rounds('s4: что точнее', ['b', 'a', 'b']),
   show('s5: показ «обязательно»', "qa.expect(/555 44 33/.test(info()) && /Chilonzor/.test(info()), 'номер и адрес под баннером', { info: info() });"),
   task('s6: курс роботов', ['majburiy: telefon +998 90 777 88 99, manzil: Yunusobod 12'], "qa.expect(/777 88 99/.test(info()), 'настоящий номер', { info: info() });"),
-  rounds('s7: обязательно или нельзя', ['must', 'no', 'must', 'no', 'no']),
   show('s8: показ ограничений', "qa.expect(qa.qa('.kz-br-page .blk').length === 3, 'три блока', { n: qa.qa('.kz-br-page .blk').length });"),
-  task('s9: выставка', ["ko'pi bilan 2 ta blok, faqat bitta tugma"], "qa.expect(qa.qa('.kz-br-page .blk').length === 2, 'два блока');"),
-  show('s10: показ заказа клиента', "qa.expect(/111 22 33/.test(info()) && !has6('.sale'), 'правила из сообщения', { info: info() });"),
-  task('s11: директор лагеря', ["majburiy: telefon +998 95 200 30 40, chegirma va chat bo'lmasin, faqat bitta tugma"]),
-  task('g1: выдуманный номер', ['majburiy: telefon +998 93 777 12 12'], "qa.expect(/777 12 12/.test(info()), 'номер тренера', { info: info() });"),
-  rounds('det: детектив', ['b', 'c', 'a']),
-  task('s12: почини цветы', ["chegirma va obuna oynasi bo'lmasin, majburiy: telefon +998 97 300 40 50"], "qa.expect(!has6('.sale') && !has6('.promo'), 'ни скидки, ни окна');"),
+  rounds('qz: быстрая проверка'),
   task('s13: все правила', ["majburiy: telefon +998 91 600 70 80, Telegram tugmasi, chat va chegirma bo'lmasin, ko'pi bilan 3 ta blok"], "qa.expect(has6('.tg') && qa.qa('.kz-br-page .blk').length <= 3, 'Telegram и три блока');"),
+  rounds('det: детектив'),
   task('s14: свой сайт', ['Roblox klubimiz sayti', "o'yinchilar klubga yozilsin", "12–14 yoshli o'quvchilar", 'rasmlar, qoidalar, aloqa', "qorong'i, neon, binafsha", 'tugma ustiga kelganda kattalashsin', "majburiy: telefon +998 90 123 00 11, chegirma va chat bo'lmasin"]),
-  rounds('q1: верно или нет', ['false', 'true', 'true', 'false', 'true']),
   step('fin: вывод', `
     await qa.platform.next();
     await qa.waitFor(() => qa.platform.nextEnabled(), 180000, '«Завершить урок»');
@@ -80,8 +85,8 @@ export default {
   langs: ['uz'],
   size: process.env.QA_SIZE || '1280x720',
   voice: 'fast',
-  screens: 18,
-  inputScreens: [3, 6, 9, 11, 12, 14, 15, 16],
+  screens: 11,
+  inputScreens: [3, 5, 8, 10],
   expectFinish: true,
   data: { ru: {}, uz: {}, en: {} },
   steps: STEPS,
