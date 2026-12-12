@@ -9472,6 +9472,197 @@ function useKzTransition(screenKey) {
   }, [screenKey]);
   return go;
 }
+// =============================================================================
+// ТРИ ЗОНЫ И ДВА ШАГА — общий слой всех уроков JavaScript (заказчик, 11.12.2026: «мне этот больше понравилось, давай делаем во всех
+// уроках»). Экран урока JS — сцена из двух колонок: слева задание и код, справа окна результата (консоль, «Xotira», страница), а по ходу
+// запуска добавляются «Hisob», таблицы, исходник index.html, чек-лист. Всё сразу — перегруз. Слой раскладывает уже готовые окна:
+//   • крупно — одно-два главных окна: то, о чём говорят задание и панель («Jadval va Xotiraga qarang»), иначе страница (уроки DOM),
+//     иначе консоль и «Xotira»; свежая таблица после запуска — тоже главная;
+//   • остальное — полоской кнопок под ними («Konsol · Xotira · Hisob · Jadval…»); нажатие показывает окно на том же месте,
+//     точка на кнопке — «тут что-то изменилось»;
+//   • окна из левой колонки (Hisob, таблицы, index.html, чек-лист) показываются справа копией, оригинал слева спрятан;
+//   • телефон (уже 760 px), после запуска: код свёрнут до текущей строки, рядом «Butun kod ▾» — весь код по нажатию.
+// Слой ничего не переставляет в дереве React: только метки data-jz-* на элементах и свои узлы (полоска, копии, кнопка кода).
+// Строки, где ученик пишет или нажимает (поле, строка-кнопка), не сворачиваются никогда.
+(function jsZones() {
+  if (typeof window === 'undefined' || typeof document === 'undefined' || window.__jsZones) return;
+  window.__jsZones = true;
+  const KINDS = [
+    ['page', '.kz-br'],
+    ['time', '.j42-vt'],
+    ['con', '.j1-concard'],
+    ['mem', '.j2-mem, .je6-vl, .je5-ls'],
+    ['calc', '.j4-calc'],
+    ['tbl', '.j6-tbl, .j29-tbl, .j6b-tbl'],
+    ['src', '.j29-src, .kz-code.je-html, .je-fold, .j14b-files'],
+    ['cond', '.j6b-check']
+  ];
+  const LBL = {
+    page: { uz: 'Sahifa', ru: 'Страница', en: 'Page' },
+    time: { uz: 'Vaqt', ru: 'Время', en: 'Time' },
+    con: { uz: 'Konsol', ru: 'Консоль', en: 'Console' },
+    mem: { uz: 'Xotira', ru: 'Память', en: 'Memory' },
+    calc: { uz: 'Hisob', ru: 'Расчёт', en: 'Calculation' },
+    tbl: { uz: 'Jadval', ru: 'Таблица', en: 'Table' },
+    src: { uz: 'index.html', ru: 'index.html', en: 'index.html' },
+    cond: { uz: 'Shartlar', ru: 'Условия', en: 'Checklist' },
+    all: { uz: 'Butun kod', ru: 'Весь код', en: 'Whole code' },
+    less: { uz: "Yig'ish", ru: 'Свернуть', en: 'Collapse' }
+  };
+  // Слова в задании и панели, по которым окно становится главным.
+  const REFS = {
+    page: /sahifa|страниц|\bpage\b/i,
+    con: /konsol|консол|console/i,
+    mem: /xotira|памят|memory/i,
+    calc: /hisob|расч[её]т|calculation/i,
+    tbl: /jadval|таблиц|\btable\b/i,
+    time: /vaqt chizig|полос[аеу] времени|timeline/i
+  };
+  const SKIP = '.j1-opts, .j7-cards, .j6-fixes, .j7-evs, button, .jz-clone, .kz-roles, .j1-endpair';
+  let lang = 'uz';
+  const langOf = () => {
+    for (const b of document.querySelectorAll('button')) {
+      const t = (b.textContent || '').trim();
+      if (/^(Orqaga|Davom etish|Ishga tushirish)/.test(t)) return 'uz';
+      if (/^(Назад|Дальше|Запустить)/.test(t)) return 'ru';
+      if (/^(Back|Next|Run)$/.test(t)) return 'en';
+    }
+    return lang;
+  };
+  const sig = (e) => { const t = e.textContent || ''; return t.length + ':' + t.slice(-80); };
+  let busy = false;
+  const ask = () => { if (!busy) { busy = true; requestAnimationFrame(() => setTimeout(tick, 30)); } };
+
+  function blocksOf(sc) {
+    const out = [];
+    const seen = new Set();
+    for (const [k, sel] of KINDS) {
+      for (const e of sc.querySelectorAll(sel)) {
+        if (seen.has(e) || e.closest(SKIP)) continue;
+        let nested = false;
+        for (const o of out) if (o.e.contains(e) || e.contains(o.e)) { nested = true; break; }
+        if (nested) continue;
+        seen.add(e);
+        out.push({ k, e });
+      }
+    }
+    return out;
+  }
+
+  function tick() {
+    busy = false;
+    const st0 = document.querySelector('.stage-content'), sc = st0 && st0.querySelector('.r28 .j1-sheet .kz-scene.j1-pair');
+    lang = langOf();
+    if (!sc || sc.querySelector('.j37p-wide, .j37p-one, .j37p-res')) return;
+    const cols = [...sc.children].filter((c) => c.classList.contains('kz-col'));
+    if (cols.length < 2) return;
+    const right = cols[cols.length - 1];
+    const key = ((document.querySelector('.b-count') || {}).textContent || '') + '|' + (document.querySelector('.kz-ask') || {}).textContent;
+    const S = sc.__jz || (sc.__jz = {});
+    if (S.key !== key) { S.key = key; S.pick = null; S.view = {}; S.start = null; S.fresh = {}; S.full = false; }
+    const B = blocksOf(sc).filter((b) => b.e.offsetParent !== null || b.e.hasAttribute('data-jz-hide'));
+    const has = {};
+    for (const b of B) (has[b.k] = has[b.k] || []).push(b);
+    const kinds = KINDS.map((x) => x[0]).filter((k) => has[k]);
+    if (!S.start) S.start = kinds.slice();
+    for (const k of kinds) if (S.start.indexOf(k) < 0 && !S.fresh[k]) S.fresh[k] = Date.now();
+    // главные окна
+    const txt = ((document.querySelector('.kz-ask') || {}).textContent || '') + ' ' + [...document.querySelectorAll('.b-sheet-tx')].map((e) => e.textContent).join(' ');
+    let vis;
+    if (S.pick && has[S.pick]) vis = [S.pick];
+    else {
+      const refs = kinds.filter((k) => REFS[k] && REFS[k].test(txt));
+      const fresh = kinds.filter((k) => k === 'tbl' && S.fresh[k]);
+      const base = has.page ? ['page'] : has.time ? ['time', 'con'] : ['con', 'mem'];
+      vis = [];
+      for (const k of refs.concat(fresh, base)) if (has[k] && vis.indexOf(k) < 0) vis.push(k);
+      vis = vis.slice(0, 2);
+      if (!vis.length && kinds.length) vis = [kinds[0]];
+    }
+    // показать / спрятать
+    let clones = right.querySelector(':scope > .jz-clone');
+    const need = [];
+    for (const b of B) {
+      const on = vis.indexOf(b.k) >= 0;
+      const inRight = right.contains(b.e);
+      const hide = !on || !inRight;
+      if (hide) { if (!b.e.hasAttribute('data-jz-hide')) b.e.setAttribute('data-jz-hide', ''); }
+      else if (b.e.hasAttribute('data-jz-hide')) b.e.removeAttribute('data-jz-hide');
+      if (on && !inRight) need.push(b);
+    }
+    const cur = {};
+    for (const k of kinds) { cur[k] = has[k].map((b) => sig(b.e)).join('|'); if (vis.indexOf(k) >= 0 || S.view[k] === undefined) S.view[k] = cur[k]; }
+    if (need.length) {
+      if (!clones) { clones = document.createElement('div'); clones.className = 'jz-clone'; right.appendChild(clones); }
+      const html = need.map((b) => '<div class="jz-cl" data-k="' + b.k + '">' + b.e.outerHTML.replace(/ data-jz-hide=""/g, '') + '</div>').join('');
+      if (clones.__html !== html) { clones.__html = html; clones.innerHTML = html; }
+    } else if (clones) { clones.remove(); }
+    // полоска кнопок
+    let bar = right.querySelector(':scope > .jz-bar');
+    if (kinds.every((k) => vis.indexOf(k) >= 0)) { if (bar) bar.remove(); }
+    else {
+      if (!bar) {
+        bar = document.createElement('div'); bar.className = 'jz-bar'; bar.setAttribute('role', 'tablist');
+        bar.addEventListener('click', (ev) => {
+          const t = ev.target.closest('button[data-k]'); if (!t) return;
+          const k = t.getAttribute('data-k');
+          S.pick = S.pick === k ? null : k;
+          ask();
+        });
+      }
+      if (bar.parentNode !== right || bar.nextSibling) right.appendChild(bar);
+      const html = kinds.map((k) => {
+        const on = vis.indexOf(k) >= 0;
+        const dot = !on && S.view[k] !== cur[k];
+        return '<button type="button" role="tab" data-k="' + k + '" aria-selected="' + on + '" class="' + (on ? 'is-on' : '') + (dot ? ' has-dot' : '') + '">' + LBL[k][lang] + '</button>';
+      }).join('');
+      if (bar.__html !== html) { bar.__html = html; bar.innerHTML = html; }
+    }
+    foldCode(sc, S);
+  }
+
+  // Телефон: после запуска — одна строка кода и «Butun kod».
+  function foldCode(sc, S) {
+    const narrow = window.innerWidth < 760;
+    for (const code of sc.querySelectorAll('.kz-code.j1-js')) {
+      if (code.closest(SKIP)) continue;
+      const lines = [...code.children].filter((l) => l.classList.contains('kz-line'));
+      const ran = lines.some((l) => /\bis-(exec|past)\b/.test(l.className));
+      const live = code.querySelector('input, textarea, button') || lines.some((l) => getComputedStyle(l).cursor === 'pointer');
+      let btn = code.nextElementSibling && code.nextElementSibling.classList.contains('jz-codebtn') ? code.nextElementSibling : null;
+      const on = narrow && ran && !live && lines.length > 3;
+      if (!on) {
+        for (const l of lines) if (l.hasAttribute('data-jz-fold')) { l.removeAttribute('data-jz-fold'); l.style.counterSet = ''; }
+        if (btn) btn.remove();
+        continue;
+      }
+      let keep = lines.filter((l) => /\bis-exec\b/.test(l.className));
+      if (!keep.length) { const p = lines.filter((l) => /\bis-past\b/.test(l.className)); keep = p.slice(-1); }
+      lines.forEach((l, i) => {
+        const fold = !S.full && keep.indexOf(l) < 0;
+        if (fold && !l.hasAttribute('data-jz-fold')) l.setAttribute('data-jz-fold', '');
+        if (!fold && l.hasAttribute('data-jz-fold')) l.removeAttribute('data-jz-fold');
+        const cs = !S.full && !fold ? 'r28ln ' + i : '';
+        if (l.style.counterSet !== cs) l.style.counterSet = cs;
+      });
+      if (!btn) {
+        btn = document.createElement('button'); btn.type = 'button'; btn.className = 'jz-codebtn';
+        btn.addEventListener('click', () => { S.full = !S.full; ask(); });
+        code.parentNode.insertBefore(btn, code.nextSibling);
+      }
+      const t = (S.full ? LBL.less[lang] + ' ▴' : LBL.all[lang] + ' ▾');
+      if (btn.textContent !== t) btn.textContent = t;
+    }
+  }
+
+  const start = () => {
+    new MutationObserver((ms) => { for (const m of ms) { if (m.target.closest && m.target.closest('.jz-bar, .jz-clone')) continue; ask(); return; } })
+      .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'], characterData: true });
+    window.addEventListener('resize', ask);
+    ask();
+  };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
 
 // =============================================================================
 // ДВИЖОК УРОКА 4 КУРСА JAVASCRIPT «Операторы» — движок урока 3 (tools/js3/j3-engine.jsx) + порядок действий и сравнения.
@@ -14848,19 +15039,30 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
    последним (после j1.css … j5.css). Телефон, планшет, ноутбук, открытая клавиатура; uz, ru, en. ══ */
 
 /* ── 1. Строки кода не рвутся посреди выражения: окно кода листается вбок (как в Bootstrap, заказчик 23.11.2026).
-   Строка с полем ввода не переносится: поле ужимается, хвост «");» не отрывается от строки. ── */
+   Строка с полем ввода течёт как текст в VS Code с переносом (Ollobergan, 10.12.2026: «2 ta column, 2 ta row bo'lmasin»):
+   не колонками, а одной строкой; не влезло — продолжается на следующей. ── */
 .r28 .j1-sheet .kz-code { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #5B6478 transparent; overscroll-behavior-x: contain; }
-.r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)), .r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
-.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { flex-wrap: nowrap; }
-.r28 .j1-sheet .kz-line .kz-gap { flex: 0 1 auto; min-width: 3.4em; }
+/* 10.12.2026 (Ollobergan: «o'nga chapga scroll qilgandan ko'ra, kodni 2-3 qatorga yozib»): длинная строка кода тоже переносится,
+   окно кода больше не листается вбок. */
+.r28 .j1-sheet .kz-code > .kz-line-row { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { display: block; }
+.r28 .j1-sheet .kz-line:has(.kz-gap) .c1-sp { white-space: pre-wrap; }
+@media (min-width: 760px), (min-height: 701px) {
+  .r28 .j1-sheet .kz-code > .kz-line { display: block; overflow-wrap: anywhere; }
+  .r28 .j1-sheet .kz-code > .kz-line .c1-sp { white-space: pre-wrap; }
+}
+/* Маленький телефон (до 700 px высотой): места нет — строка без поля, как раньше, листается вбок. */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .j1-sheet .kz-code > .kz-line:not(:has(.kz-gap)) { flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+}
+.r28 .j1-sheet .kz-line .kz-gap { display: inline-block; vertical-align: middle; max-width: 100%; min-width: 3.4em; }
+.r28 .j1-sheet .kz-line .j10-gw { max-width: 100%; vertical-align: middle; }
 .r28 .j1-sheet .kz-line .kz-gap .tk-input { max-width: 100%; }
 .r28 .j1-sheet .kz-line .kz-gap:not(.j1-wide) .tk-input { min-width: 0; }
 .r28 .j1-sheet .kz-line .kz-gap.j1-wide .tk-input { min-width: min(12em, 100%); }
 /* Поле — тем же шрифтом, что код (размер 16 px остаётся: iPhone иначе увеличивает страницу); в фокусе — оранжевая черта. */
 .r28 .j1-sheet .kz-line .kz-gap .tk-input { font-family: var(--r-mono); }
 .r28 .j1-sheet .kz-line .kz-gap .tk-input:focus { box-shadow: inset 0 -2px 0 #FA4F28; }
-/* Поле стоит на линии строки, а не выше неё */
-.r28 .j1-sheet .kz-code > .kz-line:has(.kz-gap) { align-items: center; }
 
 /* ── 2. Строки задания, плашки и подсказки без одинокого последнего слова ── */
 .r28 .j1-sheet .kz-ask, .r28 .j1-sheet .kz-role, .r28 .j1-sheet .kz-next span, .r28 .j1-sheet .j5-rule { text-wrap: balance; }
@@ -14964,5 +15166,80 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
    консоль и «Расчёт» уходят под панель (360×640, оценка 02.12.2026). ── */
 @media (max-width: 759px) and (max-height: 760px) {
   .r28.has-sheet .j1-sheet .kz-ask-wrap { display: none; }
+}
+
+/* ── 14. Телефон любой высоты (390×844 тоже, 07.12.2026): в сборке из кусочков правая колонка («Память», окно страницы) — только после сборки,
+   в «своём» задании — после первого запуска; иначе она уходит под нижние кнопки, а ряд знаков налезает на «Память» (как на 360×640) ── */
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-scene.j1-pair.j7-build.is-part > .kz-col:last-child,
+  .r28 .j1-sheet .kz-scene.j1-pair.j8-build.is-part > .kz-col:last-child,
+  .r28 .j1-sheet .kz-scene.j1-pair.j9-own.is-norun > .kz-col:last-child { display: none !important; }
+}
+
+/* ── 10.12.2026, отзывы учеников и проверяющих ──
+   Пустое поле в строке кода видно сразу: светлый фон и оранжевая черта (Navruz: «кодга hamma joyiga bosib chiqdim»). */
+.r28 .j1-sheet .kz-line .kz-gap .tk-input { background: rgba(255, 255, 255, .07) !important; box-shadow: inset 0 -2px 0 rgba(250, 79, 40, .8); border-radius: 4px 4px 0 0; }
+/* Таблицы действий после ответа не уходят под кнопки: своя прокрутка; краткий index.html прячется (Урок 32, S6). */
+.r28 .j1-sheet .j29-tbl > .j6-tbl { max-height: min(16vh, 150px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.r28 .j1-sheet .kz-scene.has-tbl .j29-src { display: none !important; }
+/* Верх левой и правой колонки — вровень по окну кода (Ollobergan: «componentlarni boshlanish pointini tenglashtirish»):
+   над кодом слева ярлыки запусков или точки раундов — правая колонка опускается на их высоту. */
+@media (min-width: 901px) {
+  .r28 .j1-sheet .kz-scene.j1-pair:has(> .kz-col:first-child > .j5-runs:first-child) > .kz-col:last-child { padding-top: 30px; }
+  .r28 .j1-sheet .kz-scene.j1-pair:has(> .kz-col:first-child > .j1-dots:first-child) > .kz-col:last-child { padding-top: 13px; }
+}
+/* Панели «Hisob», «Xotira» и консоль — в одном облике: белые, серая рамка, серый заголовок с цветной меткой
+   (Ollobergan: «ranglar bir biriga tushmayapti»). Цвета значений по типу остаются — их учат в Уроке 5. */
+.r28 .j1-sheet .j2-mem, .r28 .j1-sheet .j4-calc { background: #fff; border-color: #E5E7EB; }
+.r28 .j1-sheet .j2-mem-h, .r28 .j1-sheet .j4-calc-h { color: #6B7280; }
+.r28 .j1-sheet .j4-calc-h { display: inline-flex; align-items: center; gap: 6px; }
+.r28 .j1-sheet .j4-calc-h::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: #16A34A; }
+/* Низкий ноутбук (1280×720): строки кода плотнее — длинные теперь переносятся, иначе часть экранов выходила за край на 2–40 px. */
+@media (min-width: 1000px) and (max-height: 760px) { .r28 .j1-sheet :where(.kz-code-sm > .kz-line) { line-height: 16px; } }   /* :where — правила уроков (15px и т. п.) важнее */
+/* Итоговые экраны на низком ноутбуке: без DevTools, строки и плашки плотнее (после переноса строк кода, 10.12.2026). */
+@media (min-width: 1000px) and (max-height: 760px) {
+  .r28 .j1-sheet .kz-scene.j1-end .je4-dt { display: none; }
+  .r28 .j1-sheet .kz-scene.j1-end .kz-role { font-size: 13px; line-height: 16px; }
+  .r28 .j1-sheet .kz-scene.j1-end .j4-endcode .kz-line { line-height: 15px !important; }
+}
+/* Сборка из карточек (j7-build) на низком ноутбуке: под кодом ряды карточек, места нет — строки без поля, как раньше, листаются вбок. */
+@media (min-width: 1000px) and (max-height: 760px) {
+  .r28 .j1-sheet .kz-scene.j7-build .kz-code > .kz-line:not(:has(.kz-gap)) { display: flex; flex-wrap: nowrap; width: max-content; min-width: 100%; flex-shrink: 0; }
+  .r28 .j1-sheet .kz-scene.j7-build .kz-code > .kz-line .c1-sp { white-space: pre; }
+}
+/* «Найди и почини»: строки кода — кнопки, им доставался шрифт кнопок урока, а не моноширинный, как в остальном коде (10.12.2026). */
+.r28 .j1-sheet .kz-code > button.kz-line, .r28 .j1-sheet .kz-code > button.kz-line span { font-family: var(--r-mono); }
+/* Ноутбук с панелями браузера (1366×657): по ходу экрана сцена растёт — с этим справляется подгонка сцены (tools/jsscreens/jss-screens.jsx). */
+/* …а «Память» на низком окне не выше 40% экрана и листается внутри — иначе с ней не справлялась и подгонка (предел 0.8). Колонку не ограничивать: окно браузера считает высоту от неё. */
+@media (min-width: 760px) and (max-height: 760px) { .r28 .j1-sheet .j13-side > .j2-mem { max-height: 40vh; overflow-y: auto; scrollbar-width: thin; } }
+/* Справа под окном ещё и значения полей, и список слушателей (уроки DOM): на низком окне само окно браузера ниже. */
+@media (min-width: 760px) and (max-height: 760px) { .r28 .j1-sheet .j13-side:has(> .je6-vl, > .je5-ls) > .kz-br { max-height: 36dvh; } }
+/* Там же: после ответа под кодом появляется таблица — на низком окне строки кода плотнее, таблица ниже (листается), варианты остаются на экране. */
+@media (min-width: 760px) and (max-height: 700px) {
+  .r28 .j1-sheet .kz-scene.j1-pair:has(.j6-tbl) > .kz-col:first-child .kz-code > .kz-line { line-height: 14px !important; }
+  .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:first-child .j6-tbl { max-height: min(13vh, 150px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+}
+/* Ряда знаков под кодом нет (заказчик, 11.12.2026: «убери вот эти вот кнопки везде в жс») — знаки печатают с клавиатуры; остаётся только «Ishga tushirish». */
+.r28 .keys > .key-b:not(.key-go) { display: none !important; }
+.r28 .keys > .key-go { flex: 0 1 auto; min-width: 200px; }
+/* Три зоны и два шага (11.12.2026) — стили общего слоя tools/js1/jzones.jsx. */
+.r28 .j1-sheet [data-jz-hide] { display: none !important; }
+.r28 .j1-sheet .kz-code > .kz-line[data-jz-fold] { display: none !important; }
+.r28 .j1-sheet .jz-clone { display: flex; flex-direction: column; gap: 10px; min-width: 0; pointer-events: none; }
+.r28 .j1-sheet .jz-clone > .jz-cl { min-width: 0; max-height: min(46dvh, 420px); overflow: hidden; border-radius: 12px; }
+.r28 .j1-sheet .jz-clone > .jz-cl > * { margin: 0 !important; }
+.r28 .j1-sheet .jz-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding: 0; }
+.r28 .j1-sheet .jz-bar button { all: unset; box-sizing: border-box; cursor: pointer; position: relative; padding: 7px 13px; border-radius: 999px; border: 1px solid #D9DEE7; background: #fff;
+  font: 600 13px/1 Inter, system-ui, sans-serif; color: #475569; box-shadow: 0 1px 0 rgba(15,23,42,.06); transition: background .15s, border-color .15s, color .15s; }
+.r28 .j1-sheet .jz-bar button:hover { border-color: #FDBA9F; }
+.r28 .j1-sheet .jz-bar button.is-on { border-color: #FA4F28; color: #C2410C; background: #FFF4EF; }
+.r28 .j1-sheet .jz-bar button.has-dot::after { content: ""; position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: #FA4F28; box-shadow: 0 0 0 2px #fff; animation: jzDot 1.4s ease-in-out infinite; }
+@keyframes jzDot { 50% { transform: scale(.7); opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .r28 .j1-sheet .jz-bar button.has-dot::after { animation: none; } }
+.r28 .j1-sheet .jz-codebtn { all: unset; box-sizing: border-box; cursor: pointer; align-self: flex-start; margin: 6px 0 2px; padding: 6px 12px; border-radius: 999px; border: 1px solid #D9DEE7; background: #fff;
+  font: 600 12.5px/1 Inter, system-ui, sans-serif; color: #475569; }
+@media (max-width: 759px) {
+  .r28 .j1-sheet .jz-bar { margin-top: 8px; gap: 5px; }
+  .r28 .j1-sheet .jz-bar button { padding: 8px 12px; font-size: 12.5px; }
 }
 `;

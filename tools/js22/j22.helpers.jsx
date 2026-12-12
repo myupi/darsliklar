@@ -84,6 +84,7 @@ function codeLines(code, A, extra) {
     let parts = ex.parts || (A && !A.scanning && A.cur === n && A.k ? domRdParts(tt, A.mem) : jsParts(tt));
     const h = A && A.heads && A.heads[n];
     if (h && (h.made || h.n)) parts = parts.concat([' ', <HeadLab key="hl" n={h.n} />]);
+    if (typeof J37P === 'object') { const iv = J37P.iv(tt, n, A); if (iv) parts = parts.concat([iv]); }   // проба нового вида (11.12.2026, j22.proba.jsx)
     return codeLine('l' + i, parts, Object.assign({ d: indOf(t), cls: 'j1-line' }, o));
   });
 }
@@ -151,7 +152,7 @@ const sideRows = (items) => items.map((x) => ({ v: x.v, want: x.want, got: x.got
 
 // ── Окно Chrome: страница после шага (dom9), DevTools Elements | Konsol | Hodisalar, «Память» с элементами вне страницы, слушатели ─────────
 const inTree = (page, ix) => { let f = false; const w = (n) => { if (n.ix === ix) f = true; n.kids.forEach(w); }; w(page.body); return f; };
-function PageSide10({ P, A, live, rows0 }) {
+function PageSide10({ P, A, live, rows0, res, extra, pageIn }) {
   const pick = usePick();
   const rows = rows0 || (A && A.rows7) || [];
   const page0 = A && A.pg9 ? A.pg9 : P.pg;
@@ -166,6 +167,11 @@ function PageSide10({ P, A, live, rows0 }) {
   const html = dom4PageHtml(page, S, V);
   const last = rows.length ? rows[rows.length - 1] : null;
   const on = live && live.on;
+  if (typeof J37P === 'object' && (res !== undefined || J37P.v < 5)) {   // проба нового вида (11.12.2026): одно окно результата с вкладками
+    return <J37P.Tabs title={P.title} A={A} live={on} rows={rows} res={res} extra={extra} pageIn={pageIn} waiting={!!(A && A.wait5)} items={conItems(A ? A.shown : [], pick)} empty={UI.conEmpty} journal={<Dom8Journal rows={rows} empty={UI.clickNo} />}
+      frame={<DomFrame7 html={html} css={P.css.join('\n')} cls={on ? '' : 'je6-ro'} onLive={on || null} cur={!on && last && last.ix != null ? last.ix : null} press={rows.length} open={null} flash={!!(A && A.rl8) || !!(live && live.flash)} resetKey={live ? live.reset : 0} blurKey={live ? live.blur : 0} />}
+      mem={<><DomMem9 mem={A ? A.mem : []} info={A ? A.info9 : null} reads={A ? A.reads : null} /><Dom7Vals mem={A ? A.mem : []} S={S7} vals={A ? A.vals6 : null} page={P.pg} /><Dom5Ls page={page0} ls={A ? A.ls5 : []} /></>} />;
+  }
   return (
     <div className="j13-side j14b-side j27-side j28-side j29-side j30-side j33-side">
       <DomWin5 title={P.title} frame={<DomFrame7 html={html} css={P.css.join('\n')} cls={on ? '' : 'je6-ro'} onLive={on || null} cur={!on && last && last.ix != null ? last.ix : null} press={rows.length} open={null} flash={!!(A && A.rl8) || !!(live && live.flash)} resetKey={live ? live.reset : 0} blurKey={live ? live.blur : 0} />}
@@ -280,17 +286,21 @@ function ShowF({ p, id, d }) {  // phases[].spec(lang) — серия нажат
   const A = k === 0 ? null : domView10(T, k, s, code);
   const lines = codeLines(code, A, (i) => ({ cls: (k === 0 ? ' j2-dim' : '') + (phases[ph].fresh && phases[ph].fresh.indexOf(i) >= 0 ? ' is-new' : '') }));
   const fin = solved || demo.done;
+  const J37 = typeof J37P === 'object' && J37P.v ? J37P : null;   // проба разгрузки экрана (11.12.2026, j22.proba.jsx)
+  const runs = phases.length > 1 ? <Runs phases={phases} ph={ph} pick={pick} /> : null;
+  const base = (codeEl) => ({ left: <>{runs}{codeEl}{A ? <Hisob code={code} tr={T} A={A} /> : null}{d.chk && A ? <CheckTable rows={chkRows(T, A.k, pick)} /> : null}{d.noHtml ? null : <HtmlSrc P={P} />}</>, right: <PageSide10 P={P} A={A} /> });
+  const vs = J37 ? <J37.Scene v={J37.v} code={code} T={T} A={A} P={P} lines={lines} Base={base} runs={runs} cls={'j27-show j27-' + id + ' j33-' + id + ' j22-' + id} /> : null;
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={help.next || c.ask} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
         <KzAsk text={fin ? c.askDone : c.ask} hint={help.now} />
-        <Scene cls={'j27-show j27-' + id + ' j33-' + id + ' j22-' + id} left={<>
+        {vs || <Scene cls={'j27-show j27-' + id + ' j33-' + id + ' j22-' + id} left={<>
           {phases.length > 1 ? <Runs phases={phases} ph={ph} pick={pick} /> : null}
           <KzCode key={ph} lines={lines} cls="kz-code-sm j1-js j1-num" />
           {A ? <Hisob code={code} tr={T} A={A} /> : null}
           {d.chk && A ? <CheckTable rows={chkRows(T, A.k, pick)} /> : null}
           {d.noHtml ? null : <HtmlSrc P={P} />}
-        </>} right={<PageSide10 P={P} A={A} />} />
+        </>} right={<PageSide10 P={P} A={A} />} />}
       </Sheet>
     </StageB>
   );

@@ -23,3 +23,7 @@ if (!genOnly) {
   const css2 = css.replace(/\/\*[\s\S]*?\*\//g, (m) => { if (/\$\{|`/.test(m)) throw new Error('Комментарий CSS с подстановкой: ' + m.slice(0, 60)); return ''; }).replace(/\n[ \t]*\n+/g, '\n').replace(/\n[ \t]+/g, '\n');
   writeFileSync(out, s.slice(0, a) + css2 + s.slice(b));
 }
+
+// вес: общее ужатие LESSON_CSS после сборки (11.12.2026, три зоны — общий слой tools/js1/jzones.jsx добавил ~3 КБ)
+import { minLessonCss as jzMinCss } from '../jsscreens/min-css.mjs';
+if (!process.argv.includes('--gen-only')) jzMinCss(process.argv.slice(2).find((x) => !x.startsWith('--')) || OUT_FILE);

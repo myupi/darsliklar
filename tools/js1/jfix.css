@@ -182,3 +182,35 @@
   .r28 .j1-sheet .kz-scene.j1-pair:has(.j6-tbl) > .kz-col:first-child .kz-code > .kz-line { line-height: 14px !important; }
   .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:first-child .j6-tbl { max-height: min(13vh, 150px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 }
+/* Ряда знаков под кодом нет (заказчик, 11.12.2026: «убери вот эти вот кнопки везде в жс») — знаки печатают с клавиатуры; остаётся только «Ishga tushirish». */
+.r28 .keys > .key-b:not(.key-go) { display: none !important; }
+.r28 .keys > .key-go { flex: 0 1 auto !important; min-width: min(200px, 100%) !important; white-space: nowrap; }   /* правила уроков сжимали её до 92 px — «Ishga / tushirish» в две строки */
+/* телефон с открытой клавиатурой: экран «дополни и выбери ответ кнопкой» (две кнопки запуска) — консоль не помещалась и уходила под кнопки;
+   пока пишешь, она не нужна: после нажатия клавиатура закрывается и вывод виден (11.12.2026) */
+.is-kbd .r28 .j1-sheet:has(.keys.j5-predbar) .kz-scene .j1-concard { display: none !important; }
+/* === прохождение глазами ученика (11.12.2026) === */
+@media (max-width: 759px) {
+  /* пустая консоль и пустая «Xotira» до запуска — низкие: глаз не идёт в пустоту */
+  .r28 .j1-sheet .j1-concard:has(.j1-con-empty), .r28 .j1-sheet .j2-side .j1-concard:has(.j1-con-empty) { flex: none !important; height: auto !important; min-height: 0 !important; }
+  .r28 .j1-sheet .j1-concard .j1-con:has(.j1-con-empty) { flex: none !important; height: auto !important; min-height: 0 !important; }
+  .r28 .j1-sheet .j1-con-empty { padding-top: 4px; padding-bottom: 6px; }
+  .r28 .j1-sheet .j2-mem:has(> .j2-mem-row > .j2-mem-empty) { flex: none !important; min-height: 0 !important; padding-top: 6px; padding-bottom: 6px; }
+  /* «угадай»: после ответа остаются выбранный и верный варианты */
+  .r28 .j1-sheet .j1-opts.is-answered > .j1-opt:not(.is-ok):not(.is-bad) { display: none !important; }
+  /* итог: «Hisob» и «Xotira» не нужны — главное код, вывод и что запомнить */
+  .r28 .j1-sheet:has(.j1-endroles) .kz-scene .j4-calc, .r28 .j1-sheet:has(.j1-endroles) .kz-scene .j2-mem:not(.je-dmem), .r28 .j1-sheet:has(.j1-endroles) .kz-scene .je6-vl, .r28 .j1-sheet:has(.j1-endroles) .kz-scene .je5-ls { display: none !important; }
+  /* окно страницы: DevTools с пустой консолью — только вкладки без содержимого; не показывать */
+  .r28 .je4-dt.is-con:has(> .je4-panes > .je4-pane.is-con .j1-con-empty) { display: none !important; }
+}
+@media (min-width: 768px) {
+  /* ноутбук и планшет: DevTools — одна панель во всю ширину (вкладка переключается сама на то, что изменилось; можно нажать) */
+  .r28 .je4-dt.is-con .je4-pane:not(.is-con), .r28 .je4-dt.is-el .je4-pane:not(.is-el), .r28 .je4-dt.is-clk .je4-pane:not(.is-clk) { display: none !important; }
+  .r28 .je4-dt .je4-pane { border-right: 0 !important; }
+  .r28 .je4-tabs { gap: 2px !important; padding: 0 6px !important; }
+  .r28 .je4-tabs button { flex: none !important; padding: 0 12px !important; color: #5F6368 !important; font-weight: 500 !important; box-shadow: none !important; cursor: pointer !important; }
+  .r28 .je4-tabs button.is-on { color: #1A73E8 !important; font-weight: 600 !important; box-shadow: inset 0 -2px 0 #1A73E8 !important; }
+}
+@media (min-width: 1200px) and (min-height: 820px) {
+  /* большой экран: код крупнее — место есть */
+  .r28 .j1-sheet .kz-scene .kz-code.j1-js { font-size: 15px; }
+}

@@ -429,6 +429,7 @@ Object.assign(NOT_SPOKEN_IN, { rounds: { goal: 1 }, twin: { goal: 1 } });
 /*@FILE:gen/kollazh-kit.jsx@*/
 
 /*@FILE:gen/kollazh-trans.jsx@*/
+/*@FILE:../js1/jzones.jsx@*/
 
 /*@FILE:j6b-engine.jsx@*/
 
@@ -449,4 +450,5 @@ const LESSON_CSS = CANON_SCREEN_CSS + `
 /*@FILE:../js6/j6.css@*/
 /*@FILE:j6b.css@*/
 /*@FILE:../js1/jfix.css@*/
+/*@FILE:../js1/jzones.css@*/
 `;

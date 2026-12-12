@@ -12,3 +12,7 @@ const arg = process.argv.slice(2).find((x) => !x.startsWith('--'));
 const genOnly = process.argv.includes('--gen-only');
 buildLesson(join(here, 'j10.src.jsx'), arg || OUT_FILE, { genOnly });
 if (!genOnly) minLessonCss(arg || OUT_FILE);   // вес (10.12.2026)
+
+// вес: общее ужатие LESSON_CSS после сборки (11.12.2026, три зоны — общий слой tools/js1/jzones.jsx добавил ~3 КБ)
+import { minLessonCss as jzMinCss } from '../jsscreens/min-css.mjs';
+if (!process.argv.includes('--gen-only')) jzMinCss(process.argv.slice(2).find((x) => !x.startsWith('--')) || OUT_FILE);

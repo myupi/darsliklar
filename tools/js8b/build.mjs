@@ -9,3 +9,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const OUT_FILE = resolve(here, '../../lessons/javascript/08q2-funkcii-2.jsx');
 const arg = process.argv.slice(2).find((x) => !x.startsWith('--'));
 buildLesson(join(here, 'j8b.src.jsx'), arg || OUT_FILE, { genOnly: process.argv.includes('--gen-only') });
+
+// вес: общее ужатие LESSON_CSS после сборки (11.12.2026, три зоны — общий слой tools/js1/jzones.jsx добавил ~3 КБ)
+import { minLessonCss as jzMinCss } from '../jsscreens/min-css.mjs';
+if (!process.argv.includes('--gen-only')) jzMinCss(process.argv.slice(2).find((x) => !x.startsWith('--')) || OUT_FILE);

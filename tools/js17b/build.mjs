@@ -15,3 +15,7 @@ const genOnly = process.argv.includes('--gen-only');
 const out = arg || OUT_FILE;
 buildLesson(join(here, 'j17b.src.jsx'), out, { genOnly });
 if (!genOnly) minLessonCss(out);   // вес: общее ужатие LESSON_CSS (10.12.2026)
+
+// вес: чистка CSS прошлых уроков (11.12.2026)
+import { purgeLessonCss as jzPurge } from '../jsscreens/purge-css.mjs';
+if (!process.argv.includes('--gen-only')) jzPurge(process.argv.slice(2).find((x) => !x.startsWith('--')) || OUT_FILE);

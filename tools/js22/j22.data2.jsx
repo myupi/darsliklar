@@ -114,7 +114,7 @@ function S3({ p }) {
     rs.current.tries += 1;
     if (out.code && out.tr) { setShown(out.code); setTr(out.tr); setRunN((x) => x + 1); } else { setShown(null); setTr(null); }
     setRes(out);
-    if (out.m) { rs.current.misses += 1; missN(T, out.m, sayNow); return; }
+    if (out.m) { rs.current.misses += 1; if (typeof J37P === 'object' && J37P.v === 5 && out.tr) { tm.current = setTimeout(() => missN(T, out.m, sayNow), domMs2(out.tr, 260, 90)); return; } missN(T, out.m, sayNow); return; }
     if (T.lad.lv >= 3) third.current = true;
     const misses = rs.current.misses;
     T.hit(); setOkR(true);
@@ -136,6 +136,10 @@ function S3({ p }) {
     if (okR || i !== gi) return x;
     return codeLine('l' + gi, kp(jsParts(S.pre.trim()), 'a').concat([<span key="gw" className="j10-gw">{gap}{kp(jsParts(S.post), 'b')}</span>]), { d: indOf(S.pre), cls: 'is-hl j1-line' + execCls(AA, gi + 1) });
   });
+  const J5 = typeof J37P === 'object' && J37P.v >= 5 ? J37P : null;   // проба «два шага» (11.12.2026)
+  const nar = J5 ? J5.useNarrow() : false;
+  const two = J5 && nar && tr;
+  const W6 = J5 && J5.w6(nar);
   const rowsAll = res && res.rows && !okR ? res.rows : null;
   const rowsVis = rowsAll ? rowsAll.filter((x) => !x.hidden) : [];
   const rowsHid = rowsAll && res.showHid ? rowsAll.filter((x) => x.hidden) : [];
@@ -146,13 +150,14 @@ function S3({ p }) {
         <Scene cls={'j13-gap j27-s5 j28-s5 j29-s4 j32-s5 j33-s4 j22-s3 j27-r' + r + (tr ? '' : ' is-norun')} left={<>
           <span className="j1-dots">{[0, 1, 2].map((i) => <i key={i} className={i < r || (i === r && okR) ? 'is-done' : i === r ? 'is-now' : ''} />)}</span>
           <Goal text={TR.goal} />
+          {two ? <J5.Step2 key={'t' + r + ':' + runN} code={code} lines={lines} A={A} T={tr} P={P} n={A.cur && A.fresh ? A.cur : gi + 1} rows={rowsVis} /> : <>
           <KzCode key={r} lines={lines} cls="kz-code-sm j1-js j1-num" />
-          {tr ? <Hisob code={code} tr={tr} A={A} /> : null}
-          {tr ? <CheckTable rows={chkRows(tr, A.k, pick)} /> : null}
-          {rowsVis.length ? <PickTable rows={rowsVis} /> : null}
-          {rowsHid.length ? <PickTable rows={rowsHid} title={UI.hiddenRows} /> : null}
+          {tr && !W6 ? <Hisob code={code} tr={tr} A={A} /> : null}
+          {tr && !W6 ? <CheckTable rows={chkRows(tr, A.k, pick)} /> : null}
+          {rowsVis.length && !W6 ? <PickTable rows={rowsVis} /> : null}</>}
+          {rowsHid.length && !W6 ? <PickTable rows={rowsHid} title={UI.hiddenRows} /> : null}
           {!okR && T.lad.lv >= 3 ? <HelpCode code={pick(TR.example)} /> : null}
-        </>} right={<PageSide10 P={P} A={AA} />} />
+        </>} right={two ? null : W6 ? <J5.Side P={P} A={AA} code={code} T={tr} rows={rowsVis} calc={tr ? <Hisob code={code} tr={tr} A={A} /> : null} tbl={tr ? <>{rowsVis.length ? <PickTable rows={rowsVis} /> : null}{rowsHid.length ? <PickTable rows={rowsHid} title={UI.hiddenRows} /> : null}<CheckTable rows={chkRows(tr, A.k, pick)} /></> : null} /> : <PageSide10 P={P} A={AA} />} />
         {!okR ? <KeyRow keys={S3_KEYS[r]} ty={ty} canTap={canTap && !waitNext} onCheck={run} ready={ty.val.trim().length >= 1} label={UI.run} /> : null}
       </Sheet>
     </StageB>
@@ -259,6 +264,11 @@ function S5({ p }) {
   const showEx = !done && (T.lad.lv >= 3 || exK === k);
   if (showEx) third.current = true;
   const rowsV = phase === 2 ? s5Rows(trV, P, lang, HER_V, false, pick) : null;
+  const J5 = typeof J37P === 'object' && J37P.v >= 5 ? J37P : null;   // проба «два шага» (11.12.2026)
+  const nar = J5 ? J5.useNarrow() : false;
+  const two = J5 && nar && done;
+  const W6 = J5 && J5.w6(nar);
+
   const rowsH = phase === 2 ? s5Rows(trH, P, lang, HER_H, true, pick) : null;
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={done ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
@@ -266,11 +276,13 @@ function S5({ p }) {
         <KzAsk text={done ? c.goal : c.ask} hint={done ? null : T.now()} err={!!T.msg} />
         <Scene cls={'j7-build j13-s6 j27-s6 j29-s5 j32-s6 j33-s5 j22-s5' + (done ? '' : ' is-part') + (phase === 2 ? ' has-tbl' : '')} left={<>
           {!done ? <Goal text={c.goal} /> : null}
+          {two ? <J5.Step2 key={'t' + phase} code={code} lines={lines} A={phase === 1 ? A : A2} T={phase === 1 ? trV : trH} P={P} n={phase === 1 && A.cur ? A.cur : 11} noRes={phase === 2}
+            after={phase === 2 ? <>{rowsV ? <PickTable rows={rowsV} /> : null}{rowsH ? <PickTable rows={rowsH} title={UI.hiddenRows} /> : null}</> : null} /> : <>
           <KzCode key={done ? 'full' + phase : 'part'} lines={lines} cls="kz-code-sm j1-js j1-num" />
-          {done && phase === 1 ? <Hisob code={code} tr={trV} A={A} /> : null}
-          {phase === 2 ? null : <HtmlSrc P={P} />}
-          {rowsV ? <PickTable rows={rowsV} /> : null}
-          {rowsH ? <PickTable rows={rowsH} title={UI.hiddenRows} /> : null}
+          {done && phase === 1 && !W6 ? <Hisob code={code} tr={trV} A={A} /> : null}
+          {phase === 2 || (J5 && nar) || W6 ? null : <HtmlSrc P={P} />}
+          {rowsV && !W6 ? <PickTable rows={rowsV} /> : null}
+          {rowsH && !W6 ? <PickTable rows={rowsH} title={UI.hiddenRows} /> : null}</>}
           {showEx ? <HelpCode code={pick(c.example)} /> : null}
           {!done ? (
             <div className="j7-cards" translate="no">
@@ -287,7 +299,7 @@ function S5({ p }) {
               })}
             </div>
           ) : null}
-        </>} right={<PageSide10 P={P} A={phase === 1 ? A : phase === 2 ? A2 : null} />} />
+        </>} right={two || (J5 && nar) ? null : W6 ? <J5.Side P={P} A={phase === 1 ? A : phase === 2 ? A2 : null} code={code} T={phase === 1 ? trV : trH} main={phase === 2 ? <>{rowsV ? <PickTable rows={rowsV} /> : null}{rowsH ? <PickTable rows={rowsH} title={UI.hiddenRows} /> : null}</> : null} calc={done && phase === 1 ? <Hisob code={code} tr={trV} A={A} /> : null} more={[{ k: 'src', l: L3('index.html', 'index.html', 'index.html'), el: <HtmlSrc P={P} /> }]} /> : <PageSide10 P={P} A={phase === 1 ? A : phase === 2 ? A2 : null} />} />
       </Sheet>
     </StageB>
   );

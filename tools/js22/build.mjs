@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildLesson } from '../jsscreens/build-lesson.mjs';
+import { minLessonCss } from '../jsscreens/min-css.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT_FILE = resolve(here, '../../lessons/javascript/21-preobrazovanie-massiva.jsx');
 const arg = process.argv.slice(2).find((x) => !x.startsWith('--'));
@@ -24,4 +25,9 @@ if (!genOnly) {
   const css2 = css.replace(/\/\*[\s\S]*?\*\//g, (m) => { if (/\$\{|`/.test(m)) throw new Error('Комментарий CSS с подстановкой — не убран: ' + m.slice(0, 60)); return ''; }).replace(/\n[ \t]*\n+/g, '\n');
   writeFileSync(out, s.slice(0, a) + css2 + s.slice(b));
   console.log('LESSON_CSS без комментариев: ' + css.length + ' → ' + css2.length + ' знаков.');
+  minLessonCss(out);   // вес: общее ужатие (11.12.2026, три зоны)
 }
+
+// вес: чистка CSS прошлых уроков (11.12.2026)
+import { purgeLessonCss as jzPurge } from '../jsscreens/purge-css.mjs';
+if (!process.argv.includes('--gen-only')) jzPurge(process.argv.slice(2).find((x) => !x.startsWith('--')) || OUT_FILE);

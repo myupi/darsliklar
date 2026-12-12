@@ -37,6 +37,7 @@ Object.assign(NOT_SPOKEN_IN, { roles: { a: 1, b: 1, c: 1, d: 1 } });
 /*@FILE:../../jsengine/dom8.part.jsx@*/
 
 /*@FILE:../jp-kit.jsx@*/
+/*@FILE:../jp-max.jsx@*/
 /*@FILE:../jp-dom.jsx@*/
 
 const LESSON_CSS = CANON_SCREEN_CSS + `

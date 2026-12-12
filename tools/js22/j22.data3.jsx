@@ -107,6 +107,11 @@ function S6({ p }) {
   }));
   const ask = found && !okR ? c.askFix : c.ask;
   const rows = chkRows(tr, fix != null ? A.k : tr.n, pick);
+  const J5 = typeof J37P === 'object' && J37P.v >= 5 ? J37P : null;   // проба «два шага» (11.12.2026)
+  const nar = J5 ? J5.useNarrow() : false;
+  const two = J5 && nar && fix != null;
+  const W6 = J5 && J5.w6(nar);
+
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={solved ? null : (hintAt(Math.min(3, lad.lv + 1), hints) || ask)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
@@ -114,7 +119,7 @@ function S6({ p }) {
         <Scene cls={'j7-fix j13-fix j27-s7 j29-s6 j32-s7 j33-s6 j22-s6 j27-r' + r} left={<>
           <span className="j1-dots">{RD.map((x, i) => <i key={i} className={i < r || (i === r && okR) ? 'is-done' : i === r ? 'is-now' : ''} />)}</span>
           <Goal text={TR.goal} />
-          <KzCode key={r + ':' + (fix != null ? fixes[fix].k : 'x')} lines={lines} cls="kz-code-sm j1-js j1-num" />
+          {two ? <J5.Step2 key={r + ':' + fixes[fix].k} code={code} lines={lines} A={A} T={tr} P={P} n={A.cur && A.fresh ? A.cur : BUG + 1} /> : <KzCode key={r + ':' + (fix != null ? fixes[fix].k : 'x')} lines={lines} cls="kz-code-sm j1-js j1-num" />}
           {found && !okR ? (
             <div className="j6-fixes" translate="no">
               {order.map((j) => {
@@ -128,9 +133,10 @@ function S6({ p }) {
               })}
             </div>
           ) : null}
-          {fix != null ? <Hisob code={code} tr={tr} A={A} /> : null}
-          {rows.length ? <CheckTable rows={rows} /> : null}
-        </>} right={<PageSide10 P={P} A={A0} />} />
+          {fix != null && !two && !W6 ? <Hisob code={code} tr={tr} A={A} /> : null}
+          {rows.length && !(J5 && nar) && !W6 ? <CheckTable rows={rows} /> : null}
+          {J5 && nar && !two && A0 ? <J5.Conv code={code} T={tr} A={A0} /> : null}
+        </>} right={J5 && nar ? null : W6 ? <J5.Side P={P} A={fix != null ? A : A0} code={code} T={tr} calc={fix != null ? <Hisob code={code} tr={tr} A={A} /> : null} tbl={rows.length ? <CheckTable rows={rows} /> : null} /> : <PageSide10 P={P} A={A0} />} />
       </Sheet>
     </StageB>
   );
@@ -337,6 +343,12 @@ function S7({ p }) {
   const tblNode = rows && rows.some((x) => !x.hidden) ? <PickTable rows={rows.filter((x) => !x.hidden)} /> : null;
   const tblHid = rows && rows.some((x) => x.hidden) ? <PickTable rows={rows.filter((x) => x.hidden)} title={UI.hiddenRows} /> : null;
   const ready = ty1.val.trim().length >= 6 && ty2.val.trim().length >= 6;
+  const J5 = typeof J37P === 'object' && J37P.v >= 5 ? J37P : null;   // проба «два шага» (11.12.2026)
+  const nar = J5 ? J5.useNarrow() : false;
+  const two = J5 && nar && ok && tr;
+  const W6 = J5 && J5.w6(nar);
+  const mapN = shown ? shown.findIndex((l) => /\.map\(/.test(l)) + 1 : 1;
+
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ok ? null : (T.next() || c.ask)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
@@ -348,14 +360,17 @@ function S7({ p }) {
             ))}
           </div>
           <Goal text={c.cardGoal[card]} />
-          <Checklist items={c.checklist} keys={['a', 'b', 'c', 'd']} flags={ok ? { all: true } : flags} />
+          {(J5 && nar) || W6 ? null : <Checklist items={c.checklist} keys={['a', 'b', 'c', 'd']} flags={ok ? { all: true } : flags} />}
+          {two ? <J5.Step2 code={shown} lines={all} A={A} T={tr} P={P} n={A.cur && A.fresh ? A.cur : mapN} live={card === 1 ? LIVE_ON : null} /> : <>
           <KzCode key={'k' + card} lines={all} cls="kz-code-sm j1-js j1-num" />
+          {J5 && nar ? (tbl ? <J5.Miss rows={tbl} /> : null) : <>
+          {W6 ? null : <>
           {tr ? <Hisob code={shown || []} tr={tr} A={A} /> : null}
           {tr ? <CheckTable rows={chkRows(tr, A.k, pick)} /> : null}
           {tblNode}
-          {tblHid}
+          {tblHid}</>}</>}</>}
           {!ok && T.lad.lv >= 3 ? <HelpCode code={pick(c.example[card])} /> : null}
-        </>} right={<PageSide10 P={P} A={AA} live={ok && card === 1 ? LIVE_ON : null} />} />
+        </>} right={J5 && nar ? null : W6 ? <J5.Side P={P} A={AA} code={shown || []} page T={tr} rows={tbl} live={ok && card === 1 ? LIVE_ON : null} calc={tr ? <Hisob code={shown || []} tr={tr} A={A} /> : null} tbl={tr ? <>{tblNode}{tblHid}<CheckTable rows={chkRows(tr, A.k, pick)} /></> : null} more={[{ k: 'cond', l: J5.condL, el: <Checklist items={c.checklist} keys={['a', 'b', 'c', 'd']} flags={ok ? { all: true } : flags} /> }]} /> : <PageSide10 P={P} A={AA} live={ok && card === 1 ? LIVE_ON : null} />} />
         {!ok ? <KeyRow keys={keys} ty={tys[act]} canTap={canTap} onCheck={run} ready={ready} label={UI.run} /> : null}
       </Sheet>
     </StageB>

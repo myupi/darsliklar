@@ -425,6 +425,7 @@ Object.assign(NOT_SPOKEN_IN, { rounds: { q: 1, a: 1, v: 1, code: 1, opts: 1, lin
 /*@FILE:gen/kollazh-kit.jsx@*/
 
 /*@FILE:gen/kollazh-trans.jsx@*/
+/*@FILE:../js1/jzones.jsx@*/
 
 /*@FILE:j4-engine.jsx@*/
 
@@ -442,4 +443,5 @@ const LESSON_CSS = CANON_SCREEN_CSS + `
 /*@FILE:../js3/j3.css@*/
 /*@FILE:j4.css@*/
 /*@FILE:../js1/jfix.css@*/
+/*@FILE:../js1/jzones.css@*/
 `;

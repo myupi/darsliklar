@@ -1,0 +1,46 @@
+/* Три зоны и два шага (11.12.2026) — стили общего слоя tools/js1/jzones.jsx. */
+.r28 .j1-sheet [data-jz-hide], .r28 .j1-sheet [data-jz-fit] { display: none !important; }
+.r28 .j1-sheet .kz-code > .kz-line[data-jz-fold] { display: none !important; }
+.r28 .j1-sheet .jz-clone { display: flex; flex-direction: column; gap: 10px; min-width: 0; pointer-events: none; }
+.r28 .j1-sheet .jz-clone > .jz-cl { min-width: 0; max-height: min(46dvh, 420px); overflow: hidden; border-radius: 12px; }
+.r28 .j1-sheet .jz-clone > .jz-cl > * { margin: 0 !important; }
+.r28 .j1-sheet .jz-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding: 0; }
+.r28 .j1-sheet .jz-bar button { all: unset; box-sizing: border-box; cursor: pointer; position: relative; padding: 7px 13px; border-radius: 999px; border: 1px solid #D9DEE7; background: #fff;
+  font: 600 13px/1 Inter, system-ui, sans-serif; color: #475569; box-shadow: 0 1px 0 rgba(15,23,42,.06); transition: background .15s, border-color .15s, color .15s; }
+.r28 .j1-sheet .jz-bar button:hover { border-color: #FDBA9F; }
+.r28 .j1-sheet .jz-bar button.is-on { border-color: #FA4F28; color: #C2410C; background: #FFF4EF; }
+.r28 .j1-sheet .jz-bar button.has-dot::after { content: ""; position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: #FA4F28; box-shadow: 0 0 0 2px #fff; animation: jzDot 1.4s ease-in-out infinite; }
+@keyframes jzDot { 50% { transform: scale(.7); opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .r28 .j1-sheet .jz-bar button.has-dot::after { animation: none; } }
+.r28 .j1-sheet .jz-codebtn { all: unset; box-sizing: border-box; cursor: pointer; align-self: flex-start; margin: 6px 0 2px; padding: 6px 12px; border-radius: 999px; border: 1px solid #D9DEE7; background: #fff;
+  font: 600 12.5px/1 Inter, system-ui, sans-serif; color: #475569; }
+@media (max-width: 759px) {
+  .r28 .j1-sheet .jz-bar { margin-top: 8px; gap: 5px; }
+  .r28 .j1-sheet .jz-bar button { padding: 8px 12px; font-size: 12.5px; }
+}
+/* знаки над клавиатурой (телефон, поле в фокусе) */
+.r28 .j1-sheet .jz-keys { display: flex; flex-wrap: nowrap; gap: 5px; margin: 6px 0 2px; overflow-x: auto; scrollbar-width: none; }
+.r28 .j1-sheet .jz-keys button { all: unset; box-sizing: border-box; flex: 1 0 auto; min-width: 32px; height: 40px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px;
+  border-radius: 10px; background: #fff; border: 1px solid #D9DEE7; box-shadow: 0 2px 0 rgba(15,23,42,.08); font: 700 17px/1 var(--r-mono, Menlo, monospace); color: #1F2937; cursor: pointer; touch-action: manipulation; }
+.r28 .j1-sheet .jz-keys button:active { background: #FFF4EF; border-color: #FA4F28; transform: translateY(1px); box-shadow: none; }
+/* код на весь экран: значок в шапке окна кода (справа от «script.js») и само окно поверх урока */
+.r28 .j1-sheet .kz-code > .jz-maxbtn { all: unset; box-sizing: border-box; position: absolute; top: 3px; right: 6px; z-index: 3; width: 26px; height: 24px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 6px; color: #9CA3AF; cursor: pointer; transition: color .15s, background .15s; touch-action: manipulation; }
+.r28 .j1-sheet .kz-code > .jz-maxbtn::before { content: ""; position: absolute; inset: -10px -8px; }
+.r28 .j1-sheet .kz-code > .jz-maxbtn:hover, .r28 .j1-sheet .kz-code > .jz-maxbtn:focus-visible { color: #fff; background: rgba(255,255,255,.1); }
+.r28 .j1-sheet .kz-code > .jz-maxbtn svg { display: block; pointer-events: none; }
+.r28 .j1-sheet .kz-code[data-jz-max] { position: fixed !important; z-index: 2147483001 !important; top: 16px !important; left: 0 !important; right: 0 !important; bottom: auto !important;
+  transform: none !important; width: min(1100px, calc(100vw - 32px)) !important; max-width: none !important; height: auto !important; max-height: calc(100dvh - 32px) !important;
+  margin: 0 auto !important; overflow: auto !important; font-size: 18px !important; box-shadow: 0 24px 64px rgba(15,23,42,.45) !important; animation: jzMaxIn .18s ease-out; }
+.r28 .j1-sheet .kz-code[data-jz-max] > .kz-line { font-size: inherit !important; flex-shrink: 0; }
+.r28 .j1-sheet .kz-code[data-jz-max] > .jz-maxbtn { position: fixed; top: 19px; right: calc((100vw - min(1100px, 100vw - 32px)) / 2 + 8px); width: 32px; height: 28px; color: #E5E7EB; background: rgba(255,255,255,.12); }
+.jz-maxbg { position: fixed; inset: 0; z-index: 2147483000; background: rgba(15,23,42,.55); animation: jzMaxBg .18s ease-out; }
+@keyframes jzMaxIn { from { opacity: 0; } }
+@keyframes jzMaxBg { from { opacity: 0; } }
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-code[data-jz-max] { top: 8px !important; width: calc(100vw - 16px) !important; max-height: calc(100dvh - 16px) !important; font-size: 15px !important; }
+  .r28 .j1-sheet .kz-code[data-jz-max] > .jz-maxbtn { top: 11px; right: 16px; }
+  .is-kbd .r28 .j1-sheet .kz-code[data-jz-max] { max-height: calc(var(--vvh, 100dvh) - 16px) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .r28 .j1-sheet .kz-code[data-jz-max], .jz-maxbg { animation: none; } }
+[data-jz-up] { z-index: 2147483001 !important; }

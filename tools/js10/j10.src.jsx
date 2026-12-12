@@ -109,6 +109,7 @@ Object.assign(NOT_SPOKEN_IN, { rounds: { goal: 1, task: 1, example: 1, ph: 1, co
 /*@FILE:gen/kollazh-paper.jsx@*/
 /*@FILE:gen/kollazh-kit.jsx@*/
 /*@FILE:gen/kollazh-trans.jsx@*/
+/*@FILE:../js1/jzones.jsx@*/
 /*@FILE:../jsengine/jsengine.jsx@*/
 /*@FILE:../jsscreens/jss-core.jsx@*/
 /*@FILE:../jsscreens/jss-screens.jsx@*/
@@ -130,6 +131,7 @@ const LESSON_CSS = CANON_SCREEN_CSS + `
 /*@FILE:../jsscreens/jss.css@*/
 /*@FILE:j10.css@*/
 /*@FILE:../js1/jfix.css@*/
+/*@FILE:../js1/jzones.css@*/
 `;
 
 export default function JsIzmenenieMassivov(props) {

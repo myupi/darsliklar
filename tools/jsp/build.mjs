@@ -10,6 +10,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { naborRedaktor } from '../redaktor28/nabor.mjs';
+import { minLessonCss } from '../jsscreens/min-css.mjs';
+import { purgeLessonCss } from '../jsscreens/purge-css.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../..');
@@ -74,6 +76,7 @@ Object.assign(NOT_SPOKEN_IN, { roles: { a: 1, b: 1, c: 1, d: 1 } });
 /*@FILE:../../jsengine/jsengine.jsx@*/
 ${domJs}
 /*@FILE:../jp-kit.jsx@*/
+/*@FILE:../jp-max.jsx@*/
 ${dom ? '/*@FILE:../jp-dom.jsx@*/' : ''}
 
 const LESSON_CSS = CANON_SCREEN_CSS + \`
@@ -93,4 +96,5 @@ ${domCss}/*@FILE:../jp.css@*/
   const srcPath = join(gen, 'p' + nn + '.src.jsx');
   writeFileSync(srcPath, src);
   execFileSync('node', [join(root, '.claude/skills/novyy-urok/scripts/sobrat.mjs'), srcPath, out, 'javascript'], { stdio: 'inherit' });
+  minLessonCss(out); purgeLessonCss(out);   // вес (норма 400 000 Б gzip): ужатие CSS и чистка правил чужих уроков, как в сборках уроков (11.12.2026)
 }

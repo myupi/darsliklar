@@ -9473,6 +9473,318 @@ function useKzTransition(screenKey) {
   }, [screenKey]);
   return go;
 }
+// =============================================================================
+// ТРИ ЗОНЫ И ДВА ШАГА — общий слой всех уроков JavaScript (заказчик, 11.12.2026: «мне этот больше понравилось, давай делаем во всех
+// уроках»). Экран урока JS — сцена из двух колонок: слева задание и код, справа окна результата (консоль, «Xotira», страница), а по ходу
+// запуска добавляются «Hisob», таблицы, исходник index.html, чек-лист. Всё сразу — перегруз. Слой раскладывает уже готовые окна:
+//   • крупно — одно-два главных окна: то, о чём говорят задание и панель («Jadval va Xotiraga qarang»), иначе страница (уроки DOM),
+//     иначе консоль и «Xotira»; свежая таблица после запуска — тоже главная;
+//   • остальное — полоской кнопок под ними («Konsol · Xotira · Hisob · Jadval…»); нажатие показывает окно на том же месте,
+//     точка на кнопке — «тут что-то изменилось»;
+//   • окна из левой колонки (Hisob, таблицы, index.html, чек-лист) показываются справа копией, оригинал слева спрятан;
+//   • телефон (уже 760 px), после запуска: код свёрнут до текущей строки, рядом «Butun kod ▾» — весь код по нажатию.
+// Слой ничего не переставляет в дереве React: только метки data-jz-* на элементах и свои узлы (полоска, копии, кнопка кода).
+// Строки, где ученик пишет или нажимает (поле, строка-кнопка), не сворачиваются никогда.
+(function jsZones() {
+  if (typeof window === 'undefined' || typeof document === 'undefined' || window.__jsZones) return;
+  window.__jsZones = true;
+  const KINDS = [
+    ['page', '.kz-br'],
+    ['time', '.j42-vt'],
+    ['con', '.j1-concard'],
+    ['mem', '.j2-mem, .je6-vl, .je5-ls'],
+    ['calc', '.j4-calc'],
+    ['tbl', '.j6-tbl, .j29-tbl, .j6b-tbl'],
+    ['src', '.j29-src, .kz-code.je-html, .je-fold, .j14b-files'],
+    ['cond', '.j6b-check']
+  ];
+  const LBL = {
+    page: { uz: 'Sahifa', ru: 'Страница', en: 'Page' },
+    time: { uz: 'Vaqt', ru: 'Время', en: 'Time' },
+    con: { uz: 'Konsol', ru: 'Консоль', en: 'Console' },
+    mem: { uz: 'Xotira', ru: 'Память', en: 'Memory' },
+    calc: { uz: 'Hisob', ru: 'Расчёт', en: 'Calculation' },
+    tbl: { uz: 'Jadval', ru: 'Таблица', en: 'Table' },
+    src: { uz: 'index.html', ru: 'index.html', en: 'index.html' },
+    cond: { uz: 'Shartlar', ru: 'Условия', en: 'Checklist' },
+    all: { uz: 'Butun kod', ru: 'Весь код', en: 'Whole code' },
+    less: { uz: "Yig'ish", ru: 'Свернуть', en: 'Collapse' }
+  };
+  // Слова в задании и панели, по которым окно становится главным.
+  const REFS = {
+    page: /sahifa|страниц|\bpage\b/i,
+    con: /konsol|консол|console/i,
+    mem: /xotira|памят|memory/i,
+    calc: /hisob|расч[её]т|calculation/i,
+    tbl: /jadval|таблиц|\btable\b/i,
+    time: /vaqt chizig|полос[аеу] времени|timeline/i
+  };
+  const SKIP = '.j1-opts, .j7-cards, .j6-fixes, .j7-evs, button, .jz-clone, .kz-roles, .j1-endpair';
+  let lang = 'uz';
+  const langOf = () => {
+    for (const b of document.querySelectorAll('button')) {
+      const t = (b.textContent || '').trim();
+      if (/^(Orqaga|Davom etish|Ishga tushirish)/.test(t)) return 'uz';
+      if (/^(Назад|Дальше|Запустить)/.test(t)) return 'ru';
+      if (/^(Back|Next|Run)$/.test(t)) return 'en';
+    }
+    return lang;
+  };
+  const sig = (e) => { const t = e.textContent || ''; return t.length + ':' + t.slice(-80); };
+  let busy = false;
+  const ask = () => { if (!busy) { busy = true; requestAnimationFrame(() => setTimeout(tick, 30)); } };
+
+  function blocksOf(sc) {
+    const out = [];
+    const seen = new Set();
+    for (const [k, sel] of KINDS) {
+      for (const e of sc.querySelectorAll(sel)) {
+        if (seen.has(e) || e.closest(SKIP)) continue;
+        let nested = false;
+        for (const o of out) if (o.e.contains(e) || e.contains(o.e)) { nested = true; break; }
+        if (nested) continue;
+        seen.add(e);
+        out.push({ k, e });
+      }
+    }
+    return out;
+  }
+
+  // Телефон, итоговый экран: не помещается — прячем окно страницы (ученик видел её на прошлом экране), код и «что запомнить» важнее.
+  function fitEnd() {
+    const st = document.querySelector('.stage-content');
+    const br = document.querySelector('.r28 .j1-sheet:has(.j1-endroles) .kz-scene .kz-br');
+    for (const e of document.querySelectorAll('[data-jz-fit]')) if (e !== br) e.removeAttribute('data-jz-fit');
+    if (!st || !br) return;
+    if (window.innerWidth >= 760) { br.removeAttribute('data-jz-fit'); return; }
+    if (br.hasAttribute('data-jz-fit')) return;
+    if (st.scrollHeight - st.clientHeight > 8) br.setAttribute('data-jz-fit', '');
+  }
+
+  function tick() {
+    busy = false;
+    fitEnd();
+    lang = langOf();
+    maxButtons();
+    const st0 = document.querySelector('.stage-content'), sc = st0 && st0.querySelector('.r28 .j1-sheet .kz-scene.j1-pair');
+    lang = langOf();
+    if (!sc || sc.querySelector('.j37p-wide, .j37p-one, .j37p-res')) return;
+    const cols = [...sc.children].filter((c) => c.classList.contains('kz-col'));
+    if (cols.length < 2) return;
+    const right = cols[cols.length - 1];
+    const key = ((document.querySelector('.b-count') || {}).textContent || '') + '|' + (document.querySelector('.kz-ask') || {}).textContent;
+    const S = sc.__jz || (sc.__jz = {});
+    if (S.key !== key) { S.key = key; S.pick = null; S.view = {}; S.start = null; S.fresh = {}; S.full = false; }
+    // окно, которое урок сам прячет (на телефоне, до запуска…), — не наше: ни кнопки, ни копии.
+    const B0 = blocksOf(sc), mine = B0.filter((b) => b.e.hasAttribute('data-jz-hide'));
+    for (const b of mine) b.e.removeAttribute('data-jz-hide');
+    const B = B0.filter((b) => b.e.offsetParent !== null);
+    for (const b of mine) b.e.setAttribute('data-jz-hide', '');
+    const has = {};
+    for (const b of B) (has[b.k] = has[b.k] || []).push(b);
+    const kinds = KINDS.map((x) => x[0]).filter((k) => has[k]);
+    if (!S.start) S.start = kinds.slice();
+    for (const k of kinds) if (S.start.indexOf(k) < 0 && !S.fresh[k]) S.fresh[k] = Date.now();
+    // главные окна
+    const txt = ((document.querySelector('.kz-ask') || {}).textContent || '') + ' ' + [...document.querySelectorAll('.b-sheet-tx')].map((e) => e.textContent).join(' ');
+    let vis;
+    if (S.pick && has[S.pick]) vis = [S.pick];
+    else {
+      const refs = kinds.filter((k) => REFS[k] && REFS[k].test(txt));
+      const fresh = kinds.filter((k) => k === 'tbl' && S.fresh[k]);
+      const base = has.page ? ['page'] : has.time ? ['time', 'con'] : ['con', 'mem'];
+      vis = [];
+      for (const k of refs.concat(fresh, base)) if (has[k] && vis.indexOf(k) < 0) vis.push(k);
+      vis = vis.slice(0, 2);
+      if (!vis.length && kinds.length) vis = [kinds[0]];
+    }
+    // показать / спрятать
+    let clones = right.querySelector(':scope > .jz-clone');
+    const need = [];
+    for (const b of B) {
+      const on = vis.indexOf(b.k) >= 0;
+      const inRight = right.contains(b.e);
+      const hide = !on || !inRight;
+      if (hide) { if (!b.e.hasAttribute('data-jz-hide')) b.e.setAttribute('data-jz-hide', ''); }
+      else if (b.e.hasAttribute('data-jz-hide')) b.e.removeAttribute('data-jz-hide');
+      if (on && !inRight) need.push(b);
+    }
+    const cur = {};
+    for (const k of kinds) { cur[k] = has[k].map((b) => sig(b.e)).join('|'); if (vis.indexOf(k) >= 0 || S.view[k] === undefined) S.view[k] = cur[k]; }
+    if (need.length) {
+      if (!clones) { clones = document.createElement('div'); clones.className = 'jz-clone'; right.appendChild(clones); }
+      const html = need.map((b) => '<div class="jz-cl" data-k="' + b.k + '">' + b.e.outerHTML.replace(/ data-jz-hide=""/g, '') + '</div>').join('');
+      if (clones.__html !== html) { clones.__html = html; clones.innerHTML = html; }
+    } else if (clones) { clones.remove(); }
+    // полоска кнопок
+    let bar = right.querySelector(':scope > .jz-bar');
+    if (kinds.every((k) => vis.indexOf(k) >= 0)) { if (bar) bar.remove(); }
+    else {
+      if (!bar) {
+        bar = document.createElement('div'); bar.className = 'jz-bar'; bar.setAttribute('role', 'tablist');
+        bar.addEventListener('click', (ev) => {
+          const t = ev.target.closest('button[data-k]'); if (!t) return;
+          const k = t.getAttribute('data-k');
+          S.pick = S.pick === k ? null : k;
+          ask();
+        });
+      }
+      if (bar.parentNode !== right || bar.nextSibling) right.appendChild(bar);
+      const html = kinds.map((k) => {
+        const on = vis.indexOf(k) >= 0;
+        const dot = !on && S.view[k] !== cur[k];
+        return '<button type="button" role="tab" data-k="' + k + '" aria-selected="' + on + '" class="' + (on ? 'is-on' : '') + (dot ? ' has-dot' : '') + '">' + LBL[k][lang] + '</button>';
+      }).join('');
+      if (bar.__html !== html) { bar.__html = html; bar.innerHTML = html; }
+    }
+    foldCode(sc, S);
+  }
+
+  // Телефон: после запуска — одна строка кода и «Butun kod».
+  function foldCode(sc, S) {
+    const narrow = window.innerWidth < 760;
+    // кнопка, оставшаяся от прежнего кода (React заменил окно кода), — убрать
+    for (const b of sc.querySelectorAll('.jz-codebtn')) { const p = b.previousElementSibling; if (!p || !p.matches('.kz-code.j1-js')) b.remove(); }
+    for (const code of sc.querySelectorAll('.kz-code.j1-js')) {
+      if (code.closest(SKIP)) continue;
+      const lines = [...code.children].filter((l) => l.classList.contains('kz-line'));
+      const ran = lines.some((l) => /\bis-(exec|past)\b/.test(l.className));
+      const live = code.querySelector('input, textarea, button:not(.jz-maxbtn)') || lines.some((l) => getComputedStyle(l).cursor === 'pointer');
+      let btn = code.nextElementSibling && code.nextElementSibling.classList.contains('jz-codebtn') ? code.nextElementSibling : null;
+      const bad = !!document.querySelector('.r28.is-sheet-hint');   // панель ошибки или подсказки — ученику нужен весь код
+      const on = narrow && ran && !live && !bad && lines.length > 3 && !code.hasAttribute('data-jz-max');
+      if (!on) {
+        for (const l of lines) if (l.hasAttribute('data-jz-fold')) { l.removeAttribute('data-jz-fold'); l.style.counterSet = ''; }
+        if (btn) btn.remove();
+        continue;
+      }
+      let keep = lines.filter((l) => /\bis-exec\b/.test(l.className));
+      if (!keep.length) { const p = lines.filter((l) => /\bis-past\b/.test(l.className)); keep = p.slice(-1); }
+      lines.forEach((l, i) => {
+        const fold = !S.full && keep.indexOf(l) < 0;
+        if (fold && !l.hasAttribute('data-jz-fold')) l.setAttribute('data-jz-fold', '');
+        if (!fold && l.hasAttribute('data-jz-fold')) l.removeAttribute('data-jz-fold');
+        const cs = !S.full && !fold ? 'r28ln ' + i : '';
+        if (l.style.counterSet !== cs) l.style.counterSet = cs;
+      });
+      if (!btn) {
+        btn = document.createElement('button'); btn.type = 'button'; btn.className = 'jz-codebtn';
+        btn.addEventListener('click', () => { S.full = !S.full; ask(); });
+        code.parentNode.insertBefore(btn, code.nextSibling);
+      }
+      const t = (S.full ? LBL.less[lang] + ' ▴' : LBL.all[lang] + ' ▾');
+      if (btn.textContent !== t) btn.textContent = t;
+    }
+  }
+
+  // Телефон: пока поле в фокусе (открыта клавиатура) — под кодом полоска редких знаков этого кода
+  // ({ } [ ] ` ${ < > = + * спрятаны на второй-третьей странице символов, обратной кавычки на многих клавиатурах нет).
+  // Только у широкого поля (выражение: шаблон, условие, массив); узкое поле — одно слово или число, знаки там только путают.
+  // Набор всегда один и тот же — ученик запоминает, где какой знак.
+  const RARE = ['`', '${', '[', ']', '{', '}', '<', '>', '='];
+  function keyStrip() {
+    const f = document.activeElement;
+    let strip = document.querySelector('.jz-keys');
+    const ok = window.innerWidth < 760 && f && f.matches && f.matches('.r28 .kz-code .kz-gap.j1-wide textarea, .r28 .kz-code .kz-gap.j1-wide input');
+    if (!ok) { if (strip) strip.remove(); return; }
+    const code = f.closest('.kz-code');
+    const keys = RARE;
+    if (!strip) {
+      strip = document.createElement('div'); strip.className = 'jz-keys';
+      strip.addEventListener('pointerdown', (ev) => ev.preventDefault());   // фокус остаётся в поле
+      strip.addEventListener('mousedown', (ev) => ev.preventDefault());
+      strip.addEventListener('click', (ev) => {
+        const b = ev.target.closest('button[data-k]'); const t = document.activeElement;
+        if (!b || !t || !t.matches('.kz-gap textarea, .kz-gap input')) return;
+        const k = b.getAttribute('data-k');
+        const a = t.selectionStart == null ? t.value.length : t.selectionStart, z = t.selectionEnd == null ? a : t.selectionEnd;
+        const ins = k === '${' ? '${}' : k, caret = a + (k === '${' ? 2 : k.length);
+        const v = t.value.slice(0, a) + ins + t.value.slice(z);
+        if (t.maxLength > 0 && v.length > t.maxLength) return;
+        Object.getOwnPropertyDescriptor(Object.getPrototypeOf(t), 'value').set.call(t, v);
+        t.dispatchEvent(new Event('input', { bubbles: true }));
+        try { t.setSelectionRange(caret, caret); } catch (e) { /* поле без выделения */ }
+      });
+    }
+    const html = keys.map((k) => '<button type="button" tabindex="-1" data-k="' + k + '">' + k.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</button>').join('');
+    if (strip.__html !== html) { strip.__html = html; strip.innerHTML = html; }
+    let after = code; if (after.nextElementSibling && after.nextElementSibling.classList.contains('jz-codebtn')) after = after.nextElementSibling;
+    if (strip.previousElementSibling !== after) after.parentNode.insertBefore(strip, after.nextSibling);
+  }
+  document.addEventListener('focusin', (ev) => {
+    keyStrip();
+    const t = ev.target;
+    if (window.innerWidth < 760 && t && t.matches && t.matches('.r28 .kz-gap textarea, .r28 .kz-gap input'))
+      setTimeout(() => { if (document.activeElement === t) t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }, 350);   // клавиатура выехала — поле не под ней
+  });
+  document.addEventListener('focusout', () => setTimeout(keyStrip, 0));
+
+  // Код на весь экран (заказчик, 11.12.2026: «кнопочку, который делает код на весь экран»): в шапке окна кода справа — значок;
+  // нажатие разворачивает то же окно поверх урока (поля, строки-кнопки, подсветка работают), крупнее шрифт; закрыть — тот же значок,
+  // Esc или щелчок по затемнению. Сменился экран — окно само возвращается на место.
+  const ICON_MAX = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_MIN = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 3v5H3M12 3v5h5M8 17v-5H3M12 17v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const MAXL = { open: { uz: 'Kodni butun ekranda ochish', ru: 'Код на весь экран', en: 'Full-screen code' }, close: { uz: 'Kichraytirish', ru: 'Свернуть', en: 'Exit full screen' } };
+  let maxEl = null, maxKey = '', zoomTimer = 0;
+  // сцена урока ужата (zoom) — развёрнутое окно и затемнение возвращаем к настоящему размеру
+  function fixZoom() {
+    if (!maxEl) return;
+    let z = 1; for (let e = maxEl.parentElement; e; e = e.parentElement) z *= parseFloat(getComputedStyle(e).zoom) || 1;
+    const zz = Math.abs(z - 1) > 0.001 ? String(+(1 / z).toFixed(4)) : '';
+    for (const e of [maxEl, document.querySelector('.jz-maxbg')]) if (e && e.style.zoom !== zz) e.style.zoom = zz;
+  }
+  function setMax(code) {
+    const prev = maxEl;
+    if (prev) { prev.removeAttribute('data-jz-max'); prev.style.removeProperty('zoom'); maxEl = null; }
+    for (const e of document.querySelectorAll('[data-jz-up]')) e.removeAttribute('data-jz-up');
+    let bg = document.querySelector('.jz-maxbg');
+    if (code && code !== prev) {
+      code.setAttribute('data-jz-max', ''); maxEl = code; maxKey = (document.querySelector('.b-count') || {}).textContent || '';
+      if (!bg) { bg = document.createElement('div'); bg.className = 'jz-maxbg'; bg.addEventListener('click', () => setMax(null)); }
+      code.parentNode.insertBefore(bg, code);
+      fixZoom();
+      if (!zoomTimer) zoomTimer = setInterval(fixZoom, 300);   // урок подгоняет ужатие сцены и после открытия   // в том же слое, что и окно: затемняет весь урок, но не само окно
+      code.scrollLeft = 0;
+      // предки окна внутри листа урока (свой z-index, слой от анимации появления листа) держали бы окно под шапкой урока — поднимаем их, пока окно открыто
+      for (let e = code.parentElement; e && e !== document.body && !e.classList.contains('stage-content'); e = e.parentElement) { const cs = getComputedStyle(e); if (cs.zIndex !== 'auto' || cs.position !== 'static') e.setAttribute('data-jz-up', ''); }
+    } else { if (bg) bg.remove(); if (zoomTimer) { clearInterval(zoomTimer); zoomTimer = 0; } }
+    for (const b of document.querySelectorAll('.jz-maxbtn')) paintMax(b);
+    ask();
+  }
+  function paintMax(b) {
+    const on = b.parentNode === maxEl;
+    const html = on ? ICON_MIN : ICON_MAX, t = (on ? MAXL.close : MAXL.open)[lang];
+    if (b.__on !== on) { b.__on = on; b.innerHTML = html; }
+    if (b.getAttribute('aria-label') !== t) { b.setAttribute('aria-label', t); b.title = t; }
+    b.style.transform = on ? '' : 'translateX(' + (b.parentNode.scrollLeft || 0) + 'px)';
+  }
+  function maxButtons() {
+    if (maxEl && (!maxEl.isConnected || !document.querySelector('.jz-maxbg') || maxKey !== ((document.querySelector('.b-count') || {}).textContent || ''))) setMax(null);
+    for (const code of document.querySelectorAll('.r28 .j1-sheet .kz-code')) {
+      let b = code.querySelector(':scope > .jz-maxbtn');
+      const lines = code.querySelectorAll(':scope > .kz-line').length;
+      const ok = lines >= 3 && !code.closest('.jz-clone, .j1-opts, .j7-cards, .j6-fixes, .j1-endpair') && (code.offsetParent !== null || code === maxEl);
+      if (!ok) { if (b) b.remove(); continue; }
+      if (!b) {
+        b = document.createElement('button'); b.type = 'button'; b.className = 'jz-maxbtn'; b.tabIndex = 0;
+        b.addEventListener('pointerdown', (ev) => ev.preventDefault());   // фокус остаётся в поле, клавиатура не прячется
+        b.addEventListener('click', (ev) => { ev.stopPropagation(); setMax(maxEl === code ? null : code); });
+        code.appendChild(b);
+      } else if (b.nextSibling) code.appendChild(b);
+      paintMax(b);
+    }
+  }
+  document.addEventListener('scroll', (ev) => { const t = ev.target; if (t && t.classList && t.classList.contains('kz-code')) { const b = t.querySelector(':scope > .jz-maxbtn'); if (b) paintMax(b); } }, true);
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && maxEl) setMax(null); });
+
+  const start = () => {
+    new MutationObserver((ms) => { for (const m of ms) { if (m.target.closest && m.target.closest('.jz-bar, .jz-clone, .jz-maxbtn')) continue; ask(); return; } })
+      .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'], characterData: true });
+    window.addEventListener('resize', ask);
+    ask();
+  };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
 
 // =============================================================================
 // ДВИЖОК УРОКА 4 КУРСА JAVASCRIPT «Операторы» — движок урока 3 (tools/js3/j3-engine.jsx) + порядок действий и сравнения.
@@ -15128,4 +15440,82 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .j1-sheet .kz-scene.j1-pair:has(.j6-tbl) > .kz-col:first-child .kz-code > .kz-line { line-height: 14px !important; }
   .r28 .j1-sheet .kz-scene.j1-pair > .kz-col:first-child .j6-tbl { max-height: min(13vh, 150px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 }
+/* Ряда знаков под кодом нет (заказчик, 11.12.2026: «убери вот эти вот кнопки везде в жс») — знаки печатают с клавиатуры; остаётся только «Ishga tushirish». */
+.r28 .keys > .key-b:not(.key-go) { display: none !important; }
+.r28 .keys > .key-go { flex: 0 1 auto !important; min-width: min(200px, 100%) !important; white-space: nowrap; }   /* правила уроков сжимали её до 92 px — «Ishga / tushirish» в две строки */
+/* телефон с открытой клавиатурой: экран «дополни и выбери ответ кнопкой» (две кнопки запуска) — консоль не помещалась и уходила под кнопки;
+   пока пишешь, она не нужна: после нажатия клавиатура закрывается и вывод виден (11.12.2026) */
+.is-kbd .r28 .j1-sheet:has(.keys.j5-predbar) .kz-scene .j1-concard { display: none !important; }
+/* === прохождение глазами ученика (11.12.2026) === */
+@media (max-width: 759px) {
+  /* пустая консоль и пустая «Xotira» до запуска — низкие: глаз не идёт в пустоту */
+  .r28 .j1-sheet .j1-concard:has(.j1-con-empty), .r28 .j1-sheet .j2-side .j1-concard:has(.j1-con-empty) { flex: none !important; height: auto !important; min-height: 0 !important; }
+  .r28 .j1-sheet .j1-concard .j1-con:has(.j1-con-empty) { flex: none !important; height: auto !important; min-height: 0 !important; }
+  .r28 .j1-sheet .j1-con-empty { padding-top: 4px; padding-bottom: 6px; }
+  .r28 .j1-sheet .j2-mem:has(> .j2-mem-row > .j2-mem-empty) { flex: none !important; min-height: 0 !important; padding-top: 6px; padding-bottom: 6px; }
+  /* «угадай»: после ответа остаются выбранный и верный варианты */
+  .r28 .j1-sheet .j1-opts.is-answered > .j1-opt:not(.is-ok):not(.is-bad) { display: none !important; }
+  /* итог: «Hisob» и «Xotira» не нужны — главное код, вывод и что запомнить */
+  .r28 .j1-sheet:has(.j1-endroles) .kz-scene .j4-calc, .r28 .j1-sheet:has(.j1-endroles) .kz-scene .j2-mem:not(.je-dmem), .r28 .j1-sheet:has(.j1-endroles) .kz-scene .je6-vl, .r28 .j1-sheet:has(.j1-endroles) .kz-scene .je5-ls { display: none !important; }
+  /* окно страницы: DevTools с пустой консолью — только вкладки без содержимого; не показывать */
+  .r28 .je4-dt.is-con:has(> .je4-panes > .je4-pane.is-con .j1-con-empty) { display: none !important; }
+}
+@media (min-width: 768px) {
+  /* ноутбук и планшет: DevTools — одна панель во всю ширину (вкладка переключается сама на то, что изменилось; можно нажать) */
+  .r28 .je4-dt.is-con .je4-pane:not(.is-con), .r28 .je4-dt.is-el .je4-pane:not(.is-el), .r28 .je4-dt.is-clk .je4-pane:not(.is-clk) { display: none !important; }
+  .r28 .je4-dt .je4-pane { border-right: 0 !important; }
+  .r28 .je4-tabs { gap: 2px !important; padding: 0 6px !important; }
+  .r28 .je4-tabs button { flex: none !important; padding: 0 12px !important; color: #5F6368 !important; font-weight: 500 !important; box-shadow: none !important; cursor: pointer !important; }
+  .r28 .je4-tabs button.is-on { color: #1A73E8 !important; font-weight: 600 !important; box-shadow: inset 0 -2px 0 #1A73E8 !important; }
+}
+@media (min-width: 1200px) and (min-height: 820px) {
+  /* большой экран: код крупнее — место есть */
+  .r28 .j1-sheet .kz-scene .kz-code.j1-js { font-size: 15px; }
+}
+/* Три зоны и два шага (11.12.2026) — стили общего слоя tools/js1/jzones.jsx. */
+.r28 .j1-sheet [data-jz-hide], .r28 .j1-sheet [data-jz-fit] { display: none !important; }
+.r28 .j1-sheet .kz-code > .kz-line[data-jz-fold] { display: none !important; }
+.r28 .j1-sheet .jz-clone { display: flex; flex-direction: column; gap: 10px; min-width: 0; pointer-events: none; }
+.r28 .j1-sheet .jz-clone > .jz-cl { min-width: 0; max-height: min(46dvh, 420px); overflow: hidden; border-radius: 12px; }
+.r28 .j1-sheet .jz-clone > .jz-cl > * { margin: 0 !important; }
+.r28 .j1-sheet .jz-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding: 0; }
+.r28 .j1-sheet .jz-bar button { all: unset; box-sizing: border-box; cursor: pointer; position: relative; padding: 7px 13px; border-radius: 999px; border: 1px solid #D9DEE7; background: #fff;
+  font: 600 13px/1 Inter, system-ui, sans-serif; color: #475569; box-shadow: 0 1px 0 rgba(15,23,42,.06); transition: background .15s, border-color .15s, color .15s; }
+.r28 .j1-sheet .jz-bar button:hover { border-color: #FDBA9F; }
+.r28 .j1-sheet .jz-bar button.is-on { border-color: #FA4F28; color: #C2410C; background: #FFF4EF; }
+.r28 .j1-sheet .jz-bar button.has-dot::after { content: ""; position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: #FA4F28; box-shadow: 0 0 0 2px #fff; animation: jzDot 1.4s ease-in-out infinite; }
+@keyframes jzDot { 50% { transform: scale(.7); opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .r28 .j1-sheet .jz-bar button.has-dot::after { animation: none; } }
+.r28 .j1-sheet .jz-codebtn { all: unset; box-sizing: border-box; cursor: pointer; align-self: flex-start; margin: 6px 0 2px; padding: 6px 12px; border-radius: 999px; border: 1px solid #D9DEE7; background: #fff;
+  font: 600 12.5px/1 Inter, system-ui, sans-serif; color: #475569; }
+@media (max-width: 759px) {
+  .r28 .j1-sheet .jz-bar { margin-top: 8px; gap: 5px; }
+  .r28 .j1-sheet .jz-bar button { padding: 8px 12px; font-size: 12.5px; }
+}
+/* знаки над клавиатурой (телефон, поле в фокусе) */
+.r28 .j1-sheet .jz-keys { display: flex; flex-wrap: nowrap; gap: 5px; margin: 6px 0 2px; overflow-x: auto; scrollbar-width: none; }
+.r28 .j1-sheet .jz-keys button { all: unset; box-sizing: border-box; flex: 1 0 auto; min-width: 32px; height: 40px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px;
+  border-radius: 10px; background: #fff; border: 1px solid #D9DEE7; box-shadow: 0 2px 0 rgba(15,23,42,.08); font: 700 17px/1 var(--r-mono, Menlo, monospace); color: #1F2937; cursor: pointer; touch-action: manipulation; }
+.r28 .j1-sheet .jz-keys button:active { background: #FFF4EF; border-color: #FA4F28; transform: translateY(1px); box-shadow: none; }
+/* код на весь экран: значок в шапке окна кода (справа от «script.js») и само окно поверх урока */
+.r28 .j1-sheet .kz-code > .jz-maxbtn { all: unset; box-sizing: border-box; position: absolute; top: 3px; right: 6px; z-index: 3; width: 26px; height: 24px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 6px; color: #9CA3AF; cursor: pointer; transition: color .15s, background .15s; touch-action: manipulation; }
+.r28 .j1-sheet .kz-code > .jz-maxbtn::before { content: ""; position: absolute; inset: -10px -8px; }
+.r28 .j1-sheet .kz-code > .jz-maxbtn:hover, .r28 .j1-sheet .kz-code > .jz-maxbtn:focus-visible { color: #fff; background: rgba(255,255,255,.1); }
+.r28 .j1-sheet .kz-code > .jz-maxbtn svg { display: block; pointer-events: none; }
+.r28 .j1-sheet .kz-code[data-jz-max] { position: fixed !important; z-index: 2147483001 !important; top: 16px !important; left: 0 !important; right: 0 !important; bottom: auto !important;
+  transform: none !important; width: min(1100px, calc(100vw - 32px)) !important; max-width: none !important; height: auto !important; max-height: calc(100dvh - 32px) !important;
+  margin: 0 auto !important; overflow: auto !important; font-size: 18px !important; box-shadow: 0 24px 64px rgba(15,23,42,.45) !important; animation: jzMaxIn .18s ease-out; }
+.r28 .j1-sheet .kz-code[data-jz-max] > .kz-line { font-size: inherit !important; flex-shrink: 0; }
+.r28 .j1-sheet .kz-code[data-jz-max] > .jz-maxbtn { position: fixed; top: 19px; right: calc((100vw - min(1100px, 100vw - 32px)) / 2 + 8px); width: 32px; height: 28px; color: #E5E7EB; background: rgba(255,255,255,.12); }
+.jz-maxbg { position: fixed; inset: 0; z-index: 2147483000; background: rgba(15,23,42,.55); animation: jzMaxBg .18s ease-out; }
+@keyframes jzMaxIn { from { opacity: 0; } }
+@keyframes jzMaxBg { from { opacity: 0; } }
+@media (max-width: 759px) {
+  .r28 .j1-sheet .kz-code[data-jz-max] { top: 8px !important; width: calc(100vw - 16px) !important; max-height: calc(100dvh - 16px) !important; font-size: 15px !important; }
+  .r28 .j1-sheet .kz-code[data-jz-max] > .jz-maxbtn { top: 11px; right: 16px; }
+  .is-kbd .r28 .j1-sheet .kz-code[data-jz-max] { max-height: calc(var(--vvh, 100dvh) - 16px) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .r28 .j1-sheet .kz-code[data-jz-max], .jz-maxbg { animation: none; } }
+[data-jz-up] { z-index: 2147483001 !important; }
 `;

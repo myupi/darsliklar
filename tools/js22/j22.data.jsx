@@ -46,14 +46,20 @@ function H2({ p }) {
   };
   const on = ch != null;
   const AA = on ? A : null;
+  const J5 = typeof J37P === 'object' && J37P.v >= 5 ? J37P : null;   // проба «два шага» (11.12.2026)
+  const nar = J5 ? J5.useNarrow() : false;
+  const two = J5 && nar && on;
+  const W6 = J5 && J5.w6(nar);   // три зоны на широком экране
+
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={solved ? c.askDone : c.ask} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
         <KzAsk text={solved ? c.askDone : c.ask} />
         <Scene cls={'j33-h2 j32-s3 j29-h2 j22-h2' + (on ? ' is-on' : ' is-norun')} left={<>
+          {two ? <J5.Step2 code={code} lines={codeLines(code, AA)} A={A} T={tr} P={P} n={A.cur || code.length} /> : <>
           <KzCode lines={codeLines(code, AA)} cls="kz-code-sm j1-js j1-num" />
-          {on ? <Hisob code={code} tr={tr} A={A} /> : null}
-          {on ? <CheckTable rows={chkRows(tr, A.k, pick)} /> : null}
+          {on && !W6 ? <Hisob code={code} tr={tr} A={A} /> : null}
+          {on && !W6 ? <CheckTable rows={chkRows(tr, A.k, pick)} /> : null}</>}
           <div className={'j1-opts j7-opts j14b-opts j28-opts' + (on ? ' is-answered' : '')}>
             {opts.map((o, i) => (
               <button key={i} type="button" data-v={'o' + i} disabled={!canTap || on} onClick={() => tap(i)}
@@ -62,7 +68,7 @@ function H2({ p }) {
               </button>
             ))}
           </div>
-        </>} right={<PageSide10 P={P} A={AA} />} />
+        </>} right={W6 ? <J5.Side P={P} A={AA} code={code} T={tr} calc={on ? <Hisob code={code} tr={tr} A={A} /> : null} tbl={on ? <CheckTable rows={chkRows(tr, A.k, pick)} /> : null} /> : <PageSide10 P={P} A={AA} />} />
       </Sheet>
     </StageB>
   );
@@ -167,15 +173,21 @@ function S2({ p }) {
   };
   const done = ans != null && !A.fresh;
   const AA = ans != null ? A : null;
+  const J5 = typeof J37P === 'object' && J37P.v >= 5 ? J37P : null;   // проба «два шага» (11.12.2026)
+  const nar = J5 ? J5.useNarrow() : false;
+  const two = J5 && nar && ans != null;
+  const W6 = J5 && J5.w6(nar);
+
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={solved ? null : (hintAt(Math.min(3, lad.lv + 1), hints) || c.ask)} nav={navOf(p, canGo)}>
       <Sheet cls="j1-sheet">
         <KzAsk text={c.ask} hint={solved ? null : (msg || zwN(hintAt(lad.lv, hints), r))} err={!!msg} />
         <Scene cls={'j28-s3 j29-s2 j29-cellrow j27-s3 j32-s3 j33-s1 j22-s2' + (ans != null ? ' is-ans' : ' is-norun')} left={<>
           <Dots RS={RS} r={r} done={ans != null} />
+          {two ? <J5.Step2 key={'t' + r} code={code} lines={codeLines(code, AA)} A={A} T={tr} P={P} n={A.cur || code.length} /> : <>
           <KzCode key={r} lines={codeLines(code, AA)} cls="kz-code-sm j1-js j1-num" />
-          {AA ? <Hisob code={code} tr={tr} A={A} /> : null}
-          {AA ? <CheckTable rows={chkRows(tr, A.k, pick)} /> : null}
+          {AA && !W6 ? <Hisob code={code} tr={tr} A={A} /> : null}
+          {AA && !W6 ? <CheckTable rows={chkRows(tr, A.k, pick)} /> : null}</>}
           <div className={'j1-opts j7-opts j14b-opts j28-opts' + (ans != null ? ' is-answered' : '')}>
             {R.opts.map((o, i) => (
               <button key={r + ':' + i} type="button" data-v={'o' + i} disabled={!canTap || ans != null || solved}
@@ -185,7 +197,7 @@ function S2({ p }) {
               </button>
             ))}
           </div>
-        </>} right={<PageSide10 P={P} A={AA} />} />
+        </>} right={two ? null : W6 ? <J5.Side P={P} A={AA} code={code} T={tr} calc={AA ? <Hisob code={code} tr={tr} A={A} /> : null} tbl={AA ? <CheckTable rows={chkRows(tr, A.k, pick)} /> : null} /> : <PageSide10 P={P} A={AA} />} />
       </Sheet>
     </StageB>
   );

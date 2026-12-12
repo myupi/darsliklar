@@ -108,6 +108,7 @@ Object.assign(NOT_SPOKEN_IN, { rounds: { goal: 1, task: 1, example: 1, ph: 1, em
 /*@FILE:gen/kollazh-paper.jsx@*/
 /*@FILE:gen/kollazh-kit.jsx@*/
 /*@FILE:gen/kollazh-trans.jsx@*/
+/*@FILE:../js1/jzones.jsx@*/
 /*@FILE:../jsengine/jsengine.jsx@*/
 /*@FILE:../jsengine/dom.part.jsx@*/
 /*@FILE:../jsengine/dom2.part.jsx@*/
@@ -145,6 +146,7 @@ const LESSON_CSS = CANON_SCREEN_CSS + `
 /*@FILE:../js15/j15.css@*/
 /*@FILE:j16.css@*/
 /*@FILE:../js1/jfix.css@*/
+/*@FILE:../js1/jzones.css@*/
 `;
 
 export default function JsInput1(props) {
