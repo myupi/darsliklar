@@ -445,7 +445,7 @@ function AqTest({ Q, lang, mode = 'answer', initialAnswer = null, onReady, regis
           <h1 className="aq-q">{T.q}</h1>
           {T.ctx ? <p className="aq-ctx">{T.ctx}</p> : null}
         </div>
-        {Q.vis ? <div className="aq-vis" role="img" aria-label={T.alt || U.art}>{Q.vis(L, T)}</div> : null}
+        {Q.vis ? <div className="aq-vis" role="img" aria-label={T.alt || U.art}>{(typeof window !== 'undefined' && (window.__aqLang = L), Q.vis(L, T, ok))}</div> : null}
         <div className={'aq-opts' + (Q.mono ? ' is-mono' : '') + (T.opts.every((o) => String(o).length <= 14) ? ' is-short' : '') + (T.opts.every((o) => String(o).length <= 18) ? ' is-row' : '')} role="group" aria-label={T.q}>
           {T.opts.map((o, i) => {
             const on = sel === i;

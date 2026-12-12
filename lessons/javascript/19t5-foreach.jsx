@@ -449,7 +449,7 @@ function AqTest({ Q, lang, mode = 'answer', initialAnswer = null, onReady, regis
           <h1 className="aq-q">{T.q}</h1>
           {T.ctx ? <p className="aq-ctx">{T.ctx}</p> : null}
         </div>
-        {Q.vis ? <div className="aq-vis" role="img" aria-label={T.alt || U.art}>{Q.vis(L, T)}</div> : null}
+        {Q.vis ? <div className="aq-vis" role="img" aria-label={T.alt || U.art}>{(typeof window !== 'undefined' && (window.__aqLang = L), Q.vis(L, T, ok))}</div> : null}
         <div className={'aq-opts' + (Q.mono ? ' is-mono' : '') + (T.opts.every((o) => String(o).length <= 14) ? ' is-short' : '') + (T.opts.every((o) => String(o).length <= 18) ? ' is-row' : '')} role="group" aria-label={T.q}>
           {T.opts.map((o, i) => {
             const on = sel === i;
@@ -788,9 +788,9 @@ function wqJsLine(line, key) {
   return out;
 }
 // Консоль Chrome под кодом: строки con — что вывел console.log; «!…» — красная ошибка; «___» — пустое место «?».
-function WqCon({ lines, innerRef }) {
+function WqCon({ lines, innerRef, fresh }) {
   return (
-    <div className="wq-con" ref={innerRef} translate="no">
+    <div className={'wq-con' + (fresh ? ' is-fresh' : '')} ref={innerRef} translate="no">
       <div className="wq-con-tabs"><span>Elements</span><b>Console</b></div>
       <div className="wq-con-list">
         {lines.map((t0, i) => {
@@ -802,16 +802,24 @@ function WqCon({ lines, innerRef }) {
     </div>
   );
 }
-function WqCode({ code, file, mark, fs, cut, innerRef }) {
+// Код на весь экран (заказчик, 11.12.2026: «добавь в тесты тоже кнопку которая открывает код»): значок в шапке редактора;
+// нажатие открывает весь код крупно поверх теста (обрезанный код — целиком), закрыть — значок, Esc или щелчок по затемнению.
+const WQ_MAXL = { open: { uz: 'Kodni butun ekranda ochish', ru: 'Код на весь экран', en: 'Full-screen code' }, close: { uz: 'Kichraytirish', ru: 'Свернуть', en: 'Exit full screen' } };
+const wqLang = () => { const l = typeof window !== 'undefined' && window.__aqLang; return l === 'ru' || l === 'en' ? l : 'uz'; };
+const WqMaxIcon = ({ on }) => (
+  <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d={on ? 'M8 3v5H3M12 3v5h5M8 17v-5H3M12 17v-5h5' : 'M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5'} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+function WqCode({ code, file, mark, fs, cut, innerRef, w, wrap }) {
   const lines = String(code).replace(/^\n+|\s+$/g, '').split('\n');
   const css = /\.css$/.test(file || '');
   const isJs = /\.js$/.test(file || '');
-  let inStyle = false;
   const marks = mark || [];
-  return (
-    <div className={'wq-ed' + (cut ? ' is-cut' : '')} ref={innerRef} style={Object.assign({}, fs ? { fontSize: fs } : null, cut ? { maxHeight: cut.max } : null)}>
-      <div className="wq-ed-tabs"><span className={'wq-ed-tab ' + (css ? 'is-css' : isJs ? 'is-js' : 'is-html')}>{file || 'index.html'}</span></div>
-      <div className="wq-ed-body" style={cut && cut.off ? { marginTop: -cut.off } : undefined}>
+  const [max, setMax] = useState(false);
+  const maxRef = useRef(null);
+  const body = (style) => {
+    let inStyle = false;
+    return (
+      <div className="wq-ed-body" style={style}>
         {lines.map((ln, i) => {
           let toks;
           if (isJs) toks = wqJsLine(ln, i);
@@ -821,6 +829,31 @@ function WqCode({ code, file, mark, fs, cut, innerRef }) {
           return <div key={i} className={'wq-ln' + (marks.indexOf(i + 1) >= 0 ? ' is-mark' : '')}><span className="wq-no">{i + 1}</span><span className="wq-code">{toks.length ? toks : ' '}</span></div>;
         })}
       </div>
+    );
+  };
+  useEffect(() => {
+    if (!max) return undefined;
+    const k = (e) => { if (e.key === 'Escape') setMax(false); };
+    document.addEventListener('keydown', k);
+    // тест ужат (zoom у карточки) — окно и затемнение возвращаем к настоящему размеру
+    const el = maxRef.current;
+    if (el) { let z = 1; for (let e = el.parentElement; e; e = e.parentElement) z *= parseFloat(getComputedStyle(e).zoom) || 1; const zz = Math.abs(z - 1) > 0.001 ? String(+(1 / z).toFixed(4)) : ''; el.style.zoom = zz; if (el.previousSibling) el.previousSibling.style.zoom = zz; }
+    return () => document.removeEventListener('keydown', k);
+  }, [max]);
+  const L = wqLang();
+  const tab = (on) => (
+    <div className="wq-ed-tabs">
+      <span className={'wq-ed-tab ' + (css ? 'is-css' : isJs ? 'is-js' : 'is-html')}>{file || 'index.html'}</span>
+      {on || lines.length >= 3 || cut ? <button type="button" className="wq-maxbtn" aria-label={(on ? WQ_MAXL.close : WQ_MAXL.open)[L]} title={(on ? WQ_MAXL.close : WQ_MAXL.open)[L]}
+        onClick={(e) => { e.stopPropagation(); setMax(!on); }}><WqMaxIcon on={on} /></button> : null}
+    </div>
+  );
+  return (
+    <div className={'wq-ed' + (isJs ? ' is-js' : '') + (wrap ? ' is-wrap' : '') + (cut ? ' is-cut' : '')} ref={innerRef} style={Object.assign({}, fs ? { fontSize: fs } : null, cut ? { maxHeight: cut.max } : null, w ? { flex: '0 0 ' + w + 'px' } : null)}>
+      {tab(false)}
+      {body(cut && cut.off ? { marginTop: -cut.off } : undefined)}
+      {max ? <div className="wq-maxbg" onClick={() => setMax(false)} /> : null}
+      {max ? <div ref={maxRef} className={'wq-ed wq-ed-max' + (isJs ? ' is-js' : '')} onClick={(e) => e.stopPropagation()}>{tab(true)}{body()}</div> : null}
     </div>
   );
 }
@@ -839,7 +872,7 @@ function wqDoc(html, css, bs) {
   }
   return '<!doctype html><html><head><meta charset="utf-8">' + base + own + '</head><body>' + wqFiles(body) + '</body></html>';
 }
-function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con }) {
+function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con, conFresh }) {
   const box = useRef(null);
   const edRef = useRef(null);
   const frame = useRef(null);
@@ -852,6 +885,7 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con }
   const [fit, setFit] = useState(null);
   const hasPage = html != null;
   const hasCode = code != null;
+  const js = /\.js$/.test(file || '');
   const srcDoc = hasPage ? wqDoc(html, css, bs) : null;
   const tabTitle = title || docTitle || 'index.html';   // название вкладки — то, что прочитал сам браузер (document.title)
   const measure = () => {
@@ -869,9 +903,26 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con }
     if (!f) return;
     const wide = f.width >= 600;
     const both = hasCode && hasPage;
-    const row = both && wide;
+    let row = both && wide;
     const wideDoc = vwOwn > 520;   // широкая страница (vw 800 — «компьютер» в @media): рядом с кодом ей — 60% ширины
     const gap = 12;
+    // Тесты JavaScript (заказчик, 11.12.2026: «код странно переносится»): строки кода не переносятся. Окно кода берёт ширину
+    // своей самой длинной строки (не меньше половины), странице — остаток, но не меньше 36%; не влезает рядом
+    // и при 11.5 px — код во всю ширину над страницей; не влезает и так (телефон, длинная строка) — перенос только по пробелам.
+    let codeW = null; let wrap = false; let fsW = null;
+    if (js && hasCode && edRef.current) {
+      const ed = edRef.current; const b0 = wide ? 15 : 13;
+      ed.style.fontSize = b0 + 'px'; ed.style.width = 'max-content'; ed.style.maxWidth = 'none'; ed.style.flex = 'none';
+      const r = (ed.offsetWidth + 2) / b0;   // ширина окна кода на 1 px шрифта
+      ed.style.width = ''; ed.style.maxWidth = ''; ed.style.flex = '';
+      if (row) {
+        const half = Math.floor((f.width - gap) / 2);
+        const pageMinW = Math.max(220, Math.round((f.width - gap) * 0.36));
+        const fsRow = Math.min(b0, Math.floor((f.width - gap - pageMinW) / r * 10) / 10);
+        if (fsRow >= 11.5) { fsW = fsRow; codeW = Math.max(half, Math.ceil(r * fsRow)); } else row = false;
+      }
+      if (!row) { const fsCol = Math.floor(f.width / r * 10) / 10; if (fsCol >= 11) fsW = Math.min(b0, fsCol); else { wrap = true; fsW = b0; } }   // телефон: мельче 11 px не ужимаем — лучше перенос по пробелам с отступом
+    }
     // Код: шрифт уменьшается (не мельче 10 px), пока редактор не влезет в свою долю высоты; не влез и так — редактор
     // показывает часть кода от первой выделенной строки (как окно сайта в тестах «ИИ» — часть от focus).
     // Телефон, код и страница друг под другом: до ответа странице остаётся 90–170 px; после ответа, если обоим тесно,
@@ -884,7 +935,7 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con }
       conH = hasCon && conRef.current ? conRef.current.offsetHeight + gap + 4 : 0;   // +4 — рамка консоли (после ответа на 360×640 вылезала на 3 px)   // консоль под кодом (тесты JavaScript)
       let limit = (both && !row ? f.free - pageMin - gap : f.free) - conH;
       edRef.current.style.maxHeight = 'none'; const body0 = edRef.current.querySelector('.wq-ed-body'); if (body0) body0.style.marginTop = '0px';
-      const base = wide ? 15 : 13;
+      const base = fsW || (wide ? 15 : 13);
       edRef.current.style.fontSize = base + 'px';
       const h0 = edRef.current.offsetHeight;
       fs = base;
@@ -922,8 +973,9 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con }
     let pg = null;
     if (hasPage && frame.current && docH) {
       const big = bs && f.width >= 900;   // Bootstrap на широком ноутбуке: страница шире (блок теста там шире — CSS .is-bs)
-      const vw = vwOwn || (row ? (big ? 480 : 420) : wide ? (big ? 720 : 560) : 360);   // текст страницы — почти в натуральную величину
-      const maxW = row ? Math.floor((f.width - gap) * (wideDoc ? 0.6 : 0.5)) : Math.min(f.width, wide ? (big ? 820 : 640) : 480);
+      const maxW = row ? (codeW ? f.width - gap - codeW : Math.floor((f.width - gap) * (wideDoc ? 0.6 : 0.5))) : Math.min(f.width, wide ? (big ? 820 : 640) : 480);
+      // JS рядом с широким кодом: страница уже (не меньше 280 px), чтобы её текст не мельчал (11.12.2026)
+      const vw = vwOwn || (row && codeW ? Math.max(280, Math.min(420, Math.round(maxW / 0.72))) : row ? (big ? 480 : 420) : wide ? (big ? 720 : 560) : 360);   // текст страницы — почти в натуральную величину
       // высота полос Chrome — по самим полосам: у спрятанного окна высота 0, и разность ушла бы в минус (окно мигало бы)
       const chrome = Array.prototype.reduce.call(frame.current.querySelectorAll('.aq-br-bar, .aq-br-tool'), (n, el) => n + el.offsetHeight, 0);
       const freeH = (both && !row ? f.free - codeH - gap - conH : f.free) - chrome;   // на телефоне консоль тоже над окном страницы (тесты JS, 10.12.2026)
@@ -939,20 +991,20 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con }
       }
       // Bootstrap (заказчик, 21.11.2026: «окна не вровень»): рядом с кодом окно страницы не ниже редактора — страница
       // белая до низа, как в настоящем браузере; редактор, если он ниже, тянется до низа окна (CSS .is-bs).
-      const viewH2 = bs && row && codeH ? Math.max(viewH, Math.min(freeH, codeH - chrome)) : viewH;
+      const viewH2 = bs && row && codeH ? Math.max(viewH, Math.min(freeH, codeH - chrome)) : js && row && codeH ? Math.max(viewH, Math.min(freeH, codeH + (conH ? conH - 4 : 0) - chrome)) : viewH;   // JS: окно страницы вровень с колонкой «код + консоль» (11.12.2026)
       pg = { vw, k, viewH: viewH2, off, hide: dropPage || viewH < Math.min(70, fullH - 1) };   // короткая страница видна целиком — не прячем (тесты Bootstrap, 20.11.2026)   // места на окно нет (телефон после ответа) — окно прячется, как в тестах «ИИ»
     }
-    const next = { row, wideDoc: row && wideDoc, fs, cut, pg };
+    const next = { row, wideDoc: row && wideDoc, fs, cut, pg, codeW: row ? codeW : null, wrap };
     setFit((p) => (JSON.stringify(p) === JSON.stringify(next) ? p : next));
   }, [tick, docH, code, html, css]); // eslint-disable-line react-hooks/exhaustive-deps
   const pg = fit && fit.pg;
   const vw = pg ? pg.vw : (vwOwn || 360);
   useEffect(() => { if (hasPage) measure(); }, [vw]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <div ref={box} className={'wq-vis' + (bs ? ' is-bs' : '') + (fit && fit.row ? ' is-row' : '') + (fit && fit.wideDoc ? ' is-wide-doc' : '') + (hasCode && hasPage ? ' is-both' : '')}>
+    <div ref={box} className={'wq-vis' + (bs ? ' is-bs' : '') + (js ? ' is-js' : '') + (fit && fit.row ? ' is-row' : '') + (fit && fit.wideDoc ? ' is-wide-doc' : '') + (hasCode && hasPage ? ' is-both' : '')}>
       {hasCode && hasCon ? (
-        <div className="wq-stack"><WqCode code={code} file={file} mark={mark} fs={fit && fit.fs} cut={fit && fit.cut} innerRef={edRef} /><WqCon lines={con} innerRef={conRef} /></div>
-      ) : hasCode ? <WqCode code={code} file={file} mark={mark} fs={fit && fit.fs} cut={fit && fit.cut} innerRef={edRef} /> : null}
+        <div className="wq-stack" style={fit && fit.codeW ? { flex: '0 0 ' + fit.codeW + 'px' } : undefined}><WqCode code={code} file={file} mark={mark} fs={fit && fit.fs} cut={fit && fit.cut} innerRef={edRef} wrap={fit && fit.wrap} /><WqCon lines={con} innerRef={conRef} fresh={conFresh} /></div>
+      ) : hasCode ? <WqCode code={code} file={file} mark={mark} fs={fit && fit.fs} cut={fit && fit.cut} innerRef={edRef} w={fit && fit.codeW} wrap={fit && fit.wrap} /> : null}
       {hasPage ? (
         <AqBrowser title={tabTitle} innerRef={frame} style={pg ? (pg.hide ? { width: Math.round(vw * pg.k), visibility: 'hidden', height: 0, position: 'absolute' } : { width: Math.round(vw * pg.k) }) : { visibility: 'hidden', width: 240 }}>
           <div className="wq-page" style={{ height: pg ? pg.viewH : 1 }}>
@@ -986,6 +1038,28 @@ const WQ_CSS = `
 .wq-code { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .wq-fn { color: #DCDCAA; }
 .wq-ed-tab.is-js::before { content: 'JS'; color: #1E1E1E; background: #F7DF1E; padding: 1px 3px; border-radius: 2px; font: 800 9px/1.2 Inter, sans-serif; }
+.wq-ed.is-js .wq-code { white-space: pre; overflow-wrap: normal; }
+.wq-ed.is-js.is-wrap .wq-code, .wq-ed.wq-ed-max.is-js .wq-code { white-space: pre-wrap; overflow-wrap: break-word; padding-left: 2ch; text-indent: -2ch; }
+.wq-vis.is-row.is-js { align-items: stretch; }
+.wq-vis.is-row.is-js > .wq-stack > .wq-ed { flex-grow: 1; }
+.wq-vis.is-row.is-js > .wq-ed { align-self: stretch; }
+.wq-con.is-fresh .wq-con-row { animation: wqConIn .6s ease-out; }
+@keyframes wqConIn { from { opacity: 0; background: rgba(34, 197, 94, .25); } 40% { opacity: 1; background: rgba(34, 197, 94, .25); } }
+@media (prefers-reduced-motion: reduce) { .wq-con.is-fresh .wq-con-row { animation: none; } }
+.wq-ed-tabs { align-items: center; }
+.wq-maxbtn { all: unset; box-sizing: border-box; margin: 0 6px 0 auto; width: 26px; height: 22px; display: inline-flex; align-items: center; justify-content: center; position: relative;
+  border-radius: 6px; color: #9CA3AF; cursor: pointer; transition: color .15s, background .15s; touch-action: manipulation; }
+.wq-maxbtn::before { content: ''; position: absolute; inset: -10px -8px; }
+.wq-maxbtn:hover, .wq-maxbtn:focus-visible { color: #fff; background: rgba(255, 255, 255, .1); }
+.wq-maxbtn svg { display: block; pointer-events: none; }
+.wq-maxbg { position: fixed; inset: 0; z-index: 2147483000; background: rgba(15, 23, 42, .55); animation: wqMaxIn .18s ease-out; }
+.wq-ed.wq-ed-max { position: fixed; z-index: 2147483001; top: 16px; left: 0; right: 0; margin: 0 auto; width: min(1100px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: hidden auto;
+  font-size: 18px; line-height: 1.45; box-shadow: 0 24px 64px rgba(15, 23, 42, .45); animation: wqMaxIn .18s ease-out; }
+.wq-ed.wq-ed-max .wq-ed-tabs { position: sticky; top: 0; z-index: 1; }
+.wq-ed.wq-ed-max .wq-maxbtn { width: 32px; height: 28px; color: #E5E7EB; background: rgba(255, 255, 255, .12); }
+@keyframes wqMaxIn { from { opacity: 0; } }
+@media (max-width: 719px) { .wq-ed.wq-ed-max { top: 8px; width: calc(100vw - 16px); max-height: calc(100dvh - 16px); font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .wq-maxbg, .wq-ed.wq-ed-max { animation: none; } }
 .wq-stack { display: flex; flex-direction: column; gap: 12px; align-self: stretch; min-width: 0; }
 .wq-vis.is-row > .wq-stack { flex: 1 1 50%; }
 .wq-con { flex: none; overflow: hidden; border-radius: 12px; background: #fff; border: 1px solid #D9DEE7; box-shadow: 0 10px 26px rgba(15, 23, 42, .10); text-align: left; }
@@ -1022,7 +1096,8 @@ function wqAutoVis(list) {
   list.forEach((q) => {
     ['uz', 'ru', 'en'].forEach((L) => { if (q[L] && !q[L].opts && q.opts) q[L].opts = q.opts; });
     if (!q.vis && (q.code != null || q.html != null)) {
-      q.vis = () => <WqVis file={q.file || 'script.js'} code={q.code} con={q.con} html={q.html} css={q.css != null ? q.css : WQ_JS_PAGE} mark={q.mark} vw={q.vw} title={q.title} />;
+      // после верного ответа консоль показывает настоящий вывод кода (conReal — снят запуском в Chrome, tools/webtest/jscheck.mjs; 11.12.2026)
+    q.vis = (L, T, ok) => <WqVis file={q.file || 'script.js'} code={q.code} con={ok && q.conReal ? q.conReal : q.con} conFresh={!!(ok && q.conReal)} html={q.html} css={q.css != null ? q.css : WQ_JS_PAGE} mark={q.mark} vw={q.vw} title={q.title} />;
     }
   });
   return list;
@@ -1091,5 +1166,7 @@ const QS = [
       ok: 'Great! querySelector gives one element, not a list. forEach only exists on a list.', hint: 'How many elements does querySelector return? Who has forEach: one element or a list?', alt: 'querySelector and forEach' } }
 ];
 
+const WQ_CON_REAL = {"javascript-19t1":["Salom, Ali","Salom, Vali","Salom, Sardor"],"javascript-19t2":["undefined","!TypeError: undefined is not a function"],"javascript-19t5":["!TypeError: msg.forEach is not a function"]};
+QS.forEach((q) => { if (WQ_CON_REAL[q.id]) q.conReal = WQ_CON_REAL[q.id]; });
 wqAutoVis(QS);
 export default function JavaScriptTest19t5(props) { return <><style>{WQ_CSS}</style><AqTest Q={QS[4]} {...props} /></>; }

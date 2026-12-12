@@ -82,6 +82,8 @@ function braceEnd(s, i) {
 }
 
 let bad = 0; let runs = 0; let noChk = 0;
+const conRealPath = join(here, 'javascript', 'con-real.json');
+const conReal = existsSync(conRealPath) ? JSON.parse(readFileSync(conRealPath, 'utf8')) : {};
 const txt = [];
 for (const t of topics) {
   const file = join(here, 'javascript', 't' + String(t.seq).padStart(2, '0') + '.jsx');
@@ -128,6 +130,16 @@ for (const t of topics) {
     if (q.con && q.chk && q.chk.mode === 'out' && q.con.join(q.chk.sep || ', ') === String(uzOpts[q.correct])) problems.push(`${q.id}: консоль на картинке показывает ответ`);
     if (q.mark && q.code != null) { const nl = String(q.code).split('\n').length; q.mark.forEach((m) => { if (m < 1 || m > nl) problems.push(`${q.id}: mark ${m} за пределами кода (${nl} строк)`); }); }
     if (q.code != null && String(q.code).split('\n').length > (q.html ? 10 : 12)) problems.push(`${q.id}: на картинке ${String(q.code).split('\n').length} строк кода — длинно`);
+    // настоящий вывод для консоли на картинке (заказчик, 11.12.2026: консоль с «?» не меняется — после верного ответа тест
+    // показывает в ней то, что выводит код): один запуск показанного кода, без чтения страницы (read) — в tools/webtest/javascript/con-real.json
+    if (!noRun && q.con && q.con.some((x) => String(x).includes('___'))) {
+      const cc = q.chk || {};
+      const code1 = cc.mode === 'set' || cc.code == null ? q.code : cc.code;
+      if (code1 != null && !String(code1).includes('___')) {
+        try { runs += 1; conReal[q.id] = (await run({ code: code1, html: cc.html != null ? cc.html : (q.html || ''), wait: cc.wait, acts: cc.acts })).filter((x) => !/^\?нет /.test(x)); }
+        catch (e) { problems.push(`${q.id}: вывод для консоли не снят — ${e.message.slice(0, 80)}`); }
+      }
+    }
     // запуск
     if (!q.chk) { noChk += 1; continue; }
     if (noRun) continue;
@@ -190,6 +202,7 @@ for (const t of topics) {
   }
 }
 if (txtOut) writeFileSync(txtOut, txt.join('\n'));
+if (!noRun) writeFileSync(conRealPath, JSON.stringify(Object.fromEntries(Object.keys(conReal).sort().map((k) => [k, conReal[k]])), null, 1) + '\n');
 if (chrome) chrome.close();
 console.log(`${bad ? 'с замечаниями: ' + bad + ' тем' : 'все темы чисто'}; запусков кода ${runs}; вопросов без запуска ${noChk}`);
 process.exit(bad ? 1 : 0);

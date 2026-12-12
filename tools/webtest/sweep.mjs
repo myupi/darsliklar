@@ -2,7 +2,7 @@
 // Нужен dev-сервер (npm run dev). Каждый файл lessons/<курс>/NNtK-*.jsx открывается в плеере на 375×740, 360×640, 1280×720,
 // 1440×900 до ответа и после ответа (выбран вариант A, «Tekshirish»). Ошибки: экран прокручивается; код в редакторе обрезан;
 // окно браузера обрезано или спрятано; картинка вопроса спрятана (is-tight). Код выхода 1, если есть ошибки.
-import { readdirSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readdirSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launchChrome, openPage } from '../qa/lesson-team/lib/chrome.mjs';
@@ -55,7 +55,10 @@ try {
         if (!ok) { console.log(`✗ ${file} ${L} ${w}x${h}: тест не загрузился`); bad += 1; continue; }
         await sleep(900);
         const a = await page.evaluate(MEASURE(false));
-        await page.evaluate("document.querySelector('.aq-opt[data-v=\"0\"]').click()");   // нет варианта — исключение, повтор
+        // --right: выбрать верный вариант (после ответа консоль тестов JS показывает настоящий вывод — замер с ним; 11.12.2026)
+        let pick = 0;
+        if (process.argv.includes('--right')) { const src = readFileSync(join(root, 'lessons', file + '.jsx'), 'utf8'); const k = +(/AqTest Q=\{QS\[(\d+)\]\}/.exec(src) || [0, 0])[1]; const cs = [...src.matchAll(/\{ id: '[^']+'[^\n]*?correct: (\d)/g)].map((m) => +m[1]); pick = cs[k] || 0; }
+        await page.evaluate(`document.querySelector('.aq-opt[data-v="${pick}"]').click()`);   // нет варианта — исключение, повтор
         await sleep(150);
         await page.evaluate("(document.querySelector('.quiz-shell-check') || {}).click && document.querySelector('.quiz-shell-check').click()");
         await sleep(1400);

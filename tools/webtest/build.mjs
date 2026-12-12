@@ -53,6 +53,12 @@ export default function ${NAME[course]}Test${nn.replace('q', 'Q')}${byPart ? 't'
 // Тема урока с частями — lessons/javascript/<NN>q<K>t<J>-<slug>.jsx, урок одной темой — <NN>t<J>-<slug>.jsx.
 if (wantCourse === 'all' || wantCourse === 'javascript') {
   const dir = join(here, 'javascript');
+  // настоящий вывод кода для консоли после верного ответа — только вопросы этой темы (con-real.json пишет jscheck.mjs)
+  const conRealAll = existsSync(join(dir, 'con-real.json')) ? JSON.parse(readFileSync(join(dir, 'con-real.json'), 'utf8')) : {};
+  const conRealOf = (src) => {
+    const ids = [...src.matchAll(/\{ id: '([^']+)'/g)].map((m) => m[1]).filter((id) => conRealAll[id]);
+    return ids.length ? 'const WQ_CON_REAL = ' + JSON.stringify(Object.fromEntries(ids.map((id) => [id, conRealAll[id]]))) + ';\nQS.forEach((q) => { if (WQ_CON_REAL[q.id]) q.conReal = WQ_CON_REAL[q.id]; });\n' : '';
+  };
   const topics = await jsTopics();
   for (const t of topics) {
     const f = 't' + String(t.seq).padStart(2, '0') + '.jsx';
@@ -67,7 +73,7 @@ import React, { useEffect, useRef, useState } from 'react';
 ${kit}
 ${web}
 ${src}
-wqAutoVis(QS);
+${conRealOf(src)}wqAutoVis(QS);
 export default function JavaScriptTest${t.base.replace('q', 'Q')}t${k}(props) { return <><style>{WQ_CSS}</style><AqTest Q={QS[${k - 1}]} {...props} /></>; }
 `;
       const path = join(root, 'lessons/javascript', `${t.base}t${k}-${t.slug}.jsx`);

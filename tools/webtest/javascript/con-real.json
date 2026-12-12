@@ -1,0 +1,413 @@
+{
+ "javascript-01q2t1": [
+  "2 + 3"
+ ],
+ "javascript-01q2t2": [
+  "A",
+  "!ReferenceError: consol is not defined"
+ ],
+ "javascript-01q2t4": [
+  "!SyntaxError: missing ) after argument list"
+ ],
+ "javascript-01q2t5": [
+  "12"
+ ],
+ "javascript-02q1t1": [
+  "coins"
+ ],
+ "javascript-02q1t2": [
+  "5"
+ ],
+ "javascript-02q1t3": [
+  "51"
+ ],
+ "javascript-02q1t4": [
+  "!SyntaxError: Identifier 'lives' has already been declared"
+ ],
+ "javascript-02q2t1": [
+  "!TypeError: Assignment to constant variable."
+ ],
+ "javascript-02q2t3": [
+  "!SyntaxError: Missing initializer in const declaration"
+ ],
+ "javascript-02q2t4": [
+  "!ReferenceError: scor is not defined"
+ ],
+ "javascript-03q1t1": [
+  "string"
+ ],
+ "javascript-03q1t5": [
+  "string"
+ ],
+ "javascript-03q2t1": [
+  "105"
+ ],
+ "javascript-03q2t2": [
+  "24"
+ ],
+ "javascript-03q2t3": [
+  "Ochko: 24"
+ ],
+ "javascript-03q2t5": [
+  "string"
+ ],
+ "javascript-04q1t1": [
+  "14"
+ ],
+ "javascript-04q1t2": [
+  "20"
+ ],
+ "javascript-04q1t3": [
+  "40"
+ ],
+ "javascript-04q2t1": [
+  "false"
+ ],
+ "javascript-04q2t2": [
+  "false"
+ ],
+ "javascript-04q2t3": [
+  "0",
+  "0"
+ ],
+ "javascript-04q2t5": [
+  "true"
+ ],
+ "javascript-05q1t1": [
+  "O'yin davom etadi"
+ ],
+ "javascript-05q1t2": [
+  "Qilich sotib olindi"
+ ],
+ "javascript-05q1t5": [
+  "41"
+ ],
+ "javascript-05q2t1": [
+  "Tanga yetmaydi"
+ ],
+ "javascript-05q2t5": [
+  "Yutqazdi",
+  "Tamom"
+ ],
+ "javascript-06q1t1": [
+  "Kumush"
+ ],
+ "javascript-06q1t2": [
+  "Oltin"
+ ],
+ "javascript-06q1t3": [
+  "Kumush"
+ ],
+ "javascript-06q1t4": [
+  "Bronza"
+ ],
+ "javascript-06q2t1": [
+  "false"
+ ],
+ "javascript-06q2t2": [
+  "true"
+ ],
+ "javascript-06q2t3": [
+  "true"
+ ],
+ "javascript-07t1": [],
+ "javascript-07t2": [
+  "Salom!",
+  "Salom!"
+ ],
+ "javascript-07t4": [
+  "Start",
+  "Tanga",
+  "Tamom"
+ ],
+ "javascript-08q1t1": [
+  "Salom, Ali"
+ ],
+ "javascript-08q1t2": [
+  "Salom, undefined"
+ ],
+ "javascript-08q1t3": [
+  "50: Kodi"
+ ],
+ "javascript-08q1t5": [
+  "Yulduz 1",
+  "Yulduz 3"
+ ],
+ "javascript-08q2t1": [
+  "15"
+ ],
+ "javascript-08q2t2": [
+  "undefined"
+ ],
+ "javascript-08q2t3": [
+  "Ha"
+ ],
+ "javascript-08q2t5": [
+  "10",
+  "undefined"
+ ],
+ "javascript-09q1t1": [
+  "kalit"
+ ],
+ "javascript-09q1t2": [
+  "undefined"
+ ],
+ "javascript-09q1t4": [
+  "(3) ['qalqon', 'kalit', 'xarita']"
+ ],
+ "javascript-09q2t1": [
+  "4"
+ ],
+ "javascript-09q2t2": [
+  "olma"
+ ],
+ "javascript-09q2t3": [
+  "undefined"
+ ],
+ "javascript-10t1": [
+  "(3) ['qilich', 'kalit', 'xarita']"
+ ],
+ "javascript-10t2": [
+  "olma",
+  "2"
+ ],
+ "javascript-10t3": [
+  "(2) ['qilich', 'kalit']"
+ ],
+ "javascript-10t5": [
+  "(2) ['a', 'd']"
+ ],
+ "javascript-11q1t1": [
+  "5"
+ ],
+ "javascript-11q1t2": [
+  "1",
+  "2",
+  "3"
+ ],
+ "javascript-11q1t3": [
+  "0",
+  "2",
+  "4",
+  "6"
+ ],
+ "javascript-11q1t5": [
+  "Tamom"
+ ],
+ "javascript-11q2t1": [
+  "qilich",
+  "kalit",
+  "olma"
+ ],
+ "javascript-11q2t2": [
+  "qilich",
+  "kalit",
+  "undefined"
+ ],
+ "javascript-11q2t3": [
+  "qilich",
+  "kalit"
+ ],
+ "javascript-11q2t4": [
+  "35"
+ ],
+ "javascript-12q1t1": [
+  "50"
+ ],
+ "javascript-12q1t2": [
+  "!ReferenceError: coins is not defined"
+ ],
+ "javascript-12q1t3": [
+  "{name: 'Kodi', lives: 3, coins: 70, level: 2}"
+ ],
+ "javascript-12q1t4": [
+  "undefined"
+ ],
+ "javascript-12q2t1": [
+  "qalqon"
+ ],
+ "javascript-12q2t2": [
+  "undefined"
+ ],
+ "javascript-12q2t3": [
+  "qilich: 30",
+  "qalqon: 20"
+ ],
+ "javascript-12q2t4": [
+  "!TypeError: Cannot read properties of undefined (reading 'name')"
+ ],
+ "javascript-13q1t1": [
+  "Boshlash"
+ ],
+ "javascript-13q1t3": [
+  "null"
+ ],
+ "javascript-13q1t4": [
+  "Bosing!"
+ ],
+ "javascript-13q2t1": [
+  "3"
+ ],
+ "javascript-13q2t2": [
+  "Olma"
+ ],
+ "javascript-13q2t3": [
+  "0"
+ ],
+ "javascript-13q2t4": [
+  "Qilich",
+  "Qalqon",
+  "Olma"
+ ],
+ "javascript-14q1t4": [
+  "!TypeError: Cannot set properties of null (setting 'textContent')"
+ ],
+ "javascript-14q1t5": [
+  "Tangalar: 50",
+  "Tangalar: 50"
+ ],
+ "javascript-15t1": [],
+ "javascript-15t2": [
+  "Bosildi: 1",
+  "Bosildi: 2"
+ ],
+ "javascript-15t3": [
+  "Start"
+ ],
+ "javascript-15t5": [
+  "!TypeError: btns.addEventListener is not a function"
+ ],
+ "javascript-16q1t2": [
+  "Salom, !"
+ ],
+ "javascript-16q1t3": [
+  "A",
+  "Al",
+  "Ali"
+ ],
+ "javascript-16q1t4": [
+  "string"
+ ],
+ "javascript-16q2t1": [
+  "hard"
+ ],
+ "javascript-16q2t2": [
+  "true"
+ ],
+ "javascript-16q2t3": [
+  "on",
+  "on"
+ ],
+ "javascript-17q1t4": [
+  "undefined"
+ ],
+ "javascript-17q1t5": [
+  "Ism: []"
+ ],
+ "javascript-18q2t3": [
+  "Vali"
+ ],
+ "javascript-19t1": [
+  "Salom, Ali",
+  "Salom, Vali",
+  "Salom, Sardor"
+ ],
+ "javascript-19t2": [
+  "undefined",
+  "!TypeError: undefined is not a function"
+ ],
+ "javascript-19t5": [
+  "!TypeError: msg.forEach is not a function"
+ ],
+ "javascript-20q1t1": [
+  "olma"
+ ],
+ "javascript-20q1t2": [
+  "undefined"
+ ],
+ "javascript-20q1t3": [
+  "{name: 'kalit', price: 8}"
+ ],
+ "javascript-20q1t5": [
+  "!TypeError: Cannot read properties of undefined (reading 'name')"
+ ],
+ "javascript-20q2t1": [
+  "2"
+ ],
+ "javascript-20q2t2": [
+  "3"
+ ],
+ "javascript-20q2t3": [
+  "[]"
+ ],
+ "javascript-20q2t5": [
+  "3"
+ ],
+ "javascript-21t1": [
+  "(3) [10, 20, 40]"
+ ],
+ "javascript-21t2": [
+  "(3) [true, false, true]"
+ ],
+ "javascript-21t3": [
+  "(2) [undefined, undefined]"
+ ],
+ "javascript-21t5": [
+  "undefined"
+ ],
+ "javascript-22t1": [
+  "Kodida 50 tanga bor"
+ ],
+ "javascript-22t2": [
+  "Salom, ${name}!"
+ ],
+ "javascript-22t3": [
+  "Ikkitasi: 60 tanga"
+ ],
+ "javascript-22t4": [
+  "KodiRun"
+ ],
+ "javascript-23q1t1": [
+  "0.6998405153854476"
+ ],
+ "javascript-23q1t2": [
+  "3"
+ ],
+ "javascript-23q1t3": [
+  "0.7913948297529629"
+ ],
+ "javascript-23q1t5": [
+  "!TypeError: Math.Floor is not a function"
+ ],
+ "javascript-23q2t1": [
+  "qizil"
+ ],
+ "javascript-23q2t2": [
+  "ko'k"
+ ],
+ "javascript-23q2t3": [
+  "Vali"
+ ],
+ "javascript-23q2t5": [
+  "Oddiy sandiq"
+ ],
+ "javascript-24q1t1": [
+  "Kutamiz...",
+  "Tayyor",
+  "Sandiq ochildi"
+ ],
+ "javascript-24q1t2": [
+  "Salom!"
+ ],
+ "javascript-24q1t4": [
+  "Birinchi",
+  "Keyin"
+ ],
+ "javascript-24q1t5": [],
+ "javascript-24q2t1": [
+  "3",
+  "2",
+  "1",
+  "0"
+ ]
+}
