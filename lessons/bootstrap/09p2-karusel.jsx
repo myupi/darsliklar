@@ -7301,11 +7301,11 @@ const C = {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
       { k: null, text: L3("Hamma karusellar yana aylanyapti! Qarang, bu sizning albomingiz.", 'Все карусели снова листаются! Смотри, это твой альбом.', 'All the carousels slide again! Look, this is your album.') },
-      { k: 'a', text: L3("Karusel uchta qutidan iborat: carousel, ichida carousel-inner, unda har bir surat carousel-item.", 'Карусель — это три коробки: carousel, внутри carousel-inner, а в ней каждое фото — carousel-item.', 'A carousel is three boxes: carousel, inside it carousel-inner, and in that each photo is a carousel-item.') },
+      { k: 'a', text: L3("carousel, carousel-inner va har bir surat uchun carousel-item.", "carousel, carousel-inner и carousel-item у каждого фото.", "carousel, carousel-inner and a carousel-item for each photo.") },
       { k: 'b', text: L3("active boshlanadigan suratni ko'rsatadi, u bitta bo'ladi.", 'active показывает начальное фото, оно одно.', 'active marks the starting photo, and there’s only one.') },
-      { k: 'c', text: L3("Tugmaga data-bs-slide va data-bs-target kerak, data-bs-target ichida esa panjara va karuselning id atributidagi nom turadi.", 'Кнопке нужны data-bs-slide и data-bs-target, а в data-bs-target стоят решётка и id карусели.', 'A button needs data-bs-slide and data-bs-target, and data-bs-target holds a hash and the carousel’s id.') },
-      { k: 'd', text: L3("Tugmalarni script qatori ishlatadi. data-bs-ride esa eski misollarda uchraydi, o'zi aylanishi uchun data-bs-autoplay kerak.", 'Кнопки оживляет строка script. А data-bs-ride — старое имя, чтобы листалась сама, нужно data-bs-autoplay.', 'The script line brings the buttons to life. And data-bs-ride is an old name: for autoplay use data-bs-autoplay.') },
-      { k: null, text: L3("Tabriklayman! Keyingi darsda menyu va oyna yasaymiz: ular ham tugma bosilganda ochiladi. Ko'rishguncha!", 'Поздравляю! На следующем уроке сделаем меню и окно: они тоже открываются по нажатию кнопки. До встречи!', 'Congratulations! Next lesson we’ll build a menu and a dialog: they also open when you tap a button. See you!') }
+      { k: 'c', text: L3("Tugmaga data-bs-slide va data-bs-target kerak, unda panjara va karusel id nomi.", "Кнопке нужны data-bs-slide и data-bs-target, в нём — решётка и id карусели.", "A button needs data-bs-slide and data-bs-target, holding a hash and the carousel id.") },
+      { k: 'd', text: L3("Tugmalarni script ishlatadi. Eski data-bs-ride o'rniga data-bs-autoplay yoziladi.", "Кнопки работают от script. Вместо старого data-bs-ride пишут data-bs-autoplay.", "The script runs the buttons. Instead of the old data-bs-ride we write data-bs-autoplay.") },
+      { k: null, text: L3("Tabriklayman! Keyingi darsda menyu va oyna yasaymiz. Ko'rishguncha!", "Ура! На следующем уроке сделаем меню и окно. До встречи!", "Hooray! Next lesson we make a menu and a window. See you!") }
     ],
     roles: {
       a: L3("carousel · inner · item", 'carousel · inner · item', 'carousel · inner · item'),
@@ -11026,12 +11026,12 @@ Object.assign(C, {
   fin: {
     eyebrow: FIN_PREV.eyebrow,
     say: [
-      { k: null, text: L3("Hamma karusellar yana aylanyapti! Qarang, bu sizning albomingiz, u o'zi aylanyapti.", 'Все карусели снова листаются! Смотри, это твой альбом, и он листается сам.', 'All the carousels slide again! Look, this is your album, and it slides by itself.') },
-      { k: 'a', text: L3("Nuqtalar ham tugma: data-bs-slide-to qaysi suratni ochishni aytadi, sanoq esa noldan boshlanadi.", 'Точки — тоже кнопки: data-bs-slide-to говорит, какое фото открыть, а счёт идёт с нуля.', 'Dots are buttons too: data-bs-slide-to says which photo to open, and counting starts at zero.') },
-      { k: 'b', text: L3("Karusel o'zi aylanishi uchun data-bs-autoplay qiymati true bo'ladi. Har bir surat qancha turishini data-bs-interval millisekundda aytadi.", 'Чтобы карусель листалась сама, у data-bs-autoplay значение true. Сколько стоит каждое фото, говорит data-bs-interval в миллисекундах.', 'For the carousel to slide by itself, data-bs-autoplay is true. How long each photo stays is set by data-bs-interval, in milliseconds.') },
-      { k: 'c', text: L3("Suratlar silliq almashsin desangiz, karuselga carousel-fade so'zini qo'shasiz.", 'Хочешь, чтобы фото менялись плавно, — добавь карусели слово carousel-fade.', 'If you want the photos to fade smoothly, add the word carousel-fade to the carousel.') },
-      { k: 'd', text: L3("data-bs-ride esa eski misollarda uchraydi, Bootstrap 6 da u ishlamaydi.", 'А data-bs-ride встречается в старых примерах, в Bootstrap 6 оно не работает.', 'And data-bs-ride shows up in old examples; it doesn’t work in Bootstrap 6.') },
-      { k: null, text: L3("Tabriklayman! Keyingi darsda menyu yasaymiz: u ham tugma bosilganda ochiladi. Ko'rishguncha!", 'Поздравляю! На следующем уроке сделаем меню: оно тоже открывается по нажатию кнопки. До встречи!', 'Congratulations! Next lesson we’ll build a menu: it also opens when you tap a button. See you!') }
+      { k: null, text: L3("Hamma karusellar yana aylanyapti! Bu sizning albomingiz, u o'zi aylanyapti.", "Все карусели снова крутятся! Это твой альбом, и он крутится сам.", "All the carousels are spinning again! This is your album, and it spins by itself.") },
+      { k: 'a', text: L3("Nuqtalarda data-bs-slide-to, sanoq noldan boshlanadi.", "У точек — data-bs-slide-to, счёт с нуля.", "Dots use data-bs-slide-to, counting from zero.") },
+      { k: 'b', text: L3("data-bs-autoplay true o'zi aylantiradi, data-bs-interval vaqtni beradi.", "data-bs-autoplay true крутит сама, data-bs-interval задаёт время.", "data-bs-autoplay true spins it, data-bs-interval sets the time.") },
+      { k: 'c', text: L3("carousel-fade suratlarni silliq almashtiradi.", "carousel-fade меняет фото плавно.", "carousel-fade swaps photos smoothly.") },
+      { k: 'd', text: L3("data-bs-ride esa eski nom, Bootstrap 6 da ishlamaydi.", "А data-bs-ride — старое имя, в Bootstrap 6 не работает.", "data-bs-ride is an old name; it doesn’t work in Bootstrap 6.") },
+      { k: null, text: L3("Tabriklayman! Keyingi darsda tugma bilan ochiladigan menyu yasaymiz. Ko'rishguncha!", "Ура! На следующем уроке сделаем меню, которое открывается кнопкой. До встречи!", "Hooray! Next lesson we make a menu that opens with a button. See you!") }
     ],
     roles: {
       a: L3("data-bs-slide-to: 0, 1, 2", 'data-bs-slide-to: 0, 1, 2', 'data-bs-slide-to: 0, 1, 2'),

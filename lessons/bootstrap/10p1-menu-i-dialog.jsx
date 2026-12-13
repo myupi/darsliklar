@@ -7287,11 +7287,11 @@ const C = {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
       { k: null, text: L3("Hamma menyu va oynalar yana ochilyapti! Qarang, bu sizning sahifangiz.", 'Все меню и окна снова открываются! Смотри, это твоя страница.', 'All the menus and dialogs open again! Look, this is your page.') },
-      { k: 'a', text: L3("Menyu tugmasining data-bs-toggle qiymati menu bo'ladi, yonidagi qutiga menu, havolalarga esa menu-item yoziladi.", 'Кнопке меню — data-bs-toggle со значением menu, коробке рядом — menu, ссылкам — menu-item.', 'The menu button gets data-bs-toggle menu, the box next to it gets menu, and the links get menu-item.') },
-      { k: 'b', text: L3("Oyna, ya'ni dialog tegi degani, sahifaning o'zida yashirin turadi.", 'Окно, то есть тег dialog, спрятано на этой же странице.', 'The dialog, that is, the dialog tag, sits hidden on the same page.') },
-      { k: 'c', text: L3("Oynani tugma ochadi: uning data-bs-toggle qiymati dialog bo'ladi, data-bs-target ichida esa panjara va oynaning id atributidagi nom turadi.", 'Окно открывает кнопка: data-bs-toggle со значением dialog, а в data-bs-target — решётка и id окна.', 'A button opens the dialog: data-bs-toggle dialog, and data-bs-target holds a hash and the dialog’s id.') },
-      { k: 'd', text: L3("Ularni script qatori ishlatadi. dropdown va modal esa eski misollarda uchraydi.", 'Оживляет их строка script. А dropdown и modal — старые имена.', 'The script line brings them to life. And dropdown and modal are old names.') },
-      { k: null, text: L3("Tabriklayman! Keyingi darsda yakuniy loyiha bo'ladi: Bootstrap darslarida o'rganganlarimizni bitta saytda takrorlaymiz. Ko'rishguncha!", 'Поздравляю! На следующем уроке финальный проект: повторим весь Bootstrap на одном сайте. До встречи!', 'Congratulations! Next lesson is the final project: we’ll review all of Bootstrap on one site. See you!') }
+      { k: 'a', text: L3("Menyu: data-bs-toggle menu, quti menu, havolalar menu-item.", "Меню: data-bs-toggle menu, коробка menu, ссылки menu-item.", "Menu: data-bs-toggle menu, the box menu, the links menu-item.") },
+      { k: 'b', text: L3("Oyna dialog tegidan yasaladi va sahifaning o'zida yashirin turadi.", "Окно делается из тега dialog и прячется на этой же странице.", "The window is a dialog tag hidden on the same page.") },
+      { k: 'c', text: L3("Oynani data-bs-toggle dialog va data-bs-target ochadi.", "Окно открывают data-bs-toggle dialog и data-bs-target.", "data-bs-toggle dialog and data-bs-target open the window.") },
+      { k: 'd', text: L3("Ularni script ishlatadi. dropdown va modal esa eski nomlar.", "Их запускает script. А dropdown и modal — старые имена.", "The script runs them. dropdown and modal are old names.") },
+      { k: null, text: L3("Tabriklayman! Keyingi darsda yakuniy loyiha: o'rganganlarimizni bitta saytda takrorlaymiz. Ko'rishguncha!", "Ура! На следующем уроке — финальный проект: повторим всё на одном сайте. До встречи!", "Hooray! Next lesson is the final project: we’ll review everything on one site. See you!") }
     ],
     roles: {
       a: L3("menu · menu-item", 'menu · menu-item', 'menu · menu-item'),
@@ -11005,12 +11005,12 @@ C.t4 = {
 C.e1 = {
   eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
   say: [
-    { k: null, text: L3("Mana, to'rtala sahifada menyu yana ochilyapti! Rahmat, buni siz tuzatdingiz.", 'На всех четырёх страницах меню снова открывается! Спасибо, это ты починил.', 'The menu opens again on all four pages! Thanks, you fixed it.') },
-    { k: 'a', text: L3("Menyuni tugma ochadi: uning data-bs-toggle qiymati menu bo'ladi va faqat kichik inglizcha harflar bilan yoziladi.", 'Меню открывает кнопка: её data-bs-toggle — menu, только английскими маленькими буквами.', 'A button opens the menu: its data-bs-toggle is menu, only in small English letters.') },
-    { k: 'b', text: L3("Havolalarni o'rab turgan quti menu deyiladi, har bir havola esa menu-item.", 'Коробка вокруг ссылок называется menu, а каждая ссылка — menu-item.', 'The box around the links is called menu, and each link is a menu-item.') },
-    { k: 'c', text: L3("Havolalarni guruhlarga menu-header sarlavhasi ajratadi, ular o'rtasiga menu-divider chizig'ini ham qo'yish mumkin.", 'Пункты делит на группы заголовок menu-header, а между группами можно поставить черту menu-divider.', 'A menu-header splits the items into groups, and you can put a menu-divider line between them.') },
-    { k: 'd', text: L3("Saytdagi namunani olsangiz, uni moslashni unutmang: inglizcha so'zlar o'rniga o'z bo'limlaringizni yozasiz.", 'Взял пример с сайта — не забудь подогнать: вместо английских слов пишешь свои разделы.', 'When you take an example from the site, don’t forget to adapt it: write your own sections instead of the English words.') },
-    { k: null, text: L3("Barakalla! Keyingi darsda sahifaga oyna qo'shishni o'rganamiz: u ham tugma bosilganda ochiladi. Qani, davom etamiz!", 'Молодец! На следующем уроке научимся добавлять на страницу окно: оно тоже открывается по нажатию кнопки. Идём дальше!', 'Well done! Next lesson we’ll learn to add a window to the page: it also opens when you tap a button. Let’s go on!') }
+    { k: null, text: L3("To'rtala sahifada menyu yana ochilyapti! Buni siz tuzatdingiz.", "На всех четырёх страницах меню снова открывается! Это ты починил.", "The menu opens again on all four pages! You fixed it.") },
+    { k: 'a', text: L3("Menyu tugmasida data-bs-toggle menu, kichik harflar bilan yoziladi.", "У кнопки меню — data-bs-toggle menu, маленькими буквами.", "The menu button gets data-bs-toggle menu, in lowercase.") },
+    { k: 'b', text: L3("Quti menu, havolalar esa menu-item.", "Коробка — menu, ссылки — menu-item.", "The box is menu, the links menu-item.") },
+    { k: 'c', text: L3("menu-header sarlavha, menu-divider esa chiziq qo'yadi.", "menu-header ставит заголовок, а menu-divider — линию.", "menu-header adds a title, and menu-divider a line.") },
+    { k: 'd', text: L3("Namunadagi inglizcha so'zlarni o'z bo'limlaringizga almashtirasiz.", "Английские слова из образца меняешь на свои разделы.", "You swap the sample’s English words for your own sections.") },
+    { k: null, text: L3("Barakalla! Keyingi darsda tugma bilan ochiladigan oyna qo'shamiz. Davom etamiz!", "Молодец! На следующем уроке добавим окно, которое открывается кнопкой. Продолжаем!", "Well done! Next lesson we add a window that opens with a button. Let’s keep going!") }
   ],
   roles: {
     a: L3("data-bs-toggle: menu", 'data-bs-toggle: menu', 'data-bs-toggle: menu'),

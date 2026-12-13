@@ -23,9 +23,9 @@ const textFixes = [
   ['Если интернет медленный, фото появляются не сразу. Смотри: страница пустая. Человек думает: сайт сломан, — и уходит.', 'Вот как выглядит страница при медленном интернете: пустая. Давай подскажем человеку, что нужно чуть-чуть подождать.'],
   ['If the internet is slow, photos don’t appear right away. Look: the page is empty. A person thinks the site is broken and leaves.', 'Here’s how the page looks on slow internet: empty. Let’s tell the person they just need to wait a moment.'],
   // Итог части 2: связка с крючком, без номера урока.
-  ["Qarang, mana sizning kartochkangiz!", "Rasmlar ham sig'di, yuklanish ham chiroyli. Qarang, mana sizning kartochkangiz!"],
-  ['Смотри, вот твоя карточка!', 'Фото помещаются, а загрузка выглядит красиво. Смотри, вот твоя карточка!'],
-  ['Look, here’s your card!', 'The photos fit, and the loading looks nice. Look, here’s your card!'],
+  ["Qarang, mana sizning kartochkangiz!", "Mana, sizning kartochkangiz!"],
+  ['Смотри, вот твоя карточка!', 'Вот твоя карточка!'],
+  ['Look, here’s your card!', 'Here’s your card!'],
   ["Siz uchinchi darsni tugatdingiz.", "Endi saytingiz sekin internetda ham chiroyli ko'rinadi."],
   ['Ты прошёл третий урок.', 'Теперь твой сайт красиво выглядит и при медленном интернете.'],
   ['You finished the third lesson.', 'Now your site looks nice even on slow internet.']
@@ -69,26 +69,11 @@ export default {
     next: { uz: 'Keyingi dars: spinner va placeholder', ru: 'Следующий урок: spinner и placeholder', en: 'Next lesson: spinner and placeholder' },
     roles: true,
     say: [
-      { k: 'riddle', text: {
-        uz: "Dars boshidagi topishmoqni eslaysizmi? Men har bir telefon uchun rasmning alohida kichik nusxasi kerak deb o'ylagandim. Mana javobi: adashibman! Qarang, rasm bitta, img-fluid ham bitta, lekin rasm telefonga ham, planshetga ham, noutbukka ham sig'yapti.",
-        ru: 'Помнишь загадку в начале урока? Я думал, что для каждого телефона нужна своя маленькая копия фото. Вот и ответ: я ошибся! Смотри, фото одно, img-fluid один, а фото помещается и на телефон, и на планшет, и на ноутбук.',
-        en: 'Remember the riddle from the start of the lesson? I thought every phone needed its own small copy of the photo. Here’s the answer: I was wrong! Look, one photo, one img-fluid, and the photo fits a phone, a tablet and a laptop.' } },
-      { k: 'img', text: {
-        uz: "img-fluid rasmni ekranga sig'diradi, lekin o'z o'lchamidan katta qilmaydi.",
-        ru: 'img-fluid вписывает фото в экран, но не делает его больше своего размера.',
-        en: 'img-fluid fits a photo to the screen but never makes it bigger than its own size.' } },
-      { k: 'round', text: {
-        uz: "rounded burchaklarni yumshatadi, rounded-circle doira qiladi, rounded-pill esa tabletka shakliga keltiradi.",
-        ru: 'rounded скругляет углы, rounded-circle делает круг, а rounded-pill — форму таблетки.',
-        en: 'rounded softens the corners, rounded-circle makes a circle, and rounded-pill makes a pill shape.' } },
-      { k: 'site', text: {
-        uz: "Bu so'zlarning hammasini saytdan topdik. Rasmlar haqidagi so'zlar Content bo'limida turadi, burchaklar haqidagilari esa Utilities bo'limida.",
-        ru: 'Все эти слова мы нашли на сайте. Про картинки рассказывает раздел Content, а про углы — раздел Utilities.',
-        en: 'We found all these words on the site: images are in Content, corners are in Utilities.' } },
-      { k: null, text: {
-        uz: "Rasmlar telefonga sig'di va burchaklari ham chiroyli. Lekin internet sekin bo'lsa-chi? Rasmlar yuklanguncha odam bo'm-bo'sh sahifaga qarab o'tiradi. Sizningcha, unga «Sayt ishlayapti, ozgina kuting», deb qanday aytsa bo'ladi?",
-        ru: 'Фото помещаются на телефон, и углы красивые. Но что, если интернет медленный? Пока фото грузятся, человек смотрит на пустую страницу. Как думаешь, как убедить его, что сайт работает и нужно немного подождать?',
-        en: 'The photos fit the phone and the corners look nice. But what if the internet is slow? While the photos load, a person stares at an empty page. How do you think we can convince them the site is working and they just need to wait?' } }
+      { k: 'riddle', text: { uz: "Topishmoqni eslaysizmi? Men har bir telefonga rasmning alohida nusxasi kerak deb o'ylagandim. Adashibman! Bitta img-fluid rasmni hamma ekranga sig'diradi.", ru: "Помнишь загадку? Я думал, каждому телефону нужна своя копия фото. Ошибся! Один img-fluid вписывает фото в любой экран.", en: "Remember the riddle? I thought every phone needed its own copy of the photo. I was wrong! One img-fluid fits it to every screen." } },
+      { k: 'img', text: { uz: "img-fluid rasmni sig'diradi, lekin kattalashtirmaydi.", ru: "img-fluid вписывает фото, но не увеличивает.", en: "img-fluid makes a photo fit but never enlarges it." } },
+      { k: 'round', text: { uz: "rounded yumshatadi, rounded-circle doira, rounded-pill esa tabletka qiladi.", ru: "rounded смягчает, rounded-circle делает круг, а rounded-pill — таблетку.", en: "rounded softens, rounded-circle makes a circle, and rounded-pill a pill." } },
+      { k: 'site', text: { uz: "Hammasi saytda: rasmlar Content, burchaklar esa Utilities bo'limida.", ru: "Всё на сайте: фото — в Content, углы — в Utilities.", en: "It’s all on the site: photos in Content, corners in Utilities." } },
+      { k: null, text: { uz: "Internet sekin bo'lsa-chi? Odamga «Ozgina kuting», deb qanday aytamiz?", ru: "А если интернет медленный? Как сказать человеку «Чуть-чуть подожди»?", en: "What if the internet is slow? How do we tell the person “Just a moment”?" } }
     ]
   },
   h2: {

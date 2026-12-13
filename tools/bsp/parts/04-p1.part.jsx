@@ -124,12 +124,12 @@ Object.assign(C, {
   e1: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Mana, to'rtta sahifada ham qatorlar joyida! Afishadagi robot esa qoq markazda turibdi.", 'На всех четырёх страницах снова ряды! А робот на афише стоит в самом центре.', 'The rows are back on all four pages! And the robot on the poster stands right in the center.') },
-      { k: 'a', text: L3("d-flex bolalarni bir qatorga tizadi. Usiz qolgan so'zlar ishlamaydi.", 'd-flex выстраивает детей в один ряд. Без него остальные слова не работают.', 'd-flex lines the children up in one row. Without it the other words don’t work.') },
-      { k: 'b', text: L3("justify-content narsalarni chapdan o'ngga joylaydi: chetlarga, o'rtaga yoki oxiriga.", 'justify-content расставляет слева направо: по краям, по центру или в конец.', 'justify-content places things left to right: to the edges, the middle or the end.') },
-      { k: 'c', text: L3("align-items esa tepadan pastga joylaydi. Ikkalasi ham center bo'lsa, narsa qoq markazda turadi.", 'А align-items расставляет сверху вниз. Если оба center, вещь стоит ровно в центре.', 'And align-items places things top to bottom. When both are center, the thing sits right in the center.') },
-      { k: 'd', text: L3("Menyuni saytdagi misoldan oldingiz va o'zingizga moslab oldingiz.", 'Меню ты взял из примера на сайте и настроил под себя.', 'You took the menu from the site’s example and made it yours.') },
-      { k: null, text: L3("Barakalla! Keyingi darsda robotlarning o'rtasiga joy qo'yamiz, telefonga sig'maganini esa pastga tushiramiz. Qani, davom etamiz!", 'Молодец! На следующем уроке добавим место между роботами, а тех, кто не влез в телефон, перенесём вниз. Идём дальше!', 'Well done! In the next lesson we’ll add space between the robots and move the ones that don’t fit the phone down. Let’s go on!') }
+      { k: null, text: L3("To'rtta sahifada qatorlar joyida, robot esa qoq markazda!", "На всех четырёх страницах ряды на месте, а робот — точно в центре!", "The rows are back on all four pages, and the robot is dead center!") },
+      { k: 'a', text: L3("d-flex bolalarni qatorga tizadi, usiz qolgan so'zlar ishlamaydi.", "d-flex ставит детей в ряд, без него остальные слова не работают.", "d-flex lines the children up; without it the other words don’t work.") },
+      { k: 'b', text: L3("justify-content chapdan o'ngga joylaydi.", "justify-content расставляет слева направо.", "justify-content places things left to right.") },
+      { k: 'c', text: L3("align-items tepadan pastga: ikkalasi center bo'lsa, qoq markaz.", "align-items — сверху вниз: оба center — точно центр.", "align-items goes top to bottom: both center means dead center.") },
+      { k: 'd', text: L3("Menyuni saytdan olib, o'zingizga moslab oldingiz.", "Меню ты взял с сайта и настроил под себя.", "You took the menu from the site and made it yours.") },
+      { k: null, text: L3("Barakalla! Keyingi darsda robotlar o'rtasiga joy qo'yamiz. Davom etamiz!", "Молодец! На следующем уроке добавим место между роботами. Продолжаем!", "Well done! Next lesson we add space between the robots. Let’s keep going!") }
     ],
     roles: {
       a: L3("d-flex: qator", 'd-flex: ряд', 'd-flex: a row'),

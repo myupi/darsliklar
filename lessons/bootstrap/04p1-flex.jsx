@@ -7282,11 +7282,11 @@ const C = {
   fin: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Hamma sahifalarda qatorlar qaytdi! Qarang, bu sizning telefon uchun sahifangiz.", 'На всех страницах снова ряды! Смотри, это твоя страница для телефона.', 'The rows are back on every page! Look, this is your page for a phone.') },
+      { k: null, text: L3("Hamma sahifalarda qatorlar qaytdi! Bu sizning telefon uchun sahifangiz.", "Ряды вернулись на все страницы! Это твоя страница для телефона.", "The rows are back on every page! This is your phone page.") },
       { k: 'a', text: L3("d-flex bolalarni bir qatorga qo'yadi.", 'd-flex ставит детей в один ряд.', 'd-flex puts the children in one row.') },
       { k: 'b', text: L3("justify-content chapdan o'ngga joylaydi, align-items esa tepadan pastga.", 'justify-content расставляет слева направо, а align-items — сверху вниз.', 'justify-content places things left to right, and align-items top to bottom.') },
-      { k: 'c', text: L3("gap oraliq beradi, uning raqami esa jadvaldagi o'rinni bildiradi. flex-wrap sig'maganini pastga tushiradi.", 'gap даёт промежуток, а его число — место в таблице. flex-wrap переносит то, что не поместилось.', 'gap adds space, and its number is a place in the table. flex-wrap moves what doesn’t fit.') },
-      { k: 'd', text: L3("So'zlar saytning Utilities bo'limida turibdi: ular CSS qoidalariga o'xshaydi, lekin qisqaroq.", 'Слова — в разделе Utilities на сайте: они похожи на CSS, но короче.', 'The words are in the Utilities section of the site: they look like CSS, but shorter.') },
+      { k: 'c', text: L3("gap oraliq beradi, flex-wrap esa sig'maganini pastga tushiradi.", "gap даёт расстояние, а flex-wrap переносит то, что не влезло.", "gap adds space, and flex-wrap moves down what doesn’t fit.") },
+      { k: 'd', text: L3("So'zlar Utilities bo'limida: bu CSS qoidalarining qisqa nomlari.", "Слова — в Utilities: это короткие имена правил CSS.", "The words are in Utilities: short names for CSS rules.") },
       { k: null, text: L3("Tabriklayman! Keyingi darsda Bootstrap kartochkalarini yasaymiz. Ko'rishguncha!", 'Поздравляю! На следующем уроке соберём карточки Bootstrap. До встречи!', 'Congratulations! Next lesson we’ll build Bootstrap cards. See you!') }
     ],
     roles: {
@@ -10947,12 +10947,12 @@ Object.assign(C, {
   e1: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Mana, to'rtta sahifada ham qatorlar joyida! Afishadagi robot esa qoq markazda turibdi.", 'На всех четырёх страницах снова ряды! А робот на афише стоит в самом центре.', 'The rows are back on all four pages! And the robot on the poster stands right in the center.') },
-      { k: 'a', text: L3("d-flex bolalarni bir qatorga tizadi. Usiz qolgan so'zlar ishlamaydi.", 'd-flex выстраивает детей в один ряд. Без него остальные слова не работают.', 'd-flex lines the children up in one row. Without it the other words don’t work.') },
-      { k: 'b', text: L3("justify-content narsalarni chapdan o'ngga joylaydi: chetlarga, o'rtaga yoki oxiriga.", 'justify-content расставляет слева направо: по краям, по центру или в конец.', 'justify-content places things left to right: to the edges, the middle or the end.') },
-      { k: 'c', text: L3("align-items esa tepadan pastga joylaydi. Ikkalasi ham center bo'lsa, narsa qoq markazda turadi.", 'А align-items расставляет сверху вниз. Если оба center, вещь стоит ровно в центре.', 'And align-items places things top to bottom. When both are center, the thing sits right in the center.') },
-      { k: 'd', text: L3("Menyuni saytdagi misoldan oldingiz va o'zingizga moslab oldingiz.", 'Меню ты взял из примера на сайте и настроил под себя.', 'You took the menu from the site’s example and made it yours.') },
-      { k: null, text: L3("Barakalla! Keyingi darsda robotlarning o'rtasiga joy qo'yamiz, telefonga sig'maganini esa pastga tushiramiz. Qani, davom etamiz!", 'Молодец! На следующем уроке добавим место между роботами, а тех, кто не влез в телефон, перенесём вниз. Идём дальше!', 'Well done! In the next lesson we’ll add space between the robots and move the ones that don’t fit the phone down. Let’s go on!') }
+      { k: null, text: L3("To'rtta sahifada qatorlar joyida, robot esa qoq markazda!", "На всех четырёх страницах ряды на месте, а робот — точно в центре!", "The rows are back on all four pages, and the robot is dead center!") },
+      { k: 'a', text: L3("d-flex bolalarni qatorga tizadi, usiz qolgan so'zlar ishlamaydi.", "d-flex ставит детей в ряд, без него остальные слова не работают.", "d-flex lines the children up; without it the other words don’t work.") },
+      { k: 'b', text: L3("justify-content chapdan o'ngga joylaydi.", "justify-content расставляет слева направо.", "justify-content places things left to right.") },
+      { k: 'c', text: L3("align-items tepadan pastga: ikkalasi center bo'lsa, qoq markaz.", "align-items — сверху вниз: оба center — точно центр.", "align-items goes top to bottom: both center means dead center.") },
+      { k: 'd', text: L3("Menyuni saytdan olib, o'zingizga moslab oldingiz.", "Меню ты взял с сайта и настроил под себя.", "You took the menu from the site and made it yours.") },
+      { k: null, text: L3("Barakalla! Keyingi darsda robotlar o'rtasiga joy qo'yamiz. Davom etamiz!", "Молодец! На следующем уроке добавим место между роботами. Продолжаем!", "Well done! Next lesson we add space between the robots. Let’s keep going!") }
     ],
     roles: {
       a: L3("d-flex: qator", 'd-flex: ряд', 'd-flex: a row'),

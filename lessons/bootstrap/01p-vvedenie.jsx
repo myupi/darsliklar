@@ -7279,12 +7279,12 @@ const C = {
   fin: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Hamma sahifalar yana chiroyli bo'ldi! Qarang, mana sizning sahifangiz: uni Bootstrap bilan o'zingiz yig'dingiz.", 'Все страницы снова красивые! Смотри, это твоя страница: на Bootstrap, собранная тобой.', 'All the pages look great again! Look, this is your page: built with Bootstrap, by you.') },
-      { k: 'a', text: L3("Bootstrapni bitta link qatori ulaydi. U head ichida turadi, script qatori esa body oxirida.", 'Bootstrap подключает одна строка link. Она стоит в head, а строка script — в конце body.', 'One link line connects Bootstrap. It goes in head, and the script line at the end of body.') },
-      { k: 'b', text: L3("E'lonni alert so'zi yasaydi, rangini esa theme bilan boshlanadigan so'z beradi.", 'Объявление — это слово alert, а цвет ему даёт слово, которое начинается с theme.', 'A notice is the word alert, and a word starting with theme gives it its color.') },
-      { k: 'c', text: L3("Kodni boshidan yozmaymiz: saytdan namunani nusxalaymiz, keyin matni va rangini moslaymiz.", 'Код с нуля не пишем: копируем пример с сайта, а потом настраиваем текст и цвет.', 'We don’t write code from scratch: we copy an example from the site, then adjust the text and color.') },
-      { k: 'd', text: L3("Sahifa oddiy bo'lib qolsa, link qatorini tekshiramiz. Rang chiqmasa, eski nom emasmi, deb qaraymiz.", 'Если страница стала обычной, проверяем строку link. Если цвет не появился — смотрим, не старое ли это имя.', 'If the page goes plain, we check the link line. If the color doesn’t show, we check whether it’s an old name.') },
-      { k: null, text: L3("Tabriklayman! Keyingi darsda Bootstrapning ranglari va tugmalari bilan ishlaymiz. Ko'rishguncha!", 'Поздравляю! На следующем уроке поработаем с цветами и кнопками Bootstrap. До встречи!', 'Congratulations! Next lesson we’ll work with Bootstrap colors and buttons. See you!') }
+      { k: null, text: L3("Hamma sahifalar yana chiroyli! Mana sizning sahifangiz: uni Bootstrap bilan o'zingiz yig'dingiz.", "Все страницы снова красивые! Вот твоя страница: ты собрал её на Bootstrap сам.", "All the pages look great again! Here’s your page: you built it with Bootstrap yourself.") },
+      { k: 'a', text: L3("link head ichida, script esa body oxirida turadi.", "link — в head, а script — в конце body.", "link sits in head, and script at the end of body.") },
+      { k: 'b', text: L3("E'lonni alert yasaydi, rangini theme so'zi beradi.", "Объявление делает alert, а цвет даёт слово theme.", "alert makes the notice, and a theme word gives it color.") },
+      { k: 'c', text: L3("Namunani saytdan olib, matni va rangini moslaymiz.", "Берём образец с сайта и меняем текст и цвет.", "We take the sample from the site and adjust its text and color.") },
+      { k: 'd', text: L3("Sahifa oddiy bo'lsa, link qatorini tekshiring. Rang chiqmasa, eski nom emasmi?", "Страница голая — проверь строку link. Нет цвета — не старое ли имя?", "Page looks plain? Check the link line. No color? Maybe it’s an old name.") },
+      { k: null, text: L3("Tabriklayman! Keyingi darsda ranglar va tugmalar bilan ishlaymiz. Ko'rishguncha!", "Ура! На следующем уроке — цвета и кнопки. До встречи!", "Hooray! Next lesson we work with colors and buttons. See you!") }
     ],
     roles: {
       a: L3("link — head, script — body oxiri", 'link — head, script — конец body', 'link — head, script — end of body'),

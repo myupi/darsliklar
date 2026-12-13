@@ -18,13 +18,13 @@ const pageEdits = [
 
 const textFixes = [
   // Итог части 2 — про то, что ученик сделал в этой части.
-  ["Siz Bootstrapning birinchi darsini tugatdingiz.", "Siz Bootstrapda e'lonni o'zingiz olib, o'zingizniki qildingiz. Sahifa nega ishlamay qolganini topishni ham o'rgandingiz."],
-  ['Ты прошёл первый урок Bootstrap.', 'Ты сам взял объявление на Bootstrap, сделал его своим и научился находить поломки.'],
-  ['You finished the first Bootstrap lesson.', 'You took a Bootstrap notice yourself, made it your own and learned to find what’s broken.'],
+  ["Siz Bootstrapning birinchi darsini tugatdingiz.", "Siz e'lonni o'zingiz olib, o'zingizniki qildingiz."],
+  ['Ты прошёл первый урок Bootstrap.', 'Ты сам взял объявление и сделал его своим.'],
+  ['You finished the first Bootstrap lesson.', 'You took the notice yourself and made it yours.'],
   // Разгадка загадки ушла в вывод части 1: итог части 2 открывается своим словом.
-  ["Qarang, mana sizning e'loningiz, o'zingiz tanlagan rangda turibdi!", "Mana, dars ham tugab qoldi. Qarang, sizning e'loningiz o'zingiz tanlagan rangda turibdi!"],
-  ['Смотри, это твоё объявление в цвете, который ты выбрал сам!', 'Вот и всё! Смотри, это твоё объявление в цвете, который ты выбрал сам!'],
-  ['Look, this is your notice in the color you picked yourself!', 'And that’s a wrap! Look, this is your notice in the color you picked yourself!']
+  ["Qarang, mana sizning e'loningiz, o'zingiz tanlagan rangda turibdi!", "Qarang, sizning e'loningiz o'zingiz tanlagan rangda turibdi!"],
+  ['Смотри, это твоё объявление в цвете, который ты выбрал сам!', 'Смотри, это твоё объявление в цвете, который ты выбрал сам!'],
+  ['Look, this is your notice in the color you picked yourself!', 'Look, this is your notice in the color you picked yourself!']
 ];
 
 export default {
@@ -64,26 +64,11 @@ export default {
     next: { uz: "Keyingi dars: Alert, o'z e'loningiz va buzilgan joylar", ru: 'Следующий урок: Alert, своё объявление и поломки', en: 'Next lesson: Alert, your own notice and what breaks' },
     roles: true,
     say: [
-      { k: 'riddle', text: {
-        uz: "Endi topishmoqqa qaytamiz. Esingizdami, men Bootstrapni o'rnatiladigan katta dastur deb o'ylagan edim? Afsuski, adashibman. Hech narsa o'rnatilmadi! Bitta link qatori yetarli bo'ldi: sahifa Bootstrap faylini internetdagi ombordan o'zi oldi.",
-        ru: 'Вернёмся к загадке. Помнишь, я думал, что Bootstrap — это большая программа, которую надо установить? Увы, я ошибся. Ничего не устанавливали! Хватило одной строки link: страница сама взяла файл Bootstrap из хранилища в интернете.',
-        en: 'Back to our riddle. Remember, I thought Bootstrap was a big program you have to install? Sadly, I was wrong. Nothing got installed! One link line was enough: the page took the Bootstrap file from a store on the internet by itself.' } },
-      { k: 'lib', text: {
-        uz: "Bootstrapdagi tayyor CSS qoidalarini boshqalar yozib qo'yishgan. Biz faqat ularning class nomlarini qo'yamiz.",
-        ru: 'Bootstrap — готовый CSS, который написали другие. Мы только ставим имена его классов.',
-        en: 'Bootstrap is ready-made CSS written by others. We just put in its class names.' } },
-      { k: 'site', text: {
-        uz: "Saytga Google orqali kiramiz: getbootstrap.com, keyin Read the docs. U yerda menyu, misol, kod va nusxa olish tugmasi bor.",
-        ru: 'На сайт заходим через Google: getbootstrap.com, потом Read the docs. Там меню, пример, код и кнопка копирования.',
-        en: 'We reach the site through Google: getbootstrap.com, then Read the docs. There you’ll find the menu, the example, the code and the copy button.' } },
-      { k: 'cdn', text: {
-        uz: "link head ichida, script esa yopuvchi body tegidan oldin turadi. Sahifangiz endi chinakam Bootstrap bilan ishlayapti.",
-        ru: 'link — внутри head, а script — перед закрывающим тегом body. Теперь твоя страница по-настоящему работает с Bootstrap.',
-        en: 'link goes inside head, and script before the closing body tag. Now your page really works with Bootstrap.' } },
-      { k: null, text: {
-        uz: "Lekin bu e'lonni saytdan men olib berdim, siz esa faqat qarab turdingiz. Endi uni o'zingiz topasiz, nusxalaysiz va o'zingizniki qilasiz. Sizningcha, uddalaymizmi?",
-        ru: 'Но это объявление с сайта брал я, а ты только смотрел. Теперь ты сам найдёшь его, скопируешь и сделаешь своим. Как думаешь, получится?',
-        en: 'But I took this notice from the site, and you only watched. Now you’ll find it yourself, copy it and make it your own. Do you think we can do it?' } }
+      { k: 'riddle', text: { uz: "Topishmoqqa qaytamiz. Men Bootstrapni o'rnatiladigan katta dastur deb o'ylagandim. Adashibman! Hech narsa o'rnatilmadi: bitta link qatori faylni internetdan o'zi oldi.", ru: "Вернёмся к загадке. Я думал, Bootstrap — большая программа, которую надо устанавливать. Ошибся! Ничего не установили: одна строка link сама взяла файл из интернета.", en: "Back to the riddle. I thought Bootstrap was a big program you have to install. I was wrong! Nothing got installed: one link line fetched the file from the internet." } },
+      { k: 'lib', text: { uz: "CSS qoidalari tayyor, biz faqat class nomini qo'yamiz.", ru: "Правила CSS готовы, мы только ставим имя class.", en: "The CSS rules are ready; we just add the class name." } },
+      { k: 'site', text: { uz: "Sayt: Google, getbootstrap.com, Read the docs.", ru: "Сайт: Google, getbootstrap.com, Read the docs.", en: "The site: Google, getbootstrap.com, Read the docs." } },
+      { k: 'cdn', text: { uz: "link head ichida, script esa body oxirida turadi.", ru: "link — в head, а script — в конце body.", en: "link sits in head, script at the end of body." } },
+      { k: null, text: { uz: "E'lonni hozircha men olib berdim. Keyingi darsda uni o'zingiz olasiz. Uddalaysizmi?", ru: "Объявление пока взял я. На следующем уроке возьмёшь его сам. Справишься?", en: "I took the notice for now. Next lesson you’ll take it yourself. Can you?" } }
     ]
   },
   h2: {
@@ -91,14 +76,8 @@ export default {
     ask: { uz: "E'lonni o'zingiz olasiz", ru: 'Объявление возьмёшь сам', en: 'You’ll take the notice yourself' },
     roles: true,
     say: [
-      { k: null, text: {
-        uz: "Yana ko'rishganimizdan xursandman! O'tgan darsda Bootstrapni sahifaga o'zingiz uladingiz, sahifa esa darrov kiyindi. Faqat e'lonni saytdan hali men olib qo'ygan edim.",
-        ru: 'Рад снова тебя видеть! На прошлом уроке ты сам подключил Bootstrap к странице, и она сразу оделась. Только объявление с сайта пока брал я.',
-        en: 'Great to see you again! Last lesson you connected Bootstrap to the page yourself, and it got dressed right away. Only the notice from the site was still taken by me.' } },
-      { k: null, text: {
-        uz: "Endi navbat sizga! Oldin Alert sahifasini o'zingiz topib, misolni nusxalaysiz. Keyin e'lonni o'zingizniki qilasiz: matni ham, rangi ham sizniki bo'ladi. Oxirida esa sahifa nega ishlamay qolishini tekshiramiz. Qani, boshladik!",
-        ru: 'Теперь твоя очередь! Сначала сам найдёшь на сайте страницу Alert и скопируешь пример. Потом сделаешь объявление своим: свой текст, свой цвет. А в конце проверим, почему иногда Bootstrap не работает. Поехали!',
-        en: 'Now it’s your turn! First you’ll find the Alert page on the site and copy the example yourself. Then you’ll make the notice your own: your text, your color. And at the end we’ll check why Bootstrap sometimes doesn’t work. Let’s go!' } }
+      { k: null, text: { uz: "Yana salom! O'tgan safar Bootstrapni o'zingiz uladingiz. Faqat e'lonni saytdan men olib bergandim.", ru: "Снова привет! В прошлый раз ты сам подключил Bootstrap. Только объявление с сайта взял я.", en: "Hi again! Last time you connected Bootstrap yourself. But I was the one who took the notice from the site." } },
+      { k: null, text: { uz: "Endi navbat sizga: Alert sahifasini o'zingiz topasiz, e'lonni nusxalab, o'zingizniki qilasiz. Oxirida esa buzilgan sahifani tuzatamiz. Boshladik!", ru: "Теперь твоя очередь: сам найдёшь страницу Alert, скопируешь объявление и сделаешь своим. А в конце починим сломанную страницу. Поехали!", en: "Now it’s your turn: you’ll find the Alert page yourself, copy the notice and make it yours. And at the end we’ll fix a broken page. Let’s go!" } }
     ]
   },
   e1Edits: pageEdits,

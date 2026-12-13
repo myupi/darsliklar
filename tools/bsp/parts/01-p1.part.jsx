@@ -148,12 +148,12 @@ Object.assign(C, {
   e1: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Mana, to'rttala sahifa yana chiroyli bo'ldi! Bootstrapni o'zingiz uladingiz, rahmat!", 'Все четыре страницы снова красивые! В этот раз Bootstrap подключил ты, спасибо!', 'All four pages look great again! This time you connected Bootstrap, thank you!') },
-      { k: 'a', text: L3("Bootstrapni head ichidagi bitta link qatori ulaydi.", 'Bootstrap подключает одна строка link в head.', 'One link line in head connects Bootstrap.') },
-      { k: 'b', text: L3("script qatori esa body oxirida turadi. Yopish tugmasi kabi jonli qismlarni aynan u ishlatadi.", 'А строка script стоит в конце body. Именно она оживляет такие вещи, как кнопка закрытия.', 'And the script line sits at the end of body. It’s what makes things like the close button work.') },
-      { k: 'c', text: L3("Bu qatorlarni qo'lda yozmaymiz, saytdan nusxalab qo'yamiz. Bitta harf o'zgarsa, sahifa yana oddiy bo'lib qoladi.", 'Эти строки руками не пишем, а копируем с сайта. Изменится одна буква — и страница снова станет обычной.', 'We don’t type these lines, we copy them from the site. Change one letter, and the page goes plain again.') },
-      { k: 'd', text: L3("Rang so'zini ham saytdan olamiz. Eski misollardagi alert-danger oltinchi versiyada ishlamaydi.", 'Слово цвета тоже берём с сайта. alert-danger из старых примеров в шестой версии не работает.', 'We take the color word from the site too. alert-danger from old examples doesn’t work in version six.') },
-      { k: null, text: L3("Barakalla! Keyingi darsda e'lonlarni o'zingiz yasaysiz: saytdan olasiz va o'zingizga moslaysiz. Qani, davom etamiz!", 'Молодец! На следующем уроке будешь делать объявления сам: брать с сайта и настраивать под себя. Идём дальше!', 'Well done! In the next lesson you’ll make notices yourself: take them from the site and make them your own. Let’s go on!') }
+      { k: null, text: L3("Mana, to'rttala sahifa yana chiroyli! Bootstrapni o'zingiz uladingiz.", "Вот, все четыре страницы снова красивые! Bootstrap ты подключил сам.", "There, all four pages look great again! You connected Bootstrap yourself.") },
+      { k: 'a', text: L3("link qatori head ichida turadi.", "Строка link стоит в head.", "The link line sits in head.") },
+      { k: 'b', text: L3("script qatori body oxirida: jonli qismlarni u ishlatadi.", "Строка script — в конце body: она оживляет кнопки.", "The script line goes at the end of body: it brings things to life.") },
+      { k: 'c', text: L3("Ularni saytdan nusxalaymiz: bitta harf o'zgarsa, sahifa oddiy bo'lib qoladi.", "Их копируем с сайта: изменишь одну букву — страница станет голой.", "We copy them from the site: change one letter and the page goes plain.") },
+      { k: 'd', text: L3("Eski alert-danger oltinchi versiyada ishlamaydi.", "Старое alert-danger в шестой версии не работает.", "The old alert-danger doesn’t work in version six.") },
+      { k: null, text: L3("Barakalla! Keyingi darsda e'lonlarni o'zingiz yasaysiz. Davom etamiz!", "Молодец! На следующем уроке будешь делать объявления сам. Продолжаем!", "Well done! Next lesson you’ll make notices yourself. Let’s keep going!") }
     ],
     roles: {
       a: L3("link — head ichida", 'link — в head', 'link — in head'),

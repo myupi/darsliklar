@@ -285,11 +285,11 @@ const C = {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
       { k: null, text: L3("Hamma menyu va oynalar yana ochilyapti! Qarang, bu sizning sahifangiz.", 'Все меню и окна снова открываются! Смотри, это твоя страница.', 'All the menus and dialogs open again! Look, this is your page.') },
-      { k: 'a', text: L3("Menyu tugmasining data-bs-toggle qiymati menu bo'ladi, yonidagi qutiga menu, havolalarga esa menu-item yoziladi.", 'Кнопке меню — data-bs-toggle со значением menu, коробке рядом — menu, ссылкам — menu-item.', 'The menu button gets data-bs-toggle menu, the box next to it gets menu, and the links get menu-item.') },
-      { k: 'b', text: L3("Oyna, ya'ni dialog tegi degani, sahifaning o'zida yashirin turadi.", 'Окно, то есть тег dialog, спрятано на этой же странице.', 'The dialog, that is, the dialog tag, sits hidden on the same page.') },
-      { k: 'c', text: L3("Oynani tugma ochadi: uning data-bs-toggle qiymati dialog bo'ladi, data-bs-target ichida esa panjara va oynaning id atributidagi nom turadi.", 'Окно открывает кнопка: data-bs-toggle со значением dialog, а в data-bs-target — решётка и id окна.', 'A button opens the dialog: data-bs-toggle dialog, and data-bs-target holds a hash and the dialog’s id.') },
-      { k: 'd', text: L3("Ularni script qatori ishlatadi. dropdown va modal esa eski misollarda uchraydi.", 'Оживляет их строка script. А dropdown и modal — старые имена.', 'The script line brings them to life. And dropdown and modal are old names.') },
-      { k: null, text: L3("Tabriklayman! Keyingi darsda yakuniy loyiha bo'ladi: Bootstrap darslarida o'rganganlarimizni bitta saytda takrorlaymiz. Ko'rishguncha!", 'Поздравляю! На следующем уроке финальный проект: повторим весь Bootstrap на одном сайте. До встречи!', 'Congratulations! Next lesson is the final project: we’ll review all of Bootstrap on one site. See you!') }
+      { k: 'a', text: L3("Menyu: data-bs-toggle menu, quti menu, havolalar menu-item.", "Меню: data-bs-toggle menu, коробка menu, ссылки menu-item.", "Menu: data-bs-toggle menu, the box menu, the links menu-item.") },
+      { k: 'b', text: L3("Oyna dialog tegidan yasaladi va sahifaning o'zida yashirin turadi.", "Окно делается из тега dialog и прячется на этой же странице.", "The window is a dialog tag hidden on the same page.") },
+      { k: 'c', text: L3("Oynani data-bs-toggle dialog va data-bs-target ochadi.", "Окно открывают data-bs-toggle dialog и data-bs-target.", "data-bs-toggle dialog and data-bs-target open the window.") },
+      { k: 'd', text: L3("Ularni script ishlatadi. dropdown va modal esa eski nomlar.", "Их запускает script. А dropdown и modal — старые имена.", "The script runs them. dropdown and modal are old names.") },
+      { k: null, text: L3("Tabriklayman! Keyingi darsda yakuniy loyiha: o'rganganlarimizni bitta saytda takrorlaymiz. Ko'rishguncha!", "Ура! На следующем уроке — финальный проект: повторим всё на одном сайте. До встречи!", "Hooray! Next lesson is the final project: we’ll review everything on one site. See you!") }
     ],
     roles: {
       a: L3("menu · menu-item", 'menu · menu-item', 'menu · menu-item'),

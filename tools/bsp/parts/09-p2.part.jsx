@@ -185,12 +185,12 @@ Object.assign(C, {
   fin: {
     eyebrow: FIN_PREV.eyebrow,
     say: [
-      { k: null, text: L3("Hamma karusellar yana aylanyapti! Qarang, bu sizning albomingiz, u o'zi aylanyapti.", 'Все карусели снова листаются! Смотри, это твой альбом, и он листается сам.', 'All the carousels slide again! Look, this is your album, and it slides by itself.') },
-      { k: 'a', text: L3("Nuqtalar ham tugma: data-bs-slide-to qaysi suratni ochishni aytadi, sanoq esa noldan boshlanadi.", 'Точки — тоже кнопки: data-bs-slide-to говорит, какое фото открыть, а счёт идёт с нуля.', 'Dots are buttons too: data-bs-slide-to says which photo to open, and counting starts at zero.') },
-      { k: 'b', text: L3("Karusel o'zi aylanishi uchun data-bs-autoplay qiymati true bo'ladi. Har bir surat qancha turishini data-bs-interval millisekundda aytadi.", 'Чтобы карусель листалась сама, у data-bs-autoplay значение true. Сколько стоит каждое фото, говорит data-bs-interval в миллисекундах.', 'For the carousel to slide by itself, data-bs-autoplay is true. How long each photo stays is set by data-bs-interval, in milliseconds.') },
-      { k: 'c', text: L3("Suratlar silliq almashsin desangiz, karuselga carousel-fade so'zini qo'shasiz.", 'Хочешь, чтобы фото менялись плавно, — добавь карусели слово carousel-fade.', 'If you want the photos to fade smoothly, add the word carousel-fade to the carousel.') },
-      { k: 'd', text: L3("data-bs-ride esa eski misollarda uchraydi, Bootstrap 6 da u ishlamaydi.", 'А data-bs-ride встречается в старых примерах, в Bootstrap 6 оно не работает.', 'And data-bs-ride shows up in old examples; it doesn’t work in Bootstrap 6.') },
-      { k: null, text: L3("Tabriklayman! Keyingi darsda menyu yasaymiz: u ham tugma bosilganda ochiladi. Ko'rishguncha!", 'Поздравляю! На следующем уроке сделаем меню: оно тоже открывается по нажатию кнопки. До встречи!', 'Congratulations! Next lesson we’ll build a menu: it also opens when you tap a button. See you!') }
+      { k: null, text: L3("Hamma karusellar yana aylanyapti! Bu sizning albomingiz, u o'zi aylanyapti.", "Все карусели снова крутятся! Это твой альбом, и он крутится сам.", "All the carousels are spinning again! This is your album, and it spins by itself.") },
+      { k: 'a', text: L3("Nuqtalarda data-bs-slide-to, sanoq noldan boshlanadi.", "У точек — data-bs-slide-to, счёт с нуля.", "Dots use data-bs-slide-to, counting from zero.") },
+      { k: 'b', text: L3("data-bs-autoplay true o'zi aylantiradi, data-bs-interval vaqtni beradi.", "data-bs-autoplay true крутит сама, data-bs-interval задаёт время.", "data-bs-autoplay true spins it, data-bs-interval sets the time.") },
+      { k: 'c', text: L3("carousel-fade suratlarni silliq almashtiradi.", "carousel-fade меняет фото плавно.", "carousel-fade swaps photos smoothly.") },
+      { k: 'd', text: L3("data-bs-ride esa eski nom, Bootstrap 6 da ishlamaydi.", "А data-bs-ride — старое имя, в Bootstrap 6 не работает.", "data-bs-ride is an old name; it doesn’t work in Bootstrap 6.") },
+      { k: null, text: L3("Tabriklayman! Keyingi darsda tugma bilan ochiladigan menyu yasaymiz. Ko'rishguncha!", "Ура! На следующем уроке сделаем меню, которое открывается кнопкой. До встречи!", "Hooray! Next lesson we make a menu that opens with a button. See you!") }
     ],
     roles: {
       a: L3("data-bs-slide-to: 0, 1, 2", 'data-bs-slide-to: 0, 1, 2', 'data-bs-slide-to: 0, 1, 2'),

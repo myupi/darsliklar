@@ -7292,11 +7292,11 @@ const C = {
   fin: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Hamma sahifalarning ranglari qaytdi! Qarang, bu sizning jamoangiz sahifasi.", 'Все страницы снова в цвете! Смотри, это страница твоей команды.', 'All the pages have their colors back! Look, this is your team’s page.') },
+      { k: null, text: L3("Hamma sahifalarning ranglari qaytdi! Bu sizning jamoangiz sahifasi.", "Цвета вернулись на все страницы! Это страница твоей команды.", "The colors are back on every page! This is your team’s page.") },
       { k: 'a', text: L3("Tugma ikki so'zdan yasaladi: oldin uslub, keyin rang.", 'Кнопка — это два слова: сначала стиль, потом цвет.', 'A button is two words: first the style, then the color.') },
-      { k: 'b', text: L3("Rang so'zi hamma joyda bitta: success hamisha yashil, danger hamisha qizil.", 'Слово цвета везде одно: success всегда зелёный, danger всегда красный.', 'A color word is the same everywhere: success is always green, danger is always red.') },
+      { k: 'b', text: L3("Rang so'zi hamma joyda bitta: success yashil, danger qizil.", "Слово цвета везде одно: success — зелёный, danger — красный.", "A color word is the same everywhere: success is green, danger is red.") },
       { k: 'c', text: L3("fg harflarni bo'yaydi, bg esa fonni.", 'fg красит буквы, а bg — фон.', 'fg colors the letters, and bg colors the background.') },
-      { k: 'd', text: L3("So'zlarni saytdan olamiz. Eski darslikdagi nomlar oltinchi versiyada ishlamaydi.", 'Слова берём с сайта. Имена из старых учебников в шестой версии не работают.', 'We take the words from the site. Names from old tutorials don’t work in version six.') },
+      { k: 'd', text: L3("So'zlarni saytdan olamiz: eski nomlar ishlamaydi.", "Слова берём с сайта: старые имена не работают.", "We take words from the site: old names don’t work.") },
       { k: null, text: L3("Tabriklayman! Keyingi darsda yuklanish belgilari va rasmlar bilan ishlaymiz. Ko'rishguncha!", 'Поздравляю! На следующем уроке поработаем со знаками загрузки и картинками. До встречи!', 'Congratulations! Next lesson we’ll work with loading signs and pictures. See you!') }
     ],
     roles: {
@@ -10970,12 +10970,12 @@ Object.assign(C, {
   e1: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Mana, to'rttala sahifaning tugmalari joyiga qaytdi! Rahmat!", 'Кнопки всех четырёх страниц вернулись на место! Спасибо!', 'The buttons on all four pages are back! Thank you!') },
-      { k: 'a', text: L3("Bootstrapda tugma ikki so'zdan iborat: oldin uslub, keyin rang.", 'Кнопка в Bootstrap — это два слова: сначала стиль, потом цвет.', 'A Bootstrap button is two words: first the style, then the color.') },
-      { k: 'b', text: L3("btn-solid tugmani to'ldiradi, btn-outline esa faqat chegarasini qoldiradi.", 'btn-solid заливает кнопку, а btn-outline оставляет только рамку.', 'btn-solid fills the button, and btn-outline leaves just the border.') },
-      { k: 'c', text: L3("Rangni theme so'zi beradi: theme-success yashil, theme-danger esa qizil bo'ladi.", 'Цвет даёт слово theme: theme-success — зелёный, theme-danger — красный.', 'The theme word gives the color: theme-success is green, theme-danger is red.') },
-      { k: 'd', text: L3("Tugmani saytdan olib, o'zimizga moslaymiz. Eski misollardagi btn-success oltinchi versiyada ishlamaydi.", 'Кнопку берём с сайта и настраиваем под себя. btn-success из старых примеров в шестой версии не работает.', 'We take the button from the site and make it our own. btn-success from old examples doesn’t work in version six.') },
-      { k: null, text: L3("Barakalla! Keyingi darsda sarlavha va matnning rangini, abzasning fonini qaytaramiz. Qani, davom etamiz!", 'Молодец! На следующем уроке вернём цвет заголовка и текста и фон абзаца. Идём дальше!', 'Well done! In the next lesson we’ll bring back the heading and text colors and the paragraph background. Let’s go on!') }
+      { k: null, text: L3("Mana, to'rttala sahifaning tugmalari joyida! Rahmat!", "Вот, кнопки всех четырёх страниц на месте! Спасибо!", "There, the buttons on all four pages are back! Thanks!") },
+      { k: 'a', text: L3("Tugma ikki so'zdan iborat: oldin uslub, keyin rang.", "Кнопка — это два слова: сначала стиль, потом цвет.", "A button is two words: style first, then color.") },
+      { k: 'b', text: L3("btn-solid ichini to'ldiradi, btn-outline faqat chegarasini qoldiradi.", "btn-solid заливает кнопку, btn-outline оставляет только рамку.", "btn-solid fills the button, btn-outline leaves just the border.") },
+      { k: 'c', text: L3("Rangni theme beradi: success yashil, danger qizil.", "Цвет даёт theme: success — зелёный, danger — красный.", "theme gives the color: success is green, danger is red.") },
+      { k: 'd', text: L3("Tugmani saytdan olamiz: eski btn-success ishlamaydi.", "Кнопку берём с сайта: старое btn-success не работает.", "We take the button from the site: the old btn-success doesn’t work.") },
+      { k: null, text: L3("Barakalla! Keyingi darsda matn va fon ranglarini qaytaramiz. Davom etamiz!", "Молодец! На следующем уроке вернём цвета текста и фона. Продолжаем!", "Well done! Next lesson we bring back text and background colors. Let’s keep going!") }
     ],
     roles: {
       a: L3("Tugma: uslub va rang", 'Кнопка: стиль и цвет', 'Button: style and color'),

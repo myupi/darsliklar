@@ -254,12 +254,12 @@ const C = {
   fin: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Hamma sahifalar yana to'r bo'yicha joylashdi! Qarang, bu sizning sahifangiz.", 'Все страницы снова в сетке! Смотри, это твоя страница.', 'All the pages are on the grid again! Look, this is your page.') },
+      { k: null, text: L3("Hamma sahifalar to'r bo'yicha joylashdi! Bu sizning sahifangiz.", "Все страницы снова по сетке! Это твоя страница.", "Every page is back on the grid! This is your page.") },
       { k: 'a', text: L3("container sahifani o'rtaga yig'adi va kengligini cheklaydi.", 'container собирает страницу посередине и ограничивает ширину.', 'container centers the page and limits its width.') },
-      { k: 'b', text: L3("row qator yasaydi, ustunlar esa uning o'n ikki bo'lagini bo'lishadi.", 'row делает ряд, а колонки делят его двенадцать частей.', 'row makes a row, and the columns share its twelve parts.') },
-      { k: 'c', text: L3("md:col-4 kabi so'z ekranga qarab ishlaydi: telefonda ustma-ust, kompyuterda yonma-yon.", 'Слово вроде md:col-4 работает по экрану: на телефоне столбиком, на компьютере рядом.', 'A word like md:col-4 depends on the screen: stacked on a phone, side by side on a computer.') },
-      { k: 'd', text: L3("So'zlar saytning Layout bo'limida turibdi, eski col-md nomlari esa ishlamaydi.", 'Слова — в разделе Layout на сайте, а старые имена col-md не работают.', 'The words are in the Layout section of the site, and old col-md names don’t work.') },
-      { k: null, text: L3("Tabriklayman! Keyingi darsda saytga Navbar degan menyu satrini qo'shamiz. Ko'rishguncha!", 'Поздравляю! На следующем уроке добавим сайту Navbar — строку меню. До встречи!', 'Congratulations! Next lesson we’ll add a Navbar, the site’s menu bar. See you!') }
+      { k: 'b', text: L3("row qator yasaydi, ustunlar o'n ikki bo'lakni bo'lishadi.", "row делает ряд, а колонки делят двенадцать частей.", "row makes a row, and the columns share twelve parts.") },
+      { k: 'c', text: L3("md:col-4 telefonda ustma-ust, kompyuterda yonma-yon turadi.", "md:col-4: на телефоне друг под другом, на компьютере рядом.", "md:col-4: stacked on a phone, side by side on a computer.") },
+      { k: 'd', text: L3("So'zlar Layout bo'limida, eski col-md esa ishlamaydi.", "Слова — в Layout, а старое col-md не работает.", "The words are in Layout, and the old col-md doesn’t work.") },
+      { k: null, text: L3("Tabriklayman! Keyingi darsda Navbar menyu satrini qo'shamiz. Ko'rishguncha!", "Ура! На следующем уроке добавим строку меню Navbar. До встречи!", "Hooray! Next lesson we add a Navbar menu bar. See you!") }
     ],
     roles: {
       a: L3("container: o'rtada", 'container: посередине', 'container: centered'),

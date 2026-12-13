@@ -117,11 +117,11 @@ Object.assign(C, {
     eyebrow: FIN_PREV.eyebrow,
     say: [
       FIN_PREV.say[0],
-      { k: 'a', text: L3("Galochka check, dumaloq tanlov radio, yoqib-o'chirgich esa switch bo'ladi.", 'Галочка — check, круглый выбор — radio, а переключатель — switch.', 'A checkbox is check, a round choice is radio, and a switch is switch.') },
-      { k: 'b', text: L3("Ularni yozuvi bilan birga form-field o'rab turadi.", 'Вместе с подписью их обнимает form-field.', 'form-field wraps them together with their label.') },
-      { k: 'c', text: L3("Maydonlarning hammasiga esa bitta form-control, yozuvga form-label beriladi.", 'А всем полям — одно form-control, подписи — form-label.', 'And all fields get one form-control, while labels get form-label.') },
-      { k: 'd', text: L3("So'zlarni saytning Forms bo'limidan olasiz. form-select bilan form-check esa eski misollardagi nomlar.", 'Слова берёшь в разделе Forms на сайте. А form-select и form-check — имена из старых примеров.', 'You take the words from the Forms section of the site. And form-select and form-check are names from old examples.') },
-      { k: null, text: L3("Tabriklayman! Keyingi darsda karusel yasaymiz, ya'ni aylanib turadigan rasmlar degani. Ko'rishguncha!", 'Поздравляю! На следующем уроке сделаем карусель, то есть листающиеся картинки. До встречи!', 'Congratulations! Next lesson we’ll build a carousel, a set of sliding pictures. See you!') }
+      { k: 'a', text: L3("Galochka check, doiracha radio, yoqib-o'chirgich switch.", "Галочка — check, кружок — radio, переключатель — switch.", "Checkbox is check, radio is radio, the switch is switch.") },
+      { k: 'b', text: L3("Yozuvi bilan birga ularni form-field o'raydi.", "Вместе с подписью их оборачивает form-field.", "form-field wraps them together with their label.") },
+      { k: 'c', text: L3("Maydonlarga form-control, yozuvga form-label.", "Полям — form-control, подписи — form-label.", "Fields get form-control, labels form-label.") },
+      { k: 'd', text: L3("So'zlar Forms bo'limida, form-select va form-check esa eski nomlar.", "Слова — в Forms, а form-select и form-check — старые имена.", "The words are in Forms; form-select and form-check are old names.") },
+      { k: null, text: L3("Tabriklayman! Keyingi darsda karusel yasaymiz, ya'ni aylanib turadigan rasmlar degani. Ko'rishguncha!", "Ура! На следующем уроке сделаем карусель — то есть фото, которые сменяют друг друга. До встречи!", "Hooray! Next lesson we make a carousel, photos that take turns. See you!") }
     ],
     roles: {
       a: L3("check · radio · switch", 'check · radio · switch', 'check · radio · switch'),

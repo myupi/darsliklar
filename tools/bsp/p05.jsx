@@ -279,10 +279,10 @@ const C = {
   fin: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Hamma kartochkalar o'z joyida! Qarang, bu sizning galereyangiz.", 'Все карточки на месте! Смотри, это твоя галерея.', 'All the cards are in place! Look, this is your gallery.') },
-      { k: 'a', text: L3("Kartochkani ikki so'z ushlab turadi: card ramka beradi, card-body esa ichki bo'sh joy beradi.", 'Карточку держат два слова: card даёт рамку, а card-body — отступы внутри.', 'Two words hold a card: card gives the frame, and card-body gives the inner space.') },
-      { k: 'b', text: L3("Saytdan nusxa olgandan keyin rasm faylini, matnni va tugmani moslaymiz.", 'После копирования с сайта подгоняем файл фото, текст и кнопку.', 'After copying from the site, we adjust the photo file, the text and the button.') },
-      { k: 'c', text: L3("Kartochka rangi theme so'zi bilan beriladi, xuddi tugma va e'londagidek.", 'Цвет карточки задаёт слово theme, как у кнопки и объявления.', 'A card’s color comes from a theme word, just like buttons and alerts.') },
+      { k: null, text: L3("Hamma kartochkalar joyida! Bu sizning galereyangiz.", "Все карточки на месте! Это твоя галерея.", "All the cards are back! This is your gallery.") },
+      { k: 'a', text: L3("card ramka, card-body esa ichki joy beradi.", "card даёт рамку, а card-body — место внутри.", "card gives the border, card-body the space inside.") },
+      { k: 'b', text: L3("Nusxadan keyin rasm, matn va tugmani moslaymiz.", "После копирования меняем фото, текст и кнопку.", "After copying we adjust the photo, text and button.") },
+      { k: 'c', text: L3("Kartochka rangini theme beradi, xuddi tugmadagidek.", "Цвет карточки даёт theme, как у кнопки.", "theme gives the card its color, just like a button.") },
       { k: 'd', text: L3("Kartochkalarni qatorga d-flex va gap qo'yadi.", 'В ряд карточки ставят d-flex и gap.', 'd-flex and gap put cards in a row.') },
       { k: null, text: L3("Tabriklayman! Keyingi darsda konteyner va to'r bilan sahifani ustunlarga bo'lamiz. Ko'rishguncha!", 'Поздравляю! На следующем уроке разделим страницу на колонки: контейнер и сетка. До встречи!', 'Congratulations! Next lesson we’ll split the page into columns with a container and grid. See you!') }
     ],

@@ -7249,15 +7249,13 @@ const C = {
   s18: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
     say: [
-      { text: L3("Endi topishmoqqa qaytamiz. Esingizdami, men hamma so'zni yoddan bilish kerak deb o'ylagandim? Afsuski, adashibman. Siz o'n bekatni o'tdingiz, esdan chiqqanini esa saytdan topdingiz. Bootstrapning asosiy siri shu: topasiz, nusxalaysiz, o'zingizga moslaysiz.",
-        'Вернёмся к загадке. Помнишь, я думал, что всё надо знать наизусть? Увы, я ошибся. Ты прошёл десять станций, а забытое нашёл на сайте. Вот главный секрет Bootstrap: нашёл, скопировал, подогнал под себя.',
-        'Back to our riddle. Remember, I thought you had to know everything by heart? Sadly, I was wrong. You passed ten stops and found what you forgot on the site. That’s Bootstrap’s main secret: find it, copy it, make it yours.'), k: 'riddle' },
+      { text: L3("Topishmoqqa qaytamiz. Men hamma so'zni yoddan bilish kerak deb o'ylagandim. Adashibman! Siz o'n bekatni o'tdingiz, esdan chiqqanini saytdan topdingiz. Bootstrapning siri shu: topasiz, nusxalaysiz, moslaysiz.", "Вернёмся к загадке. Я думал, все слова надо знать наизусть. Ошибся! Ты прошёл десять станций, а забытое нашёл на сайте. Вот и весь секрет Bootstrap: найти, скопировать, настроить.", "Back to the riddle. I thought you had to know every word by heart. I was wrong! You passed ten stations and found what you forgot on the site. That’s the whole secret of Bootstrap: find, copy, adjust."), k: 'riddle' },
       { text: L3("Qarang, mana sizning saytingiz!", 'Смотри, вот твой сайт!', 'Look, here’s your site!'), k: null },
       { text: L3("Ulanish: head ichida link, body oxirida script.", 'Подключение: link в head, script в конце body.', 'Connecting: link in head, script at the end of body.'), k: 'cdn' },
       { text: L3("Ko'rinish: theme ranglari, tugmalar, kartochkalar va rasmlar.", 'Вид: цвета theme, кнопки, карточки и картинки.', 'Look: theme colors, buttons, cards and images.'), k: 'look' },
       { text: L3("Joylashuv: flex, container, row va ustunlar, forma.", 'Раскладка: flex, container, row и колонки, форма.', 'Layout: flex, container, row and columns, the form.'), k: 'layout' },
       { text: L3("Harakat: karusel va menyu, ularni skript ishlatadi.", 'Движение: карусель и меню, их оживляет скрипт.', 'Motion: the carousel and menu, powered by the script.'), k: 'js' },
-      { text: L3("Tabriklayman! Siz Bootstrap modulini to'liq tugatdingiz. Keyingi modulda Tilda bilan sayt yasaymiz. Ko'rishguncha!", 'Ура! Ты полностью прошёл модуль Bootstrap. В следующем модуле будем делать сайты в Tilda. До встречи!', 'Hooray! You finished the whole Bootstrap module. In the next module we’ll build sites with Tilda. See you!'), k: null }
+      { text: L3("Tabriklayman! Bootstrap moduli tugadi. Keyingi modulda Tilda bilan sayt yasaymiz. Ko'rishguncha!", "Ура! Модуль Bootstrap пройден. В следующем модуле делаем сайт в Tilda. До встречи!", "Hooray! The Bootstrap module is done. Next module we build a site in Tilda. See you!"), k: null }
     ],
     roles: {
       cdn: L3('link · script', 'link · script', 'link · script'),

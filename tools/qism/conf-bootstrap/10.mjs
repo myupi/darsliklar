@@ -15,13 +15,13 @@ const textFixes = [
   ["Pastda birinchi darsdagi script qatori bor, shuning uchun ishlaydi.", "Pastda Bootstrapni ulaganimizdagi script qatori bor, shuning uchun ishlaydi."],
   ['Внизу есть строка script с первого урока, поэтому работает.', 'Внизу стоит строка script, которую мы добавили при подключении Bootstrap, поэтому работает.'],
   ['The script line from lesson one is at the bottom, so it works.', 'The script line we added when connecting Bootstrap is at the bottom, so it works.'],
-  ["Ularni birinchi darsdagi script qatori ishlatadi.", "Ularni Bootstrapni ulaganimizdagi script qatori ishlatadi."],
-  ['Работает всё благодаря строке script с первого урока.', 'Работает всё благодаря строке script, которую мы добавили при подключении Bootstrap.'],
-  ['The script line from lesson one makes it all work.', 'The script line we added when connecting Bootstrap makes it all work.'],
+  ["Ularni birinchi darsdagi script qatori ishlatadi.", "Ularni script qatori ishlatadi."],
+  ['Работает всё благодаря строке script с первого урока.', 'Работает всё благодаря строке script.'],
+  ['The script line from lesson one makes it all work.', 'The script line makes it all work.'],
   // Итог части 2: не «десятый урок», а что готово; следующий урок — финальный проект.
-  ["Siz o'ninchi darsni tugatdingiz. Keyingi darsda yakuniy loyiha bor:", "Menyu ham, oyna ham tayyor, hammasini o'zingiz yasadingiz. Keyingi darsda yakuniy loyiha bor:"],
-  ['Ты прошёл десятый урок. Следующий урок — финальный проект:', 'Меню и окно готовы, ты собрал всё сам. Следующий урок — финальный проект:'],
-  ['You finished the tenth lesson. Next comes the final project:', 'The menu and the window are ready, and you built it all yourself. Next comes the final project:']
+  ["Siz o'ninchi darsni tugatdingiz. Keyingi darsda yakuniy loyiha bor:", "Menyu ham, oyna ham tayyor. Keyingi darsda yakuniy loyiha bor:"],
+  ['Ты прошёл десятый урок. Следующий урок — финальный проект:', 'Меню и окно готовы. Следующий урок — финальный проект:'],
+  ['You finished the tenth lesson. Next comes the final project:', 'The menu and the window are ready. Next comes the final project:']
 ];
 
 export default {
@@ -62,18 +62,9 @@ export default {
     next: { uz: 'Keyingi dars: Dialog, sahifadagi oyna', ru: 'Следующий урок: Dialog, окно на странице', en: 'Next lesson: Dialog, a window on the page' },
     roles: true,
     say: [
-      { k: 'menu', text: {
-        uz: "Esingizdami, ro'yxatni yashirish uchun uzun kod kerakmi deb so'ragan edim? Mana javobi: kerak emas! Ro'yxatga menu, bandlarga menu-item yozdik, tugmaga esa data-bs-toggle menu qo'shdik. Bitta ham JavaScript qatori yozmadik.",
-        ru: 'Помнишь, я спрашивал: нужен ли длинный код, чтобы спрятать список? Вот ответ: не нужен! Списку мы написали menu, пунктам — menu-item, а кнопке добавили data-bs-toggle menu. Ни одной строки JavaScript мы не написали.',
-        en: 'Remember, I asked whether we need a long program to hide the list? Here’s the answer: no! We gave the list menu, the items menu-item, and added data-bs-toggle menu to the button. We didn’t write a single line of JavaScript.' } },
-      { k: 'site', text: {
-        uz: "Ochilishi va yopilishini pastdagi script qatori ishga tushiradi. Uni Bootstrapni ulaganimizda qo'ygan edik. Menyuning hamma so'zlari saytda bor: Components bo'limidagi Menu sahifasida.",
-        ru: 'Открывает и закрывает меню строка script внизу. Мы добавили её при подключении Bootstrap. Все слова меню лежат на сайте: раздел Components, страница Menu.',
-        en: 'The script line at the bottom opens and closes the menu. We added it when we connected Bootstrap. All the menu words are on the site: Components, the Menu page.' } },
-      { k: null, text: {
-        uz: "Eng boshida sahifada «Qoidalar» tugmasi ham turgan edi, esingizdami? Uni bossak, nima chiqarkin? Keyingi darsda ko'ramiz!",
-        ru: 'А в самом начале на странице была ещё кнопка «Правила». Помнишь? Что будет, если её нажать? Увидим в следующем уроке!',
-        en: 'At the very start the page also had a Rules button, remember? What happens if you tap it? We’ll see next lesson!' } }
+      { k: 'menu', text: { uz: "Esingizdami, ro'yxatni yashirish uchun uzun kod kerakmi deb so'ragandim? Kerak emas! menu, menu-item va data-bs-toggle menu yetarli: bitta ham JavaScript qatori yozmadik.", ru: "Помнишь, я спрашивал, нужен ли длинный код, чтобы прятать список? Не нужен! Хватило menu, menu-item и data-bs-toggle menu: ни строки JavaScript.", en: "Remember, I asked if hiding a list needs long code? It doesn’t! menu, menu-item and data-bs-toggle menu were enough: not a single line of JavaScript." } },
+      { k: 'site', text: { uz: "Ochilish va yopilishni pastdagi script qatori ishlatadi. Menyuning so'zlari saytda, Menu sahifasida.", ru: "Открывает и закрывает всё строка script внизу. Слова меню — на сайте, на странице Menu.", en: "The script line at the bottom handles opening and closing. The menu’s words are on the site, on the Menu page." } },
+      { k: null, text: { uz: "Sahifada «Qoidalar» tugmasi ham bor edi, esingizdami? Uni bossak, nima chiqarkin? Keyingi darsda ko'ramiz!", ru: "На странице была ещё кнопка «Правила», помнишь? Что появится, если её нажать? Увидим на следующем уроке!", en: "There was also a “Rules” button on the page, remember? What happens when we tap it? We’ll see next lesson!" } }
     ]
   },
   h2: {

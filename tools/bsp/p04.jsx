@@ -280,11 +280,11 @@ const C = {
   fin: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Hamma sahifalarda qatorlar qaytdi! Qarang, bu sizning telefon uchun sahifangiz.", 'На всех страницах снова ряды! Смотри, это твоя страница для телефона.', 'The rows are back on every page! Look, this is your page for a phone.') },
+      { k: null, text: L3("Hamma sahifalarda qatorlar qaytdi! Bu sizning telefon uchun sahifangiz.", "Ряды вернулись на все страницы! Это твоя страница для телефона.", "The rows are back on every page! This is your phone page.") },
       { k: 'a', text: L3("d-flex bolalarni bir qatorga qo'yadi.", 'd-flex ставит детей в один ряд.', 'd-flex puts the children in one row.') },
       { k: 'b', text: L3("justify-content chapdan o'ngga joylaydi, align-items esa tepadan pastga.", 'justify-content расставляет слева направо, а align-items — сверху вниз.', 'justify-content places things left to right, and align-items top to bottom.') },
-      { k: 'c', text: L3("gap oraliq beradi, uning raqami esa jadvaldagi o'rinni bildiradi. flex-wrap sig'maganini pastga tushiradi.", 'gap даёт промежуток, а его число — место в таблице. flex-wrap переносит то, что не поместилось.', 'gap adds space, and its number is a place in the table. flex-wrap moves what doesn’t fit.') },
-      { k: 'd', text: L3("So'zlar saytning Utilities bo'limida turibdi: ular CSS qoidalariga o'xshaydi, lekin qisqaroq.", 'Слова — в разделе Utilities на сайте: они похожи на CSS, но короче.', 'The words are in the Utilities section of the site: they look like CSS, but shorter.') },
+      { k: 'c', text: L3("gap oraliq beradi, flex-wrap esa sig'maganini pastga tushiradi.", "gap даёт расстояние, а flex-wrap переносит то, что не влезло.", "gap adds space, and flex-wrap moves down what doesn’t fit.") },
+      { k: 'd', text: L3("So'zlar Utilities bo'limida: bu CSS qoidalarining qisqa nomlari.", "Слова — в Utilities: это короткие имена правил CSS.", "The words are in Utilities: short names for CSS rules.") },
       { k: null, text: L3("Tabriklayman! Keyingi darsda Bootstrap kartochkalarini yasaymiz. Ko'rishguncha!", 'Поздравляю! На следующем уроке соберём карточки Bootstrap. До встречи!', 'Congratulations! Next lesson we’ll build Bootstrap cards. See you!') }
     ],
     roles: {

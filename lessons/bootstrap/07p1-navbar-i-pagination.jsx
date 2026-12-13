@@ -7289,7 +7289,7 @@ const C = {
   fin: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Menyu satri va raqamlar yana joyida! Qarang, bu sizning saytingiz.", 'Строка меню и номера снова на месте! Смотри, это твой сайт.', 'The menu bar and the numbers are back! Look, this is your site.') },
+      { k: null, text: L3("Menyu satri va raqamlar joyida! Bu sizning saytingiz.", "Строка меню и номера на месте! Это твой сайт.", "The menu bar and page numbers are back! This is your site.") },
       { k: 'a', text: L3("Menyu satri: navbar, ichida nom navbar-brand va havolalar nav-link.", 'Строка меню: navbar, внутри название navbar-brand и ссылки nav-link.', 'The menu bar: navbar, with the name navbar-brand and the links nav-link inside.') },
       { k: 'b', text: L3("data-bs-theme dark uni qora qiladi, md:navbar-expand esa keng ekranda qatorga qo'yadi.", 'data-bs-theme dark делает её тёмной, а md:navbar-expand ставит ссылки в ряд на широком экране.', 'data-bs-theme dark makes it dark, and md:navbar-expand lines the links up on wide screens.') },
       { k: 'c', text: L3("Raqamlar: pagination, page-item va page-link, ochiq sahifada active.", 'Номера: pagination, page-item и page-link, у открытой страницы — active.', 'The numbers: pagination, page-item and page-link, with active on the open page.') },
@@ -11019,12 +11019,12 @@ Object.assign(C, {
   e1: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Mana, to'rttala sahifada menyu satri yana joyida! Hammasini o'z kodingiz bilan tikladingiz, rahmat!", 'На всех четырёх страницах строка меню снова на месте! Всё это ты вернул своим кодом, спасибо!', 'The menu bar is back on all four pages! You brought it all back with your own code, thanks!') },
-      { k: 'a', text: L3("Menyu satri navbar so'zidan boshlanadi. Uning ichida nom navbar-brand bilan, havolalar esa nav-link bilan yoziladi.", 'Строка меню начинается со слова navbar. Внутри название пишут с navbar-brand, а ссылки — с nav-link.', 'The menu bar starts with the word navbar. Inside it, the name gets navbar-brand and the links get nav-link.') },
-      { k: 'b', text: L3("Rangni data-bs-theme beradi: dark satrni qora qiladi. Ochiq sahifani esa active so'zi ajratib turadi.", 'Цвет даёт data-bs-theme: dark делает строку тёмной. А открытую страницу выделяет слово active.', 'data-bs-theme gives the color: dark makes the bar dark. And the word active marks the open page.') },
-      { k: 'c', text: L3("md:navbar-expand havolalarni keng ekranda qatorga tizadi, telefonda esa ular ☰ tugmasi ortiga yashirinadi.", 'md:navbar-expand ставит ссылки в ряд на широком экране, а на телефоне они прячутся за кнопку ☰.', 'md:navbar-expand lines the links up on a wide screen, and on a phone they hide behind the ☰ button.') },
-      { k: 'd', text: L3("Tugma qutini topishi uchun data-bs-target ichida panjara va qutining id nomi turadi. navbar-expand-lg esa eski misollardagi nom.", 'Чтобы кнопка нашла ящик, в data-bs-target стоят решётка и id ящика. А navbar-expand-lg — имя из старых примеров.', 'For the button to find the drawer, data-bs-target holds a hash and the drawer’s id. And navbar-expand-lg is a name from old examples.') },
-      { k: null, text: L3("Barakalla! Menyu tayyor, lekin yangiliklar ko'payib ketsa-chi? Ularni sahifalarga qanday bo'lamiz? Buni keyingi darsda sahifa raqamlari bilan hal qilamiz. Qani, davom etamiz!", 'Молодец! Меню готово, а если новостей станет много? Как разбить их на страницы? Это решим на следующем уроке номерами страниц. Идём дальше!', 'Well done! The menu is ready, but what if there are lots of news posts? How do we split them into pages? We’ll solve that in the next lesson with page numbers. Let’s go on!') }
+      { k: null, text: L3("To'rttala sahifada menyu satri joyida! Hammasini o'zingiz tikladingiz.", "На всех четырёх страницах строка меню на месте! Ты всё восстановил сам.", "The menu bar is back on all four pages! You restored it all yourself.") },
+      { k: 'a', text: L3("Satr navbar, nom navbar-brand, havolalar nav-link.", "Строка — navbar, название — navbar-brand, ссылки — nav-link.", "The bar is navbar, the name navbar-brand, the links nav-link.") },
+      { k: 'b', text: L3("dark satrni qora qiladi, active esa ochiq sahifani ajratadi.", "dark делает строку тёмной, а active выделяет открытую страницу.", "dark makes the bar dark, and active marks the open page.") },
+      { k: 'c', text: L3("md:navbar-expand keng ekranda qatorga tizadi, telefonda ☰ ortiga yashiradi.", "md:navbar-expand на широком экране ставит ссылки в ряд, на телефоне прячет за ☰.", "md:navbar-expand lines links up on wide screens and hides them behind ☰ on a phone.") },
+      { k: 'd', text: L3("data-bs-target ichida panjara va id turadi. navbar-expand-lg esa eski nom.", "В data-bs-target — решётка и id. А navbar-expand-lg — старое имя.", "data-bs-target holds a hash and the id. navbar-expand-lg is an old name.") },
+      { k: null, text: L3("Barakalla! Yangiliklar ko'paysa-chi? Keyingi darsda sahifa raqamlari bilan hal qilamiz!", "Молодец! А если новостей станет много? На следующем уроке решим это номерами страниц!", "Well done! What if the news piles up? Next lesson we solve it with page numbers!") }
     ],
     roles: {
       a: L3("navbar · navbar-brand · nav-link", 'navbar · navbar-brand · nav-link', 'navbar · navbar-brand · nav-link'),

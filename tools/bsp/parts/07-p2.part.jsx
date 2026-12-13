@@ -164,11 +164,11 @@ Object.assign(C, {
   fin: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Mana, menyu satri ham, sahifa raqamlari ham yana joyida! Qarang, bu sizning saytingiz.", 'Строка меню и номера страниц снова на месте! Смотри, это твой сайт.', 'The menu bar and the page numbers are back! Look, this is your site.') },
-      { k: 'a', text: L3("Raqamlar qatori pagination so'zidan boshlanadi: har bir band page-item, uning ichidagi havola esa page-link bo'ladi.", 'Ряд номеров начинается со слова pagination: каждый пункт — page-item, а ссылка внутри — page-link.', 'The row of numbers starts with the word pagination: each item is page-item, and the link inside is page-link.') },
-      { k: 'b', text: L3("Ochiq sahifani active belgilaydi, u li tegiga yoziladi. justify-content-center esa raqamlarni o'rtaga suradi.", 'Открытую страницу отмечает active, его пишут тегу li. А justify-content-center ставит номера посередине.', 'active marks the open page, and it goes on the li tag. And justify-content-center centers the numbers.') },
-      { k: 'c', text: L3("Menyu satri ham esingizda: navbar, navbar-brand, nav-link va qora rang uchun data-bs-theme.", 'И строку меню ты помнишь: navbar, navbar-brand, nav-link и data-bs-theme для тёмного цвета.', 'And you remember the menu bar: navbar, navbar-brand, nav-link and data-bs-theme for the dark color.') },
-      { k: 'd', text: L3("Tayyor namunani esa saytdan olasiz: nusxalaysiz, qo'yasiz va o'zingizga moslaysiz.", 'А готовый пример берёшь с сайта: копируешь, вставляешь и подгоняешь под себя.', 'And you take a ready example from the site: copy it, paste it and adapt it to yourself.') },
+      { k: null, text: L3("Menyu satri ham, sahifa raqamlari ham joyida! Bu sizning saytingiz.", "И строка меню, и номера страниц на месте! Это твой сайт.", "The menu bar and the page numbers are both back! This is your site.") },
+      { k: 'a', text: L3("Raqamlar: pagination, bandlar page-item, havolalar page-link.", "Номера: pagination, пункты page-item, ссылки page-link.", "Page numbers: pagination, items page-item, links page-link.") },
+      { k: 'b', text: L3("active li tegida ochiq sahifani belgilaydi, justify-content-center o'rtaga suradi.", "active у li отмечает открытую страницу, justify-content-center ставит номера в центр.", "active on the li marks the open page, and justify-content-center centers the numbers.") },
+      { k: 'c', text: L3("Menyu satri: navbar, navbar-brand, nav-link va data-bs-theme.", "Строка меню: navbar, navbar-brand, nav-link и data-bs-theme.", "The menu bar: navbar, navbar-brand, nav-link and data-bs-theme.") },
+      { k: 'd', text: L3("Namunani saytdan olib, o'zingizga moslaysiz.", "Образец берёшь с сайта и настраиваешь под себя.", "You take the sample from the site and make it yours.") },
       { k: null, text: L3("Tabriklayman! Keyingi darsda Bootstrap formalarini yasaymiz. Ko'rishguncha!", 'Поздравляю! На следующем уроке соберём формы Bootstrap. До встречи!', 'Congratulations! Next lesson we’ll build Bootstrap forms. See you!') }
     ],
     roles: {

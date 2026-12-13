@@ -287,7 +287,7 @@ const C = {
   fin: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Menyu satri va raqamlar yana joyida! Qarang, bu sizning saytingiz.", 'Строка меню и номера снова на месте! Смотри, это твой сайт.', 'The menu bar and the numbers are back! Look, this is your site.') },
+      { k: null, text: L3("Menyu satri va raqamlar joyida! Bu sizning saytingiz.", "Строка меню и номера на месте! Это твой сайт.", "The menu bar and page numbers are back! This is your site.") },
       { k: 'a', text: L3("Menyu satri: navbar, ichida nom navbar-brand va havolalar nav-link.", 'Строка меню: navbar, внутри название navbar-brand и ссылки nav-link.', 'The menu bar: navbar, with the name navbar-brand and the links nav-link inside.') },
       { k: 'b', text: L3("data-bs-theme dark uni qora qiladi, md:navbar-expand esa keng ekranda qatorga qo'yadi.", 'data-bs-theme dark делает её тёмной, а md:navbar-expand ставит ссылки в ряд на широком экране.', 'data-bs-theme dark makes it dark, and md:navbar-expand lines the links up on wide screens.') },
       { k: 'c', text: L3("Raqamlar: pagination, page-item va page-link, ochiq sahifada active.", 'Номера: pagination, page-item и page-link, у открытой страницы — active.', 'The numbers: pagination, page-item and page-link, with active on the open page.') },

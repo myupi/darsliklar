@@ -20,9 +20,9 @@ const textFixes = [
   ['Добавил внизу строку script с первого урока.', 'Добавил внизу строку script, как при подключении Bootstrap.'],
   ['I added the script line from lesson one at the bottom.', 'I added the script line from connecting Bootstrap at the bottom.'],
   // Итог части 2: не «девятый урок», а что готово; дальше — меню и окно (теперь два урока).
-  ["Siz to'qqizinchi darsni tugatdingiz. Keyingi darsda menyu va oynalar yasaymiz, Bootstrapda ular Menu va Dialog deyiladi.", "Karusel tayyor, uni boshdan oxirigacha o'zingiz yasadingiz. Keyingi darslarda menyu va oyna yasaymiz, Bootstrapda ular Menu va Dialog deyiladi."],
-  ['Ты прошёл девятый урок. На следующем уроке сделаем меню и окна, в Bootstrap они называются Menu и Dialog.', 'Карусель готова, ты собрал её от начала до конца. В следующих уроках сделаем меню и окно, в Bootstrap они называются Menu и Dialog.'],
-  ['You finished the ninth lesson. Next time we’ll make menus and windows, called Menu and Dialog in Bootstrap.', 'The carousel is ready, and you built it from start to finish. In the next lessons we’ll make a menu and a window, called Menu and Dialog in Bootstrap.'],
+  ["Siz to'qqizinchi darsni tugatdingiz. Keyingi darsda menyu va oynalar yasaymiz, Bootstrapda ular Menu va Dialog deyiladi.", "Karusel tayyor, uni o'zingiz yasadingiz. Keyingi darslarda Menu va Dialog yasaymiz."],
+  ['Ты прошёл девятый урок. На следующем уроке сделаем меню и окна, в Bootstrap они называются Menu и Dialog.', 'Карусель готова, ты собрал её сам. На следующих уроках сделаем Menu и Dialog.'],
+  ['You finished the ninth lesson. Next time we’ll make menus and windows, called Menu and Dialog in Bootstrap.', 'The carousel is ready, and you built it yourself. Next we’ll make Menu and Dialog.'],
   // Следующий урок после деления — «Menu: выпадающее меню» (сквозной 19).
   ["next: L3('Menu va Dialog', 'Menu и Dialog', 'Menu and Dialog'),", "next: L3('Menu: ochiladigan menyu', 'Menu: выпадающее меню', 'Menu: a dropdown menu'),"]
 ];
@@ -65,22 +65,10 @@ export default {
     next: { uz: "Keyingi dars: nuqtalar va o'zi almashadigan rasmlar", ru: 'Следующий урок: точки и самолистание', en: 'Next lesson: dots and autoplay' },
     roles: true,
     say: [
-      { k: 'riddle', text: {
-        uz: "Endi topishmoqqa qaytamiz. Esingizdami, karusel uchun uzun JavaScript yozish kerak deb o'ylagandim? Adashgan ekanman! Qarang: biz bitta ham JavaScript qatori yozmadik. Faqat class va data-bs atributlarini yozdik, pastda esa Bootstrapni ulaganimizdagi script qatori turibdi. Qolganini Bootstrap skripti o'zi qiladi!",
-        ru: 'Вернёмся к загадке. Помнишь, я думал, что для карусели нужно писать длинный JavaScript? Я ошибся! Смотри: мы не написали ни одной строки JavaScript. Только class и атрибуты data-bs, а внизу стоит строка script, которую мы добавили при подключении Bootstrap. Остальное скрипт Bootstrap делает сам!',
-        en: 'Back to the riddle. Remember, I thought a carousel needed a long JavaScript program? I was wrong! Look: we didn’t write a single line of JavaScript. Just class and data-bs attributes, and at the bottom the script line we added when we connected Bootstrap. Bootstrap’s script does the rest by itself!' } },
-      { k: 'item', text: {
-        uz: "Esingizda bo'lsin: carousel ichida carousel-inner turadi, uning ichida esa har bir rasm uchun carousel-item bor. active so'zi karusel qaysi rasmdan boshlanishini ko'rsatadi.",
-        ru: 'Запомни: внутри carousel стоит carousel-inner, а в нём — по одному carousel-item на каждое фото. active — фото, с которого начинаем.',
-        en: 'Remember: carousel-inner goes inside carousel, and each photo gets its own carousel-item. active marks the photo we start from.' } },
-      { k: 'btn', text: {
-        uz: "Tugmalarga data-bs-slide va data-bs-target atributlari kerak, kod oxirida esa script qatori turishi shart. Ularsiz tugma ishlamaydi.",
-        ru: 'Кнопкам нужны data-bs-slide и data-bs-target, а в конце кода — строка script. Без них кнопка не работает.',
-        en: 'Buttons need data-bs-slide and data-bs-target, and the code needs the script line at the end. Without them the button doesn’t work.' } },
-      { k: null, text: {
-        uz: "Lekin rasmlar hali o'zi almashmayapti, qaysi rasmda turganimiz ham ko'rinmayapti. Sizningcha, buning uchun Bootstrap yana qanaqa so'zlarni bilarkin? Keyingi darsda bilib olamiz!",
-        ru: 'Но карусель пока сама не листается, и не видно, на каком мы фото. Как думаешь, какие ещё слова для этого знает Bootstrap? Узнаем в следующем уроке!',
-        en: 'But the carousel doesn’t slide by itself yet, and you can’t see which photo you’re on. What other words do you think Bootstrap knows for that? We’ll find out next lesson!' } }
+      { k: 'riddle', text: { uz: "Topishmoqqa qaytamiz. Men karusel uchun uzun JavaScript kerak deb o'ylagandim. Adashibman! Biz faqat class va data-bs atributlarini yozdik, qolganini Bootstrap skripti o'zi qiladi.", ru: "Вернёмся к загадке. Я думал, для карусели нужен длинный JavaScript. Ошибся! Мы написали только class и атрибуты data-bs, остальное делает скрипт Bootstrap.", en: "Back to the riddle. I thought a carousel needed lots of JavaScript. I was wrong! We only wrote classes and data-bs attributes; the Bootstrap script does the rest." } },
+      { k: 'item', text: { uz: "carousel ichida carousel-inner, unda har bir rasmga carousel-item turadi. active karusel qaysi rasmdan boshlanishini ko'rsatadi.", ru: "Внутри carousel — carousel-inner, в нём у каждого фото carousel-item. active показывает, с какого фото начать.", en: "carousel holds carousel-inner, where each photo has a carousel-item. active shows which photo comes first." } },
+      { k: 'btn', text: { uz: "Tugmalarga data-bs-slide va data-bs-target kerak, kod oxirida esa script qatori turadi.", ru: "Кнопкам нужны data-bs-slide и data-bs-target, а в конце кода — строка script.", en: "Buttons need data-bs-slide and data-bs-target, and the script line sits at the end of the code." } },
+      { k: null, text: { uz: "Lekin rasmlar o'zi almashmayapti. Bunga qanaqa so'z kerak? Keyingi darsda bilamiz!", ru: "Но фото сами не меняются. Какое слово для этого нужно? Узнаем на следующем уроке!", en: "But the photos don’t change by themselves. What word do we need? We’ll find out next lesson!" } }
     ]
   },
   h2: {
@@ -88,14 +76,8 @@ export default {
     ask: { uz: 'Karuselga nima yetishmayapti?', ru: 'Чего не хватает карусели?', en: 'What does the carousel need?' },
     roles: true,
     say: [
-      { k: null, text: {
-        uz: "Qarang, mana bizning karusel! Tugmalar bor, bossangiz rasm almashadi. Lekin menga ikkita narsa yoqmayapti: qaysi rasmda turganimiz ko'rinmaydi, rasmlar esa o'zi umuman almashmaydi. Sizningcha, karuselga yana nima kerak?",
-        ru: 'Смотри, наша карусель! Кнопки есть, фото меняются. Но мне кое-что не нравится: не видно, на каком мы фото, а сама она вообще не листается. Как думаешь, чего ей не хватает?',
-        en: 'Look at our carousel! The buttons work and the photos change. But something bugs me: you can’t tell which photo we’re on, and it never slides by itself. What do you think it needs?' } },
-      { k: null, text: {
-        uz: "Ha, aynan shular! Rasm ostida nuqtalar bo'lsa, qaysi rasmdaligimiz ko'rinib turadi, kerakli rasmga ham darrov o'tamiz. Rasmlar o'zi almashishi uchun ham Bootstrapda alohida so'z bor. Qani, topamiz!",
-        ru: 'Да, именно этого! Если под фото будут точки, сразу видно, на каком мы фото, и можно перейти к нужному. Для самолистания у Bootstrap тоже есть своё слово. Давай найдём!',
-        en: 'Yes, exactly that! With dots under the photo you can see which photo you’re on and jump to the one you want. For sliding by itself Bootstrap has a word too. Let’s find it!' } }
+      { k: null, text: { uz: "Mana bizning karusel: tugma bossangiz, rasm almashadi. Lekin qaysi rasmdaligimiz ko'rinmaydi, rasmlar o'zi almashmaydi ham. Karuselga yana nima kerak, sizningcha?", ru: "Вот наша карусель: нажмёшь кнопку — фото меняется. Но не видно, на каком мы фото, и сами они не меняются. Что ещё нужно карусели, как думаешь?", en: "Here’s our carousel: tap a button and the photo changes. But we can’t see which photo we’re on, and they don’t change by themselves. What else does it need?" } },
+      { k: null, text: { uz: "Ha, aynan shular! Nuqtalar qaysi rasmdaligimizni ko'rsatadi, o'zi almashish uchun ham so'z bor. Qani, topamiz!", ru: "Да, именно это! Точки покажут, на каком мы фото, а для смены по кругу тоже есть слово. Давай найдём!", en: "Exactly! Dots show which photo we’re on, and there’s a word for auto-changing too. Let’s find them!" } }
     ]
   },
   e1Edits: commonEdits.concat([

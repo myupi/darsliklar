@@ -250,10 +250,10 @@ const C = {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
       { k: null, text: L3("Hamma formalar yana chiroyli bo'ldi! Qarang, bu sizning formangiz.", 'Все анкеты снова красивые! Смотри, это твоя анкета.', 'All the forms look great again! Look, this is your form.') },
-      { k: 'a', text: L3("Barcha maydonlarga bitta so'z: form-control, hatto select tegiga ham.", 'Одно слово для всех полей: form-control, даже для select.', 'One word for all fields: form-control, even for a select.') },
+      { k: 'a', text: L3("Hamma maydonga bitta so'z: form-control, select tegiga ham.", "Всем полям одно слово: form-control, даже тегу select.", "One word for every field: form-control, even for select.") },
       { k: 'b', text: L3("Yozuvga esa form-label beriladi.", 'А подписи дают form-label.', 'And labels get form-label.') },
-      { k: 'c', text: L3("Galochka check, dumaloq tanlov radio, yoqib-o'chirgich switch, ularni form-field o'raydi.", 'Галочка — check, круглый выбор — radio, переключатель — switch, а обнимает их form-field.', 'A checkbox is check, a round choice is radio, a switch is switch, and form-field wraps them.') },
-      { k: 'd', text: L3("So'zlarni saytning Forms bo'limidan olamiz. form-select va form-check eski nomlar.", 'Слова берём в разделе Forms на сайте. form-select и form-check — старые имена.', 'We take the words from the Forms section of the site. form-select and form-check are old names.') },
+      { k: 'c', text: L3("check, radio va switch: ularni form-field o'raydi.", "check, radio и switch: их оборачивает form-field.", "check, radio and switch: form-field wraps them.") },
+      { k: 'd', text: L3("So'zlar Forms bo'limida, form-select va form-check esa eski nomlar.", "Слова — в Forms, а form-select и form-check — старые имена.", "The words are in Forms; form-select and form-check are old names.") },
       { k: null, text: L3("Tabriklayman! Keyingi darsda karusel yasaymiz, ya'ni aylanuvchi rasmlar degani. Ko'rishguncha!", 'Поздравляю! На следующем уроке сделаем карусель, то есть листающиеся картинки. До встречи!', 'Congratulations! Next lesson we’ll build a carousel, a set of sliding pictures. See you!') }
     ],
     roles: {

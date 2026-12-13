@@ -158,11 +158,11 @@ Object.assign(C, {
   fin: {
     eyebrow: FIN_PREV.eyebrow,
     say: [
-      { k: null, text: L3("Hamma menyu va oynalar yana ochilyapti! Qarang, bu sizning sahifangiz.", 'Все меню и окна снова открываются! Смотри, это твоя страница.', 'All the menus and windows open again! Look, this is your page.') },
-      { k: 'a', text: L3("Oyna sahifaning o'zida yashirin turadi, uni dialog tegi yasaydi: alohida sahifa kerak emas.", 'Окно, то есть тег dialog, спрятано на этой же странице: отдельная страница не нужна.', 'The window, that is, the dialog tag, sits hidden on the same page: no separate page needed.') },
-      { k: 'b', text: L3("Oynani tugma ochadi: data-bs-toggle qiymati dialog bo'ladi, data-bs-target ichida esa panjara va oynaning id atributidagi nom turadi.", 'Окно открывает кнопка: data-bs-toggle со значением dialog, а в data-bs-target — решётка и id окна.', 'A button opens the window: data-bs-toggle is dialog, and data-bs-target holds a hash and the window’s id.') },
-      { k: 'c', text: L3("Oyna ichini uchta quti tartiblaydi: dialog-header, dialog-body va dialog-footer. Yopish tugmasiga esa data-bs-dismiss kerak.", 'Внутри окна порядок держат три коробки: dialog-header, dialog-body и dialog-footer. А кнопке закрытия нужен data-bs-dismiss.', 'Three boxes keep the window tidy: dialog-header, dialog-body and dialog-footer. And the close button needs data-bs-dismiss.') },
-      { k: 'd', text: L3("Menyu ham, oyna ham script qatori bilan ishlaydi. dropdown va modal esa eski misollarda uchraydi.", 'И меню, и окно работают благодаря строке script. А dropdown и modal встречаются в старых примерах.', 'Both the menu and the window work thanks to the script line. And dropdown and modal show up in old examples.') },
+      { k: null, text: L3("Hamma menyu va oynalar yana ochilyapti! Bu sizning sahifangiz.", "Все меню и окна снова открываются! Это твоя страница.", "All the menus and windows open again! This is your page.") },
+      { k: 'a', text: L3("Oynani dialog tegi yasaydi, u shu sahifada yashirin turadi.", "Окно — это тег dialog, спрятанный на этой же странице.", "The window is a dialog tag hidden on the same page.") },
+      { k: 'b', text: L3("Ochadi data-bs-toggle dialog va panjarali data-bs-target.", "Открывают data-bs-toggle dialog и data-bs-target с решёткой.", "data-bs-toggle dialog and data-bs-target with a hash open it.") },
+      { k: 'c', text: L3("Ichida dialog-header, dialog-body, dialog-footer, yopishga data-bs-dismiss.", "Внутри dialog-header, dialog-body, dialog-footer, закрывает data-bs-dismiss.", "Inside: dialog-header, dialog-body, dialog-footer; data-bs-dismiss closes it.") },
+      { k: 'd', text: L3("Ularni script ishlatadi. dropdown va modal esa eski nomlar.", "Их запускает script. А dropdown и modal — старые имена.", "The script runs them. dropdown and modal are old names.") },
       FIN_PREV.say[FIN_PREV.say.length - 1]
     ],
     roles: {

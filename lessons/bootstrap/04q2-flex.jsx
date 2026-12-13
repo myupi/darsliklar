@@ -6897,7 +6897,7 @@ const CANON_SCREEN_CSS = CANON_SCREEN_CSS_BASE + CANON_MECH_CSS + CANON_DZ_CSS +
 //   w1 своя шапка · s18 вывод с разгадкой.
 //
 // СИСТЕМА СЛОВ: d-flex, justify-content, align-items, gap, flex-wrap, flex-column — по-английски; qator — ряд;
-// ustun — колонка; bosh o'q / ko'ndalang o'q — главная / поперечная ось (как в CSS 10); oraliq — расстояние;
+// ustun — колонка; asosiy o'q / ko'ndalang o'q — главная / поперечная ось (как в CSS 10); oraliq — расстояние;
 // chetlarga — по краям.
 //
 // ОБРАЩЕНИЕ: UZ — Siz, RU — «ты» без рода, EN — «you».
@@ -6971,7 +6971,7 @@ const C = {
       isFlex: L3("d-flex allaqachon yozilgan. Bu joyga joylashtiradigan so'z kerak.", 'd-flex уже написан. Сюда нужно слово, которое расставляет.', 'd-flex is already there. This spot needs a word that arranges the items.'),
       native: L3("Bootstrap faqat o'z so'zlarini tushunadi, oddiy so'zlarni emas. Kerakli so'zni saytdan oling.", 'Bootstrap знает свои слова, а не обычные. Возьми нужное слово с сайта.', 'Bootstrap knows its own words, not everyday ones. Take the right word from the site.'),
       other: L3("Bootstrap bu so'zni biladi, lekin natija namunadagidek chiqmadi. Sahifani namuna bilan solishtirib ko'ring.", 'Bootstrap это слово знает, но результат не как в образце. Сравни страницу с образцом.', 'Bootstrap knows that word, but the result isn’t like the goal. Compare the page with the goal.'),
-      fam_jc: L3("{w} so'zi boshqa o'q uchun kerak. Bu yerda esa bosh o'q kerak, uning so'zi justify-content bilan boshlanadi.", '{w} — для другой оси. Здесь нужна главная ось: justify-content.', '{w} is for the other axis. This needs the main axis: justify-content.'),
+      fam_jc: L3("{w} so'zi boshqa o'q uchun kerak. Bu yerda esa asosiy o'q kerak, uning so'zi justify-content bilan boshlanadi.", '{w} — для другой оси. Здесь нужна главная ось: justify-content.', '{w} is for the other axis. This needs the main axis: justify-content.'),
       fam_ai: L3("{w} so'zi boshqa o'q uchun kerak. Bu yerda esa ko'ndalang o'q kerak, uning so'zi align-items bilan boshlanadi.", '{w} — для другой оси. Здесь нужна поперечная ось: align-items.', '{w} is for the other axis. This needs the cross axis: align-items.'),
       fam_gap: L3("{w} so'zi bloklarni joylashtiradi, lekin oraliq bermaydi. Oraliq uchun gap so'zi kerak.", '{w} расставляет, а не даёт расстояние. Для расстояния нужно слово gap.', '{w} arranges items, it doesn’t add space. For space you need gap.'),
       unknown: L3("Bootstrap bunday so'zni bilmaydi: \u2063{w}\u2064. Shuning uchun hech narsa o'zgarmadi. Saytdagi so'zlardan birini oling.", 'Bootstrap не знает такого слова: \u2063{w}\u2064. Поэтому ничего не изменилось. Возьми одно из слов на сайте.', 'Bootstrap doesn’t know this word: \u2063{w}\u2064. So nothing changed. Take one of the words from the site.')
@@ -6998,16 +6998,10 @@ const C = {
       L3("d-flex aslida display flex qoidasi bo'ladi. U bo'lmasa, joylashtiradigan boshqa so'zlar ishlamaydi.", 'd-flex — это display flex. Без него остальные слова расстановки не работают.', 'd-flex means display flex. Without it, the other arranging words don’t work.'),
       L3("Bu jismoniy tarbiya darsiga o'xshaydi: oldin hammani bir qatorga tizasiz, keyin har kimning joyini aytasiz.", 'Это как на физкультуре: сначала всех строят в шеренгу, а потом уже расставляют по местам.', 'It’s like in PE class: first everyone lines up, and only then are they placed.')
     ],
-    say: L3("Keling, bu so'zlarning sirini ochamiz. Hozir class yo'q, bloklar bir-birining ostida turibdi. Qarang, nima bo'larkin.",
-      'Давай раскроем секрет этих слов. Сейчас class нет, блоки друг под другом. Смотри, что будет.',
-      'Let’s uncover the secret of these words. Right now there’s no class, the blocks are stacked. Watch what happens.'),
-    sayNo: L3("Men justify-content-between yozdim, ya'ni «chetlarga taqsimla» degani. Lekin hech narsa o'zgarmadi! Nega? Chunki bloklar hali qatorga tizilmagan.",
-      'Я написал justify-content-between, то есть «раздвинь по краям». Но ничего не изменилось! Почему? Потому что блоки ещё не выстроены в ряд.',
-      'I wrote justify-content-between, meaning “spread to the edges”. But nothing changed! Why? Because the blocks aren’t lined up in a row yet.'),
-    sayFlex: L3("Endi oldiga d-flex qo'shdim. Mana! Bloklar qatorga tizildi va chetlarga taqsimlandi. Pastdagi kartochkaga qarang: Bootstrap ichida d-flex aslida display flex bo'ladi. Bu CSS darsidagi o'sha qoida-ku!",
-      'Теперь добавил впереди d-flex. Вот! Блоки встали в ряд и разошлись по краям. Посмотри на карточку под кодом: внутри Bootstrap d-flex — это display flex, то самое правило из уроков CSS!',
-      'Now I added d-flex in front. There! The blocks lined up and spread to the edges. Look at the card under the code: inside Bootstrap, d-flex is display flex, the very rule from the CSS lessons!'),
-    done: L3("Eslab qoling: oldin d-flex yoziladi, keyin joylashtiradigan so'zlar. d-flex bo'lmasa, ular ishlamaydi.", 'Запомни: сначала d-flex, потом слова расстановки. Без d-flex они не работают.', 'Remember: first d-flex, then the arranging words. Without d-flex they don’t work.'),
+    say: L3("Keling, sirni ochamiz. Hozir class yo'q: bloklar bir-birining ostida turibdi.", "Давай раскроем секрет. Сейчас class нет: блоки стоят друг под другом.", "Let’s uncover the secret. No class yet: the blocks sit one under another."),
+    sayNo: L3("justify-content-between yozdim, ya'ni «chetlarga taqsimla» degani. Hech narsa o'zgarmadi! Chunki bloklar hali qatorga tizilmagan.", "Написал justify-content-between — то есть «раздвинь к краям». Ничего не изменилось! Потому что блоки ещё не выстроены в ряд.", "I wrote justify-content-between, meaning “spread to the edges.” Nothing changed! Because the blocks aren’t in a row yet."),
+    sayFlex: L3("Oldiga d-flex qo'shdim: bloklar qatorga tizilib, chetlarga taqsimlandi! Kartochkaga qarang: d-flex aslida display flex, CSS darsidagi o'sha qoida.", "Добавил впереди d-flex: блоки встали в ряд и разошлись к краям! Глянь на карточку: d-flex — это display flex, то же правило из урока CSS.", "I added d-flex in front: the blocks lined up and spread to the edges! Look at the card: d-flex is display flex, the same rule from the CSS lesson."),
+    done: L3("Demak, oldin d-flex, keyin joylashtirish so'zlari: d-flex bo'lmasa, ular ishlamaydi.", "Итак: сначала d-flex, потом слова расстановки — без d-flex они не работают.", "So: d-flex first, then the placement words. Without d-flex they don’t work."),
     askStart: L3("Qarang: class yo'q", 'Смотри: class нет', 'Watch: no class'),
     askNo: L3("Qarang: d-flex yo'q", 'Смотри: без d-flex', 'Watch: without d-flex'),
     askFlex: L3('Qarang: d-flex bilan', 'Смотри: с d-flex', 'Watch: with d-flex'),
@@ -7015,7 +7009,7 @@ const C = {
   },
   x1: {
     eyebrow: L3('Bosh o\'q pulti', 'Пульт главной оси', 'Main axis remote'),
-    say: L3("Endi bloklarni bosh o'q bo'ylab o'zingiz joylab ko'ring. Pastda oltita so'z turibdi. Ularni bosing-da, shapka qanday o'zgarishini kuzating. Kamida to'rttasini sinab ko'ring.",
+    say: L3("Endi bloklarni asosiy o'q bo'ylab o'zingiz joylab ko'ring. Pastda oltita so'z turibdi. Ularni bosing-da, shapka qanday o'zgarishini kuzating. Kamida to'rttasini sinab ko'ring.",
       'Попробуем расставлять по главной оси. Внизу шесть слов. Нажимай и смотри, как меняется шапка. Попробуй хотя бы четыре.',
       'Let’s arrange things along the main axis. Below are six words. Tap them and watch the header change. Try at least four.'),
     mean: {
@@ -7034,7 +7028,7 @@ const C = {
       L3("Masalan: center, end, between va around.", 'Например: center, end, between и around.', 'For example: center, end, between and around.')
     ],
     ask: L3("To'rtta joylashuvni sinab ko'ring", 'Попробуй четыре расстановки', 'Try four arrangements'),
-    askDone: L3("justify-content — bosh o'q", 'justify-content — главная ось', 'justify-content is the main axis')
+    askDone: L3("justify-content — asosiy o'q", 'justify-content — главная ось', 'justify-content is the main axis')
   },
   g1: {
     eyebrow: L3('Justify content sahifasi', 'Страница Justify content', 'The Justify content page'),
@@ -7044,12 +7038,8 @@ const C = {
       L3("Bu kiyim do'konidagi rasmlarga o'xshaydi: ko'rinishini tanlaysiz, keyin nomini olasiz.", 'Это как картинки в магазине одежды: выбираешь, как выглядит, и берёшь название.', 'It’s like pictures in a clothes shop: you pick the look, then take its name.')
     ],
     say: L3("Bu so'zlar saytda qayerda turibdi? Qarang, flex uchun Utilities bo'limida alohida sahifalar bor.", 'Где эти слова на сайте? Смотри, для flex в разделе Utilities есть отдельные страницы.', 'Where are these words on the site? Look, Utilities has separate pages for flex.'),
-    sayPage: L3("Utilities bo'limida Justify content sahifasini ochdim. Misolda oltita qator bor: start, end, center, between, around, evenly. Har birining tagida o'z kodi yozilgan.",
-      'В разделе Utilities открыл страницу Justify content. В примере шесть рядов: start, end, center, between, around, evenly. У каждого свой код.',
-      'In Utilities I opened the Justify content page. The example has six rows: start, end, center, between, around, evenly. Each has its own code.'),
-    sayApply: L3("justify-content-between so'zini ikki marta bosib belgiladim, nusxaladim va d-flex so'zidan keyin qo'ydim. Shapka chetlarga taqsimlandi!",
-      'Двойным щелчком выделил justify-content-between, скопировал и поставил после d-flex. Шапка разошлась по краям!',
-      'I double-clicked justify-content-between, copied it and put it after d-flex. The header spread to the edges!'),
+    sayPage: L3("Justify content sahifasida oltita misol bor: start, end, center, between, around, evenly. Har birining tagida o'z kodi.", "На странице Justify content шесть примеров: start, end, center, between, around, evenly. Под каждым — его код.", "The Justify content page has six examples: start, end, center, between, around, evenly. Each has its code below."),
+    sayApply: L3("justify-content-between so'zini d-flex so'zidan keyin qo'ydim. Shapka chetlarga taqsimlandi!", "Поставил justify-content-between после d-flex. Шапка разошлась к краям!", "I put justify-content-between after d-flex. The header spread to the edges!"),
     done: L3("Eslab qoling: joylashtirish so'zlari Utilities bo'limida turadi, har birining o'z sahifasi bor.", 'Запомни: слова расстановки — в разделе Utilities, у каждого своя страница.', 'Remember: the arranging words are in Utilities, each on its own page.'),
     askStart: L3('Qarang: menyu', 'Смотри: меню', 'Watch: the menu'),
     askMenu: L3('Qarang: Utilities → Justify content', 'Смотри: Utilities → Justify content', 'Watch: Utilities → Justify content'),
@@ -7084,7 +7074,7 @@ const C = {
     why1: L3("justify-content-center hammasini o'rtaga yig'di.", 'justify-content-center собрал всё посередине.', 'justify-content-center gathered everything in the middle.'),
     why2: L3("justify-content-end hammasini oxiriga surdi.", 'justify-content-end сдвинул всё в конец.', 'justify-content-end pushed everything to the end.'),
     why3: L3("justify-content-between bloklarni chetlarga taqsimladi.", 'justify-content-between раздвинул по краям.', 'justify-content-between spread them to the edges.'),
-    done: L3("Qoyil! Endi bloklarni bosh o'qda xohlagan joyga qo'ya olasiz.", 'Класс! По главной оси ты расставишь как угодно.', 'Nice! You can arrange things any way along the main axis.')
+    done: L3("Qoyil! Endi bloklarni asosiy o'qda xohlagan joyga qo'ya olasiz.", 'Класс! По главной оси ты расставишь как угодно.', 'Nice! You can arrange things any way along the main axis.')
   },
   s6: {
     eyebrow: L3("Ko'ndalang o'q", 'Поперечная ось', 'Cross axis'),
@@ -7093,13 +7083,11 @@ const C = {
       L3("align-items bloklarni ko'ndalang o'q bo'ylab joylaydi, qatorda bu yo'nalish tepadan pastga bo'ladi. start tepani, end pastni, center esa o'rtani bildiradi.", 'align-items расставляет по поперечной оси: в ряду это сверху вниз. start — верх, end — низ, center — середина.', 'align-items arranges along the cross axis: in a row that’s top to bottom. start is top, end is bottom, center is middle.'),
       L3("Bu javondagi kitoblarga o'xshaydi: past-baland kitoblarni tagidan, tepasidan yoki o'rtasidan tekislash mumkin.", 'Это как книги на полке: книги разной высоты можно выровнять по низу, по верху или по середине.', 'It’s like books on a shelf: books of different heights can line up by the bottom, the top or the middle.')
     ],
-    say: L3("Shapka qatorda turibdi, lekin bloklarning balandligi har xil: logotip baland, tugma esa past. Ular tepa-pastda qanday turarkin? CSS darsi esingizdami? Bu ko'ndalang o'q bo'ladi. Qarang.",
-      'Шапка в ряду, но блоки разной высоты: логотип высокий, кнопка низкая. Как они стоят по вертикали? Вспомни урок CSS: это поперечная ось. Смотри.',
-      'The header is in a row, but the blocks have different heights: the logo is tall, the button is short. How do they sit vertically? Remember the CSS lesson: that’s the cross axis. Watch.'),
+    say: L3("Shapka qatorda, lekin bloklar balandligi har xil: logotip baland, tugma past. Ular tepa-pastda qanday turadi? Bu ko'ndalang o'q, CSS darsidan esingizdami?", "Шапка в ряд, но блоки разной высоты: логотип высокий, кнопка низкая. Как они встанут по вертикали? Это поперечная ось — помнишь урок CSS?", "The header is in a row, but the blocks differ in height: the logo is tall, the button short. How do they line up vertically? That’s the cross axis, remember the CSS lesson?"),
     sayStart: L3("align-items-start: hammasi tepaga tekislandi.", 'align-items-start: всё выровнялось по верху.', 'align-items-start: everything lined up at the top.'),
     sayEnd: L3("align-items-end: hammasi pastga tushdi.", 'align-items-end: всё опустилось вниз.', 'align-items-end: everything dropped to the bottom.'),
-    sayCenter: L3("align-items-center: hammasi o'rtaga tekislandi. Shapkalarda ko'pincha aynan shunday qilinadi.", 'align-items-center: всё выровнялось по середине. В шапках чаще всего делают именно так.', 'align-items-center: everything lined up in the middle. Headers usually do exactly this.'),
-    done: L3("Esingizda bo'lsin: justify-content bloklarni bosh o'q bo'ylab, align-items esa ko'ndalang o'q bo'ylab joylaydi, xuddi CSS darsidagidek.", 'Запомни: justify-content — главная ось, align-items — поперечная, как в CSS.', 'Remember: justify-content is the main axis, align-items is the cross axis, just like CSS.'),
+    sayCenter: L3("align-items-center: hammasi o'rtada. Shapkalarda ko'pincha shunday qilinadi.", "align-items-center: всё посередине. В шапках так чаще всего и делают.", "align-items-center: everything in the middle. Headers usually do exactly this."),
+    done: L3("Demak, justify-content asosiy o'q bo'ylab, align-items esa ko'ndalang o'q bo'ylab joylaydi.", "Итак, justify-content расставляет по главной оси, а align-items — по поперечной.", "So justify-content places along the main axis, and align-items along the cross axis."),
     askStart: L3("Qarang: balandligi har xil", 'Смотри: высота разная', 'Watch: different heights'),
     askS: L3('Qarang: align-items-start', 'Смотри: align-items-start', 'Watch: align-items-start'),
     askE: L3('Qarang: align-items-end', 'Смотри: align-items-end', 'Watch: align-items-end'),
@@ -7114,9 +7102,9 @@ const C = {
       L3("Bu suratga tushishga o'xshaydi: past-baland do'stlarni bir chiziqqa keltirasiz.", 'Это как фото на память: друзей разного роста выстраиваешь в одну линию.', 'It’s like a group photo: you line up friends of different heights.')
     ],
     say: L3("Endi ko'ndalang o'q so'zini saytdan olamiz. U ham Utilities bo'limida turibdi.", 'Теперь возьмём с сайта слово поперечной оси. Оно тоже в разделе Utilities.', 'Now let’s take the cross axis word from the site. It’s in Utilities too.'),
-    sayPage: L3("Mana, Align items sahifasi ochildi. Misolda beshta qator bor, uchinchisi center: unda bloklar o'rtada turibdi.", 'Страница Align items. В примере пять рядов, третий — center: блоки посередине.', 'The Align items page. The example has five rows, the third is center: blocks in the middle.'),
-    sayApply: L3("align-items-center so'zini belgiladim, nusxaladim va class oxiriga qo'ydim. Logotip, nom va tugma o'rtaga tekislandi!", 'Выделил align-items-center, скопировал и поставил в конец class. Логотип, название и кнопка выровнялись по середине!', 'I selected align-items-center, copied it and added it at the end of class. The logo, title and button lined up in the middle!'),
-    done: L3("Endi shapka xuddi haqiqiy saytdagidek bo'ldi: bloklar qatorda turibdi, chetlarga taqsimlangan va o'rtaga tekislangan.", 'Теперь шапка как на настоящем сайте: в ряд, по краям и по середине.', 'Now the header looks like a real site’s: in a row, spread to the edges and centered.'),
+    sayPage: L3("Align items sahifasida beshta misol, uchinchisi center: bloklar o'rtada.", "На странице Align items пять примеров, третий — center: блоки посередине.", "The Align items page has five examples; the third is center: blocks in the middle."),
+    sayApply: L3("align-items-center so'zini class oxiriga qo'ydim. Hammasi o'rtaga tekislandi!", "Поставил align-items-center в конец class. Всё выровнялось по центру!", "I put align-items-center at the end of class. Everything lined up in the middle!"),
+    done: L3("Endi shapka haqiqiy saytdagidek: qatorda, chetlarga taqsimlangan va o'rtaga tekislangan.", "Теперь шапка как на настоящем сайте: в ряд, по краям и по центру.", "Now the header looks like a real site’s: in a row, spread to the edges and centered."),
     askStart: L3('Qarang: menyu', 'Смотри: меню', 'Watch: the menu'),
     askMenu: L3('Qarang: Utilities → Align items', 'Смотри: Utilities → Align items', 'Watch: Utilities → Align items'),
     askPage: L3('Qarang: beshta qator', 'Смотри: пять рядов', 'Watch: five rows'),
@@ -7155,9 +7143,7 @@ const C = {
       'They need some space. The word gap gives it. Watch.'),
     say3: L3("gap-3: rasmlar o'rtasida ozgina, 8 piksel joy paydo bo'ldi.", 'gap-3: между фото появилось немного места, 8 пикселей.', 'gap-3: a little space appeared between the photos, 8 pixels.'),
     say5: L3("gap-5: oraliq kattaroq bo'ldi, 16 piksel.", 'gap-5: побольше, 16 пикселей.', 'gap-5: a bit more, 16 pixels.'),
-    say9: L3("gap-9: oraliq yanada kattalashdi, endi 32 piksel. Diqqat qiling: gap so'zidan keyingi raqam piksel emas, u o'lchamlar jadvalidagi tartib raqami bo'ladi. Bu jadval saytda bor.",
-      'gap-9: ещё больше, 32 пикселя. Внимание: число после gap — не пиксели, а номер в таблице размеров. Таблица есть на сайте.',
-      'gap-9: even more, 32 pixels. Heads up: the number after gap isn’t pixels, it’s the row number in the size table. The table is on the site.'),
+    say9: L3("gap-9: endi 32 piksel. Diqqat qiling: raqam piksel emas, o'lchamlar jadvalidagi tartib raqami. Jadval saytda bor.", "gap-9: уже 32 пикселя. Внимание: число — не пиксели, а номер в таблице размеров. Таблица есть на сайте.", "gap-9: now 32 pixels. Note: the number isn’t pixels, it’s a position in the size table. The table is on the site."),
     done: L3("Demak, gap bloklar o'rtasiga oraliq qo'yadi, raqamning o'lchamini esa jadvaldan bilamiz.", 'Значит, gap ставит расстояние между блоками, а размер числа узнаём по таблице.', 'So gap puts space between blocks, and the table tells us the size of each number.'),
     askStart: L3('Qarang: rasmlar yopishgan', 'Смотри: фото слиплись', 'Watch: the photos are stuck together'),
     askGap: L3('Qarang: {w}', 'Смотри: {w}', 'Watch: {w}'),
@@ -7171,12 +7157,8 @@ const C = {
       L3("Bu kiyim o'lchamlari jadvaliga o'xshaydi: S, M, L harflari ortida aslida santimetrlar turadi.", 'Это как таблица размеров одежды: буквы S, M, L — на самом деле сантиметры.', 'It’s like a clothes size chart: the letters S, M, L really stand for centimeters.')
     ],
     say: L3("gap so'zlari va ularning o'lchami saytda bor. Qarang.", 'Слова gap и их размеры есть на сайте. Смотри.', 'The gap words and their sizes are on the site. Watch.'),
-    sayPage: L3("Gap sahifasi ham Utilities bo'limida turibdi. Tepada jadval bor: chapda so'z, o'ngda uning o'lchami. Pastda Flexbox gap misoli turibdi, uning kodida gap-4 yozilgan.",
-      'В разделе Utilities — страница Gap. Наверху таблица: слева слово, справа размер. Ниже пример Flexbox gap, в коде gap-4.',
-      'In Utilities there’s the Gap page. At the top is a table: the word on the left, the size on the right. Below is the Flexbox gap example, with gap-4 in the code.'),
-    sayApply: L3("gap-4 so'zini belgiladim va d-flex so'zidan keyin qo'ydim. Jadvalda gap-4 12 piksel bo'ladi, rasmlar o'rtasida ham xuddi shuncha joy paydo bo'ldi.",
-      'Выделил gap-4 и поставил после d-flex. По таблице gap-4 — 12 пикселей, между фото ровно столько места.',
-      'I selected gap-4 and put it after d-flex. In the table gap-4 is 12 pixels, and that’s exactly the space between the photos.'),
+    sayPage: L3("Gap sahifasi ham Utilities bo'limida: tepada jadval, chapda so'z, o'ngda esa uning o'lchami.", "Страница Gap тоже в Utilities: наверху таблица, слева слово, справа его размер.", "The Gap page is in Utilities too: a table on top, the word on the left, its size on the right."),
+    sayApply: L3("gap-4 so'zini d-flex so'zidan keyin qo'ydim. Jadval bo'yicha bu 12 piksel: rasmlar o'rtasida shuncha joy paydo bo'ldi.", "Поставил gap-4 после d-flex. По таблице это 12 пикселей — столько места и появилось между фото.", "I put gap-4 after d-flex. By the table that’s 12 pixels, and that’s the space that appeared between the photos."),
     done: L3("Endi bilasiz: kerakli oraliqni Gap sahifasidagi jadvaldan topamiz.", 'Теперь ты знаешь: нужное расстояние находим в таблице на странице Gap.', 'Now you know: we find the spacing we need in the table on the Gap page.'),
     askStart: L3('Qarang: menyu', 'Смотри: меню', 'Watch: the menu'),
     askMenu: L3('Qarang: Utilities → Gap', 'Смотри: Utilities → Gap', 'Watch: Utilities → Gap'),
@@ -7235,7 +7217,7 @@ const C = {
     },
     hints: [
       L3("Har doim d-flex so'zidan boshlang.", 'Всегда начинай с d-flex.', 'Always start with d-flex.'),
-      L3("Keyin bosh o'q uchun bitta so'z, ko'ndalang o'q uchun ham bitta so'z qo'shing.", 'Потом одно слово для главной оси и одно для поперечной.', 'Then one word for the main axis and one for the cross axis.'),
+      L3("Keyin asosiy o'q uchun bitta so'z, ko'ndalang o'q uchun ham bitta so'z qo'shing.", 'Потом одно слово для главной оси и одно для поперечной.', 'Then one word for the main axis and one for the cross axis.'),
       L3("Sizga d-flex, justify-content-between va align-items-center kerak.", 'Нужно: d-flex, justify-content-between и align-items-center.', 'You need: d-flex, justify-content-between and align-items-center.')
     ],
     ok: L3("To'ppa-to'g'ri! Uchta so'z uch ish qildi: qatorga tizdi, chetlarga taqsimladi, o'rtaga tekisladi.", 'В точку! Три слова — три дела: в ряд, по краям, по середине.', 'Spot on! Three words: a row, to the edges, in the middle.')
@@ -7293,13 +7275,13 @@ const C = {
   },
   w1: {
     eyebrow: L3("O'z shapkangiz", 'Своя шапка', 'Your own header'),
-    say: L3("Endi shapkani o'zingizga moslang. Bloklarning bosh o'q bo'ylab joyini va oraliqni tanlang. So'zlar saytda turibdi. Ikkalasi tayyor bo'lsa, «Tayyor»ni bosing.",
+    say: L3("Endi shapkani o'zingizga moslang. Bloklarning asosiy o'q bo'ylab joyini va oraliqni tanlang. So'zlar saytda turibdi. Ikkalasi tayyor bo'lsa, «Tayyor»ni bosing.",
       'Теперь настрой шапку под себя. Выбери расстановку по главной оси и расстояние. Слова — на сайте. Когда оба готовы, нажми «Готово».',
       'Now make the header your own. Pick the main axis arrangement and the spacing. The words are on the site. When both are ready, tap “Done”.'),
     ask: L3("Joylashuvni tanlang, keyin oraliqni (gap-…)", 'Выбери расстановку, потом расстояние (gap-…)', 'Pick the arrangement, then the spacing (gap-…)'),
     askGap: L3("Endi oraliqni tanlang: gap-… (Gap sahifasidagi jadval)", 'Теперь выбери расстояние: gap-… (таблица на странице Gap)', 'Now pick the spacing: gap-… (the table on the Gap page)'),
     hints: [
-      L3("Kodda ikkita bo'sh joy bor: biri bosh o'q uchun, biri oraliq uchun.", 'В коде два пустых места: главная ось и расстояние.', 'The code has two empty spots: the main axis and the spacing.'),
+      L3("Kodda ikkita bo'sh joy bor: biri asosiy o'q uchun, biri oraliq uchun.", 'В коде два пустых места: главная ось и расстояние.', 'The code has two empty spots: the main axis and the spacing.'),
       L3("Birinchisi justify-content bilan, ikkinchisi gap bilan boshlanadi.", 'Первое начинается с justify-content, второе — с gap.', 'The first starts with justify-content, the second with gap.'),
       L3("Masalan: justify-content-around va gap-5. Keyin «Tayyor»ni bosing.", 'Например: justify-content-around и gap-5. Потом нажми «Готово».', 'For example: justify-content-around and gap-5. Then tap “Done”.')
     ],
@@ -7308,14 +7290,12 @@ const C = {
   s18: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
     say: [
-      { text: L3("Endi topishmoqqa qaytamiz. Esingizdami, men Bootstrapda flex butunlay boshqacha, CSS darslarini unutsa bo'ladi deb o'ylagandim? Afsuski, adashibman. Kartochkaga qarang: har bir so'z ichida CSS darsidagi o'sha qoida turibdi. d-flex aslida display flex, justify-content-between esa space-between bo'ladi. Bootstrap ularga qisqa nom bergan, xolos!",
-        'Вернёмся к загадке. Помнишь, я думал, что в Bootstrap flex совсем другой и CSS можно забыть? Увы, я ошибся. Посмотри на карточку: внутри каждого слова — то же правило CSS. d-flex — это display flex, justify-content-between — это space-between. Bootstrap просто дал им короткие имена!',
-        'Back to our riddle. Remember, I thought flex in Bootstrap was completely different and CSS could be forgotten? Sadly, I was wrong. Look at the card: inside every word is the same CSS rule. d-flex is display flex, justify-content-between is space-between. Bootstrap just gave them short names!'), k: 'riddle' },
-      { text: L3("Shapka qatorda turibdi, rasmlar orasida esa joy bor. Qarang, mana sizning shapkangiz!", 'Шапка в ряд, а между фото есть место. Смотри, вот твоя шапка!', 'The header is in a row, and the photos have room between them. Look, here’s your header!'), k: null },
+      { text: L3("Topishmoqqa qaytamiz. Men Bootstrapda flex boshqacha deb o'ylagandim. Adashibman! d-flex bu display flex, Bootstrap unga qisqa nom bergan, xolos.", "Вернёмся к загадке. Я думал, во Bootstrap flex другой. Ошибся! d-flex — это display flex, Bootstrap просто дал ему короткое имя.", "Back to the riddle. I thought flex in Bootstrap was different. I was wrong! d-flex is display flex; Bootstrap just gave it a short name."), k: 'riddle' },
+      { text: L3("Mana, sizning shapkangiz!", 'Вот твоя шапка!', 'Here’s your header!'), k: null },
       { text: L3("d-flex bloklarni qatorga tizadi. U bo'lmasa, qolgan so'zlar ishlamaydi.", 'd-flex выстраивает блоки в ряд. Без него остальные слова не работают.', 'd-flex lines blocks up in a row. Without it, the other words don’t work.'), k: 'flex' },
-      { text: L3("justify-content bloklarni bosh o'q bo'ylab, align-items esa ko'ndalang o'q bo'ylab joylaydi.", 'justify-content расставляет блоки по главной оси, а align-items — по поперечной.', 'justify-content arranges blocks along the main axis, align-items along the cross axis.'), k: 'axes' },
-      { text: L3("gap oraliq beradi, raqamini jadvaldan olamiz. Telefonda esa flex-wrap yordam beradi.", 'gap даёт расстояние, число берём из таблицы. А на телефоне помогает flex-wrap.', 'gap adds spacing, and we take the number from the table. On a phone, flex-wrap helps.'), k: 'gap' },
-      { text: L3("Bu so'zlarning hammasi saytda, Utilities bo'limida turibdi.", 'Всё это — на сайте, в разделе Utilities.', 'It’s all on the site, in Utilities.'), k: 'site' },
+      { text: L3("justify-content bloklarni asosiy o'q bo'ylab, align-items esa ko'ndalang o'q bo'ylab joylaydi.", 'justify-content расставляет блоки по главной оси, а align-items — по поперечной.', 'justify-content arranges blocks along the main axis, align-items along the cross axis.'), k: 'axes' },
+      { text: L3("gap oraliq beradi, flex-wrap esa sig'maganini pastga tushiradi.", "gap даёт расстояние, а flex-wrap переносит то, что не влезло.", "gap adds spacing, and flex-wrap moves down what doesn’t fit."), k: 'gap' },
+      { text: L3("Hammasi saytda, Utilities bo'limida.", "Всё — на сайте, в Utilities.", "It’s all on the site, in Utilities."), k: 'site' },
       { text: L3("Tabriklayman! Endi bloklarni qatorga tizib, joy-joyiga qo'ya olasiz. Keyingi darsda kartochkalar yasaymiz. Ko'rishguncha!", 'Ура! Теперь ты умеешь выстраивать блоки в ряд и расставлять их. На следующем уроке будем делать карточки. До встречи!', 'Hooray! Now you can line blocks up and arrange them. Next time we’ll make cards. See you!'), k: null }
     ],
     roles: {

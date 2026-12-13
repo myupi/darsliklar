@@ -68,18 +68,9 @@ export default {
     next: { uz: 'Keyingi dars: moslashuvchan ustunlar md:col-4', ru: 'Следующий урок: адаптивные колонки md:col-4', en: 'Next lesson: responsive columns md:col-4' },
     roles: true,
     say: [
-      { k: 'cont', text: {
-        uz: "Mana, noutbukda sahifamiz chiroyli turibdi. container uni o'rtaga yig'di va kengligini cheklab qo'ydi.",
-        ru: 'Вот и наша страница на ноутбуке выглядит красиво. container собрал её посередине и ограничил ширину.',
-        en: 'There, our page looks nice on a laptop. container gathered it in the middle and limited its width.' } },
-      { k: 'grid', text: {
-        uz: "Ichkarida row qator yasadi, col so'zlari esa ustunga aylandi. col so'zidan keyingi raqam ustun o'n ikki bo'lakdan nechtasini olishini aytadi.",
-        ru: 'Внутри row сделал ряд, а col стали колонками. Число говорит, сколько частей из 12 занимает колонка.',
-        en: 'Inside, row made a row and col became the columns. The number says how many of the 12 parts a column takes.' } },
-      { k: null, text: {
-        uz: "Lekin sayt faqat noutbukda ochilmaydi-ku. Telefonda bu uchta ustun qanaqa ko'rinarkin? Sizningcha, ular sig'adimi? Keyingi darsda shuni bilib olamiz.",
-        ru: 'Но ведь сайт открывают не только на ноутбуке. Как думаешь, как эти три колонки будут выглядеть на телефоне? Поместятся ли? Узнаем в следующий раз.',
-        en: 'But a site isn’t only opened on a laptop. How do you think these three columns will look on a phone? Will they fit? We’ll find out next time.' } }
+      { k: 'cont', text: { uz: "Noutbukda sahifa chiroyli: container uni o'rtaga yig'di.", ru: "На ноутбуке страница красивая: container собрал её посередине.", en: "The page looks good on a laptop: container centered it." } },
+      { k: 'grid', text: { uz: "row qator yasadi, col esa ustun: raqami o'n ikki bo'lakdan nechtasini olishni aytadi.", ru: "row сделал ряд, col — колонки: число говорит, сколько частей из двенадцати взять.", en: "row made a row, col the columns: the number says how many of twelve parts to take." } },
+      { k: null, text: { uz: "Telefonda-chi? Uchta ustun unga sig'armikan? Keyingi darsda bilamiz.", ru: "А на телефоне? Поместятся ли три колонки? Узнаем на следующем уроке.", en: "And on a phone? Will three columns fit? We’ll find out next lesson." } }
     ]
   },
   h2: {

@@ -137,12 +137,12 @@ C.t4 = {
 C.e1 = {
   eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
   say: [
-    { k: null, text: L3("Mana, to'rtta robot ham o'z kartochkasiga qaytdi! Ularni bittalab siz yig'dingiz, rahmat!", 'Все четыре робота снова в своих карточках! Ты собрал их по одной, спасибо!', 'All four robots are back in their cards! You put them together one by one, thank you!') },
-    { k: 'a', text: L3("Ramkani card so'zi beradi. Usiz rasm ham, matn ham sahifada sochilib yotadi.", 'Рамку даёт слово card. Без него фото и текст рассыпаны по странице.', 'The word card gives the frame. Without it the photo and the text are scattered on the page.') },
-    { k: 'b', text: L3("Matnni chetdan card-body uzoqlashtiradi. card-title va card-text esa shunchaki nom, ular joy bermaydi.", 'Текст от краёв отодвигает card-body. А card-title и card-text — просто имена.', 'card-body moves the text off the edges. card-title and card-text are just names.') },
-    { k: 'c', text: L3("card-img-top rasmni kartochka tepasiga qo'yadi va uning kengligiga moslaydi.", 'card-img-top ставит фото наверх карточки и подгоняет под её ширину.', 'card-img-top puts the photo on top of the card and fits it to the card’s width.') },
-    { k: 'd', text: L3("Saytdan olingan misolni albatta moslaysiz: rasm fayli, ism, ta'rif va tugma yozuvi o'zingizniki bo'ladi.", 'Пример с сайта всегда подгоняешь: файл фото, имя, описание и надпись на кнопке будут твоими.', 'You always adapt an example from the site: the photo file, the name, the description and the button label become yours.') },
-    { k: null, text: L3("Hozircha hamma kartochkalar oppoq turibdi. Keyingi darsda ularni bo'yaymiz va qatorga teramiz. Qani, davom etamiz!", 'Пока все карточки белые. На следующем уроке раскрасим их и поставим в ряд. Идём дальше!', 'For now all the cards are white. In the next lesson we’ll color them and line them up. Let’s go on!') }
+    { k: null, text: L3("To'rtta robot ham kartochkasiga qaytdi! Ularni siz yig'dingiz.", "Все четыре робота вернулись в карточки! Их собрал ты.", "All four robots are back in their cards! You built them.") },
+    { k: 'a', text: L3("Ramkani card so'zi beradi.", "Рамку даёт слово card.", "The card word gives the border.") },
+    { k: 'b', text: L3("card-body matnni chetdan uzoqlashtiradi, card-title esa shunchaki nom.", "card-body отодвигает текст от края, а card-title — просто имя.", "card-body moves the text off the edge; card-title is just a name.") },
+    { k: 'c', text: L3("card-img-top rasmni tepaga qo'yadi.", "card-img-top ставит фото наверх.", "card-img-top puts the photo on top.") },
+    { k: 'd', text: L3("Misolni moslaysiz: rasm, ism, ta'rif va tugma sizniki bo'ladi.", "Пример настраиваешь: фото, имя, описание и кнопка — твои.", "You adjust the example: the photo, name, description and button are yours.") },
+    { k: null, text: L3("Keyingi darsda kartochkalarni bo'yab, qatorga teramiz. Davom etamiz!", "На следующем уроке покрасим карточки и выстроим их в ряд. Продолжаем!", "Next lesson we color the cards and line them up. Let’s keep going!") }
   ],
   roles: {
     a: L3("card: ramka", 'card: рамка', 'card: the frame'),

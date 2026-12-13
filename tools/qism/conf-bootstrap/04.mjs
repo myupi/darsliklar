@@ -23,9 +23,9 @@ const textFixes = [
   ['Now our robots’ photos. d-flex lined them up, but they’re stuck together. We need some space. Watch.', 'They need some space. The word gap gives it. Watch.'],
   // Итог части 2: карточка «внутри Bootstrap» горит и на gap (разгадка перенесена в E1).
   ["on={curK === 'riddle'}", "on={curK === 'riddle' || curK === 'gap'}"],
-  ["Qarang, mana sizning shapkangiz!", "Shapka qatorda turibdi, rasmlar orasida esa joy bor. Qarang, mana sizning shapkangiz!"],
-  ['Смотри, вот твоя шапка!', 'Шапка в ряд, а между фото есть место. Смотри, вот твоя шапка!'],
-  ['Look, here’s your header!', 'The header is in a row, and the photos have room between them. Look, here’s your header!'],
+  ["Qarang, mana sizning shapkangiz!", "Mana, sizning shapkangiz!"],
+  ['Смотри, вот твоя шапка!', 'Вот твоя шапка!'],
+  ['Look, here’s your header!', 'Here’s your header!'],
   ["Siz to'rtinchi darsni tugatdingiz.", "Endi bloklarni qatorga tizib, joy-joyiga qo'ya olasiz."],
   ['Ты прошёл четвёртый урок.', 'Теперь ты умеешь выстраивать блоки в ряд и расставлять их.'],
   ['You finished the fourth lesson.', 'Now you can line blocks up and arrange them.']
@@ -64,26 +64,14 @@ export default {
     next: { uz: 'Keyingi dars: gap va flex-wrap', ru: 'Следующий урок: gap и flex-wrap', en: 'Next lesson: gap and flex-wrap' },
     roles: true,
     say: [
-      { k: 'riddle', text: {
-        uz: "Dars boshidagi topishmoqni eslaysizmi? Men Bootstrapda flex butunlay boshqacha, CSS darslarini unutsa bo'ladi deb o'ylagandim. Mana javobi: adashibman! Kartochkaga qarang: har bir so'z ichida CSS darsidagi o'sha qoida turibdi. d-flex aslida display flex, justify-content-between esa space-between bo'ladi. Bootstrap ularga qisqa nom bergan, xolos!",
-        ru: 'Помнишь загадку в начале урока? Я думал, что в Bootstrap flex совсем другой и CSS можно забыть. Вот и ответ: я ошибся! Посмотри на карточку: внутри каждого слова — то же правило CSS. d-flex — это display flex, justify-content-between — это space-between. Bootstrap просто дал им короткие имена!',
-        en: 'Remember the riddle from the start of the lesson? I thought flex in Bootstrap was completely different and CSS could be forgotten. Here’s the answer: I was wrong! Look at the card: inside every word is the same CSS rule. d-flex is display flex, justify-content-between is space-between. Bootstrap just gave them short names!' } },
+      { k: 'riddle', text: { uz: "Topishmoqqa qaytamiz. Men Bootstrapda flex boshqacha deb o'ylagandim. Adashibman! d-flex bu display flex, Bootstrap unga qisqa nom bergan, xolos.", ru: "Вернёмся к загадке. Я думал, во Bootstrap flex другой. Ошибся! d-flex — это display flex, Bootstrap просто дал ему короткое имя.", en: "Back to the riddle. I thought flex in Bootstrap was different. I was wrong! d-flex is display flex; Bootstrap just gave it a short name." } },
       { k: 'flex', text: {
         uz: "d-flex bloklarni qatorga tizadi. U bo'lmasa, qolgan so'zlar ishlamaydi.",
         ru: 'd-flex выстраивает блоки в ряд. Без него остальные слова не работают.',
         en: 'd-flex lines blocks up in a row. Without it, the other words don’t work.' } },
-      { k: 'axes', text: {
-        uz: "justify-content bosh o'q bo'ylab joylaydi, align-items esa ko'ndalang o'q bo'ylab, xuddi CSS darsidagidek.",
-        ru: 'justify-content расставляет по главной оси, а align-items — по поперечной, как в CSS.',
-        en: 'justify-content arranges along the main axis and align-items along the cross axis, just like in CSS.' } },
-      { k: 'site', text: {
-        uz: "Hamma so'zni saytdagi Utilities bo'limidan, Justify content va Align items sahifalaridan oldik.",
-        ru: 'Все слова мы взяли с сайта, из раздела Utilities: со страниц Justify content и Align items.',
-        en: 'We took all the words from the site, from Utilities: from the Justify content and Align items pages.' } },
-      { k: null, text: {
-        uz: "Shapka tayyor! Lekin saytda robotlarimizning uchta rasmi ham bor. Ularni ham d-flex bilan bir qatorga tizsam, nima bo'larkin? Sizningcha, ular qanday turadi?",
-        ru: 'Шапка готова! Но на сайте есть ещё три фото наших роботов. Как думаешь, что будет, если выстроить их в ряд тоже через d-flex? Как они будут стоять?',
-        en: 'The header is ready! But the site also has three photos of our robots. What do you think happens if I line them up in a row with d-flex too? How will they stand?' } }
+      { k: 'axes', text: { uz: "justify-content asosiy o'q, align-items esa ko'ndalang o'q bo'ylab joylaydi.", ru: "justify-content расставляет по главной оси, align-items — по поперечной.", en: "justify-content places along the main axis, align-items along the cross axis." } },
+      { k: 'site', text: { uz: "So'zlarning hammasi saytda, Utilities bo'limida.", ru: "Все слова — на сайте, в разделе Utilities.", en: "All the words are on the site, in Utilities." } },
+      { k: null, text: { uz: "Shapka tayyor! Robotlar rasmlarini ham d-flex bilan tizsak, ular qanday turarkin?", ru: "Шапка готова! А если выстроить через d-flex и фото роботов — как они встанут?", en: "The header’s done! If we line up the robot photos with d-flex too, how will they sit?" } }
     ]
   },
   h2: {

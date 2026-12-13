@@ -70,14 +70,8 @@ export default {
     next: { uz: "Keyingi dars: galochka, doiracha va yoqib-o'chirgich", ru: 'Следующий урок: галочка, кружок и переключатель', en: 'Next lesson: checkbox, radio and switch' },
     roles: true,
     say: [
-      { k: 'riddle', text: {
-        uz: "Esingizdami, men har bir maydon turiga o'z so'zi kerak deb o'ylagandim? Mana, javob. Oddiy maydon, ro'yxat va katta maydon: uchalasida ham bitta so'z bor, form-control. Adashganimni tan olaman: yodlash uchun bitta so'z yetarli ekan!",
-        ru: 'Помнишь, я думал, что каждому виду поля нужно своё слово? Вот и ответ. У обычного поля, списка и большого поля одно слово — form-control. Я ошибся: учить надо всего одно слово!',
-        en: 'Remember, I thought each kind of field needed its own word? Here’s the answer. The plain field, the list and the big field all use one word, form-control. I was wrong: there’s just one word to learn!' } },
-      { k: null, text: {
-        uz: "Qarang, mana sizning formangiz: unda ism, telefon, guruh va izoh maydonlari bor!",
-        ru: 'Смотри, вот твоя форма: имя, телефон, группа и поле для комментария!',
-        en: 'Look, here’s your form: a name, a phone, a group and a comment field!' } },
+      { k: 'riddle', text: { uz: "Esingizdami, men har bir maydonga o'z so'zi kerak deb o'ylagandim? Adashibman! Maydon, ro'yxat va katta maydon: uchalasiga bitta form-control.", ru: "Помнишь, я думал, каждому полю нужно своё слово? Ошибся! Поле, список и большое поле: всем одно form-control.", en: "Remember, I thought every field needed its own word? I was wrong! A field, a list and a big field all get one form-control." } },
+      { k: null, text: { uz: "Qarang, mana sizning formangiz!", ru: "Смотри, вот твоя форма!", en: "Look, here’s your form!" } },
       { k: 'ctl', text: {
         uz: "form-control maydonni, ro'yxatni va katta maydonni chiroyli qiladi.",
         ru: 'form-control делает красивыми поле, список и большое поле.',
@@ -86,14 +80,8 @@ export default {
         uz: "form-label yozuv ostiga ozgina joy qo'shadi: yozuv maydonga yopishmaydi.",
         ru: 'form-label добавляет отступ под подписью: она не прилипает к полю.',
         en: 'form-label adds space under the label, so it doesn’t stick to the field.' } },
-      { k: 'site', text: {
-        uz: "Maydonlarni ham saytdan oldik: Forms bo'limida Form control sahifasi bor. Misolni nusxalaysiz va yozuvini o'zingizga moslaysiz.",
-        ru: 'Поля мы тоже взяли с сайта: в разделе Forms есть страница Form control. Копируешь пример и подгоняешь подпись под себя.',
-        en: 'We took the fields from the site too: Forms has a Form control page. You copy the example and make the label your own.' } },
-      { k: null, text: {
-        uz: "Lekin forma faqat maydonlardan iborat emas-ku! Unga galochka, doiracha va yoqib-o'chirgich ham kerak. Ular uchun qanaqa so'zlar bor ekan, sizningcha?",
-        ru: 'Но ведь форма состоит не только из полей! Нужны ещё галочка, кружок и переключатель. Как думаешь, какие слова есть для них?',
-        en: 'But a form isn’t only fields! It needs a checkbox, a radio and a switch too. What words do you think they use?' } }
+      { k: 'site', text: { uz: "Maydonlar saytda, Form control sahifasida.", ru: "Поля — на сайте, на странице Form control.", en: "The fields are on the site, on the Form control page." } },
+      { k: null, text: { uz: "Formaga galochka va yoqib-o'chirgich ham kerak. Ularning so'zi qanaqa, sizningcha?", ru: "Форме нужны ещё галочка и переключатель. Какие у них слова, как думаешь?", en: "The form also needs a checkbox and a switch. What words do you think they use?" } }
     ]
   },
   h2: {

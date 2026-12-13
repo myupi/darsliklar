@@ -7256,12 +7256,12 @@ const C = {
   fin: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Hamma sahifalar yana to'r bo'yicha joylashdi! Qarang, bu sizning sahifangiz.", 'Все страницы снова в сетке! Смотри, это твоя страница.', 'All the pages are on the grid again! Look, this is your page.') },
+      { k: null, text: L3("Hamma sahifalar to'r bo'yicha joylashdi! Bu sizning sahifangiz.", "Все страницы снова по сетке! Это твоя страница.", "Every page is back on the grid! This is your page.") },
       { k: 'a', text: L3("container sahifani o'rtaga yig'adi va kengligini cheklaydi.", 'container собирает страницу посередине и ограничивает ширину.', 'container centers the page and limits its width.') },
-      { k: 'b', text: L3("row qator yasaydi, ustunlar esa uning o'n ikki bo'lagini bo'lishadi.", 'row делает ряд, а колонки делят его двенадцать частей.', 'row makes a row, and the columns share its twelve parts.') },
-      { k: 'c', text: L3("md:col-4 kabi so'z ekranga qarab ishlaydi: telefonda ustma-ust, kompyuterda yonma-yon.", 'Слово вроде md:col-4 работает по экрану: на телефоне столбиком, на компьютере рядом.', 'A word like md:col-4 depends on the screen: stacked on a phone, side by side on a computer.') },
-      { k: 'd', text: L3("So'zlar saytning Layout bo'limida turibdi, eski col-md nomlari esa ishlamaydi.", 'Слова — в разделе Layout на сайте, а старые имена col-md не работают.', 'The words are in the Layout section of the site, and old col-md names don’t work.') },
-      { k: null, text: L3("Tabriklayman! Keyingi darsda saytga Navbar degan menyu satrini qo'shamiz. Ko'rishguncha!", 'Поздравляю! На следующем уроке добавим сайту Navbar — строку меню. До встречи!', 'Congratulations! Next lesson we’ll add a Navbar, the site’s menu bar. See you!') }
+      { k: 'b', text: L3("row qator yasaydi, ustunlar o'n ikki bo'lakni bo'lishadi.", "row делает ряд, а колонки делят двенадцать частей.", "row makes a row, and the columns share twelve parts.") },
+      { k: 'c', text: L3("md:col-4 telefonda ustma-ust, kompyuterda yonma-yon turadi.", "md:col-4: на телефоне друг под другом, на компьютере рядом.", "md:col-4: stacked on a phone, side by side on a computer.") },
+      { k: 'd', text: L3("So'zlar Layout bo'limida, eski col-md esa ishlamaydi.", "Слова — в Layout, а старое col-md не работает.", "The words are in Layout, and the old col-md doesn’t work.") },
+      { k: null, text: L3("Tabriklayman! Keyingi darsda Navbar menyu satrini qo'shamiz. Ko'rishguncha!", "Ура! На следующем уроке добавим строку меню Navbar. До встречи!", "Hooray! Next lesson we add a Navbar menu bar. See you!") }
     ],
     roles: {
       a: L3("container: o'rtada", 'container: посередине', 'container: centered'),
@@ -10929,12 +10929,12 @@ C.t4 = {
 C.e1 = {
   eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
   say: [
-    { k: null, text: L3("Mana, to'rtta sahifa ham to'rga qaytdi! Bo'limlar yana yonma-yon turibdi, rahmat!", 'Все четыре страницы снова в сетке! Разделы опять стоят рядом, спасибо!', 'All four pages are back on the grid! The sections stand side by side again, thank you!') },
+    { k: null, text: L3("To'rtta sahifa ham to'rga qaytdi! Bo'limlar yana yonma-yon.", "Все четыре страницы снова в сетке! Разделы опять рядом.", "All four pages are back in the grid! The sections sit side by side again.") },
     { k: 'a', text: L3("container sahifani o'rtaga yig'adi va kengligini cheklaydi.", 'container собирает страницу посередине и ограничивает ширину.', 'container gathers the page in the middle and limits its width.') },
-    { k: 'b', text: L3("row qator yasaydi. Ustunlar faqat uning ichida yonma-yon turadi.", 'row делает ряд. Колонки стоят рядом только внутри него.', 'row makes a row. Columns stand side by side only inside it.') },
-    { k: 'c', text: L3("Qator o'n ikki bo'lakdan iborat. Ustunlar yig'indisi o'n ikkidan oshsa, oxirgisi pastga tushadi.", 'Ряд — это двенадцать частей. Если сумма колонок больше двенадцати, последняя падает вниз.', 'A row is twelve parts. If the columns add up to more than twelve, the last one drops down.') },
-    { k: 'd', text: L3("To'rni saytning Grid sahifasidan nusxalab olasiz, keyin uni o'zingizga moslaysiz.", 'Сетку копируешь со страницы Grid сайта, а потом подгоняешь под себя.', 'You copy the grid from the site’s Grid page, then adapt it to your needs.') },
-    { k: null, text: L3("Kompyuterda hammasi zo'r ko'rinyapti. Telefonda-chi? U yerda uchta ustun siqilib qoladi. Buni keyingi darsda tuzatamiz!", 'На компьютере всё отлично. А на телефоне? Там три колонки сожмутся. Это починим на следующем уроке!', 'Everything looks great on a computer. And on a phone? There the three columns get squeezed. We’ll fix that in the next lesson!') }
+    { k: 'b', text: L3("row qator yasaydi, ustunlar esa uning ichida turadi.", "row делает ряд, а колонки стоят внутри него.", "row makes a row, and the columns sit inside it.") },
+    { k: 'c', text: L3("Qator o'n ikki bo'lak: yig'indi oshsa, oxirgi ustun pastga tushadi.", "В ряду двенадцать частей: больше — последняя колонка уйдёт вниз.", "A row has twelve parts: go over and the last column drops down.") },
+    { k: 'd', text: L3("To'rni Grid sahifasidan nusxalab, moslaysiz.", "Сетку копируешь со страницы Grid и настраиваешь.", "You copy the grid from the Grid page and adjust it.") },
+    { k: null, text: L3("Telefonda esa uchta ustun siqilib qoladi. Buni keyingi darsda tuzatamiz!", "А на телефоне три колонки сжимаются. Исправим на следующем уроке!", "On a phone three columns get squeezed. We’ll fix that next lesson!") }
   ],
   roles: {
     a: L3("container: o'rtada", 'container: посередине', 'container: centered'),

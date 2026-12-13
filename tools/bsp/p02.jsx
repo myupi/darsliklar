@@ -290,11 +290,11 @@ const C = {
   fin: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Hamma sahifalarning ranglari qaytdi! Qarang, bu sizning jamoangiz sahifasi.", 'Все страницы снова в цвете! Смотри, это страница твоей команды.', 'All the pages have their colors back! Look, this is your team’s page.') },
+      { k: null, text: L3("Hamma sahifalarning ranglari qaytdi! Bu sizning jamoangiz sahifasi.", "Цвета вернулись на все страницы! Это страница твоей команды.", "The colors are back on every page! This is your team’s page.") },
       { k: 'a', text: L3("Tugma ikki so'zdan yasaladi: oldin uslub, keyin rang.", 'Кнопка — это два слова: сначала стиль, потом цвет.', 'A button is two words: first the style, then the color.') },
-      { k: 'b', text: L3("Rang so'zi hamma joyda bitta: success hamisha yashil, danger hamisha qizil.", 'Слово цвета везде одно: success всегда зелёный, danger всегда красный.', 'A color word is the same everywhere: success is always green, danger is always red.') },
+      { k: 'b', text: L3("Rang so'zi hamma joyda bitta: success yashil, danger qizil.", "Слово цвета везде одно: success — зелёный, danger — красный.", "A color word is the same everywhere: success is green, danger is red.") },
       { k: 'c', text: L3("fg harflarni bo'yaydi, bg esa fonni.", 'fg красит буквы, а bg — фон.', 'fg colors the letters, and bg colors the background.') },
-      { k: 'd', text: L3("So'zlarni saytdan olamiz. Eski darslikdagi nomlar oltinchi versiyada ishlamaydi.", 'Слова берём с сайта. Имена из старых учебников в шестой версии не работают.', 'We take the words from the site. Names from old tutorials don’t work in version six.') },
+      { k: 'd', text: L3("So'zlarni saytdan olamiz: eski nomlar ishlamaydi.", "Слова берём с сайта: старые имена не работают.", "We take words from the site: old names don’t work.") },
       { k: null, text: L3("Tabriklayman! Keyingi darsda yuklanish belgilari va rasmlar bilan ishlaymiz. Ko'rishguncha!", 'Поздравляю! На следующем уроке поработаем со знаками загрузки и картинками. До встречи!', 'Congratulations! Next lesson we’ll work with loading signs and pictures. See you!') }
     ],
     roles: {

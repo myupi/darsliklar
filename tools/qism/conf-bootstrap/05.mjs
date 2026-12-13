@@ -78,22 +78,13 @@ export default {
     next: { uz: 'Keyingi dars: kartochka rangi va kartochkalar qatori', ru: 'Следующий урок: цвет карточки и ряд карточек', en: 'Next lesson: card color and a row of cards' },
     roles: true,
     say: [
-      { k: 'riddle', text: {
-        uz: "Endi topishmoqqa qaytamiz. Esingizdami, men har bir bo'lakka alohida class kerak, aks holda kartochka buziladi deb o'ylagandim? Afsuski, adashibman. Kartochkani ikkita class ushlab turadi: card va card-body. card-title va card-text esa oltinchi versiyada shunchaki nom bo'lib qolgan. Buni tajribada o'z ko'zimiz bilan ko'rdik.",
-        ru: 'Вернёмся к загадке. Помнишь, я думал, что каждому кусочку нужен свой class, иначе карточка развалится? Увы, я ошибся. Карточку держат два class: card и card-body. А card-title и card-text в шестой версии — просто имена, мы видели это в опыте.',
-        en: 'Back to our riddle. Remember, I thought every piece needed its own class or the card would fall apart? Sadly, I was wrong. Two classes hold a card together: card and card-body. And in version six card-title and card-text are just names, as we saw in the experiment.' } },
-      { k: 'parts', text: {
-        uz: "Kartochkada card ramka beradi, card-img-top rasmni tepaga qo'yadi, card-body esa ichkarida joy qoldiradi.",
-        ru: 'Карточка: card — рамка, card-img-top — фото, card-body — место внутри.',
-        en: 'A card: card is the frame, card-img-top the photo, card-body the inner space.' } },
+      { k: 'riddle', text: { uz: "Topishmoqqa qaytamiz. Men har bir bo'lakka alohida class kerak deb o'ylagandim. Adashibman! Kartochkani ikkita class ushlab turadi: card va card-body.", ru: "Вернёмся к загадке. Я думал, каждой детали нужен свой class. Ошибся! Карточку держат два class: card и card-body.", en: "Back to the riddle. I thought every piece needed its own class. I was wrong! Two classes hold the card: card and card-body." } },
+      { k: 'parts', text: { uz: "card ramka beradi, card-img-top rasmni tepaga qo'yadi, card-body esa joy qoldiradi.", ru: "card даёт рамку, card-img-top ставит фото наверх, card-body оставляет место.", en: "card gives the border, card-img-top puts the photo on top, card-body leaves room." } },
       { k: 'copy', text: {
         uz: "Saytdan nusxalab, src, matn va tugma rangini o'zimizga moslaymiz.",
         ru: 'Копируем с сайта и подгоняем src, текст и цвет кнопки под себя.',
         en: 'We copy from the site and adapt src, the text and the button color.' } },
-      { k: null, text: {
-        uz: "Lekin hozircha kartochka bitta, ramkasi ham oddiy. Saytimizda uchta robot bor-ku! Sizningcha, kartochkani qanday bo'yash mumkin? Uchalasini yonma-yon qanday qo'yamiz? Keyingi darsda shuni ko'ramiz.",
-        ru: 'Но пока карточка одна, и рамка у неё обычная. А на сайте три робота! Как думаешь, как покрасить карточку? И как поставить все три рядом? Узнаем в следующий раз.',
-        en: 'But for now there’s just one card, with a plain frame. And the site has three robots! How do you think we can color a card? And how do we put all three side by side? We’ll see next time.' } }
+      { k: null, text: { uz: "Kartochka hozircha bitta, robotlar esa uchta. Ularni qanday bo'yab, yonma-yon qo'yamiz? Keyingi darsda ko'ramiz.", ru: "Карточка пока одна, а роботов три. Как их покрасить и поставить рядом? Увидим на следующем уроке.", en: "There’s one card so far, but three robots. How do we color them and line them up? We’ll see next lesson." } }
     ]
   },
   h2: {

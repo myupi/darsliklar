@@ -7285,12 +7285,12 @@ const C = {
   fin: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Galereya yana chiroyli, telefonda ham! Qarang, bu sizning sahifangiz.", 'Галерея снова красивая, и на телефоне тоже! Смотри, это твоя страница.', 'The gallery looks great again, on a phone too! Look, this is your page.') },
-      { k: 'a', text: L3("Bootstrap 6 rasmni o'zi kichraytirmaydi. img-fluid bitta rasmni har qanday ekranga sig'diradi.", 'Bootstrap 6 сам фото не уменьшает. img-fluid вписывает одно фото в любой экран.', 'Bootstrap 6 doesn’t shrink photos by itself. img-fluid fits one photo into any screen.') },
-      { k: 'b', text: L3("Burchak so'zlari rounded bilan boshlanadi: circle doira beradi, pill esa kapsula beradi.", 'Слова для углов начинаются с rounded: circle даёт круг, pill — капсулу.', 'Corner words start with rounded: circle makes a circle, pill a capsule.') },
+      { k: null, text: L3("Galereya yana chiroyli, telefonda ham! Bu sizning sahifangiz.", "Галерея снова красивая, и на телефоне тоже! Это твоя страница.", "The gallery looks great again, on a phone too! This is your page.") },
+      { k: 'a', text: L3("Bootstrap 6 rasmni o'zi kichraytirmaydi: buni img-fluid qiladi.", "Bootstrap 6 сам фото не уменьшает: это делает img-fluid.", "Bootstrap 6 doesn’t shrink photos by itself: img-fluid does.") },
+      { k: 'b', text: L3("rounded-circle doira, rounded-pill esa kapsula beradi.", "rounded-circle даёт круг, а rounded-pill — капсулу.", "rounded-circle makes a circle, rounded-pill a capsule.") },
       { k: 'c', text: L3("Spinner va placeholder odamga kutish kerakligini aytadi.", 'Спиннер и заглушка говорят человеку, что нужно немного подождать.', 'A spinner and a placeholder tell people to wait a moment.') },
-      { k: 'd', text: L3("So'zlarni saytdan olamiz: img-responsive va img-circle kabi eski nomlar ishlamaydi.", 'Слова берём с сайта: старые имена вроде img-responsive и img-circle не работают.', 'We take words from the site: old names like img-responsive and img-circle don’t work.') },
-      { k: null, text: L3("Tabriklayman! Keyingi darsda Flex bilan ishlaymiz: narsalarni yonma-yon qo'yamiz. Ko'rishguncha!", 'Поздравляю! На следующем уроке поработаем с Flex: будем ставить вещи в ряд. До встречи!', 'Congratulations! Next lesson we’ll work with Flex and put things in a row. See you!') }
+      { k: 'd', text: L3("Eski img-responsive va img-circle ishlamaydi: so'zni saytdan oling.", "Старые img-responsive и img-circle не работают: бери слово с сайта.", "The old img-responsive and img-circle don’t work: take the word from the site.") },
+      { k: null, text: L3("Tabriklayman! Keyingi darsda Flex bilan narsalarni yonma-yon qo'yamiz. Ko'rishguncha!", "Ура! На следующем уроке поставим вещи в ряд через Flex. До встречи!", "Hooray! Next lesson we line things up with Flex. See you!") }
     ],
     roles: {
       a: L3("img-fluid: ekranga sig'adi", 'img-fluid: помещается в экран', 'img-fluid: fits the screen'),
@@ -10959,12 +10959,12 @@ Object.assign(C, {
   e1: {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
-      { k: null, text: L3("Mana, galereyaning to'rtta sahifasi ham joyida! Rasmlar telefonga sig'di, burchaklari ham chiroyli.", 'Все четыре страницы галереи на месте! Фото помещаются в телефон, и углы красивые.', 'All four gallery pages are back! The photos fit the phone, and the corners look nice.') },
-      { k: 'a', text: L3("img-fluid rasmni ekran kengligiga moslaydi. Shuning uchun bitta rasm har qanday telefonga sig'adi.", 'img-fluid подгоняет фото под ширину экрана. Поэтому одно фото помещается в любой телефон.', 'img-fluid fits a photo to the screen width. That’s why one photo fits any phone.') },
-      { k: 'b', text: L3("Burchak so'zlari rounded bilan boshlanadi. Oddiy rounded burchakni biroz yumaloq qiladi.", 'Слова для углов начинаются с rounded. Простое rounded чуть скругляет углы.', 'Corner words start with rounded. Plain rounded rounds the corners a little.') },
-      { k: 'c', text: L3("Doira kerak bo'lsa, rounded-circle yoziladi. Kapsula uchun esa rounded-pill bor.", 'Нужен круг — пишут rounded-circle. А для капсулы есть rounded-pill.', 'If you need a circle, you write rounded-circle. For a capsule there’s rounded-pill.') },
-      { k: 'd', text: L3("Misolni saytdan olib, o'zingizga moslashtirdingiz: src atributiga o'z faylingizni yozdingiz.", 'Пример ты взял с сайта и настроил под себя: вписал в src свой файл.', 'You took the example from the site and made it yours: you wrote your own file in src.') },
-      { k: null, text: L3("Barakalla! Keyingi darsda sahifa yuklanayotgan paytni bezaymiz: spinner va kulrang chiziq qo'yamiz. Qani, davom etamiz!", 'Молодец! На следующем уроке оформим момент, когда страница загружается: поставим спиннер и серую полоску. Идём дальше!', 'Well done! In the next lesson we’ll style the moment while the page loads: a spinner and a grey bar. Let’s go on!') }
+      { k: null, text: L3("Galereyaning to'rtta sahifasi joyida: rasmlar telefonga sig'di!", "Все четыре страницы галереи на месте: фото поместились в телефон!", "All four gallery pages are back: the photos fit the phone!") },
+      { k: 'a', text: L3("img-fluid bitta rasmni har qanday telefonga sig'diradi.", "img-fluid вписывает одно фото в любой телефон.", "img-fluid makes one photo fit any phone.") },
+      { k: 'b', text: L3("rounded burchakni biroz yumaloq qiladi.", "rounded слегка скругляет углы.", "rounded softly rounds the corners.") },
+      { k: 'c', text: L3("Doiraga rounded-circle, kapsulaga rounded-pill.", "Для круга — rounded-circle, для капсулы — rounded-pill.", "rounded-circle for a circle, rounded-pill for a capsule.") },
+      { k: 'd', text: L3("Misolni saytdan olib, src atributiga o'z faylingizni yozdingiz.", "Ты взял пример с сайта и вписал в src свой файл.", "You took the example from the site and put your own file in src.") },
+      { k: null, text: L3("Barakalla! Keyingi darsda spinner va kulrang chiziqlar qo'yamiz. Davom etamiz!", "Молодец! На следующем уроке поставим спиннер и серые полоски. Продолжаем!", "Well done! Next lesson we add a spinner and gray bars. Let’s keep going!") }
     ],
     roles: {
       a: L3("img-fluid: telefonga sig'adi", 'img-fluid: помещается в телефон', 'img-fluid: fits the phone'),

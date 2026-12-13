@@ -7301,11 +7301,11 @@ const C = {
     eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
     say: [
       { k: null, text: L3("Hamma karusellar yana aylanyapti! Qarang, bu sizning albomingiz.", 'Все карусели снова листаются! Смотри, это твой альбом.', 'All the carousels slide again! Look, this is your album.') },
-      { k: 'a', text: L3("Karusel uchta qutidan iborat: carousel, ichida carousel-inner, unda har bir surat carousel-item.", 'Карусель — это три коробки: carousel, внутри carousel-inner, а в ней каждое фото — carousel-item.', 'A carousel is three boxes: carousel, inside it carousel-inner, and in that each photo is a carousel-item.') },
+      { k: 'a', text: L3("carousel, carousel-inner va har bir surat uchun carousel-item.", "carousel, carousel-inner и carousel-item у каждого фото.", "carousel, carousel-inner and a carousel-item for each photo.") },
       { k: 'b', text: L3("active boshlanadigan suratni ko'rsatadi, u bitta bo'ladi.", 'active показывает начальное фото, оно одно.', 'active marks the starting photo, and there’s only one.') },
-      { k: 'c', text: L3("Tugmaga data-bs-slide va data-bs-target kerak, data-bs-target ichida esa panjara va karuselning id atributidagi nom turadi.", 'Кнопке нужны data-bs-slide и data-bs-target, а в data-bs-target стоят решётка и id карусели.', 'A button needs data-bs-slide and data-bs-target, and data-bs-target holds a hash and the carousel’s id.') },
-      { k: 'd', text: L3("Tugmalarni script qatori ishlatadi. data-bs-ride esa eski misollarda uchraydi, o'zi aylanishi uchun data-bs-autoplay kerak.", 'Кнопки оживляет строка script. А data-bs-ride — старое имя, чтобы листалась сама, нужно data-bs-autoplay.', 'The script line brings the buttons to life. And data-bs-ride is an old name: for autoplay use data-bs-autoplay.') },
-      { k: null, text: L3("Tabriklayman! Keyingi darsda menyu va oyna yasaymiz: ular ham tugma bosilganda ochiladi. Ko'rishguncha!", 'Поздравляю! На следующем уроке сделаем меню и окно: они тоже открываются по нажатию кнопки. До встречи!', 'Congratulations! Next lesson we’ll build a menu and a dialog: they also open when you tap a button. See you!') }
+      { k: 'c', text: L3("Tugmaga data-bs-slide va data-bs-target kerak, unda panjara va karusel id nomi.", "Кнопке нужны data-bs-slide и data-bs-target, в нём — решётка и id карусели.", "A button needs data-bs-slide and data-bs-target, holding a hash and the carousel id.") },
+      { k: 'd', text: L3("Tugmalarni script ishlatadi. Eski data-bs-ride o'rniga data-bs-autoplay yoziladi.", "Кнопки работают от script. Вместо старого data-bs-ride пишут data-bs-autoplay.", "The script runs the buttons. Instead of the old data-bs-ride we write data-bs-autoplay.") },
+      { k: null, text: L3("Tabriklayman! Keyingi darsda menyu va oyna yasaymiz. Ko'rishguncha!", "Ура! На следующем уроке сделаем меню и окно. До встречи!", "Hooray! Next lesson we make a menu and a window. See you!") }
     ],
     roles: {
       a: L3("carousel · inner · item", 'carousel · inner · item', 'carousel · inner · item'),
@@ -10986,12 +10986,12 @@ C.t4 = {
 C.e1 = {
   eyebrow: L3("Xulosa", 'Вывод', 'Summary'),
   say: [
-    { k: null, text: L3("Mana, to'rtala karusel yana aylanyapti! Buni siz yozgan so'zlar qildi, rahmat!", 'Все четыре карусели снова листаются! Это сделали твои слова, спасибо!', 'All four carousels slide again! Your words did it, thank you!') },
-    { k: 'a', text: L3("Karusel uchta qutidan yig'iladi: tashqisi carousel, ichida carousel-inner, har bir surat esa carousel-item.", 'Карусель собирается из трёх коробок: снаружи carousel, внутри carousel-inner, а каждое фото — carousel-item.', 'A carousel is built from three boxes: carousel outside, carousel-inner inside, and each photo is a carousel-item.') },
-    { k: 'b', text: L3("Qaysi surat birinchi chiqishini active so'zi aytadi. U faqat bitta slaydda turadi.", 'Какое фото покажется первым, говорит слово active. Оно стоит только у одного слайда.', 'The word active says which photo shows first. It sits on just one slide.') },
-    { k: 'c', text: L3("Tugmaga ikkita atribut kerak: data-bs-slide qayoqqa surishni aytadi, data-bs-target esa qaysi karuselni.", 'Кнопке нужны два атрибута: data-bs-slide говорит, куда листать, а data-bs-target — какую карусель.', 'A button needs two attributes: data-bs-slide says which way to slide, and data-bs-target says which carousel.') },
-    { k: 'd', text: L3("Saytdan olingan kodni moslash ham kerak: tugmalarga o'z karuselingiz id atributidagi nomni yozasiz.", 'Код с сайта нужно ещё подогнать: кнопкам пишешь id своей карусели.', 'Code from the site needs adapting too: you write your own carousel’s id on the buttons.') },
-    { k: null, text: L3("Barakalla! Keyingi darsda karuselga nuqtalar qo'shishni, uni o'zi aylanadigan va silliq almashadigan qilishni o'rganamiz. Qani, davom etamiz!", 'Молодец! На следующем уроке научимся добавлять карусели точки, делать так, чтобы она листалась сама и плавно меняла фото. Идём дальше!', 'Well done! Next lesson we’ll learn to add dots to the carousel and make it slide by itself and fade smoothly. Let’s go on!') }
+    { k: null, text: L3("To'rtala karusel yana aylanyapti! Rahmat!", "Все четыре карусели снова крутятся! Спасибо!", "All four carousels are spinning again! Thanks!") },
+    { k: 'a', text: L3("Karusel: carousel, ichida carousel-inner, har bir surat esa carousel-item.", "Карусель: carousel, внутри carousel-inner, а каждое фото — carousel-item.", "A carousel: carousel, carousel-inner inside, and each photo a carousel-item.") },
+    { k: 'b', text: L3("active birinchi suratni ko'rsatadi, u bitta bo'ladi.", "active показывает первое фото, он только один.", "active marks the first photo, and there’s only one.") },
+    { k: 'c', text: L3("data-bs-slide qayoqqa, data-bs-target esa qaysi karuselni surishni aytadi.", "data-bs-slide говорит куда, а data-bs-target — какую карусель листать.", "data-bs-slide says which way, and data-bs-target which carousel to move.") },
+    { k: 'd', text: L3("Saytdan olingan kodda id nomini o'zingiznikiga moslaysiz.", "В коде с сайта меняешь id на свой.", "In code from the site you change the id to yours.") },
+    { k: null, text: L3("Barakalla! Keyingi darsda karuselga nuqtalar qo'shamiz va uni o'zi aylantiramiz.", "Молодец! На следующем уроке добавим карусели точки и заставим её крутиться саму.", "Well done! Next lesson we add dots and make the carousel spin by itself.") }
   ],
   roles: {
     a: L3("carousel · inner · item", 'carousel · inner · item', 'carousel · inner · item'),

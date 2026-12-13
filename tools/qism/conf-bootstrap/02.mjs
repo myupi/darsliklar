@@ -33,9 +33,9 @@ const h2Edits = btnEdits.map((e, i) => (i === 0 ? [e[0], "  const cls = 'btn-sol
 
 const textFixes = [
   // Итог части 2 — про то, что ученик сделал в этой части.
-  ["Siz ikkinchi darsni tugatdingiz.", "Siz tugmalarni ham, matn va fon ranglarini ham saytdan o'zingiz olishni o'rgandingiz."],
-  ['Ты прошёл второй урок.', 'Ты научился брать с сайта и кнопки, и цвета текста и фона.'],
-  ['You finished the second lesson.', 'You learned to take buttons and text and background colors from the site yourself.']
+  ["Siz ikkinchi darsni tugatdingiz.", "Siz tugmalarni ham, ranglarni ham saytdan o'zingiz oldingiz."],
+  ['Ты прошёл второй урок.', 'Ты сам взял с сайта и кнопки, и цвета.'],
+  ['You finished the second lesson.', 'You took both buttons and colors from the site yourself.']
 ];
 
 export default {
@@ -79,18 +79,9 @@ export default {
     next: { uz: "Keyingi dars: matn va fon rangi", ru: 'Следующий урок: цвет текста и фона', en: 'Next lesson: text and background color' },
     roles: true,
     say: [
-      { k: 'btn', text: {
-        uz: "Mana, sahifamizda ikkita tugma turibdi. Birinchi so'z tugmaning uslubini beradi: btn-solid bilan uning ichi to'la bo'ladi, btn-outline bilan esa faqat chegarasi rangli. Ikkinchi so'z rangni beradi: theme-success tugmani yashil qiladi.",
-        ru: 'Вот на странице две кнопки. Первое слово даёт кнопке стиль: btn-solid залита, а btn-outline только с рамкой. Второе слово даёт цвет: theme-success — зелёный.',
-        en: 'Here are two buttons on the page. The first word gives a button its style: btn-solid is filled, and btn-outline has only a border. The second word gives the color: theme-success is green.' } },
-      { k: 'site', text: {
-        uz: "Kerakli tugmani saytdan topamiz: Components, keyin Button, keyin Variants. Qatorni belgilab, nusxalaymiz, body ichiga qo'yamiz va yozuvini o'zimizniki qilamiz.",
-        ru: 'Нужную кнопку находим на сайте: Components, потом Button, потом Variants. Выделяем строку, копируем, вставляем в body и меняем надпись на свою.',
-        en: 'We find the button we need on the site: Components, then Button, then Variants. We select the line, copy it, paste it into body and change the label to our own.' } },
-      { k: null, text: {
-        uz: "Lekin menda bir savol bor. Tugmaning rangi uchun theme-success degan so'z bor ekan. Demak, e'lon uchun boshqa so'z, sarlavha uchun yana boshqasi kerakdir? Menimcha, har bir narsaning o'z rang so'zlari bor. Siz nima deb o'ylaysiz? Javobni keyingi darsda sahifaning o'zida ko'ramiz.",
-        ru: 'Но у меня есть вопрос. У кнопки цвет задаётся словом theme-success. Значит, для объявления нужно другое слово, а для заголовка третье? По-моему, у каждой вещи свои слова цвета. А ты как думаешь? Ответ увидим на самой странице в следующем уроке.',
-        en: 'But I have a question. A button’s color is set by the word theme-success. So a notice needs a different word, and a heading a third one? I think every thing has its own color words. What do you think? We’ll see the answer on the page itself in the next lesson.' } }
+      { k: 'btn', text: { uz: "Tugma ikki so'zdan iborat: btn-solid yoki btn-outline uslubni, theme-success esa rangni beradi.", ru: "Кнопка — два слова: btn-solid или btn-outline дают стиль, а theme-success — цвет.", en: "A button is two words: btn-solid or btn-outline give the style, theme-success the color." } },
+      { k: 'site', text: { uz: "Tugmani saytdan olib, yozuvini o'zgartiramiz.", ru: "Кнопку берём с сайта и меняем надпись.", en: "We take the button from the site and change its label." } },
+      { k: null, text: { uz: "Demak, e'lon va sarlavhaga boshqa rang so'zlari kerakdir? Menimcha, har bir narsaning o'z rang so'zi bor. Siz nima deysiz?", ru: "Значит, объявлению и заголовку нужны другие слова цвета? По-моему, у каждой вещи свои. А ты как думаешь?", en: "So the notice and the heading need other color words? I think every thing has its own. What do you think?" } }
     ]
   },
   h2: {

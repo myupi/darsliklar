@@ -83,26 +83,11 @@ export default {
     next: { uz: 'Keyingi dars: Pagination, sahifa raqamlari', ru: 'Следующий урок: Pagination, номера страниц', en: 'Next lesson: Pagination, page numbers' },
     roles: true,
     say: [
-      { k: 'riddle', text: {
-        uz: "Esingizdami, men telefon va noutbuk uchun ikki xil menyu kerak deb o'ylagandim? Mana, telefon: havolalar ☰ tugmasi ortiga yashirinib turibdi. Planshetga o'tsam, xuddi shu menyu qatorga chiqadi. Demak, menyu bitta ekan, adashganimni tan olaman.",
-        ru: 'Помнишь, я думал, что для телефона и ноутбука нужны два разных меню? Вот телефон: ссылки спрятались за кнопку ☰. А на планшете это же самое меню выйдет в ряд. Значит, меню одно, и я ошибся.',
-        en: 'Remember, I thought a phone and a laptop needed two different menus? Here’s the phone: the links hide behind the ☰ button. On a tablet this same menu comes out in a row. So there’s one menu, and I was wrong.' } },
-      { k: 'nav', text: {
-        uz: "Mana planshet, qarang: havolalar o'sha-o'sha, lekin endi qatorda turibdi-ku! Buni md:navbar-expand qiladi: keng ekranda havolalar qatorga chiqadi, tor ekranda esa ☰ ortiga yashirinadi.",
-        ru: 'Вот планшет, смотри: ссылки те же, но теперь стоят в ряд! Всё делает md:navbar-expand: на широком экране ряд, на узком ☰.',
-        en: 'Here’s the tablet, look: the same links, but now they stand in a row! It’s all md:navbar-expand: a row on a wide screen, ☰ on a narrow one.' } },
-      { k: 'drw', text: {
-        uz: "☰ tugmasi havolalar qutisini ochadi. Bu quti drawer deyiladi, ya'ni yon tomondan chiqadigan tortma degani. U ishlashi uchun kod oxirida script qatori turishi kerak.",
-        ru: 'Кнопка ☰ открывает ящик со ссылками. По-английски ящик — drawer, то есть выдвижная панель сбоку. Чтобы он работал, в конце кода должна стоять строка script.',
-        en: 'The ☰ button opens the drawer with the links. In English it’s a drawer, a panel that slides in from the side. It works only if the script line is at the end of the code.' } },
-      { k: 'site', text: {
-        uz: "Menyu satrini ham saytdan nusxalab oldik: Components bo'limida Navbar sahifasi bor. Keyin nom va havolalarni o'zimizniki qildik.",
-        ru: 'Строку меню мы тоже скопировали с сайта: в разделе Components есть страница Navbar. А потом сделали название и ссылки своими.',
-        en: 'We copied the menu bar from the site too: Components has a Navbar page. Then we made the name and the links our own.' } },
-      { k: null, text: {
-        uz: "Lekin to'garakda yangiliklar ko'payib ketsa-chi? Hozir ular bitta uzun ro'yxat bo'lib turibdi. Ularni sahifalarga qanday bo'lamiz, sizningcha?",
-        ru: 'А что, если новостей в кружке станет много? Сейчас они лежат одним длинным списком. Как думаешь, как разделить их на страницы?',
-        en: 'But what if the club gets lots of news? Right now it’s one long list. How do you think we can split it into pages?' } }
+      { k: 'riddle', text: { uz: "Esingizdami, men ikki xil menyu kerak deb o'ylagandim? Adashibman, menyu bitta! Telefonda havolalar ☰ ortida, planshetda esa qatorda.", ru: "Помнишь, я думал, нужны два разных меню? Ошибся, меню одно! На телефоне ссылки за ☰, на планшете — в ряд.", en: "Remember, I thought we needed two menus? I was wrong, it’s one menu! On a phone the links hide behind ☰, on a tablet they sit in a row." } },
+      { k: 'nav', text: { uz: "Buni md:navbar-expand qiladi.", ru: "Это делает md:navbar-expand.", en: "md:navbar-expand does that." } },
+      { k: 'drw', text: { uz: "☰ yon tortmani ochadi, u drawer deyiladi va script qatori bilan ishlaydi.", ru: "☰ открывает выдвижную панель — drawer, она работает со строкой script.", en: "☰ opens a side panel called a drawer; it works with the script line." } },
+      { k: 'site', text: { uz: "Menyuni ham saytdan, Navbar sahifasidan oldik.", ru: "Меню тоже взяли с сайта, со страницы Navbar.", en: "We took the menu from the site too, from the Navbar page." } },
+      { k: null, text: { uz: "Lekin yangiliklar ko'payib ketsa-chi? Ularni sahifalarga qanday bo'lamiz, sizningcha?", ru: "А если новостей станет много? Как разбить их на страницы, как думаешь?", en: "But what if the news piles up? How would you split it into pages?" } }
     ]
   },
   h2: {
