@@ -140,15 +140,11 @@ tx(C, 's4.askDone', L3("Oxirgi narsa: inv[inv.length - 1], sumka qanday bo'lmasi
 tx(C, 's4.say', L3("Qahramon xarita topdi, sumkada endi beshta narsa. «Oxirgi topilgan» qatorini esa narsalar to'rtta bo'lganda yozgandim. Qani, u nimani ko'rsatarkin?",
  'Герой нашёл карту — в сумке пять вещей. А строку «последняя находка» я писал, когда их было четыре. Посмотрим, что она покажет.',
  'The hero found a map, so there are five things in the bag. But I wrote the “last found” line when there were four. Let’s see what it shows.'));
-tx(C, 's4.steps[0]', L3("Konsol aytyapti: oxirgi topilgan narsa kalit. Lekin oxirida xarita turibdi-ku! Uchni men narsalar to'rtta bo'lganda qo'lda yozgandim. Sumka kattalashdi, koddagi son esa o'sha-o'sha.",
- 'Консоль говорит: последняя находка — ключ. А последней лежит карта! Тройку я вписал руками, когда вещей было четыре. Сумка выросла, а число в коде — нет.',
- 'The console says the last find is the key. But the map is at the end! I typed the three by hand when there were four things. The bag grew, but the number in the code didn’t.'));
+tx(C, 's4.steps[0]', L3("Konsol kalit dedi, oxirida esa xarita turibdi-ku! Uchni men qo'lda yozgandim: sumka kattalashdi, son esa o'sha-o'sha.", "Консоль сказала «ключ», а в конце-то карта! Тройку я написал руками: сумка выросла, а число то же.", "The console said key, but the map is at the end! I typed the three by hand: the bag grew, the number didn’t."));
 tx(C, 's4.steps[1]', L3("Endi JavaScript o'zi hisoblasin. inv.length besh, minus bir, to'rt, indeksi to'rt bo'lgan katakda xarita turibdi.",
  'А теперь пусть JavaScript посчитает сам. inv.length — пять, минус один — четыре, и в ячейке с индексом четыре — карта.',
  'Now let JavaScript work it out. inv.length is five, minus one is four, and the cell with index four holds the map.'));
-tx(C, 's4.steps[2]', L3("Har xil sumkalarda tekshiramiz. Uch faqat to'rtta narsali sumkaga to'g'ri keladi: ikkitasida undefined chiqadi, beshta va oltitasida boshqa narsa. inv.length minus bir esa har safar oxirgisiga tushadi.",
- 'Проверим на разных сумках. Тройка верна только для сумки из четырёх вещей: с двумя выходит undefined, с пятью и шестью — не та вещь. А inv.length минус один каждый раз попадает в последнюю.',
- 'Let’s test different bags. Three is right only for a bag of four things: with two you get undefined, with five or six the wrong thing. inv.length minus one hits the last thing every time.'));
+tx(C, 's4.steps[2]', L3("Har xil sumkalarda tekshiramiz. Uch faqat to'rtta narsali sumkaga to'g'ri keladi, inv.length minus bir esa har safar oxirgisiga tushadi.", "Проверим на разных сумках. Тройка подходит только сумке из четырёх, а inv.length минус один каждый раз попадает в последнюю.", "Let’s test different bags. Three fits only a four-item bag, while inv.length minus one lands on the last every time."));
 tx(C, 's4.steps[3]', L3("Demak, sumka o'zgarishi mumkin bo'lsa, oxirgi narsaning indeksi qo'lda yozilmaydi. Uni length hisoblaydi.",
  'Итак: если сумка может меняться, индекс последней вещи руками не пишут. Его считает length.',
  'So: if the bag can change, you don’t type the last thing’s index by hand. length works it out.'));
@@ -279,24 +275,12 @@ tx(C, 'e2.roles.len', L3("inv.length: elementlar soni, qavssiz, JavaScript o'zi 
 tx(C, 'e2.roles.last', L3("inv[inv.length - 1]: oxirgi element, indeksi narsalar sonidan bitta kam", 'inv[inv.length - 1] — последний элемент: индекс на один меньше length', 'inv[inv.length - 1]: the last element; its index is one less than length'));
 tx(C, 'e2.roles.edge', L3("inv[inv.length]: oxirgi katakdan keyin, undefined", 'inv[inv.length] — после последней ячейки: undefined', 'inv[inv.length]: after the last cell, undefined'));
 tx(C, 'e2.roles.use', L3("length oddiy son: matnda, hisobda, shartda", 'length — обычное число: в тексте, в расчёте, в условии', 'length is an ordinary number: in text, in a sum, in a condition'));
-txk(C, 'e2.say', 'riddle', L3("Topishmoqda men oxirgi narsani inv, kvadrat qavsda inv.length deb tanlagandim. Bor-yo'g'i bitta katakka oshib ketibman! length birdan boshlab sanaydi, indekslar esa noldan boshlanadi. Shuning uchun oxirgisi: inv.length minus bir.",
- 'В загадке я выбрал последней вещью inv с индексом inv.length. Перескочил всего на одну ячейку! length считает с одного, а индексы начинаются с нуля. Поэтому последняя — inv.length минус один.',
- 'In the riddle I picked inv at index inv.length as the last thing. I overshot by just one cell! length counts from one, but indexes start at zero. That’s why the last one is inv.length minus one.'));
-txk(C, 'e2.say', 'len', L3("inv.length massivda nechta element borligini aytadi. U qavssiz yoziladi, sonni esa JavaScript har safar o'zi sanaydi.",
- 'inv.length говорит, сколько элементов в массиве. Его пишут без скобок, а число JavaScript каждый раз считает сам.',
- 'inv.length tells you how many elements the array has. It’s written with no brackets, and JavaScript counts the number itself every time.'));
-txk(C, 'e2.say', 'last', L3("Oxirgi elementning indeksi elementlar sonidan bitta kam. Shuning uchun uni inv, kvadrat qavsda inv.length minus bir deb olamiz.",
- 'Индекс последнего элемента на один меньше, чем элементов. Поэтому его берут как inv с индексом inv.length минус один.',
- 'The last element’s index is one less than the number of elements. That’s why we take it as inv at index inv.length minus one.'));
-txk(C, 'e2.say', 'edge', L3("Minus birni unutsangiz, oxirgi katakdan keyingi joyni so'raysiz. Bunday katak yo'q, u yerda undefined, qizil xabar esa chiqmaydi.",
- 'Забудешь минус один — спросишь место после последней ячейки. Такой ячейки нет, там undefined, а красной ошибки не будет.',
- 'Forget the minus one, and you ask for the spot after the last cell. There’s no such cell, it’s undefined there, and no red error comes up.'));
-txk(C, 'e2.say', 'use', L3("length oddiy son: uni matnga yopishtirsa ham, minus bir qilsa ham, shartda solishtirsa ham bo'ladi.",
- 'length — обычное число: его можно склеить с текстом, отнять от него один или сравнить в условии.',
- 'length is an ordinary number: you can join it to text, take one away from it or compare it in a condition.'));
+txk(C, 'e2.say', 'riddle', L3("Men oxirgisini inv, kvadrat qavsda inv.length deb olgandim. Bitta katakka oshib ketibman! Oxirgisi inv.length minus bir.", "Я взял последнюю как inv с индексом inv.length. Перескочил на ячейку! Последняя — inv.length минус один.", "I took the last one as inv at index inv.length. One cell too far! The last is inv.length minus one."));
+txk(C, 'e2.say', 'len', L3("inv.length elementlar sonini aytadi va qavssiz yoziladi.", "inv.length — число элементов, пишется без скобок.", "inv.length gives the number of elements and has no brackets."));
+txk(C, 'e2.say', 'last', L3("Oxirgi indeks elementlar sonidan bitta kam.", "Последний индекс на один меньше числа элементов.", "The last index is one less than the count."));
+txk(C, 'e2.say', 'edge', L3("Minus birsiz undefined chiqadi.", "Без минус одного — undefined.", "Without minus one, you get undefined."));
+txk(C, 'e2.say', 'use', L3("length oddiy son: uni hisoblasa ham, solishtirsa ham bo'ladi.", "length — обычное число: с ним можно считать и сравнивать.", "length is an ordinary number: you can do math with it and compare it."));
 txk(C, 'e2.say', 'own', L3("Mana, sizning omboringiz. Qarang: bitta narsa qo'shildi, kod esa o'sha-o'sha. Narsalar soni ham, oxirgisi ham o'zi yangilandi.",
  'А вот твоё хранилище. Смотри: добавилась вещь, а код остался прежним. Число вещей и последняя обновились сами.',
  'And here’s your storage. Look: a thing was added, but the code stayed the same. The number of things and the last one updated by themselves.'));
-txk(C, 'e2.say', null, L3("Barakalla! Endi o'yin sumkada nechta narsa borligini ham, oxirgisi qaysi ekanini ham doim biladi. Lekin hozircha sumkani kodda qo'lda o'zgartiryapmiz. O'yinda esa qahramon narsa topsa, u o'zi sumkaning oxiriga tushishi kerak. Eliksirni ichsa, u sumkadan yo'qolishi kerak. Narsalarni o'yin davomida qanday qo'shamiz va olib tashlaymiz? Keyingi dars aynan shu haqda!",
- 'Ура! Теперь игра всегда знает, сколько вещей в сумке и какая последняя. Но пока сумку мы меняем в коде руками. А в игре герой находит вещь — и она должна сама лечь в конец сумки. Выпил зелье — и оно должно исчезнуть. Как добавлять и убирать вещи прямо во время игры? Об этом — следующий урок!',
- 'Hooray! Now the game always knows how many things are in the bag and which one is last. But so far we change the bag by hand in the code. In the game, when the hero finds a thing, it should drop into the end of the bag by itself. Drink a potion, and it should disappear. How do we add and remove things during the game? That’s exactly what the next lesson is about!'));
+txk(C, 'e2.say', null, L3("Barakalla! Narsani o'yin davomida qanday qo'shamiz va olib tashlaymiz? Keyingi dars aynan shu haqda!", "Ура! А как добавлять и убирать вещи прямо во время игры? Об этом следующий урок!", "Hooray! How do we add and remove things during the game? That’s exactly next lesson!"));

@@ -7011,24 +7011,14 @@ tx(C, 'h2.say[1]', L3("Konsolning ikkinchi qatorida undefined?! Hisob qatoriga q
 tx(C, 's1.eyebrow', L3("return so'zi", 'Слово return', 'The word return'));
 tx(C, 's1.ask', L3("Kuzatib turing: funksiya javobni qayerga qaytaradi?", 'Следи: куда функция отдаёт ответ?', 'Keep watching: where does the function send its answer?'));
 tx(C, 's1.askDone', L3("return javobni chaqirilgan joyga qaytaradi", 'return отдаёт ответ туда, где вызов', 'return sends the answer back to where the call is'));
-tx(C, 's1.say', L3("O'yinimda do'kon ochildi! Bitta sehrli eliksir ellik tanga turadi. Nechta olsangiz, xarid narxini price funksiyasi hisoblaydi, price inglizchada «narx» degani. Qani, u qanday ishlarkin? Kuzatib turing.",
- 'В моей игре открылась лавка! Одно волшебное зелье стоит пятьдесят монет. Сколько ни возьмёшь, цену покупки считает функция price. Как же она работает? Следи.',
- 'A shop has opened in my game! One magic potion costs fifty coins. However many you buy, the price function works out the total. So how does it work? Keep watching.'));
+tx(C, 's1.say', L3("O'yinimda do'kon ochildi! Eliksir ellik tanga turadi, xarid narxini esa price funksiyasi hisoblaydi. Qani, kuzatamiz.", "В моей игре открылась лавка! Зелье стоит пятьдесят монет, а цену покупки считает функция price. Смотрим!", "My game has a shop now! A potion costs fifty coins, and the price function works out the total. Let’s watch!"));
 tx(C, 's1.steps[0]', L3("To'rtinchi qator funksiyani uch bilan chaqirdi. count qutisiga uch tushdi, buni o'tgan darsdan bilamiz.",
  'Четвёртая строка вызвала функцию с тремя. В коробку count легло три — это мы уже знаем с прошлого урока.',
  'Line four called the function with three. Three dropped into the count box: we know that from last lesson.'));
-tx(C, 's1.steps[1]', L3("Endi yangi so'z: return, ya'ni «qaytar» degani. JavaScript return so'zidan keyin nima yozilgan bo'lsa, shuni hisoblaydi: uchni ellikka ko'paytirsak, bir yuz ellik bo'ladi. Keyin javobni funksiya chaqirilgan joyga qaytaradi. Diqqat qiling: konsol hali ham bo'm-bo'sh. return hech narsani konsolga chiqarmaydi.",
- 'А вот новое слово: return, то есть «верни». JavaScript считает то, что написано после return: три умножить на пятьдесят — сто пятьдесят. Потом отдаёт ответ туда, где функцию вызвали. Заметь: консоль по-прежнему пустая. return ничего не выводит в консоль.',
- 'And here’s a new word: return. JavaScript works out whatever comes after return: three times fifty is a hundred and fifty. Then it sends the answer back to where the function was called. Notice: the console is still empty. return doesn’t print anything.'));
-tx(C, 's1.steps[2]', L3("JavaScript to'rtinchi qatorga qaytdi, bu safar quruq qo'l bilan emas: javobni olib keldi. Xuddi sehrdek: uch bilan chaqirilgan price bir yuz ellikka aylandi. Shu son total qutisiga tushdi.",
- 'JavaScript вернулся в четвёртую строку, и на этот раз не с пустыми руками: он принёс ответ. Вызов price с тремя как будто превратился в сто пятьдесят. Это число и легло в коробку total.',
- 'JavaScript went back to line four, and this time not empty-handed: it brought the answer. It’s as if price called with three turned into a hundred and fifty. That number dropped into the total box.'));
-tx(C, 's1.steps[3]', L3("Mana, javob dasturning qo'lida: u bilan xohlaganini qila oladi. Bu yerda matnga qo'shib, konsolga chiqardi.",
- 'Теперь ответ у программы, и она делает с ним что хочет. Здесь — склеивает с текстом и выводит в консоль.',
- 'Now the answer belongs to the program, and it can do whatever it likes with it. Here it joins it to some text and prints it.'));
-tx(C, 's1.steps[4]', L3("Javobni qutiga solmasa ham bo'ladi. Bu safar chaqirish console.log qavslari ichida turibdi: funksiya yuzni qaytardi, console.log esa uni ko'rsatdi.",
- 'Ответ можно и не класть в коробку. Здесь вызов стоит прямо в скобках console.log: функция отдала сто, а console.log его показал.',
- 'You don’t have to put the answer in a box. This time the call sits right inside the brackets of console.log: the function returned a hundred, and console.log showed it.'));
+tx(C, 's1.steps[1]', L3("Yangi so'z: return, ya'ni qaytar degani. U o'zidan keyingi narsani hisoblaydi: uch karra ellik, bir yuz ellik. Konsol esa bo'sh: return hech narsani chiqarmaydi.", "Новое слово: return, то есть «верни». Он считает то, что после него: три на пятьдесят — сто пятьдесят. А консоль пуста: return ничего не выводит.", "A new word: return, that is, “give back”. It works out what follows it: three times fifty is a hundred and fifty. The console is empty: return prints nothing."));
+tx(C, 's1.steps[2]', L3("JavaScript to'rtinchi qatorga javob bilan qaytdi: price bir yuz ellikka aylandi va total qutisiga tushdi.", "JavaScript вернулся в четвёртую строку с ответом: price превратился в сто пятьдесят и попал в коробку total.", "JavaScript came back to line four with the answer: price turned into a hundred and fifty and went into the total box."));
+tx(C, 's1.steps[3]', L3("Endi javob dasturning qo'lida: uni matnga yopishtirib, konsolga chiqardi.", "Теперь ответ у программы: она приклеила его к тексту и вывела.", "Now the program holds the answer: it stuck it onto text and printed it."));
+tx(C, 's1.steps[4]', L3("Qutisiz ham bo'ladi: price console.log ichida yuzni qaytardi, console.log uni ko'rsatdi.", "Можно и без коробки: price внутри console.log вернул сто, а console.log его показал.", "It works without a box too: price inside console.log returned a hundred, and console.log showed it."));
 tx(C, 's1.steps[5]', L3("Demak, return javobni chaqirilgan joyga qaytaradi. Chaqirish esa shu javobga aylanadi.",
  'Итак: return отдаёт ответ туда, где стоит вызов. А вызов превращается в этот ответ.',
  'So: return sends the answer back to where the call is. And the call turns into that answer.'));
@@ -7270,27 +7260,13 @@ tx(C, 'e2.roles.return', L3("return javobni chaqirilgan joyga qaytaradi", 'retur
 tx(C, 'e2.roles.use', L3("Chaqirish javobga aylanadi: qutida, hisobda, shartda", 'Вызов превращается в ответ: в коробке, в расчёте, в условии', 'The call turns into the answer: in a box, a calculation, a condition'));
 tx(C, 'e2.roles.log', L3("console.log ko'rsatadi, return qaytaradi. return yo'q bo'lsa, undefined", 'console.log показывает, return отдаёт. Без return — undefined', 'console.log shows, return gives back. No return means undefined'));
 tx(C, 'e2.roles.exit', L3("return qatoridan keyin funksiya tugaydi", 'После return функция заканчивается', 'After return, the function is over'));
-txk(C, 'e2.say', 'riddle', L3("Esingizdami, men funksiya javobni chiqargan bo'lsa, uni qaytardi ham, degandim? Bu gal ham adashgan ekanman! console.log faqat bizga ko'rsatadi. Dasturga javobni return qaytaradi.",
- 'Помнишь, я думал: раз функция вывела ответ, значит, и отдала его? Опять ошибся! console.log только показывает нам. Отдаёт ответ программе return.',
- 'Remember when I said that if a function printed its answer, it had given it back too? Wrong again! console.log only shows it to us. return is what gives the answer back to the program.'));
-txk(C, 'e2.say', 'return', L3("return so'zi o'zidan keyingi narsani hisoblaydi va javobni funksiya chaqirilgan joyga qaytaradi.",
- 'Слово return считает то, что после него, и отдаёт ответ туда, где функцию вызвали.',
- 'The word return works out what comes after it and sends the answer back to where the function was called.'));
-txk(C, 'e2.say', 'use', L3("Chaqirish shu javobga aylanadi. Uni qutiga solsa ham, hisobga qo'shsa ham, shartda solishtirsa ham bo'ladi.",
- 'Вызов превращается в этот ответ. Его можно положить в коробку, посчитать с ним или сравнить в условии.',
- 'The call turns into that answer. You can put it in a box, calculate with it, or compare it in a condition.'));
-txk(C, 'e2.say', 'log', L3("console.log ko'rsatadi, return qaytaradi. return bo'lmasa, chaqirish undefined bo'lib qoladi.",
- 'console.log показывает, return отдаёт. Нет return — вызов становится undefined.',
- 'console.log shows, return gives back. With no return, the call becomes undefined.'));
-txk(C, 'e2.say', 'exit', L3("return qatoriga yetgan zahoti funksiya tugaydi. Undan keyingi qatorlar bajarilmaydi.",
- 'Как только JavaScript доходит до return, функция заканчивается. Строки после него не выполняются.',
- 'As soon as JavaScript reaches return, the function is over. The lines after it don’t run.'));
-txk(C, 'e2.say', 'own', L3("Mana, sizning do'koningiz: funksiya narxni hisoblab, dasturga qaytaryapti.",
- 'А вот твоя лавка: функция считает цену и отдаёт её программе.',
- 'And here’s your shop: the function works out the price and returns it to the program.'));
-txk(C, 'e2.say', null, L3("Barakalla! Endi funksiya bitta xaridning narxini hisoblay oladi. Lekin o'yinda narsalar juda ko'p: qilich, qalqon, eliksirlar, o'qlar… Har biriga alohida quti ochsak, qutilar son-sanoqsiz bo'lib ketadi. Ko'p qiymatni bitta qutiga solsa bo'lmaydimi? Keyingi darsda bilib olamiz!",
- 'Ура! Теперь функция умеет считать цену одной покупки. Но вещей в игре много: меч, щит, зелья, стрелы… Если для каждой заводить свою коробку, коробок будет без счёта. А можно положить много значений в одну коробку? Узнаем на следующем уроке!',
- 'Hooray! Now the function can work out the price of one purchase. But the game has lots of things: a sword, a shield, potions, arrows… If each one gets its own box, there’ll be boxes without end. Could we put lots of values in one box? We’ll find out next lesson!'));
+txk(C, 'e2.say', 'riddle', L3("Men javobni chiqargan funksiya uni qaytardi ham, degandim. Adashibman! console.log faqat ko'rsatadi, return esa qaytaradi.", "Я думал: раз функция вывела ответ, значит, и отдала. Ошибся! console.log только показывает, а return отдаёт.", "I thought a function that printed the answer also returned it. I was wrong! console.log only shows; return gives back."));
+txk(C, 'e2.say', 'return', L3("return javobni funksiya chaqirilgan joyga qaytaradi.", "return отдаёт ответ туда, где функцию вызвали.", "return sends the answer back to where the function was called."));
+txk(C, 'e2.say', 'use', L3("Chaqirish shu javobga aylanadi: uni qutiga solsa ham, solishtirsa ham bo'ladi.", "Вызов становится ответом: его можно положить в коробку или сравнить.", "The call becomes the answer: you can store it or compare it."));
+txk(C, 'e2.say', 'log', L3("return bo'lmasa, chaqirish undefined bo'ladi.", "Нет return — вызов становится undefined.", "With no return, the call is undefined."));
+txk(C, 'e2.say', 'exit', L3("return dan keyingi qatorlar bajarilmaydi.", "Строки после return не выполняются.", "Lines after return don’t run."));
+txk(C, 'e2.say', 'own', L3("Mana, sizning do'koningiz!", "Вот твоя лавка!", "Here’s your shop!"));
+txk(C, 'e2.say', null, L3("Barakalla! Lekin o'yinda narsalar juda ko'p. Ko'p qiymatni bitta qutiga solsa bo'ladimi? Keyingi darsda bilamiz!", "Ура! Но вещей в игре много. Можно ли положить много значений в одну коробку? Узнаем на следующем уроке!", "Hooray! But a game has lots of things. Can we put many values in one box? We’ll find out next lesson!"));
 // Правки редактора (раздел 5 + 5.3) и решения методиста 03 (раздел 4) поверх авто-текстов из 02-redaktor.md.
 // rp — замена куска строки (апостроф ’ и ' считаются одним), падает, если кусок не найден.
 const getp = (root, path) => path.replace(/\[(\d+)\]/g, '.$1').split('.').reduce((o, k) => o[k], root);
@@ -7315,16 +7291,12 @@ rp(C, 's3.rounds[0].no.kodi', 'en', "That's what I thought too!", "I'd have pick
 rp(C, 's3.riddle', 'uz', "Mana, qayerda adashgan ekanman!", "Endi tushundim, qayerda adashibman!");
 rp(C, 's3.riddle', 'ru', "Вот где я ошибся!", "Теперь понятно, где я ошибся!");
 rp(C, 's3.riddle', 'en', "So that's where I went wrong!", "Now I see where I went wrong!");
-rp(C, 'e2.say[0].text', 'uz', "Bu gal ham adashgan ekanman!", "O'shanda qattiq adashgan ekanman!");
-rp(C, 'e2.say[0].text', 'ru', "Опять ошибся!", "Тогда я здорово ошибся!");
-rp(C, 'e2.say[0].text', 'en', "Wrong again!", "I got that badly wrong back then!");
 rp(C, 's3.say', 'uz', "Birinchi kod topishmog'imni tekshiradi: funksiya ichida return yo'q, faqat console.log bor.", "Birinchi kod bilan topishmog'imni sinab ko'ramiz: funksiya ichida return yo'q, faqat console.log turibdi.");
 rp(C, 's3.say', 'ru', "Первый код проверяет мою загадку: в функции нет return, есть только console.log.", "Первым кодом проверим мою загадку: в функции нет return, есть только console.log.");
 rp(C, 's3.say', 'en', "The first code tests my riddle: there's no return in the function, only console.log.", "The first code puts my riddle to the test: there's no return in the function, only console.log.");
 rp(C, 's7.ok', 'uz', "Mana, tuzaldi! Uchala kod ham ishladi:", "Do'kon yana ishlayapti! Uchala kod ham ishladi:");
 rp(C, 's7.ok', 'ru', "Вот, исправлено! Все три кода работают:", "Лавка снова работает! Все три кода работают:");
 rp(C, 's7.ok', 'en', "There, fixed! All three codes work:", "The shop's working again! All three codes work:");
-rp(C, 's1.steps[3]', 'uz', "Bu yerda matnga qo'shib, konsolga chiqardi.", "Bu yerda uni matnga yopishtirib, konsolga chiqardi.");
 rp(C, 's1.help[0]', 'uz', "qaytish qadamida chaqirish yonida javob paydo bo'ladi", "qaytish qadamida chaqiradigan qator yonida javob paydo bo'ladi");
 tx(C, 's5.msgs.name', L3("Bunday nomli funksiya yo'q. Birinchi qatordagi nomga qarang: katta-kichik harflari ham bir xil bo'lsin.",
   'Функции с таким именем нет. Посмотри на имя в первой строке: большие и маленькие буквы тоже должны совпасть.',
@@ -7344,9 +7316,6 @@ tx(C, 's5.rounds[1].msgs.count', C.s5.rounds[0].msgs.count);
 tx(C, 's5.rounds[0].example', L3('speed(2)', 'speed(2)', 'speed(2)'));
 tx(C, 's8.msgs.noBox', L3("Bu yerda bunday quti yo'q. Qavs ichiga sonning o'zini yozing.", 'Здесь такой коробки нет. В скобки впиши само число.', 'There’s no such box here. Put the number itself in the brackets.'));
 tx(C, 's8.msgs.other', L3("Konsolda qizil xabar chiqdi. Ikkala bo'sh joyni tekshiring: ichida return va hisob, pastda nom va qavs ichida son.", 'В консоли красное сообщение. Проверь оба пропуска: внутри — return и расчёт, внизу — имя и число в скобках.', 'There’s a red message in the console. Check both gaps: return and a calculation inside, a name with a number in brackets below.'));
-rp(C, 'e2.say[6].text', 'uz', "o'qlar", "kalitlar");
-rp(C, 'e2.say[6].text', 'ru', "стрелы", "ключи");
-rp(C, 'e2.say[6].text', 'en', "arrows", "keys");
 // ── решения Урока 11, на которые ссылается решение: below, hint3, hint3Line ──
 tx(C, 's7.below', L3("Bu qator umuman ishga tushmadi: kodda shunday xato bo'lsa, JavaScript birorta qatorni ham bajarmaydi. Qizil xabar yonidagi raqamga qarang.",
   'Эта строка даже не запустилась: при такой ошибке JavaScript не выполняет ни одной строки. Посмотри на номер у красного сообщения.',

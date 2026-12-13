@@ -113,15 +113,11 @@ tx(C, 's4.say', L3("Endi pop. Qahramon eshikni kalit bilan ochdi, kalit endi ker
 tx(C, 's4.steps[0]', L3("pop oxirgi narsani, ya'ni kalitni olib chiqdi. Qavslar bo'sh: pop'ga nimani olishni aytish shart emas, u doim oxirgisini oladi. length ham o'zi uch bo'ldi.",
  'pop вынул последнюю вещь — ключ. Скобки пустые: pop не нужно говорить, что брать, он всегда берёт последнюю. И length сам стал три.',
  'pop took out the last thing: the key. The brackets are empty: you don’t have to tell pop what to take, it always takes the last one. And length became three by itself.'));
-tx(C, 's4.steps[1]', L3("Qavs ichiga qilichni yozsak-chi? Qarang: pop baribir kalitni olib chiqdi. Qavs ichidagini u eshitmaydi, shuning uchun qavslar bo'sh qoldiriladi.",
- 'А если написать в скобках меч? Смотри: pop всё равно вынул ключ. Что в скобках, он не слушает — поэтому их оставляют пустыми.',
- 'What if we write the sword in the brackets? Look: pop still took out the key. It ignores whatever is in the brackets, so they’re left empty.'));
+tx(C, 's4.steps[1]', L3("Qavsga qilichni yozsak-chi? pop baribir kalitni oldi: qavs ichini u eshitmaydi.", "А если написать в скобках меч? pop всё равно взял ключ: содержимое скобок он не слушает.", "What if we write the sword in the brackets? pop still took the key: it ignores what’s in the brackets."));
 tx(C, 's4.steps[2]', L3("Kalit g'oyib bo'ldi. Aytgandim-ku, axlatga ketdi… Yoki yo'qmi? Uni qutiga tutib olishga urinib ko'raman.",
  'Ключ исчез. Я же говорил: в мусор… Или нет? Попробую поймать его в коробку.',
  'The key vanished. I told you: in the bin… Or not? Let me try to catch it in a box.'));
-tx(C, 's4.riddle', L3("Qarang-a! Kalit yo'qolmadi, u used qutisiga uchib o'tdi. pop narsani tashlab yubormaydi: uni sumkadan olib chiqadi va qaytaradi, funksiya javob qaytargandek. Menga faqat uni tutib olish qolgandi: let used teng inv.pop. pop funksiyasini bekorga ayblagan ekanman!",
- 'Вот это да! Ключ не пропал — он перелетел в коробку used. pop не выбрасывает вещь: он вынимает её из сумки и отдаёт, как функция отдаёт ответ. Мне оставалось только поймать её: let used равно inv.pop. Зря я ругал pop!',
- 'Look at that! The key didn’t vanish: it flew into the used box. pop doesn’t throw the thing away: it takes it out of the bag and gives it back, the way a function gives back an answer. All I had to do was catch it: let used equals inv.pop. I blamed pop for nothing!'));
+tx(C, 's4.riddle', L3("Qarang-a! Kalit used qutisiga uchib o'tdi. pop narsani tashlamaydi, qaytaradi: let used teng inv.pop. pop funksiyasini bekorga ayblagan ekanman!", "Смотри-ка! Ключ перелетел в коробку used. pop не выбрасывает вещь, а отдаёт её: let used равно inv.pop. Зря я ругал pop!", "Look! The key flew into the used box. pop doesn’t throw things away; it gives them back: let used equals inv.pop. I blamed pop for nothing!"));
 tx(C, 's4.steps[3]', L3("Endi o'yin kalit ishlatilganini biladi, sumkada esa uchta narsa qoldi.",
  'Теперь игра знает, что использован ключ, а в сумке осталось три вещи.',
  'Now the game knows the key was used, and there are three things left in the bag.'));
@@ -266,24 +262,12 @@ tx(C, 'e1.roles.push', L3('inv.push("xarita"): oxiriga qo\'yadi, length bittaga 
 tx(C, 'e1.roles.pop', L3("inv.pop(): oxirgisini olib chiqadi, qavslar bo'sh", 'inv.pop() — вынимает последнюю; скобки пустые', 'inv.pop(): takes out the last one; the brackets are empty'));
 tx(C, 'e1.roles.catch', L3("let used = inv.pop(): pop olgan narsasini qaytaradi", 'let used = inv.pop() — pop отдаёт вынутую вещь', 'let used = inv.pop(): pop gives back the thing it took out'));
 tx(C, 'e1.roles.paren', L3("push va pop qavslar bilan, length qavssiz", 'push и pop — со скобками, length — без', 'push and pop have brackets, length doesn’t'));
-txk(C, 'e1.say', 'riddle', L3("pop funksiyasidan endi xafa emasman! U narsani axlatga tashlamaydi, balki qaytarib beradi. Faqat uni qutiga tutib olishga ulguring!",
- 'Теперь я на pop не в обиде! Он не выбрасывает вещь в мусор, а отдаёт её. Только успевай ловить в коробку!',
- 'No hard feelings about pop now! It doesn’t throw the thing in the bin; it gives it back. Just make sure you catch it in a box!'));
-txk(C, 'e1.say', 'push', L3("push narsani massiv oxiriga qo'yadi. Qolgan narsalarga tegmaydi, length esa o'zi bittaga oshadi.",
- 'push кладёт вещь в конец массива. Остальные вещи не трогает, а length сам становится на один больше.',
- 'push puts a thing at the end of the array. It doesn’t touch the other things, and length goes up by one by itself.'));
-txk(C, 'e1.say', 'pop', L3("pop doim oxirgi narsani olib chiqadi. Qavs ichida nima yozilmasin, u eshitmaydi, shuning uchun qavslar bo'sh bo'ladi.",
- 'pop всегда вынимает последнюю вещь. Что ни напиши в скобках, он не слушает — поэтому скобки пустые.',
- 'pop always takes out the last thing. Whatever you write in the brackets, it ignores, so they stay empty.'));
-txk(C, 'e1.say', 'catch', L3("pop olgan narsasini qaytaradi, funksiya javob qaytargandek. Uni let bilan qutiga solsangiz, keyin chiqarsa ham, solishtirsa ham bo'ladi.",
- 'pop отдаёт вынутую вещь, как функция отдаёт ответ. Положи её через let в коробку — и потом можно вывести её или сравнить.',
- 'pop gives back the thing it took out, the way a function gives back an answer. Put it in a box with let, and then you can show it or compare it.'));
-txk(C, 'e1.say', 'paren', L3("push va pop ish bajaradi, shuning uchun qavslar bilan yoziladi. length esa shunchaki son, u qavssiz.",
- 'push и pop — действия, поэтому их пишут со скобками. А length — просто число, он без скобок.',
- 'push and pop do a job, so they’re written with brackets. length is just a number, so it has none.'));
+txk(C, 'e1.say', 'riddle', L3("pop funksiyasidan endi xafa emasman! U narsani tashlamaydi, qaytarib beradi.", "Теперь я на pop не в обиде! Он не выбрасывает вещь, а отдаёт её.", "I’m not upset with pop anymore! It doesn’t throw the thing away; it gives it back."));
+txk(C, 'e1.say', 'push', L3("push narsani oxiriga qo'yadi, length esa oshadi.", "push кладёт вещь в конец, и length растёт.", "push puts a thing at the end, and length grows."));
+txk(C, 'e1.say', 'pop', L3("pop doim oxirgisini oladi, qavslari bo'sh.", "pop всегда берёт последнюю, скобки пустые.", "pop always takes the last one; its brackets stay empty."));
+txk(C, 'e1.say', 'catch', L3("pop olganini qaytaradi: uni let bilan qutiga soling.", "pop отдаёт вынутое: поймай его через let в коробку.", "pop gives back what it took: catch it in a box with let."));
+txk(C, 'e1.say', 'paren', L3("push va pop qavs bilan, length esa qavssiz.", "push и pop со скобками, а length без них.", "push and pop take brackets; length doesn’t."));
 txk(C, 'e1.say', 'own', L3("Mana, sizning sumkangiz: ishlatilgan narsa chiqib ketdi, topilma oxiriga tushdi.",
  'А вот твоя сумка: использованное ушло, находка легла в конец.',
  'And here’s your bag: the used thing left, and the find went to the end.'));
-txk(C, 'e1.say', null, L3("Juda zo'r! Endi sumka o'yin davomida o'zgaradi. Agar undagi har bir narsani ekranga chiqarish kerak bo'lsa-chi? Yigirmata narsa uchun yigirmata console.log yozamizmi? Barcha kataklarni JavaScript o'zi aylanib chiqadigan usul bor. Keyingi darsda shu bilan tanishamiz!",
- 'Отлично! Теперь сумка меняется прямо во время игры. А если нужно показать каждую вещь в ней? Двадцать вещей — двадцать строк console.log? Есть способ, чтобы JavaScript сам прошёл по всем ячейкам. Познакомимся с ним на следующем уроке!',
- 'Nice! Now the bag changes during the game. What if you need to show every thing in it? Twenty things, twenty console.log lines? There’s a way for JavaScript to go through every cell by itself. We’ll meet it next lesson!'));
+txk(C, 'e1.say', null, L3("Juda zo'r! Har bir narsani chiqarish uchun yigirmata console.log yozamizmi? Keyingi darsda boshqa yo'lni ko'ramiz!", "Отлично! Чтобы показать каждую вещь, писать двадцать console.log? На следующем уроке увидим другой путь!", "Great! Do we write twenty console.log lines to show each thing? Next lesson we’ll see a better way!"));

@@ -22,9 +22,7 @@ tx(C, 's1.riddle', L3("Lekin massivning ikkita yordamchisi borligini bilib oldim
  'Но я узнал, что у массива есть два помощника. push кладёт вещь в конец сумки, а pop вынимает последнюю. Только с pop беда: он выбрасывает вещь в мусор, и вернуть её уже нельзя. Значит, если герой открыл дверь ключом, игра не сможет сказать, какую вещь он использовал. Как думаешь, так и есть? Проверим по ходу урока.',
  'But I’ve learned that an array has two helpers. push puts a thing at the end of the bag, and pop takes out the last one. There’s just one problem with pop: it throws the thing in the bin, and you can’t get it back. So if the hero opens a door with a key, the game can’t say which thing was used. Do you agree? We’ll check during the lesson.'));
 // Пометка под S4: без «pop'ga» и «ya'ni»
-tx(C, 's4.steps[0]', L3("pop oxirgi narsani, kalitni olib chiqdi. Qavslar bo'sh: pop funksiyasiga nimani olishni aytish shart emas, u doim oxirgisini oladi. length ham o'zi uch bo'ldi.",
- 'pop вынул последнюю вещь — ключ. Скобки пустые: pop не нужно говорить, что брать, он всегда берёт последнюю. И length сам стал три.',
- 'pop took out the last thing: the key. The brackets are empty: you don’t have to tell pop what to take, it always takes the last one. And length became three by itself.'));
+tx(C, 's4.steps[0]', L3("pop oxirgi narsani, kalitni olib chiqdi. Qavslar bo'sh: u doim oxirgisini oladi. length uch bo'ldi.", "pop вынул последнюю вещь, ключ. Скобки пустые: он всегда берёт последнюю. length стал три.", "pop took out the last thing, the key. The brackets are empty: it always takes the last one. length became three."));
 // Пометка под S5: «funksiyalariga», «funksiyasini»
 tx(C, 's5.hints[1]', L3("push oxiriga qo'yadi, pop oxirgisini olib chiqib qaytaradi. pop qavsida nima turgani muhim emas. const push va pop funksiyalariga xalaqit bermaydi.",
  'push кладёт в конец, pop вынимает последнюю и отдаёт её. Что стоит в скобках pop, неважно. const не мешает push и pop.',

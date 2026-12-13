@@ -621,27 +621,15 @@ const C = {
       parens: L3("Qavssiz chaqirish yo'q", 'Без скобок вызова нет', 'No brackets, no call')
     },
     say: [
-      { k: 'riddle', text: L3("Esingizdami, men funksiya tepada tursa, uning xabarlari birinchi chiqadi, degandim? Bu safar ham adashibman! Blok funksiya chaqirilgan joyda bajariladi.",
- 'Помнишь, я говорил, что раз функция вверху, её сообщения выйдут первыми? Я опять ошибся! Блок выполняется там, где функцию вызвали.',
- 'Remember when I said the function\'s messages would come out first because it sits at the top? Wrong again! The block runs where the function is called.') },
-      { k: 'function', text: L3("function so'zi, nom va qavslar funksiyani yaratadi. Blok Xotirada saqlanadi, lekin hali hech narsa chiqmaydi.",
- 'Слово function, имя и скобки создают функцию. Блок сохраняется в «Памяти», но пока ничего не выводится.',
- 'The word function, a name and brackets create a function. The block is saved in Memory, but nothing comes out yet.') },
-      { k: 'call', text: L3("Nom va qavslar funksiyani chaqiradi. JavaScript blokka o'tadi, uni tepadan pastga bajaradi va chaqirilgan joyga qaytadi.",
- 'Имя и скобки вызывают функцию. JavaScript переходит в блок, выполняет его сверху вниз и возвращается к месту вызова.',
- 'A name and brackets call the function. JavaScript jumps into the block, runs it top to bottom, and returns to where it was called.') },
-      { k: 'again', text: L3("Har bir chaqirish butun blokni qaytadan bajaradi. Nusxalar kerak emas, tuzatish esa bitta joyda bo'ladi.",
- 'Каждый вызов снова выполняет весь блок. Копии не нужны, а чинить можно в одном месте.',
- 'Every call runs the whole block again. No copies needed, and fixes happen in one place.') },
+      { k: 'riddle', text: L3("Men funksiya tepada tursa, xabarlari birinchi chiqadi, degandim. Yana adashibman! Blok funksiya chaqirilgan joyda bajariladi.", "Я думал, раз функция вверху, её сообщения выйдут первыми. Опять ошибся! Блок выполняется там, где функцию вызвали.", "I thought a function at the top would print first. Wrong again! The block runs where the function is called.") },
+      { k: 'function', text: L3("function so'zi funksiyani yaratadi, lekin hali hech narsa chiqmaydi.", "Слово function создаёт функцию, но пока ничего не выводится.", "The word function creates a function, but nothing prints yet.") },
+      { k: 'call', text: L3("Nom va qavslar uni chaqiradi: blok bajariladi, keyin JavaScript joyiga qaytadi.", "Имя и скобки вызывают её: блок выполняется, и JavaScript возвращается назад.", "The name and brackets call it: the block runs, then JavaScript comes back.") },
+      { k: 'again', text: L3("Har bir chaqirish blokni qaytadan bajaradi, nusxa kerak emas.", "Каждый вызов выполняет блок заново, копии не нужны.", "Each call runs the block again, so no copies are needed.") },
       { k: 'parens', text: L3("Esingizda bo'lsin: qavssiz nom funksiyani chaqirmaydi.",
  'Запомни: имя без скобок функцию не вызывает.',
  'Remember: a name without brackets doesn\'t call the function.') },
-      { k: 'own', text: L3("Mana, sizning funksiyangiz: bir marta yozildi, bir necha marta ishladi. Endi o'yinimga voqealarni siz ham qo'sha olasiz!",
- 'Вот твоя функция: написана один раз, сработала несколько раз. Теперь ты тоже можешь добавлять события в мою игру!',
- 'Here\'s your function: written once, run several times. Now you can add events to my game too!') },
-      { k: null, text: L3("Zo'r! Lekin bonus funksiyamiz har doim yigirma tanga beradi. Har bir darajada boshqa sovrin kerak bo'lsa-chi? Funksiyaga son berib yuborsa bo'ladimi? Buni keyingi darsda ko'ramiz!",
- 'Супер! Но наш bonus всегда даёт двадцать монет. А если на каждом уровне нужен свой приз? Можно ли передать функции число? Это увидим на следующем уроке!',
- 'Awesome! But our bonus function always gives twenty coins. What if every level needs a different prize? Can we hand the function a number? We\'ll see that next lesson!') }
+      { k: 'own', text: L3("Mana, sizning funksiyangiz: bir marta yozildi, ko'p marta ishladi!", "Вот твоя функция: написана один раз, сработала много раз!", "Here’s your function: written once, run many times!") },
+      { k: null, text: L3("Zo'r! Lekin bonus doim yigirma tanga beradi. Funksiyaga son berib yuborsa bo'ladimi? Keyingi darsda ko'ramiz!", "Супер! Но bonus всегда даёт двадцать монет. Можно ли передать функции число? Увидим на следующем уроке!", "Great! But bonus always gives twenty coins. Can we pass the function a number? We’ll see next lesson!") }
     ]
   }
 };

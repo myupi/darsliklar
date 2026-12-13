@@ -44,15 +44,9 @@ tx(C, 's2.askDone', L3('Massiv kvadrat qavslarda, narsa indeks bilan olinadi', '
 tx(C, 's2.say', L3("Mana, hamma narsa bitta qatorda. Qani, bu qanday ishlarkin? Kuzatib turing.",
  'Вот все вещи в одной строке. Как же это работает? Следи.',
  'Here are all the things on one line. So how does it work? Keep watching.'));
-tx(C, 's2.steps[0]', L3("Xotiraga qarang: quti bitta, inv, lekin ichida to'rtta katak bor. Bunday quti massiv deyiladi. Massiv, ya'ni bitta qutida bir nechta qiymat degani. U kvadrat qavslar ichida yoziladi, qiymatlar o'rtasida vergul turadi. Matn esa, odatdagidek, qo'shtirnoqda bo'ladi. Massivdagi har bir qiymat element deyiladi, ya'ni massivning bir bo'lagi degani.",
- 'Смотри в «Память»: коробка одна, inv, а внутри четыре ячейки. Такая коробка называется массив. Массив — это несколько значений в одной коробке. Его пишут в квадратных скобках, а между значениями ставят запятую. Текст, как всегда, в кавычках. Каждое значение в массиве называется элемент, то есть кусочек массива.',
- 'Look at Memory: there’s one box, inv, but it has four cells inside. A box like this is called an array. An array means several values in one box. It’s written inside square brackets, with a comma between the values. Text, as usual, goes in quotes. Each value in an array is called an element: one piece of the array.'));
-tx(C, 's2.steps[1]', L3("console.log butun massivni ko'rsatdi. Narsalar kodda qanday tartibda bo'lsa, konsolda ham shunday. Chrome matnni yakka tirnoqda ko'rsatadi. Qavs ichidagi to'rt esa narsalar soni, bu haqda keyingi darsda gaplashamiz.",
- 'console.log показал весь массив. Порядок тот же, что в коде. Chrome пишет текст в одинарных кавычках, а четыре в скобках — это сколько вещей. О нём поговорим на следующем уроке.',
- 'console.log showed the whole array. The order is the same as in the code. Chrome writes text in single quotes, and the four in brackets is how many things there are. We’ll talk about that next lesson.'));
-tx(C, 's2.steps[2]', L3("Keling, bitta narsani olamiz. Nomdan keyin kvadrat qavs, ichida son. Bu indeks, ya'ni katak raqami degani. Xotirada har bir katakning ostida uning raqami yozilgan. Indeks ikki, demak, raqami ikki bo'lgan katakdan eliksir chiqdi.",
- 'А теперь достанем одну вещь. После имени — квадратные скобки, в них число. Это индекс, то есть номер ячейки. В «Памяти» под каждой ячейкой написан её номер. Индекс два — значит, из ячейки с номером два вышло зелье.',
- 'Now let’s take out one thing. After the name come square brackets with a number inside. That’s the index, meaning the cell’s number. In Memory, each cell has its number written underneath. Index two, so the potion came out of the cell numbered two.'));
+tx(C, 's2.steps[0]', L3("Xotiraga qarang: quti bitta, inv, ichida to'rtta katak. Bu massiv, ya'ni bitta qutida bir nechta qiymat degani. Qiymatlar kvadrat qavsda, vergul bilan yoziladi. Har biri element deyiladi.", "Смотри в «Память»: коробка одна, inv, а внутри четыре ячейки. Это массив, то есть несколько значений в одной коробке. Значения пишут в квадратных скобках через запятую. Каждое называется элементом.", "Look at Memory: one box, inv, with four cells inside. This is an array, that is, several values in one box. Values go in square brackets, separated by commas. Each one is called an element."));
+tx(C, 's2.steps[1]', L3("console.log butun massivni koddagi tartibda ko'rsatdi. Qavsdagi to'rt esa narsalar soni.", "console.log показал весь массив в том же порядке, что в коде. Четвёрка в скобках — число вещей.", "console.log showed the whole array in the same order as the code. The four in brackets is the number of things."));
+tx(C, 's2.steps[2]', L3("Bitta narsani olamiz: nomdan keyin kvadrat qavsda son. Bu indeks, ya'ni katak raqami degani. Indeks ikki: eliksir chiqdi.", "Возьмём одну вещь: после имени — число в квадратных скобках. Это индекс, то есть номер ячейки. Индекс два: вышло зелье.", "Let’s take one thing: after the name, a number in square brackets. That’s the index, that is, the cell number. Index two: out came the potion."));
 tx(C, 's2.steps[3]', L3("Demak, massiv bitta quti, unda ko'p element bor. Bittasi kerak bo'lsa, massiv nomini va kvadrat qavsda katak raqamini yozamiz.",
  'Итак: массив — одна коробка, в ней много элементов. Нужен один — пишем имя массива и номер ячейки в квадратных скобках.',
  'So: an array is one box with many elements. If you need one of them, write the array’s name and the cell number in square brackets.'));
@@ -269,24 +263,10 @@ tx(C, 'e1.roles.arr', L3("[ ] massiv: bitta qutida ko'p qiymat, vergul bilan", '
 tx(C, 'e1.roles.idx', L3("inv[0] indeks: katak raqami, noldan boshlanadi", 'inv[0] индекс: номер ячейки, счёт с нуля', 'inv[0] the index: the cell number, starting at zero'));
 tx(C, 'e1.roles.val', L3("Element oddiy qiymat: qutida, matnda, shartda", 'Элемент — обычное значение: в коробке, в тексте, в условии', 'An element is an ordinary value: in a box, in text, in a condition'));
 tx(C, 'e1.roles.edge', L3("Katak yo'q: undefined, qizil xabar yo'q", 'Ячейки нет — undefined, красной ошибки нет', 'No cell: undefined, no red error'));
-txk(C, 'e1.say', 'riddle', L3("Dars boshida men birinchi narsaning raqami bir, deb turib olgandim. Sanoqda yanglishibman! Indeks boshidan necha qadam ekanini aytadi. Birinchi narsa eng boshida turadi, uning indeksi nol.",
- 'В начале урока я стоял на своём: у первой вещи номер один. Я просчитался! Индекс говорит, сколько шагов от начала. Первая вещь стоит в самом начале, её индекс ноль.',
- 'At the start of the lesson I insisted the first thing was number one. I miscounted! The index says how many steps from the start. The first thing sits right at the start, so its index is zero.'));
-txk(C, 'e1.say', 'arr', L3("Massiv bitta quti, unda ko'p qiymat bor. Ular kvadrat qavslar ichida, vergul bilan yoziladi.",
- 'Массив — одна коробка, в ней много значений. Их пишут в квадратных скобках через запятую.',
- 'An array is one box holding many values. They’re written inside square brackets, with commas.'));
-txk(C, 'e1.say', 'idx', L3("Narsa katak raqami bilan olinadi, bu raqam indeks bo'ladi. Indekslar noldan boshlanadi.",
- 'Вещь берут по номеру ячейки, этот номер — индекс. Индексы начинаются с нуля.',
- 'You take a thing by its cell number, and that number is the index. Indexes start at zero.'));
-txk(C, 'e1.say', 'val', L3("Olingan element oddiy qiymat: uni qutiga solsa ham, matnga yopishtirsa ham, shartda solishtirsa ham bo'ladi.",
- 'Взятый элемент — обычное значение: его можно положить в коробку, склеить с текстом или сравнить в условии.',
- 'An element you take out is an ordinary value: you can put it in a box, join it to text or compare it in a condition.'));
-txk(C, 'e1.say', 'edge', L3("Massivda yo'q katakni so'rasangiz, undefined chiqadi, qizil xabar esa chiqmaydi. Shuning uchun narsa topilmasa, indeksni tekshiring.",
- 'Спросишь ячейку, которой в массиве нет, — выйдет undefined, а красной ошибки не будет. Поэтому, если вещь не нашлась, проверь индекс.',
- 'Ask for a cell that isn’t in the array and you get undefined, with no red error. So if a thing isn’t found, check the index.'));
-txk(C, 'e1.say', 'own', L3("Mana, sizning sumkangiz: narsalar bitta qutida, har birini raqami bilan olasiz.",
- 'А вот твоя сумка: вещи в одной коробке, и каждую ты достаёшь по номеру.',
- 'And here’s your bag: the things are in one box, and you take each one out by its number.'));
-txk(C, 'e1.say', null, L3("Barakalla! Hozir sumkada narsa kam, oxirgisini topish oson. Narsalar yigirmata bo'lsa-chi? Yoki o'yin davomida sumka o'zgarib tursa? Unda nechta narsa borligini va oxirgisi qaysi ekanini qanday bilamiz? Buni keyingi darsda ochamiz!",
- 'Ура! Сейчас в сумке вещей немного, и последнюю найти легко. А если их будет двадцать? Или сумка будет меняться по ходу игры? Как тогда узнать, сколько в ней вещей и какая последняя? Это откроем на следующем уроке!',
- 'Hooray! Right now there are only a few things in the bag, so the last one is easy to find. What if there were twenty? Or the bag kept changing during the game? How would we know how many things are in it and which one is last? We’ll find out next lesson!'));
+txk(C, 'e1.say', 'riddle', L3("Men birinchi narsaning raqami bir, degandim. Yanglishibman! Indeks boshidan necha qadam ekanini aytadi, birinchisiniki nol.", "Я говорил, что у первой вещи номер один. Просчитался! Индекс — сколько шагов от начала, у первой — ноль.", "I said the first thing is number one. I miscounted! An index counts steps from the start, so the first is zero."));
+txk(C, 'e1.say', 'arr', L3("Massiv bitta quti, ichida ko'p qiymat.", "Массив — одна коробка со многими значениями.", "An array is one box holding many values."));
+txk(C, 'e1.say', 'idx', L3("Narsani indeks bilan olamiz, indeks noldan boshlanadi.", "Вещь берут по индексу, индекс начинается с нуля.", "We take a thing by its index, which starts at zero."));
+txk(C, 'e1.say', 'val', L3("Olingan element oddiy qiymat bo'ladi.", "Взятый элемент — обычное значение.", "The element you take is an ordinary value."));
+txk(C, 'e1.say', 'edge', L3("Yo'q katakda undefined bo'ladi, qizil xabarsiz.", "В несуществующей ячейке — undefined, без красного.", "A missing cell gives undefined, with no red error."));
+txk(C, 'e1.say', 'own', L3("Mana, sizning sumkangiz!", "Вот твоя сумка!", "Here’s your bag!"));
+txk(C, 'e1.say', null, L3("Barakalla! Narsalar yigirmata bo'lsa, oxirgisini qanday topamiz? Keyingi darsda ochamiz!", "Ура! А если вещей двадцать — как найти последнюю? Откроем на следующем уроке!", "Hooray! If there are twenty things, how do we find the last one? We’ll see next lesson!"));

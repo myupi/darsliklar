@@ -7264,24 +7264,12 @@ const C = {
       range: L3('Oraliq: level >= 10 && level <= 20', 'Промежуток: level >= 10 && level <= 20', 'Range: level >= 10 && level <= 20')
     },
     say: [
-      { k: 'riddle', text: L3("Esingizdami, men ikkalasi bor bo'lsa, eshik yopiq qoladi, degandim? Adashibman! Kodda «yoki» bittasini tanlash degani emas. U kamida bittasi true bo'lsin, degani. Ikkalasi ham bo'lsa, eshik baribir ochiladi.",
-        'Помнишь, я говорил, что если есть и то и другое, дверь не откроется? Я ошибся! В коде «или» — это не выбор одного. Это значит «хотя бы одно true». Есть оба — дверь всё равно откроется.',
-        'Remember when I said the door would stay shut if I had both? I was wrong! In code, or doesn\'t mean pick one. It means at least one is true. With both, the door still opens.') },
-      { k: 'and', text: L3("«va» belgisi ikki savolni ulaydi. Natija faqat ikkalasi ham true bo'lganda true bo'ladi. Chap tomon false bo'lsa, o'ng tomondagi savol berilmaydi.",
-        'Знак «и» соединяет два вопроса. Итог true, только когда оба true. Если слева false, вопрос справа не задаётся.',
-        'The AND sign joins two questions. The result is true only when both are true. If the left side is false, the question on the right isn\'t asked.') },
-      { k: 'or', text: L3("«yoki» belgisiga bitta true yetadi. Natija faqat ikkala tomon ham false bo'lganda false bo'ladi.",
-        'Знаку «или» хватает одного true. Итог false, только когда обе стороны false.',
-        'The OR sign needs just one true. The result is false only when both sides are false.') },
-      { k: 'full', text: L3("Har bir tomon to'liq savol bo'ladi: quti nomi, belgi, son. Oraliqda quti nomi ikki marta yoziladi.",
-        'Каждая сторона — полный вопрос: имя коробки, знак, число. В промежутке имя коробки пишется дважды.',
-        'Each side is a full question: box name, sign, number. In a range, the box name is written twice.') },
-      { k: 'own', text: L3("Mana, sizning qoidangiz va uning jadvali. Endi o'yinimga qoidalarni siz ham yoza olasiz!",
-        'Вот твоё правило и его таблица. Теперь ты тоже можешь писать правила для моей игры!',
-        'Here\'s your rule and its table. Now you can write rules for my game too!') },
-      { k: null, text: L3("Qoyil! Endi bitta if bir nechta shartni birga tekshira oladi. Lekin bir xil kodni har safar qaytadan yozish zerikarli-ku. Bir marta yozib, keyin xohlagancha chaqirsa bo'lmaydimi? Keyingi darsda bilib olamiz!",
-        'Здорово! Теперь один if умеет проверять несколько условий сразу. Но писать один и тот же код каждый раз заново скучно. А можно написать один раз и потом вызывать сколько хочешь? Узнаем на следующем уроке!',
-        'Nice! Now one if can check several conditions at once. But writing the same code over and over is boring. Could we write it once and then call it as often as we like? We\'ll find out next lesson!') }
+      { k: 'riddle', text: L3("Men ikkalasi bor bo'lsa, eshik yopiq qoladi, degandim. Adashibman! «yoki» kamida bittasi true bo'lsin, degani: ikkalasi bo'lsa ham, eshik ochiladi.", "Я говорил: если есть оба, дверь останется закрытой. Ошибся! «Или» значит «хотя бы одно true»: и с обоими дверь откроется.", "I said the door stays shut if both are there. I was wrong! “Or” means at least one is true: with both, the door still opens.") },
+      { k: 'and', text: L3("«va» belgisiga ikkalasi ham true bo'lishi kerak. Chap tomon false bo'lsa, o'ng tomon so'ralmaydi.", "Знаку «и» нужно, чтобы оба были true. Если слева false, правое не спрашивают.", "The “and” sign needs both to be true. If the left is false, the right isn’t asked.") },
+      { k: 'or', text: L3("«yoki» belgisiga bitta true yetadi.", "Знаку «или» хватает одного true.", "The “or” sign needs just one true.") },
+      { k: 'full', text: L3("Har bir tomon to'liq savol: quti nomi, belgi, son.", "Каждая сторона — полный вопрос: имя коробки, знак, число.", "Each side is a full question: box name, sign, number.") },
+      { k: 'own', text: L3("Mana, sizning qoidangiz va uning jadvali!", "Вот твоё правило и его таблица!", "Here’s your rule and its table!") },
+      { k: null, text: L3("Qoyil! Endi bitta if bir nechta shartni tekshiradi. Kodni bir marta yozib, ko'p marta chaqirsa-chi? Keyingi darsda bilamiz!", "Здорово! Теперь один if проверяет несколько условий. А если написать код один раз и вызывать много раз? Узнаем на следующем уроке!", "Great! Now one if checks several conditions. What if we write code once and call it many times? We’ll find out next lesson!") }
     ]
   }
 };

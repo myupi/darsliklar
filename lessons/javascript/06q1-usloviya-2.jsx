@@ -6980,9 +6980,7 @@ const C = {
     eyebrow: L3("Uch yo'l", 'Три пути', 'Three paths'),
     ask: L3('Qaysi xabar chiqarkin? Kuzatib turing', 'Какое сообщение выйдет? Следи', 'Which message will appear? Keep watching'),
     askDone: L3("Birinchi true javobida to'xtaydi", 'Останавливается на первом true', 'It stops at the first true'),
-    say: L3("Men kodni o'zgartirdim: endi unda uchta yo'l bor. Ochko saksonta. Qani, JavaScript qaysi yo'ldan ketarkin? Kuzatib turing.",
-      'Я переделал код: теперь в нём три пути. Очков восемьдесят. Посмотрим, каким путём пойдёт JavaScript? Следи.',
-      'I changed the code: now it has three paths. The score is eighty. Let’s see which path JavaScript takes. Keep watching.'),
+    say: L3("Endi kodda uchta yo'l bor, ochko esa saksonta. Qaysi yo'ldan ketarkin?", "Теперь в коде три пути, а очков восемьдесят. По какому пойдём?", "Now the code has three paths, and the score is eighty. Which path will it take?"),
     steps: [
       L3("Birinchi savol: sakson yuzdan kattami? Hisob qatoriga qarang: yo'q, false. Oltin medal bloki o'tkazib yuborildi.",
         'Первый вопрос: восемьдесят больше ста? Смотри на «Расчёт»: нет, false. Блок с золотой медалью пропущен.',
@@ -6990,15 +6988,11 @@ const C = {
       L3("Endi to'rtinchi qatordagi savol: sakson ellikdan kattami? Ha, true! Kumush medal chiqdi.",
         'Теперь вопрос в четвёртой строке: восемьдесят больше пятидесяти? Да, true! Вышла серебряная медаль.',
         'Now the question on line four: is eighty greater than fifty? Yes, true! A silver medal came out.'),
-      L3("else bloki esa o'chib qoldi: JavaScript unga kirmadi. To'rtinchi qatordagi so'z else if, ya'ni aks holda agar degani. U o'z savolini faqat tepadagi savolning javobi false bo'lganda beradi.",
-        'А блок else погас: JavaScript в него не зашёл. Слово в четвёртой строке — else if, то есть «иначе, если». Он задаёт свой вопрос, только когда ответ на вопрос выше — false.',
-        'And the else block went grey: JavaScript didn’t go in. The word on line four is else if, meaning otherwise, if. It asks its question only when the answer to the question above is false.'),
+      L3("else bloki o'chib qoldi. To'rtinchi qatordagi else if, ya'ni aks holda agar degani: u tepadagi javob false bo'lsagina so'raydi.", "Блок else погас. В четвёртой строке else if — то есть «иначе, если»: он спрашивает, только когда ответ выше false.", "The else block went dark. Line four has else if, that is, “otherwise, if”: it asks only when the answer above is false."),
       L3("Endi ochko o'ttizta. O'ttiz yuzdan katta emas, ellikdan ham katta emas: ikkala savolga javob false.",
         'Теперь очков тридцать. Тридцать не больше ста и не больше пятидесяти: на оба вопроса ответ false.',
         'Now the score is thirty. Thirty isn’t greater than a hundred, or than fifty: both answers are false.'),
-      L3("Savollar tugadi, shuning uchun else ishladi va «Yana urinib ko'ring» degan xabar chiqdi. Demak, JavaScript savollarni tepadan pastga, bittalab beradi va uchta yo'ldan faqat bittasini tanlaydi.",
-        'Вопросы кончились, поэтому сработал else: «Попробуй ещё раз». Значит, JavaScript задаёт вопросы сверху вниз, по одному, и из трёх путей выбирает только один.',
-        'No questions left, so else ran: Try again. So JavaScript asks the questions top to bottom, one by one, and picks only one path of the three.')
+      L3("Savollar tugadi, shuning uchun else ishladi. Demak, JavaScript tepadan pastga so'raydi va faqat bitta yo'lni tanlaydi.", "Вопросы кончились, и сработал else. Значит, JavaScript спрашивает сверху вниз и выбирает только один путь.", "The questions ran out, so else ran. So JavaScript asks top to bottom and picks just one path.")
     ],
     help: [
       L3("Ikkinchi va to'rtinchi qator yonidagi true va false yozuvlariga, keyin Hisob qatoriga qarang.",
@@ -7273,19 +7267,13 @@ const C = {
       order: L3('Katta belgisi: katta son tepada', 'Знак «больше»: большое число выше', 'Greater-than: biggest number on top')
     },
     say: [
-      { k: 'riddle', text: L3("Esingizdami, men else if bilan ham ikkala medal chiqadi, degandim? Adashibman! JavaScript javob birinchi marta true bo'lganda to'xtaydi: bir yuz ellik yuzdan katta, oltin chiqdi, kumush haqidagi savol esa umuman berilmadi.",
-        'Помнишь, я говорил, что и с else if выйдут обе медали? Я ошибся! JavaScript останавливается на первом true: сто пятьдесят больше ста, вышло золото, а вопрос про серебро вообще не задавался.',
-        'Remember when I said both medals would come out even with else if? I was wrong! JavaScript stops at the first true: a hundred and fifty is greater than a hundred, gold came out, and the silver question was never asked.') },
-      { k: 'elseIf', text: L3("else if, ya'ni aks holda agar degani. U o'z savolini faqat tepadagi javob false bo'lganda beradi.",
-        'else if — это «иначе, если». Он задаёт свой вопрос, только когда ответ выше — false.',
-        'else if means otherwise, if. It asks its question only when the answer above is false.') },
+      { k: 'riddle', text: L3("Men else if bilan ham ikkala medal chiqadi, degandim. Adashibman! JavaScript birinchi true da to'xtaydi: oltin chiqdi, kumush haqida so'ralmadi.", "Я говорил, что и с else if выйдут обе медали. Ошибся! JavaScript останавливается на первом true: вышло золото, про серебро не спросили.", "I said else if would give both medals. I was wrong! JavaScript stops at the first true: gold came out, and silver was never asked.") },
+      { k: 'elseIf', text: L3("else if, ya'ni aks holda agar degani: tepadagi javob false bo'lsagina so'raydi.", "else if — это «иначе, если»: спрашивает, только когда ответ выше false.", "else if means “otherwise, if”: it asks only when the answer above is false.") },
       { k: 'first', text: L3("Savollar tepadan pastga, bittalab beriladi. Javob birinchi marta true bo'lganda yo'l tanlanadi, pastdagi savollar berilmaydi. Hammasi false bo'lsa, else ishlaydi.",
         'Вопросы задаются сверху вниз, по одному. На первом true путь выбран, вопросы ниже не задаются. Если всё false, работает else.',
         'Questions are asked top to bottom, one by one. At the first true the path is chosen, and the questions below aren’t asked. If all are false, else runs.') },
-      { k: 'order', text: L3("Shuning uchun tartib muhim: katta belgisi bo'lsa, katta son bilan savol tepada turadi. Bo'lmasa kichik son hammasini o'ziga olib ketadi: oddiy sandiq bilan ham shunday bo'lgan edi.", 'Поэтому важен порядок: со знаком «больше» вопрос с большим числом стоит выше. Иначе маленькое число заберёт всех себе — так было с простым сундуком.', 'That’s why order matters: with greater-than, the question with the bigger number goes on top. Otherwise the small number grabs everyone, just like with the plain chest.') },
-      { k: null, text: L3("Barakalla! Endi dasturingiz ko'p yo'ldan bittasini tanlay oladi. Lekin o'yinda ba'zan ikkita shart birga kerak: kalit ham bo'lsin, uchta jon ham. Buni qanday yozamiz? Keyingi darsda bilib olamiz!",
-        'Ура! Теперь твоя программа умеет выбирать один путь из многих. Но в игре иногда нужны два условия сразу: и ключ есть, и три жизни. Как это записать? Узнаем на следующем уроке!',
-        'Hooray! Now your program can pick one path out of many. But sometimes a game needs two conditions at once: you have the key, and three lives too. How do we write that? We’ll find out next lesson!') }
+      { k: 'order', text: L3("Shuning uchun tartib muhim: katta belgisi bo'lsa, katta son tepada turadi.", "Поэтому важен порядок: со знаком «больше» большое число стоит выше.", "So order matters: with “greater than”, the bigger number goes on top.") },
+      { k: null, text: L3("Barakalla! Endi dastur ko'p yo'ldan bittasini tanlaydi. Ikkita shart birga kerak bo'lsa-chi? Keyingi darsda bilamiz!", "Ура! Теперь программа выбирает один путь из многих. А если нужны два условия сразу? Узнаем на следующем уроке!", "Hooray! Now the program picks one path out of many. What if we need two conditions at once? We’ll find out next lesson!") }
     ]
   }
 };

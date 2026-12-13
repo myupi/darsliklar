@@ -4,9 +4,7 @@
 tx(C, 's1.say', L3("O'tgan safar aytgandim: kod sahifaga yetib boradi va undan kerakli narsani topishni o'rganadi. Mana, yetib keldik! Bu o'yinimizning menyusi: sarlavha, ochkolar, daraja tugmalari. Qani, Boshlash tugmasini bosib ko'ring!",
  'В прошлый раз я обещал: код доберётся до страницы и научится находить на ней нужное. Вот мы и здесь! Это меню нашей игры: заголовок, очки, кнопки уровней. Нажми «Старт»!',
  'Last time I promised: the code would reach the page and learn to find what it needs there. And here we are! This is our game’s menu: the heading, the score, the level buttons. Tap Start!'));
-tx(C, 's2.say', L3("Oldin JavaScript sahifadan biror narsani qanday topishini ko'ramiz. Sarlavhadan boshlaymiz. Sahifaga, xotiraga va konsolga qarab turing.",
- 'Сначала посмотрим, как JavaScript находит что-то на странице. Начнём с заголовка. Следи за страницей, за «Памятью» и за консолью.',
- 'First let’s see how JavaScript finds something on the page. We’ll start with the heading. Watch the page, Memory and the console.'));
+tx(C, 's2.say', L3("JavaScript sahifadan narsani qanday topadi? Sarlavhadan boshlaymiz.", "Как JavaScript находит что-то на странице? Начнём с заголовка.", "How does JavaScript find something on the page? Let’s start with the heading."));
 // 02, пометка под E1: RU own — «что нашлось» (без рода ученика)
 C.e1.say.forEach((x) => { if (x.k === 'own') x.text = L3(x.text.uz, 'А вот что нашлось на странице героя: элемент в коробке, а на странице он в синей рамке.', x.text.en); });
 // 03 п. 4.1 — новый ключ

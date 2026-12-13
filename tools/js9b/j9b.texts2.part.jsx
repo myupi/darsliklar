@@ -56,9 +56,7 @@ tx(C, 's7.example', L3('let toys = ["kubik", "mashina"];\nconsole.log(toys.lengt
   'let toys = ["кубик", "машинка"];\nconsole.log(toys.length);\nconsole.log(toys[toys.length - 1]);',
   'let toys = ["block", "car"];\nconsole.log(toys.length);\nconsole.log(toys[toys.length - 1]);'));
 // E2: вместо own, если программы ученика нет
-tx(C, 'e2.ownKodi', L3("Mana, mening omborim. Qarang: bitta narsa qo'shildi, kod esa o'sha-o'sha. Narsalar soni ham, oxirgisi ham o'zi yangilandi.",
-  'А вот моё хранилище. Смотри: добавилась вещь, а код остался прежним. Число вещей и последняя обновились сами.',
-  'And here’s my storage. Look: a thing was added, but the code stayed the same. The number of things and the last one updated by themselves.'));
+tx(C, 'e2.ownKodi', L3("Mana, mening omborim: narsa qo'shildi, kod esa o'sha-o'sha.", "Вот моё хранилище: вещь добавилась, а код тот же.", "Here’s my storage: a thing was added, and the code stayed the same."));
 // Похвала не начинается словом заголовка плашки («Barakalla!»): правило проекта для ok.
 tx(C, 's3.ok', L3("Qoyil! length oddiy son: uni matnga yopishtirsa ham, shartda solishtirsa ham bo'ladi. O'yin har qanday sumkani o'zi tekshiradi.",
  'Ура! length — обычное число: его можно склеить с текстом и сравнить в условии. И сумку любого размера игра проверит сама.',

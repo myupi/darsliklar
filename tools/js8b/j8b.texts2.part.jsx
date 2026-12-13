@@ -22,16 +22,12 @@ rp(C, 's3.rounds[0].no.kodi', 'en', "That's what I thought too!", "I'd have pick
 rp(C, 's3.riddle', 'uz', "Mana, qayerda adashgan ekanman!", "Endi tushundim, qayerda adashibman!");
 rp(C, 's3.riddle', 'ru', "Вот где я ошибся!", "Теперь понятно, где я ошибся!");
 rp(C, 's3.riddle', 'en', "So that's where I went wrong!", "Now I see where I went wrong!");
-rp(C, 'e2.say[0].text', 'uz', "Bu gal ham adashgan ekanman!", "O'shanda qattiq adashgan ekanman!");
-rp(C, 'e2.say[0].text', 'ru', "Опять ошибся!", "Тогда я здорово ошибся!");
-rp(C, 'e2.say[0].text', 'en', "Wrong again!", "I got that badly wrong back then!");
 rp(C, 's3.say', 'uz', "Birinchi kod topishmog'imni tekshiradi: funksiya ichida return yo'q, faqat console.log bor.", "Birinchi kod bilan topishmog'imni sinab ko'ramiz: funksiya ichida return yo'q, faqat console.log turibdi.");
 rp(C, 's3.say', 'ru', "Первый код проверяет мою загадку: в функции нет return, есть только console.log.", "Первым кодом проверим мою загадку: в функции нет return, есть только console.log.");
 rp(C, 's3.say', 'en', "The first code tests my riddle: there's no return in the function, only console.log.", "The first code puts my riddle to the test: there's no return in the function, only console.log.");
 rp(C, 's7.ok', 'uz', "Mana, tuzaldi! Uchala kod ham ishladi:", "Do'kon yana ishlayapti! Uchala kod ham ishladi:");
 rp(C, 's7.ok', 'ru', "Вот, исправлено! Все три кода работают:", "Лавка снова работает! Все три кода работают:");
 rp(C, 's7.ok', 'en', "There, fixed! All three codes work:", "The shop's working again! All three codes work:");
-rp(C, 's1.steps[3]', 'uz', "Bu yerda matnga qo'shib, konsolga chiqardi.", "Bu yerda uni matnga yopishtirib, konsolga chiqardi.");
 rp(C, 's1.help[0]', 'uz', "qaytish qadamida chaqirish yonida javob paydo bo'ladi", "qaytish qadamida chaqiradigan qator yonida javob paydo bo'ladi");
 tx(C, 's5.msgs.name', L3("Bunday nomli funksiya yo'q. Birinchi qatordagi nomga qarang: katta-kichik harflari ham bir xil bo'lsin.",
   'Функции с таким именем нет. Посмотри на имя в первой строке: большие и маленькие буквы тоже должны совпасть.',
@@ -51,9 +47,6 @@ tx(C, 's5.rounds[1].msgs.count', C.s5.rounds[0].msgs.count);
 tx(C, 's5.rounds[0].example', L3('speed(2)', 'speed(2)', 'speed(2)'));
 tx(C, 's8.msgs.noBox', L3("Bu yerda bunday quti yo'q. Qavs ichiga sonning o'zini yozing.", 'Здесь такой коробки нет. В скобки впиши само число.', 'There’s no such box here. Put the number itself in the brackets.'));
 tx(C, 's8.msgs.other', L3("Konsolda qizil xabar chiqdi. Ikkala bo'sh joyni tekshiring: ichida return va hisob, pastda nom va qavs ichida son.", 'В консоли красное сообщение. Проверь оба пропуска: внутри — return и расчёт, внизу — имя и число в скобках.', 'There’s a red message in the console. Check both gaps: return and a calculation inside, a name with a number in brackets below.'));
-rp(C, 'e2.say[6].text', 'uz', "o'qlar", "kalitlar");
-rp(C, 'e2.say[6].text', 'ru', "стрелы", "ключи");
-rp(C, 'e2.say[6].text', 'en', "arrows", "keys");
 // ── решения Урока 11, на которые ссылается решение: below, hint3, hint3Line ──
 tx(C, 's7.below', L3("Bu qator umuman ishga tushmadi: kodda shunday xato bo'lsa, JavaScript birorta qatorni ham bajarmaydi. Qizil xabar yonidagi raqamga qarang.",
   'Эта строка даже не запустилась: при такой ошибке JavaScript не выполняет ни одной строки. Посмотри на номер у красного сообщения.',
