@@ -33,7 +33,7 @@
       let rich = team.filter(isRich);
       rich.forEach(addRich);
       info.textContent = "Rich players: " + rich.length;
-      console.log("Still in the team:", team.length);
+      console.log("Still in the team: " + team.length);
       function isLegend(p) {
         return p.coins > 500;
       }

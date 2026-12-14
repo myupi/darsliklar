@@ -33,7 +33,7 @@
       let rich = team.filter(isRich);
       rich.forEach(addRich);
       info.textContent = "Богачей: " + rich.length;
-      console.log("В команде всё ещё:", team.length);
+      console.log("В команде всё ещё: " + team.length);
       function isLegend(p) {
         return p.coins > 500;
       }

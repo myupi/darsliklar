@@ -26,6 +26,9 @@ const FEATURES = [
   [/"change"|\.checked\b/, 29], [/"submit"|preventDefault/, 30], [/createElement\(|\.append\(/, 32], [/\.remove\(\)/, 33],
   [/\.forEach\(/, 34], [/\.find\(/, 35], [/\.filter\(/, 36], [/\.map\(/, 37], [/`/, 38], [/\bMath\./, 39],
   [/\bsetTimeout\(/, 41], [/\bsetInterval\(|\bclearInterval\(/, 42], [/event\.target/, 43],
+  // Как не пишут в уроках (сверка с кодом уроков 14.12.2026): текст и значение через запятую в console.log,
+  // цепочки вызовов (результат сначала кладут в коробку), шаг цикла вниз больше одного.
+  [/console\.log\("[^"]*",/, 99], [/\)\.(forEach|map|filter|find|addEventListener)\(/, 99], [/i = i - [2-9]|i -= /, 99],
   [/=>|\binnerHTML\b|\binnerText\b|getElementById|\bvar\b|\bwhile\b|%|\bprompt\(|\balert\(|\bswitch\b|\.includes\(|\.toUpperCase\(/, 99],
 ];
 

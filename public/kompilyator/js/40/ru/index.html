@@ -39,9 +39,12 @@
           chest.textContent = "Сундук пуст";
         }
       }
-      document.querySelector("#whoBtn").addEventListener("click", pickPlayer);
-      document.querySelector("#colorBtn").addEventListener("click", paint);
-      document.querySelector("#chestBtn").addEventListener("click", openChest);
+      let whoBtn = document.querySelector("#whoBtn");
+      let colorBtn = document.querySelector("#colorBtn");
+      let chestBtn = document.querySelector("#chestBtn");
+      whoBtn.addEventListener("click", pickPlayer);
+      colorBtn.addEventListener("click", paint);
+      chestBtn.addEventListener("click", openChest);
     </script>
   </body>
 </html>

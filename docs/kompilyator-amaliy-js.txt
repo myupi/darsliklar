@@ -38,14 +38,14 @@ The text and the game do not matter.
 Konsolga o'zingiz haqingizda kartochka chiqaring.
 - Uchta `console.log`: ismingiz, sevimli o'yiningiz, sevimli taomingiz
 - Matnlar qo'shtirnoq ichida bo'lsin: `"Ismim: Ali"`
-- To'rtinchi `console.log` da ikki qiymat vergul bilan: matn va hisob `"Yoshim:", 2026 - 2013`
+- To'rtinchi `console.log` da matn `"Yoshim:"`, beshinchisida qo'shtirnoqsiz hisob: `2026 - 2013`
 - Konsolda qizil xato bo'lmasin: qavslar va qo'shtirnoqlar yopilgan bo'lsin
-(RU: Выведи в консоль карточку о себе: три `console.log` — имя, любимая игра, любимая еда; тексты в кавычках, например `"Меня зовут Али"`; в четвёртом `console.log` два значения через запятую — текст и расчёт `"Мне лет:", 2026 - 2013`; в консоли нет красных ошибок — скобки и кавычки закрыты.)
-(EN: Print a card about yourself to the console: three `console.log` lines — your name, favourite game, favourite food; the texts are in quotes, like `"My name is Ali"`; the fourth `console.log` has two values with a comma — a text and a sum `"My age:", 2026 - 2013`; no red errors in the console — brackets and quotes are closed.)
+(RU: Выведи в консоль карточку о себе: три `console.log` — имя, любимая игра, любимая еда; тексты в кавычках, например `"Меня зовут Али"`; в четвёртом `console.log` текст `"Мне лет:"`, в пятом — расчёт без кавычек `2026 - 2013`; в консоли нет красных ошибок — скобки и кавычки закрыты.)
+(EN: Print a card about yourself to the console: three `console.log` lines — your name, favourite game, favourite food; the texts are in quotes, like `"My name is Ali"`; the fourth `console.log` has the text `"My age:"`, the fifth a sum without quotes `2026 - 2013`; no red errors in the console — brackets and quotes are closed.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
-Use console.log at least four times inside <script>.
+Use console.log at least five times inside <script>.
 Use text in quotes in console.log.
-Use one console.log with two values separated by a comma: a text and a calculation with numbers (for example 2026 - 2013).
+Use one console.log with a calculation with numbers and no quotes (for example 2026 - 2013).
 The code runs without errors; the text and the numbers do not matter.
 
 ======================================================================
@@ -58,10 +58,10 @@ Kodi Run o'yinining hisobini quti-o'zgaruvchilarda yuriting.
 - `let` bilan ikki quti: `coins` (0) va `lives` (3)
 - `coins` ga ikki marta tanga qo'shing: `coins = coins + 10`
 - `lives` dan bitta jonni ayiring
-- Har o'zgarishdan keyin `console.log` bilan qutini chiqaring: `"Tangalar:", coins`
+- Har o'zgarishdan keyin qutini chiqaring: `console.log(coins)`
 - Qutining nomi `console.log` ichida qo'shtirnoqsiz yozilsin
-(RU: Веди счёт игры Kodi Run в переменных: через `let` две коробки — `coins` (0) и `lives` (3); дважды добавь монеты в `coins`, например `coins = coins + 10`; отними одну жизнь у `lives`; после каждого изменения выведи коробку через `console.log`, например `"Монеты:", coins`; имя коробки внутри `console.log` пиши без кавычек.)
-(EN: Keep the Kodi Run score in variables: two boxes with `let` — `coins` (0) and `lives` (3); add coins to `coins` twice, like `coins = coins + 10`; take one life away from `lives`; after each change, print the box with `console.log`, like `"Coins:", coins`; write the box name inside `console.log` without quotes.)
+(RU: Веди счёт игры Kodi Run в переменных: через `let` две коробки — `coins` (0) и `lives` (3); дважды добавь монеты в `coins`, например `coins = coins + 10`; отними одну жизнь у `lives`; после каждого изменения выведи коробку — `console.log(coins)`; имя коробки внутри `console.log` пиши без кавычек.)
+(EN: Keep the Kodi Run score in variables: two boxes with `let` — `coins` (0) and `lives` (3); add coins to `coins` twice, like `coins = coins + 10`; take one life away from `lives`; after each change, print the box — `console.log(coins)`; write the box name inside `console.log` without quotes.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
 Use let to create two variables with numbers (coins and lives).
 Change coins at least twice with a new value based on the old one (coins = coins + …).
@@ -79,9 +79,9 @@ O'yin sozlamalarini o'zgarmas va o'zgaruvchi qutilarga ajrating.
 - `const` bilan o'zgarmaydiganlar: o'yin nomi `gameName` va eng ko'p jon `maxLives`
 - `let` bilan o'zgaradigan daraja: `level` (1)
 - `level` ni ikki marta 1 ga oshiring va har safar konsolga chiqaring
-- `gameName` va `maxLives` ni ham matn bilan chiqaring, lekin ularni o'zgartirmang
-(RU: Раздели настройки игры на постоянные и изменяемые: через `const` — то, что не меняется, название игры `gameName` и наибольшее число жизней `maxLives`; через `let` — уровень `level` (1); дважды увеличь `level` на 1 и каждый раз выводи в консоль; выведи с текстом `gameName` и `maxLives`, но не меняй их.)
-(EN: Split the game settings into fixed and changing boxes: with `const` — what never changes, the game name `gameName` and the most lives `maxLives`; with `let` — the level `level` (1); raise `level` by 1 twice and print it each time; print `gameName` and `maxLives` with a text too, but do not change them.)
+- `gameName` va `maxLives` ni ham konsolga chiqaring, lekin ularni o'zgartirmang
+(RU: Раздели настройки игры на постоянные и изменяемые: через `const` — то, что не меняется, название игры `gameName` и наибольшее число жизней `maxLives`; через `let` — уровень `level` (1); дважды увеличь `level` на 1 и каждый раз выводи в консоль; выведи в консоль и `gameName` с `maxLives`, но не меняй их.)
+(EN: Split the game settings into fixed and changing boxes: with `const` — what never changes, the game name `gameName` and the most lives `maxLives`; with `let` — the level `level` (1); raise `level` by 1 twice and print it each time; print `gameName` and `maxLives` too, but do not change them.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
 Use const for at least two values that never change (a text and a number).
 Use let for a level variable and increase it at least twice.
@@ -99,9 +99,9 @@ O'yinni saqlash uchun uch xil turdagi ma'lumot tayyorlang.
 - Uch quti: matn `playerName`, son `coins`, rost-yolg'on `hasKey` (`false`)
 - Har bir qutini `console.log` bilan chiqaring
 - `typeof` bilan har bir qutining turini chiqaring: `string`, `number`, `boolean`
-- `hasKey` ni `true` ga o'zgartiring va matn bilan yana chiqaring
-(RU: Подготовь для сохранения игры данные трёх типов: три коробки — текст `playerName`, число `coins`, истина-ложь `hasKey` (`false`); выведи каждую коробку через `console.log`; через `typeof` выведи тип каждой коробки — `string`, `number`, `boolean`; поменяй `hasKey` на `true` и выведи ещё раз с текстом.)
-(EN: Prepare three types of data to save the game: three boxes — a text `playerName`, a number `coins`, a true-false `hasKey` (`false`); print each box with `console.log`; use `typeof` to print the type of each box — `string`, `number`, `boolean`; change `hasKey` to `true` and print it again with a text.)
+- `hasKey` ni `true` ga o'zgartiring va yana chiqaring
+(RU: Подготовь для сохранения игры данные трёх типов: три коробки — текст `playerName`, число `coins`, истина-ложь `hasKey` (`false`); выведи каждую коробку через `console.log`; через `typeof` выведи тип каждой коробки — `string`, `number`, `boolean`; поменяй `hasKey` на `true` и выведи ещё раз.)
+(EN: Prepare three types of data to save the game: three boxes — a text `playerName`, a number `coins`, a true-false `hasKey` (`false`); print each box with `console.log`; use `typeof` to print the type of each box — `string`, `number`, `boolean`; change `hasKey` to `true` and print it again.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
 Use three variables: one string (in quotes), one number, one boolean (true or false without quotes).
 Use console.log to print each variable.
@@ -158,16 +158,16 @@ Use console.log with text for the results; the results are calculated by the cod
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 Do'konda tanga yetadimi — JavaScript taqqoslab bersin.
 - To'rt quti: `coins`, `swordPrice`, `shieldPrice` (sonlar) va `playerName` (matn)
-- `coins > swordPrice` natijasini savol bilan chiqaring: «Qilichga yetadimi? true»
+- `console.log(coins > swordPrice)` — konsolda `true` yoki `false`
 - `coins < shieldPrice` natijasini chiqaring
 - `playerName === "Kodi"` va `swordPrice === shieldPrice` natijalarini chiqaring
-(RU: Пусть JavaScript сравнит, хватит ли монет в лавке: четыре коробки — `coins`, `swordPrice`, `shieldPrice` (числа) и `playerName` (текст); выведи результат `coins > swordPrice` с вопросом, например «На меч хватает? true»; выведи результат `coins < shieldPrice`; выведи результаты `playerName === "Kodi"` и `swordPrice === shieldPrice`.)
-(EN: Let JavaScript compare whether the coins are enough in the shop: four boxes — `coins`, `swordPrice`, `shieldPrice` (numbers) and `playerName` (a text); print the result of `coins > swordPrice` with a question, like "Enough for the sword? true"; print the result of `coins < shieldPrice`; print the results of `playerName === "Kodi"` and `swordPrice === shieldPrice`.)
+(RU: Пусть JavaScript сравнит, хватит ли монет в лавке: четыре коробки — `coins`, `swordPrice`, `shieldPrice` (числа) и `playerName` (текст); выведи `console.log(coins > swordPrice)` — в консоли `true` или `false`; выведи результат `coins < shieldPrice`; выведи результаты `playerName === "Kodi"` и `swordPrice === shieldPrice`.)
+(EN: Let JavaScript compare whether the coins are enough in the shop: four boxes — `coins`, `swordPrice`, `shieldPrice` (numbers) and `playerName` (a text); print `console.log(coins > swordPrice)` — the console shows `true` or `false`; print the result of `coins < shieldPrice`; print the results of `playerName === "Kodi"` and `swordPrice === shieldPrice`.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
 Use variables with numbers and one variable with text.
 Use > and < to compare the variables inside console.log.
 Use === to compare text and to compare two numbers.
-The console shows true or false for each comparison; names, numbers and question texts do not matter.
+The console shows true or false for each comparison; names and numbers do not matter.
 
 ======================================================================
 
@@ -383,15 +383,15 @@ Item texts do not matter.
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 Bir xil qatorlarni ko'chirmang — `for` sikli yozsin.
 - Birinchi `for`: «Sakrash 1» dan «Sakrash 5» gacha
-- Ikkinchi `for`: 10 dan 0 gacha 2 tadan kamayib: 10, 8, 6, 4, 2, 0
+- Ikkinchi `for`: teskari sanoq 5 dan 1 gacha, `i--` bilan: 5, 4, 3, 2, 1
 - Uchinchi `for`: 1 dan 5 gacha `i * 10`: 10, 20, 30, 40, 50
 - Sikllardan keyin «Tayyor!» bir marta chiqsin
-(RU: Не копируй одинаковые строки — пусть их напишет цикл `for`: первый `for` — от «Прыжок 1» до «Прыжок 5»; второй `for` — от 10 до 0, уменьшаясь на 2 — 10, 8, 6, 4, 2, 0; третий `for` — от 1 до 5 выводит `i * 10` — 10, 20, 30, 40, 50; после циклов «Готово!» выводится один раз.)
-(EN: Do not copy the same lines — let a `for` loop write them: the first `for` — from "Jump 1" to "Jump 5"; the second `for` — from 10 down to 0 by 2 — 10, 8, 6, 4, 2, 0; the third `for` — from 1 to 5 prints `i * 10` — 10, 20, 30, 40, 50; after the loops "Done!" prints once.)
+(RU: Не копируй одинаковые строки — пусть их напишет цикл `for`: первый `for` — от «Прыжок 1» до «Прыжок 5»; второй `for` — обратный отсчёт от 5 до 1 через `i--` — 5, 4, 3, 2, 1; третий `for` — от 1 до 5 выводит `i * 10` — 10, 20, 30, 40, 50; после циклов «Готово!» выводится один раз.)
+(EN: Do not copy the same lines — let a `for` loop write them: the first `for` — from "Jump 1" to "Jump 5"; the second `for` — a countdown from 5 to 1 with `i--` — 5, 4, 3, 2, 1; the third `for` — from 1 to 5 prints `i * 10` — 10, 20, 30, 40, 50; after the loops "Done!" prints once.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
 Use three for loops with let i, a condition and a step.
 One loop counts up and joins i with text.
-One loop counts down by 2 (i = i - 2 or i -= 2) and stops at 0.
+One loop counts down with i-- and stops before 0.
 One loop prints a calculation with i.
 Use a console.log after the loops that runs once.
 
@@ -705,14 +705,14 @@ Jamoa ro'yxati va xabarlar — `forEach` har biri bilan ishlasin.
 - `names` massivi (4 ism) va bo'sh <ul id="list">
 - `addName(name)` funksiyasi `li` yaratib ro'yxatga qo'shsin; `names.forEach(addName)` — nom qavssiz
 - `hello(name)` funksiyasi konsolga «Salom, Ali!»; uni ham `forEach` bilan chaqiring
-- Sahifada `class="msg"` li 3 ta xabar va tugma: bosilganda `querySelectorAll(".msg").forEach(mark)`, `mark(msg)` har biriga `read` class qo'shsin
-(RU: Список команды и сообщения — пусть `forEach` работает с каждым: массив `names` (4 имени) и пустой <ul id="list">; функция `addName(name)` создаёт `li` и добавляет в список, `names.forEach(addName)` — имя без скобок; функция `hello(name)` выводит в консоль «Привет, Ali!», её тоже вызови через `forEach`; на странице 3 сообщения с `class="msg"` и кнопка — по нажатию `querySelectorAll(".msg").forEach(mark)`, `mark(msg)` добавляет каждому класс `read`.)
-(EN: The team list and messages — let `forEach` work with each one: an array `names` (4 names) and an empty <ul id="list">; a function `addName(name)` creates an `li` and adds it to the list, `names.forEach(addName)` — the name without brackets; a function `hello(name)` prints "Hi, Ali!", call it with `forEach` too; the page has 3 messages with `class="msg"` and a button — on a click `querySelectorAll(".msg").forEach(mark)`, and `mark(msg)` adds the class `read` to each one.)
+- Sahifada `class="msg"` li 3 ta xabar va tugma: bosilganda xabarlarni `querySelectorAll(".msg")` bilan `msgs` qutisiga oling va `msgs.forEach(mark)`; `mark(msg)` har biriga `read` class qo'shsin
+(RU: Список команды и сообщения — пусть `forEach` работает с каждым: массив `names` (4 имени) и пустой <ul id="list">; функция `addName(name)` создаёт `li` и добавляет в список, `names.forEach(addName)` — имя без скобок; функция `hello(name)` выводит в консоль «Привет, Ali!», её тоже вызови через `forEach`; на странице 3 сообщения с `class="msg"` и кнопка — по нажатию сообщения берутся через `querySelectorAll(".msg")` в коробку `msgs`, затем `msgs.forEach(mark)`, `mark(msg)` добавляет каждому класс `read`.)
+(EN: The team list and messages — let `forEach` work with each one: an array `names` (4 names) and an empty <ul id="list">; a function `addName(name)` creates an `li` and adds it to the list, `names.forEach(addName)` — the name without brackets; a function `hello(name)` prints "Hi, Ali!", call it with `forEach` too; the page has 3 messages with `class="msg"` and a button — on a click the messages go into a box `msgs` with `querySelectorAll(".msg")`, then `msgs.forEach(mark)`, and `mark(msg)` adds the class `read` to each one.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
 Use an array of names and an empty <ul>.
 Use array.forEach(functionName) with named functions that take one parameter, without ( ) after the name.
 One function creates an <li> with createElement and append, another prints with console.log.
-Use querySelectorAll(...).forEach(...) to add a class to every found element on a click.
+Store the result of querySelectorAll in a variable and use forEach on it to add a class to every found element on a click.
 Names, texts and class names do not matter.
 
 ======================================================================
@@ -791,10 +791,10 @@ Qahramon kartasini shablon string bilan yozing — plyussiz.
 - `hero` obyekti: `name`, `level`, `coins`; sahifada id="card", id="need" li <p> va bo'sh <ul id="list">
 - `#card` ga orqa qo'shtirnoqda: «Kodi: 3-daraja» — `${hero.name}`, `${hero.level}`
 - `#need` ga hisob bilan: «Qilichgacha yana 60 tanga kerak» — `${100 - hero.coins}`
-- `label(item)` shablon qaytarsin: «Qilich: 100 tanga»; `shop.map(label).forEach(addItem)` bilan ro'yxatga chiqaring
+- `label(item)` shablon qaytarsin: «Qilich: 100 tanga»; `let labels = shop.map(label);` va `labels.forEach(addItem)` bilan ro'yxatga chiqaring
 - Matnni yopishtirish uchun `+` ishlatmang
-(RU: Напиши карточку героя шаблонной строкой, без плюсов: объект `hero` — `name`, `level`, `coins`, на странице <p> с id="card" и id="need" и пустой <ul id="list">; в `#card` в обратных кавычках — «Kodi: уровень 3» через `${hero.name}`, `${hero.level}`; в `#need` с расчётом — «До меча нужно ещё 60 монет» через `${100 - hero.coins}`; `label(item)` возвращает шаблон «Меч: 100 монет», выведи в список через `shop.map(label).forEach(addItem)`; для склейки текста не используй `+`.)
-(EN: Write the hero card with a template string, no plus signs: an object `hero` — `name`, `level`, `coins`, the page has <p> elements with id="card" and id="need" and an empty <ul id="list">; in `#card`, in backticks — "Kodi: level 3" with `${hero.name}`, `${hero.level}`; in `#need`, with a sum — "60 more coins for the sword" with `${100 - hero.coins}`; `label(item)` returns the template "Sword: 100 coins", show them in the list with `shop.map(label).forEach(addItem)`; do not use `+` to glue text.)
+(RU: Напиши карточку героя шаблонной строкой, без плюсов: объект `hero` — `name`, `level`, `coins`, на странице <p> с id="card" и id="need" и пустой <ul id="list">; в `#card` в обратных кавычках — «Kodi: уровень 3» через `${hero.name}`, `${hero.level}`; в `#need` с расчётом — «До меча нужно ещё 60 монет» через `${100 - hero.coins}`; `label(item)` возвращает шаблон «Меч: 100 монет», выведи в список — `let labels = shop.map(label)`, затем `labels.forEach(addItem)`; для склейки текста не используй `+`.)
+(EN: Write the hero card with a template string, no plus signs: an object `hero` — `name`, `level`, `coins`, the page has <p> elements with id="card" and id="need" and an empty <ul id="list">; in `#card`, in backticks — "Kodi: level 3" with `${hero.name}`, `${hero.level}`; in `#need`, with a sum — "60 more coins for the sword" with `${100 - hero.coins}`; `label(item)` returns the template "Sword: 100 coins", show them in the list — `let labels = shop.map(label)`, then `labels.forEach(addItem)`; do not use `+` to glue text.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
 Use template strings in backticks with ${ } for object properties.
 Use a calculation inside ${ }.

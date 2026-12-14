@@ -34,7 +34,8 @@
         msg.classList.add("read");
       }
       function markAll() {
-        document.querySelectorAll(".msg").forEach(mark);
+        let msgs = document.querySelectorAll(".msg");
+        msgs.forEach(mark);
       }
       names.forEach(addName);
       names.forEach(hello);

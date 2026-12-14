@@ -33,7 +33,7 @@
       let rich = team.filter(isRich);
       rich.forEach(addRich);
       info.textContent = "Boylar: " + rich.length;
-      console.log("Jamoada hali ham:", team.length);
+      console.log("Jamoada hali ham: " + team.length);
       function isLegend(p) {
         return p.coins > 500;
       }
