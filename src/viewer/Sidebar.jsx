@@ -13,7 +13,8 @@ const match = (l, q) =>
 
 export default function Sidebar({ catalog, selectedKey, onPick, mode = 'lessons', onMode, cmpItems = [], cmpKey, onCmp, trnKey, onTrn }) {
   const [query, setQuery] = useState('');
-  const [closed, setClosed] = useState({});
+  // Все курсы по умолчанию свёрнуты (заказчик, 12.12.2026); раскрытые — по нажатию на заголовок курса.
+  const [opened, setOpened] = useState({});
   const q = query.trim().toLowerCase();
 
   const courses = useMemo(
@@ -55,7 +56,8 @@ export default function Sidebar({ catalog, selectedKey, onPick, mode = 'lessons'
 
       {mode === 'trainer' ? (
         <nav className="courses">
-          {TRAINERS.map((t) => <TrainerSection key={t.id} t={t} catalog={catalog} q={q} trnKey={trnKey} onTrn={onTrn} />)}
+          {TRAINERS.map((t) => <TrainerSection key={t.id} t={t} catalog={catalog} q={q} trnKey={trnKey} onTrn={onTrn}
+            isClosed={!q && !opened['trn:' + t.id]} onToggle={() => setOpened((s) => ({ ...s, ['trn:' + t.id]: !s['trn:' + t.id] }))} />)}
         </nav>
       ) : mode === 'compiler' ? (
         <nav className="courses">
@@ -63,14 +65,18 @@ export default function Sidebar({ catalog, selectedKey, onPick, mode = 'lessons'
             const course = catalog.find((c) => c.id === m);
             const rows = cmpItems.filter((x) => x.module === m && (!q || [x.title, x.check, x.n != null ? String(x.n) : ''].some((t) => String(t || '').toLowerCase().includes(q))));
             if (q && !rows.length) return null;
+            // Разделы компилятора тоже свёрнуты по умолчанию (заказчик, 14.12.2026: «в уроках и в компиляторах и в тренажёре»).
+            const isClosed = !q && !opened['cmp:' + m];
             return (
               <section key={m} className="course">
-                <div className="course-head is-static">
+                <button type="button" className="course-head" aria-expanded={!isClosed}
+                  onClick={() => setOpened((s) => ({ ...s, ['cmp:' + m]: !s['cmp:' + m] }))}>
                   <span className="course-chip" style={{ '--chip': course ? course.color : '#FA4F28' }}>{course ? course.short : m.toUpperCase()}</span>
                   <span className="course-title">Задания для компилятора</span>
                   <span className="course-count">{COMPILER[m].items.length}</span>
-                </div>
-                <ul className="lessons">
+                  <ChevronDown size={15} className={'chev' + (isClosed ? ' is-closed' : '')} aria-hidden="true" />
+                </button>
+                {isClosed ? null : <ul className="lessons">
                   {rows.map((x) => (
                     <li key={x.key}>
                       <button type="button" className={'lesson-row is-ready' + (x.n == null ? ' is-practice' : '') + (cmpKey === x.key ? ' is-active' : '')} onClick={() => onCmp && onCmp(x.key)} title={x.title}>
@@ -85,7 +91,7 @@ export default function Sidebar({ catalog, selectedKey, onPick, mode = 'lessons'
                       </button>
                     </li>
                   ))}
-                </ul>
+                </ul>}
               </section>
             );
           })}
@@ -94,13 +100,13 @@ export default function Sidebar({ catalog, selectedKey, onPick, mode = 'lessons'
       <nav className="courses">
         {courses.map((c) => {
           if (q && !c.shown.length) return null;
-          const isClosed = !q && closed[c.id];
+          const isClosed = !q && !opened[c.id];
           return (
             <section key={c.id} className="course">
               <button
                 type="button"
                 className="course-head"
-                onClick={() => setClosed((s) => ({ ...s, [c.id]: !s[c.id] }))}
+                onClick={() => setOpened((s) => ({ ...s, [c.id]: !s[c.id] }))}
                 aria-expanded={!isClosed}
               >
                 <span className="course-chip" style={{ '--chip': c.color }}>{c.short}</span>
@@ -153,7 +159,7 @@ export default function Sidebar({ catalog, selectedKey, onPick, mode = 'lessons'
 }
 
 // Раздел «Тренажёр»: у готового тренажёра — попытка, все вопросы и вопросы по урокам (блокам у образца).
-function TrainerSection({ t, catalog, q, trnKey, onTrn }) {
+function TrainerSection({ t, catalog, q, trnKey, onTrn, isClosed, onToggle }) {
   const course = catalog.find((c) => c.id === t.module) || null;
   const bank = useBank(t);
   const groups = useMemo(() => {
@@ -176,18 +182,19 @@ function TrainerSection({ t, catalog, q, trnKey, onTrn }) {
   );
   return (
     <section className="course">
-      <div className="course-head is-static">
+      <button type="button" className="course-head" aria-expanded={!isClosed} onClick={onToggle}>
         <span className="course-chip" style={{ '--chip': color }}>{t.short || (course && course.short) || t.title}</span>
         <span className="course-title">{t.sample ? 'Образец LMS · ' + t.title : 'Тренажёр ' + t.title}</span>
         <span className="course-count">{t.status === 'ready' ? (bank ? bank.length : '…') : 'в плане'}</span>
-      </div>
-      <ul className="lessons">
+        <ChevronDown size={15} className={'chev' + (isClosed ? ' is-closed' : '')} aria-hidden="true" />
+      </button>
+      {isClosed ? null : <ul className="lessons">
         {t.status === 'ready' ? <>
           {row(t.id, <Play size={13} aria-hidden="true" />, 'Попытка', t.fixedSize ? t.size + ' вопросов, как в LMS' : 'с эмуляцией LMS', ' is-trn-play')}
           {row(t.id + ':bank', <ListChecks size={13} aria-hidden="true" />, 'Все вопросы', bank ? bank.length + ' вопросов' : '')}
           {rows.map(([k, c]) => row(t.id + ':bank:' + k, t.pick === 'block' ? k : pad2(Number(k)), titleOf(k), c + ' вопросов', ' is-practice'))}
         </> : row(t.id, '··', 'Тренажёр ещё не собран', 'в плане')}
-      </ul>
+      </ul>}
     </section>
   );
 }
