@@ -103,12 +103,4 @@ const srcOut = join(gen, 'p17.src.jsx');
 writeFileSync(srcOut, src);
 
 // --gen-only: только папка gen/ (экраны и исходник урока 1 для урока 1 курса в облике «Редактор»), без сборки.
-// Сборка тестового 29: свой lessonId и название (прогресс не делится с уроком 1 курса) — в отдельной копии исходника.
-if (!process.argv.includes('--gen-only')) {
-  let t = must(src, "lessonId: 'html-01-struktura-dokumenta',", "lessonId: 'test-29-struktura-playground',", 'lessonId');
-  t = must(t, "    uz: '1-dars. HTML hujjatining tuzilishi',\n    ru: 'Урок 1. Структура HTML-документа',\n    en: 'Lesson 1. HTML document structure'",
-    "    uz: 'HTML hujjatining tuzilishi — «Kodi playground»',\n    ru: 'Структура HTML-документа — «Kodi playground»',\n    en: 'HTML document structure — “Kodi playground”'", 'title');
-  const srcT = join(gen, 'p17-test29.src.jsx');
-  writeFileSync(srcT, t);
-  execFileSync('node', [join(root, '.claude/skills/novyy-urok/scripts/sobrat.mjs'), srcT, join(root, 'lessons/test/29-struktura-playground.jsx')], { stdio: 'inherit' });
-}
+// Тестовый 29 («Kodi playground») удалён заказчиком 14.12.2026: сборка пишет только gen/ для урока 1 курса.
