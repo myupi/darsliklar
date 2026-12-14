@@ -14,7 +14,7 @@ const C = gkC(TX, {
     right: [P("To'g'ri!", 'Верно!', 'Right!'), P('Barakalla!', 'Молодец!', 'Well done!'), P("Zo'r!", 'Здорово!', 'Great!')] },
   s3: { eyebrow: P('Tiklaymiz', 'Восстанавливаем', 'Restoring'), askDone: P('Ikkala fayl tiklandi', 'Оба файла восстановлены', 'Both files are restored'),
     hints: [P('Qaysi buyruq faylni tiklaydi? Unga fayl nomi kerak.', 'Какая команда восстанавливает файл? Ей нужно имя файла.', 'Which command restores a file? It needs a file name.'), P('git restore va fayl nomi. Hammasi uchun — nuqta.', 'git restore и имя файла. Для всех — точка.', 'git restore and the file name. For all of them: a dot.')] },
-  s4: { eyebrow: P('Odat', 'Привычка', 'The habit'), ask: P('Avval qarash, keyin tiklash', 'Сначала смотрим, потом восстанавливаем', 'First look, then restore'),
+  s4: { eyebrow: P('Odat', 'Привычка', 'The habit'), ask: P("Oldin qarash, keyin tiklash", 'Сначала смотрим, потом восстанавливаем', 'First look, then restore'),
     askDone: P('status → diff → restore', 'status → diff → restore', 'status → diff → restore') },
   s5: { eyebrow: P('Nima qilamiz?', 'Что делать?', 'What do we do?'), askDone: P("Har holatda to'g'ri yo'l topildi", 'В каждой ситуации найден верный путь', 'You found the right way each time'),
     right: [P("To'g'ri!", 'Верно!', 'Right!'), P('Barakalla!', 'Молодец!', 'Well done!'), P("Zo'r!", 'Здорово!', 'Great!')] },

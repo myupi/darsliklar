@@ -11770,7 +11770,7 @@ const SCREENS = gkScreens([
       (S) => nCommits(S) > 1 && clean(S) && Object.keys(gkSiteFiles(S)).length > 0
     ],
     why: (line, res, S0, S, x) => {
-      if (!Object.keys(x.acts || {}).length && /^git\s+(add|commit)/i.test(line)) return P("Avval O'zgartirish tugmalaridan birini bosing: saqlaydigan yangilik bo'lsin.", 'Сначала нажми одну из кнопок «Изменить»: пусть будет что сохранять.', 'First press one of the Change buttons so there is something to save.');
+      if (!Object.keys(x.acts || {}).length && /^git\s+(add|commit)/i.test(line)) return P("Oldin O'zgartirish tugmalaridan birini bosing: saqlaydigan yangilik bo'lsin.", 'Сначала нажми одну из кнопок «Изменить»: пусть будет что сохранять.', 'First press one of the Change buttons so there is something to save.');
       if (isGit(res, 'commit') && !goodMsg(msgOf(S))) return 'weakMsg';
       const k = whyAdd(line, res); return k ? (C.s3.why[k] || null) : null;
     },

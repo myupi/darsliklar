@@ -1,390 +1,354 @@
 // Тексты урока 14 — дословно из docs/resheniya-git/urok-14/02-redaktor.md (tools/gitkit/texts.mjs).
 const TX = {
  "meta": {
-  "uz": "14-dars. Yakuniy loyiha: GitHub Pages saytidagi portfolio",
-  "ru": "Урок 14. Финальный проект: портфолио на GitHub Pages",
-  "en": "Lesson 14. Final project: a portfolio on GitHub Pages"
+  "uz": "14-dars. Vercel: GitHub'dagi sayt bir bosishda internetda",
+  "ru": "Урок 14. Vercel: сайт из GitHub одним нажатием",
+  "en": "Lesson 14. Vercel: your GitHub site online in one click"
  },
  "ui": {
-  "station": {
-   "uz": "Bekat",
-   "ru": "Станция",
-   "en": "Stop"
-  },
-  "map": {
-   "uz": "Yo'l xaritasi",
-   "ru": "Карта пути",
-   "en": "Route map"
+  "next": {
+   "uz": "Yakuniy loyiha: GitHub Pages saytidagi portfolio",
+   "ru": "Финальный проект: портфолио на GitHub Pages",
+   "en": "Final project: a portfolio on GitHub Pages"
   }
  },
  "h2": {
   "say": [
    {
-    "uz": "Mana, bo'm-bo'sh portfolio papkasi. Bugun unda o'z portfolio saytingizni yaratamiz va internetga chiqaramiz. Lekin avval: Git bu papkani kuzatishi uchun nimadan boshlaymiz?",
-    "ru": "Вот пустая папка portfolio. Сегодня сделаем в ней твой сайт-портфолио и выложим в интернет. Но сначала: с чего начать, чтобы Git следил за этой папкой?",
-    "en": "Here’s an empty portfolio folder. Today we’ll build your portfolio site in it and put it online. But first: how do we start so Git watches this folder?"
+    "uz": "Saytimni Vercel degan xizmatga uladim, u endi chiroyli havolada turibdi. Hozir menyuni o'zgartirdim va git push yozaman. Vercel'dagi saytda nima bo'ladi deb o'ylaysiz?",
+    "ru": "Я подключил свой сайт к службе Vercel, теперь он открывается по красивой ссылке. Сейчас я поменял меню и пишу git push. Что будет с сайтом на Vercel, как думаешь?",
+    "en": "I connected my site to a service called Vercel, and now it lives at a nice link. I just changed the menu and I’m typing git push. What do you think happens to the site on Vercel?"
    },
    {
-    "uz": "To'g'ri boshlash: git init. Lekin rostini aytsam, men o'ylayman: Git faqat katta kompaniyalardagi dasturchilarga kerak. Menga, oddiy o'quvchiga, nimaga kerak? Javobini dars oxirida topamiz.",
-    "ru": "Правильное начало — git init. Но, честно говоря, я думаю: Git нужен только программистам больших компаний. Зачем он мне, обычному школьнику? Ответ найдём в конце урока.",
-    "en": "The right start is git init. But honestly, I think Git is only for programmers at big companies. Why would I, an ordinary student, need it? We’ll find out at the end of the lesson."
+    "uz": "Ana, sayt o'zi yangilandi! Lekin bir muammo bor. Do'stim menyuni o'zgartirmoqchi. Agar u xato qilsa, buzilgan sayt darrov hammaga ko'rinadi. O'zgarishni hamma ko'rishidan oldin tekshirib bo'lmaydi. To'g'rimi? Javobini dars oxirida topamiz.",
+    "ru": "Вот, сайт обновился сам! Но есть проблема. Друг хочет поменять меню. Если он ошибётся, сломанный сайт сразу увидят все. Посмотреть правку раньше всех нельзя. Так? Ответ найдём в конце урока.",
+    "en": "There, the site updated by itself! But there’s a problem. My friend wants to change the menu. If he makes a mistake, everyone sees the broken site right away. You can’t check a change before everyone sees it. Right? We’ll find out at the end of the lesson."
    }
   ],
   "opts": [
    {
-    "uz": "git init",
-    "ru": "git init",
-    "en": "git init",
-    "one": true
+    "uz": "Sayt o'zi yangilanadi",
+    "ru": "Сайт обновится сам",
+    "en": "The site updates by itself"
    },
    {
-    "uz": "git commit",
-    "ru": "git commit",
-    "en": "git commit",
-    "one": true
+    "uz": "Vercel'ga kirib, Deploy bosish kerak",
+    "ru": "Надо зайти в Vercel и нажать Deploy",
+    "en": "You have to go to Vercel and press Deploy"
    },
    {
-    "uz": "git push",
-    "ru": "git push",
-    "en": "git push",
-    "one": true
+    "uz": "Sayt o'chib qoladi",
+    "ru": "Сайт пропадёт",
+    "en": "The site disappears"
    },
    {
-    "uz": "git pull",
-    "ru": "git pull",
-    "en": "git pull",
-    "one": true
+    "uz": "Faqat GitHub Pages yangilanadi",
+    "ru": "Обновится только GitHub Pages",
+    "en": "Only GitHub Pages updates"
    }
   ],
   "askDone": {
-   "uz": "Topishmoq: Git faqat katta kompaniyalar uchunmi?",
-   "ru": "Загадка: Git только для больших компаний?",
-   "en": "Riddle: is Git only for big companies?"
+   "uz": "Topishmoq: o'zgarishni oldindan ko'rib bo'ladimi?",
+   "ru": "Загадка: можно ли посмотреть правку заранее?",
+   "en": "Riddle: can you see a change in advance?"
   }
  },
  "s1": {
-  "say": {
-   "uz": "Bu bizning yo'l xaritamiz. Yettita bekat: papka, saqlash, qutqarish, tajriba, konflikt, internet va jamoa. Har bekatda saytingiz bir qadam o'sadi. Oxirida esa o'zingizning havolangiz bo'ladi!",
-   "ru": "Это наша карта пути. Семь станций: папка, сохранение, спасение, эксперимент, конфликт, интернет и команда. На каждой станции сайт вырастает на шаг. А в конце у тебя будет своя ссылка!",
-   "en": "This is our route map. Seven stops: folder, saving, rescue, experiment, conflict, internet and team. At each stop your site grows a step. And at the end you’ll have your own link!"
-  },
+  "steps": [
+   {
+    "uz": "Vercel'ga ulanishni boshidan ko'ramiz. Brauzerda vercel.com saytini ochamiz va Sign Up tugmasini bosamiz. Sign Up, ya'ni ro'yxatdan o'tish degani.",
+    "ru": "Посмотрим подключение к Vercel с самого начала. Открываем в браузере vercel.com и нажимаем Sign Up, то есть регистрация.",
+    "en": "Let’s watch connecting to Vercel from the very start. We open vercel.com in the browser and press Sign Up."
+   },
+   {
+    "uz": "Hobby degan bepul rejani tanlaymiz. Hobby, ya'ni o'z loyihalarim uchun degani. Keyin ismni yozamiz va Continue with GitHub tugmasini bosamiz. Alohida parol kerak emas: Vercel'ga GitHub hisobingiz bilan kirasiz.",
+    "ru": "Выбираем бесплатный план Hobby, то есть «для своих проектов», и пишем имя. Потом Continue with GitHub. Отдельный пароль не нужен: в Vercel входишь через свой аккаунт GitHub.",
+    "en": "We pick the free Hobby plan, for personal projects, and type a name. Then Continue with GitHub. No separate password: you sign in to Vercel with your GitHub account."
+   },
+   {
+    "uz": "GitHub ruxsat so'raydi: Authorize Vercel tugmasini bosamiz. Endi Add New, keyin Project. Ro'yxatda GitHub'dagi repozitoriylarimiz turibdi: sayt degan repozitoriy yonidagi Import tugmasini bosamiz.",
+    "ru": "GitHub спрашивает разрешение: нажимаем Authorize Vercel. Теперь Add New, потом Project. В списке — наши репозитории с GitHub. Нажимаем Import рядом с sayt.",
+    "en": "GitHub asks for permission: we press Authorize Vercel. Now Add New, then Project. The list shows our GitHub repositories. We press Import next to sayt."
+   },
+   {
+    "uz": "Bu yerda hech narsani o'zgartirmaymiz: saytimiz oddiy html va css. Deploy tugmasini bosamiz. Vercel saytni GitHub'dan olib, yig'ib, internetga chiqaradi.",
+    "ru": "Здесь ничего не меняем: наш сайт — обычный html и css. Нажимаем Deploy. Vercel берёт сайт с GitHub, собирает и выкладывает в интернет.",
+    "en": "We don’t change anything here: our site is plain html and css. We press Deploy. Vercel takes the site from GitHub, builds it, and puts it online."
+   },
+   {
+    "uz": "Tabriklaymiz! Sayt tayyor. Vercel unga havola berdi, uni do'stlarga yuborish mumkin. Ulash faqat bir marta kerak.",
+    "ru": "Поздравляем! Сайт готов. Vercel дал ему ссылку, её можно отправить друзьям. Подключают это один раз.",
+    "en": "Congratulations! The site is ready. Vercel gave it a link you can send to friends. You only connect it once."
+   }
+  ],
   "help": [
    {
-    "uz": "Bekatlar va ularning belgilariga qarang.",
-    "ru": "Смотри на станции и их значки.",
-    "en": "Look at the stops and their icons."
+    "uz": "Ko'rsatkich qayerni bosayotganiga qarang: Sign Up, GitHub, Import, Deploy.",
+    "ru": "Смотри, куда нажимает указатель: Sign Up, GitHub, Import, Deploy.",
+    "en": "Watch where the pointer clicks: Sign Up, GitHub, Import, Deploy."
    },
    {
-    "uz": "Har bekat kursdagi bitta mavzu, faqat yangi vaziyatda.",
-    "ru": "Каждая станция — одна тема курса, но в новой ситуации.",
-    "en": "Each stop is one course topic, just in a new situation."
+    "uz": "Vercel saytni GitHub'dagi repozitoriydan oladi. Ulash bir marta qilinadi.",
+    "ru": "Vercel берёт сайт из репозитория на GitHub. Подключают один раз.",
+    "en": "Vercel takes the site from the GitHub repository. You connect it once."
    },
    {
-    "uz": "Haqiqiy loyiha ham shunday yo'ldan o'tadi: papkadan havolagacha.",
-    "ru": "Настоящий проект проходит такой же путь: от папки до ссылки.",
-    "en": "A real project travels the same road: from a folder to a link."
+    "uz": "Do'kon kartasiga o'xshaydi: bir marta bog'laysiz, keyin hammasi o'zi ishlaydi.",
+    "ru": "Как привязать карту в магазине: один раз привязал, дальше всё само.",
+    "en": "Like linking a card in a shop: you link it once, and then it all works by itself."
    }
   ]
  },
  "s2": {
-  "ask": {
-   "R2": {
-    "uz": "Git bu papkani kuzatsin",
-    "ru": "Пусть Git следит за папкой",
-    "en": "Make Git watch this folder"
-   },
-   "R1": {
-    "uz": "portfolio papkasiga kiring",
-    "ru": "Зайди в папку portfolio",
-    "en": "Go into the portfolio folder"
-   }
-  },
   "say": {
-   "uz": "Birinchi bekat: papka. Terminal hozir ish stolida, ya'ni Desktop papkasida.",
-   "ru": "Первая станция — папка. Терминал сейчас на рабочем столе, в папке Desktop.",
-   "en": "First stop: the folder. The terminal is on the desktop right now, in the Desktop folder."
+   "uz": "Endi o'zingiz: sayt repozitoriyini Vercel'ga ulang va internetga chiqaring. Ko'rsatkich qayerni bosishni ko'rsatadi.",
+   "ru": "Теперь сам: подключи репозиторий sayt к Vercel и выложи сайт. Указатель покажет, куда нажать.",
+   "en": "Now on your own: connect the sayt repository to Vercel and put the site online. The pointer shows where to tap."
+  },
+  "hints": [
+   {
+    "uz": "Tepada o'ngda Add New tugmasi bor.",
+    "ru": "Справа вверху есть кнопка Add New.",
+    "en": "There’s an Add New button at the top right."
+   },
+   {
+    "uz": "Add New, Project, sayt yonida Import, keyin Deploy.",
+    "ru": "Add New, Project, Import рядом с sayt, потом Deploy.",
+    "en": "Add New, Project, Import next to sayt, then Deploy."
+   }
+  ],
+  "right": {
+   "uz": "Zo'r! Sayt internetda, havolasi ham bor.",
+   "ru": "Здорово! Сайт в интернете, и ссылка есть.",
+   "en": "Great! The site is online, and it has a link."
   }
  },
  "s3": {
-  "say": {
-   "uz": "Ikkinchi bekat: saqlash. Birinchi sahifa tayyor, uni Tarixga qo'shamiz.",
-   "ru": "Вторая станция — сохранение. Первая страница готова, добавим её в историю.",
-   "en": "Second stop: saving. The first page is ready; let’s add it to the history."
-  },
-  "ask": {
-   "R2": {
-    "uz": "Nom bilan saqlang",
-    "ru": "Сохрани с подписью",
-    "en": "Save it with a message"
+  "steps": [
+   {
+    "uz": "Endi kundalik ish. Menyuni o'zgartirdik: add, commit, push. Vercel'ni ochmaymiz ham. Qarang: Deployments ro'yxatida yangi qator, oldin Building, keyin Ready.",
+    "ru": "Теперь обычная работа. Поменяли меню: add, commit, push. В Vercel даже не заходим. Смотри: в списке Deployments новая строка, сначала Building, потом Ready.",
+    "en": "Now everyday work. We changed the menu: add, commit, push. We don’t even open Vercel. Look: a new row in the Deployments list, first Building, then Ready."
    },
-   "R1": {
-    "uz": "Faylni tayyorlov qutisiga qo'ying",
-    "ru": "Положи файл в подготовку",
-    "en": "Put the file into staging"
+   {
+    "uz": "Sayt o'zi yangilandi. GitHub Pages ham saytni internetga chiqaradi, lekin Vercel'da yana bir qulay narsa bor. Aloqa bo'limini alohida branchda qilamiz va shu branchni yuboramiz.",
+    "ru": "Сайт обновился сам. GitHub Pages тоже выкладывает сайт, но у Vercel есть ещё одна удобная вещь. Делаем раздел контактов в отдельной ветке и отправляем эту ветку.",
+    "en": "The site updated by itself. GitHub Pages also puts a site online, but Vercel has one more handy thing. We make the contacts section in a separate branch and push that branch."
+   },
+   {
+    "uz": "Qarang: yangi qatorda Preview yozuvi. Preview, ya'ni oldindan ko'rish degani. Bu branch uchun alohida havola. Asosiy sayt esa o'zgarmadi.",
+    "ru": "Смотри: в новой строке написано Preview. Preview — это предварительный просмотр. Отдельная ссылка для этой ветки. А основной сайт не изменился.",
+    "en": "Look: the new row says Preview. Preview means a look in advance. It’s a separate link for this branch. The main site didn’t change."
+   },
+   {
+    "uz": "Pull Request ochamiz. Vercel so'rovga o'zi izoh yozib, Preview havolasini qo'yadi. Do'stlar ko'radi, keyin Merge qilamiz.",
+    "ru": "Открываем Pull Request. Vercel сам пишет в запрос комментарий со ссылкой Preview. Друзья смотрят, потом делаем Merge.",
+    "en": "We open a Pull Request. Vercel writes a comment in the request with the Preview link. Friends take a look, then we merge."
    }
-  }
+  ],
+  "help": [
+   {
+    "uz": "Deployments ro'yxatiga qarang: qaysi qator Production, qaysi Preview.",
+    "ru": "Смотри на список Deployments: какая строка Production, какая Preview.",
+    "en": "Look at the Deployments list: which row is Production, which is Preview."
+   },
+   {
+    "uz": "main branchiga push qilinsa, asosiy sayt yangilanadi. Boshqa branchga push qilinsa, alohida Preview havolasi chiqadi.",
+    "ru": "Push в main обновляет основной сайт. Push в другую ветку даёт отдельную ссылку Preview.",
+    "en": "A push to main updates the main site. A push to another branch gives a separate Preview link."
+   },
+   {
+    "uz": "Kiyimni kiyib ko'rish xonasiga o'xshaydi: oldin o'zingiz ko'rasiz, keyin hammaning oldiga chiqasiz.",
+    "ru": "Как примерочная: сначала смотришь сам, потом выходишь ко всем.",
+    "en": "Like a fitting room: first you look yourself, then you go out to everyone."
+   }
+  ]
  },
  "s4": {
   "say": {
-   "uz": "Uchinchi bekat: qutqarish. Mushugim klaviatura ustidan yurib o'tdi! index.html faylida tushunarsiz harflar. Avval nima o'zgarganini ko'ramiz.",
-   "ru": "Третья станция — спасение. Мой кот прошёлся по клавиатуре! В index.html каша из букв. Сначала посмотрим, что изменилось.",
-   "en": "Third stop: rescue. My cat walked across the keyboard! index.html is full of gibberish. First let’s see what changed."
+   "uz": "Qani, o'ylab ko'ring.",
+   "ru": "Ну-ка, подумай.",
+   "en": "Go on, think."
   },
-  "ask": {
-   "R2": {
-    "uz": "Faylni saqlangan holatiga qaytaring",
-    "ru": "Верни файл к сохранённому виду",
-    "en": "Bring the file back to its saved state"
-   },
+  "no": {
    "R1": {
-    "uz": "O'zgarishni ko'rsatadigan buyruqni tanlang",
-    "ru": "Выбери команду, которая покажет изменения",
-    "en": "Choose the command that shows the changes"
+    "uz": "Unday emas: Vercel faqat GitHub'dagini ko'radi. push qilinmagan commit kompyuterda qoladi, sayt eski.",
+    "ru": "Не так: Vercel видит только то, что на GitHub. Commit без push остаётся на компьютере, сайт старый.",
+    "en": "Not quite: Vercel only sees what’s on GitHub. A commit without a push stays on the computer, so the site is the old one."
+   },
+   "R2": {
+    "uz": "Unday emas: boshqa branchga push qilinsa, asosiy sayt o'zgarmaydi. Vercel alohida Preview havolasini beradi.",
+    "ru": "Не так: push в другую ветку не меняет основной сайт. Vercel даёт отдельную ссылку Preview.",
+    "en": "Not quite: a push to another branch doesn’t change the main site. Vercel gives a separate Preview link."
+   },
+   "R3": {
+    "uz": "Unday emas: Merge GitHub'da bo'ldi, Vercel buni o'zi ko'radi. git pull kompyuter uchun kerak, sayt uchun emas.",
+    "ru": "Не так: Merge был на GitHub, Vercel видит это сам. git pull нужен компьютеру, а не сайту.",
+    "en": "Not quite: the merge happened on GitHub, and Vercel sees it by itself. git pull is for the computer, not the site."
    }
-  },
-  "right": {
-   "uz": "Qutqarildi! Mushukning izi ham qolmadi.",
-   "ru": "Спасено! От кота и следа не осталось.",
-   "en": "Rescued! Not a trace of the cat left."
   }
  },
  "s5": {
-  "say": {
-   "uz": "To'rtinchi bekat: tajriba. Qora mavzuni sinab ko'ramiz, lekin ishlab turgan saytni buzmasdan. Qatorlarni tartibga qo'ying.",
-   "ru": "Четвёртая станция — эксперимент. Попробуем тёмную тему, не ломая рабочий сайт. Расставь строки по порядку.",
-   "en": "Fourth stop: experiment. Let’s try a dark theme without breaking the working site. Put the lines in order."
+  "ask": {
+   "R2": {
+    "uz": "Yangi rang uchun branch oching",
+    "ru": "Создай ветку для нового цвета",
+    "en": "Make a branch for the new colour"
+   },
+   "R3": {
+    "uz": "Rangni oldindan ko'rish uchun branchni yuboring",
+    "ru": "Отправь ветку, чтобы посмотреть цвет заранее",
+    "en": "Push the branch to preview the colour"
+   },
+   "R1": {
+    "uz": "Saytni yangilang",
+    "ru": "Обнови сайт",
+    "en": "Update the site"
+   }
   },
   "why": {
-   "mergeHere": {
-    "uz": "merge hali qora-tema ustida turganda yozildi. Oldin main ustiga o'tish kerak.",
-    "ru": "merge написали, ещё стоя на qora-tema. Сначала нужно перейти на main.",
-    "en": "merge was typed while still on qora-tema. You need to switch to main first."
+   "notPushed": {
+    "uz": "Commit kompyuterda qoldi. Vercel faqat GitHub'dagini ko'radi.",
+    "ru": "Commit остался на компьютере. Vercel видит только то, что на GitHub.",
+    "en": "The commit stayed on the computer. Vercel only sees what’s on GitHub."
    },
-   "noAdd": {
-    "uz": "commit tayyorlov qutisi bo'sh paytda ishladi.",
-    "ru": "commit сработал при пустой подготовке.",
-    "en": "commit ran while staging was empty."
+   "pushMain": {
+    "uz": "Siz main degan branchni yubordingiz: rang hali boshqa branchda. Shu branch nomini yozing.",
+    "ru": "Ты отправил main, а цвет в другой ветке. Напиши имя этой ветки.",
+    "en": "You pushed main, but the colour is in another branch. Write that branch’s name."
+   },
+   "noC": {
+    "uz": "Yangi branch ochish uchun switch so'zidan keyin -c kerak.",
+    "ru": "Чтобы создать ветку, после switch нужен -c.",
+    "en": "To create a branch, switch needs -c."
+   },
+   "noBranchName": {
+    "uz": "origin so'zidan keyin branch nomini yozing.",
+    "ru": "После origin напиши имя ветки.",
+    "en": "Write the branch name after origin."
    }
   }
  },
  "s6": {
   "say": {
-   "uz": "Beshinchi bekat: konflikt. Ikkala branch ham sarlavhani o'zgartiribdi. Mening loyihalarim degan nom qolishi kerak.",
-   "ru": "Пятая станция — конфликт. Обе ветки поменяли заголовок. Должно остаться «Mening loyihalarim».",
-   "en": "Fifth stop: conflict. Both branches changed the heading. The name Mening loyihalarim should stay."
+   "uz": "Saytni Vercel'ga ulab, birinchi o'zgarishni internetga chiqaramiz. Kartochkalarni tartibga qo'ying.",
+   "ru": "Подключаем сайт к Vercel и выкладываем первую правку. Расставь карточки по порядку.",
+   "en": "We connect the site to Vercel and put out the first change. Put the cards in order."
   },
-  "ask": {
-   "R2": {
-    "uz": "Gitga hal bo'lganini ayting",
-    "ru": "Скажи Git, что решено",
-    "en": "Tell Git it’s resolved"
+  "why": {
+   "importBeforeLogin": {
+    "uz": "Import kirishdan oldin bo'ldi: Vercel hali repozitoriylaringizni ko'rmaydi.",
+    "ru": "Import раньше входа: Vercel ещё не видит твои репозитории.",
+    "en": "Import came before signing in: Vercel can’t see your repositories yet."
    },
-   "R3": {
-    "uz": "Birlashtirishni yakunlang",
-    "ru": "Заверши слияние",
-    "en": "Finish the merge"
-   },
-   "R1": {
-    "uz": "Kerakli versiyani qoldiradigan tugmani bosing",
-    "ru": "Нажми кнопку, которая оставит нужную версию",
-    "en": "Tap the button that keeps the right version"
+   "pushBeforeCommit": {
+    "uz": "push saqlashdan oldin ishladi: yuboradigan yangi versiya yo'q edi.",
+    "ru": "push сработал до сохранения: новой версии ещё не было.",
+    "en": "The push ran before saving: there was no new version to send."
    }
   }
  },
  "s7": {
   "say": {
-   "uz": "Oltinchi bekat: internet. GitHub saytida repozitoriy ochamiz, saytni yuboramiz va Pages xizmatini yoqamiz.",
-   "ru": "Шестая станция — интернет. Создаём репозиторий на GitHub, отправляем сайт и включаем Pages.",
-   "en": "Sixth stop: the internet. We create a repository on GitHub, send the site and turn on Pages."
+   "uz": "Bu yerda uch kishi Vercel bilan adashibdi. Har birida qaysi qator noto'g'ri?",
+   "ru": "Тут у троих сайт не обновился или что-то перепутали. Какая строка ошибочная у каждого?",
+   "en": "Here, three people’s sites didn’t update, or they mixed something up. Which line is wrong in each?"
   },
-  "right": {
-   "uz": "Mana u! Portfolio saytingiz endi internetda, havolasi ham bor.",
-   "ru": "Вот он! Твой сайт-портфолио теперь в интернете, и у него есть ссылка.",
-   "en": "There it is! Your portfolio site is online now, and it has a link."
+  "why": {
+   "R1": {
+    "uz": "pull GitHub'dan olib keladi, yubormaydi. Sayt yangilanishi uchun push kerak.",
+    "ru": "pull приносит с GitHub, а не отправляет. Чтобы сайт обновился, нужен push.",
+    "en": "pull brings things from GitHub; it doesn’t send. For the site to update, you need push."
+   },
+   "R2": {
+    "uz": "main yuborildi, rang branchi GitHub'ga bormadi. Preview havolasi chiqmadi.",
+    "ru": "Отправили main, а ветка rang на GitHub не попала. Ссылки Preview нет.",
+    "en": "They pushed main, so the rang branch never reached GitHub. No Preview link appeared."
+   },
+   "R3": {
+    "uz": "Futer hamma uchun edi, lekin main emas, rang branchi yuborildi. Asosiy sayt uchun main yuboriladi: git push.",
+    "ru": "Подвал был для всех, но отправили не main, а ветку rang. Для основного сайта отправляют main: git push.",
+    "en": "The footer was for everyone, but they pushed the rang branch, not main. For the main site you push main: git push."
+   }
   }
  },
  "s8": {
   "say": {
-   "uz": "Yettinchi bekat: jamoa. Do'stingiz saytingizga aloqa bo'limini qo'shmoqchi va so'rov yubordi.",
-   "ru": "Седьмая станция — команда. Друг хочет добавить на твой сайт раздел контактов и прислал запрос.",
-   "en": "Seventh stop: the team. Your friend wants to add a contact section to your site and sent a request."
-  },
-  "no": {
-   "R1": [
-    {
-     "uz": "Bu bo'limda o'zgargan qatorlar yo'q. Files changed bo'limini oching.",
-     "ru": "В этом разделе нет изменённых строк. Открой Files changed.",
-     "en": "That section doesn’t show the changed lines. Open Files changed."
-    },
-    {
-     "uz": "Yangi so'rov shart emas: do'stingizning commiti o'sha so'rovda.",
-     "ru": "Новый запрос не нужен: commit друга уже в том же запросе.",
-     "en": "No new request needed: your friend’s commit is already in the same request."
-    },
-    {
-     "uz": "GitHub saytida birlashtirildi. Uyga olib kelish uchun pull kerak.",
-     "ru": "Слили на GitHub. Чтобы забрать домой, нужен pull.",
-     "en": "It was merged on GitHub. To bring it home you need pull."
-    }
-   ]
-  }
- },
- "s9": {
-  "say": {
-   "uz": "Endi katta sinov: men vaziyat aytaman, siz kerakli buyruqni tanlaysiz.",
-   "ru": "Теперь большая проверка: я называю ситуацию, ты выбираешь команду.",
-   "en": "Now the big check: I describe a situation, you choose the command."
-  },
-  "cases": [
-   {
-    "uz": "Maktabdagi yangi kompyuter, sayt yo'q",
-    "ru": "Новый компьютер в школе, сайта нет",
-    "en": "A new computer at school, no site"
-   },
-   {
-    "uz": "Saqladim, lekin GitHub saytida ko'rinmayapti",
-    "ru": "Сохранил, но на GitHub не видно",
-    "en": "I saved, but it doesn’t show on GitHub"
-   },
-   {
-    "uz": "Git push ni qabul qilmadi",
-    "ru": "Git не принял push",
-    "en": "Git rejected the push"
-   },
-   {
-    "uz": "Saytni buzmasdan g'oyani sinamoqchiman",
-    "ru": "Хочу попробовать идею, не ломая сайт",
-    "en": "I want to try an idea without breaking the site"
-   },
-   {
-    "uz": "Qanday versiyalar borligini ko'rmoqchiman",
-    "ru": "Хочу увидеть, какие версии уже есть",
-    "en": "I want to see which versions exist"
-   }
-  ],
-  "no": {
-   "clone": {
-    "uz": "Bu buyruq butun loyihani yangi kompyuterga ko'chiradi. Bu yerda boshqa narsa kerak.",
-    "ru": "Эта команда копирует весь проект на новый компьютер. Здесь нужно другое.",
-    "en": "This command copies the whole project to a new computer. Something else is needed here."
-   },
-   "push": {
-    "uz": "Bu buyruq saqlangan versiyalarni GitHub saytiga yuboradi. Bu yerda boshqa narsa kerak.",
-    "ru": "Эта команда отправляет сохранённые версии на GitHub. Здесь нужно другое.",
-    "en": "This command sends saved versions to GitHub. Something else is needed here."
-   },
-   "pull": {
-    "uz": "Bu buyruq GitHub saytidagi yangilikni olib keladi. Bu yerda boshqa narsa kerak.",
-    "ru": "Эта команда забирает новое с GitHub. Здесь нужно другое.",
-    "en": "This command brings the new changes from GitHub. Something else is needed here."
-   },
-   "switch": {
-    "uz": "Bu buyruq yangi branch ochadi. Bu yerda boshqa narsa kerak.",
-    "ru": "Эта команда создаёт новую ветку. Здесь нужно другое.",
-    "en": "This command makes a new branch. Something else is needed here."
-   },
-   "log": {
-    "uz": "Bu buyruq Tarixni ko'rsatadi. Bu yerda boshqa narsa kerak.",
-    "ru": "Эта команда показывает историю. Здесь нужно другое.",
-    "en": "This command shows the history. Something else is needed here."
-   },
-   "restore": {
-    "uz": "Bu buyruq faylni saqlangan holatiga qaytaradi. Bu yerda boshqa narsa kerak.",
-    "ru": "Эта команда возвращает файл к сохранённому виду. Здесь нужно другое.",
-    "en": "This command brings a file back to its saved state. Something else is needed here."
-   }
-  }
- },
- "s10": {
-  "say": {
-   "uz": "Oxirgi vazifa. Endi buyruqlarni aytmayman. Portfolioga to'rtinchi kartochkani qo'shing va uni internetdagi saytda chiqaring. Butun yo'l sizning qo'lingizda!",
-   "ru": "Последнее задание. Команды я больше не подсказываю. Добавь в портфолио четвёртую карточку и выведи её на сайт в интернете. Весь путь — в твоих руках!",
-   "en": "The last task. I won’t tell you the commands anymore. Add a fourth card to the portfolio and get it onto the site online. The whole path is in your hands!"
+   "uz": "Endi o'zingiz: o'zgarishni oldin Preview havolasida ko'ring, keyin asosiy saytga qo'shing.",
+   "ru": "Теперь сам: сначала посмотри правку по ссылке Preview, потом добавь её на основной сайт.",
+   "en": "Now on your own: first look at your change on the Preview link, then add it to the main site."
   },
   "check": [
    {
-    "uz": "O'zgarish nom bilan saqlandi",
-    "ru": "Изменение сохранено с подписью",
-    "en": "The change is saved with a message"
+    "uz": "Branch ochildi",
+    "ru": "Ветка создана",
+    "en": "Branch made"
    },
    {
-    "uz": "GitHub saytiga yuborildi",
-    "ru": "Отправлено на GitHub",
-    "en": "Sent to GitHub"
+    "uz": "Preview havolasi bor",
+    "ru": "Есть ссылка Preview",
+    "en": "There’s a Preview link"
    },
    {
-    "uz": "Havola kartochkani ko'rsatyapti",
-    "ru": "Ссылка показывает карточку",
-    "en": "The link shows the card"
+    "uz": "So'rov ochildi",
+    "ru": "Запрос открыт",
+    "en": "Request opened"
+   },
+   {
+    "uz": "Asosiy sayt yangilandi",
+    "ru": "Основной сайт обновился",
+    "en": "The main site updated"
    }
   ],
   "right": {
-   "uz": "Bravo! Butun yo'lni o'zingiz bosib o'tdingiz.",
-   "ru": "Браво! Весь путь ты прошёл сам.",
-   "en": "Bravo! You walked the whole path yourself."
+   "uz": "Ajoyib! Haqiqiy dasturchilar kabi: oldin Preview, keyin hammaga.",
+   "ru": "Отлично! Как настоящие разработчики: сначала Preview, потом всем.",
+   "en": "Great! Just like real developers: Preview first, then everyone."
   }
  },
  "e2": {
   "say": [
    {
-    "uz": "Darsning boshida men Git faqat katta kompaniyalar uchun degan edim. Endi bilamiz: unday emas. Siz o'zingiz versiyalarni saqlaysiz, buzilgan faylni qutqarasiz, g'oyani branch ustida sinaysiz, do'st bilan birga ishlaysiz va saytingiz internetda turibdi.",
-    "ru": "В начале урока я сказал, что Git — только для больших компаний. Теперь знаем: это не так. Ты сам сохраняешь версии, спасаешь испорченный файл, пробуешь идеи в ветке, работаешь вместе с другом, и твой сайт есть в интернете.",
-    "en": "At the start I said Git was only for big companies. Now we know that’s not true. You save versions yourself, rescue a broken file, try ideas on a branch, work with a friend, and your site is online."
+    "uz": "Darsning boshida men o'zgarishni hamma ko'rishidan oldin tekshirib bo'lmaydi degan edim. Endi bilamiz: unday emas. Har bir branch va har bir so'rov uchun Vercel alohida Preview havolasini beradi. Asosiy sayt faqat main yangilanganda o'zgaradi.",
+    "ru": "В начале урока я думал, что правку нельзя проверить раньше, чем её увидят все. Теперь знаем: это не так. Для каждой ветки и каждого запроса Vercel даёт отдельную ссылку Preview. Основной сайт меняется, только когда обновился main.",
+    "en": "At the start of the lesson I thought you couldn’t check a change before everyone saw it. Now we know that’s not true. For every branch and every request, Vercel gives a separate Preview link. The main site only changes when main updates."
    },
    {
-    "uz": "Bu havolani ota-onangizga, do'stlaringizga yuboring: bu sizning birinchi haqiqiy portfolio saytingiz! Keyingi kurs React. U yerda Git har kuni yoningizda bo'ladi.",
-    "ru": "Отправь эту ссылку родителям и друзьям: это твой первый настоящий сайт-портфолио! Следующий курс — React. Там Git будет рядом с тобой каждый день.",
-    "en": "Send this link to your parents and friends: it’s your first real portfolio site! The next course is React. There, Git will be with you every day."
+    "uz": "Demak, Vercel'ga GitHub orqali bir marta ulanamiz, keyin har push saytni o'zi yangilaydi. Keyingi darsda butun kursni bitta saytda yig'amiz: o'z portfolio saytingizni!",
+    "ru": "Итак: подключаемся к Vercel через GitHub один раз, дальше каждый push сам обновляет сайт. На следующем уроке соберём весь курс в одном сайте — твоём портфолио!",
+    "en": "So: we connect to Vercel through GitHub once, and after that every push updates the site by itself. In the next lesson we’ll bring the whole course together in one site: your portfolio!"
    }
   ],
   "roles": [
    {
-    "uz": "papka va init",
-    "ru": "papka va init",
-    "en": "papka va init",
+    "uz": "Continue with GitHub — bir marta",
+    "ru": "Continue with GitHub — bir marta",
+    "en": "Continue with GitHub — bir marta",
     "one": true
    },
    {
-    "uz": "add va commit",
-    "ru": "add va commit",
-    "en": "add va commit",
+    "uz": "Import va Deploy",
+    "ru": "Import va Deploy",
+    "en": "Import va Deploy",
     "one": true
    },
    {
-    "uz": "diff va restore",
-    "ru": "diff va restore",
-    "en": "diff va restore",
+    "uz": "main ga push — sayt o'zi yangilanadi",
+    "ru": "main ga push — sayt o'zi yangilanadi",
+    "en": "main ga push — sayt o'zi yangilanadi",
     "one": true
    },
    {
-    "uz": "branch va merge",
-    "ru": "branch va merge",
-    "en": "branch va merge",
-    "one": true
-   },
-   {
-    "uz": "konflikt",
-    "ru": "konflikt",
-    "en": "konflikt",
-    "one": true
-   },
-   {
-    "uz": "push va Pages",
-    "ru": "push va Pages",
-    "en": "push va Pages",
-    "one": true
-   },
-   {
-    "uz": "so'rov va pull",
-    "ru": "so'rov va pull",
-    "en": "so'rov va pull",
+    "uz": "branch — Preview havolasi",
+    "ru": "branch — Preview havolasi",
+    "en": "branch — Preview havolasi",
     "one": true
    }
   ],
   "eyebrow": {
-   "uz": "Kurs tugadi: Git va GitHub",
-   "ru": "Курс пройден: Git и GitHub",
-   "en": "Course complete: Git and GitHub"
+   "uz": "Keyingi dars: Yakuniy loyiha: GitHub Pages saytidagi portfolio",
+   "ru": "Следующий урок: Финальный проект: портфолио на GitHub Pages",
+   "en": "Next lesson: Final project: a portfolio on GitHub Pages"
   }
  }
 };

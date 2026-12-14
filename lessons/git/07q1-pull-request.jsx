@@ -6895,9 +6895,9 @@ const TX = {
  },
  "ui": {
   "next": {
-   "uz": "Yakuniy loyiha: GitHub Pages saytidagi portfolio",
-   "ru": "Финальный проект: портфолио на GitHub Pages",
-   "en": "Final project: a portfolio on GitHub Pages"
+   "uz": "Vercel: GitHub'dagi sayt bir bosishda internetda",
+   "ru": "Vercel: сайт из GitHub одним нажатием",
+   "en": "Vercel: your GitHub site online in one click"
   },
   "comment": {
    "uz": "Izoh",
@@ -7144,9 +7144,9 @@ const TX = {
     "en": "At the start I thought a Pull Request was git pull and the change would add itself. Now we know that’s not true. It’s a request: review it and merge it. Nothing is merged until someone taps Merge."
    },
    {
-    "uz": "Demak, branch va push, so'rov, tekshiruv va izoh, tuzatish o'sha branchga, birlashtirish, uyda pull. Siz endi butun yo'lni bilasiz! Keyingi darsda o'z portfolio saytingizni boshidan oxirigacha yig'amiz.",
-    "ru": "Итак: ветка и push, запрос, проверка и комментарий, правка в ту же ветку, слияние, дома pull. Теперь ты знаешь весь путь! На следующем уроке соберём твой сайт-портфолио от начала до конца.",
-    "en": "So: branch and push, request, review and comment, fix on the same branch, merge, pull at home. Now you know the whole path! In the next lesson we’ll build your portfolio site from start to finish."
+    "uz": "Demak, branch va push, so'rov, tekshiruv va izoh, tuzatish o'sha branchga, birlashtirish, uyda pull. Siz endi butun yo'lni bilasiz! Keyingi darsda sayt so'rovdagi o'zgarishni hammadan oldin qanday ko'rsatishini bilib olamiz.",
+    "ru": "Итак: ветка и push, запрос, проверка и комментарий, правка в ту же ветку, слияние, дома pull. Теперь ты знаешь весь путь! На следующем уроке узнаем, как сайт показывает правку из запроса раньше, чем её увидят все.",
+    "en": "So: branch and push, request, review and comment, fix on the same branch, merge, pull at home. Now you know the whole path! In the next lesson we’ll see how a site shows a change from a request before everyone else sees it."
    }
   ],
   "roles": [
@@ -7176,9 +7176,9 @@ const TX = {
    }
   ],
   "eyebrow": {
-   "uz": "Keyingi dars: Yakuniy loyiha: GitHub Pages saytidagi portfolio",
-   "ru": "Следующий урок: Финальный проект: портфолио на GitHub Pages",
-   "en": "Next lesson: Final project: a portfolio on GitHub Pages"
+   "uz": "Keyingi dars: Vercel: GitHub'dagi sayt bir bosishda internetda",
+   "ru": "Следующий урок: Vercel: сайт из GitHub одним нажатием",
+   "en": "Next lesson: Vercel: your GitHub site online in one click"
   }
  }
 };
@@ -10646,7 +10646,8 @@ const GH_UI = {
   recent: 'had recent pushes', compare: 'Compare & pull request', base: 'base:', cmp: 'compare:', title: 'Add a title', desc: 'Add a description', createPr: 'Create pull request',
   open: 'Open', merged: 'Merged', conv: 'Conversation', files: 'Files changed', mergeBtn: 'Merge pull request', confirm: 'Confirm merge', delBr: 'Delete branch',
   wants: 'wants to merge', into: 'into', from: 'from', commented: 'commented', mergedT: 'merged commit', clone: 'Clone', https: 'HTTPS', copied: 'Copied!',
-  authT: 'Authorize Visual Studio Code', authD: 'Visual Studio Code by GitHub wants to access your kodi account', authorize: 'Authorize Visual Studio Code',
+  authT: 'Authorize Git Credential Manager', authD: 'Git Credential Manager by git-ecosystem wants to access your kodi account', authorize: 'Authorize git-ecosystem',
+  authOk: 'Authentication Succeeded', authOkD: 'You may now close this tab and return to the application.',
   vsT: "The extension 'GitHub' wants to sign in using GitHub.", allow: 'Allow', cancel: 'Cancel', nf: '404', nfD: "There isn't a GitHub Pages site here.", deployed: 'deployed'
 };
 // Окно GitHub одно в сцене (колонка gk-wide, 12.12.2026, заказчик: «почему браузер, где он стоит один, такой маленький»):
@@ -10692,7 +10693,7 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
       {children}{pt === id ? <i className="gk-ptr" aria-hidden="true" /> : null}
     </button>
   );
-  const addr = page === 'site' ? GH_PAGES(S, name) : page === 'home' || page === 'new' ? 'github.com' + (page === 'new' ? '/new' : '') : 'github.com/' + user + '/' + name + (page === 'pages' ? '/settings/pages' : page === 'prnew' ? '/compare' : page === 'pr' ? '/pull/' + (V.pr || 1) : '');
+  const addr = page === 'auth' ? 'github.com/login/oauth/authorize' : page === 'authok' ? '127.0.0.1:52186' : page === 'site' ? GH_PAGES(S, name) : page === 'home' || page === 'new' ? 'github.com' + (page === 'new' ? '/new' : '') : 'github.com/' + user + '/' + name + (page === 'pages' ? '/settings/pages' : page === 'prnew' ? '/compare' : page === 'pr' ? '/pull/' + (V.pr || 1) : '');
   const tip = name ? gkHubTip(S, name, V.view || 'main') : null;
   const files = name ? gkHubFiles(S, name, V.view || 'main') : {};
   const nC = name ? gkHubCount(S, name, V.view || 'main') : 0;
@@ -10701,7 +10702,7 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
     <div className="gh-top">
       <span className="gh-hb"><GhLine d="M2 4h12M2 8h12M2 12h12" /></span>
       <GhIco k="cat" />
-      {name && page !== 'home' && page !== 'new' ? <span className="gh-crumb"><b>{user}</b> / <b>{name}</b></span> : <span className="gh-crumb"><b>Dashboard</b></span>}
+      {page === 'auth' || page === 'authok' ? <span className="gh-crumb" /> : name && page !== 'home' && page !== 'new' ? <span className="gh-crumb"><b>{user}</b> / <b>{name}</b></span> : <span className="gh-crumb"><b>Dashboard</b></span>}
       <span className="gh-hs"><GhLine d="M10.5 10.5L14 14M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0z" /><span>Type <kbd>/</kbd> to search</span></span>
       <span className="gh-hb"><GhLine d="M8 3v10M3 8h10" /></span>
       <span className="gh-hb"><GhLine d="M4 11V7a4 4 0 0 1 8 0v4l1.2 1.2H2.8zM6.5 14a1.5 1.5 0 0 0 3 0" /></span>
@@ -10855,6 +10856,14 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
         </div>
       );
     }
+  } else if (page === 'authok') {
+    body = (
+      <div className="gh-pad gh-auth">
+        <GhIco k="cat" />
+        <b className="gh-h2">{GH_UI.authOk}</b>
+        <span className="gh-muted">{GH_UI.authOkD}</span>
+      </div>
+    );
   } else if (page === 'auth') {
     body = (
       <div className="gh-pad gh-auth">
@@ -10871,7 +10880,7 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
       <div className="gh-chrome"><span className="gh-tabn"><GhIco k="cat" />GitHub</span><span className="gh-addr">{addr}</span></div>
       <div className="gh-body" ref={box}>
         {head}
-        {page !== 'home' && page !== 'new' && page !== 'auth' ? tabs : null}
+        {page !== 'home' && page !== 'new' && page !== 'auth' && page !== 'authok' ? tabs : null}
         {body}
       </div>
     </div>
@@ -10890,7 +10899,7 @@ function GVsSign({ on, pt, press }) {
 // Шаги показа на GitHub (GkShow script): ctx.hub = { page, v, pt, press, vs }
 const ghSet = (o, wait) => ({ act: (t, ctx) => {
   const h = ctx.hub || {};
-  ctx.hub = Object.assign({}, h, o.page ? { page: o.page } : {}, 'vs' in o ? { vs: o.vs } : {}, { v: Object.assign({}, h.v, o.v || {}), pt: 'pt' in o ? o.pt : h.pt, press: !!o.press });
+  ctx.hub = Object.assign({}, h, o.page ? { page: o.page } : {}, 'vs' in o ? { vs: o.vs } : {}, 'gcm' in o ? { gcm: o.gcm } : {}, 'typing' in o ? { typing: o.typing } : {}, { v: Object.assign({}, h.v, o.v || {}), pt: 'pt' in o ? o.pt : h.pt, press: !!o.press });
   if (o.S) t.set(o.S(t.get()));
 }, wait: wait || 500 });
 const ghClick = (pt, after, wait) => [ghSet({ pt: pt }, 800), ghSet({ pt: pt, press: true }, 450), ghSet(Object.assign({ pt: null }, after || {}), wait || 600)];

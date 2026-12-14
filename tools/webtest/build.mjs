@@ -82,3 +82,38 @@ export default function JavaScriptTest${t.base.replace('q', 'Q')}t${k}(props) { 
     }
   }
 }
+
+// ── «Git и GitHub» (13.12.2026, заказчик: «да, делай тесты для гита») ──
+// Вопросы темы — tools/webtest/git/tNN.jsx (NN — сквозной номер темы 1…14), без JSX; картинку собирает gqAutoVis
+// (tools/webtest/git-kit.jsx) из того, что снял учебный Git: tools/webtest/git/real.json пишет node tools/webtest/gitcheck.mjs
+// (проверку запускать до сборки). Файлы — lessons/git/<NN>q<K>t<J>-<slug>.jsx.
+if (wantCourse === 'all' || wantCourse === 'git') {
+  const { courseTopics } = await import('./js-topics.mjs');
+  const dir = join(here, 'git');
+  const gkit = readFileSync(join(here, 'git-kit.jsx'), 'utf8');
+  const realAll = existsSync(join(dir, 'real.json')) ? JSON.parse(readFileSync(join(dir, 'real.json'), 'utf8')) : {};
+  for (const t of await courseTopics('git')) {
+    const f = 't' + String(t.seq).padStart(2, '0') + '.jsx';
+    if (!existsSync(join(dir, f)) || !(want === 'all' || +want === t.seq)) continue;
+    const src = readFileSync(join(dir, f), 'utf8');
+    const ids = [...src.matchAll(/\{ id: '([^']+)'/g)].map((m) => m[1]);
+    const miss = ids.filter((id) => !realAll[id]);
+    if (miss.length) throw new Error('нет в git/real.json: ' + miss.join(', ') + ' — сначала node tools/webtest/gitcheck.mjs ' + t.seq);
+    const realSrc = 'const GQ_REAL = ' + JSON.stringify(Object.fromEntries(ids.map((id) => [id, realAll[id]]))) + ';\nQS.forEach((q) => Object.assign(q, GQ_REAL[q.id]));\n';
+    for (let k = 1; k <= ids.length; k += 1) {
+      const out = `// Тест ${k}/${ids.length} к теме ${t.seq} курса «Git и GitHub» «${t.title}» — один вопрос в формате CRM «JSX savol / test» (13.12.2026).
+// Собрано: node tools/webtest/build.mjs git ${t.seq} — вручную не править; исходник — tools/webtest/git/${f},
+// набор — tools/aitest/kit.jsx и tools/webtest/git-kit.jsx; ответы терминала — учебный Git (tools/webtest/gitcheck.mjs).
+import React, { useEffect, useRef, useState } from 'react';
+${kit}
+${gkit}
+${src}
+${realSrc}gqAutoVis(QS);
+export default function GitTest${t.base.replace('q', 'Q')}t${k}(props) { return <><style>{GQ_CSS}</style><AqTest Q={QS[${k - 1}]} {...props} /></>; }
+`;
+      const path = join(root, 'lessons/git', `${t.base}t${k}-${t.slug}.jsx`);
+      writeFileSync(path, out);
+      console.log('Собран', path.replace(root + '/', ''));
+    }
+  }
+}

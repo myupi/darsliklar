@@ -17,7 +17,7 @@ const gen = join(here, 'gen');
 export const FILES = {
   '02': '01q2-zachem-git', '03': '02q1-pervyj-kommit', '04': '02q2-pervyj-kommit', '05': '03q1-istoriya', '06': '03q2-istoriya',
   '07': '04q1-vetki', '08': '04q2-vetki', '09': '05q1-konflikt-i-github', '10': '05q2-konflikt-i-github', '11': '06q1-pages-i-pull',
-  '12': '06q2-pages-i-pull', '13': '07q1-pull-request', '14': '07q2-pull-request'
+  '12': '06q2-pages-i-pull', '13': '07q1-pull-request', '14': '07q2-pull-request', '15': '08-final-proekt'
 };
 const arg = process.argv[2] || 'all';
 const list = arg === 'all' ? Object.keys(FILES).filter((n) => existsSync(join(here, 'lessons/u' + n + '.jsx'))) : arg.split(',').map((x) => x.padStart(2, '0'));

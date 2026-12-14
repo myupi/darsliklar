@@ -6889,390 +6889,354 @@ const fillL = (node, vars) => {
 // Тексты урока 14 — дословно из docs/resheniya-git/urok-14/02-redaktor.md (tools/gitkit/texts.mjs).
 const TX = {
  "meta": {
-  "uz": "14-dars. Yakuniy loyiha: GitHub Pages saytidagi portfolio",
-  "ru": "Урок 14. Финальный проект: портфолио на GitHub Pages",
-  "en": "Lesson 14. Final project: a portfolio on GitHub Pages"
+  "uz": "14-dars. Vercel: GitHub'dagi sayt bir bosishda internetda",
+  "ru": "Урок 14. Vercel: сайт из GitHub одним нажатием",
+  "en": "Lesson 14. Vercel: your GitHub site online in one click"
  },
  "ui": {
-  "station": {
-   "uz": "Bekat",
-   "ru": "Станция",
-   "en": "Stop"
-  },
-  "map": {
-   "uz": "Yo'l xaritasi",
-   "ru": "Карта пути",
-   "en": "Route map"
+  "next": {
+   "uz": "Yakuniy loyiha: GitHub Pages saytidagi portfolio",
+   "ru": "Финальный проект: портфолио на GitHub Pages",
+   "en": "Final project: a portfolio on GitHub Pages"
   }
  },
  "h2": {
   "say": [
    {
-    "uz": "Mana, bo'm-bo'sh portfolio papkasi. Bugun unda o'z portfolio saytingizni yaratamiz va internetga chiqaramiz. Lekin avval: Git bu papkani kuzatishi uchun nimadan boshlaymiz?",
-    "ru": "Вот пустая папка portfolio. Сегодня сделаем в ней твой сайт-портфолио и выложим в интернет. Но сначала: с чего начать, чтобы Git следил за этой папкой?",
-    "en": "Here’s an empty portfolio folder. Today we’ll build your portfolio site in it and put it online. But first: how do we start so Git watches this folder?"
+    "uz": "Saytimni Vercel degan xizmatga uladim, u endi chiroyli havolada turibdi. Hozir menyuni o'zgartirdim va git push yozaman. Vercel'dagi saytda nima bo'ladi deb o'ylaysiz?",
+    "ru": "Я подключил свой сайт к службе Vercel, теперь он открывается по красивой ссылке. Сейчас я поменял меню и пишу git push. Что будет с сайтом на Vercel, как думаешь?",
+    "en": "I connected my site to a service called Vercel, and now it lives at a nice link. I just changed the menu and I’m typing git push. What do you think happens to the site on Vercel?"
    },
    {
-    "uz": "To'g'ri boshlash: git init. Lekin rostini aytsam, men o'ylayman: Git faqat katta kompaniyalardagi dasturchilarga kerak. Menga, oddiy o'quvchiga, nimaga kerak? Javobini dars oxirida topamiz.",
-    "ru": "Правильное начало — git init. Но, честно говоря, я думаю: Git нужен только программистам больших компаний. Зачем он мне, обычному школьнику? Ответ найдём в конце урока.",
-    "en": "The right start is git init. But honestly, I think Git is only for programmers at big companies. Why would I, an ordinary student, need it? We’ll find out at the end of the lesson."
+    "uz": "Ana, sayt o'zi yangilandi! Lekin bir muammo bor. Do'stim menyuni o'zgartirmoqchi. Agar u xato qilsa, buzilgan sayt darrov hammaga ko'rinadi. O'zgarishni hamma ko'rishidan oldin tekshirib bo'lmaydi. To'g'rimi? Javobini dars oxirida topamiz.",
+    "ru": "Вот, сайт обновился сам! Но есть проблема. Друг хочет поменять меню. Если он ошибётся, сломанный сайт сразу увидят все. Посмотреть правку раньше всех нельзя. Так? Ответ найдём в конце урока.",
+    "en": "There, the site updated by itself! But there’s a problem. My friend wants to change the menu. If he makes a mistake, everyone sees the broken site right away. You can’t check a change before everyone sees it. Right? We’ll find out at the end of the lesson."
    }
   ],
   "opts": [
    {
-    "uz": "git init",
-    "ru": "git init",
-    "en": "git init",
-    "one": true
+    "uz": "Sayt o'zi yangilanadi",
+    "ru": "Сайт обновится сам",
+    "en": "The site updates by itself"
    },
    {
-    "uz": "git commit",
-    "ru": "git commit",
-    "en": "git commit",
-    "one": true
+    "uz": "Vercel'ga kirib, Deploy bosish kerak",
+    "ru": "Надо зайти в Vercel и нажать Deploy",
+    "en": "You have to go to Vercel and press Deploy"
    },
    {
-    "uz": "git push",
-    "ru": "git push",
-    "en": "git push",
-    "one": true
+    "uz": "Sayt o'chib qoladi",
+    "ru": "Сайт пропадёт",
+    "en": "The site disappears"
    },
    {
-    "uz": "git pull",
-    "ru": "git pull",
-    "en": "git pull",
-    "one": true
+    "uz": "Faqat GitHub Pages yangilanadi",
+    "ru": "Обновится только GitHub Pages",
+    "en": "Only GitHub Pages updates"
    }
   ],
   "askDone": {
-   "uz": "Topishmoq: Git faqat katta kompaniyalar uchunmi?",
-   "ru": "Загадка: Git только для больших компаний?",
-   "en": "Riddle: is Git only for big companies?"
+   "uz": "Topishmoq: o'zgarishni oldindan ko'rib bo'ladimi?",
+   "ru": "Загадка: можно ли посмотреть правку заранее?",
+   "en": "Riddle: can you see a change in advance?"
   }
  },
  "s1": {
-  "say": {
-   "uz": "Bu bizning yo'l xaritamiz. Yettita bekat: papka, saqlash, qutqarish, tajriba, konflikt, internet va jamoa. Har bekatda saytingiz bir qadam o'sadi. Oxirida esa o'zingizning havolangiz bo'ladi!",
-   "ru": "Это наша карта пути. Семь станций: папка, сохранение, спасение, эксперимент, конфликт, интернет и команда. На каждой станции сайт вырастает на шаг. А в конце у тебя будет своя ссылка!",
-   "en": "This is our route map. Seven stops: folder, saving, rescue, experiment, conflict, internet and team. At each stop your site grows a step. And at the end you’ll have your own link!"
-  },
+  "steps": [
+   {
+    "uz": "Vercel'ga ulanishni boshidan ko'ramiz. Brauzerda vercel.com saytini ochamiz va Sign Up tugmasini bosamiz. Sign Up, ya'ni ro'yxatdan o'tish degani.",
+    "ru": "Посмотрим подключение к Vercel с самого начала. Открываем в браузере vercel.com и нажимаем Sign Up, то есть регистрация.",
+    "en": "Let’s watch connecting to Vercel from the very start. We open vercel.com in the browser and press Sign Up."
+   },
+   {
+    "uz": "Hobby degan bepul rejani tanlaymiz. Hobby, ya'ni o'z loyihalarim uchun degani. Keyin ismni yozamiz va Continue with GitHub tugmasini bosamiz. Alohida parol kerak emas: Vercel'ga GitHub hisobingiz bilan kirasiz.",
+    "ru": "Выбираем бесплатный план Hobby, то есть «для своих проектов», и пишем имя. Потом Continue with GitHub. Отдельный пароль не нужен: в Vercel входишь через свой аккаунт GitHub.",
+    "en": "We pick the free Hobby plan, for personal projects, and type a name. Then Continue with GitHub. No separate password: you sign in to Vercel with your GitHub account."
+   },
+   {
+    "uz": "GitHub ruxsat so'raydi: Authorize Vercel tugmasini bosamiz. Endi Add New, keyin Project. Ro'yxatda GitHub'dagi repozitoriylarimiz turibdi: sayt degan repozitoriy yonidagi Import tugmasini bosamiz.",
+    "ru": "GitHub спрашивает разрешение: нажимаем Authorize Vercel. Теперь Add New, потом Project. В списке — наши репозитории с GitHub. Нажимаем Import рядом с sayt.",
+    "en": "GitHub asks for permission: we press Authorize Vercel. Now Add New, then Project. The list shows our GitHub repositories. We press Import next to sayt."
+   },
+   {
+    "uz": "Bu yerda hech narsani o'zgartirmaymiz: saytimiz oddiy html va css. Deploy tugmasini bosamiz. Vercel saytni GitHub'dan olib, yig'ib, internetga chiqaradi.",
+    "ru": "Здесь ничего не меняем: наш сайт — обычный html и css. Нажимаем Deploy. Vercel берёт сайт с GitHub, собирает и выкладывает в интернет.",
+    "en": "We don’t change anything here: our site is plain html and css. We press Deploy. Vercel takes the site from GitHub, builds it, and puts it online."
+   },
+   {
+    "uz": "Tabriklaymiz! Sayt tayyor. Vercel unga havola berdi, uni do'stlarga yuborish mumkin. Ulash faqat bir marta kerak.",
+    "ru": "Поздравляем! Сайт готов. Vercel дал ему ссылку, её можно отправить друзьям. Подключают это один раз.",
+    "en": "Congratulations! The site is ready. Vercel gave it a link you can send to friends. You only connect it once."
+   }
+  ],
   "help": [
    {
-    "uz": "Bekatlar va ularning belgilariga qarang.",
-    "ru": "Смотри на станции и их значки.",
-    "en": "Look at the stops and their icons."
+    "uz": "Ko'rsatkich qayerni bosayotganiga qarang: Sign Up, GitHub, Import, Deploy.",
+    "ru": "Смотри, куда нажимает указатель: Sign Up, GitHub, Import, Deploy.",
+    "en": "Watch where the pointer clicks: Sign Up, GitHub, Import, Deploy."
    },
    {
-    "uz": "Har bekat kursdagi bitta mavzu, faqat yangi vaziyatda.",
-    "ru": "Каждая станция — одна тема курса, но в новой ситуации.",
-    "en": "Each stop is one course topic, just in a new situation."
+    "uz": "Vercel saytni GitHub'dagi repozitoriydan oladi. Ulash bir marta qilinadi.",
+    "ru": "Vercel берёт сайт из репозитория на GitHub. Подключают один раз.",
+    "en": "Vercel takes the site from the GitHub repository. You connect it once."
    },
    {
-    "uz": "Haqiqiy loyiha ham shunday yo'ldan o'tadi: papkadan havolagacha.",
-    "ru": "Настоящий проект проходит такой же путь: от папки до ссылки.",
-    "en": "A real project travels the same road: from a folder to a link."
+    "uz": "Do'kon kartasiga o'xshaydi: bir marta bog'laysiz, keyin hammasi o'zi ishlaydi.",
+    "ru": "Как привязать карту в магазине: один раз привязал, дальше всё само.",
+    "en": "Like linking a card in a shop: you link it once, and then it all works by itself."
    }
   ]
  },
  "s2": {
-  "ask": {
-   "R2": {
-    "uz": "Git bu papkani kuzatsin",
-    "ru": "Пусть Git следит за папкой",
-    "en": "Make Git watch this folder"
-   },
-   "R1": {
-    "uz": "portfolio papkasiga kiring",
-    "ru": "Зайди в папку portfolio",
-    "en": "Go into the portfolio folder"
-   }
-  },
   "say": {
-   "uz": "Birinchi bekat: papka. Terminal hozir ish stolida, ya'ni Desktop papkasida.",
-   "ru": "Первая станция — папка. Терминал сейчас на рабочем столе, в папке Desktop.",
-   "en": "First stop: the folder. The terminal is on the desktop right now, in the Desktop folder."
+   "uz": "Endi o'zingiz: sayt repozitoriyini Vercel'ga ulang va internetga chiqaring. Ko'rsatkich qayerni bosishni ko'rsatadi.",
+   "ru": "Теперь сам: подключи репозиторий sayt к Vercel и выложи сайт. Указатель покажет, куда нажать.",
+   "en": "Now on your own: connect the sayt repository to Vercel and put the site online. The pointer shows where to tap."
+  },
+  "hints": [
+   {
+    "uz": "Tepada o'ngda Add New tugmasi bor.",
+    "ru": "Справа вверху есть кнопка Add New.",
+    "en": "There’s an Add New button at the top right."
+   },
+   {
+    "uz": "Add New, Project, sayt yonida Import, keyin Deploy.",
+    "ru": "Add New, Project, Import рядом с sayt, потом Deploy.",
+    "en": "Add New, Project, Import next to sayt, then Deploy."
+   }
+  ],
+  "right": {
+   "uz": "Zo'r! Sayt internetda, havolasi ham bor.",
+   "ru": "Здорово! Сайт в интернете, и ссылка есть.",
+   "en": "Great! The site is online, and it has a link."
   }
  },
  "s3": {
-  "say": {
-   "uz": "Ikkinchi bekat: saqlash. Birinchi sahifa tayyor, uni Tarixga qo'shamiz.",
-   "ru": "Вторая станция — сохранение. Первая страница готова, добавим её в историю.",
-   "en": "Second stop: saving. The first page is ready; let’s add it to the history."
-  },
-  "ask": {
-   "R2": {
-    "uz": "Nom bilan saqlang",
-    "ru": "Сохрани с подписью",
-    "en": "Save it with a message"
+  "steps": [
+   {
+    "uz": "Endi kundalik ish. Menyuni o'zgartirdik: add, commit, push. Vercel'ni ochmaymiz ham. Qarang: Deployments ro'yxatida yangi qator, oldin Building, keyin Ready.",
+    "ru": "Теперь обычная работа. Поменяли меню: add, commit, push. В Vercel даже не заходим. Смотри: в списке Deployments новая строка, сначала Building, потом Ready.",
+    "en": "Now everyday work. We changed the menu: add, commit, push. We don’t even open Vercel. Look: a new row in the Deployments list, first Building, then Ready."
    },
-   "R1": {
-    "uz": "Faylni tayyorlov qutisiga qo'ying",
-    "ru": "Положи файл в подготовку",
-    "en": "Put the file into staging"
+   {
+    "uz": "Sayt o'zi yangilandi. GitHub Pages ham saytni internetga chiqaradi, lekin Vercel'da yana bir qulay narsa bor. Aloqa bo'limini alohida branchda qilamiz va shu branchni yuboramiz.",
+    "ru": "Сайт обновился сам. GitHub Pages тоже выкладывает сайт, но у Vercel есть ещё одна удобная вещь. Делаем раздел контактов в отдельной ветке и отправляем эту ветку.",
+    "en": "The site updated by itself. GitHub Pages also puts a site online, but Vercel has one more handy thing. We make the contacts section in a separate branch and push that branch."
+   },
+   {
+    "uz": "Qarang: yangi qatorda Preview yozuvi. Preview, ya'ni oldindan ko'rish degani. Bu branch uchun alohida havola. Asosiy sayt esa o'zgarmadi.",
+    "ru": "Смотри: в новой строке написано Preview. Preview — это предварительный просмотр. Отдельная ссылка для этой ветки. А основной сайт не изменился.",
+    "en": "Look: the new row says Preview. Preview means a look in advance. It’s a separate link for this branch. The main site didn’t change."
+   },
+   {
+    "uz": "Pull Request ochamiz. Vercel so'rovga o'zi izoh yozib, Preview havolasini qo'yadi. Do'stlar ko'radi, keyin Merge qilamiz.",
+    "ru": "Открываем Pull Request. Vercel сам пишет в запрос комментарий со ссылкой Preview. Друзья смотрят, потом делаем Merge.",
+    "en": "We open a Pull Request. Vercel writes a comment in the request with the Preview link. Friends take a look, then we merge."
    }
-  }
+  ],
+  "help": [
+   {
+    "uz": "Deployments ro'yxatiga qarang: qaysi qator Production, qaysi Preview.",
+    "ru": "Смотри на список Deployments: какая строка Production, какая Preview.",
+    "en": "Look at the Deployments list: which row is Production, which is Preview."
+   },
+   {
+    "uz": "main branchiga push qilinsa, asosiy sayt yangilanadi. Boshqa branchga push qilinsa, alohida Preview havolasi chiqadi.",
+    "ru": "Push в main обновляет основной сайт. Push в другую ветку даёт отдельную ссылку Preview.",
+    "en": "A push to main updates the main site. A push to another branch gives a separate Preview link."
+   },
+   {
+    "uz": "Kiyimni kiyib ko'rish xonasiga o'xshaydi: oldin o'zingiz ko'rasiz, keyin hammaning oldiga chiqasiz.",
+    "ru": "Как примерочная: сначала смотришь сам, потом выходишь ко всем.",
+    "en": "Like a fitting room: first you look yourself, then you go out to everyone."
+   }
+  ]
  },
  "s4": {
   "say": {
-   "uz": "Uchinchi bekat: qutqarish. Mushugim klaviatura ustidan yurib o'tdi! index.html faylida tushunarsiz harflar. Avval nima o'zgarganini ko'ramiz.",
-   "ru": "Третья станция — спасение. Мой кот прошёлся по клавиатуре! В index.html каша из букв. Сначала посмотрим, что изменилось.",
-   "en": "Third stop: rescue. My cat walked across the keyboard! index.html is full of gibberish. First let’s see what changed."
+   "uz": "Qani, o'ylab ko'ring.",
+   "ru": "Ну-ка, подумай.",
+   "en": "Go on, think."
   },
-  "ask": {
-   "R2": {
-    "uz": "Faylni saqlangan holatiga qaytaring",
-    "ru": "Верни файл к сохранённому виду",
-    "en": "Bring the file back to its saved state"
-   },
+  "no": {
    "R1": {
-    "uz": "O'zgarishni ko'rsatadigan buyruqni tanlang",
-    "ru": "Выбери команду, которая покажет изменения",
-    "en": "Choose the command that shows the changes"
+    "uz": "Unday emas: Vercel faqat GitHub'dagini ko'radi. push qilinmagan commit kompyuterda qoladi, sayt eski.",
+    "ru": "Не так: Vercel видит только то, что на GitHub. Commit без push остаётся на компьютере, сайт старый.",
+    "en": "Not quite: Vercel only sees what’s on GitHub. A commit without a push stays on the computer, so the site is the old one."
+   },
+   "R2": {
+    "uz": "Unday emas: boshqa branchga push qilinsa, asosiy sayt o'zgarmaydi. Vercel alohida Preview havolasini beradi.",
+    "ru": "Не так: push в другую ветку не меняет основной сайт. Vercel даёт отдельную ссылку Preview.",
+    "en": "Not quite: a push to another branch doesn’t change the main site. Vercel gives a separate Preview link."
+   },
+   "R3": {
+    "uz": "Unday emas: Merge GitHub'da bo'ldi, Vercel buni o'zi ko'radi. git pull kompyuter uchun kerak, sayt uchun emas.",
+    "ru": "Не так: Merge был на GitHub, Vercel видит это сам. git pull нужен компьютеру, а не сайту.",
+    "en": "Not quite: the merge happened on GitHub, and Vercel sees it by itself. git pull is for the computer, not the site."
    }
-  },
-  "right": {
-   "uz": "Qutqarildi! Mushukning izi ham qolmadi.",
-   "ru": "Спасено! От кота и следа не осталось.",
-   "en": "Rescued! Not a trace of the cat left."
   }
  },
  "s5": {
-  "say": {
-   "uz": "To'rtinchi bekat: tajriba. Qora mavzuni sinab ko'ramiz, lekin ishlab turgan saytni buzmasdan. Qatorlarni tartibga qo'ying.",
-   "ru": "Четвёртая станция — эксперимент. Попробуем тёмную тему, не ломая рабочий сайт. Расставь строки по порядку.",
-   "en": "Fourth stop: experiment. Let’s try a dark theme without breaking the working site. Put the lines in order."
+  "ask": {
+   "R2": {
+    "uz": "Yangi rang uchun branch oching",
+    "ru": "Создай ветку для нового цвета",
+    "en": "Make a branch for the new colour"
+   },
+   "R3": {
+    "uz": "Rangni oldindan ko'rish uchun branchni yuboring",
+    "ru": "Отправь ветку, чтобы посмотреть цвет заранее",
+    "en": "Push the branch to preview the colour"
+   },
+   "R1": {
+    "uz": "Saytni yangilang",
+    "ru": "Обнови сайт",
+    "en": "Update the site"
+   }
   },
   "why": {
-   "mergeHere": {
-    "uz": "merge hali qora-tema ustida turganda yozildi. Oldin main ustiga o'tish kerak.",
-    "ru": "merge написали, ещё стоя на qora-tema. Сначала нужно перейти на main.",
-    "en": "merge was typed while still on qora-tema. You need to switch to main first."
+   "notPushed": {
+    "uz": "Commit kompyuterda qoldi. Vercel faqat GitHub'dagini ko'radi.",
+    "ru": "Commit остался на компьютере. Vercel видит только то, что на GitHub.",
+    "en": "The commit stayed on the computer. Vercel only sees what’s on GitHub."
    },
-   "noAdd": {
-    "uz": "commit tayyorlov qutisi bo'sh paytda ishladi.",
-    "ru": "commit сработал при пустой подготовке.",
-    "en": "commit ran while staging was empty."
+   "pushMain": {
+    "uz": "Siz main degan branchni yubordingiz: rang hali boshqa branchda. Shu branch nomini yozing.",
+    "ru": "Ты отправил main, а цвет в другой ветке. Напиши имя этой ветки.",
+    "en": "You pushed main, but the colour is in another branch. Write that branch’s name."
+   },
+   "noC": {
+    "uz": "Yangi branch ochish uchun switch so'zidan keyin -c kerak.",
+    "ru": "Чтобы создать ветку, после switch нужен -c.",
+    "en": "To create a branch, switch needs -c."
+   },
+   "noBranchName": {
+    "uz": "origin so'zidan keyin branch nomini yozing.",
+    "ru": "После origin напиши имя ветки.",
+    "en": "Write the branch name after origin."
    }
   }
  },
  "s6": {
   "say": {
-   "uz": "Beshinchi bekat: konflikt. Ikkala branch ham sarlavhani o'zgartiribdi. Mening loyihalarim degan nom qolishi kerak.",
-   "ru": "Пятая станция — конфликт. Обе ветки поменяли заголовок. Должно остаться «Mening loyihalarim».",
-   "en": "Fifth stop: conflict. Both branches changed the heading. The name Mening loyihalarim should stay."
+   "uz": "Saytni Vercel'ga ulab, birinchi o'zgarishni internetga chiqaramiz. Kartochkalarni tartibga qo'ying.",
+   "ru": "Подключаем сайт к Vercel и выкладываем первую правку. Расставь карточки по порядку.",
+   "en": "We connect the site to Vercel and put out the first change. Put the cards in order."
   },
-  "ask": {
-   "R2": {
-    "uz": "Gitga hal bo'lganini ayting",
-    "ru": "Скажи Git, что решено",
-    "en": "Tell Git it’s resolved"
+  "why": {
+   "importBeforeLogin": {
+    "uz": "Import kirishdan oldin bo'ldi: Vercel hali repozitoriylaringizni ko'rmaydi.",
+    "ru": "Import раньше входа: Vercel ещё не видит твои репозитории.",
+    "en": "Import came before signing in: Vercel can’t see your repositories yet."
    },
-   "R3": {
-    "uz": "Birlashtirishni yakunlang",
-    "ru": "Заверши слияние",
-    "en": "Finish the merge"
-   },
-   "R1": {
-    "uz": "Kerakli versiyani qoldiradigan tugmani bosing",
-    "ru": "Нажми кнопку, которая оставит нужную версию",
-    "en": "Tap the button that keeps the right version"
+   "pushBeforeCommit": {
+    "uz": "push saqlashdan oldin ishladi: yuboradigan yangi versiya yo'q edi.",
+    "ru": "push сработал до сохранения: новой версии ещё не было.",
+    "en": "The push ran before saving: there was no new version to send."
    }
   }
  },
  "s7": {
   "say": {
-   "uz": "Oltinchi bekat: internet. GitHub saytida repozitoriy ochamiz, saytni yuboramiz va Pages xizmatini yoqamiz.",
-   "ru": "Шестая станция — интернет. Создаём репозиторий на GitHub, отправляем сайт и включаем Pages.",
-   "en": "Sixth stop: the internet. We create a repository on GitHub, send the site and turn on Pages."
+   "uz": "Bu yerda uch kishi Vercel bilan adashibdi. Har birida qaysi qator noto'g'ri?",
+   "ru": "Тут у троих сайт не обновился или что-то перепутали. Какая строка ошибочная у каждого?",
+   "en": "Here, three people’s sites didn’t update, or they mixed something up. Which line is wrong in each?"
   },
-  "right": {
-   "uz": "Mana u! Portfolio saytingiz endi internetda, havolasi ham bor.",
-   "ru": "Вот он! Твой сайт-портфолио теперь в интернете, и у него есть ссылка.",
-   "en": "There it is! Your portfolio site is online now, and it has a link."
+  "why": {
+   "R1": {
+    "uz": "pull GitHub'dan olib keladi, yubormaydi. Sayt yangilanishi uchun push kerak.",
+    "ru": "pull приносит с GitHub, а не отправляет. Чтобы сайт обновился, нужен push.",
+    "en": "pull brings things from GitHub; it doesn’t send. For the site to update, you need push."
+   },
+   "R2": {
+    "uz": "main yuborildi, rang branchi GitHub'ga bormadi. Preview havolasi chiqmadi.",
+    "ru": "Отправили main, а ветка rang на GitHub не попала. Ссылки Preview нет.",
+    "en": "They pushed main, so the rang branch never reached GitHub. No Preview link appeared."
+   },
+   "R3": {
+    "uz": "Futer hamma uchun edi, lekin main emas, rang branchi yuborildi. Asosiy sayt uchun main yuboriladi: git push.",
+    "ru": "Подвал был для всех, но отправили не main, а ветку rang. Для основного сайта отправляют main: git push.",
+    "en": "The footer was for everyone, but they pushed the rang branch, not main. For the main site you push main: git push."
+   }
   }
  },
  "s8": {
   "say": {
-   "uz": "Yettinchi bekat: jamoa. Do'stingiz saytingizga aloqa bo'limini qo'shmoqchi va so'rov yubordi.",
-   "ru": "Седьмая станция — команда. Друг хочет добавить на твой сайт раздел контактов и прислал запрос.",
-   "en": "Seventh stop: the team. Your friend wants to add a contact section to your site and sent a request."
-  },
-  "no": {
-   "R1": [
-    {
-     "uz": "Bu bo'limda o'zgargan qatorlar yo'q. Files changed bo'limini oching.",
-     "ru": "В этом разделе нет изменённых строк. Открой Files changed.",
-     "en": "That section doesn’t show the changed lines. Open Files changed."
-    },
-    {
-     "uz": "Yangi so'rov shart emas: do'stingizning commiti o'sha so'rovda.",
-     "ru": "Новый запрос не нужен: commit друга уже в том же запросе.",
-     "en": "No new request needed: your friend’s commit is already in the same request."
-    },
-    {
-     "uz": "GitHub saytida birlashtirildi. Uyga olib kelish uchun pull kerak.",
-     "ru": "Слили на GitHub. Чтобы забрать домой, нужен pull.",
-     "en": "It was merged on GitHub. To bring it home you need pull."
-    }
-   ]
-  }
- },
- "s9": {
-  "say": {
-   "uz": "Endi katta sinov: men vaziyat aytaman, siz kerakli buyruqni tanlaysiz.",
-   "ru": "Теперь большая проверка: я называю ситуацию, ты выбираешь команду.",
-   "en": "Now the big check: I describe a situation, you choose the command."
-  },
-  "cases": [
-   {
-    "uz": "Maktabdagi yangi kompyuter, sayt yo'q",
-    "ru": "Новый компьютер в школе, сайта нет",
-    "en": "A new computer at school, no site"
-   },
-   {
-    "uz": "Saqladim, lekin GitHub saytida ko'rinmayapti",
-    "ru": "Сохранил, но на GitHub не видно",
-    "en": "I saved, but it doesn’t show on GitHub"
-   },
-   {
-    "uz": "Git push ni qabul qilmadi",
-    "ru": "Git не принял push",
-    "en": "Git rejected the push"
-   },
-   {
-    "uz": "Saytni buzmasdan g'oyani sinamoqchiman",
-    "ru": "Хочу попробовать идею, не ломая сайт",
-    "en": "I want to try an idea without breaking the site"
-   },
-   {
-    "uz": "Qanday versiyalar borligini ko'rmoqchiman",
-    "ru": "Хочу увидеть, какие версии уже есть",
-    "en": "I want to see which versions exist"
-   }
-  ],
-  "no": {
-   "clone": {
-    "uz": "Bu buyruq butun loyihani yangi kompyuterga ko'chiradi. Bu yerda boshqa narsa kerak.",
-    "ru": "Эта команда копирует весь проект на новый компьютер. Здесь нужно другое.",
-    "en": "This command copies the whole project to a new computer. Something else is needed here."
-   },
-   "push": {
-    "uz": "Bu buyruq saqlangan versiyalarni GitHub saytiga yuboradi. Bu yerda boshqa narsa kerak.",
-    "ru": "Эта команда отправляет сохранённые версии на GitHub. Здесь нужно другое.",
-    "en": "This command sends saved versions to GitHub. Something else is needed here."
-   },
-   "pull": {
-    "uz": "Bu buyruq GitHub saytidagi yangilikni olib keladi. Bu yerda boshqa narsa kerak.",
-    "ru": "Эта команда забирает новое с GitHub. Здесь нужно другое.",
-    "en": "This command brings the new changes from GitHub. Something else is needed here."
-   },
-   "switch": {
-    "uz": "Bu buyruq yangi branch ochadi. Bu yerda boshqa narsa kerak.",
-    "ru": "Эта команда создаёт новую ветку. Здесь нужно другое.",
-    "en": "This command makes a new branch. Something else is needed here."
-   },
-   "log": {
-    "uz": "Bu buyruq Tarixni ko'rsatadi. Bu yerda boshqa narsa kerak.",
-    "ru": "Эта команда показывает историю. Здесь нужно другое.",
-    "en": "This command shows the history. Something else is needed here."
-   },
-   "restore": {
-    "uz": "Bu buyruq faylni saqlangan holatiga qaytaradi. Bu yerda boshqa narsa kerak.",
-    "ru": "Эта команда возвращает файл к сохранённому виду. Здесь нужно другое.",
-    "en": "This command brings a file back to its saved state. Something else is needed here."
-   }
-  }
- },
- "s10": {
-  "say": {
-   "uz": "Oxirgi vazifa. Endi buyruqlarni aytmayman. Portfolioga to'rtinchi kartochkani qo'shing va uni internetdagi saytda chiqaring. Butun yo'l sizning qo'lingizda!",
-   "ru": "Последнее задание. Команды я больше не подсказываю. Добавь в портфолио четвёртую карточку и выведи её на сайт в интернете. Весь путь — в твоих руках!",
-   "en": "The last task. I won’t tell you the commands anymore. Add a fourth card to the portfolio and get it onto the site online. The whole path is in your hands!"
+   "uz": "Endi o'zingiz: o'zgarishni oldin Preview havolasida ko'ring, keyin asosiy saytga qo'shing.",
+   "ru": "Теперь сам: сначала посмотри правку по ссылке Preview, потом добавь её на основной сайт.",
+   "en": "Now on your own: first look at your change on the Preview link, then add it to the main site."
   },
   "check": [
    {
-    "uz": "O'zgarish nom bilan saqlandi",
-    "ru": "Изменение сохранено с подписью",
-    "en": "The change is saved with a message"
+    "uz": "Branch ochildi",
+    "ru": "Ветка создана",
+    "en": "Branch made"
    },
    {
-    "uz": "GitHub saytiga yuborildi",
-    "ru": "Отправлено на GitHub",
-    "en": "Sent to GitHub"
+    "uz": "Preview havolasi bor",
+    "ru": "Есть ссылка Preview",
+    "en": "There’s a Preview link"
    },
    {
-    "uz": "Havola kartochkani ko'rsatyapti",
-    "ru": "Ссылка показывает карточку",
-    "en": "The link shows the card"
+    "uz": "So'rov ochildi",
+    "ru": "Запрос открыт",
+    "en": "Request opened"
+   },
+   {
+    "uz": "Asosiy sayt yangilandi",
+    "ru": "Основной сайт обновился",
+    "en": "The main site updated"
    }
   ],
   "right": {
-   "uz": "Bravo! Butun yo'lni o'zingiz bosib o'tdingiz.",
-   "ru": "Браво! Весь путь ты прошёл сам.",
-   "en": "Bravo! You walked the whole path yourself."
+   "uz": "Ajoyib! Haqiqiy dasturchilar kabi: oldin Preview, keyin hammaga.",
+   "ru": "Отлично! Как настоящие разработчики: сначала Preview, потом всем.",
+   "en": "Great! Just like real developers: Preview first, then everyone."
   }
  },
  "e2": {
   "say": [
    {
-    "uz": "Darsning boshida men Git faqat katta kompaniyalar uchun degan edim. Endi bilamiz: unday emas. Siz o'zingiz versiyalarni saqlaysiz, buzilgan faylni qutqarasiz, g'oyani branch ustida sinaysiz, do'st bilan birga ishlaysiz va saytingiz internetda turibdi.",
-    "ru": "В начале урока я сказал, что Git — только для больших компаний. Теперь знаем: это не так. Ты сам сохраняешь версии, спасаешь испорченный файл, пробуешь идеи в ветке, работаешь вместе с другом, и твой сайт есть в интернете.",
-    "en": "At the start I said Git was only for big companies. Now we know that’s not true. You save versions yourself, rescue a broken file, try ideas on a branch, work with a friend, and your site is online."
+    "uz": "Darsning boshida men o'zgarishni hamma ko'rishidan oldin tekshirib bo'lmaydi degan edim. Endi bilamiz: unday emas. Har bir branch va har bir so'rov uchun Vercel alohida Preview havolasini beradi. Asosiy sayt faqat main yangilanganda o'zgaradi.",
+    "ru": "В начале урока я думал, что правку нельзя проверить раньше, чем её увидят все. Теперь знаем: это не так. Для каждой ветки и каждого запроса Vercel даёт отдельную ссылку Preview. Основной сайт меняется, только когда обновился main.",
+    "en": "At the start of the lesson I thought you couldn’t check a change before everyone saw it. Now we know that’s not true. For every branch and every request, Vercel gives a separate Preview link. The main site only changes when main updates."
    },
    {
-    "uz": "Bu havolani ota-onangizga, do'stlaringizga yuboring: bu sizning birinchi haqiqiy portfolio saytingiz! Keyingi kurs React. U yerda Git har kuni yoningizda bo'ladi.",
-    "ru": "Отправь эту ссылку родителям и друзьям: это твой первый настоящий сайт-портфолио! Следующий курс — React. Там Git будет рядом с тобой каждый день.",
-    "en": "Send this link to your parents and friends: it’s your first real portfolio site! The next course is React. There, Git will be with you every day."
+    "uz": "Demak, Vercel'ga GitHub orqali bir marta ulanamiz, keyin har push saytni o'zi yangilaydi. Keyingi darsda butun kursni bitta saytda yig'amiz: o'z portfolio saytingizni!",
+    "ru": "Итак: подключаемся к Vercel через GitHub один раз, дальше каждый push сам обновляет сайт. На следующем уроке соберём весь курс в одном сайте — твоём портфолио!",
+    "en": "So: we connect to Vercel through GitHub once, and after that every push updates the site by itself. In the next lesson we’ll bring the whole course together in one site: your portfolio!"
    }
   ],
   "roles": [
    {
-    "uz": "papka va init",
-    "ru": "papka va init",
-    "en": "papka va init",
+    "uz": "Continue with GitHub — bir marta",
+    "ru": "Continue with GitHub — bir marta",
+    "en": "Continue with GitHub — bir marta",
     "one": true
    },
    {
-    "uz": "add va commit",
-    "ru": "add va commit",
-    "en": "add va commit",
+    "uz": "Import va Deploy",
+    "ru": "Import va Deploy",
+    "en": "Import va Deploy",
     "one": true
    },
    {
-    "uz": "diff va restore",
-    "ru": "diff va restore",
-    "en": "diff va restore",
+    "uz": "main ga push — sayt o'zi yangilanadi",
+    "ru": "main ga push — sayt o'zi yangilanadi",
+    "en": "main ga push — sayt o'zi yangilanadi",
     "one": true
    },
    {
-    "uz": "branch va merge",
-    "ru": "branch va merge",
-    "en": "branch va merge",
-    "one": true
-   },
-   {
-    "uz": "konflikt",
-    "ru": "konflikt",
-    "en": "konflikt",
-    "one": true
-   },
-   {
-    "uz": "push va Pages",
-    "ru": "push va Pages",
-    "en": "push va Pages",
-    "one": true
-   },
-   {
-    "uz": "so'rov va pull",
-    "ru": "so'rov va pull",
-    "en": "so'rov va pull",
+    "uz": "branch — Preview havolasi",
+    "ru": "branch — Preview havolasi",
+    "en": "branch — Preview havolasi",
     "one": true
    }
   ],
   "eyebrow": {
-   "uz": "Kurs tugadi: Git va GitHub",
-   "ru": "Курс пройден: Git и GitHub",
-   "en": "Course complete: Git and GitHub"
+   "uz": "Keyingi dars: Yakuniy loyiha: GitHub Pages saytidagi portfolio",
+   "ru": "Следующий урок: Финальный проект: портфолио на GitHub Pages",
+   "en": "Next lesson: Final project: a portfolio on GitHub Pages"
   }
  }
 };
@@ -10740,7 +10704,8 @@ const GH_UI = {
   recent: 'had recent pushes', compare: 'Compare & pull request', base: 'base:', cmp: 'compare:', title: 'Add a title', desc: 'Add a description', createPr: 'Create pull request',
   open: 'Open', merged: 'Merged', conv: 'Conversation', files: 'Files changed', mergeBtn: 'Merge pull request', confirm: 'Confirm merge', delBr: 'Delete branch',
   wants: 'wants to merge', into: 'into', from: 'from', commented: 'commented', mergedT: 'merged commit', clone: 'Clone', https: 'HTTPS', copied: 'Copied!',
-  authT: 'Authorize Visual Studio Code', authD: 'Visual Studio Code by GitHub wants to access your kodi account', authorize: 'Authorize Visual Studio Code',
+  authT: 'Authorize Git Credential Manager', authD: 'Git Credential Manager by git-ecosystem wants to access your kodi account', authorize: 'Authorize git-ecosystem',
+  authOk: 'Authentication Succeeded', authOkD: 'You may now close this tab and return to the application.',
   vsT: "The extension 'GitHub' wants to sign in using GitHub.", allow: 'Allow', cancel: 'Cancel', nf: '404', nfD: "There isn't a GitHub Pages site here.", deployed: 'deployed'
 };
 // Окно GitHub одно в сцене (колонка gk-wide, 12.12.2026, заказчик: «почему браузер, где он стоит один, такой маленький»):
@@ -10786,7 +10751,7 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
       {children}{pt === id ? <i className="gk-ptr" aria-hidden="true" /> : null}
     </button>
   );
-  const addr = page === 'site' ? GH_PAGES(S, name) : page === 'home' || page === 'new' ? 'github.com' + (page === 'new' ? '/new' : '') : 'github.com/' + user + '/' + name + (page === 'pages' ? '/settings/pages' : page === 'prnew' ? '/compare' : page === 'pr' ? '/pull/' + (V.pr || 1) : '');
+  const addr = page === 'auth' ? 'github.com/login/oauth/authorize' : page === 'authok' ? '127.0.0.1:52186' : page === 'site' ? GH_PAGES(S, name) : page === 'home' || page === 'new' ? 'github.com' + (page === 'new' ? '/new' : '') : 'github.com/' + user + '/' + name + (page === 'pages' ? '/settings/pages' : page === 'prnew' ? '/compare' : page === 'pr' ? '/pull/' + (V.pr || 1) : '');
   const tip = name ? gkHubTip(S, name, V.view || 'main') : null;
   const files = name ? gkHubFiles(S, name, V.view || 'main') : {};
   const nC = name ? gkHubCount(S, name, V.view || 'main') : 0;
@@ -10795,7 +10760,7 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
     <div className="gh-top">
       <span className="gh-hb"><GhLine d="M2 4h12M2 8h12M2 12h12" /></span>
       <GhIco k="cat" />
-      {name && page !== 'home' && page !== 'new' ? <span className="gh-crumb"><b>{user}</b> / <b>{name}</b></span> : <span className="gh-crumb"><b>Dashboard</b></span>}
+      {page === 'auth' || page === 'authok' ? <span className="gh-crumb" /> : name && page !== 'home' && page !== 'new' ? <span className="gh-crumb"><b>{user}</b> / <b>{name}</b></span> : <span className="gh-crumb"><b>Dashboard</b></span>}
       <span className="gh-hs"><GhLine d="M10.5 10.5L14 14M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0z" /><span>Type <kbd>/</kbd> to search</span></span>
       <span className="gh-hb"><GhLine d="M8 3v10M3 8h10" /></span>
       <span className="gh-hb"><GhLine d="M4 11V7a4 4 0 0 1 8 0v4l1.2 1.2H2.8zM6.5 14a1.5 1.5 0 0 0 3 0" /></span>
@@ -10949,6 +10914,14 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
         </div>
       );
     }
+  } else if (page === 'authok') {
+    body = (
+      <div className="gh-pad gh-auth">
+        <GhIco k="cat" />
+        <b className="gh-h2">{GH_UI.authOk}</b>
+        <span className="gh-muted">{GH_UI.authOkD}</span>
+      </div>
+    );
   } else if (page === 'auth') {
     body = (
       <div className="gh-pad gh-auth">
@@ -10965,7 +10938,7 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
       <div className="gh-chrome"><span className="gh-tabn"><GhIco k="cat" />GitHub</span><span className="gh-addr">{addr}</span></div>
       <div className="gh-body" ref={box}>
         {head}
-        {page !== 'home' && page !== 'new' && page !== 'auth' ? tabs : null}
+        {page !== 'home' && page !== 'new' && page !== 'auth' && page !== 'authok' ? tabs : null}
         {body}
       </div>
     </div>
@@ -10984,7 +10957,7 @@ function GVsSign({ on, pt, press }) {
 // Шаги показа на GitHub (GkShow script): ctx.hub = { page, v, pt, press, vs }
 const ghSet = (o, wait) => ({ act: (t, ctx) => {
   const h = ctx.hub || {};
-  ctx.hub = Object.assign({}, h, o.page ? { page: o.page } : {}, 'vs' in o ? { vs: o.vs } : {}, { v: Object.assign({}, h.v, o.v || {}), pt: 'pt' in o ? o.pt : h.pt, press: !!o.press });
+  ctx.hub = Object.assign({}, h, o.page ? { page: o.page } : {}, 'vs' in o ? { vs: o.vs } : {}, 'gcm' in o ? { gcm: o.gcm } : {}, 'typing' in o ? { typing: o.typing } : {}, { v: Object.assign({}, h.v, o.v || {}), pt: 'pt' in o ? o.pt : h.pt, press: !!o.press });
   if (o.S) t.set(o.S(t.get()));
 }, wait: wait || 500 });
 const ghClick = (pt, after, wait) => [ghSet({ pt: pt }, 800), ghSet({ pt: pt, press: true }, 450), ghSet(Object.assign({ pt: null }, after || {}), wait || 600)];
@@ -11864,210 +11837,485 @@ function GkHub({ p, cfg }) {
 const GK_KINDS = { hub: GkHub, conf: GkConf, tap: GkTap, show: GkShow, guess: GkGuess, predict: GkPredict, fill: GkFill, fix: GkFix, order: GkOrder, own: GkOwn, tf: GkTF, final: GkFinal };
 const gkScreens = (list) => list.map((cfg) => ({ id: cfg.id, code: cfg.code, Comp: cfg.Comp || (({ p }) => { const K = GK_KINDS[cfg.kind]; return <K p={p} cfg={cfg} />; }) }));
 // ───────────────────────────── УРОК 14: экраны ─────────────────────────────
-// УРОК 14 «Финальный проект: портфолио на GitHub Pages» (lessons/git/07q2-pull-request.jsx). Решение — docs/resheniya-git/urok-14/03-reshenie.md.
-// 12 экранов: крючок, карта, семь станций (по теме курса в новой ситуации), «что за команда?», весь путь сам, итог курса.
-// Проект — папка ~/portfolio (S.proj), на GitHub — репозиторий portfolio, ссылка — https://kodi.github.io/portfolio/.
+// УРОК 14 «Vercel: сайт из GitHub одним нажатием» (lessons/git/07q2-pull-request.jsx; 13.12.2026, заказчик: «да, делай между PR и финалом»).
+// Решение — docs/resheniya-git/urok-14/03-reshenie.md. Vercel — симулятор в окне Chrome с указателем (VWin): вход через GitHub,
+// Import, Deploy, сборка, Production и Preview. Развёртывания не хранятся отдельно — они выводятся из GitHub-стороны учебного Git (vcDeps):
+// commit на первой линии main — Production, остальные новые commit — Preview своей ветки. Новое развёртывание сначала Building, потом Ready.
 const META = {
-  lessonId: 'git-07q2-pull-request',
+  lessonId: 'git-07q2-vercel',
   module: 'git-m5',
   lessonTitle: TX.meta
 };
 const P = (uz, ru, en) => L3(uz, ru, en);
-const ST = [P('Papka', 'Папка', 'Folder'), P('Saqlash', 'Сохранение', 'Saving'), P('Qutqarish', 'Спасение', 'Rescue'), P('Tajriba', 'Эксперимент', 'Experiment'), P('Konflikt', 'Конфликт', 'Conflict'), P('Internet', 'Интернет', 'Online'), P('Jamoa', 'Команда', 'Team')];
-const stEye = (i) => L3(...['uz', 'ru', 'en'].map((l) => (TX.ui.station[l] || TX.ui.station.uz) + ' ' + (i + 1) + ' · ' + ST[i][l]));
 const C = gkC(TX, {
-  h2: { eyebrow: P('Portfolio', 'Портфолио', 'Portfolio'), ask: P('Nimadan boshlaymiz? Tanlang', 'С чего начать? Выбери', 'Where do we start? Choose') },
-  s1: { steps: [TX.s1.say], eyebrow: TX.ui.map, ask: P("Yo'l xaritasini kuzating", 'Смотри на карту пути', 'Look at the route map'), askDone: P('Yetti bekat — oldinda', 'Впереди семь станций', 'Seven stations ahead') },
-  s2: { eyebrow: stEye(0), askDone: P('Git papkani kuzatyapti', 'Git следит за папкой', 'Git is watching the folder'),
-    why: { noDir: P("Bunday papka yo'q. ls bilan nomini tekshiring.", 'Такой папки нет. Проверь имя через ls.', 'No such folder. Check the name with ls.'),
-      wrongPlace: P("Siz hali ish stolidasiz. Oldin portfolio ichiga kiring.", 'Ты ещё на рабочем столе. Сначала зайди в portfolio.', "You're still on the desktop. Go into portfolio first.") },
-    right: [P("To'g'ri! Endi portfolio ichidasiz.", 'Верно! Ты в portfolio.', "Right! You're in portfolio."), P("Zo'r! Git papkani kuzatyapti.", 'Здорово! Git следит за папкой.', 'Great! Git is watching the folder.')] },
-  s3: { eyebrow: stEye(1), askDone: P("Birinchi versiya Tarixda", 'Первая версия в истории', 'The first version is in the history'),
-    why: { noAdd: P("Tayyorlov qutisi bo'sh: oldin git add.", 'Подготовка пуста: сначала git add.', 'Staging is empty: git add first.'), noM: P("Git nom uchun muharrir ochardi. -m va qo'shtirnoq ichida nom qo'shing.", 'Git открыл бы редактор. Добавь -m и подпись в кавычках.', 'Git would open an editor. Add -m and a message in quotes.'),
-      noQuotes: P("Nomni qo'shtirnoq ichiga oling.", 'Возьми подпись в кавычки.', 'Put the message in quotes.') },
-    right: [P("To'g'ri! Fayllar qutida.", 'Верно! Файлы в подготовке.', 'Right! The files are staged.'), P("Zo'r! Birinchi doiracha.", 'Здорово! Первый кружок.', 'Great! The first circle.')] },
-  s4: { eyebrow: stEye(2), askDone: P('Fayl qutqarildi', 'Файл спасён', 'The file is rescued'), ask: { R1: P("O'zgarishni ko'rsatadigan buyruqni yozing", 'Напиши команду, которая покажет изменения', 'Type the command that shows the change'), R2: TX.s4.ask.R2 },
-    right: [P("To'g'ri! Mana mushukning izi.", 'Верно! Вот следы кота.', "Right! There are the cat's tracks."), TX.s4.right] },
-  s5: { eyebrow: stEye(3), ask: P('Qatorlarni bajarilish tartibida bosing', 'Нажми строки в порядке выполнения', 'Tap the lines in the order they run'), askDone: P('Qora mavzu main da', 'Тёмная тема в main', 'The dark theme is on main'),
-    right: P("Zo'r! Tajriba branchda o'tdi va main ga qo'shildi.", 'Здорово! Эксперимент прошёл в ветке и попал в main.', 'Great! The experiment went well on a branch and joined main.') },
-  s6: { eyebrow: stEye(4), askDone: P('Konflikt hal bo\'ldi', 'Конфликт решён', 'The conflict is solved'),
-    right: P("Zo'r! Birlashtirish tugadi.", 'Здорово! Слияние закончено.', 'Great! The merge is finished.') },
-  s7: { eyebrow: stEye(5), ask: P("Portfolio ni internetga chiqaring", 'Опубликуй портфолио', 'Publish the portfolio'), askDone: P('Portfolio internetda', 'Портфолио в интернете', 'The portfolio is online'),
-    hints: [P("Ko'rsatkichga qarang: har qadam bittadan.", 'Смотри на указатель: по одному шагу.', 'Follow the pointer: one step at a time.'), P("Manzilni nusxalash tugmasi beradi.", 'Адрес даст кнопка копирования.', 'The copy button gives the address.')] },
-  s8: { eyebrow: stEye(6), askDone: P("Jamoa bilan ishlay olasiz", 'Ты умеешь работать в команде', 'You can work as a team'),
-    right: [P("To'g'ri! Qatorlar Files changed bo'limida.", 'Верно! Строки — в Files changed.', 'Right! The lines are in Files changed.'), P("To'g'ri! Uning commiti o'sha so'rovda.", 'Верно! Его commit в том же запросе.', 'Right! Their commit is in the same request.'), P("To'g'ri! Uyga pull olib keladi.", 'Верно! Домой приносит pull.', 'Right! pull brings it home.')] },
-  s9: { eyebrow: P('Katta sinov', 'Большая проверка', 'The big test'), askDone: P('Hamma buyruq joyida', 'Все команды на месте', 'Every command is right'),
-    right: [P("To'g'ri: clone!", 'Верно: clone!', 'Right: clone!'), P("To'g'ri: push!", 'Верно: push!', 'Right: push!'), P("To'g'ri: pull!", 'Верно: pull!', 'Right: pull!'), P("To'g'ri: switch -c!", 'Верно: switch -c!', 'Right: switch -c!'), P("To'g'ri: log!", 'Верно: log!', 'Right: log!')] },
-  s10: { eyebrow: P("Butun yo'l", 'Весь путь', 'The whole path'), ask: P("To'rtinchi kartochkani qo'shing va saytda chiqaring", 'Добавь четвёртую карточку и опубликуй её', 'Add a fourth card and publish it'), askDone: P('Kartochka internetda', 'Карточка в интернете', 'The card is online') },
-  e2: { eyebrow: P('Kurs tugadi', 'Курс пройден', 'Course complete'), eyebrowNext: TX.e2.eyebrow }
+  h2: { eyebrow: P('Vercel', 'Vercel', 'Vercel'), ask: P("git push dan keyin nima bo'ladi?", 'Что будет после git push?', 'What happens after git push?') },
+  s1: { eyebrow: P('Vercel bilan tanishuv', 'Знакомство с Vercel', 'Meet Vercel'), ask: P("Saytni Vercel'ga ulashni kuzating", 'Смотри, как сайт подключают к Vercel', 'Watch the site being connected to Vercel'), askDone: P('Sayt internetda', 'Сайт в интернете', 'The site is online') },
+  s2: { eyebrow: P('Ulaymiz', 'Подключаем', 'Connecting'), ask: P("Sayt repozitoriyini Vercel'ga ulang", 'Подключи репозиторий sayt к Vercel', 'Connect the sayt repository to Vercel'), askDone: P('Sayt internetda', 'Сайт в интернете', 'The site is online'),
+    why: {} },
+  s3: { eyebrow: P('Production va Preview', 'Production и Preview', 'Production and Preview'), ask: P("push dan keyin Vercel'da nima bo'lishini kuzating", 'Смотри, что происходит в Vercel после push', 'Watch what happens in Vercel after a push'), askDone: P('Preview havolasi bor', 'Ссылка Preview есть', 'There is a Preview link') },
+  s4: { eyebrow: P("Nima bo'ladi?", 'Что будет?', 'What happens?'), askDone: P("Vercel yo'li aniq", 'Путь Vercel понятен', 'The Vercel path is clear'),
+    right: [P("To'g'ri! Commit hali kompyuterda: git status buni aytyapti.", 'Верно! Commit пока на компьютере: git status так и говорит.', 'Right! The commit is still on the computer: git status says so.'), P("To'g'ri! Asosiy sayt o'sha-o'sha, Preview esa yangi.", 'Верно! Основной сайт прежний, а Preview новый.', 'Right! The main site is the same, and the Preview is new.'), P("To'g'ri! Merge'dan keyin asosiy sayt o'zi yangilandi.", 'Верно! После Merge основной сайт обновился сам.', 'Right! After the merge, the main site updated by itself.')] },
+  s5: { eyebrow: P('Yozamiz', 'Пишем', 'Typing'), askDone: P('Preview tayyor', 'Preview готов', 'The Preview is ready'),
+    hints: [P("Kerakli buyruq: push yoki switch.", 'Нужная команда: push или switch.', 'The command you need: push or switch.'), P("Branch nomi: rang.", 'Имя ветки — rang.', 'The branch name is rang.')],
+    why: Object.assign({}, TX.s5.why, {
+      cyr: P('Klaviatura ruschada qolibdi: lotin harflari bilan yozing.', 'Раскладка русская: пиши латиницей.', 'The keyboard is in Russian: type in Latin letters.'),
+      glued: P("So'zlar o'rtasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.'),
+      typo: P("Git bu so'zni tanimadi. Uning javobini o'qing.", 'Git не узнал слово. Прочитай его ответ.', "Git didn't know the word. Read its answer.") }),
+    right: [P("To'g'ri! Vercel sayt yangilanishini boshladi.", 'Верно! Vercel начал обновлять сайт.', 'Right! Vercel started updating the site.'), P("To'g'ri! Branch tayyor.", 'Верно! Ветка готова.', 'Right! The branch is ready.'), P("Zo'r! Preview havolasi paydo bo'ldi.", 'Здорово! Появилась ссылка Preview.', 'Great! A Preview link appeared.')] },
+  s6: { eyebrow: P("Butun yo'l", 'Весь путь', 'The whole path'), ask: P('Kartochkalarni bajarilish tartibida bosing', 'Нажми карточки в порядке выполнения', 'Tap the cards in the order they happen'), askDone: P("Yo'l to'g'ri", 'Путь верный', 'The path is right'),
+    why: Object.assign({}, TX.s6.why, { deployFirst: P("Deploy Import'dan oldin bo'ldi: Vercel hali qaysi repozitoriy ekanini bilmaydi.", 'Deploy раньше Import: Vercel ещё не знает, какой репозиторий.', "Deploy came before Import: Vercel doesn't know which repository yet.") }),
+    right: P("Zo'r! Bir marta ulanish, keyin push.", 'Здорово! Один раз подключиться, дальше push.', 'Great! Connect once, then push.') },
+  s7: { eyebrow: P('Tuzatamiz', 'Чиним', 'Fixing'), ask: P('Muammoli qatorni bosing', 'Нажми строку с проблемой', 'Tap the line with the problem'), askDone: P("Uchala sayt joyida", 'Все три сайта в порядке', 'All three sites are fine'),
+    why: Object.assign({}, TX.s7.why, { below: P("Bu qator hali ishlamadi. Muammo tepada.", 'Эта строка ещё не запускалась. Проблема выше.', "This line hasn't run yet. The problem is above.") }) },
+  s8: { eyebrow: P("O'z Preview'ingiz", 'Свой Preview', 'Your Preview'), ask: P("O'zgarishni Preview orqali saytga qo'shing", 'Добавь правку на сайт через Preview', 'Add your change to the site through a Preview'), askDone: P('Asosiy sayt yangilandi', 'Основной сайт обновился', 'The main site updated') },
+  e2: { eyebrow: P('Xulosa', 'Итог', 'Summary'), eyebrowNext: TX.e2.eyebrow }
 });
-const PRJ = 'portfolio';
-const URLP = 'https://github.com/kodi/portfolio.git';
-const AT = ['Desktop', PRJ];
-const PF = {
-  'index.html': ['<!DOCTYPE html>', '<html>', '<head>', '  <title>Portfolio</title>', '  <link rel="stylesheet" href="style.css">', '</head>', '<body>',
-    '  <h1>Portfolio</h1>', "  <p>Salom! Men kod yozishni o'rganyapman.</p>", '  <div class="card">HTML sahifa</div>', '  <div class="card">CSS dizayn</div>', "  <div class=\"card\">JavaScript o'yin</div>", '</body>', '</html>'],
-  'style.css': ['body { background: #FFF7F2; font-family: sans-serif; }', 'h1 { color: #FA4F28; }', '.card { display: inline-block; padding: 10px 14px; margin: 4px; border-radius: 10px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.12); }']
-};
-const R_ = (S) => { const x = gkRepoOf(S, AT); return x ? x.R : null; };
-const world = () => gkWorld({ proj: PRJ, site: PF, cwd: ['Desktop'] });
-const W = (fn) => () => { const x = fn(); return x && x.S ? x : { S: x, hist: [] }; };
-const inited = () => gkHist(world(), ['cd portfolio', 'git init']).S;
-const first = () => gkHist(inited(), ['git add .', 'git commit -m "First page"']).S;
-const CAT = (S) => gkSet(S, 'index.html', (L) => { L.splice(8, 1, '  <p>jjjjkk;;;;llll  kkkk</p>'); return L; });
-const DARK = gkSub('style.css', '#FFF7F2', '#1F2937');
-const TITLE = (t) => gkSub('index.html', '<h1>Portfolio</h1>', '<h1>' + t + '</h1>');
-const dark = () => gkHist(DARK(first()), ['git switch -c qora-tema', 'git add .', 'git commit -m "Dark theme"', 'git switch main', 'git merge qora-tema']).S;
-// конфликт: в main — «Mening loyihalarim», в ветке sarlavha — «Mening ishlarim»
-const CONF = () => {
-  let S = gkHist(TITLE('Mening ishlarim')(gkHist(dark(), ['git switch -c sarlavha']).S), ['git add .', 'git commit -m "Title ishlarim"', 'git switch main']).S;
-  S = gkHist(TITLE('Mening loyihalarim')(S), ['git add .', 'git commit -m "Title loyihalarim"']).S;
-  return gkHist(S, ['git merge sarlavha']);
-};
-const resolved = () => { const x = CONF().S; const L = gkAccept(gkSiteFiles(x)['index.html'], 'cur'); return gkHist(gkEdit(x, 'index.html', L), ['git add .', 'git commit -m "Merge"']).S; };
-const pushedP = () => gkHist(gkHubNew(resolved(), PRJ), ['git remote add origin ' + URLP, 'git push -u origin main']).S;
-const liveP = () => gkPagesTick(gkPagesSet(pushedP(), PRJ, 'main', '/'), PRJ);
-const ALOQA = gkBody('<p>Aloqa: kodi@example.com</p>');
-const friendPr = () => {
-  const S = gkHist(ALOQA(gkHist(liveP(), ['git switch -c aloqa']).S), ['git add .', 'git commit -m "Add contacts"', 'git push -u origin aloqa', 'git switch main']).S;
-  return gkPrOpen(S, PRJ, { head: 'aloqa', base: 'main', title: "Aloqa bo'limi", body: "Aloqa bo'limini qo'shdim" });
-};
-const hubTip = (S) => gkHubTip(S, PRJ, 'main');
-const locTip = (S) => { const R = R_(S); return R ? R.br.main : null; };
-const LAB = { live: P('Sayt ishlayapti', 'Сайт работает', 'The site is live'), building: P("Yig'ilmoqda", 'Собирается', 'Building') };
 
-// карта пути: семь станций змейкой, пройденные горят
-function Stations({ at, big }) {
-  const pick = usePick();
-  return (
-    <div className={'g14-map' + (big ? ' is-big' : '')} aria-hidden={!big}>
-      {ST.map((s, i) => (
-        <div key={i} className={'g14-st' + (i < at ? ' is-done' : i === at ? ' is-now' : '')}>
-          <i>{i < at ? <svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5" /></svg> : i + 1}</i>
-          <span>{pick(s)}</span>
+// ── Учебный мир ──────────────────────────────────────────────────────────────
+const URL0 = 'https://github.com/kodi/sayt.git';
+const VC_DOM = 'kodi-sayt.vercel.app';
+const vcPrev = (br) => 'kodi-sayt-git-' + br + '-kodi.vercel.app';
+const R_ = (S) => { const x = gkRepoOf(S, GK_PP); return x ? x.R : null; };
+const hubTip = (S, b) => gkHubTip(S, 'sayt', b || 'main');
+const locTip = (S, b) => { const R = R_(S); return R ? R.br[b || 'main'] : null; };
+const MENU2 = gkSub('index.html', 'Bosh sahifa | Robotlar | Aloqa', 'Bosh sahifa | Robotlar | Galereya | Aloqa');
+const ALOQA = gkBody('<p>Aloqa: kodi@example.com</p>');
+const RANG = gkSub('style.css', '#2563EB', '#16A34A');
+const FOOT = gkBody('<footer>Kodi, 2026</footer>');
+const HOME = () => gkHist(gkHubNew(gkSiteHist([['menu', 'Add menu'], ['colour', 'Change colour']]), 'sayt'), ['git remote add origin ' + URL0, 'git push -u origin main']).S;
+// Vercel подключён: всё, что уже было на GitHub, кроме вершины main, — до Vercel
+function vcOn(S0) {
+  const S = gkCopy(S0); const h = gkHubRepo(S, 'sayt'); const tip = h.br.main;
+  S.vc = { on: true, old: Object.keys(h.commits).filter((id) => id !== tip) };
+  return S;
+}
+const CONN = () => vcOn(HOME());
+const W = (fn, h) => () => ({ S: fn(), hist: h || [] });
+const at = (S, lines) => gkHist(S, lines).S;
+// Развёртывания из GitHub-стороны: первая линия main — Production, остальное новое — Preview своей ветки
+function vcDeps(S) {
+  if (!S || !S.vc || !S.vc.on) return [];
+  const h = gkHubRepo(S, 'sayt'); if (!h) return [];
+  const old = {}; (S.vc.old || []).forEach((id) => { old[id] = 1; });
+  const fp = {}; let x = h.br.main; while (x && h.commits[x]) { fp[x] = 1; x = h.commits[x].par[0]; }
+  const onBr = (b, id) => { let y = h.br[b]; while (y && h.commits[y] && !fp[y]) { if (y === id) return true; y = h.commits[y].par[0]; } return false; };
+  const brOf = (id) => Object.keys(h.br).find((b) => b !== 'main' && onBr(b, id)) || 'main';
+  return Object.keys(h.commits).filter((id) => !old[id]).map((id) => {
+    const c = h.commits[id]; const prod = !!fp[id];
+    return { id, msg: c.msg, n: c.n, prod, br: prod ? 'main' : brOf(id) };
+  }).sort((a, b) => b.n - a.n);
+}
+// Merge на GitHub всегда делает merge commit (как кнопка Merge pull request), даже когда можно перемотать: у Vercel — новое Production
+function prMerge14(S0, n) {
+  const h0 = gkHubRepo(S0, 'sayt'); const p0 = h0 && (h0.prs || []).find((x) => x.n === n);
+  if (!p0 || p0.state !== 'open' || !gkAnc(h0.commits, h0.br[p0.head])[h0.br[p0.base]]) return gkPrMerge(S0, 'sayt', n);
+  const S = gkCopy(S0); const h = S.hub.repos.sayt; const p = h.prs.find((x) => x.n === n);
+  const H = h.br[p.head]; const B = h.br[p.base];
+  const msg = 'Merge pull request #' + n + ' fr' + 'om ' + (S.hub.user || GK_USER) + '/' + p.head;
+  const mx = Object.values(h.commits).reduce((m, c) => Math.max(m, c.n || 0), 0);
+  const id = gkHash(msg + '|' + mx + '|' + B + '|' + H);
+  h.commits[id] = { id, msg, par: [B, H], snap: gkCopy(h.commits[H].snap), n: mx + 1, au: S.hub.user || GK_USER };
+  h.br[p.base] = id; p.state = 'merged';
+  return S;
+}
+const vcPreviewOf = (S, br) => vcDeps(S).find((d) => !d.prod && d.br === br) || null;
+
+// ── Окно Vercel ──────────────────────────────────────────────────────────────
+const VLogo = () => <svg className="v14-logo" viewBox="0 0 76 65" aria-hidden="true"><path d="M37.5 0L75 65H0z" /></svg>;
+const VGh = () => <svg className="v14-ghm" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>;
+const VBr = () => <svg className="v14-bri" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM3.5 6v4M3.5 10a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM12.5 5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM12.5 5c0 3-4 3-8.2 5.2" fill="none" stroke="currentColor" strokeWidth="1.3" /></svg>;
+const Pt = ({ x, k, cls, children, tag }) => { const T = tag || 'span'; return <T data-pt={k} className={(cls || '') + (x.pt === k ? ' is-aim' : '')}>{children}</T>; };
+function VTyped({ text, ms }) {
+  const [n, setN] = useState(reduceMotion() ? text.length : 0);
+  useEffect(() => { if (n >= text.length) return undefined; const t = setTimeout(() => setN(n + 1), ms || 80); return () => clearTimeout(t); }, [n, text]); // eslint-disable-line react-hooks/exhaustive-deps
+  return <>{text.slice(0, n)}{n < text.length ? <i className="v14-caret" aria-hidden="true" /> : null}</>;
+}
+// Маленький сайт в рамке (честная страница из файлов, без своей рамки Chrome)
+function VMini({ files, h }) {
+  const wrap = useRef(null);
+  const [k, setK] = useState(0.5);
+  const Wd = 460; const Hd = h || 300;
+  useLayoutEffect(() => {
+    const el = wrap.current; if (!el) return undefined;
+    const fit = () => setK(Math.min(1.2, (el.clientWidth || Wd) / Wd));
+    fit(); const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null; if (ro) ro.observe(el);
+    return () => ro && ro.disconnect();
+  }, []);
+  const doc = files && files['index.html'] ? gkSrcdoc(files, false) : null;
+  return <div className="v14-mini" ref={wrap} style={{ height: Math.round(Hd * k) }}>{doc ? <iframe title="sayt" sandbox="allow-same-origin" srcDoc={doc} tabIndex={-1} style={{ width: Wd, height: Hd, transform: 'scale(' + k + ')' }} /> : null}</div>;
+}
+const VStat = ({ b }) => <span className={'v14-st' + (b ? ' is-b' : '')}><i />{b ? 'Building' : 'Ready'}</span>;
+const VHead = ({ x, S, crumb }) => (
+  <div className="v14-head">
+    <VLogo /><span className="v14-sl">/</span><span className="v14-team"><span className="v14-av">K</span>kodi's projects<em>Hobby</em></span>
+    {crumb ? <><span className="v14-sl">/</span><b className="v14-crumb">{crumb}</b></> : null}
+    <span className="v14-sp" />
+    <Pt x={x} k="addnew" cls="v14-btn is-dark v14-add">Add New…<i>&#9662;</i></Pt>
+    <span className="v14-av is-me">K</span>
+    {x.menu ? <div className="v14-menu"><Pt x={x} k="mproject" cls="v14-mi">Project</Pt><span className="v14-mi">Domain</span><span className="v14-mi">Store</span><span className="v14-mi">Team</span></div> : null}
+  </div>
+);
+function VPage({ x, S, bld }) {
+  const pg = x.pg || 'tab';
+  const deps = vcDeps(S);
+  const ready = (d) => d && !bld[d.id];
+  const prod = deps.find((d) => d.prod && ready(d)) || null;
+  const prodNow = deps.find((d) => d.prod) || null;
+  const prodFiles = prod ? gkHubAt(S, 'sayt', prod.id) : {};
+  if (pg === 'tab') return <div className="v14-blank"><VLogo /></div>;
+  if (pg === 'land') return (
+    <div className="v14-land">
+      <div className="v14-lnav"><VLogo /><b>Vercel</b><span>Products</span><span>Resources</span><span>Solutions</span><span>Pricing</span><span className="v14-sp" /><span className="v14-btn">Log In</span><Pt x={x} k="signup" cls="v14-btn is-dark">Sign Up</Pt></div>
+      <div className="v14-hero"><h1>Build and deploy on the AI Cloud.</h1><p>Vercel provides the developer tools and cloud infrastructure to build, scale, and secure a faster, more personalized web.</p>
+        <div className="v14-hbtn"><span className="v14-btn is-dark is-lg"><VLogo />Start Deploying</span><span className="v14-btn is-lg">Get a Demo</span></div></div>
+      <div className="v14-grid" aria-hidden="true" />
+    </div>
+  );
+  if (pg === 'signup') return (
+    <div className="v14-card-pg"><VLogo /><h2>Let's create your account</h2>
+      <div className="v14-lab">Plan Type</div>
+      <Pt x={x} k="hobby" cls={'v14-plan' + (x.hob ? ' is-on' : '')}><i />I'm working on personal projects<em>Hobby</em></Pt>
+      <span className="v14-plan"><i />I'm working on commercial projects<em>Pro</em></span>
+      <div className="v14-lab">Your Name</div>
+      <Pt x={x} k="vname" cls={'v14-in' + (x.nm ? ' is-f' : '')}>{x.nm ? <VTyped text="Kodi" ms={110} /> : null}</Pt>
+      <Pt x={x} k="cont" cls={'v14-btn is-dark is-wide' + (x.hob && x.nm ? '' : ' is-off')}>Continue</Pt>
+    </div>
+  );
+  if (pg === 'signup2') return (
+    <div className="v14-card-pg"><VLogo /><h2>Let's connect your Git provider</h2>
+      <Pt x={x} k="vgh" cls="v14-btn is-dark is-wide is-gh"><VGh />Continue with GitHub</Pt>
+      <span className="v14-btn is-wide is-gl">Continue with GitLab</span>
+      <span className="v14-btn is-wide is-bb">Continue with Bitbucket</span>
+      <small>By joining, you agree to our Terms of Service and Privacy Policy.</small>
+    </div>
+  );
+  if (pg === 'gh') return (
+    <div className="v14-ghp"><VGh />
+      <div className="v14-ghc"><div className="v14-ghl"><span className="v14-av is-v"><VLogo /></span><span className="v14-dots">&#183; &#183; &#183;</span><span className="v14-av is-me">K</span></div>
+        <h2>Authorize Vercel</h2><p><b>Vercel</b> by <b>vercel</b> wants to access your <b>kodi</b> account</p>
+        <ul><li>Public and private repositories</li><li>Email addresses (read-only)</li></ul>
+        <Pt x={x} k="auth" cls="v14-ghbtn">Authorize Vercel</Pt><small>Authorizing will redirect to vercel.com</small></div>
+    </div>
+  );
+  if (pg === 'dash') return (
+    <div className="v14-app"><VHead x={x} S={S} />
+      <div className="v14-tabs"><b>Overview</b><span>Integrations</span><span>Deployments</span><span>Activity</span><span>Domains</span><span>Usage</span><span>Settings</span></div>
+      <div className="v14-dash">{prodNow ? (
+        <Pt x={x} k="pcard" cls="v14-pcard"><VMini files={prodFiles} h={260} /><div><b>kodi-sayt</b><span>{VC_DOM}</span><span className="v14-src"><VGh />kodi/sayt</span></div></Pt>
+      ) : (
+        <div className="v14-empty"><b>Deploy your first project</b><span>Import a Git repository or start from a template.</span><span className="v14-btn is-dark">Import Project</span></div>
+      )}</div>
+    </div>
+  );
+  if (pg === 'new') {
+    const repos = Object.keys((S.hub && S.hub.repos) || {});
+    return (
+      <div className="v14-app"><VHead x={x} S={S} />
+        <div className="v14-new"><h2>Let's build something new.</h2><p>To deploy a new Project, import an existing Git Repository.</p>
+          <div className="v14-box"><b>Import Git Repository</b>
+            <div className="v14-irow is-top"><span className="v14-sel"><VGh />kodi<i>&#9662;</i></span><span className="v14-in is-s">Search…</span></div>
+            {repos.map((r) => <div key={r} className="v14-irow"><VGh /><b>{r}</b><span className="v14-dt">· 1d ago</span><span className="v14-sp" /><Pt x={x} k={'imp-' + r} cls="v14-btn is-dark is-sm">Import</Pt></div>)}
+          </div>
         </div>
-      ))}
+      </div>
+    );
+  }
+  if (pg === 'config') return (
+    <div className="v14-app"><VHead x={x} S={S} />
+      <div className="v14-new"><h2>New Project</h2>
+        <div className="v14-box"><div className="v14-imp">Importing from GitHub <VGh /><b>kodi/sayt</b><VBr />main</div>
+          <div className="v14-lab">Project Name</div><div className="v14-in is-f">kodi-sayt</div>
+          <div className="v14-lab">Framework Preset</div><div className="v14-in is-f is-sel">Other<i>&#9662;</i></div>
+          <div className="v14-lab">Root Directory</div><div className="v14-in is-f">./</div>
+          <div className="v14-fold">&#8250; Build and Output Settings</div><div className="v14-fold">&#8250; Environment Variables</div>
+          <Pt x={x} k="deploy" cls="v14-btn is-dark is-wide">Deploy</Pt></div>
+      </div>
+    </div>
+  );
+  if (pg === 'build' || pg === 'congrats') {
+    const d = prodNow; const b = !!(d && bld[d.id]);
+    if (pg === 'congrats' && !b) return (
+      <div className="v14-app"><VHead x={x} S={S} />
+        <div className="v14-congr"><h2>Congratulations!</h2><p>You just deployed a new Project to Vercel.</p>
+          <div className="v14-shot"><VMini files={prodFiles} h={280} /><span className="v14-dom">{VC_DOM}</span></div>
+          <Pt x={x} k="todash" cls="v14-btn is-dark">Continue to Dashboard</Pt></div>
+        <i className="v14-conf" aria-hidden="true" />
+      </div>
+    );
+    return (
+      <div className="v14-app"><VHead x={x} S={S} crumb="kodi-sayt" />
+        <div className="v14-new"><h2>Deployment</h2>
+          <div className="v14-box"><div className="v14-imp"><VStat b={b} /><VBr />main<span className="v14-dt">{d ? d.msg : ''}</span></div>
+            <div className="v14-log">
+              <span>Cloning github.com/kodi/sayt (Branch: main)</span>
+              <span>Cloning completed: 312ms</span>
+              {b ? <span className="v14-run">Building…</span> : <><span>Build Completed in /vercel/output [41ms]</span><span>Deploying outputs…</span><span className="v14-ok">Deployment completed</span></>}
+            </div></div>
+        </div>
+      </div>
+    );
+  }
+  if (pg === 'project') return (
+    <div className="v14-app"><VHead x={x} S={S} crumb="kodi-sayt" />
+      <div className="v14-tabs"><b>Project</b><Pt x={x} k="tdeps">Deployments</Pt><span>Analytics</span><span>Logs</span><span>Settings</span></div>
+      <div className="v14-proj"><b className="v14-pt">Production Deployment</b>
+        <div className="v14-pbox"><VMini files={prodFiles} h={260} />
+          <div className="v14-pinfo"><span className="v14-lab">Deployment</span><span>{prodNow ? 'kodi-sayt-' + prodNow.id.slice(0, 7) + '-kodi.vercel.app' : ''}</span>
+            <span className="v14-lab">Domains</span><Pt x={x} k="dom" cls="v14-a">{VC_DOM}</Pt>
+            <span className="v14-lab">Status</span><VStat b={!!(prodNow && bld[prodNow.id])} />
+            <span className="v14-lab">Source</span><span><VBr />main · {prodNow ? prodNow.msg : ''}</span></div></div>
+      </div>
+    </div>
+  );
+  if (pg === 'deps') return (
+    <div className="v14-app"><VHead x={x} S={S} crumb="kodi-sayt" />
+      <div className="v14-tabs"><span>Project</span><b>Deployments</b><span>Analytics</span><span>Logs</span><span>Settings</span></div>
+      <div className="v14-deps">{deps.slice(0, 6).map((d, i) => (
+        <div key={d.id} className={'v14-drow' + (i === 0 ? ' is-new' : '')}>
+          <span className="v14-did">{d.id.slice(0, 9)}<em className={d.prod ? 'is-prod' : 'is-prev'}>{d.prod ? 'Production' : 'Preview'}</em>{d.prod && d === prodNow ? <em className="is-cur">Current</em> : null}</span>
+          <VStat b={!!bld[d.id]} />
+          <span className="v14-dsrc"><VBr />{d.br}<i>{d.msg}</i></span>
+          {d.prod ? <span className="v14-dlink">{VC_DOM}</span> : <Pt x={x} k={'pv-' + d.br} cls="v14-dlink is-pv">{vcPrev(d.br)}</Pt>}
+        </div>))}
+        {!deps.length ? <div className="v14-none">No deployments yet</div> : null}
+      </div>
+    </div>
+  );
+  if (pg === 'site') {
+    const pv = x.br ? vcPreviewOf(S, x.br) : null;
+    const files = pv ? gkHubAt(S, 'sayt', pv.id) : prodFiles;
+    return <div className="v14-site"><VMini files={files} h={420} />{pv ? <span className="v14-pvbar"><VLogo />Preview · {x.br}</span> : null}{x.browse ? <Pt x={x} k="vback" cls="v14-back">&#8592; Deployments</Pt> : null}</div>;
+  }
+  return null;
+}
+const V_ADDR = { tab: '', land: 'vercel.com', signup: 'vercel.com/signup', signup2: 'vercel.com/signup', gh: 'github.com/login/oauth/authorize', dash: 'vercel.com/kodi', new: 'vercel.com/new', config: 'vercel.com/new/import', build: 'vercel.com/kodi/kodi-sayt', congrats: 'vercel.com/new/success', project: 'vercel.com/kodi/kodi-sayt', deps: 'vercel.com/kodi/kodi-sayt/deployments' };
+const V_TITLE = { tab: 'New Tab', land: 'Vercel', signup: 'Sign Up – Vercel', signup2: 'Sign Up – Vercel', gh: 'Authorize application', dash: 'Dashboard – Vercel', new: 'New Project – Vercel', config: 'New Project – Vercel', build: 'kodi-sayt – Vercel', congrats: 'Congratulations – Vercel', project: 'kodi-sayt – Vercel', deps: 'Deployments – Vercel', site: 'Kodi' };
+// Окно Chrome с Vercel; указатель — к [data-pt]; on(id) — нажатие ученика (задание)
+function VWin({ x: x0, S, on, fresh, small, browse }) {
+  const ref = useRef(null); const inRef = useRef(null);
+  const [pos, setPos] = useState(null);
+  const [nav, setNav] = useState(null); // browse: ученик сам открывает ссылку Preview и возвращается
+  const x = nav ? Object.assign({}, x0, nav) : x0;
+  const pg = x.pg || 'tab';
+  const deps = vcDeps(S);
+  const seen = useRef(null);
+  if (seen.current === null) seen.current = new Set(fresh ? [] : deps.map((d) => d.id));
+  const [bld, setBld] = useState({});
+  const timers = useRef([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const ids = deps.map((d) => d.id).join(',');
+  useEffect(() => {
+    const nw = deps.filter((d) => !seen.current.has(d.id)); if (!nw.length) return;
+    nw.forEach((d) => seen.current.add(d.id));
+    setBld((b) => { const o = Object.assign({}, b); nw.forEach((d) => { o[d.id] = 1; }); return o; });
+    timers.current.push(setTimeout(() => setBld((b) => { const o = Object.assign({}, b); nw.forEach((d) => { delete o[d.id]; }); return o; }), 2200 * (reduceMotion() ? 0.3 : 1)));
+  }, [ids]); // eslint-disable-line react-hooks/exhaustive-deps
+  const fit = () => {
+    const st = ref.current, el = inRef.current; if (!st || !el) return;
+    const SW = st.clientWidth, SH = st.clientHeight; if (!SW || !SH) return;
+    const wMin = small ? 520 : 760, hMin = small ? 300 : 470;
+    const z = Math.max(0.45, Math.min(SW / wMin, SH / hMin, 1.5));
+    el.style.zoom = String(z); el.style.width = Math.min(SW / z, wMin * 1.35) + 'px'; el.style.height = (SH / z) + 'px';
+  };
+  const measure = () => {
+    const st = ref.current; if (!st) return;
+    const el = x.pt ? st.querySelector('[data-pt="' + x.pt + '"]') : null;
+    const R = st.getBoundingClientRect(); if (!R.width) return;
+    const k = st.offsetWidth / R.width;
+    if (!el) return;
+    const sc0 = el.closest('.v14-new, .v14-card-pg, .v14-deps, .v14-proj, .v14-congr, .v14-ghp');
+    if (sc0 && sc0.scrollHeight > sc0.clientHeight) { const a = sc0.getBoundingClientRect(), e = el.getBoundingClientRect(); if (e.bottom > a.bottom - 6 || e.top < a.top) sc0.scrollTop += e.top - a.top - sc0.clientHeight / 2; }
+    const r = el.getBoundingClientRect();
+    setPos({ l: (r.left - R.left + Math.min(r.width * 0.6, r.width - 8)) * k, t: (r.top - R.top + r.height * 0.6) * k });
+  };
+  useLayoutEffect(() => { fit(); });
+  useLayoutEffect(() => { measure(); const t1 = setTimeout(measure, 90), t2 = setTimeout(measure, 330), t3 = setTimeout(measure, 650); return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); }; },
+    [x.pt, pg, x.menu, x.hob, x.nm, ids]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (typeof ResizeObserver === 'undefined' || !ref.current) return undefined;
+    const ro = new ResizeObserver(() => { fit(); measure(); }); ro.observe(ref.current);
+    return () => ro.disconnect();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const click = (e) => {
+    const t = e.target.closest('[data-pt]'); const k = t ? t.getAttribute('data-pt') : null;
+    if (browse && k && /^pv-/.test(k)) { sfx('tap', true); setNav({ pg: 'site', br: k.slice(3) }); return; }
+    if (browse && k === 'vback') { sfx('tap', true); setNav(null); return; }
+    if (on && k) on(k);
+  };
+  const addr = pg === 'site' ? (x.br ? vcPrev(x.br) : VC_DOM) : V_ADDR[pg];
+  return (
+    <div className={'v14-stage' + (on || browse ? ' is-act' : '') + (small ? ' is-small' : '')} ref={ref} onClick={click}>
+      <div className="v14-fit" ref={inRef} translate="no">
+        <div className="v14-win">
+          <div className="v14-bar"><span className="v14-tab">{pg === 'gh' ? <VGh /> : <VLogo />}{V_TITLE[pg] || 'Vercel'}</span>
+            <span className="v14-addr">{pg === 'tab' ? (x.typ ? <VTyped text="vercel.com" ms={95} /> : <span className="v14-ph">Search Google or type a URL</span>) : addr}</span><span className="v14-wb">&#8212; &#9633; &#10005;</span></div>
+          <div key={pg} className="v14-body"><VPage x={x} S={S} bld={bld} /></div>
+        </div>
+      </div>
+      {pos && (!on || x.pt) ? <i className={'v14-cur' + (x.press ? ' is-press' : '')} style={{ left: pos.l + 'px', top: pos.t + 'px' }} aria-hidden="true" /> : null}
+      {pos && x.pc ? <i key={'c' + x.pc} className="v14-click" style={{ left: pos.l + 'px', top: pos.t + 'px' }} aria-hidden="true" /> : null}
     </div>
   );
 }
-const Side = (k) => (term) => <div className="gk-col"><Stations at={k} /><GGraph R={R_(term.S)} small /></div>;
-const TermV = (k, extra) => (term, f) => <><GkInTerm term={term} f={f} /><div className="gk-col"><Stations at={k} />{extra ? extra(term) : <GTree S={term.S} />}</div></>;
-const SitePrev = (term) => <GPage files={gkSiteFiles(term.S)} url="portfolio/index.html" h={150} />;
-const isCyr = (t) => GK_CYR.test(t);
-const glued = (t) => /^git(init|add|commit|diff|restore|push|remote)/i.test(t) || /^cd\S/.test(t);
-const COMMON = (t) => (isCyr(t) ? P('Klaviatura ruschada qolibdi: lotin harflari bilan yozing.', 'Раскладка русская: пиши латиницей.', 'The keyboard is in Russian: type in Latin letters.')
-  : glued(t) ? P("So'zlar o'rtasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.') : null);
-const typo = (res) => (res.r && res.r.near ? P("Git bu so'zni tanimadi. Uning javobini o'qing.", 'Git не узнал слово. Прочитай его ответ.', "Git didn't know the word. Read its answer.") : null);
-const CMDS = ['git clone', 'git push', 'git pull', 'git switch -c', 'git log --oneline', 'git restore'];
-const CMD_K = ['clone', 'push', 'pull', 'switch', 'log', 'restore'];
-const CARDS10 = [
-  { label: P("O'yin", 'Игра', 'Game'), act: gkBody('<div class="card">Mening o\'yinim</div>') },
-  { label: P('Sayt', 'Сайт', 'Site'), act: gkBody('<div class="card">Mening saytim</div>') },
-  { label: P('Animatsiya', 'Анимация', 'Animation'), act: gkBody('<div class="card">Animatsiya</div>') }
+// шаги показа: v(o) — поменять окно, vp() — нажатие
+const v = (o, wait) => ({ act: (term, x) => { x.vc = Object.assign({}, x.vc, { press: false }, o); if (o.S) term.set(o.S(term.get())); }, wait: wait || 600 });
+const vp = (wait) => ({ act: (term, x) => { x.vc = Object.assign({}, x.vc, { press: true, pc: ((x.vc && x.vc.pc) || 0) + 1 }); }, wait: wait || 750 });
+const vOf = (ctx, d) => Object.assign({}, d || {}, (ctx && ctx.vc) || {});
+const TermV = ({ term, typed, x, f }) => (
+  <>{f ? <GkInTerm term={term} f={f} /> : <GTerm hist={term.hist} prompt={gkPrompt(term.S)} typed={term.typed !== null && term.typed !== undefined ? term.typed : typed} />}
+    <div className="gk-col v14-col"><VWin x={x} S={term.S} small /></div></>
+);
+const Wide = ({ term, x, on, fresh }) => <div className="gk-col gk-wide v14-wcol"><VWin x={x} S={term.S} on={on} fresh={fresh} /></div>;
+
+function whyV(line, res, r) {
+  const t = String(line || '').trim();
+  if (!t) return null;
+  if (GK_CYR.test(t)) return 'cyr';
+  if (/^git(switch|push|pull)/i.test(t) || /^git\s+(switch|push)-/.test(t)) return 'glued';
+  if (r === 0 && !/^git\s+push\b/.test(t) && !(res.r && res.r.near)) return 'notPushed';
+  if (r === 1 && /^git\s+switch\s+(?!-c)\S+/.test(t)) return 'noC';
+  if (r === 2 && /^git\s+push\b.*\bmain\s*$/.test(t)) return 'pushMain';
+  if (/^git\s+push(\s+-u)?\s+origin\s*$/.test(t)) return 'noBranchName';
+  if (res.r && res.r.near) return 'typo';
+  return null;
+}
+
+// S8: GitHub-страница своего запроса + бот Vercel, ниже — список развёртываний
+const VC_BOT = (br) => P("Preview tayyor: " + vcPrev(br) + " — Visit Preview", 'Preview готов: ' + vcPrev(br) + ' — Visit Preview', 'Preview ready: ' + vcPrev(br) + ' — Visit Preview');
+function PrDesk14({ term }) {
+  const S = term.S;
+  const pr = gkPr(S, 'sayt', 1);
+  const br = (() => { const h = gkHubRepo(S, 'sayt'); return h ? Object.keys(h.br).find((b) => b !== 'main') : null; })();
+  const [page, setPage] = useState('repo');
+  const [vv, setV] = useState({});
+  useEffect(() => { if (pr && page !== 'pr') { setPage('pr'); setV((o) => Object.assign({}, o, { pr: 1 })); } }, [!!pr]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!pr || pr.comments.length) return undefined;
+    const t = setTimeout(() => term.set(gkPrComment(term.get(), 'sayt', 1, 'vercel', VC_BOT(pr.head))), reduceMotion() ? 300 : 1400);
+    return () => clearTimeout(t);
+  }, [!!pr]); // eslint-disable-line react-hooks/exhaustive-deps
+  const on = (id, val) => {
+    if (id === 'compare' && br && !pr) { setPage('prnew'); setV({ head: br, title: '' }); return; }
+    if (id === 'title') { setV((o) => Object.assign({}, o, { title: val })); return; }
+    if (id === 'create-pr' && !pr && br) { term.set(gkPrOpen(term.get(), 'sayt', { head: br, base: 'main', title: (vv.title || '').trim() || br, body: '' })); sfx('ok', true); return; }
+    if (/^tab-(conv|commits|files)$/.test(id)) { setV((o) => Object.assign({}, o, { tab: id.slice(4) })); return; }
+    if (id === 'merge' && pr && pr.comments.length) { setV((o) => Object.assign({}, o, { confirm: true })); return; }
+    if (id === 'confirm' && pr && pr.state === 'open') { term.set(prMerge14(term.get(), 1)); setV((o) => Object.assign({}, o, { confirm: false })); sfx('ok', true); }
+  };
+  const pt = !br || !hubTip(S, br) ? null : !pr ? (page === 'prnew' ? ((vv.title || '').trim() ? 'create-pr' : 'title') : 'compare') : pr.state === 'open' ? (pr.comments.length ? (vv.confirm ? 'confirm' : 'merge') : null) : null;
+  return <GHub S={S} name="sayt" page={page} v={Object.assign({ banner: br && hubTip(S, br) && !pr ? br : null }, vv)} on={on} pt={pt} />;
+}
+const CARDS8 = [
+  { label: P('Galereya menyusi', 'Меню с галереей', 'Gallery menu'), act: MENU2 },
+  { label: P('Aloqa', 'Контакты', 'Contacts'), act: ALOQA },
+  { label: P('Futer', 'Подвал', 'Footer'), act: FOOT },
+  { label: P('Yangi rang', 'Новый цвет', 'New colour'), act: RANG }
 ];
-let S10_N = 0;
-const cardOn = (S) => { const f = gkPagesFiles(S, PRJ); return !!f && (f['index.html'] || []).filter((t) => /class="card"/.test(t)).length >= 4; };
+// S6: шаги Vercel в карточках порядка
+const EV6 = {
+  '# Vercel: Continue with GitHub': (S) => Object.assign(gkCopy(S), { vc0: Object.assign({}, S.vc0, { gh: true }) }),
+  '# Vercel: Import sayt': (S) => (S.vc0 && S.vc0.gh ? Object.assign(gkCopy(S), { vc0: Object.assign({}, S.vc0, { imp: true }) }) : S),
+  '# Vercel: Deploy': (S) => (S.vc0 && S.vc0.imp ? vcOn(S) : S)
+};
+const H2_INIT = () => ({ S: at(MENU2(CONN()), ['git add .', 'git commit -m "Change menu"']), hist: [] });
+const S3_INIT = () => ({ S: CONN(), hist: [] });
+const S4_R2 = () => at(RANG(at(CONN(), ['git switch -c rang'])), ['git add .', 'git commit -m "Change colour"']);
+const PR_OPEN = () => gkPrOpen(at(S4_R2(), ['git push -u origin rang']), 'sayt', { head: 'rang', base: 'main', title: 'Yangi rang' });
+const PR_MERGED = () => prMerge14(PR_OPEN(), 1);
+const S4_MERGED = PR_MERGED();
+const E2_S = () => { const S = at(ALOQA(at(MENU2(CONN()), ['git add .', 'git commit -m "Change menu"', 'git push', 'git switch -c aloqa'])), ['git add .', 'git commit -m "Add contacts"', 'git push -u origin aloqa']); return S; };
+
+const S1_SCRIPT = [
+  { say: 0 }, v({ pg: 'tab', typ: true }, 1500), v({ pg: 'land', typ: false, pt: 'signup' }, 900), vp(), v({ pg: 'signup', pt: 'hobby' }, 900),
+  { say: 1, pose: 'point' }, vp(), v({ hob: true, pt: 'vname' }, 700), vp(), v({ nm: true }, 900), v({ pt: 'cont' }, 600), vp(), v({ pg: 'signup2', pt: 'vgh' }, 900), vp(), v({ pg: 'gh', pt: 'auth' }, 900),
+  { say: 2, pose: 'point' }, vp(), v({ pg: 'dash', pt: 'addnew' }, 900), vp(), v({ menu: true, pt: 'mproject' }, 700), vp(), v({ menu: false, pg: 'new', pt: 'imp-sayt' }, 900), vp(), v({ pg: 'config', pt: 'deploy' }, 900),
+  { say: 3, pose: 'explain' }, vp(), v({ pg: 'build', pt: null, S: vcOn }, 2600), v({ pg: 'congrats', pt: 'todash' }, 900),
+  { say: 4, pose: 'cheer' }, vp(), v({ pg: 'project', pt: 'dom' }, 900)
+];
+const S1_END = { pg: 'project', pt: 'dom' };
+const S3_SCRIPT = [
+  { act: (t) => t.set(MENU2(t.get())), wait: 400 }, { cmd: 'git add .' }, { cmd: 'git commit -m "Change menu"' }, { cmd: 'git push' }, v({ pg: 'deps', pt: null }, 600),
+  { say: 0 }, v({ pg: 'site' }, 1200),
+  { say: 1, pose: 'explain' }, { cmd: 'git switch -c aloqa' }, { act: (t) => t.set(ALOQA(t.get())), wait: 400 }, { cmd: 'git add .' }, { cmd: 'git commit -m "Add contacts"' }, { cmd: 'git push -u origin aloqa' }, v({ pg: 'deps', pt: 'pv-aloqa' }, 1200),
+  { say: 2, pose: 'point' }, vp(), v({ pg: 'site', br: 'aloqa', pt: null }, 1400), v({ pg: 'site', br: null }, 1200),
+  { act: (t, x) => { x.vc = Object.assign({}, x.vc, { gh: true }); t.set(gkPrComment(gkPrOpen(t.get(), 'sayt', { head: 'aloqa', base: 'main', title: "Aloqa bo'limi" }), 'sayt', 1, 'vercel', VC_BOT('aloqa'))); }, wait: 900 },
+  { say: 3, pose: 'cheer' }
+];
+const S3V = ({ term, ctx, done }) => {
+  const x = done ? { pg: 'deps', gh: true } : vOf(ctx, { pg: 'project' });
+  if (x.gh) return <><GTerm hist={term.hist} prompt={gkPrompt(term.S)} typed={term.typed} /><div className="gk-col"><GHub S={term.S} name="sayt" page="pr" v={{ pr: 1 }} /></div></>;
+  return <TermV term={term} x={x} />;
+};
 
 const SCREENS = gkScreens([
-  { id: 'h2', code: 'HOOK', kind: 'guess', init: () => ({ S: gkHist(world(), ['cd portfolio']).S, hist: [] }), cmd: 'git init', a: 0,
-    view: (term, ph) => <><GTerm hist={term.hist} prompt={gkPrompt(term.S)} typed={term.typed !== null ? term.typed : ph.typed} /><div className="gk-col"><GTree S={term.S} /></div></> },
-  { id: 's1', code: 'SHOW', kind: 'show', init: W(world), script: [{ say: 0, pose: 'explain' }],
-    view: () => <div className="gk-col gk-wide"><Stations at={0} big /></div> },
-  { id: 's2', code: 'LEVEL-1', kind: 'fill', log: 'st-folder', view: TermV(0),
-    rounds: [
-      { init: W(world), sample: 'cd portfolio', goal: (res, l, S0, S) => S.cwd.join('/') === AT.join('/'), why: (l, res) => COMMON(l) || (res.r && res.r.notFound ? 'noDir' : null) || typo(res) },
-      { keep: true, sample: 'git init', goal: (res, l, S0, S) => !!R_(S), why: (l, res, S0) => COMMON(l) || (/^git\s+init/.test(l) && S0.cwd.join('/') !== AT.join('/') ? 'wrongPlace' : null) || typo(res) }
-    ] },
-  { id: 's3', code: 'LEVEL-1', kind: 'fill', log: 'st-save', view: TermV(1, (term) => <GGraph R={R_(term.S)} small />),
-    rounds: [
-      { init: W(inited), sample: 'git add .', goal: (res, l, S0, S) => !!(R_(S).idx['index.html']), why: (l, res) => COMMON(l) || typo(res) },
-      { keep: true, sample: 'git commit -m "First page"', goal: (res, l, S0, S) => R_(S).order.length === 1,
-        why: (l, res) => COMMON(l) || (res.r && res.r.editor ? 'noM' : null) || (/-m\s+[^"'\s]/.test(l) ? 'noQuotes' : null) || (/nothing (added|to commit)/.test((res.out || []).map((o) => o.t).join(' ')) ? 'noAdd' : null) || typo(res) }
-    ] },
-  { id: 's4', code: 'LEVEL-1', kind: 'fill', log: 'st-rescue', view: TermV(2, SitePrev),
-    rounds: [
-      { init: () => ({ S: CAT(first()), hist: [{ k: 'out', t: "# index.html o'zgardi", c: 'd' }] }), sample: 'git diff', goal: (res, l) => /^git\s+diff\s*$/.test(String(l).trim()) && res.code === 0, why: (l, res) => COMMON(l) || typo(res) },
-      { keep: true, sample: 'git restore index.html', goal: (res, l, S0, S) => JSON.stringify(gkSiteFiles(S)['index.html']) === JSON.stringify(R_(S).commits[R_(S).br.main].snap['index.html']), why: (l, res) => COMMON(l) || typo(res) }
-    ] },
-  { id: 's5', code: 'ORDER', kind: 'order', log: 'st-branch', init: () => ({ S: DARK(first()), hist: [{ k: 'out', t: "# style.css o'zgardi", c: 'd' }] }),
-    cards: ['git merge qora-tema', 'git switch main', 'git add .', 'git switch -c qora-tema', 'git commit -m "Dark theme"'],
-    goal: (S) => { const R = R_(S); return R.head === 'main' && !!R.br['qora-tema'] && R.order.some((id) => R.commits[id].msg === 'Dark theme') && gkAnc(R.commits, R.br.main)[R.br['qora-tema']]; },
-    why: (lines) => { const iM = lines.indexOf('git merge qora-tema'), iS = lines.indexOf('git switch main'), iA = lines.indexOf('git add .'), iC = lines.findIndex((l) => /commit/.test(l));
-      if (iC < iA) return 'noAdd'; if (iM < iS) return 'mergeHere'; return null; },
-    side: Side(3) },
-  { id: 's6', code: 'ACTION', kind: 'hub', log: 'st-conflict', init: CONF, sceneCls: 'g14-conf',
+  { id: 'h2', code: 'HOOK', kind: 'guess', log: 'hook-vercel', init: H2_INIT, cmd: 'git push', a: 0,
+    view: (term, ph) => <TermV term={term} typed={ph.typed} x={{ pg: 'project' }} /> },
+  { id: 's1', code: 'SHOW', kind: 'show', init: W(HOME), final: () => ({ S: vcOn(HOME()), hist: [] }), sceneCls: 'v14-scene', script: S1_SCRIPT,
+    view: (term, x, st0) => <Wide term={term} x={st0.done ? S1_END : vOf(x, { pg: 'tab' })} fresh /> },
+  { id: 's2', code: 'ACTION', kind: 'hub', log: 'vercel-import', init: W(HOME), page: 'dash', sceneCls: 'v14-scene',
     steps: [
-      { ask: TX.s6.ask.R1, do: (id, k, X) => {
-        if (id !== 'accept') return null;
-        const L = gkAccept(gkSiteFiles(X.S)['index.html'], k);
-        if (k !== 'cur') return { why: k === 'inc' ? P("Bu tugma Mening ishlarim degan nomni qoldiradi. Bizga Mening loyihalarim kerak.", 'Эта кнопка оставит «Mening ishlarim». Нам нужно «Mening loyihalarim».', 'This button keeps «Mening ishlarim». We need «Mening loyihalarim».') : P("Ikkala sarlavha qoladi. Bitta, Mening loyihalarim, kerak.", 'Останутся оба заголовка. Нужен один: «Mening loyihalarim».', 'Both titles would stay. We need one: «Mening loyihalarim».') };
-        return { S: gkEdit(X.S, 'index.html', L), ok: true };
-      } },
-      { cmd: true, ask: TX.s6.ask.R2, sample: 'git add .', goal: (res, l) => /^git\s+add\b/.test(String(l).trim()) && res.code === 0, why: (l, res) => COMMON(l) || typo(res) },
-      { cmd: true, ask: TX.s6.ask.R3, sample: 'git commit -m "Merge"', goal: (res, l, S0, S) => !R_(S).merging, why: (l, res) => COMMON(l) || (res.r && res.r.editor ? C.s3.why.noM : null) || typo(res) }
+      { pt: 'addnew', do: (id) => (id === 'addnew' ? { v: { menu: true }, ok: true } : null) },
+      { pt: 'mproject', do: (id) => (id === 'mproject' ? { page: 'new', v: { menu: false }, ok: true } : null) },
+      { pt: 'imp-sayt', do: (id) => (id === 'imp-sayt' ? { page: 'config', ok: true } : null) },
+      { pt: 'deploy', do: (id, val, X) => (id === 'deploy' ? { page: 'build', S: vcOn(X.S), ok: true, later: { S: (S) => S, page: 'congrats', ms: 2600 } } : null) }
     ],
-    view: (term, x) => <><div className="gk-cfw"><GConflict name="index.html" lines={gkSiteFiles(term.S)['index.html'] || []} mode="buttons" from={7} to={(gkSiteFiles(term.S)['index.html'] || []).length - 4} onAccept={(k) => x.on('accept', k)} dis={x.done || x.cmd} /></div>
-      <GkInTerm term={term} f={x.f} /><div className="gk-col"><Stations at={4} /><GGraph R={R_(term.S)} small /></div></> },
-  { id: 's7', code: 'ACTION', kind: 'hub', log: 'st-online', init: () => ({ S: resolved(), hist: [] }), page: 'home', repo: PRJ, sceneCls: 'g14-s7',
-    steps: [
-      { pt: 'new', ask: P('GitHub saytida yangi repozitoriy oching', 'Создай новый репозиторий на GitHub', 'Create a new repository on GitHub'), do: (id) => (id === 'new' ? { page: 'new', ok: true } : null) },
-      { pt: (X) => ((X.v.name || '').trim() === PRJ ? 'create' : 'name'), ask: P('Nomi: portfolio', 'Имя: portfolio', 'Name: portfolio'),
-        do: (id, val, X) => {
-          if (id === 'name') return { v: { name: val } };
-          if (id !== 'create') return null;
-          const n = (X.v.name || '').trim();
-          if (n !== PRJ) return { why: P('Nomi portfolio bo\'lsin, havolada shu nom chiqadi.', 'Пусть имя будет portfolio: оно будет в ссылке.', 'Make the name portfolio: it will be in the link.') };
-          return { S: gkHubNew(X.S, PRJ), page: 'repo', ok: true };
-        } },
-      { cmd: true, ask: P("Kompyuterni GitHub bilan ulang", 'Свяжи компьютер с GitHub', 'Connect the computer to GitHub'), sample: 'git remote add origin ' + URLP, goal: (res, l, S0, S) => R_(S).remote.origin === URLP,
-        why: (l, res) => COMMON(l) || (res.r && res.r.exists ? P('origin allaqachon bor.', 'origin уже есть.', 'origin already exists.') : null) || typo(res) },
-      { cmd: true, ask: P('Saytni GitHub saytiga yuboring', 'Отправь сайт на GitHub', 'Send the site to GitHub'), sample: 'git push -u origin main', goal: (res, l, S0, S) => hubTip(S) === locTip(S),
-        why: (l, res) => COMMON(l) || (res.r && res.r.notFound ? P("Manzilda bir harf adashibdi. Nusxalash tugmasidan oling.", 'В адресе ошибка. Возьми его кнопкой копирования.', 'The address has a typo. Use the copy button.') : null) || typo(res), then: () => ({ page: 'repo' }) },
-      { pt: 'tab-settings', ask: P('Pages ni yoqing: Settings', 'Включи Pages: Settings', 'Turn on Pages: Settings'), do: (id) => (id === 'tab-settings' ? { page: 'pages', ok: true } : null) },
-      { pt: 'menu-pages', ask: P('Chapda Pages', 'Слева Pages', 'Pages on the left'), do: (id) => (id === 'menu-pages' ? { v: { inPages: true }, ok: true } : null) },
-      { pt: (X) => ((X.v.br || 'None') !== 'main' ? 'br-main' : (X.v.dir || '/') !== '/' ? 'dir-root' : 'save'), ask: P("main va bosh papka, keyin Save", 'main и корневая папка, потом Save', 'main and the root folder, then Save'),
-        do: (id, val, X) => {
-          if (/^br-/.test(id)) return { v: { br: val } };
-          if (/^dir-/.test(id)) return { v: { dir: val } };
-          if (id !== 'save') return null;
-          if ((X.v.br || 'None') !== 'main') return { why: P('None — Pages o\'chiq. main ni tanlang.', 'None — Pages выключен. Выбери main.', 'None means Pages is off. Choose main.') };
-          if ((X.v.dir || '/') !== '/') return { why: P("Bizda docs papkasi yo'q. Bosh papkani tanlang.", 'У нас нет папки docs. Выбери корень.', "We don't have a docs folder. Choose the root.") };
-          return { S: gkPagesSet(X.S, PRJ, 'main', '/'), later: { S: (S) => gkPagesTick(S, PRJ), ms: 2500 }, ok: true };
-        } }
-    ],
-    view: (term, x) => <>{x.cmd ? <GkInTerm term={term} f={x.f} /> : null}<div className={'gk-col' + (x.cmd ? '' : ' gk-wide')}>
-      <GHub S={term.S} name={PRJ} page={x.X.page} v={Object.assign({ open: x.cmd && !gkHubTip(term.S, PRJ, 'main') }, x.X.v)} pt={x.pt} dis={x.done}
-        on={(id, val) => { if (id === 'copy' && x.cmd) { x.f.setVal((x.f.val ? x.f.val.replace(/\s*$/, ' ') : 'git remote add origin ') + URLP); return; } x.on(id, val); }} />
-      {x.done ? <GPagesBadge term={term} name={PRJ} lab={LAB} /> : null}</div></> },
-  { id: 's8', code: 'PREDICT', kind: 'predict', log: 'st-team',
+    view: (term, h) => <Wide term={term} x={Object.assign({ pg: h.X.page, pt: h.pt }, h.X.v)} on={(id) => h.on(id)} fresh /> },
+  { id: 's3', code: 'SHOW', kind: 'show', init: S3_INIT, final: () => ({ S: E2_S(), hist: [] }), script: S3_SCRIPT,
+    view: (term, x, st0) => <S3V term={term} ctx={x} done={st0.done} /> },
+  { id: 's4', code: 'PREDICT', kind: 'predict', log: 'predict-vercel',
     rounds: [
-      { init: W(friendPr), a: 0, no: TX.s8.no.R1[0], q: P("Do'st so'rov yubordi. Uning qatorlari qayerda?", 'Друг прислал запрос. Где его строки?', 'A friend sent a request. Where are their lines?'),
-        opts: [P('Files changed', 'Files changed', 'Files changed'), P('Settings', 'Settings', 'Settings'), P('Pages', 'Pages', 'Pages'), P('Code', 'Code', 'Code')] },
-      { init: W(() => gkPrComment(friendPr(), PRJ, 1, 'Kodi', P('Email ni yangilang', 'Обнови email', 'Update the email'))), a: 2, no: TX.s8.no.R1[1], q: P("Do'st izohga ko'ra tuzatdi. Biz nima qilamiz?", 'Друг поправил по комментарию. Что делаем мы?', 'The friend fixed it after the comment. What do we do?'),
-        opts: [P("Yangi so'rov ochamiz", 'Открываем новый запрос', 'Open a new request'), P("So'rovni o'chiramiz", 'Удаляем запрос', 'Delete the request'), P("Hech narsa: commit o'sha so'rovda", 'Ничего: commit уже в этом запросе', 'Nothing: the commit is already in this request'), P('Branchni o\'chiramiz', 'Удаляем ветку', 'Delete the branch')] },
-      { init: W(() => gkPrMerge(friendPr(), PRJ, 1)), a: 1, no: TX.s8.no.R1[2], q: P("So'rov GitHub saytida birlashtirildi. Uyda eski sayt. Qaysi buyruq?", 'Запрос слит на GitHub. Дома старый сайт. Какая команда?', 'The request was merged on GitHub. Home has the old site. Which command?'),
-        opts: [P('git clone', 'git clone', 'git clone'), P('git pull', 'git pull', 'git pull'), P('git init', 'git init', 'git init'), P('git push', 'git push', 'git push')], code: true }
+      { init: H2_INIT, cmd: 'git status', a: 1,
+        q: P("Commit qildik, lekin push qilmadik. Vercel'dagi asosiy sayt-chi?", 'Сделали commit, но без push. А основной сайт на Vercel?', "We committed but didn't push. And the main site on Vercel?"),
+        opts: [P("O'zi yangilanadi", 'Обновится сам', 'It updates by itself'), P('Eski qoladi', 'Останется старым', 'It stays old'), P("O'chib qoladi", 'Пропадёт', 'It disappears'), P('Preview chiqadi', 'Появится Preview', 'A Preview appears')] },
+      { init: () => ({ S: S4_R2(), hist: [] }), cmd: 'git push -u origin rang', a: 2,
+        q: P("rang branchini yubordik. Asosiy sayt-chi?", 'Отправили ветку rang. А основной сайт?', 'We pushed the rang branch. And the main site?'),
+        opts: [P('Yangi rangga o\'tadi', 'Станет нового цвета', 'It turns the new colour'), P('Qizil xato chiqadi', 'Будет красная ошибка', 'A red error appears'), P("O'zgarmaydi, Preview havolasi chiqadi", 'Не изменится, появится ссылка Preview', "It doesn't change; a Preview link appears"), P("Branch o'chib ketadi", 'Ветка удалится', 'The branch is deleted')] },
+      { init: () => ({ S: PR_OPEN(), hist: [] }), a: 0,
+        q: P("GitHub'da Merge bosildi. Vercel'dagi asosiy sayt?", 'На GitHub нажали Merge. Основной сайт на Vercel?', 'Merge was clicked on GitHub. The main site on Vercel?'),
+        opts: [P("O'zi yangilanadi", 'Обновится сам', 'It updates by itself'), P('Faqat git pull dan keyin', 'Только после git pull', 'Only after git pull'), P('Yangi Import kerak', 'Нужен новый Import', 'A new Import is needed'), P('Preview bo\'lib qoladi', 'Останется Preview', 'It stays a Preview')] }
     ],
-    view: (term, ph, R) => <div className="gk-col gk-wide"><Stations at={6} /><GHub S={term.S} name={PRJ} page="pr" v={{ pr: 1, tab: R.key === 'R1' && ph.ok ? 'files' : 'conv' }} /></div> },
-  { id: 's9', code: 'QUIZ', kind: 'predict', log: 'situations',
-    rounds: TX.s9.cases.map((q, i) => ({ init: W(liveP), q: q, a: i, code: true, opts: CMDS.map((t) => P(t, t, t)), noOf: (j) => TX.s9.no[CMD_K[j]] })),
-    view: () => <div className="gk-col gk-wide"><Stations at={7} /></div> },
-  { id: 's10', code: 'CHECK', kind: 'own', log: 'own-final', sample: 'git push',
-    init: () => { const S = liveP(); S10_N = gkHubCount(S, PRJ); return { S: S, hist: [] }; },
-    actions: CARDS10.map((c) => ({ label: c.label, act: c.act })),
+    view: (term, ph, R) => (R.key === 'R3' ? <div className="gk-col gk-wide v14-wcol"><VWin x={{ pg: 'deps' }} S={ph.ran ? S4_MERGED : term.S} /></div>
+      : <TermV term={term} typed={term.typed !== null ? term.typed : ph.typed} x={{ pg: 'deps' }} />) },
+  { id: 's5', code: 'LEVEL-1', kind: 'fill', log: 'vercel-fill', view: (term, f) => <TermV term={term} f={f} x={{ pg: 'deps' }} />,
+    rounds: [
+      { init: () => gkHist(MENU2(CONN()), ['git add .', 'git commit -m "Change menu"']), sample: 'git push', goal: (res, l, S0, S) => !!locTip(S) && locTip(S) === hubTip(S), why: (l, res) => whyV(l, res, 0) },
+      { init: () => ({ S: CONN(), hist: [] }), sample: 'git switch -c rang', goal: (res, l, S0, S) => R_(S).head === 'rang', why: (l, res) => whyV(l, res, 1) },
+      { init: () => ({ S: S4_R2(), hist: [] }), sample: 'git push -u origin rang', goal: (res, l, S0, S) => !!vcPreviewOf(S, 'rang'), why: (l, res) => whyV(l, res, 2) }
+    ] },
+  { id: 's6', code: 'ORDER', kind: 'order', log: 'order-vercel', init: () => gkHist(MENU2(HOME()), ['git add .']), ev: EV6,
+    cards: ['git push', '# Vercel: Import sayt', 'git commit -m "Change menu"', '# Vercel: Deploy', '# Vercel: Continue with GitHub'],
+    goal: (S, lines) => { const i = (k) => lines.indexOf(k); return i('# Vercel: Continue with GitHub') < i('# Vercel: Import sayt') && i('# Vercel: Import sayt') < i('# Vercel: Deploy') && i('git commit -m "Change menu"') < i('git push'); },
+    why: (lines) => { const i = (k) => lines.indexOf(k);
+      if (i('# Vercel: Import sayt') < i('# Vercel: Continue with GitHub')) return 'importBeforeLogin';
+      if (i('# Vercel: Deploy') < i('# Vercel: Import sayt')) return 'deployFirst';
+      if (i('git push') < i('git commit -m "Change menu"')) return 'pushBeforeCommit'; return null; },
+    side: (term) => <div className="gk-col v14-col"><VWin x={{ pg: term.S.vc ? 'deps' : 'dash' }} S={term.S} small /></div> },
+  { id: 's7', code: 'LEVEL-2', kind: 'fix', log: 'fix-vercel', side: (term) => <div className="gk-col v14-col"><VWin x={{ pg: 'deps' }} S={term.S} small /></div>,
+    rounds: [
+      { init: () => gkHist(MENU2(CONN()), ["# index.html o'zgardi", 'git add .']), lines: ['git commit -m "Change menu"', 'git pull'], bad: 1, sample: 'git push',
+        fix: (res, l, S) => locTip(S) === hubTip(S), why: () => 'R1' },
+      { init: () => gkHist(RANG(at(CONN(), ['git switch -c rang'])), ["# style.css o'zgardi", 'git add .']), lines: ['git commit -m "Change colour"', 'git push origin main'], bad: 1, sample: 'git push -u origin rang',
+        fix: (res, l, S) => !!hubTip(S, 'rang'), why: () => 'R2' },
+      { init: () => gkHist(FOOT(at(CONN(), ['git switch -c rang', 'git switch main'])), ["# index.html o'zgardi", 'git add .']), lines: ['git commit -m "Add footer"', 'git push origin rang'], bad: 1, sample: 'git push',
+        fix: (res, l, S) => locTip(S) === hubTip(S), why: () => 'R3' }
+    ] },
+  { id: 's8', code: 'CHECK', kind: 'own', log: 'own-vercel', sample: 'git push -u origin menyu', init: W(CONN),
+    actions: CARDS8.map((c) => ({ label: c.label, act: c.act })),
     checks: [
-      (S) => R_(S).order.length > S10_N,
-      (S) => gkHubCount(S, PRJ) > S10_N,
-      (S) => gkHubCount(S, PRJ) > S10_N && cardOn(S)
+      (S) => { const R = R_(S); return Object.keys(R.br).some((b) => b !== 'main'); },
+      (S) => vcDeps(S).some((d) => !d.prod),
+      (S) => !!gkPr(S, 'sayt', 1),
+      (S) => { const p = gkPr(S, 'sayt', 1); return !!p && p.state === 'merged'; }
     ],
     why: (line, res) => {
-      if (res.r && res.r.upToDate) return P("Yuboradigan yangi commit yo'q. Oldin saqlang.", 'Нечего отправлять: сначала сохрани.', 'Nothing new to send: save first.');
-      if (res.r && res.r.editor) return C.s3.why.noM;
-      return COMMON(line) || typo(res);
+      const t = String(line || '').trim();
+      if (/^git\s+push\b.*\bmain\s*$/.test(t) && R_(res.S).head !== 'main') return TX.s5.why.pushMain;
+      if (res.r && res.r.noUp) return P("Birinchi marta branchni -u origin va nomi bilan yuboring.", 'В первый раз отправь ветку с -u origin и именем.', 'The first time, push the branch with -u origin and its name.');
+      const k = whyV(line, res, -1); return k ? (C.s5.why[k] || null) : null;
     },
-    store: { key: 'git14', val: (S) => ({ url: 'https://' + GH_PAGES(S, PRJ), commits: gkHubCount(S, PRJ) }) }, artifact: { type: 'git-portfolio', url: 'https://kodi.github.io/portfolio/' },
-    view: (term, f) => <><GkInTerm term={term} f={f} /><div className="gk-col"><GPagesBadge term={term} name={PRJ} lab={LAB} auto /><GPagesSite S={term.S} name={PRJ} h={150} /></div></> },
-  { id: 'e2', code: 'ACHIEVEMENT', kind: 'final', view: () => { const S = liveP(); return <div className="gk-col gk-wide"><Stations at={7} /><GPagesSite S={S} name={PRJ} h={170} /></div>; } }
+    store: { key: 'git14', val: (S) => ({ deps: vcDeps(S).length }) }, artifact: { type: 'git-vercel' },
+    view: (term, f) => <><GkInTerm term={term} f={f} /><div className="gk-col v14-s8"><PrDesk14 term={term} /><VWin x={{ pg: 'deps', browse: true }} S={term.S} small browse /></div></> },
+  { id: 'e2', code: 'ACHIEVEMENT', kind: 'final', view: () => <div className="gk-col gk-wide v14-wcol v14-end"><VWin x={{ pg: 'deps' }} S={E2_S()} /></div> }
 ]);
 const SCREEN_RESET = Object.fromEntries(SCREENS.map((s) => [s.id, [s.id]]));
 export default function GitLesson({ studentName, lang, ttsApiBase, ttsKey, voiceGender, studentUuid, student_uuid, onFinished, startAt, onExit }) {
@@ -15917,28 +16165,213 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 /* узкое окно GitHub: Dashboard в одну колонку, без поиска */
 .r28 .gh-frame:has(> .gh-body) { container-type: inline-size; }
 @container (max-width: 600px) { .r28 .gh-dash { grid-template-columns: 1fr; } .r28 .gh-dash-c { display: none; } .r28 .gh-dash-l { border-right: 0; } .r28 .gh-hs { display: none; } }
-/* Урок 14: карта пути из семи станций */
-.r28 .g14-map { display: flex; align-items: flex-start; justify-content: space-between; gap: 2px; padding: 8px 10px; background: #fff; border: 1px solid #EEE7E2; border-radius: 14px; flex: none; position: relative; }
-.r28 .g14-map::before { content: ''; position: absolute; left: 24px; right: 24px; top: 21px; height: 2px; background: repeating-linear-gradient(90deg, #E5E7EB 0 6px, transparent 6px 10px); }
-.r28 .g14-st { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; flex: 1; position: relative; z-index: 1; }
-.r28 .g14-st i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #F3F4F6; color: #6B7280; font: 700 12px/1 var(--r-font); font-style: normal; border: 2px solid #fff; }
-.r28 .g14-st i svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.r28 .g14-st span { font: 600 10.5px/1.2 var(--r-font); color: #6B7280; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.r28 .g14-st.is-done i { background: #16A34A; }
-.r28 .g14-st.is-now i { background: #FA4F28; color: #fff; box-shadow: 0 0 0 4px rgba(250, 79, 40, .18); }
-.r28 .g14-st.is-now span { color: #C2410C; }
-.r28 .g14-map.is-big { padding: 18px 14px; flex-wrap: wrap; row-gap: 14px; }
-.r28 .g14-map.is-big::before { top: 33px; }
-.r28 .g14-map.is-big .g14-st i { width: 34px; height: 34px; font-size: 14px; }
-.r28 .g14-map.is-big .g14-st span { font-size: 12.5px; }
-@media (max-width: 760px) {
-  .r28 .g14-map:not(.is-big) .g14-st:not(.is-now) span { visibility: hidden; }
-  .r28 .g14-map:not(.is-big) { padding: 6px 8px 2px; }
+/* Урок 14 (13.12.2026): Vercel — окно Chrome с симулятором vercel.com, указатель; развёртывания Production и Preview. */
+.r28 .kz-scene.v14-scene { display: block !important; position: relative; flex: 1 1 auto; min-height: 0; align-self: stretch; width: 100%; }
+.r28 .kz-scene.v14-scene > .v14-wcol { position: absolute; inset: 0; max-width: none; }
+.r28 .v14-wcol { position: relative; min-height: 360px; }
+.r28 .v14-col { position: relative; min-height: 300px; align-self: stretch; }
+.r28 .v14-stage { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; }
+.r28 .v14-stage.is-act [data-pt] { cursor: pointer; }
+.r28 .v14-fit { position: relative; flex: none; display: flex; }
+.r28 .v14-win { position: relative; flex: 1; display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid #D4D4D8; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, .14); font: 400 13px/1.4 -apple-system, 'Segoe UI', var(--r-font, Inter, system-ui, sans-serif); color: #171717; }
+.r28 .v14-bar { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #EEF1F5; border-bottom: 1px solid #D4D4D8; font-size: 12px; }
+.r28 .v14-tab { flex: none; max-width: 32%; display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; background: #fff; border-radius: 6px 6px 0 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r28 .v14-tab .v14-logo, .r28 .v14-tab .v14-ghm { width: 12px; height: 12px; }
+.r28 .v14-addr { flex: 1 1 auto; min-width: 0; padding: 3px 12px; background: #fff; border-radius: 12px; color: #404040; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r28 .v14-wb { flex: none; color: #737373; letter-spacing: 6px; font-size: 11px; }
+.r28 .v14-body { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; animation: v14-page .3s ease-out both; }
+@keyframes v14-page { from { transform: translateY(8px); } to { transform: none; } }
+.r28 .v14-caret { display: inline-block; width: 1.5px; height: 1.05em; margin-left: 1px; vertical-align: -2px; background: currentColor; animation: v14-blink .9s steps(1) infinite; }
+@keyframes v14-blink { 50% { background: transparent; } }
+.r28 .v14-ph { color: #A3A3A3; }
+.r28 .v14-sp { flex: 1 1 auto; }
+.r28 .v14-logo { width: 16px; height: 14px; flex: none; fill: currentColor; }
+.r28 .v14-ghm { width: 16px; height: 16px; flex: none; fill: currentColor; }
+.r28 .v14-bri { width: 13px; height: 13px; flex: none; color: #737373; }
+/* указатель */
+.r28 .v14-stage [data-pt] { transition: box-shadow .25s ease; }
+.r28 .v14-stage [data-pt].is-aim { box-shadow: 0 0 0 3px rgba(250, 79, 40, .45); border-radius: 6px; }
+.r28 .v14-cur { position: absolute; z-index: 20; width: 22px; height: 26px; margin: -2px 0 0 -3px; pointer-events: none;
+  transition: left .62s cubic-bezier(.45, .05, .25, 1), top .62s cubic-bezier(.45, .05, .25, 1), transform .12s ease;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath d='M3 2l15 11-7 1.2 4.2 8.2-3.3 1.6-4.2-8.2L3 20z' fill='%23111' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .25)); }
+.r28 .v14-cur.is-press { transform: scale(.82); }
+.r28 .v14-click { position: absolute; z-index: 19; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; pointer-events: none; border: 2px solid rgba(250, 79, 40, .7); animation: v14-ring .5s ease-out both; }
+@keyframes v14-ring { from { transform: scale(.2); border-color: rgba(250, 79, 40, .8); } to { transform: scale(1.4); border-color: rgba(250, 79, 40, 0); } }
+/* кнопки и поля Vercel */
+.r28 .v14-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 30px; padding: 0 12px; border: 1px solid #E5E5E5; border-radius: 6px; background: #fff; color: #171717; font-weight: 500; font-size: 13px; white-space: nowrap; }
+.r28 .v14-btn.is-dark { background: #171717; border-color: #171717; color: #fff; }
+.r28 .v14-btn.is-dark .v14-logo { fill: #fff; width: 13px; }
+.r28 .v14-btn.is-lg { height: 40px; padding: 0 18px; border-radius: 22px; font-size: 14px; }
+.r28 .v14-btn.is-sm { height: 26px; padding: 0 10px; font-size: 12px; }
+.r28 .v14-btn.is-wide { width: 100%; height: 38px; }
+.r28 .v14-btn.is-off { opacity: .45; }
+.r28 .v14-btn i { font-style: normal; font-size: 10px; opacity: .8; }
+.r28 .v14-lab { display: block; margin: 10px 0 5px; color: #737373; font-size: 12px; font-weight: 500; }
+.r28 .v14-in { display: flex; align-items: center; min-height: 34px; padding: 0 10px; border: 1px solid #E5E5E5; border-radius: 6px; background: #fff; }
+.r28 .v14-in.is-f { color: #171717; }
+.r28 .v14-in.is-s { flex: 1; color: #A3A3A3; min-height: 30px; }
+.r28 .v14-in.is-sel { justify-content: space-between; }
+.r28 .v14-in i { font-style: normal; font-size: 10px; color: #737373; }
+.r28 .v14-av { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #FA4F28, #F59E0B); color: #fff; font-size: 11px; font-weight: 700; flex: none; }
+.r28 .v14-av.is-v { background: #171717; }
+.r28 .v14-av.is-v .v14-logo { fill: #fff; width: 11px; height: 10px; }
+/* пустая вкладка и главная */
+.r28 .v14-blank { flex: 1; display: grid; place-items: center; color: #E5E5E5; }
+.r28 .v14-blank .v14-logo { width: 64px; height: 56px; }
+.r28 .v14-land { position: relative; flex: 1; display: flex; flex-direction: column; background: #fff; overflow: hidden; }
+.r28 .v14-lnav { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; padding: 10px 18px; border-bottom: 1px solid #EDEDED; color: #525252; }
+.r28 .v14-lnav b { color: #171717; font-size: 15px; margin-left: -8px; }
+.r28 .v14-hero { position: relative; z-index: 1; padding: 46px 30px 20px; text-align: center; }
+.r28 .v14-hero h1 { margin: 0 auto 12px; max-width: 520px; font-size: 34px; line-height: 1.1; letter-spacing: -.02em; color: #171717; }
+.r28 .v14-hero p { margin: 0 auto 20px; max-width: 470px; color: #525252; font-size: 14px; }
+.r28 .v14-hbtn { display: flex; justify-content: center; gap: 10px; }
+.r28 .v14-grid { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: linear-gradient(transparent, #fff 92%), conic-gradient(from 180deg at 50% 100%, #FF6B6B, #FFD166, #06D6A0, #118AB2, #8E7DFF, #FF6B6B); opacity: .22; }
+/* регистрация */
+.r28 .v14-card-pg { flex: 1; display: flex; flex-direction: column; align-items: stretch; width: min(360px, 90%); margin: 0 auto; padding: 22px 0; overflow: auto; scrollbar-width: none; }
+.r28 .v14-card-pg > .v14-logo { width: 28px; height: 24px; margin: 0 auto 10px; }
+.r28 .v14-card-pg h2 { margin: 0 0 8px; text-align: center; font-size: 22px; letter-spacing: -.01em; }
+.r28 .v14-card-pg .v14-btn.is-wide { margin-top: 12px; }
+.r28 .v14-card-pg .is-gh .v14-ghm { fill: #fff; }
+.r28 .v14-card-pg small { margin-top: 14px; text-align: center; color: #737373; font-size: 11px; }
+.r28 .v14-plan { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; padding: 10px 12px; border: 1px solid #E5E5E5; border-radius: 8px; }
+.r28 .v14-plan > i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #A3A3A3; flex: none; }
+.r28 .v14-plan.is-on { border-color: #171717; }
+.r28 .v14-plan.is-on > i { border: 4.5px solid #171717; }
+.r28 .v14-plan em { margin-left: auto; padding: 1px 8px; border-radius: 10px; background: #F5F5F5; font-style: normal; font-size: 11px; color: #525252; }
+/* разрешение на GitHub */
+.r28 .v14-ghp { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 18px; background: #F6F8FA; overflow: auto; }
+.r28 .v14-ghp > .v14-ghm { width: 32px; height: 32px; margin-bottom: 10px; color: #1F2328; }
+.r28 .v14-ghc { width: min(380px, 100%); padding: 16px 20px; background: #fff; border: 1px solid #D0D7DE; border-radius: 8px; text-align: center; }
+.r28 .v14-ghl { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 6px; }
+.r28 .v14-ghl .v14-av { width: 40px; height: 40px; font-size: 16px; }
+.r28 .v14-ghl .v14-av.is-v .v14-logo { width: 18px; height: 16px; }
+.r28 .v14-dots { color: #8C959F; letter-spacing: 2px; }
+.r28 .v14-ghc h2 { margin: 6px 0; font-size: 20px; font-weight: 400; }
+.r28 .v14-ghc p { margin: 0 0 8px; color: #424A53; }
+.r28 .v14-ghc ul { margin: 0 0 12px; padding: 8px 0 8px 22px; border-top: 1px solid #D8DEE4; border-bottom: 1px solid #D8DEE4; text-align: left; color: #424A53; font-size: 12px; }
+.r28 .v14-ghbtn { display: block; padding: 7px 12px; border-radius: 6px; background: #1F883D; color: #fff; font-weight: 600; }
+.r28 .v14-ghc small { display: block; margin-top: 8px; color: #6E7781; font-size: 11px; }
+/* приложение Vercel */
+.r28 .v14-app { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; background: #FAFAFA; }
+.r28 .v14-head { position: relative; display: flex; align-items: center; gap: 8px; padding: 9px 16px; background: #fff; }
+.r28 .v14-sl { color: #D4D4D4; font-size: 18px; }
+.r28 .v14-team { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; }
+.r28 .v14-team em { padding: 0 7px; border-radius: 9px; background: #F5F5F5; color: #525252; font-style: normal; font-size: 11px; }
+.r28 .v14-crumb { font-weight: 600; }
+.r28 .v14-menu { position: absolute; right: 44px; top: 42px; z-index: 5; display: flex; flex-direction: column; width: 160px; padding: 5px; background: #fff; border: 1px solid #E5E5E5; border-radius: 8px; box-shadow: 0 8px 22px rgba(0, 0, 0, .12); animation: v14-drop .2s ease-out both; }
+@keyframes v14-drop { from { transform: translateY(-6px) scale(.97); } to { transform: none; } }
+.r28 .v14-mi { padding: 7px 9px; border-radius: 5px; }
+.r28 .v14-mi:first-child { font-weight: 500; }
+.r28 .v14-tabs { display: flex; gap: 18px; padding: 0 16px; background: #fff; border-bottom: 1px solid #EAEAEA; color: #737373; font-size: 12.5px; }
+.r28 .v14-tabs > * { padding: 8px 0; }
+.r28 .v14-tabs b { color: #171717; font-weight: 500; box-shadow: inset 0 -2px #171717; }
+.r28 .v14-dash { flex: 1; padding: 18px; }
+.r28 .v14-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 40px 16px; border: 1px dashed #D4D4D4; border-radius: 10px; background: #fff; color: #525252; }
+.r28 .v14-empty b { color: #171717; font-size: 16px; }
+.r28 .v14-pcard { display: flex; flex-direction: column; width: min(300px, 100%); overflow: hidden; background: #fff; border: 1px solid #EAEAEA; border-radius: 10px; }
+.r28 .v14-pcard > div:last-child { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; color: #737373; font-size: 12px; }
+.r28 .v14-pcard b { color: #171717; font-size: 14px; }
+.r28 .v14-src { display: inline-flex; align-items: center; gap: 5px; }
+.r28 .v14-src .v14-ghm { width: 12px; height: 12px; }
+.r28 .v14-new { flex: 1; min-height: 0; padding: 18px 22px; overflow: auto; scrollbar-width: none; }
+.r28 .v14-new h2 { margin: 0 0 4px; font-size: 24px; letter-spacing: -.02em; }
+.r28 .v14-new > p { margin: 0 0 12px; color: #737373; }
+.r28 .v14-box { max-width: 520px; padding: 14px 16px; background: #fff; border: 1px solid #EAEAEA; border-radius: 10px; }
+.r28 .v14-box > b { display: block; margin-bottom: 10px; font-size: 15px; }
+.r28 .v14-irow { display: flex; align-items: center; gap: 8px; padding: 10px 2px; border-top: 1px solid #F0F0F0; }
+.r28 .v14-irow.is-top { border-top: 0; padding-top: 0; }
+.r28 .v14-sel { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 1px solid #E5E5E5; border-radius: 6px; }
+.r28 .v14-sel i { font-style: normal; font-size: 10px; color: #737373; }
+.r28 .v14-dt { color: #737373; font-size: 12px; }
+.r28 .v14-imp { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid #F0F0F0; color: #525252; }
+.r28 .v14-fold { margin-top: 8px; padding: 8px 10px; border: 1px solid #EAEAEA; border-radius: 6px; color: #525252; }
+.r28 .v14-box .v14-btn.is-wide { margin-top: 12px; }
+.r28 .v14-st { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 12px; }
+.r28 .v14-st > i { width: 9px; height: 9px; border-radius: 50%; background: #16A34A; }
+.r28 .v14-st.is-b > i { background: #F59E0B; animation: v14-pulse 1s ease-in-out infinite; }
+@keyframes v14-pulse { 50% { transform: scale(.6); } }
+.r28 .v14-log { display: flex; flex-direction: column; gap: 3px; margin-top: 10px; padding: 10px 12px; border-radius: 6px; background: #0A0A0A; color: #D4D4D4; font: 12px/1.5 var(--r-mono, ui-monospace, monospace); }
+.r28 .v14-run { color: #FBBF24; }
+.r28 .v14-ok { color: #4ADE80; }
+.r28 .v14-congr { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px; text-align: center; overflow: auto; }
+.r28 .v14-congr h2 { margin: 0; font-size: 28px; letter-spacing: -.02em; }
+.r28 .v14-congr p { margin: 0 0 6px; color: #525252; }
+.r28 .v14-shot { width: min(360px, 90%); overflow: hidden; background: #fff; border: 1px solid #EAEAEA; border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .08); }
+.r28 .v14-dom { display: block; padding: 7px; border-top: 1px solid #F0F0F0; font-size: 12px; color: #525252; }
+.r28 .v14-congr .v14-btn { margin-top: 8px; }
+.r28 .v14-conf { position: absolute; inset: 0; pointer-events: none; background:
+  radial-gradient(circle at 18% 22%, #FA4F28 0 3px, transparent 4px), radial-gradient(circle at 82% 18%, #0FA38E 0 3px, transparent 4px),
+  radial-gradient(circle at 12% 70%, #7952B3 0 3px, transparent 4px), radial-gradient(circle at 88% 64%, #F59E0B 0 3px, transparent 4px),
+  radial-gradient(circle at 30% 88%, #2563EB 0 2px, transparent 3px), radial-gradient(circle at 70% 86%, #FA4F28 0 2px, transparent 3px); }
+.r28 .v14-mini { position: relative; overflow: hidden; background: #fff; border-bottom: 1px solid #F0F0F0; }
+.r28 .v14-mini iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
+.r28 .v14-proj { flex: 1; min-height: 0; padding: 16px 18px; overflow: auto; scrollbar-width: none; }
+.r28 .v14-pt { display: block; margin-bottom: 10px; font-size: 15px; }
+.r28 .v14-pbox { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; padding: 14px; background: #fff; border: 1px solid #EAEAEA; border-radius: 10px; }
+.r28 .v14-pbox > .v14-mini { border: 1px solid #EAEAEA; border-radius: 8px; }
+.r28 .v14-pinfo { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.r28 .v14-pinfo .v14-lab { margin: 8px 0 0; }
+.r28 .v14-pinfo .v14-lab:first-child { margin-top: 0; }
+.r28 .v14-pinfo > span:not(.v14-lab) { display: inline-flex; align-items: center; gap: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r28 .v14-a { color: #171717; font-weight: 500; text-decoration: underline; text-decoration-color: #D4D4D4; }
+.r28 .v14-deps { flex: 1; min-height: 0; margin: 14px 16px; overflow: auto; scrollbar-width: none; background: #fff; border: 1px solid #EAEAEA; border-radius: 10px; }
+.r28 .v14-drow { display: grid; grid-template-columns: minmax(0, 1.2fr) 82px minmax(0, 1.3fr); grid-template-rows: auto auto; column-gap: 12px; row-gap: 2px; align-items: center; padding: 9px 14px; border-top: 1px solid #F0F0F0; }
+.r28 .v14-drow:first-child { border-top: 0; }
+.r28 .v14-drow.is-new { animation: v14-new .5s ease-out both; }
+@keyframes v14-new { from { background: #FFF4EC; } to { background: #fff; } }
+.r28 .v14-did { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font: 500 12px var(--r-mono, ui-monospace, monospace); }
+.r28 .v14-did em { padding: 0 7px; border-radius: 9px; font: 500 11px/1.6 var(--r-font, Inter, system-ui, sans-serif); font-style: normal; }
+.r28 .v14-did em.is-prod { background: #DCFCE7; color: #166534; }
+.r28 .v14-did em.is-prev { background: #E0E7FF; color: #3730A3; }
+.r28 .v14-did em.is-cur { background: #F5F5F5; color: #525252; }
+.r28 .v14-dsrc { display: flex; align-items: center; gap: 5px; min-width: 0; font-weight: 500; }
+.r28 .v14-dsrc i { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #737373; font-style: normal; font-weight: 400; }
+.r28 .v14-dlink { grid-column: 1 / -1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #737373; font-size: 11.5px; }
+.r28 .v14-dlink.is-pv { color: #3730A3; text-decoration: underline; text-decoration-color: #C7D2FE; justify-self: start; }
+.r28 .v14-none { padding: 30px; text-align: center; color: #737373; }
+.r28 .v14-site { position: relative; flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; background: #fff; }
+.r28 .v14-site > .v14-mini { border: 0; }
+.r28 .v14-pvbar { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 16px; background: #171717; color: #fff; font-size: 12px; font-weight: 500; box-shadow: 0 6px 16px rgba(0, 0, 0, .2); }
+.r28 .v14-pvbar .v14-logo { fill: #fff; width: 11px; height: 10px; }
+/* S8: окно GitHub сверху, Vercel снизу */
+.r28 .gk-col.v14-s8 { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.r28 .gk-col.v14-s8 > .gh-frame { flex: 1 1 60%; min-height: 0; }
+.r28 .gk-col.v14-s8 > .v14-stage { position: relative; inset: auto; flex: 1 1 40%; min-height: 190px; }
+/* итог: окно поменьше */
+.r28 .v14-end { min-height: 300px; }
+/* пара «терминал + окно Vercel» на компьютере — как пара с окном GitHub (gk-hub.css): обе колонки по высоте сцены */
+@media (min-width: 761px) {
+  .r28 .kz-scene.gk-scene:has(> .gk-col:not(.gk-wide) > .v14-stage) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); flex: 1 1 auto; align-self: stretch; width: 100%; min-height: 0;
+    grid-template-rows: minmax(300px, 480px); align-content: center; }
+  .r28 .kz-scene.gk-scene:has(> .gk-col:not(.gk-wide) > .v14-stage) > .gk-opts { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; }
+  .r28 .kz-scene.gk-scene:has(> .gk-col:not(.gk-wide) > .v14-stage) > .gk-term { align-self: stretch; min-height: 0; }
+  .r28 .kz-scene.gk-scene:has(> .gk-col:not(.gk-wide) > .v14-stage) > .gk-col { align-self: stretch; }
+  .r28 .kz-scene.gk-scene:has(> .gk-dots):has(> .gk-col:not(.gk-wide) > .v14-stage) { grid-template-rows: auto minmax(300px, 480px); }
+  .r28 .kz-scene.gk-scene:has(> .gk-wide.v14-wcol) { flex: 1 1 auto; align-self: stretch; width: 100%; min-height: 0; grid-template-rows: minmax(360px, 1fr); }
 }
-@media (max-width: 760px) {
-  .r28 .g14-conf > .gk-col { display: none; }
+/* одно окно Vercel над вариантами или во всю сцену: не ниже 360 px */
+.r28 .kz-scene.gk-scene > .gk-col.v14-wcol { min-height: 360px; align-self: stretch; }
+.r28 .kz-scene.gk-scene > .gk-col.v14-col { min-height: 300px; }
+@media (min-width: 761px) {
+  .r28 .kz-scene.gk-scene:has(> .gk-dots):has(> .gk-wide.v14-wcol) { grid-template-rows: auto minmax(360px, 1fr); }
 }
-@media (max-width: 760px) and (max-height: 700px) {
-  .r28 .g14-conf .gk-term { min-height: 0; max-height: 24dvh; }
+/* порядок карточек: ряд карточек сверху, пара окон — в остатке */
+@media (min-width: 761px) {
+  .r28 .kz-scene.gk-scene:has(> .gk-ord):has(> .gk-col > .v14-stage) { grid-template-rows: auto minmax(240px, 1fr); }
+  .r28 .kz-scene.gk-scene:has(> .gk-ord) > .gk-col.v14-col { min-height: 240px; }
 }
+/* S8: справа во всю высоту — GitHub (запрос) и Vercel (развёртывания); слева терминал, кнопки правок и условия */
+@media (min-width: 761px) {
+  .r28 .kz-scene.gk-scene.gk-own:has(> .v14-s8) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; flex: 1 1 auto; align-self: stretch; width: 100%; min-height: 0; }
+  .r28 .kz-scene.gk-scene.gk-own:has(> .v14-s8) > .gk-term { grid-column: 1; grid-row: 1; min-height: 0; align-self: stretch; }
+  .r28 .kz-scene.gk-scene.gk-own:has(> .v14-s8) > .gk-own-side { grid-column: 1; grid-row: 2; }
+  .r28 .kz-scene.gk-scene.gk-own > .gk-col.v14-s8 { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; min-height: 0; overflow: visible; }
+  .r28 .gk-col.v14-s8 > .gh-frame { flex: 1 1 56%; min-height: 0; }
+  .r28 .gk-col.v14-s8 > .v14-stage { flex: 1 1 44%; min-height: 170px; }
+}
+/* S8: ученик сам открывает ссылку Preview и возвращается к списку */
+.r28 .v14-back { position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 14px; background: #fff; border: 1px solid #E5E5E5; font-size: 12px; font-weight: 500; box-shadow: 0 2px 6px rgba(0, 0, 0, .08); }
+.r28 .v14-stage.is-act .v14-dlink.is-pv { cursor: pointer; }
 `;

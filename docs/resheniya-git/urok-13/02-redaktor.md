@@ -15,7 +15,7 @@
 ## 3. Тексты (uz / ru / en)
 
 **META:** «13-dars. Pull Request: GitHub saytida branch va birlashtirish» / «Урок 13. Pull Request: ветка на GitHub и слияние» / “Lesson 13. Pull Request: a branch on GitHub and merging”
-**UI.next:** «Yakuniy loyiha: GitHub Pages saytidagi portfolio» / «Финальный проект: портфолио на GitHub Pages» / “Final project: a portfolio on GitHub Pages”
+**UI.next:** «Vercel: GitHub'dagi sayt bir bosishda internetda» / «Vercel: сайт из GitHub одним нажатием» / “Vercel: your GitHub site online in one click”
 **UI:** comment «Izoh» / «Комментарий» / “Comment”
 
 **S1.say[0]:** «Sinfdoshim saytimga galereya qo'shmoqchi. U o'z branchini GitHub saytiga yubordi. Qarang, sahifada sariq yozuv paydo bo'ldi: Compare and pull request.» / «Одноклассник хочет добавить на мой сайт галерею. Он отправил свою ветку на GitHub. Смотри, на странице появилась жёлтая полоса: Compare & pull request.» / “My classmate wants to add a gallery to my site. He sent his branch to GitHub. Look, a yellow bar appeared on the page: Compare & pull request.”
@@ -53,9 +53,9 @@
 **S8.right:** «Ajoyib! Haqiqiy jamoa kabi ishladingiz: so'rov, tekshiruv, birlashtirish.» / «Отлично! Ты работал как настоящая команда: запрос, проверка, слияние.» / “Great! You worked like a real team: request, review, merge.”
 
 **E1.say[0]:** «Darsning boshida men Pull Request bu git pull, o'zgarish o'zi qo'shiladi degan edim. Endi bilamiz: unday emas. Bu so'rov: ko'rib chiqing va qo'shing. Merge bosilmaguncha hech narsa birlashmaydi.» / «В начале урока я думал, что Pull Request — это git pull и изменения добавятся сами. Теперь знаем: это не так. Это просьба: посмотри и влей. Пока не нажали Merge, ничего не сливается.» / “At the start I thought a Pull Request was git pull and the change would add itself. Now we know that’s not true. It’s a request: review it and merge it. Nothing is merged until someone taps Merge.”
-**E1.say[1]:** «Demak, branch va push, so'rov, tekshiruv va izoh, tuzatish o'sha branchga, birlashtirish, uyda pull. Siz endi butun yo'lni bilasiz! Keyingi darsda o'z portfolio saytingizni boshidan oxirigacha yig'amiz.» / «Итак: ветка и push, запрос, проверка и комментарий, правка в ту же ветку, слияние, дома pull. Теперь ты знаешь весь путь! На следующем уроке соберём твой сайт-портфолио от начала до конца.» / “So: branch and push, request, review and comment, fix on the same branch, merge, pull at home. Now you know the whole path! In the next lesson we’ll build your portfolio site from start to finish.”
+**E1.say[1]:** «Demak, branch va push, so'rov, tekshiruv va izoh, tuzatish o'sha branchga, birlashtirish, uyda pull. Siz endi butun yo'lni bilasiz! Keyingi darsda sayt so'rovdagi o'zgarishni hammadan oldin qanday ko'rsatishini bilib olamiz.» / «Итак: ветка и push, запрос, проверка и комментарий, правка в ту же ветку, слияние, дома pull. Теперь ты знаешь весь путь! На следующем уроке узнаем, как сайт показывает правку из запроса раньше, чем её увидят все.» / “So: branch and push, request, review and comment, fix on the same branch, merge, pull at home. Now you know the whole path! In the next lesson we’ll see how a site shows a change from a request before everyone else sees it.”
 **E1.roles:** «branch va push» · «Pull Request — so'rov» · «izoh → o'sha branchga commit» · «Merge, keyin uyda pull» (ru/en — тот же смысл)
-**E1.eyebrow:** «Keyingi dars: Yakuniy loyiha: GitHub Pages saytidagi portfolio» / «Следующий урок: Финальный проект: портфолио на GitHub Pages» / “Next lesson: Final project: a portfolio on GitHub Pages”
+**E1.eyebrow:** «Keyingi dars: Vercel: GitHub'dagi sayt bir bosishda internetda» / «Следующий урок: Vercel: сайт из GitHub одним нажатием» / “Next lesson: Vercel: your GitHub site online in one click”
 
 ## 4. Итог
 passed — правки A–C предлагаю принять.

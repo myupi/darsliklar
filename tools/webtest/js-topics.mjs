@@ -3,8 +3,10 @@
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-export async function jsTopics() {
-  const plan = (await import(pathToFileURL(join(root, 'lessons/javascript/_course.js')).href)).default;
+export async function jsTopics() { return courseTopics('javascript'); }
+// Курс «Git и GitHub» (13.12.2026) — те же правила: темы по частям уроков, финальный проект без тестов.
+export async function courseTopics(course) {
+  const plan = (await import(pathToFileURL(join(root, 'lessons/' + course + '/_course.js')).href)).default;
   const out = [];
   for (const l of plan.lessons) {
     if (l.final) continue;

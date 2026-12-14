@@ -91,7 +91,7 @@ const C = gkC(TX, {
   s1: { eyebrow: P('Repozitoriy', 'Репозиторий', 'Repository'), ask: P("GitHub saytida repozitoriy yaratilishini kuzating", 'Смотри, как создают репозиторий на GitHub', 'Watch a repository being created on GitHub'),
     askDone: P("Bo'sh repozitoriy va uning manzili", 'Пустой репозиторий и его адрес', 'An empty repository and its address') },
   s2: { eyebrow: P('Yarating', 'Создай', 'Create'), ask: P('sayt degan repozitoriy yarating', 'Создай репозиторий sayt', 'Create a repository called sayt'), askDone: P('Repozitoriy tayyor', 'Репозиторий готов', 'The repository is ready'),
-    hints: [P("Ko'rsatkichga qarang: avval New, keyin nom.", 'Смотри на указатель: сначала New, потом имя.', 'Follow the pointer: first New, then the name.'), P('Nomi: sayt. Keyin Create repository.', 'Имя — sayt, потом Create repository.', 'The name is sayt, then Create repository.')] },
+    hints: [P("Ko'rsatkichga qarang: oldin New, keyin nom.", 'Смотри на указатель: сначала New, потом имя.', 'Follow the pointer: first New, then the name.'), P('Nomi: sayt. Keyin Create repository.', 'Имя — sayt, потом Create repository.', 'The name is sayt, then Create repository.')] },
   s3: { eyebrow: P('Ulash va yuborish', 'Связать и отправить', 'Connect and send'), ask: P('remote va push ishini kuzating', 'Смотри, как работают remote и push', 'Watch remote and push at work'),
     askDone: P("Fayllar GitHub saytida", 'Файлы на GitHub', 'The files are on GitHub') },
   s4: { eyebrow: P("Nima bo'ladi?", 'Что будет?', 'What happens?'), askDone: P("push'ni to'g'ri tushundingiz", 'push понят верно', 'You understood push'),

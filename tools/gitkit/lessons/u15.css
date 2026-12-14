@@ -1,0 +1,24 @@
+/* Урок 14: карта пути из семи станций */
+.r28 .g14-map { display: flex; align-items: flex-start; justify-content: space-between; gap: 2px; padding: 8px 10px; background: #fff; border: 1px solid #EEE7E2; border-radius: 14px; flex: none; position: relative; }
+.r28 .g14-map::before { content: ''; position: absolute; left: 24px; right: 24px; top: 21px; height: 2px; background: repeating-linear-gradient(90deg, #E5E7EB 0 6px, transparent 6px 10px); }
+.r28 .g14-st { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; flex: 1; position: relative; z-index: 1; }
+.r28 .g14-st i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #F3F4F6; color: #6B7280; font: 700 12px/1 var(--r-font); font-style: normal; border: 2px solid #fff; }
+.r28 .g14-st i svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.r28 .g14-st span { font: 600 10.5px/1.2 var(--r-font); color: #6B7280; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.r28 .g14-st.is-done i { background: #16A34A; }
+.r28 .g14-st.is-now i { background: #FA4F28; color: #fff; box-shadow: 0 0 0 4px rgba(250, 79, 40, .18); }
+.r28 .g14-st.is-now span { color: #C2410C; }
+.r28 .g14-map.is-big { padding: 18px 14px; flex-wrap: wrap; row-gap: 14px; }
+.r28 .g14-map.is-big::before { top: 33px; }
+.r28 .g14-map.is-big .g14-st i { width: 34px; height: 34px; font-size: 14px; }
+.r28 .g14-map.is-big .g14-st span { font-size: 12.5px; }
+@media (max-width: 760px) {
+  .r28 .g14-map:not(.is-big) .g14-st:not(.is-now) span { visibility: hidden; }
+  .r28 .g14-map:not(.is-big) { padding: 6px 8px 2px; }
+}
+@media (max-width: 760px) {
+  .r28 .g14-conf > .gk-col { display: none; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .r28 .g14-conf .gk-term { min-height: 0; max-height: 24dvh; }
+}

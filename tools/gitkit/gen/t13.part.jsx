@@ -7,9 +7,9 @@ const TX = {
  },
  "ui": {
   "next": {
-   "uz": "Yakuniy loyiha: GitHub Pages saytidagi portfolio",
-   "ru": "Финальный проект: портфолио на GitHub Pages",
-   "en": "Final project: a portfolio on GitHub Pages"
+   "uz": "Vercel: GitHub'dagi sayt bir bosishda internetda",
+   "ru": "Vercel: сайт из GitHub одним нажатием",
+   "en": "Vercel: your GitHub site online in one click"
   },
   "comment": {
    "uz": "Izoh",
@@ -256,9 +256,9 @@ const TX = {
     "en": "At the start I thought a Pull Request was git pull and the change would add itself. Now we know that’s not true. It’s a request: review it and merge it. Nothing is merged until someone taps Merge."
    },
    {
-    "uz": "Demak, branch va push, so'rov, tekshiruv va izoh, tuzatish o'sha branchga, birlashtirish, uyda pull. Siz endi butun yo'lni bilasiz! Keyingi darsda o'z portfolio saytingizni boshidan oxirigacha yig'amiz.",
-    "ru": "Итак: ветка и push, запрос, проверка и комментарий, правка в ту же ветку, слияние, дома pull. Теперь ты знаешь весь путь! На следующем уроке соберём твой сайт-портфолио от начала до конца.",
-    "en": "So: branch and push, request, review and comment, fix on the same branch, merge, pull at home. Now you know the whole path! In the next lesson we’ll build your portfolio site from start to finish."
+    "uz": "Demak, branch va push, so'rov, tekshiruv va izoh, tuzatish o'sha branchga, birlashtirish, uyda pull. Siz endi butun yo'lni bilasiz! Keyingi darsda sayt so'rovdagi o'zgarishni hammadan oldin qanday ko'rsatishini bilib olamiz.",
+    "ru": "Итак: ветка и push, запрос, проверка и комментарий, правка в ту же ветку, слияние, дома pull. Теперь ты знаешь весь путь! На следующем уроке узнаем, как сайт показывает правку из запроса раньше, чем её увидят все.",
+    "en": "So: branch and push, request, review and comment, fix on the same branch, merge, pull at home. Now you know the whole path! In the next lesson we’ll see how a site shows a change from a request before everyone else sees it."
    }
   ],
   "roles": [
@@ -288,9 +288,9 @@ const TX = {
    }
   ],
   "eyebrow": {
-   "uz": "Keyingi dars: Yakuniy loyiha: GitHub Pages saytidagi portfolio",
-   "ru": "Следующий урок: Финальный проект: портфолио на GitHub Pages",
-   "en": "Next lesson: Final project: a portfolio on GitHub Pages"
+   "uz": "Keyingi dars: Vercel: GitHub'dagi sayt bir bosishda internetda",
+   "ru": "Следующий урок: Vercel: сайт из GitHub одним нажатием",
+   "en": "Next lesson: Vercel: your GitHub site online in one click"
   }
  }
 };
