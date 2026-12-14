@@ -6932,24 +6932,24 @@ const TX = {
  "s2": {
   "steps": [
    {
-    "uz": "GitHub saytida tekin xizmat bor: GitHub Pages. U repozitoriydagi fayllardan haqiqiy sayt yasaydi. Settings, ya'ni sozlamalarni ochamiz va Pages bo'limini tanlaymiz.",
-    "ru": "На GitHub есть бесплатная служба — GitHub Pages. Она делает из файлов репозитория настоящий сайт. Открываем Settings — настройки — и выбираем раздел Pages.",
-    "en": "GitHub has a free service: GitHub Pages. It turns the files in a repository into a real site. We open Settings and choose the Pages section."
+    "uz": "GitHub'da tekin xizmat bor: GitHub Pages. U repozitoriy fayllaridan haqiqiy sayt yasaydi. Settings, ya'ni sozlamalar degani, keyin Pages.",
+    "ru": "На GitHub есть бесплатный сервис — GitHub Pages. Он делает из файлов репозитория настоящий сайт. Settings, то есть настройки, потом Pages.",
+    "en": "GitHub has a free service: GitHub Pages. It turns a repository's files into a real site. Settings, then Pages."
    },
    {
-    "uz": "Ro'yxatdan main degan branch va bosh papkani tanlaymiz. Save tugmasini bosamiz.",
-    "ru": "В списке выбираем ветку main и корневую папку. Нажимаем Save.",
-    "en": "From the list we choose the main branch and the root folder. We tap Save."
+    "uz": "main branch va bosh papka, keyin Save.",
+    "ru": "Ветка main и корневая папка, потом Save.",
+    "en": "The main branch and the root folder, then Save."
    },
    {
-    "uz": "Sariq nuqta: sayt yig'ilmoqda. Bir daqiqadan keyin yashil belgi va havola paydo bo'ldi.",
-    "ru": "Жёлтая точка — сайт собирается. Через минуту появились зелёная галочка и ссылка.",
-    "en": "A yellow dot: the site is building. A minute later a green tick and a link appeared."
+    "uz": "Sariq nuqta: sayt yig'ilmoqda. Mana yashil belgi va havola.",
+    "ru": "Жёлтая точка: сайт собирается. Вот зелёная галочка и ссылка.",
+    "en": "A yellow dot: the site is building. Here's the green tick and the link."
    },
    {
-    "uz": "Havolani ochamiz… Mana, saytimiz internetda! Endi uni do'stlar ham, ota-onangiz ham ochadi.",
-    "ru": "Открываем ссылку… Вот наш сайт в интернете! Теперь его откроют и друзья, и родители.",
-    "en": "We open the link… There’s our site on the internet! Now your friends and parents can open it too."
+    "uz": "Havolani ochamiz… Saytimiz internetda! Endi uni hamma ochadi.",
+    "ru": "Открываем ссылку… Наш сайт в интернете! Теперь его откроет кто угодно.",
+    "en": "We open the link… Our site is on the internet! Now anyone can open it."
    }
   ],
   "help": [
@@ -10634,7 +10634,8 @@ const GH_UI = {
   recent: 'had recent pushes', compare: 'Compare & pull request', base: 'base:', cmp: 'compare:', title: 'Add a title', desc: 'Add a description', createPr: 'Create pull request',
   open: 'Open', merged: 'Merged', conv: 'Conversation', files: 'Files changed', mergeBtn: 'Merge pull request', confirm: 'Confirm merge', delBr: 'Delete branch',
   wants: 'wants to merge', into: 'into', from: 'from', commented: 'commented', mergedT: 'merged commit', clone: 'Clone', https: 'HTTPS', copied: 'Copied!',
-  authT: 'Authorize Visual Studio Code', authD: 'Visual Studio Code by GitHub wants to access your kodi account', authorize: 'Authorize Visual Studio Code',
+  authT: 'Authorize Git Credential Manager', authD: 'Git Credential Manager by git-ecosystem wants to access your kodi account', authorize: 'Authorize git-ecosystem',
+  authOk: 'Authentication Succeeded', authOkD: 'You may now close this tab and return to the application.',
   vsT: "The extension 'GitHub' wants to sign in using GitHub.", allow: 'Allow', cancel: 'Cancel', nf: '404', nfD: "There isn't a GitHub Pages site here.", deployed: 'deployed'
 };
 // Окно GitHub одно в сцене (колонка gk-wide, 12.12.2026, заказчик: «почему браузер, где он стоит один, такой маленький»):
@@ -10680,7 +10681,7 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
       {children}{pt === id ? <i className="gk-ptr" aria-hidden="true" /> : null}
     </button>
   );
-  const addr = page === 'site' ? GH_PAGES(S, name) : page === 'home' || page === 'new' ? 'github.com' + (page === 'new' ? '/new' : '') : 'github.com/' + user + '/' + name + (page === 'pages' ? '/settings/pages' : page === 'prnew' ? '/compare' : page === 'pr' ? '/pull/' + (V.pr || 1) : '');
+  const addr = page === 'auth' ? 'github.com/login/oauth/authorize' : page === 'authok' ? '127.0.0.1:52186' : page === 'site' ? GH_PAGES(S, name) : page === 'home' || page === 'new' ? 'github.com' + (page === 'new' ? '/new' : '') : 'github.com/' + user + '/' + name + (page === 'pages' ? '/settings/pages' : page === 'prnew' ? '/compare' : page === 'pr' ? '/pull/' + (V.pr || 1) : '');
   const tip = name ? gkHubTip(S, name, V.view || 'main') : null;
   const files = name ? gkHubFiles(S, name, V.view || 'main') : {};
   const nC = name ? gkHubCount(S, name, V.view || 'main') : 0;
@@ -10689,7 +10690,7 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
     <div className="gh-top">
       <span className="gh-hb"><GhLine d="M2 4h12M2 8h12M2 12h12" /></span>
       <GhIco k="cat" />
-      {name && page !== 'home' && page !== 'new' ? <span className="gh-crumb"><b>{user}</b> / <b>{name}</b></span> : <span className="gh-crumb"><b>Dashboard</b></span>}
+      {page === 'auth' || page === 'authok' ? <span className="gh-crumb" /> : name && page !== 'home' && page !== 'new' ? <span className="gh-crumb"><b>{user}</b> / <b>{name}</b></span> : <span className="gh-crumb"><b>Dashboard</b></span>}
       <span className="gh-hs"><GhLine d="M10.5 10.5L14 14M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0z" /><span>Type <kbd>/</kbd> to search</span></span>
       <span className="gh-hb"><GhLine d="M8 3v10M3 8h10" /></span>
       <span className="gh-hb"><GhLine d="M4 11V7a4 4 0 0 1 8 0v4l1.2 1.2H2.8zM6.5 14a1.5 1.5 0 0 0 3 0" /></span>
@@ -10843,6 +10844,14 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
         </div>
       );
     }
+  } else if (page === 'authok') {
+    body = (
+      <div className="gh-pad gh-auth">
+        <GhIco k="cat" />
+        <b className="gh-h2">{GH_UI.authOk}</b>
+        <span className="gh-muted">{GH_UI.authOkD}</span>
+      </div>
+    );
   } else if (page === 'auth') {
     body = (
       <div className="gh-pad gh-auth">
@@ -10859,7 +10868,7 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
       <div className="gh-chrome"><span className="gh-tabn"><GhIco k="cat" />GitHub</span><span className="gh-addr">{addr}</span></div>
       <div className="gh-body" ref={box}>
         {head}
-        {page !== 'home' && page !== 'new' && page !== 'auth' ? tabs : null}
+        {page !== 'home' && page !== 'new' && page !== 'auth' && page !== 'authok' ? tabs : null}
         {body}
       </div>
     </div>
@@ -10878,7 +10887,7 @@ function GVsSign({ on, pt, press }) {
 // Шаги показа на GitHub (GkShow script): ctx.hub = { page, v, pt, press, vs }
 const ghSet = (o, wait) => ({ act: (t, ctx) => {
   const h = ctx.hub || {};
-  ctx.hub = Object.assign({}, h, o.page ? { page: o.page } : {}, 'vs' in o ? { vs: o.vs } : {}, { v: Object.assign({}, h.v, o.v || {}), pt: 'pt' in o ? o.pt : h.pt, press: !!o.press });
+  ctx.hub = Object.assign({}, h, o.page ? { page: o.page } : {}, 'vs' in o ? { vs: o.vs } : {}, 'gcm' in o ? { gcm: o.gcm } : {}, 'typing' in o ? { typing: o.typing } : {}, { v: Object.assign({}, h.v, o.v || {}), pt: 'pt' in o ? o.pt : h.pt, press: !!o.press });
   if (o.S) t.set(o.S(t.get()));
 }, wait: wait || 500 });
 const ghClick = (pt, after, wait) => [ghSet({ pt: pt }, 800), ghSet({ pt: pt, press: true }, 450), ghSet(Object.assign({ pt: null }, after || {}), wait || 600)];
@@ -11012,7 +11021,11 @@ function GkShow({ p, cfg }) {
     return { wait: (s.wait || 400) * gkMs() };
   });
   const first = cfg.script && cfg.script[0] && cfg.script[0].say !== undefined ? cfg.script[0] : null;
-  const [speaker, say, spoken, sayNow] = useVoice([{ text: first ? gkAt(c.steps, first.say) : (c.say ? gkAt(c.say, 0) : c.steps[0]), pose: (first && first.pose) || 'explain' }]);
+  // 14.12.2026: показ, который начинается с команды, раньше сначала произносил steps[0], а потом тот же
+  // { say: 0 } ещё раз — ученик слышал первую реплику дважды. Теперь такой показ начинает молча:
+  // сразу команда, реплики — на своих местах в сценарии. Пройденный экран — как раньше.
+  const silent0 = !first && !solved && (cfg.script || []).some((s) => s.say !== undefined);
+  const [speaker, say, spoken, sayNow] = useVoice(silent0 ? [] : [{ text: first ? gkAt(c.steps, first.say) : (c.say ? gkAt(c.say, 0) : c.steps[0]), pose: (first && first.pose) || 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: (first ? lines.slice(1) : lines).concat([{ act: () => put({ done: true }) }]) });
   const canGo = useAdvanceGate(solved || demo.done, spoken);
   const help = useGkHelp(c.help);

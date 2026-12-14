@@ -7019,9 +7019,9 @@ const TX = {
  "s3": {
   "steps": [
    {
-    "uz": "Avval Gitga GitHub manzilini aytamiz: git remote add origin va manzil. Manzilni GitHub sahifasidan nusxalab olamiz. origin shu manzilning qisqa nomi.",
-    "ru": "Сначала скажем Git адрес GitHub: git remote add origin и адрес. Адрес копируем со страницы GitHub. origin — короткое имя этого адреса.",
-    "en": "First we tell Git the GitHub address: git remote add origin and the address. We copy the address from the GitHub page. origin is a short name for that address."
+    "uz": "Avval Gitga GitHub manzilini aytamiz: git remote add origin va manzil. origin, ya'ni shu manzilning qisqa nomi degani.",
+    "ru": "Сначала скажем Git адрес GitHub: git remote add origin и адрес. origin — короткое имя этого адреса.",
+    "en": "First we tell Git the GitHub address: git remote add origin and the address. origin is the short name for that address."
    },
    {
     "uz": "Endi yuboramiz: git push, minus u, origin, main. Push, ya'ni yuborish degani. Birinchi marta VS Code GitHub saytiga kirishni so'raydi. Brauzerda ruxsat beramiz. Parolni terminalga yozmaymiz: bu usul ikki ming yigirma birinchi yildan beri ishlamaydi.",
@@ -7034,9 +7034,9 @@ const TX = {
     "en": "Look! The circles flew over to GitHub. We refresh the page: the files and all four commits are there."
    },
    {
-    "uz": "Yana bitta muhim narsa. Commit ostidagi pochta hammaga ko'rinadi. Shuning uchun GitHub sozlamalarida pochtani yashirib, GitHub bergan maxsus pochtani git config buyrug'i bilan yozamiz.",
-    "ru": "И ещё важное. Почта под каждым commit видна всем. Поэтому в настройках GitHub почту скрывают, а специальную почту от GitHub записывают через git config.",
-    "en": "One more important thing. The email under each commit is visible to everyone. So you hide your email in GitHub settings and set the special address GitHub gives you with git config."
+    "uz": "Commit ostidagi pochta hammaga ko'rinadi. Shuning uchun GitHub bergan maxsus pochtani git config bilan yozamiz.",
+    "ru": "Почта под commit видна всем. Поэтому записываем через git config специальную почту от GitHub.",
+    "en": "The email under a commit is visible to everyone. So we set the special email GitHub gives us with git config."
    }
   ]
  },
@@ -11084,7 +11084,11 @@ function GkShow({ p, cfg }) {
     return { wait: (s.wait || 400) * gkMs() };
   });
   const first = cfg.script && cfg.script[0] && cfg.script[0].say !== undefined ? cfg.script[0] : null;
-  const [speaker, say, spoken, sayNow] = useVoice([{ text: first ? gkAt(c.steps, first.say) : (c.say ? gkAt(c.say, 0) : c.steps[0]), pose: (first && first.pose) || 'explain' }]);
+  // 14.12.2026: показ, который начинается с команды, раньше сначала произносил steps[0], а потом тот же
+  // { say: 0 } ещё раз — ученик слышал первую реплику дважды. Теперь такой показ начинает молча:
+  // сразу команда, реплики — на своих местах в сценарии. Пройденный экран — как раньше.
+  const silent0 = !first && !solved && (cfg.script || []).some((s) => s.say !== undefined);
+  const [speaker, say, spoken, sayNow] = useVoice(silent0 ? [] : [{ text: first ? gkAt(c.steps, first.say) : (c.say ? gkAt(c.say, 0) : c.steps[0]), pose: (first && first.pose) || 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: (first ? lines.slice(1) : lines).concat([{ act: () => put({ done: true }) }]) });
   const canGo = useAdvanceGate(solved || demo.done, spoken);
   const help = useGkHelp(c.help);
@@ -11845,67 +11849,69 @@ const C = gkC(TX, {
     ask: P("GitHub'da hisob qanday ochilishini kuzating", 'Смотри, как открыть аккаунт на GitHub', 'Watch how to open a GitHub account'),
     askDone: P("Hisob tayyor: kodi", 'Аккаунт готов: kodi', 'The account is ready: kodi'),
     steps: [
-      P("GitHub'da hisob ochishni boshidan oxirigacha ko'ramiz. Esingizda bo'lsin: GitHub'da o'n uch yoshdan ro'yxatdan o'tiladi. Kichikroq bo'lsangiz, ota-onangiz yoki ustozingiz bilan birga oching. Brauzerga github.com deb yozamiz.",
-        'Посмотрим регистрацию на GitHub от начала до конца. Помни: на GitHub регистрируются с тринадцати лет. Если тебе меньше, открывай аккаунт вместе с родителями или учителем. Пишем в браузере github.com.',
-        "Let's watch signing up for GitHub from start to finish. Remember: GitHub accounts are for ages thirteen and up. If you're younger, open one together with a parent or teacher. We type github.com in the browser."),
-      P("Bu GitHub'ning bosh sahifasi. O'ng tepada Sign up tugmasi bor. Sign up ro'yxatdan o'tish degani. Shuni bosamiz.",
-        'Это главная страница GitHub. Справа вверху кнопка Sign up, то есть регистрация. Нажимаем её.',
-        "This is GitHub's home page. At the top right there's the Sign up button. We press it."),
-      P("Birinchi qator: email, ya'ni elektron pochta degani. Haqiqiy pochtangizni yozing, chunki unga kod keladi.",
-        'Первая строка: email, то есть электронная почта. Пиши настоящую почту: на неё придёт код.',
-        'The first field: email. Type your real email, because a code will come to it.'),
-      P("Ikkinchi qator: parol. Kamida o'n besh belgi bo'lsin yoki raqam va kichik harf bilan kamida sakkiz belgi. Parolni hech kimga aytmang.",
-        'Вторая строка: пароль. Минимум пятнадцать знаков или восемь знаков с цифрой и маленькой буквой. Пароль никому не говори.',
-        'The second field: the password. At least fifteen characters, or at least eight with a number and a lowercase letter. Never tell your password to anyone.'),
-      P("Uchinchi qator: username, ya'ni GitHub'dagi ismingiz degani. U saytingiz manzilida ham turadi: kodi.github.io. Ism band bo'lsa, GitHub aytadi va boshqasini tanlaysiz.",
-        'Третья строка: username, то есть твоё имя на GitHub. Оно будет и в адресе сайта: kodi.github.io. Если имя занято, GitHub скажет, и ты выберешь другое.',
-        "The third field: the username, your name on GitHub. It will also be in your site's address: kodi.github.io. If the name is taken, GitHub tells you and you pick another."),
-      P("Mamlakatni tanlaymiz: Uzbekistan. Keyin Create account tugmasini bosamiz. Create account hisob yaratish degani.",
-        'Выбираем страну: Uzbekistan. Потом нажимаем Create account, то есть «создать аккаунт».',
-        'We pick the country: Uzbekistan. Then we press Create account.'),
-      P("GitHub siz robot emasligingizni tekshiradi. Kichik topishmoq chiqadi, masalan, rasmni qo'l tomonga burish. Uni o'zingiz yechasiz.",
-        'GitHub проверяет, что ты не робот. Появится маленькая загадка, например повернуть картинку в сторону руки. Её решаешь сам.',
-        "GitHub checks that you're not a robot. A small puzzle appears, for example turning a picture towards the hand. You solve it yourself."),
-      P("Pochtangizga sakkiz raqamli kod keldi. Pochtani ochib, kodni shu yerga yozamiz.",
-        'На почту пришёл код из восьми цифр. Открываем почту и пишем код сюда.',
-        'An eight-digit code came to your email. We open the email and type the code here.'),
-      P("Hisob tayyor! Endi kiramiz: Sign in sahifasida username va parol yoziladi.",
-        'Аккаунт готов! Теперь входим: на странице Sign in пишем username и пароль.',
-        'The account is ready! Now we sign in: on the Sign in page we type the username and password.'),
-      P("Mana, GitHub'dagi uyingiz: Dashboard, ya'ni boshqaruv paneli degani. Hozircha bo'sh. Chapdagi yashil New tugmasi bilan birinchi repozitoriyni yaratamiz.",
-        'Вот твой дом на GitHub: Dashboard, то есть панель. Пока пусто. Зелёной кнопкой New слева создадим первый репозиторий.',
-        "Here's your home on GitHub: the Dashboard. It's empty for now. With the green New button on the left we'll create the first repository.")
+      P("GitHub'da hisob ochamiz. Esingizda bo'lsin: GitHub o'n uch yoshdan. Kichikroq bo'lsangiz, ota-onangiz yoki ustozingiz bilan oching.",
+        'Открываем аккаунт на GitHub. Помни: GitHub — с тринадцати лет. Если тебе меньше, открывай вместе с родителями или учителем.',
+        "We're opening a GitHub account. Remember: GitHub is for ages thirteen and up. If you're younger, do it with a parent or teacher."),
+      P("Sign up tugmasini bosamiz, ya'ni ro'yxatdan o'tamiz.",
+        'Жмём Sign up, то есть «регистрация».',
+        'We press Sign up.'),
+      P("Email, ya'ni pochta degani: haqiqiy pochtangizni yozing, unga kod keladi.",
+        'Email, то есть почта: пиши настоящую, на неё придёт код.',
+        'Email: type your real one, a code will come to it.'),
+      P("Parol: kamida o'n besh belgi yoki raqam va kichik harf bilan sakkiz belgi. Uni hech kimga aytmang.",
+        'Пароль: минимум пятнадцать знаков или восемь с цифрой и маленькой буквой. Никому его не говори.',
+        'The password: at least fifteen characters, or eight with a number and a lowercase letter. Never tell anyone.'),
+      P("Username, ya'ni GitHub'dagi ismingiz degani. U sayt manzilida ham turadi: kodi.github.io.",
+        'Username, то есть твоё имя на GitHub. Оно будет и в адресе сайта: kodi.github.io.',
+        "The username, your name on GitHub. It's also in your site's address: kodi.github.io."),
+      P("Mamlakat, keyin Create account, ya'ni hisob yaratish degani.",
+        'Страна, потом Create account, то есть «создать аккаунт».',
+        'The country, then Create account.'),
+      P("GitHub robot emasligingizni tekshiradi: kichik topishmoqni o'zingiz yechasiz.",
+        'GitHub проверяет, что ты не робот: маленькую загадку решаешь сам.',
+        "GitHub checks you're not a robot: you solve a small puzzle yourself."),
+      P('Pochtaga sakkiz raqamli kod keldi. Uni shu yerga yozamiz.',
+        'На почту пришёл код из восьми цифр. Пишем его сюда.',
+        'An eight-digit code came to your email. We type it here.'),
+      P('Hisob tayyor! Sign in sahifasida username va parol bilan kiramiz.',
+        'Аккаунт готов! Входим на странице Sign in: username и пароль.',
+        'The account is ready! We sign in with the username and password.'),
+      P("Mana Dashboard, ya'ni boshqaruv paneli degani: GitHub'dagi uyingiz. New tugmasi bilan birinchi repozitoriyni yaratamiz.",
+        'Вот Dashboard, то есть твой дом на GitHub. Кнопкой New создадим первый репозиторий.',
+        "Here's the Dashboard, your home on GitHub. With the New button we'll create the first repository.")
     ],
     help: [
       P("Ko'rsatkichni kuzating: qaysi qatorga nima yozilyapti.", 'Следи за указателем: что пишут в какую строку.', 'Follow the pointer: what goes into which field.'),
-      P("Ro'yxatdan o'tish: email, parol, username, mamlakat, tekshiruv, pochtadagi kod.", 'Регистрация: почта, пароль, username, страна, проверка, код из почты.', 'Signing up: email, password, username, country, the check, the code from your email.'),
+      P("Ro'yxatdan o'tish: email, parol, username (band bo'lsa, boshqasini tanlaysiz), mamlakat, tekshiruv, pochtadagi kod.",
+        'Регистрация: почта, пароль, username (если занято — выбираешь другое), страна, проверка, код из почты.',
+        "Signing up: email, password, username (if it's taken, pick another), country, the check, the code from your email."),
       P("Yangi o'yinga kirishga o'xshaydi: oldin hisob ochasiz, keyin o'z ismingiz bilan kirasiz.", 'Как в новой игре: сначала создаёшь аккаунт, потом входишь под своим именем.', 'Like a new game: first you create an account, then you sign in with your name.')
     ] },
   st: { eyebrow: P("GitHub bilan tanishuv", 'Знакомство с GitHub', 'Meeting GitHub'),
     ask: P("GitHub'ning kerakli joylarini kuzating", 'Смотри, где что лежит на GitHub', 'Watch where things are on GitHub'),
     askDone: P("Profil, repozitoriy, commitlar", 'Профиль, репозиторий, коммиты', 'Profile, repository, commits'),
     steps: [
-      P("Repozitoriyimiz GitHub'da. Endi atrofni ko'rib chiqamiz. Tepada chapda menyu, mushuk belgisi bosh sahifaga qaytaradi, o'rtada qidiruv.",
-        'Наш репозиторий на GitHub. Теперь осмотримся. Вверху слева меню, значок-кот возвращает на главную, посередине поиск.',
-        "Our repository is on GitHub. Now let's look around. At the top left there's the menu, the cat icon takes you home, and search is in the middle."),
-      P("O'ngda plyus: yangi repozitoriy shu yerdan ham ochiladi. Qo'ng'iroqcha esa xabarlar: kimdir izoh yozsa, shu yerda ko'rinadi.",
-        'Справа плюс: новый репозиторий можно создать и отсюда. А колокольчик — это уведомления: если кто-то напишет комментарий, он появится здесь.',
-        'On the right, the plus: you can create a new repository from here too. The bell is notifications: if someone writes a comment, it shows up here.'),
-      P("Eng o'ngdagi rasm sizniki. Bossak, menyu ochiladi: profil, repozitoriylar, sozlamalar va Sign out, ya'ni chiqish degani. Your profile'ni bosamiz.",
-        'Картинка справа — это ты. Нажмём — откроется меню: профиль, репозитории, настройки и Sign out, то есть выход. Нажимаем Your profile.',
-        'The picture at the far right is you. Press it and a menu opens: profile, repositories, settings and Sign out. We press Your profile.'),
-      P("Bu profilingiz: rasm, ism va repozitoriylar. Yashil kvadratchalar commit qilgan kunlaringiz. Qancha ko'p ishlasangiz, shuncha yashil bo'ladi.",
-        'Это твой профиль: фото, имя и репозитории. Зелёные квадратики — дни, когда ты делал commit. Чем больше работаешь, тем зеленее.',
-        'This is your profile: picture, name and repositories. The green squares are the days you made commits. The more you work, the greener it gets.'),
-      P("sayt repozitoriyi ochildi. Tepada bo'limlar ko'p, lekin bizga uchtasi kerak: Code, Pull requests va Settings.",
-        'Открылся репозиторий sayt. Вверху много разделов, но нам нужны три: Code, Pull requests и Settings.',
-        'The sayt repository is open. There are many sections at the top, but we need three: Code, Pull requests and Settings.'),
-      P("Pastda fayllar, har birining yonida uni o'zgartirgan oxirgi commit nomi. O'ngda commitlar soni: bossak, butun Tarix chiqadi, xuddi git log kabi.",
-        'Ниже файлы, у каждого — подпись последнего commit, который его менял. Справа число commits: нажмём — откроется вся история, как git log.',
-        'Below are the files, each with the message of the last commit that changed it. On the right, the number of commits: press it and the whole history opens, just like git log.'),
-      P("Mana, hamma commitlar nomi bilan. Yashil Code tugmasi repozitoriy manzilini beradi, Settings ichidagi Pages esa saytni internetga chiqaradi. Buni keyingi darsda qilamiz.",
-        'Вот все commits с подписями. Зелёная кнопка Code даёт адрес репозитория, а Pages внутри Settings выкладывает сайт в интернет. Это сделаем на следующем уроке.',
-        'Here are all the commits with their messages. The green Code button gives the repository address, and Pages inside Settings puts the site on the internet. We will do that in the next lesson.')
+      P("Endi GitHub'ni aylanib chiqamiz. Tepada menyu, mushuk belgisi bosh sahifaga qaytaradi, o'rtada qidiruv.",
+        'Теперь осмотримся на GitHub. Вверху меню, значок-кот ведёт на главную, посередине поиск.',
+        "Now let's look around GitHub. At the top: the menu, the cat icon takes you home, search in the middle."),
+      P("Plyus yangi repozitoriy ochadi, qo'ng'iroqcha esa xabarlar.",
+        'Плюс создаёт новый репозиторий, а колокольчик — уведомления.',
+        'The plus creates a new repository, and the bell is notifications.'),
+      P("O'ngdagi rasm sizniki: profil, sozlamalar va Sign out, ya'ni chiqish degani. Your profile'ni bosamiz.",
+        'Картинка справа — это ты: профиль, настройки и Sign out, то есть выход. Жмём Your profile.',
+        'The picture on the right is you: profile, settings and Sign out. We press Your profile.'),
+      P('Profilda yashil kvadratchalar commit qilgan kunlaringiz.',
+        'В профиле зелёные квадратики — дни, когда ты делал commit.',
+        'On the profile, the green squares are the days you made commits.'),
+      P("sayt repozitoriyida bizga uchta bo'lim kerak: Code, Pull requests va Settings.",
+        'В репозитории sayt нам нужны три раздела: Code, Pull requests и Settings.',
+        'In the sayt repository we need three sections: Code, Pull requests and Settings.'),
+      P('Fayllar yonida oxirgi commit nomi. Commitlar sonini bossak, butun Tarix chiqadi, xuddi git log kabi.',
+        'У файлов подпись последнего commit. Нажмём число commits — откроется вся история, как git log.',
+        "Next to the files is the last commit's message. Press the number of commits and the whole history opens, like git log."),
+      P('Mana hamma commitlar. Saytni internetga Settings ichidagi Pages chiqaradi, buni keyingi darsda qilamiz.',
+        'Вот все commits. Сайт в интернет выкладывает Pages внутри Settings — это на следующем уроке.',
+        "Here are all the commits. Pages inside Settings puts the site online; we'll do that next lesson.")
     ],
     help: [
       P("Ko'rsatkich qayerda turganiga qarang.", 'Смотри, где стоит указатель.', 'Look where the pointer is.'),
@@ -11913,12 +11919,12 @@ const C = gkC(TX, {
       P("Yangi maktabga kelgan birinchi kunga o'xshaydi: yo'laklarni aylanib, nima qayerdaligini bilib olasiz.", 'Как первый день в новой школе: обходишь коридоры и запоминаешь, где что.', 'Like the first day at a new school: you walk the halls and learn where everything is.')
     ] },
   s3: { steps: [TX.s3.steps[0],
-    P("Endi yuboramiz: git push, minus u, origin, main. Push, ya'ni yuborish degani. Lekin birinchi marta Git so'raydi: bu GitHub hisobi kimniki? GitHub hisobini Gitga bir marta ulaymiz.",
-      'Теперь отправляем: git push, минус u, origin, main. Push значит «отправить». Но в первый раз Git спросит: чей это аккаунт GitHub? Привяжем аккаунт GitHub к Git один раз.',
-      "Now we send it: git push, minus u, origin, main. Push means send. But the first time, Git asks: whose GitHub account is this? We connect the GitHub account to Git once."),
-    P("Mana, Git Credential Manager oynasi chiqdi. U Git bilan birga o'rnatilgan, GitHub'ga kirishni eslab qoladi. Sign in with your browser tugmasini bosamiz. Brauzerda GitHub ruxsat so'raydi: Authorize tugmasini bosamiz. Parolni terminalga yozmaymiz: bu usul ikki ming yigirma birinchi yildan beri ishlamaydi. Bir marta ulasangiz, Git boshqa so'ramaydi.",
-      'Вот окно Git Credential Manager. Он поставился вместе с Git и запоминает вход в GitHub. Нажимаем Sign in with your browser. В браузере GitHub просит разрешения: нажимаем Authorize. Пароль в терминал не пишем: так не работает с 2021 года. Привязали один раз, и больше Git не спрашивает.',
-      "Here's the Git Credential Manager window. It was installed together with Git and remembers your GitHub sign-in. We press Sign in with your browser. In the browser GitHub asks for permission: we press Authorize. We don't type a password into the terminal: that hasn't worked since 2021. Connect once, and Git won't ask again."),
+    P("Endi git push, minus u, origin, main. Push, ya'ni yuborish degani. Birinchi marta Git so'raydi: GitHub hisobi kimniki?",
+        'Теперь git push, минус u, origin, main. Push — значит «отправить». В первый раз Git спросит: чей это аккаунт GitHub?',
+        'Now git push, minus u, origin, main. Push means send. The first time, Git asks: whose GitHub account is this?'),
+    P("Git Credential Manager oynasi: Sign in with your browser, keyin brauzerda Authorize. Parolni terminalga yozmaymiz. Bir marta ulasangiz, Git boshqa so'ramaydi.",
+        'Окно Git Credential Manager: Sign in with your browser, потом в браузере Authorize. Пароль в терминал не пишем. Привязал один раз — Git больше не спросит.',
+        "The Git Credential Manager window: Sign in with your browser, then Authorize in the browser. We don't type a password into the terminal. Connect once, and Git won't ask again."),
     TX.s3.steps[2], TX.s3.steps[3]] },
   s1: { eyebrow: P('Repozitoriy', 'Репозиторий', 'Repository'), ask: P("GitHub saytida repozitoriy yaratilishini kuzating", 'Смотри, как создают репозиторий на GitHub', 'Watch a repository being created on GitHub'),
     askDone: P("Bo'sh repozitoriy va uning manzili", 'Пустой репозиторий и его адрес', 'An empty repository and its address') },

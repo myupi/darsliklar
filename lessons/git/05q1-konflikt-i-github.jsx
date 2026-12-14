@@ -6927,14 +6927,14 @@ const TX = {
  "s2": {
   "steps": [
    {
-    "uz": "Avval git status. Git aytyapti: index.html faylini ikkala branch ham o'zgartirgan. Terminal boshida esa merging so'zi: birlashtirish hali tugamagan.",
-    "ru": "Сначала git status. Git говорит: index.html изменили обе ветки. А в начале строки слово MERGING: слияние ещё не закончено.",
-    "en": "First, git status. Git says both branches changed index.html. And the start of the line says MERGING: the merge isn’t finished yet."
+    "uz": "git status: index.html'ni ikkala branch o'zgartirgan. Boshidagi merging so'zi: birlashtirish hali tugamagan.",
+    "ru": "git status: index.html изменили обе ветки. Слово MERGING в начале строки: слияние ещё не закончено.",
+    "en": "git status: both branches changed index.html. MERGING at the start of the line: the merge isn't finished."
    },
    {
-    "uz": "Faylni ochamiz. Kichik belgilar qatoridan keyin bizdagi versiya, ya'ni main ustidagisi: Kodi sayti. Tenglik belgilari ikkalasini ajratib turadi.",
-    "ru": "Откроем файл. После строки со знаками «меньше» идёт наша версия, то есть с main: «Kodi sayti». Знаки «равно» разделяют их.",
-    "en": "Let’s open the file. After the line of less-than signs comes our version, the one on main: Kodi sayti. The equals signs separate the two."
+    "uz": "Faylda kichik belgilardan keyin bizning versiya, main'dagi: Kodi sayti. Tenglik belgilari ajratib turadi.",
+    "ru": "В файле после знаков «меньше» наша версия, с main: «Kodi sayti». Знаки «равно» разделяют.",
+    "en": "In the file, after the less-than signs is our version, from main: Kodi sayti. The equals signs separate them."
    },
    {
     "uz": "Katta belgilar qatorigacha kelayotgan versiya, sarlavha degan branch tomondan: Kodi olami.",
@@ -6942,9 +6942,9 @@ const TX = {
     "en": "Up to the line of greater-than signs is the incoming version, from the sarlavha branch: Kodi olami."
    },
    {
-    "uz": "Nimaga aynan shu yerda? Chunki ikkala branch bitta qatorni o'zgartirdi. Futer faqat bitta joyda o'zgargan edi, uni Git o'zi birlashtirdi. Konflikt, ya'ni to'qnashuv degani: Git qaysi birini qoldirishni bilmaydi va sizdan so'raydi.",
-    "ru": "Почему именно здесь? Потому что обе ветки поменяли одну строку. Футер менялся только в одном месте — его Git слил сам. Конфликт — это столкновение: Git не знает, что оставить, и спрашивает тебя.",
-    "en": "Why right here? Because both branches changed the same line. The footer changed in only one place, so Git merged it by itself. A conflict is a clash: Git doesn’t know which one to keep, so it asks you."
+    "uz": "Ikkala branch bitta qatorni o'zgartirdi, futerni esa Git o'zi birlashtirdi. Konflikt, ya'ni to'qnashuv degani: Git qaysi birini qoldirishni bilmaydi va sizdan so'raydi.",
+    "ru": "Обе ветки поменяли одну строку, а футер Git слил сам. Конфликт, то есть столкновение: Git не знает, что оставить, и спрашивает тебя.",
+    "en": "Both branches changed the same line, and Git merged the footer by itself. A conflict, that is, a clash: Git doesn't know which to keep, so it asks you."
    }
   ],
   "help": [
@@ -10708,7 +10708,11 @@ function GkShow({ p, cfg }) {
     return { wait: (s.wait || 400) * gkMs() };
   });
   const first = cfg.script && cfg.script[0] && cfg.script[0].say !== undefined ? cfg.script[0] : null;
-  const [speaker, say, spoken, sayNow] = useVoice([{ text: first ? gkAt(c.steps, first.say) : (c.say ? gkAt(c.say, 0) : c.steps[0]), pose: (first && first.pose) || 'explain' }]);
+  // 14.12.2026: показ, который начинается с команды, раньше сначала произносил steps[0], а потом тот же
+  // { say: 0 } ещё раз — ученик слышал первую реплику дважды. Теперь такой показ начинает молча:
+  // сразу команда, реплики — на своих местах в сценарии. Пройденный экран — как раньше.
+  const silent0 = !first && !solved && (cfg.script || []).some((s) => s.say !== undefined);
+  const [speaker, say, spoken, sayNow] = useVoice(silent0 ? [] : [{ text: first ? gkAt(c.steps, first.say) : (c.say ? gkAt(c.say, 0) : c.steps[0]), pose: (first && first.pose) || 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: (first ? lines.slice(1) : lines).concat([{ act: () => put({ done: true }) }]) });
   const canGo = useAdvanceGate(solved || demo.done, spoken);
   const help = useGkHelp(c.help);

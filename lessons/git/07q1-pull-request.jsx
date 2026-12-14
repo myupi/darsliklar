@@ -6927,24 +6927,24 @@ const TX = {
  "s2": {
   "steps": [
    {
-    "uz": "Avval sinfdoshim nima qilganini ko'ramiz. U galereya degan branch ochdi, commit qildi va bu branchni GitHub saytiga yubordi.",
-    "ru": "Сначала посмотрим, что сделал одноклассник. Он создал ветку galereya, сделал commit и отправил эту ветку на GitHub.",
-    "en": "First let’s see what my classmate did. He made a branch called galereya, committed, and sent that branch to GitHub."
+    "uz": "Sinfdoshim galereya degan branch ochdi, commit qildi va uni GitHub'ga yubordi.",
+    "ru": "Одноклассник открыл ветку galereya, сделал commit и отправил её на GitHub.",
+    "en": "My classmate opened a galereya branch, committed and sent it to GitHub."
    },
    {
-    "uz": "GitHub yangi branchni ko'rdi va sariq yozuvda taklif qilyapti: Compare and pull request. Bosamiz.",
-    "ru": "GitHub увидел новую ветку и предлагает в жёлтой полосе: Compare & pull request. Нажимаем.",
-    "en": "GitHub saw the new branch and offers it in the yellow bar: Compare & pull request. We tap it."
+    "uz": "GitHub sariq yozuvda taklif qilyapti: Compare and pull request. Bosamiz.",
+    "ru": "GitHub предлагает жёлтой надписью: Compare and pull request. Жмём.",
+    "en": "GitHub suggests it in yellow: Compare and pull request. We press it."
    },
    {
-    "uz": "Tepada ikkita nom: qayerga, ya'ni main, va qayerdan, ya'ni galereya. Sarlavha va qisqa izoh yozamiz.",
-    "ru": "Сверху два имени: куда — main, и откуда — galereya. Пишем заголовок и короткое описание.",
-    "en": "At the top there are two names: where to, main, and where from, galereya. We write a title and a short description."
+    "uz": "Qayerga: main, qayerdan: galereya. Sarlavha va izoh yozamiz.",
+    "ru": "Куда — main, откуда — galereya. Пишем заголовок и комментарий.",
+    "en": "Where to: main, where from: galereya. We write a title and a comment."
    },
    {
-    "uz": "Create pull request. Mana, so'rov ochildi, yashil Open belgisi bor. Pull Request, ya'ni ko'rib chiqib qo'shish so'rovi degani. Hozircha hech narsa birlashmadi.",
-    "ru": "Create pull request. Вот, запрос открыт, есть зелёная метка Open. Pull Request — это просьба посмотреть и влить. Пока ничего не слито.",
-    "en": "Create pull request. There, the request is open, with a green Open label. A Pull Request is a request to review and merge. Nothing has been merged yet."
+    "uz": "Mana, so'rov ochildi: Open. Pull Request, ya'ni ko'rib chiqib qo'shish so'rovi degani. Hozircha hech narsa birlashmadi.",
+    "ru": "Вот, запрос открыт: Open. Pull Request — это просьба посмотреть и добавить. Пока ничего не слилось.",
+    "en": "There, the request is open: Open. A Pull Request is a request to review and add. Nothing has merged yet."
    }
   ],
   "help": [
@@ -6968,24 +6968,24 @@ const TX = {
  "s3": {
   "steps": [
    {
-    "uz": "Files changed bo'limini ochamiz. Yashil qatorlar qo'shilgan, xuddi diff buyrug'idagidek. Galereya bo'limi va uchta rasm.",
-    "ru": "Открываем Files changed. Зелёные строки — добавленные, как в diff. Раздел галереи и три картинки.",
-    "en": "We open Files changed. The green lines are added ones, just like in diff. A gallery section and three pictures."
+    "uz": "Files changed: yashil qatorlar qo'shilgan, xuddi diff'dagidek. Galereya va uchta rasm.",
+    "ru": "Files changed: зелёные строки добавлены, как в diff. Галерея и три фото.",
+    "en": "Files changed: green lines are added, like in diff. A gallery and three photos."
    },
    {
-    "uz": "Men izoh qoldiraman: rasmlarga alt yozing. Sinfdoshim shu branch ustida yangi commit qilib, yana push qildi. Qarang: so'rovda ikkinchi commit paydo bo'ldi. Yangi so'rov kerak emas.",
-    "ru": "Я оставляю комментарий: добавь alt к картинкам. Одноклассник сделал новый commit в той же ветке и снова push. Смотри: в запросе появился второй commit. Новый запрос не нужен.",
-    "en": "I leave a comment: add alt to the pictures. My classmate made a new commit on the same branch and pushed again. Look: a second commit appeared in the request. No new request needed."
+    "uz": "Izoh qoldiraman: rasmlarga alt yozing. Sinfdoshim yangi commit qilib, yana push qildi: so'rovda ikkinchi commit. Yangi so'rov kerak emas.",
+    "ru": "Оставляю комментарий: допиши alt к фото. Одноклассник сделал новый commit и снова push: в запросе второй commit. Новый запрос не нужен.",
+    "en": "I leave a comment: add alt to the photos. My classmate made a new commit and pushed again: a second commit in the request. No new request needed."
    },
    {
-    "uz": "Endi hammasi joyida. Merge pull request, keyin Confirm merge. Belgi binafsha rangga o'zgardi: Merged. Tarixda ikki strelkali doiracha.",
-    "ru": "Теперь всё в порядке. Merge pull request, потом Confirm merge. Метка стала фиолетовой: Merged. В истории — кружок с двумя стрелками.",
-    "en": "Now everything’s fine. Merge pull request, then Confirm merge. The label turned purple: Merged. The history shows a circle with two arrows."
+    "uz": "Merge pull request, keyin Confirm merge. Belgi binafsha: Merged.",
+    "ru": "Merge pull request, потом Confirm merge. Значок фиолетовый: Merged.",
+    "en": "Merge pull request, then Confirm merge. The badge is purple: Merged."
    },
    {
-    "uz": "Lekin bu GitHub saytida bo'ldi. Uydagi kompyuterga galereyani olib kelish uchun main ustiga o'tib, git pull qilamiz.",
-    "ru": "Но это случилось на GitHub. Чтобы галерея пришла на домашний компьютер, встаём на main и делаем git pull.",
-    "en": "But that happened on GitHub. To bring the gallery to the home computer, we switch to main and do git pull."
+    "uz": "Bu GitHub'da bo'ldi. Uyga galereyani olish uchun main'da git pull qilamiz.",
+    "ru": "Это было на GitHub. Чтобы получить галерею дома, на main делаем git pull.",
+    "en": "That happened on GitHub. To get the gallery at home, we run git pull on main."
    }
   ]
  },
@@ -11033,7 +11033,11 @@ function GkShow({ p, cfg }) {
     return { wait: (s.wait || 400) * gkMs() };
   });
   const first = cfg.script && cfg.script[0] && cfg.script[0].say !== undefined ? cfg.script[0] : null;
-  const [speaker, say, spoken, sayNow] = useVoice([{ text: first ? gkAt(c.steps, first.say) : (c.say ? gkAt(c.say, 0) : c.steps[0]), pose: (first && first.pose) || 'explain' }]);
+  // 14.12.2026: показ, который начинается с команды, раньше сначала произносил steps[0], а потом тот же
+  // { say: 0 } ещё раз — ученик слышал первую реплику дважды. Теперь такой показ начинает молча:
+  // сразу команда, реплики — на своих местах в сценарии. Пройденный экран — как раньше.
+  const silent0 = !first && !solved && (cfg.script || []).some((s) => s.say !== undefined);
+  const [speaker, say, spoken, sayNow] = useVoice(silent0 ? [] : [{ text: first ? gkAt(c.steps, first.say) : (c.say ? gkAt(c.say, 0) : c.steps[0]), pose: (first && first.pose) || 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: (first ? lines.slice(1) : lines).concat([{ act: () => put({ done: true }) }]) });
   const canGo = useAdvanceGate(solved || demo.done, spoken);
   const help = useGkHelp(c.help);

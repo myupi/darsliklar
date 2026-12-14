@@ -34,19 +34,19 @@ const TX = {
  "s2": {
   "steps": [
    {
-    "uz": "Avval tarixni ko'ramiz. git log har bir commit haqida to'liq yozadi: raqami, muallifi, sanasi va nomi. Ro'yxat uzun bo'lsa, u varaqlanadi, chiqish uchun q harfini bosasiz.",
-    "ru": "Сначала посмотрим историю. git log пишет о каждом commit полностью: номер, автора, дату и подпись. Если список длинный, он листается, а выйти — клавиша q.",
-    "en": "First, let’s look at the history. git log shows each commit in full: its number, author, date and message. If the list is long, it scrolls; press q to quit."
+    "uz": "git log har bir commit haqida to'liq yozadi: raqami, muallifi, sanasi va nomi. Uzun ro'yxatdan q harfi bilan chiqasiz.",
+    "ru": "git log пишет о каждом commit всё: номер, автора, дату и подпись. Из длинного списка выходят клавишей q.",
+    "en": "git log shows each commit in full: number, author, date and message. You leave a long list with the q key."
    },
    {
-    "uz": "Qisqaroq qilsa bo'ladi: git log, minus minus oneline. Har bir commit bitta qatorda: qisqa raqami va nomi. Diqqat: eng yangisi tepada.",
-    "ru": "Можно короче: git log, минус минус oneline. Каждый commit в одну строку: короткий номер и подпись. Внимание: самый новый — сверху.",
-    "en": "You can make it shorter: git log, minus minus oneline. Each commit on one line: a short number and the message. Note: the newest is at the top."
+    "uz": "Qisqasi: git log minus minus oneline. Har bir commit bitta qatorda. Eng yangisi tepada.",
+    "ru": "Короче: git log минус минус oneline. Каждый commit в одну строку. Самый новый — сверху.",
+    "en": "Shorter: git log minus minus oneline. Each commit on one line. The newest is at the top."
    },
    {
-    "uz": "Eng tepadagi qatorda hed va main yozuvi bor. Bu hozir qayerda turganimizni ko'rsatadi. Tarix chizig'ida yangisi o'ngda, terminalda esa tepada: tarix bitta, faqat ko'rinishi boshqa.",
-    "ru": "В верхней строке есть надпись HEAD и main. Она показывает, где мы сейчас. На линии истории новое справа, а в терминале сверху: история одна, просто вид разный.",
-    "en": "The top line says HEAD and main. That shows where we are now. On the history line the newest is on the right, in the terminal it’s at the top: one history, just shown differently."
+    "uz": "Tepadagi hed va main hozir qayerda turganimizni ko'rsatadi. Tarix bitta: chiziqda yangisi o'ngda, terminalda tepada.",
+    "ru": "HEAD и main сверху показывают, где мы сейчас. История одна: на линии новое справа, в терминале — сверху.",
+    "en": "HEAD and main at the top show where we are now. One history: on the line the newest is on the right, in the terminal at the top."
    }
   ],
   "help": [

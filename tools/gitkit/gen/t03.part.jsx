@@ -49,24 +49,24 @@ const TX = {
  "s2": {
   "steps": [
    {
-    "uz": "Oldin Git siz bilan tanishishi kerak. Har bir commit o'z muallifi bilan saqlanadi, shuning uchun Git ismingizni so'raydi.",
-    "ru": "Сначала Git должен с тобой познакомиться. Каждый commit сохраняется с автором, поэтому Git спрашивает твоё имя.",
-    "en": "First, Git needs to get to know you. Every commit is saved with its author, so Git asks for your name."
+    "uz": "Oldin Git siz bilan tanishadi: har bir commit o'z muallifi bilan saqlanadi.",
+    "ru": "Сначала Git знакомится с тобой: каждый commit сохраняется с автором.",
+    "en": "First, Git gets to know you: every commit is saved with its author."
    },
    {
-    "uz": "Bu git config buyrug'i. Birinchi qator ismni, ikkinchisi pochtani yozib qo'yadi. Ism ikki so'zdan bo'lsa, qo'shtirnoq ichida yoziladi.",
-    "ru": "Это команда git config. Первая строка записывает имя, вторая — почту. Если имя из двух слов, его пишут в кавычках.",
-    "en": "This is the git config command. The first line saves your name, the second your email. If the name has two words, write it in quotes."
+    "uz": "Bu git config. Birinchi qator ism, ikkinchisi pochta. Ikki so'zli ism qo'shtirnoq ichida yoziladi.",
+    "ru": "Это git config. Первая строка — имя, вторая — почта. Имя из двух слов пишут в кавычках.",
+    "en": "This is git config. The first line is your name, the second your email. A two-word name goes in quotes."
    },
    {
-    "uz": "Uchinchi qator asosiy branch nomini main qiladi. Branch nima ekanini keyinroq bilib olamiz, hozircha nomi main.",
-    "ru": "Третья строка делает имя основной ветки main. Что такое ветка, узнаем позже, пока просто имя — main.",
-    "en": "The third line makes the main branch name main. We’ll learn what a branch is later; for now the name is main."
+    "uz": "Uchinchi qator asosiy branch nomini main qiladi.",
+    "ru": "Третья строка делает имя основной ветки main.",
+    "en": "The third line makes the main branch name main."
    },
    {
-    "uz": "Bu sozlash kompyuterda bir marta qilinadi. Uni qilmasangiz, Git commit qilishga ruxsat bermaydi: kimligingizni bilmaydi-ku.",
-    "ru": "Эту настройку делают на компьютере один раз. Без неё Git не даст сделать commit: он ведь не знает, кто ты.",
-    "en": "You do this setup once per computer. Without it, Git won’t let you make a commit: it doesn’t know who you are."
+    "uz": "Bu bir marta qilinadi. Busiz Git commit qilishga ruxsat bermaydi: kimligingizni bilmaydi-ku.",
+    "ru": "Это делают один раз. Без этого Git не даст сделать commit: он ведь не знает, кто ты.",
+    "en": "You do this once. Without it, Git won't let you commit: it doesn't know who you are."
    }
   ],
   "help": [
@@ -151,14 +151,14 @@ const TX = {
     "en": "Now we go into the sayt folder and type git init. Git answered: an empty repository was created. A repository is a folder that Git watches."
    },
    {
-    "uz": "Daraxtga qarang: sayt ichida .git degan papka paydo bo'ldi. U yashirin, oddiy ls uni ko'rsatmaydi. ls, bo'sh joy, minus a esa ko'rsatadi.",
-    "ru": "Посмотри на дерево: внутри sayt появилась папка .git. Она скрытая, обычный ls её не показывает. А ls, пробел, минус a — показывает.",
-    "en": "Look at the tree: a folder called .git appeared inside sayt. It’s hidden; plain ls won’t show it. But ls, space, minus a will."
+    "uz": "Daraxtda sayt ichida .git papkasi paydo bo'ldi. U yashirin: uni ls emas, ls minus a ko'rsatadi.",
+    "ru": "В дереве внутри sayt появилась папка .git. Она скрытая: её показывает не ls, а ls минус a.",
+    "en": "In the tree, a .git folder appeared inside sayt. It's hidden: ls doesn't show it, but ls minus a does."
    },
    {
-    "uz": "Git butun tarixni shu .git ichida saqlaydi. Diqqat: uni qo'l bilan o'chirmang, aks holda tarix ham yo'qoladi.",
-    "ru": "Всю историю Git хранит внутри .git. Внимание: не удаляй её руками, иначе пропадёт и история.",
-    "en": "Git keeps the whole history inside .git. Careful: don’t delete it by hand, or the history goes with it."
+    "uz": "Butun tarix shu .git ichida. Uni qo'l bilan o'chirmang, aks holda tarix ham yo'qoladi.",
+    "ru": "Вся история — внутри .git. Не удаляй её руками, иначе пропадёт и история.",
+    "en": "The whole history is inside .git. Don't delete it by hand, or the history goes too."
    },
    {
     "uz": "Terminal boshidagi yozuvda qavs ichida main chiqdi. Bu Git shu papkani kuzatayotganining belgisi.",

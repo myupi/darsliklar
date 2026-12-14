@@ -186,24 +186,24 @@ const TX = {
  "s5": {
   "steps": [
    {
-    "uz": "Endi boshqa holat. Uyda pull qilishni unutib, darrov futer qo'shdik va commit qildik. push… Git qabul qilmadi!",
-    "ru": "Теперь другой случай. Дома забыли сделать pull, сразу добавили футер и сделали commit. push… Git не принял!",
-    "en": "Now another case. At home we forgot to pull, added a footer straight away and committed. push… Git didn’t accept it!"
+    "uz": "Uyda pull qilishni unutib, futer qo'shdik va commit qildik. push… Git qabul qilmadi!",
+    "ru": "Дома забыли про pull, добавили футер и сделали commit. push… Git не принял!",
+    "en": "At home we forgot to pull, added a footer and committed. push… Git refused!"
    },
    {
-    "uz": "Qo'rqmang, bu buzilish emas. GitHub saytida maktabdagi commit bor, bizda esa yo'q. Git maktabdagi ishingizni asrayapti.",
-    "ru": "Не бойся, это не поломка. На GitHub есть школьный commit, а у нас его нет. Git бережёт твою школьную работу.",
-    "en": "Don’t worry, nothing’s broken. GitHub has the school commit, and we don’t. Git is protecting your school work."
+    "uz": "Qo'rqmang: GitHub'da maktabdagi commit bor, bizda yo'q. Git o'sha ishni asrayapti.",
+    "ru": "Не бойся: на GitHub есть школьный commit, а у нас его нет. Git бережёт ту работу.",
+    "en": "Don't worry: GitHub has the school commit, and we don't. Git is protecting that work."
    },
    {
-    "uz": "Bir marta sozlab qo'yamiz: pull birlashtirish qilsin. Keyin git pull, minus minus no edit. Ikki tarix birlashdi, mana, ikki strelkali doiracha.",
-    "ru": "Один раз настроим, чтобы pull делал слияние. Потом git pull, минус минус no-edit. Две истории соединились — вот кружок с двумя стрелками.",
-    "en": "We set it once so pull does a merge. Then git pull, minus minus no-edit. The two histories joined: here’s a circle with two arrows."
+    "uz": "Bir marta sozlaymiz: pull birlashtirsin. Keyin git pull, minus minus no edit. Ikki tarix birlashdi.",
+    "ru": "Один раз настраиваем: pull пусть сливает. Потом git pull, минус минус no edit. Две истории слились.",
+    "en": "We set it once: pull should merge. Then git pull, minus minus no edit. The two histories merged."
    },
    {
-    "uz": "Endi push qabul qilindi. Eslab qoling: ishni boshlashdan oldin pull qilsangiz, bunday holat kam bo'ladi.",
-    "ru": "Теперь push принят. Запомни: если делать pull перед началом работы, такое бывает редко.",
-    "en": "Now the push is accepted. Remember: if you pull before you start work, this rarely happens."
+    "uz": "Endi push o'tdi. Ishni pull bilan boshlasangiz, bunday kam bo'ladi.",
+    "ru": "Теперь push прошёл. Начинай работу с pull — и такое будет редко.",
+    "en": "Now push went through. Start work with pull, and this will rarely happen."
    }
   ]
  },

@@ -56,29 +56,29 @@ const TX = {
  "s1": {
   "steps": [
    {
-    "uz": "Vercel'ga ulanishni boshidan ko'ramiz. Brauzerda vercel.com saytini ochamiz va Sign Up tugmasini bosamiz. Sign Up, ya'ni ro'yxatdan o'tish degani.",
-    "ru": "Посмотрим подключение к Vercel с самого начала. Открываем в браузере vercel.com и нажимаем Sign Up, то есть регистрация.",
-    "en": "Let’s watch connecting to Vercel from the very start. We open vercel.com in the browser and press Sign Up."
+    "uz": "Vercel'ga ulanamiz. vercel.com'da Sign Up, ya'ni ro'yxatdan o'tish degani.",
+    "ru": "Подключаемся к Vercel. На vercel.com жмём Sign Up, то есть регистрация.",
+    "en": "We're connecting Vercel. On vercel.com we press Sign Up."
    },
    {
-    "uz": "Hobby degan bepul rejani tanlaymiz. Hobby, ya'ni o'z loyihalarim uchun degani. Keyin ismni yozamiz va Continue with GitHub tugmasini bosamiz. Alohida parol kerak emas: Vercel'ga GitHub hisobingiz bilan kirasiz.",
-    "ru": "Выбираем бесплатный план Hobby, то есть «для своих проектов», и пишем имя. Потом Continue with GitHub. Отдельный пароль не нужен: в Vercel входишь через свой аккаунт GitHub.",
-    "en": "We pick the free Hobby plan, for personal projects, and type a name. Then Continue with GitHub. No separate password: you sign in to Vercel with your GitHub account."
+    "uz": "Bepul Hobby rejasi, ya'ni o'z loyihalarim uchun degani. Keyin Continue with GitHub: alohida parol kerak emas.",
+    "ru": "Бесплатный план Hobby, то есть для своих проектов. Потом Continue with GitHub: отдельный пароль не нужен.",
+    "en": "The free Hobby plan, that is, for my own projects. Then Continue with GitHub: no separate password needed."
    },
    {
-    "uz": "GitHub ruxsat so'raydi: Authorize Vercel tugmasini bosamiz. Endi Add New, keyin Project. Ro'yxatda GitHub'dagi repozitoriylarimiz turibdi: sayt degan repozitoriy yonidagi Import tugmasini bosamiz.",
-    "ru": "GitHub спрашивает разрешение: нажимаем Authorize Vercel. Теперь Add New, потом Project. В списке — наши репозитории с GitHub. Нажимаем Import рядом с sayt.",
-    "en": "GitHub asks for permission: we press Authorize Vercel. Now Add New, then Project. The list shows our GitHub repositories. We press Import next to sayt."
+    "uz": "Authorize Vercel, keyin Add New, Project va sayt yonidagi Import.",
+    "ru": "Authorize Vercel, потом Add New, Project и Import рядом с sayt.",
+    "en": "Authorize Vercel, then Add New, Project and Import next to sayt."
    },
    {
-    "uz": "Bu yerda hech narsani o'zgartirmaymiz: saytimiz oddiy html va css. Deploy tugmasini bosamiz. Vercel saytni GitHub'dan olib, yig'ib, internetga chiqaradi.",
-    "ru": "Здесь ничего не меняем: наш сайт — обычный html и css. Нажимаем Deploy. Vercel берёт сайт с GitHub, собирает и выкладывает в интернет.",
-    "en": "We don’t change anything here: our site is plain html and css. We press Deploy. Vercel takes the site from GitHub, builds it, and puts it online."
+    "uz": "Hech narsani o'zgartirmaymiz, Deploy. Vercel saytni GitHub'dan olib, internetga chiqaradi.",
+    "ru": "Ничего не меняем, Deploy. Vercel берёт сайт с GitHub и выкладывает в интернет.",
+    "en": "We change nothing, Deploy. Vercel takes the site from GitHub and puts it online."
    },
    {
-    "uz": "Tabriklaymiz! Sayt tayyor. Vercel unga havola berdi, uni do'stlarga yuborish mumkin. Ulash faqat bir marta kerak.",
-    "ru": "Поздравляем! Сайт готов. Vercel дал ему ссылку, её можно отправить друзьям. Подключают это один раз.",
-    "en": "Congratulations! The site is ready. Vercel gave it a link you can send to friends. You only connect it once."
+    "uz": "Sayt tayyor, havolasi bor. Ulash faqat bir marta kerak.",
+    "ru": "Сайт готов, у него есть ссылка. Подключать нужно только один раз.",
+    "en": "The site is ready, with a link. You connect only once."
    }
   ],
   "help": [
@@ -126,24 +126,24 @@ const TX = {
  "s3": {
   "steps": [
    {
-    "uz": "Endi kundalik ish. Menyuni o'zgartirdik: add, commit, push. Vercel'ni ochmaymiz ham. Qarang: Deployments ro'yxatida yangi qator, oldin Building, keyin Ready.",
-    "ru": "Теперь обычная работа. Поменяли меню: add, commit, push. В Vercel даже не заходим. Смотри: в списке Deployments новая строка, сначала Building, потом Ready.",
-    "en": "Now everyday work. We changed the menu: add, commit, push. We don’t even open Vercel. Look: a new row in the Deployments list, first Building, then Ready."
+    "uz": "Kundalik ish: menyuni o'zgartirib, add, commit, push. Vercel'ni ochmaymiz ham: Deployments'da yangi qator, Building, keyin Ready.",
+    "ru": "Обычная работа: меняем меню, add, commit, push. Vercel даже не открываем: в Deployments новая строка, Building, потом Ready.",
+    "en": "Everyday work: change the menu, add, commit, push. We don't even open Vercel: a new row in Deployments, Building, then Ready."
    },
    {
-    "uz": "Sayt o'zi yangilandi. GitHub Pages ham saytni internetga chiqaradi, lekin Vercel'da yana bir qulay narsa bor. Aloqa bo'limini alohida branchda qilamiz va shu branchni yuboramiz.",
-    "ru": "Сайт обновился сам. GitHub Pages тоже выкладывает сайт, но у Vercel есть ещё одна удобная вещь. Делаем раздел контактов в отдельной ветке и отправляем эту ветку.",
-    "en": "The site updated by itself. GitHub Pages also puts a site online, but Vercel has one more handy thing. We make the contacts section in a separate branch and push that branch."
+    "uz": "Sayt o'zi yangilandi. Endi Aloqa bo'limini alohida branchda qilib, shu branchni yuboramiz.",
+    "ru": "Сайт обновился сам. Теперь делаем раздел Aloqa в отдельной ветке и отправляем её.",
+    "en": "The site updated by itself. Now we make the Aloqa section on its own branch and push that branch."
    },
    {
-    "uz": "Qarang: yangi qatorda Preview yozuvi. Preview, ya'ni oldindan ko'rish degani. Bu branch uchun alohida havola. Asosiy sayt esa o'zgarmadi.",
-    "ru": "Смотри: в новой строке написано Preview. Preview — это предварительный просмотр. Отдельная ссылка для этой ветки. А основной сайт не изменился.",
-    "en": "Look: the new row says Preview. Preview means a look in advance. It’s a separate link for this branch. The main site didn’t change."
+    "uz": "Yangi qatorda Preview, ya'ni oldindan ko'rish degani: shu branch uchun alohida havola. Asosiy sayt o'zgarmadi.",
+    "ru": "В новой строке Preview, то есть предпросмотр: отдельная ссылка для этой ветки. Основной сайт не изменился.",
+    "en": "The new row says Preview: a separate link for this branch. The main site didn't change."
    },
    {
-    "uz": "Pull Request ochamiz. Vercel so'rovga o'zi izoh yozib, Preview havolasini qo'yadi. Do'stlar ko'radi, keyin Merge qilamiz.",
-    "ru": "Открываем Pull Request. Vercel сам пишет в запрос комментарий со ссылкой Preview. Друзья смотрят, потом делаем Merge.",
-    "en": "We open a Pull Request. Vercel writes a comment in the request with the Preview link. Friends take a look, then we merge."
+    "uz": "Pull Request ochamiz: Vercel o'zi Preview havolasini qo'yadi. Do'stlar ko'radi, keyin Merge.",
+    "ru": "Открываем Pull Request: Vercel сам добавляет ссылку Preview. Друзья смотрят, потом Merge.",
+    "en": "We open a Pull Request: Vercel adds the Preview link itself. Friends take a look, then Merge."
    }
   ],
   "help": [

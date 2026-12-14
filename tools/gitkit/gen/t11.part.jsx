@@ -44,24 +44,24 @@ const TX = {
  "s2": {
   "steps": [
    {
-    "uz": "GitHub saytida tekin xizmat bor: GitHub Pages. U repozitoriydagi fayllardan haqiqiy sayt yasaydi. Settings, ya'ni sozlamalarni ochamiz va Pages bo'limini tanlaymiz.",
-    "ru": "На GitHub есть бесплатная служба — GitHub Pages. Она делает из файлов репозитория настоящий сайт. Открываем Settings — настройки — и выбираем раздел Pages.",
-    "en": "GitHub has a free service: GitHub Pages. It turns the files in a repository into a real site. We open Settings and choose the Pages section."
+    "uz": "GitHub'da tekin xizmat bor: GitHub Pages. U repozitoriy fayllaridan haqiqiy sayt yasaydi. Settings, ya'ni sozlamalar degani, keyin Pages.",
+    "ru": "На GitHub есть бесплатный сервис — GitHub Pages. Он делает из файлов репозитория настоящий сайт. Settings, то есть настройки, потом Pages.",
+    "en": "GitHub has a free service: GitHub Pages. It turns a repository's files into a real site. Settings, then Pages."
    },
    {
-    "uz": "Ro'yxatdan main degan branch va bosh papkani tanlaymiz. Save tugmasini bosamiz.",
-    "ru": "В списке выбираем ветку main и корневую папку. Нажимаем Save.",
-    "en": "From the list we choose the main branch and the root folder. We tap Save."
+    "uz": "main branch va bosh papka, keyin Save.",
+    "ru": "Ветка main и корневая папка, потом Save.",
+    "en": "The main branch and the root folder, then Save."
    },
    {
-    "uz": "Sariq nuqta: sayt yig'ilmoqda. Bir daqiqadan keyin yashil belgi va havola paydo bo'ldi.",
-    "ru": "Жёлтая точка — сайт собирается. Через минуту появились зелёная галочка и ссылка.",
-    "en": "A yellow dot: the site is building. A minute later a green tick and a link appeared."
+    "uz": "Sariq nuqta: sayt yig'ilmoqda. Mana yashil belgi va havola.",
+    "ru": "Жёлтая точка: сайт собирается. Вот зелёная галочка и ссылка.",
+    "en": "A yellow dot: the site is building. Here's the green tick and the link."
    },
    {
-    "uz": "Havolani ochamiz… Mana, saytimiz internetda! Endi uni do'stlar ham, ota-onangiz ham ochadi.",
-    "ru": "Открываем ссылку… Вот наш сайт в интернете! Теперь его откроют и друзья, и родители.",
-    "en": "We open the link… There’s our site on the internet! Now your friends and parents can open it too."
+    "uz": "Havolani ochamiz… Saytimiz internetda! Endi uni hamma ochadi.",
+    "ru": "Открываем ссылку… Наш сайт в интернете! Теперь его откроет кто угодно.",
+    "en": "We open the link… Our site is on the internet! Now anyone can open it."
    }
   ],
   "help": [

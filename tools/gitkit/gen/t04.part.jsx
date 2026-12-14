@@ -76,24 +76,24 @@ const TX = {
  "s1": {
   "steps": [
    {
-    "uz": "Saqlash ikki qadamdan iborat. Birinchisi git add. U faylni tayyorlov qutisiga soladi. Tayyorlov qutisi, ya'ni versiyaga kiradigan fayllar turgan joy degani. Qarang, index.html yashil bo'ldi.",
-    "ru": "Сохранение — это два шага. Первый — git add. Он кладёт файл в подготовку. Подготовка — это место, где лежат файлы для будущей версии. Смотри, index.html стал зелёным.",
-    "en": "Saving takes two steps. The first is git add. It puts a file into the staging area, the place for files that will go into the version. Look, index.html turned green."
+    "uz": "Saqlash ikki qadam. Birinchisi git add: faylni tayyorlov qutisiga soladi, ya'ni versiyaga kiradigan fayllar joyi degani. index.html yashil bo'ldi.",
+    "ru": "Сохранение — два шага. Первый — git add: кладёт файл в подготовку, то есть место для файлов будущей версии. index.html стал зелёным.",
+    "en": "Saving is two steps. First, git add: it puts a file into staging, that is, the place for files of the next version. index.html turned green."
    },
    {
-    "uz": "Hamma fayllarni bittalab qo'shish shart emas. git add, bo'sh joy va nuqta: nuqta hozirgi papkadagi hamma narsa degani.",
-    "ru": "Добавлять все файлы по одному не нужно. git add, пробел и точка: точка значит всё в текущей папке.",
-    "en": "You don’t have to add every file one by one. git add, space, dot: the dot means everything in the current folder."
+    "uz": "Nuqta bilan git add papkadagi hamma narsani qo'shadi.",
+    "ru": "git add с точкой добавляет всё в папке.",
+    "en": "git add with a dot adds everything in the folder."
    },
    {
-    "uz": "Ikkinchi qadam git commit. Minus m dan keyin qo'shtirnoq ichida nom yoziladi. Git tayyorlov qutisini suratga oldi: Tarix chizig'ida birinchi doiracha!",
-    "ru": "Второй шаг — git commit. После минус m в кавычках пишут подпись. Git сфотографировал подготовку: на линии истории первый кружок!",
-    "en": "The second step is git commit. After minus m you write the message in quotes. Git took a snapshot of the staging area: the first circle on the history line!"
+    "uz": "Ikkinchi qadam git commit, minus m va qo'shtirnoq ichida nom. Tarixda birinchi doiracha!",
+    "ru": "Второй шаг — git commit, минус m и подпись в кавычках. В истории первый кружок!",
+    "en": "The second step is git commit, minus m and a message in quotes. The first circle in the history!"
    },
    {
-    "uz": "Endi git status nima deydi? Hech narsa o'zgarmagan, hammasi saqlangan. Tayyorlov qutisi yana bo'sh.",
-    "ru": "Что теперь скажет git status? Ничего не изменилось, всё сохранено. Подготовка снова пустая.",
-    "en": "What does git status say now? Nothing has changed; everything is saved. The staging area is empty again."
+    "uz": "git status: hammasi saqlangan, tayyorlov qutisi yana bo'sh.",
+    "ru": "git status: всё сохранено, подготовка снова пустая.",
+    "en": "git status: everything's saved, staging is empty again."
    }
   ],
   "help": [

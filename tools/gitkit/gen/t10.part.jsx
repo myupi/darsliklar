@@ -131,9 +131,9 @@ const TX = {
  "s3": {
   "steps": [
    {
-    "uz": "Avval Gitga GitHub manzilini aytamiz: git remote add origin va manzil. Manzilni GitHub sahifasidan nusxalab olamiz. origin shu manzilning qisqa nomi.",
-    "ru": "Сначала скажем Git адрес GitHub: git remote add origin и адрес. Адрес копируем со страницы GitHub. origin — короткое имя этого адреса.",
-    "en": "First we tell Git the GitHub address: git remote add origin and the address. We copy the address from the GitHub page. origin is a short name for that address."
+    "uz": "Avval Gitga GitHub manzilini aytamiz: git remote add origin va manzil. origin, ya'ni shu manzilning qisqa nomi degani.",
+    "ru": "Сначала скажем Git адрес GitHub: git remote add origin и адрес. origin — короткое имя этого адреса.",
+    "en": "First we tell Git the GitHub address: git remote add origin and the address. origin is the short name for that address."
    },
    {
     "uz": "Endi yuboramiz: git push, minus u, origin, main. Push, ya'ni yuborish degani. Birinchi marta VS Code GitHub saytiga kirishni so'raydi. Brauzerda ruxsat beramiz. Parolni terminalga yozmaymiz: bu usul ikki ming yigirma birinchi yildan beri ishlamaydi.",
@@ -146,9 +146,9 @@ const TX = {
     "en": "Look! The circles flew over to GitHub. We refresh the page: the files and all four commits are there."
    },
    {
-    "uz": "Yana bitta muhim narsa. Commit ostidagi pochta hammaga ko'rinadi. Shuning uchun GitHub sozlamalarida pochtani yashirib, GitHub bergan maxsus pochtani git config buyrug'i bilan yozamiz.",
-    "ru": "И ещё важное. Почта под каждым commit видна всем. Поэтому в настройках GitHub почту скрывают, а специальную почту от GitHub записывают через git config.",
-    "en": "One more important thing. The email under each commit is visible to everyone. So you hide your email in GitHub settings and set the special address GitHub gives you with git config."
+    "uz": "Commit ostidagi pochta hammaga ko'rinadi. Shuning uchun GitHub bergan maxsus pochtani git config bilan yozamiz.",
+    "ru": "Почта под commit видна всем. Поэтому записываем через git config специальную почту от GitHub.",
+    "en": "The email under a commit is visible to everyone. So we set the special email GitHub gives us with git config."
    }
   ]
  },

@@ -10746,7 +10746,11 @@ function GkShow({ p, cfg }) {
     return { wait: (s.wait || 400) * gkMs() };
   });
   const first = cfg.script && cfg.script[0] && cfg.script[0].say !== undefined ? cfg.script[0] : null;
-  const [speaker, say, spoken, sayNow] = useVoice([{ text: first ? gkAt(c.steps, first.say) : (c.say ? gkAt(c.say, 0) : c.steps[0]), pose: (first && first.pose) || 'explain' }]);
+  // 14.12.2026: показ, который начинается с команды, раньше сначала произносил steps[0], а потом тот же
+  // { say: 0 } ещё раз — ученик слышал первую реплику дважды. Теперь такой показ начинает молча:
+  // сразу команда, реплики — на своих местах в сценарии. Пройденный экран — как раньше.
+  const silent0 = !first && !solved && (cfg.script || []).some((s) => s.say !== undefined);
+  const [speaker, say, spoken, sayNow] = useVoice(silent0 ? [] : [{ text: first ? gkAt(c.steps, first.say) : (c.say ? gkAt(c.say, 0) : c.steps[0]), pose: (first && first.pose) || 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: (first ? lines.slice(1) : lines).concat([{ act: () => put({ done: true }) }]) });
   const canGo = useAdvanceGate(solved || demo.done, spoken);
   const help = useGkHelp(c.help);

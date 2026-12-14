@@ -6964,24 +6964,24 @@ const TX = {
  "s1": {
   "steps": [
    {
-    "uz": "Saqlash ikki qadamdan iborat. Birinchisi git add. U faylni tayyorlov qutisiga soladi. Tayyorlov qutisi, ya'ni versiyaga kiradigan fayllar turgan joy degani. Qarang, index.html yashil bo'ldi.",
-    "ru": "Сохранение — это два шага. Первый — git add. Он кладёт файл в подготовку. Подготовка — это место, где лежат файлы для будущей версии. Смотри, index.html стал зелёным.",
-    "en": "Saving takes two steps. The first is git add. It puts a file into the staging area, the place for files that will go into the version. Look, index.html turned green."
+    "uz": "Saqlash ikki qadam. Birinchisi git add: faylni tayyorlov qutisiga soladi, ya'ni versiyaga kiradigan fayllar joyi degani. index.html yashil bo'ldi.",
+    "ru": "Сохранение — два шага. Первый — git add: кладёт файл в подготовку, то есть место для файлов будущей версии. index.html стал зелёным.",
+    "en": "Saving is two steps. First, git add: it puts a file into staging, that is, the place for files of the next version. index.html turned green."
    },
    {
-    "uz": "Hamma fayllarni bittalab qo'shish shart emas. git add, bo'sh joy va nuqta: nuqta hozirgi papkadagi hamma narsa degani.",
-    "ru": "Добавлять все файлы по одному не нужно. git add, пробел и точка: точка значит всё в текущей папке.",
-    "en": "You don’t have to add every file one by one. git add, space, dot: the dot means everything in the current folder."
+    "uz": "Nuqta bilan git add papkadagi hamma narsani qo'shadi.",
+    "ru": "git add с точкой добавляет всё в папке.",
+    "en": "git add with a dot adds everything in the folder."
    },
    {
-    "uz": "Ikkinchi qadam git commit. Minus m dan keyin qo'shtirnoq ichida nom yoziladi. Git tayyorlov qutisini suratga oldi: Tarix chizig'ida birinchi doiracha!",
-    "ru": "Второй шаг — git commit. После минус m в кавычках пишут подпись. Git сфотографировал подготовку: на линии истории первый кружок!",
-    "en": "The second step is git commit. After minus m you write the message in quotes. Git took a snapshot of the staging area: the first circle on the history line!"
+    "uz": "Ikkinchi qadam git commit, minus m va qo'shtirnoq ichida nom. Tarixda birinchi doiracha!",
+    "ru": "Второй шаг — git commit, минус m и подпись в кавычках. В истории первый кружок!",
+    "en": "The second step is git commit, minus m and a message in quotes. The first circle in the history!"
    },
    {
-    "uz": "Endi git status nima deydi? Hech narsa o'zgarmagan, hammasi saqlangan. Tayyorlov qutisi yana bo'sh.",
-    "ru": "Что теперь скажет git status? Ничего не изменилось, всё сохранено. Подготовка снова пустая.",
-    "en": "What does git status say now? Nothing has changed; everything is saved. The staging area is empty again."
+    "uz": "git status: hammasi saqlangan, tayyorlov qutisi yana bo'sh.",
+    "ru": "git status: всё сохранено, подготовка снова пустая.",
+    "en": "git status: everything's saved, staging is empty again."
    }
   ],
   "help": [
@@ -10780,7 +10780,11 @@ function GkShow({ p, cfg }) {
     return { wait: (s.wait || 400) * gkMs() };
   });
   const first = cfg.script && cfg.script[0] && cfg.script[0].say !== undefined ? cfg.script[0] : null;
-  const [speaker, say, spoken, sayNow] = useVoice([{ text: first ? gkAt(c.steps, first.say) : (c.say ? gkAt(c.say, 0) : c.steps[0]), pose: (first && first.pose) || 'explain' }]);
+  // 14.12.2026: показ, который начинается с команды, раньше сначала произносил steps[0], а потом тот же
+  // { say: 0 } ещё раз — ученик слышал первую реплику дважды. Теперь такой показ начинает молча:
+  // сразу команда, реплики — на своих местах в сценарии. Пройденный экран — как раньше.
+  const silent0 = !first && !solved && (cfg.script || []).some((s) => s.say !== undefined);
+  const [speaker, say, spoken, sayNow] = useVoice(silent0 ? [] : [{ text: first ? gkAt(c.steps, first.say) : (c.say ? gkAt(c.say, 0) : c.steps[0]), pose: (first && first.pose) || 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: (first ? lines.slice(1) : lines).concat([{ act: () => put({ done: true }) }]) });
   const canGo = useAdvanceGate(solved || demo.done, spoken);
   const help = useGkHelp(c.help);
@@ -11549,24 +11553,24 @@ const C = gkC(TX, {
     ask: P("Fayllar yonidagi harflarni kuzating", 'Смотри на буквы рядом с файлами', 'Watch the letters next to the files'),
     askDone: P("U — yangi, A — tayyorlovda, M — o'zgargan", 'U — новый, A — в подготовке, M — изменён', 'U: new, A: staged, M: modified'),
     steps: [
-      P("VS Code ham Git'ni ko'rib turadi. Fayllar yonida U harfi bor. U harfi: untracked, ya'ni Git hali kuzatmayotgan yangi fayl degani. Chapdagi Source Control belgisidagi raqam esa nechta fayl o'zgarganini ko'rsatadi.",
-        'VS Code тоже видит Git. Рядом с файлами буква U. U — untracked, то есть новый файл, за которым Git ещё не следит. А число на значке Source Control слева показывает, сколько файлов изменилось.',
-        "VS Code sees Git too. Next to the files there's the letter U. U stands for untracked: a new file Git isn't watching yet. The number on the Source Control icon on the left shows how many files changed."),
+      P("VS Code ham Git'ni ko'radi. Fayl yonidagi U: untracked, ya'ni Git hali kuzatmayotgan yangi fayl degani. Source Control belgisidagi raqam: nechta fayl o'zgargan.",
+        'VS Code тоже видит Git. Буква U рядом с файлом — untracked, то есть новый файл, за которым Git ещё не следит. Число на значке Source Control — сколько файлов изменилось.',
+        "VS Code sees Git too. The U next to a file means untracked, that is, a new file Git isn't watching yet. The number on the Source Control icon is how many files changed."),
       P("git add qildik: U harfi A ga aylandi. A harfi: added, ya'ni tayyorlovga qo'shildi degani.",
         'Сделали git add: буква U стала A. A — added, то есть добавлен в подготовку.',
         'We ran git add: the U turned into an A. A stands for added: put into staging.'),
-      P("commit'dan keyin harflar ham, raqam ham yo'qoldi. Demak, hammasi versiyada saqlangan.",
-        'После commit пропали и буквы, и число. Значит, всё сохранено в версии.',
-        'After the commit both the letters and the number are gone. So everything is saved in a version.'),
-      P("Endi index.html'ga menyu qo'shdik. Yonida M paydo bo'ldi. M harfi: modified, ya'ni o'zgartirilgan degani. git status ham xuddi shuni aytyapti.",
-        'Теперь добавили в index.html меню. Рядом появилась M. M — modified, то есть изменён. git status говорит то же самое.',
-        'Now we added a menu to index.html. An M appeared next to it. M stands for modified: changed. git status says the same thing.'),
-      P("Source Control belgisini bossak, o'sha ro'yxat chiqadi. Changes, ya'ni o'zgarishlar degani, bu bizning Papka. Staged Changes esa Tayyorlov.",
-        'Если нажать значок Source Control, появится тот же список. Changes, то есть изменения, — это наша «Папка». А Staged Changes — «Подготовка».',
-        'Press the Source Control icon and the same list appears. Changes is our Folder. Staged Changes is Staging.'),
-      P("Yana add va commit, ro'yxat bo'shadi. Eslab qoling: harf bor bo'lsa, saqlanmagan o'zgarish bor. Harf yo'q bo'lsa, hammasi versiyada.",
-        'Снова add и commit, и список опустел. Запомни: есть буква — есть несохранённое изменение. Нет буквы — всё в версии.',
-        "add and commit again, and the list is empty. Remember: a letter means there's an unsaved change. No letter means everything is in a version.")
+      P("commit'dan keyin harflar ham, raqam ham yo'q: hammasi saqlangan.",
+        'После commit нет ни букв, ни числа: всё сохранено.',
+        'After the commit there are no letters and no number: everything is saved.'),
+      P("index.html'ga menyu qo'shdik. Yonida M paydo bo'ldi: modified, ya'ni o'zgartirilgan degani.",
+        'Добавили в index.html меню: рядом M, то есть modified, изменён.',
+        'We added a menu to index.html: next to it is M, modified, that is, changed.'),
+      P("Source Control'da Changes — bizning Papka, Staged Changes — Tayyorlov.",
+        'В Source Control Changes — наша «Папка», а Staged Changes — «Подготовка».',
+        'In Source Control, Changes is our Folder, and Staged Changes is Staging.'),
+      P("Yana add va commit. Eslab qoling: harf bor — saqlanmagan o'zgarish bor.",
+        'Снова add и commit. Запомни: есть буква — есть несохранённое изменение.',
+        'add and commit again. Remember: a letter means an unsaved change.')
     ],
     help: [
       P("Fayl nomining o'ng tomonidagi harfga qarang.", 'Смотри на букву справа от имени файла.', 'Look at the letter to the right of the file name.'),
@@ -11578,18 +11582,20 @@ const C = gkC(TX, {
     ask: P("Git xabarlarini qanday o'qishni kuzating", 'Смотри, как читать сообщения Git', 'Watch how to read Git messages'),
     askDone: P("warning ishni to'xtatmaydi, xato xabari yo'l ko'rsatadi", 'warning работе не мешает, сообщение об ошибке подсказывает путь', "A warning doesn't stop the work, an error message shows the way"),
     steps: [
-      P("Kodi maktabdagi kompyuterda git add qildi. Sariq yozuv chiqdi: warning, ya'ni ogohlantirish degani. Bu xato emas! Windows qator oxirini o'zicha yozadi, Git shuni aytib qo'ydi. Fayl baribir qutiga tushdi.",
-        'Коди сделал git add на школьном компьютере. Появилась жёлтая надпись: warning, то есть предупреждение. Это не ошибка! Windows по-своему пишет конец строки, и Git об этом сообщил. Файл всё равно попал в коробку.',
-        "Kodi ran git add on the school computer. A yellow line appeared: a warning. It's not an error! Windows writes line endings its own way, and Git just mentioned it. The file still went into the box."),
-      P("Endi commit. Bu safar Git to'xtadi: Author identity unknown, ya'ni muallif noma'lum degani. Bu kompyuterda Git hali kim saqlayotganini bilmaydi. Git o'zi yozib berdi: git config buyruqlari kerak. Ularni yozamiz.",
-        'Теперь commit. На этот раз Git остановился: Author identity unknown, то есть автор неизвестен. На этом компьютере Git ещё не знает, кто сохраняет. Git сам написал: нужны команды git config. Пишем их.',
-        "Now the commit. This time Git stopped: Author identity unknown. On this computer Git doesn't know yet who is saving. Git itself wrote that the git config commands are needed. We type them."),
-      P("Versiya saqlandi! Eslab qoling: sariq warning ishni to'xtatmaydi. Git to'xtasa, xabarni oxirigacha o'qiymiz: ko'pincha nima qilishni o'zi yozib beradi.",
-        'Версия сохранена! Запомни: жёлтый warning работе не мешает. А если Git остановился, читаем сообщение до конца: часто он сам пишет, что делать.',
-        "The version is saved! Remember: a yellow warning doesn't stop the work. If Git stops, we read the message to the end: it often writes what to do itself.")
+      P("Maktab kompyuterida git add qildik. Sariq yozuv: warning, ya'ni ogohlantirish degani. Bu xato emas, fayl baribir qutiga tushdi.",
+        'На школьном компьютере сделали git add. Жёлтая надпись: warning, то есть предупреждение. Это не ошибка, файл всё равно попал в коробку.',
+        "On the school computer we ran git add. A yellow line: a warning. It's not an error, the file still went into the box."),
+      P("Endi commit, va Git to'xtadi: Author identity unknown, ya'ni muallif noma'lum degani. Git o'zi yozdi: git config kerak. Ularni yozamiz.",
+        'Теперь commit, и Git остановился: Author identity unknown, то есть автор неизвестен. Git сам написал: нужен git config. Пишем.',
+        'Now the commit, and Git stopped: Author identity unknown. Git itself wrote that git config is needed. We type it.'),
+      P("Saqlandi! Sariq warning ishni to'xtatmaydi. Git to'xtasa, xabarni oxirigacha o'qing: ko'pincha yo'lni o'zi aytadi.",
+        'Сохранено! Жёлтый warning не мешает. Если Git остановился, дочитай сообщение: часто он сам подсказывает путь.',
+        "Saved! A yellow warning doesn't stop you. If Git stops, read the message to the end: it often shows the way.")
     ],
     help: [
-      P("Sariq yozuv ogohlantirish degani. fatal so'zi esa Git to'xtaganini bildiradi.", 'Жёлтая надпись — предупреждение. Слово fatal — Git остановился.', 'A yellow line is a warning. The word fatal means Git stopped.'),
+      P("Sariq yozuv ogohlantirish degani: Windows qator oxirini o'zicha yozadi. fatal so'zi esa Git to'xtaganini bildiradi.",
+        'Жёлтая надпись — предупреждение: Windows по-своему пишет конец строки. Слово fatal — Git остановился.',
+        'A yellow line is a warning: Windows writes line endings its own way. The word fatal means Git stopped.'),
       P("Author identity unknown — git config user.name va user.email yozilmagan.", 'Author identity unknown — не заданы git config user.name и user.email.', 'Author identity unknown means git config user.name and user.email are not set.'),
       P("Yo'l belgisiga o'xshaydi: sariq — ehtiyot bo'l, STOP — to'xta va o'qi.", 'Как дорожные знаки: жёлтый — осторожно, STOP — остановись и прочитай.', 'Like road signs: yellow means careful, STOP means stop and read.')
     ] },

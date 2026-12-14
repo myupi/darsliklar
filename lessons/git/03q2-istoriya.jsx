@@ -7055,14 +7055,14 @@ const TX = {
  "s4": {
   "steps": [
    {
-    "uz": "Eslab qoling: restore saqlanmagan o'zgarishni butunlay o'chiradi, uni qaytarib bo'lmaydi. Shuning uchun oldin status va diff bilan nima yo'qolishini ko'ramiz.",
-    "ru": "Запомни: restore стирает несохранённые правки навсегда, их уже не вернуть. Поэтому сначала смотрим через status и diff, что пропадёт.",
-    "en": "Remember: restore erases unsaved changes for good; you can’t get them back. That’s why we first check with status and diff what will be lost."
+    "uz": "Eslab qoling: restore saqlanmagan o'zgarishni butunlay o'chiradi. Shuning uchun oldin status va diff bilan tekshiramiz.",
+    "ru": "Запомни: restore стирает несохранённые правки навсегда. Поэтому сначала проверяем status и diff.",
+    "en": "Remember: restore erases unsaved changes for good. So we check status and diff first."
    },
    {
-    "uz": "Endi boshqa holat: buzuq faylni add qilib qo'ydik, u yashil. restore qildik, lekin hech narsa qaytmadi: tayyorlov qutisidagi versiya qoldi.",
-    "ru": "Теперь другой случай: сломанный файл уже добавили через add, он зелёный. Сделали restore — ничего не вернулось: осталась версия из подготовки.",
-    "en": "Now another case: the broken file was already added, it’s green. We ran restore, and nothing came back: the staged version stayed."
+    "uz": "Boshqa holat: buzuq fayl add qilingan, u yashil. restore hech narsani qaytarmadi.",
+    "ru": "Другой случай: сломанный файл уже в add, он зелёный. restore ничего не вернул.",
+    "en": "Another case: the broken file was already added, it's green. restore brought nothing back."
    },
    {
     "uz": "Oldin uni qutidan chiqaramiz: git restore, minus minus staged. Fayl yana qizil. Endi oddiy restore uni tiklaydi.",
@@ -10774,7 +10774,11 @@ function GkShow({ p, cfg }) {
     return { wait: (s.wait || 400) * gkMs() };
   });
   const first = cfg.script && cfg.script[0] && cfg.script[0].say !== undefined ? cfg.script[0] : null;
-  const [speaker, say, spoken, sayNow] = useVoice([{ text: first ? gkAt(c.steps, first.say) : (c.say ? gkAt(c.say, 0) : c.steps[0]), pose: (first && first.pose) || 'explain' }]);
+  // 14.12.2026: показ, который начинается с команды, раньше сначала произносил steps[0], а потом тот же
+  // { say: 0 } ещё раз — ученик слышал первую реплику дважды. Теперь такой показ начинает молча:
+  // сразу команда, реплики — на своих местах в сценарии. Пройденный экран — как раньше.
+  const silent0 = !first && !solved && (cfg.script || []).some((s) => s.say !== undefined);
+  const [speaker, say, spoken, sayNow] = useVoice(silent0 ? [] : [{ text: first ? gkAt(c.steps, first.say) : (c.say ? gkAt(c.say, 0) : c.steps[0]), pose: (first && first.pose) || 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: (first ? lines.slice(1) : lines).concat([{ act: () => put({ done: true }) }]) });
   const canGo = useAdvanceGate(solved || demo.done, spoken);
   const help = useGkHelp(c.help);

@@ -7074,24 +7074,24 @@ const TX = {
  "s5": {
   "steps": [
    {
-    "uz": "Endi boshqa holat. Uyda pull qilishni unutib, darrov futer qo'shdik va commit qildik. push… Git qabul qilmadi!",
-    "ru": "Теперь другой случай. Дома забыли сделать pull, сразу добавили футер и сделали commit. push… Git не принял!",
-    "en": "Now another case. At home we forgot to pull, added a footer straight away and committed. push… Git didn’t accept it!"
+    "uz": "Uyda pull qilishni unutib, futer qo'shdik va commit qildik. push… Git qabul qilmadi!",
+    "ru": "Дома забыли про pull, добавили футер и сделали commit. push… Git не принял!",
+    "en": "At home we forgot to pull, added a footer and committed. push… Git refused!"
    },
    {
-    "uz": "Qo'rqmang, bu buzilish emas. GitHub saytida maktabdagi commit bor, bizda esa yo'q. Git maktabdagi ishingizni asrayapti.",
-    "ru": "Не бойся, это не поломка. На GitHub есть школьный commit, а у нас его нет. Git бережёт твою школьную работу.",
-    "en": "Don’t worry, nothing’s broken. GitHub has the school commit, and we don’t. Git is protecting your school work."
+    "uz": "Qo'rqmang: GitHub'da maktabdagi commit bor, bizda yo'q. Git o'sha ishni asrayapti.",
+    "ru": "Не бойся: на GitHub есть школьный commit, а у нас его нет. Git бережёт ту работу.",
+    "en": "Don't worry: GitHub has the school commit, and we don't. Git is protecting that work."
    },
    {
-    "uz": "Bir marta sozlab qo'yamiz: pull birlashtirish qilsin. Keyin git pull, minus minus no edit. Ikki tarix birlashdi, mana, ikki strelkali doiracha.",
-    "ru": "Один раз настроим, чтобы pull делал слияние. Потом git pull, минус минус no-edit. Две истории соединились — вот кружок с двумя стрелками.",
-    "en": "We set it once so pull does a merge. Then git pull, minus minus no-edit. The two histories joined: here’s a circle with two arrows."
+    "uz": "Bir marta sozlaymiz: pull birlashtirsin. Keyin git pull, minus minus no edit. Ikki tarix birlashdi.",
+    "ru": "Один раз настраиваем: pull пусть сливает. Потом git pull, минус минус no edit. Две истории слились.",
+    "en": "We set it once: pull should merge. Then git pull, minus minus no edit. The two histories merged."
    },
    {
-    "uz": "Endi push qabul qilindi. Eslab qoling: ishni boshlashdan oldin pull qilsangiz, bunday holat kam bo'ladi.",
-    "ru": "Теперь push принят. Запомни: если делать pull перед началом работы, такое бывает редко.",
-    "en": "Now the push is accepted. Remember: if you pull before you start work, this rarely happens."
+    "uz": "Endi push o'tdi. Ishni pull bilan boshlasangiz, bunday kam bo'ladi.",
+    "ru": "Теперь push прошёл. Начинай работу с pull — и такое будет редко.",
+    "en": "Now push went through. Start work with pull, and this will rarely happen."
    }
   ]
  },
@@ -10682,7 +10682,8 @@ const GH_UI = {
   recent: 'had recent pushes', compare: 'Compare & pull request', base: 'base:', cmp: 'compare:', title: 'Add a title', desc: 'Add a description', createPr: 'Create pull request',
   open: 'Open', merged: 'Merged', conv: 'Conversation', files: 'Files changed', mergeBtn: 'Merge pull request', confirm: 'Confirm merge', delBr: 'Delete branch',
   wants: 'wants to merge', into: 'into', from: 'from', commented: 'commented', mergedT: 'merged commit', clone: 'Clone', https: 'HTTPS', copied: 'Copied!',
-  authT: 'Authorize Visual Studio Code', authD: 'Visual Studio Code by GitHub wants to access your kodi account', authorize: 'Authorize Visual Studio Code',
+  authT: 'Authorize Git Credential Manager', authD: 'Git Credential Manager by git-ecosystem wants to access your kodi account', authorize: 'Authorize git-ecosystem',
+  authOk: 'Authentication Succeeded', authOkD: 'You may now close this tab and return to the application.',
   vsT: "The extension 'GitHub' wants to sign in using GitHub.", allow: 'Allow', cancel: 'Cancel', nf: '404', nfD: "There isn't a GitHub Pages site here.", deployed: 'deployed'
 };
 // Окно GitHub одно в сцене (колонка gk-wide, 12.12.2026, заказчик: «почему браузер, где он стоит один, такой маленький»):
@@ -10728,7 +10729,7 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
       {children}{pt === id ? <i className="gk-ptr" aria-hidden="true" /> : null}
     </button>
   );
-  const addr = page === 'site' ? GH_PAGES(S, name) : page === 'home' || page === 'new' ? 'github.com' + (page === 'new' ? '/new' : '') : 'github.com/' + user + '/' + name + (page === 'pages' ? '/settings/pages' : page === 'prnew' ? '/compare' : page === 'pr' ? '/pull/' + (V.pr || 1) : '');
+  const addr = page === 'auth' ? 'github.com/login/oauth/authorize' : page === 'authok' ? '127.0.0.1:52186' : page === 'site' ? GH_PAGES(S, name) : page === 'home' || page === 'new' ? 'github.com' + (page === 'new' ? '/new' : '') : 'github.com/' + user + '/' + name + (page === 'pages' ? '/settings/pages' : page === 'prnew' ? '/compare' : page === 'pr' ? '/pull/' + (V.pr || 1) : '');
   const tip = name ? gkHubTip(S, name, V.view || 'main') : null;
   const files = name ? gkHubFiles(S, name, V.view || 'main') : {};
   const nC = name ? gkHubCount(S, name, V.view || 'main') : 0;
@@ -10737,7 +10738,7 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
     <div className="gh-top">
       <span className="gh-hb"><GhLine d="M2 4h12M2 8h12M2 12h12" /></span>
       <GhIco k="cat" />
-      {name && page !== 'home' && page !== 'new' ? <span className="gh-crumb"><b>{user}</b> / <b>{name}</b></span> : <span className="gh-crumb"><b>Dashboard</b></span>}
+      {page === 'auth' || page === 'authok' ? <span className="gh-crumb" /> : name && page !== 'home' && page !== 'new' ? <span className="gh-crumb"><b>{user}</b> / <b>{name}</b></span> : <span className="gh-crumb"><b>Dashboard</b></span>}
       <span className="gh-hs"><GhLine d="M10.5 10.5L14 14M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0z" /><span>Type <kbd>/</kbd> to search</span></span>
       <span className="gh-hb"><GhLine d="M8 3v10M3 8h10" /></span>
       <span className="gh-hb"><GhLine d="M4 11V7a4 4 0 0 1 8 0v4l1.2 1.2H2.8zM6.5 14a1.5 1.5 0 0 0 3 0" /></span>
@@ -10891,6 +10892,14 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
         </div>
       );
     }
+  } else if (page === 'authok') {
+    body = (
+      <div className="gh-pad gh-auth">
+        <GhIco k="cat" />
+        <b className="gh-h2">{GH_UI.authOk}</b>
+        <span className="gh-muted">{GH_UI.authOkD}</span>
+      </div>
+    );
   } else if (page === 'auth') {
     body = (
       <div className="gh-pad gh-auth">
@@ -10907,7 +10916,7 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
       <div className="gh-chrome"><span className="gh-tabn"><GhIco k="cat" />GitHub</span><span className="gh-addr">{addr}</span></div>
       <div className="gh-body" ref={box}>
         {head}
-        {page !== 'home' && page !== 'new' && page !== 'auth' ? tabs : null}
+        {page !== 'home' && page !== 'new' && page !== 'auth' && page !== 'authok' ? tabs : null}
         {body}
       </div>
     </div>
@@ -10926,7 +10935,7 @@ function GVsSign({ on, pt, press }) {
 // Шаги показа на GitHub (GkShow script): ctx.hub = { page, v, pt, press, vs }
 const ghSet = (o, wait) => ({ act: (t, ctx) => {
   const h = ctx.hub || {};
-  ctx.hub = Object.assign({}, h, o.page ? { page: o.page } : {}, 'vs' in o ? { vs: o.vs } : {}, { v: Object.assign({}, h.v, o.v || {}), pt: 'pt' in o ? o.pt : h.pt, press: !!o.press });
+  ctx.hub = Object.assign({}, h, o.page ? { page: o.page } : {}, 'vs' in o ? { vs: o.vs } : {}, 'gcm' in o ? { gcm: o.gcm } : {}, 'typing' in o ? { typing: o.typing } : {}, { v: Object.assign({}, h.v, o.v || {}), pt: 'pt' in o ? o.pt : h.pt, press: !!o.press });
   if (o.S) t.set(o.S(t.get()));
 }, wait: wait || 500 });
 const ghClick = (pt, after, wait) => [ghSet({ pt: pt }, 800), ghSet({ pt: pt, press: true }, 450), ghSet(Object.assign({ pt: null }, after || {}), wait || 600)];
@@ -11060,7 +11069,11 @@ function GkShow({ p, cfg }) {
     return { wait: (s.wait || 400) * gkMs() };
   });
   const first = cfg.script && cfg.script[0] && cfg.script[0].say !== undefined ? cfg.script[0] : null;
-  const [speaker, say, spoken, sayNow] = useVoice([{ text: first ? gkAt(c.steps, first.say) : (c.say ? gkAt(c.say, 0) : c.steps[0]), pose: (first && first.pose) || 'explain' }]);
+  // 14.12.2026: показ, который начинается с команды, раньше сначала произносил steps[0], а потом тот же
+  // { say: 0 } ещё раз — ученик слышал первую реплику дважды. Теперь такой показ начинает молча:
+  // сразу команда, реплики — на своих местах в сценарии. Пройденный экран — как раньше.
+  const silent0 = !first && !solved && (cfg.script || []).some((s) => s.say !== undefined);
+  const [speaker, say, spoken, sayNow] = useVoice(silent0 ? [] : [{ text: first ? gkAt(c.steps, first.say) : (c.say ? gkAt(c.say, 0) : c.steps[0]), pose: (first && first.pose) || 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: (first ? lines.slice(1) : lines).concat([{ act: () => put({ done: true }) }]) });
   const canGo = useAdvanceGate(solved || demo.done, spoken);
   const help = useGkHelp(c.help);
