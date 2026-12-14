@@ -2,9 +2,10 @@
 Модуль: Git va GitHub
 Задания для компилятора к курсу «Git и GitHub» (14.12.2026), по одному на тему 1–15 (lessons/git/_course.js).
 Вид (заказчик, 14.12.2026: «создай задания средней сложности по нашим темам, чтобы ученик знал что делать (то есть по
-пройденному материалу)»): одна строка задания и 4–6 конкретных шагов по порядку — что сделать и что должно получиться; без
-историй. Средняя сложность: в каждом задании тема урока соединяется с прошлыми (несколько коммитов, две ветки, проверка
-по status и log), 25–40 минут, финальное — около часа. Только пройденное: в задании темы N — то, что объяснено в темах 1…N
+пройденному материалу)»): одна строка задания и 4–5 коротких условий, как у JavaScript — что сделать и что должно получиться; команды Git и
+кнопки сайтов названы прямо (`git status`, `git merge … -m`, `Settings` → `Pages`), как в JS — `console.log`, но готовых
+строк целиком и историй нет. Средняя сложность: в каждом задании тема урока соединяется с прошлыми (несколько коммитов, две ветки, проверка
+по status и log), 20–30 минут, финальное — около часа. Только пройденное: в задании темы N — то, что объяснено в темах 1…N
 (терминал Git Bash в VS Code, git switch, add одного файла, merge с -m, rejected и pull --no-edit, бот Vercel в Pull Request,
 регистр букв в путях на Pages — всё есть в уроках). Один проект на весь курс — папка `sayt` на рабочем столе (страница
 «Mening hobbim»), с темы 10 — репозиторий `sayt` на GitHub; финал — `portfolio`. README и аватар (есть в Figma) не взяты.
@@ -20,13 +21,12 @@
 НАЗВАНИЕ (EN): Practice. Why we need Git
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 Saytning versiyalarini Gitsiz, papka nusxalari bilan saqlang.
-- Ish stolida `hobbi-1` papkasini oching, ichida `index.html`: sarlavha «Mening hobbim» va bitta abzas
-- Papkadan nusxa olib `hobbi-2` deb nomlang va unga 3 bandli ro'yxat qo'shing
-- Yana nusxa oling: `hobbi-final`, unga rasm yoki havola qo'shing
-- Yana bitta nusxa: `hobbi-final-2`, unda ro'yxatdan bitta bandni o'chiring
-- Ish stolini `screenshotga` oling va tagiga yozing: `hobbi-2` va `hobbi-final-2` orasida nima o'zgargan va 20 ta o'zgarishda nechta papka bo'lardi?
-(RU: Сохрани версии сайта без Git, копиями папки: открой на рабочем столе папку `hobbi-1`, в ней `index.html`: заголовок «Mening hobbim» и один абзац; скопируй папку, назови копию `hobbi-2` и добавь в неё список из 3 пунктов; сделай ещё копию `hobbi-final` и добавь картинку или ссылку; ещё одна копия `hobbi-final-2` — в ней удали один пункт списка; сделай `скриншот` рабочего стола и подпиши: что изменилось между `hobbi-2` и `hobbi-final-2` и сколько папок было бы после 20 изменений?)
-(EN: Save versions of a site without Git, as folder copies: make a folder `hobbi-1` on the desktop with `index.html`: the heading “Mening hobbim” and one paragraph; copy the folder, name the copy `hobbi-2` and add a 3-item list to it; make another copy `hobbi-final` and add a picture or a link; one more copy `hobbi-final-2` — delete one list item in it; take a `screenshot` of the desktop and write under it: what changed between `hobbi-2` and `hobbi-final-2`, and how many folders would there be after 20 changes?)
+- Ish stolida `hobbi-1` papkasi: ichida `index.html`, sarlavha «Mening hobbim»
+- Papkadan nusxa oling: `hobbi-2` — unga ro'yxat qo'shing
+- Yana nusxa: `hobbi-final` — unga rasm yoki havola qo'shing
+- Ish stolini `screenshotga` oling, tagiga yozing: 20 ta o'zgarishda nechta papka bo'lardi?
+(RU: Сохрани версии сайта без Git, копиями папки: на рабочем столе папка `hobbi-1` — в ней `index.html` с заголовком «Mening hobbim»; скопируй папку: `hobbi-2` — добавь в неё список; ещё копия: `hobbi-final` — добавь в неё картинку или ссылку; сделай `скриншот` рабочего стола и подпиши: сколько было бы папок после 20 изменений?)
+(EN: Save versions of the site without Git, as folder copies: a `hobbi-1` folder on the desktop with `index.html` and the heading “Mening hobbim”; copy the folder: `hobbi-2` — add a list to it; one more copy: `hobbi-final` — add a picture or a link to it; take a `screenshot` of the desktop and write under it: how many folders would there be after 20 changes?)
 
 ======================================================================
 
@@ -34,14 +34,14 @@ Saytning versiyalarini Gitsiz, papka nusxalari bilan saqlang.
 НАЗВАНИЕ (RU): Практика. Терминал: папки, cd и ls
 НАЗВАНИЕ (EN): Practice. The terminal: folders, cd and ls
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Sayt papkasini tayyorlang va terminalda papkalar bo'ylab yuring.
-- VS Code'da ish stolida `sayt` papkasini oching: ichida `index.html` («Mening hobbim»), `style.css` va `rasmlar` papkasi
-- `index.html`'ga `style.css`'ni ulang va sahifani Live Server'da oching
-- Git Bash terminalida Git versiyasini tekshiring
-- Terminalda: ish stoliga chiqing, papkalar ro'yxatini ko'ring, `sayt` ichiga kiring, keyin `rasmlar` ichiga kiring va yana `sayt`'ga qayting
-- Har bir qadamdan keyin papka ichini ko'ring, terminalni `screenshotga` olib yuboring: yo'l qanday o'zgargani ko'rinsin
-(RU: Подготовь папку сайта и походи по папкам в терминале: открой в VS Code на рабочем столе папку `sayt`: в ней `index.html` («Mening hobbim»), `style.css` и папка `rasmlar`; подключи `style.css` к `index.html` и открой страницу через Live Server; проверь версию Git в терминале Git Bash; в терминале: выйди на рабочий стол, посмотри список папок, зайди в `sayt`, потом в `rasmlar` и вернись в `sayt`; после каждого шага смотри, что в папке, и пришли `скриншот` терминала — должно быть видно, как меняется путь.)
-(EN: Get the site folder ready and move through folders in the terminal: in VS Code open a folder `sayt` on the desktop with `index.html` (“Mening hobbim”), `style.css` and a `rasmlar` folder; link `style.css` to `index.html` and open the page with Live Server; check the Git version in the Git Bash terminal; in the terminal: go up to the desktop, list the folders, go into `sayt`, then into `rasmlar`, and back to `sayt`; look at what's in the folder after each step and send a `screenshot` of the terminal — it should show how the path changes.)
+Sayt papkasini tayyorlang va terminalda yuring.
+- Ish stolida `sayt` papkasi: `index.html`, `style.css` va `rasmlar` papkasi
+- VS Code terminalida (`Git Bash`) `git --version` Git versiyasini ko'rsatsin
+- `cd ..` bilan ish stoliga chiqing va `ls` bilan papkalarni ko'ring
+- `cd sayt`, keyin `cd rasmlar` bilan kiring va `cd ..` bilan qayting
+- Terminalni `screenshotga` oling
+(RU: Подготовь папку сайта и походи в терминале: на рабочем столе папка `sayt` — в ней `index.html`, `style.css` и папка `rasmlar`; в терминале VS Code (`Git Bash`) `git --version` показывает версию Git; через `cd ..` выйди на рабочий стол и посмотри папки через `ls`; зайди через `cd sayt`, потом `cd rasmlar` и вернись через `cd ..`; сделай `скриншот` терминала.)
+(EN: Prepare the site folder and move around in the terminal: a `sayt` folder on the desktop with `index.html`, `style.css` and a `rasmlar` folder; in the VS Code terminal (`Git Bash`) `git --version` shows the Git version; go up to the desktop with `cd ..` and look at the folders with `ls`; go in with `cd sayt`, then `cd rasmlar`, and come back with `cd ..`; take a `screenshot` of the terminal.)
 
 ======================================================================
 
@@ -49,15 +49,13 @@ Sayt papkasini tayyorlang va terminalda papkalar bo'ylab yuring.
 НАЗВАНИЕ (RU): Практика. Первый репозиторий: config, init, status
 НАЗВАНИЕ (EN): Practice. Your first repository: config, init, status
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Git'ni sozlang va sayt papkasini repozitoriyga aylantiring.
-- Git'ga ismingiz va pochtangizni yozing, asosiy branch nomini `main` qiling
-- Ish stolida turib Git'dan holatni so'rang: Git bu papka repozitoriy emasligini aytadi
-- `sayt` papkasiga kiring va uni repozitoriyga aylantiring
-- Yana holatni so'rang: Git kuzatmayotgan fayllar ro'yxati chiqadi
-- Papkaga `info.txt` qo'shing (o'zingiz haqingizda 2 gap) va holatni yana bir bor so'rang: ro'yxatda u ham bor
-- Uchala javobni terminal bilan `screenshotga` olib yuboring
-(RU: Настрой Git и преврати папку сайта в репозиторий: запиши в Git своё имя и почту, сделай главной веткой `main`; на рабочем столе спроси у Git состояние — Git скажет, что здесь не репозиторий; зайди в папку `sayt` и преврати её в репозиторий; снова спроси состояние — появится список файлов, за которыми Git не следит; добавь в папку `info.txt` (2 предложения о себе) и спроси состояние ещё раз — он тоже в списке; пришли `скриншот` терминала со всеми тремя ответами.)
-(EN: Set up Git and turn the site folder into a repository: give Git your name and email and make `main` the main branch; ask Git for the status on the desktop — Git says this is not a repository; go into the `sayt` folder and turn it into a repository; ask for the status again — a list of files Git isn't watching appears; add `info.txt` to the folder (2 sentences about you) and ask for the status once more — it's in the list too; send a `screenshot` of the terminal with all three answers.)
+Sayt papkasini repozitoriyga aylantiring.
+- `git config --global` bilan ismingiz, pochtangiz va asosiy branch `main`'ni yozing
+- `sayt` papkasida `git init` qiling
+- Yangi `info.txt` qo'shing: o'zingiz haqingizda 2 gap
+- `git status` qizil fayllarni (Untracked) ko'rsatsin — terminalni `screenshotga` oling
+(RU: Преврати папку сайта в репозиторий: через `git config --global` запиши своё имя, почту и главную ветку `main`; в папке `sayt` сделай `git init`; добавь новый `info.txt` — 2 предложения о себе; `git status` показывает красные файлы (Untracked) — сделай `скриншот` терминала.)
+(EN: Turn the site folder into a repository: with `git config --global` set your name, email and the main branch `main`; run `git init` in the `sayt` folder; add a new `info.txt` — 2 sentences about you; `git status` shows the red files (Untracked) — take a `screenshot` of the terminal.)
 
 ======================================================================
 
@@ -65,15 +63,13 @@ Git'ni sozlang va sayt papkasini repozitoriyga aylantiring.
 НАЗВАНИЕ (RU): Практика. Сохраняем версию: add и commit
 НАЗВАНИЕ (EN): Practice. Saving a version: add and commit
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Saytni bosqichma-bosqich quring va har bosqichni alohida commit qiling.
-- Birinchi commit: hozirgi barcha fayllar
-- Ikkinchi commit: `index.html`'ga hobbingiz haqida 3 bandli ro'yxat
-- Endi bir vaqtda ikkala faylni o'zgartiring: `index.html`'ga yangi abzas, `style.css`'da sarlavha rangi
-- Tayyorlovga faqat `style.css`'ni qo'yib commit qiling, keyin `index.html`'ni alohida commit qiling
-- Har bir commit nomi nima o'zgarganini aytsin, oxirida papka toza bo'lsin
-- Toza holatni ko'rsatgan terminalni `screenshotga` olib yuboring
-(RU: Строй сайт по шагам и сохраняй каждый шаг отдельным коммитом: первый коммит — все файлы, что есть сейчас; второй коммит — список из 3 пунктов о твоём хобби в `index.html`; теперь измени оба файла сразу — новый абзац в `index.html` и цвет заголовка в `style.css`; положи в подготовку только `style.css` и сделай коммит, потом отдельно закоммить `index.html`; имя каждого коммита говорит, что изменилось, в конце папка чистая; пришли `скриншот` терминала с чистым состоянием.)
-(EN: Build the site step by step and save each step as a separate commit: first commit — all the files you have now; second commit — a 3-item list about your hobby in `index.html`; now change both files at once — a new paragraph in `index.html` and the heading colour in `style.css`; stage only `style.css` and commit, then commit `index.html` separately; each commit's name says what changed, and the folder is clean at the end; send a `screenshot` of the terminal showing the clean state.)
+Saytni bosqichma-bosqich saqlang.
+- Birinchi commit: `git add .` va `git commit -m` bilan barcha fayllar
+- Ikkinchi commit: `index.html`'ga 3 bandli ro'yxat
+- `style.css` va `index.html`'ni o'zgartiring va har birini alohida commit qiling: `git add style.css`, keyin `git add index.html`
+- `git status` «nothing to commit» desin — terminalni `screenshotga` oling
+(RU: Сохраняй сайт по шагам: первый коммит — все файлы через `git add .` и `git commit -m`; второй коммит — список из 3 пунктов в `index.html`; измени `style.css` и `index.html` и закоммить каждый отдельно: `git add style.css`, потом `git add index.html`; `git status` пишет «nothing to commit» — сделай `скриншот` терминала.)
+(EN: Save the site step by step: first commit — all the files with `git add .` and `git commit -m`; second commit — a 3-item list in `index.html`; change `style.css` and `index.html` and commit each one separately: `git add style.css`, then `git add index.html`; `git status` says “nothing to commit” — take a `screenshot` of the terminal.)
 
 ======================================================================
 
@@ -81,15 +77,13 @@ Saytni bosqichma-bosqich quring va har bosqichni alohida commit qiling.
 НАЗВАНИЕ (RU): Практика. История: log и diff
 НАЗВАНИЕ (EN): Practice. History: log and diff
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-O'zgarishlarni commitdan oldin tekshiring va saytning tarixini o'qing.
-- `style.css`'da fon rangini, `index.html`'da sarlavha matnini o'zgartiring
-- Git'dan farqni so'rang: ikkala fayldagi eski (`-`) va yangi (`+`) qatorlar ko'rinadi
-- Faqat `style.css`'ni tayyorlovga qo'ying va farqni yana so'rang: endi faqat `index.html` ko'rinadi
-- Ikkala o'zgarishni alohida commit qiling
-- Qisqa tarixni chiqaring: kamida `6 ta` commit bo'lsin
-- Ikkala farq va tarixni `screenshotga` olib yuboring, tagiga fon rangi o'zgargan commitning qisqa kodini yozing
-(RU: Проверь изменения до коммита и прочитай историю сайта: поменяй цвет фона в `style.css` и текст заголовка в `index.html`; спроси у Git разницу — видны старые (`-`) и новые (`+`) строки в обоих файлах; положи в подготовку только `style.css` и снова спроси разницу — теперь видно только `index.html`; сохрани оба изменения отдельными коммитами; выведи короткую историю — должно быть минимум `6` коммитов; пришли `скриншот` обеих разниц и истории и подпиши короткий код коммита, где поменялся цвет фона.)
-(EN: Check changes before committing and read the site's history: change the background colour in `style.css` and the heading text in `index.html`; ask Git for the difference — the old (`-`) and new (`+`) lines in both files show up; stage only `style.css` and ask for the difference again — now only `index.html` shows; save both changes as separate commits; show the short history — there should be at least `6` commits; send a `screenshot` of both differences and the history, and write under it the short code of the commit where the background colour changed.)
+O'zgarishni commitdan oldin tekshiring.
+- `style.css`'da fon rangini o'zgartiring
+- `git diff` eski (`-`) va yangi (`+`) qatorni ko'rsatsin
+- O'zgarishni commit qiling
+- `git log --oneline` kamida `5 ta` commitni ko'rsatsin — `screenshotga` oling
+(RU: Проверь изменение до коммита: поменяй цвет фона в `style.css`; `git diff` показывает старую (`-`) и новую (`+`) строку; закоммить изменение; `git log --oneline` показывает минимум `5` коммитов — сделай `скриншот`.)
+(EN: Check a change before committing: change the background colour in `style.css`; `git diff` shows the old (`-`) and new (`+`) line; commit the change; `git log --oneline` shows at least `5` commits — take a `screenshot`.)
 
 ======================================================================
 
@@ -97,14 +91,13 @@ O'zgarishlarni commitdan oldin tekshiring va saytning tarixini o'qing.
 НАЗВАНИЕ (RU): Практика. Спасаем испорченный файл: restore
 НАЗВАНИЕ (EN): Practice. Rescue a broken file: restore
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Ikki faylni ataylab buzing va ularni Git bilan birma-bir qaytaring.
-- `index.html`'dan ro'yxatni, `style.css`'dan barcha qatorlarni o'chirib, ikkala faylni saqlang
-- Holatni so'rang: ikkala fayl o'zgargan bo'lib ko'rinadi
-- Oldin faqat `index.html`'ni oxirgi commitdagi holatiga qaytaring va holatni yana so'rang: endi faqat `style.css` qoladi
-- Keyin `style.css`'ni ham qaytaring: sahifa oldingidek, papka toza
-- Uchala holat javobini terminal bilan `screenshotga` olib yuboring
-(RU: Специально испорти два файла и верни их через Git по одному: удали список из `index.html` и все строки из `style.css` и сохрани оба файла; спроси состояние — оба файла изменены; сначала верни к последнему коммиту только `index.html` и снова спроси состояние — остался только `style.css`; потом верни и `style.css` — страница как раньше, папка чистая; пришли `скриншот` терминала со всеми тремя ответами состояния.)
-(EN: Break two files on purpose and bring them back with Git one by one: delete the list from `index.html` and all lines from `style.css` and save both files; ask for the status — both files are changed; first bring only `index.html` back to the last commit and ask for the status again — only `style.css` is left; then bring `style.css` back too — the page is as before and the folder is clean; send a `screenshot` of the terminal with all three status answers.)
+Buzilgan fayllarni Git bilan qaytaring.
+- `index.html`'dan ro'yxatni, `style.css`'dan hamma qatorni o'chirib saqlang
+- `git status` ikkala faylni o'zgargan (modified) deb ko'rsatsin
+- `git restore` bilan ikkala faylni qaytaring
+- Sahifa oldingidek, `git status` — toza: terminalni `screenshotga` oling
+(RU: Верни испорченные файлы через Git: удали список из `index.html` и все строки из `style.css` и сохрани; `git status` показывает оба файла изменёнными (modified); верни оба файла через `git restore`; страница как раньше, `git status` чистый — сделай `скриншот` терминала.)
+(EN: Bring broken files back with Git: delete the list from `index.html` and all lines from `style.css` and save; `git status` shows both files as changed (modified); bring both files back with `git restore`; the page is as before and `git status` is clean — take a `screenshot` of the terminal.)
 
 ======================================================================
 
@@ -112,14 +105,13 @@ Ikki faylni ataylab buzing va ularni Git bilan birma-bir qaytaring.
 НАЗВАНИЕ (RU): Практика. Ветки: switch -c и switch main
 НАЗВАНИЕ (EN): Practice. Branches: switch -c and switch main
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Saytning ikki xil ko'rinishini ikki branchda qiling.
-- `tungi` branchini oching: fonni qora, matnni oq qiling va commit qiling
-- Shu branchda sarlavhaga «Tungi rejim» so'zini qo'shib, yana commit qiling
-- `main`'ga qayting: sayt yana yorug' va eski sarlavha bilan
-- `main`'dan `galereya` branchini oching va unda rasmlar bo'limini qo'shib commit qiling
-- Uchala branchda sahifa qanday ko'rinishini va terminalni (qavs ichidagi branch nomlari bilan) `screenshotga` olib yuboring
-(RU: Сделай два разных вида сайта в двух ветках: открой ветку `tungi` — сделай фон чёрным, текст белым и закоммить; в этой же ветке добавь в заголовок слова «Tungi rejim» и снова закоммить; вернись в `main` — сайт снова светлый и со старым заголовком; от `main` открой ветку `galereya`, добавь в ней раздел с картинками и закоммить; пришли `скриншоты` страницы во всех трёх ветках и терминала (с именами веток в скобках).)
-(EN: Make two different looks of the site in two branches: make a branch `tungi` — black background, white text — and commit; in the same branch add the words “Tungi rejim” to the heading and commit again; go back to `main` — the site is light again with the old heading; from `main` make a branch `galereya`, add a pictures section in it and commit; send `screenshots` of the page in all three branches and of the terminal (with the branch names in the brackets).)
+Saytning yangi ko'rinishini alohida branchda qiling.
+- `git switch -c tungi` bilan branch oching
+- Unda fonni qora, matnni oq qilib commit qiling
+- `git switch main` — sayt yana yorug', `git switch tungi` — yana qora
+- Ikkala holatdagi sahifani va terminalni `screenshotga` oling
+(RU: Сделай новый вид сайта в отдельной ветке: открой ветку через `git switch -c tungi`; сделай в ней фон чёрным, текст белым и закоммить; `git switch main` — сайт снова светлый, `git switch tungi` — снова тёмный; сделай `скриншоты` страницы в обоих случаях и терминала.)
+(EN: Make a new look of the site in a separate branch: make a branch with `git switch -c tungi`; make the background black and the text white in it, and commit; `git switch main` — the site is light again, `git switch tungi` — dark again; take `screenshots` of the page in both cases and of the terminal.)
 
 ======================================================================
 
@@ -127,14 +119,14 @@ Saytning ikki xil ko'rinishini ikki branchda qiling.
 НАЗВАНИЕ (RU): Практика. Сливаем ветки: merge
 НАЗВАНИЕ (EN): Practice. Merging branches: merge
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Ikki branchdagi ishni asosiy saytga qo'shing.
-- `main`'dan ikki branch oching: `galereya` (rasmlar bo'limi) va `aloqa` (aloqa bo'limi), har birida kamida bitta commit
-- `main`'ga qayting va oldin `galereya`'ni qo'shing
-- Keyin `aloqa`'ni qo'shing: bu safar Git yangi commit yasaydi, unga nom bering
-- Birlashgan ikkala branchni o'chiring
-- Branchlar ro'yxati, `main` tarixi va ikkala bo'lim ko'ringan sahifani `screenshotga` olib yuboring
-(RU: Добавь работу из двух веток в основной сайт: от `main` открой две ветки: `galereya` (раздел с картинками) и `aloqa` (раздел контактов), в каждой минимум один коммит; вернись в `main` и сначала добавь `galereya`; потом добавь `aloqa` — на этот раз Git сделает новый коммит, дай ему имя; удали обе слитые ветки; пришли `скриншот` списка веток, истории `main` и страницы, где видны оба раздела.)
-(EN: Add the work from two branches to the main site: from `main` make two branches: `galereya` (a pictures section) and `aloqa` (a contacts section), each with at least one commit; go back to `main` and add `galereya` first; then add `aloqa` — this time Git makes a new commit, give it a name; delete both merged branches; send a `screenshot` of the branch list, the `main` history and the page showing both sections.)
+Ikki branchni main'ga qo'shing.
+- `main`'dan `galereya` va `aloqa` branchlarini oching, har birida bittadan commit
+- `main`'ga qayting va `git merge galereya` qiling
+- Keyin `git merge aloqa -m "Merge aloqa"` — `-m` bo'lmasa Git muharrir ochib kutadi
+- `git branch -d` bilan ikkala branchni o'chiring
+- `git log --oneline` va sahifani `screenshotga` oling
+(RU: Слей две ветки в main: от `main` открой ветки `galereya` и `aloqa`, в каждой по одному коммиту; вернись в `main` и сделай `git merge galereya`; потом `git merge aloqa -m "Merge aloqa"` — без `-m` Git откроет редактор и будет ждать; удали обе ветки через `git branch -d`; сделай `скриншот` `git log --oneline` и страницы.)
+(EN: Merge two branches into main: from `main` make the `galereya` and `aloqa` branches, one commit in each; go back to `main` and run `git merge galereya`; then `git merge aloqa -m "Merge aloqa"` — without `-m` Git opens an editor and waits; delete both branches with `git branch -d`; take a `screenshot` of `git log --oneline` and the page.)
 
 ======================================================================
 
@@ -142,15 +134,14 @@ Ikki branchdagi ishni asosiy saytga qo'shing.
 НАЗВАНИЕ (RU): Практика. Конфликт: прочитать и решить
 НАЗВАНИЕ (EN): Practice. A conflict: read it and solve it
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Konflikt yarating, uni o'qing va hal qiling.
-- `yangi-sarlavha` branchida `h1` matnini o'zgartirib commit qiling
-- `main`'ga qayting: o'sha `h1` qatorini boshqacha o'zgartiring, sahifa oxiridagi matnni ham o'zgartiring va commit qiling
-- `yangi-sarlavha`'ni `main`'ga qo'shing: Git faqat `h1` qatorida konflikt beradi
-- Faylda ikkala sarlavhadan bittasini qoldiring yoki ikkalasini bitta qatorga birlashtiring, Git belgilarini o'chiring
-- Birlashtirishni commit bilan yakunlang: sahifa oxiridagi o'zgarish ham joyida bo'lsin
-- Belgilar bor faylni va tuzatilgan faylni `screenshotga` olib yuboring
-(RU: Создай конфликт, прочитай его и реши: в ветке `yangi-sarlavha` измени текст `h1` и закоммить; вернись в `main` — измени ту же строку `h1` по-другому, поменяй ещё текст внизу страницы и закоммить; добавь `yangi-sarlavha` в `main` — Git даст конфликт только в строке `h1`; оставь в файле один из двух заголовков или объедини их в одну строку и удали метки Git; закончи слияние коммитом — изменение внизу страницы тоже на месте; пришли `скриншоты` файла с метками и исправленного файла.)
-(EN: Create a conflict, read it and solve it: in a branch `yangi-sarlavha` change the `h1` text and commit; go back to `main` — change the same `h1` line differently, also change the text at the bottom of the page and commit; add `yangi-sarlavha` to `main` — Git gives a conflict only on the `h1` line; keep one of the two headings in the file or join them into one line, and delete the Git markers; finish the merge with a commit — the change at the bottom of the page is still there; send `screenshots` of the file with the markers and of the fixed file.)
+Konflikt yarating va hal qiling.
+- Oldin `git switch -c drug`: unda `h1` matnini o'zgartirib commit qiling
+- `git switch main`: shu `h1` qatorini boshqacha o'zgartirib commit qiling
+- `git merge drug` — Git konflikt beradi
+- VS Code'da bitta sarlavhani qoldiring, konflikt belgilarini o'chiring, `git add .` va `git commit -m "Merge drug"`
+- Konflikt xabari va `git log --oneline`'ni `screenshotga` oling
+(RU: Создай конфликт и реши его: сначала `git switch -c drug` — измени в ней текст `h1` и закоммить; `git switch main` — измени ту же строку `h1` по-другому и закоммить; `git merge drug` — Git даст конфликт; в VS Code оставь один заголовок, удали метки конфликта, `git add .` и `git commit -m "Merge drug"`; сделай `скриншот` сообщения о конфликте и `git log --oneline`.)
+(EN: Create a conflict and solve it: first `git switch -c drug` — change the `h1` text there and commit; `git switch main` — change the same `h1` line differently and commit; `git merge drug` — Git gives a conflict; in VS Code keep one heading, delete the conflict markers, then `git add .` and `git commit -m "Merge drug"`; take a `screenshot` of the conflict message and `git log --oneline`.)
 
 ======================================================================
 
@@ -158,14 +149,13 @@ Konflikt yarating, uni o'qing va hal qiling.
 НАЗВАНИЕ (RU): Практика. GitHub: репозиторий, вход и push
 НАЗВАНИЕ (EN): Practice. GitHub: repository, sign-in and push
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Saytni butun tarixi bilan GitHub'ga joylang.
-- GitHub'da akkaunt oching (13 yoshdan kichik bo'lsangiz — ota-onangiz yoki ustozingiz bilan) va bo'sh `sayt` repozitoriyini yarating
-- Kompyuterdagi `sayt`'ni shu repozitoriyga bog'lang va `main`'ni birinchi marta yuboring
-- Saytga yangi narsa qo'shing, commit qiling va endi qisqa buyruq bilan yuboring
-- GitHub'dagi commitlar soni kompyuterdagi tarix bilan bir xil ekanini tekshiring
-- GitHub'dagi repozitoriy sahifasini va terminaldagi tarixni `screenshotga` olib yuboring
-(RU: Выложи сайт на GitHub со всей историей: заведи аккаунт на GitHub (если тебе меньше 13 лет — вместе с родителями или учителем) и создай пустой репозиторий `sayt`; свяжи `sayt` на компьютере с этим репозиторием и отправь `main` в первый раз; добавь на сайт что-то новое, закоммить и отправь уже короткой командой; проверь, что число коммитов на GitHub совпадает с историей на компьютере; пришли `скриншот` страницы репозитория на GitHub и истории в терминале.)
-(EN: Put the site on GitHub with its whole history: create a GitHub account (if you are under 13 — together with a parent or teacher) and an empty repository `sayt`; link `sayt` on your computer to this repository and push `main` for the first time; add something new to the site, commit and push with the short command this time; check that the number of commits on GitHub matches the history on your computer; send a `screenshot` of the repository page on GitHub and of the history in the terminal.)
+Saytni GitHub'ga joylang.
+- GitHub'da akkaunt oching (13 yoshgacha — ota-ona yoki ustoz bilan) va bo'sh `sayt` repozitoriyini yarating
+- `git remote add origin` va `git push -u origin main` bilan yuboring, brauzerda kirishga ruxsat bering
+- Yangi commit qiling va endi shunchaki `git push` qiling
+- GitHub'dagi repozitoriy sahifasini `screenshotga` oling: commitlar soni ko'rinsin
+(RU: Выложи сайт на GitHub: заведи аккаунт на GitHub (до 13 лет — с родителями или учителем) и создай пустой репозиторий `sayt`; отправь через `git remote add origin` и `git push -u origin main`, разреши вход в браузере; сделай новый коммит и теперь просто `git push`; сделай `скриншот` страницы репозитория на GitHub — видно число коммитов.)
+(EN: Put the site on GitHub: create a GitHub account (under 13 — with a parent or teacher) and an empty `sayt` repository; push with `git remote add origin` and `git push -u origin main`, allow the sign-in in the browser; make a new commit and now just `git push`; take a `screenshot` of the repository page on GitHub — the number of commits shows.)
 
 ======================================================================
 
@@ -173,14 +163,13 @@ Saytni butun tarixi bilan GitHub'ga joylang.
 НАЗВАНИЕ (RU): Практика. GitHub Pages: сайт по ссылке
 НАЗВАНИЕ (EN): Practice. GitHub Pages: a site with a link
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Saytni GitHub Pages'da oching va rasm bilan yangilang.
-- `sayt` repozitoriyida GitHub Pages'ni `main` branchdan yoqing va sayt havolada ochilishini tekshiring
-- `rasmlar` papkasiga rasm qo'shing va uni sahifaga qo'ying
-- Commit va push qiling, bir daqiqadan keyin internetdagi saytni yangilang
-- Rasm chiqmasa, `src`'dagi yo'lni papka va fayl nomi bilan harfma-harf solishtiring va tuzating
-- Rasm ko'ringan saytning `havolasini` matn ko'rinishida yuboring
-(RU: Открой сайт на GitHub Pages и обнови его картинкой: включи GitHub Pages в репозитории `sayt` из ветки `main` и проверь, что сайт открывается по ссылке; добавь картинку в папку `rasmlar` и поставь её на страницу; сделай commit и push, через минуту обнови сайт в интернете; если картинка не видна — сравни путь в `src` с именами папки и файла буква в букву и исправь; отправь `ссылку` на сайт с картинкой текстом.)
-(EN: Open the site on GitHub Pages and update it with a picture: turn on GitHub Pages in the `sayt` repository from the `main` branch and check that the site opens by its link; add a picture to the `rasmlar` folder and put it on the page; commit and push, then reload the online site after a minute; if the picture doesn't show — compare the path in `src` with the folder and file names letter by letter and fix it; send the `link` to the site with the picture as text.)
+Saytni GitHub Pages'da oching.
+- `sayt` repozitoriyida `Settings` → `Pages`: `main` va `/ (root)`, `Save`
+- `rasmlar` papkasidagi rasmni sahifaga qo'ying, commit va `git push` qiling
+- Bir daqiqadan keyin saytni yangilang, rasm chiqmasa, `src`'dagi yo'lni katta-kichik harfigacha tekshiring
+- Saytning `havolasini` yuboring
+(RU: Открой сайт на GitHub Pages: в репозитории `sayt` открой `Settings` → `Pages`: `main` и `/ (root)`, `Save`; поставь на страницу картинку из папки `rasmlar`, сделай commit и `git push`; через минуту обнови сайт, если картинки нет — проверь путь в `src` вплоть до больших и маленьких букв; отправь `ссылку` на сайт.)
+(EN: Open the site on GitHub Pages: in the `sayt` repository open `Settings` → `Pages`: `main` and `/ (root)`, `Save`; put a picture from the `rasmlar` folder on the page, commit and `git push`; reload the site after a minute, and if the picture doesn't show, check the path in `src` down to capital and small letters; send the `link` to the site.)
 
 ======================================================================
 
@@ -188,14 +177,13 @@ Saytni GitHub Pages'da oching va rasm bilan yangilang.
 НАЗВАНИЕ (RU): Практика. clone и pull: дома и в школе
 НАЗВАНИЕ (EN): Practice. clone and pull: at home and at school
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Bitta saytda ikki papkadan ishlang va rad etilgan push'ni tuzating.
-- GitHub'dagi `sayt`'ni `Documents` papkasiga yuklab oling
-- `Documents`'dagi nusxada yangi bo'lim qo'shing, commit qiling va GitHub'ga yuboring
-- Ish stolidagi `sayt`'da pull qilmasdan boshqa faylni o'zgartiring, commit qiling va yuborishga urining: Git rad etadi
-- Avval o'tkazib yuborilgan ishni GitHub'dan olib keling, keyin yuborish o'tadi
-- Rad etish xabarini va muvaffaqiyatli yuborishni `screenshotga` olib yuboring
-(RU: Поработай над одним сайтом из двух папок и исправь отклонённый push: скачай `sayt` с GitHub в папку `Documents`; в копии в `Documents` добавь новый раздел, закоммить и отправь на GitHub; в `sayt` на рабочем столе, не делая pull, измени другой файл, закоммить и попробуй отправить — Git откажет; сначала забери с GitHub пропущенную работу, потом отправка пройдёт; пришли `скриншот` сообщения об отказе и удачной отправки.)
-(EN: Work on one site from two folders and fix a rejected push: download `sayt` from GitHub into the `Documents` folder; in the copy in `Documents` add a new section, commit and push to GitHub; in `sayt` on the desktop, without pulling, change another file, commit and try to push — Git refuses; first get the missed work from GitHub, then the push goes through; send a `screenshot` of the rejection message and of the successful push.)
+Bitta kompyuterda ikki nusxa bilan ishlang: `Documents`'dagi nusxa — «maktab kompyuteri».
+- `cd ~`, `cd Documents` va `git clone` bilan GitHub'dagi `sayt`'ni yuklab oling
+- Shu nusxada yangi commit qiling va `git push` qiling
+- Ish stolidagi `sayt`'da boshqa faylni o'zgartirib commit qiling: `git push` rad etiladi (rejected)
+- `git pull --no-edit`, keyin `git push` — terminalni `screenshotga` oling
+(RU: Поработай с двумя копиями на одном компьютере — копия в `Documents` как «школьный компьютер»: скачай `sayt` с GitHub через `cd ~`, `cd Documents` и `git clone`; в этой копии сделай новый коммит и `git push`; в `sayt` на рабочем столе измени другой файл и закоммить — `git push` откажет (rejected); `git pull --no-edit`, потом `git push` — сделай `скриншот` терминала.)
+(EN: Work with two copies on one computer — the copy in `Documents` is the “school computer”: download `sayt` from GitHub with `cd ~`, `cd Documents` and `git clone`; make a new commit in this copy and `git push`; in `sayt` on the desktop change another file and commit — `git push` is refused (rejected); `git pull --no-edit`, then `git push` — take a `screenshot` of the terminal.)
 
 ======================================================================
 
@@ -204,13 +192,12 @@ Bitta saytda ikki papkadan ishlang va rad etilgan push'ni tuzating.
 НАЗВАНИЕ (EN): Practice. Pull Request: merging on GitHub
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 Yangi bo'limni Pull Request orqali qo'shing.
-- `yangiliklar` branchini oching va unda kamida 2 ta commit qiling (bo'lim va uning rangi)
-- Branchni GitHub'ga yuboring va unga Pull Request oching: nomi va qisqa izohi bo'lsin
-- GitHub'da Pull Request'ni birlashtiring
-- Kompyuterda `main`'ga o'ting, o'zgarishni oling va `yangiliklar` branchini o'chiring
-- Pull Request `havolasini` va kompyuterdagi `main` tarixining `screenshotini` yuboring
-(RU: Добавь новый раздел через Pull Request: открой ветку `yangiliklar` и сделай в ней минимум 2 коммита (раздел и его цвет); отправь ветку на GitHub и открой для неё Pull Request — с названием и коротким описанием; слей Pull Request на GitHub; на компьютере перейди в `main`, забери изменение и удали ветку `yangiliklar`; пришли `ссылку` на Pull Request и `скриншот` истории `main` на компьютере.)
-(EN: Add a new section through a Pull Request: make a branch `yangiliklar` with at least 2 commits in it (the section and its colour); push the branch to GitHub and open a Pull Request for it — with a title and a short description; merge the Pull Request on GitHub; on your computer go to `main`, get the change and delete the `yangiliklar` branch; send the `link` to the Pull Request and a `screenshot` of the `main` history on your computer.)
+- `git switch -c yangiliklar`: bo'lim qo'shib commit qiling
+- `git push -u origin yangiliklar` bilan GitHub'ga yuboring
+- GitHub'da `Compare & pull request` → `Create pull request`, keyin `Merge pull request` → `Confirm merge`
+- Kompyuterda `git switch main` va `git pull`, Pull Request `havolasini` yuboring
+(RU: Добавь новый раздел через Pull Request: `git switch -c yangiliklar` — добавь раздел и закоммить; отправь на GitHub через `git push -u origin yangiliklar`; на GitHub `Compare & pull request` → `Create pull request`, потом `Merge pull request` → `Confirm merge`; на компьютере `git switch main` и `git pull`, отправь `ссылку` на Pull Request.)
+(EN: Add a new section through a Pull Request: `git switch -c yangiliklar` — add the section and commit; push it to GitHub with `git push -u origin yangiliklar`; on GitHub `Compare & pull request` → `Create pull request`, then `Merge pull request` → `Confirm merge`; on your computer `git switch main` and `git pull`, send the `link` to the Pull Request.)
 
 ======================================================================
 
@@ -218,15 +205,14 @@ Yangi bo'limni Pull Request orqali qo'shing.
 НАЗВАНИЕ (RU): Практика. Vercel: сайт из GitHub одним нажатием
 НАЗВАНИЕ (EN): Practice. Vercel: a site from GitHub in one click
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Saytni Vercel'ga ulang va o'zgarishni Preview orqali tekshirib qo'shing.
-- Vercel'ga GitHub orqali kiring va `sayt` repozitoriyini import qilib, deploy qiling
-- `yangi-rang` branchida saytning ranglarini o'zgartiring va branchni yuboring
-- Shu branch uchun Pull Request oching: Vercel boti unda Preview havolasini yozadi
-- Preview'da yangi rangni tekshiring, asosiy sayt esa hali eski ekanini ko'ring
-- Pull Request'ni birlashtiring: asosiy sayt o'zi yangilanadi
-- Asosiy sayt, Preview va Pull Request `havolalarini` yuboring
-(RU: Подключи сайт к Vercel и добавь изменение, проверив его через Preview: войди в Vercel через GitHub, импортируй репозиторий `sayt` и сделай deploy; в ветке `yangi-rang` поменяй цвета сайта и отправь ветку; открой для этой ветки Pull Request — бот Vercel напишет в нём ссылку Preview; проверь новый цвет в Preview и убедись, что основной сайт пока старый; слей Pull Request — основной сайт обновится сам; отправь `ссылки` на основной сайт, Preview и Pull Request.)
-(EN: Connect the site to Vercel and add a change after checking it in a Preview: sign in to Vercel with GitHub, import the `sayt` repository and deploy it; in a branch `yangi-rang` change the site's colours and push the branch; open a Pull Request for this branch — the Vercel bot writes a Preview link in it; check the new colour in the Preview and see that the main site is still the old one; merge the Pull Request — the main site updates by itself; send the `links` to the main site, the Preview and the Pull Request.)
+Saytni Vercel'ga ulang.
+- Vercel'ga `Continue with GitHub` bilan kiring: `Add New` → `Project` → `sayt` → `Import` → `Deploy`
+- `git switch -c yangi-rang`: saytning rangini o'zgartirib commit va `git push -u origin yangi-rang` qiling
+- GitHub'da shu branch uchun Pull Request oching: Vercel boti unga `Preview` havolasini yozadi
+- Preview'da yangi rangni tekshiring, keyin Pull Request'ni birlashtiring: asosiy sayt o'zi yangilanadi
+- Asosiy sayt va Preview `havolalarini` yuboring
+(RU: Подключи сайт к Vercel: войди в Vercel через `Continue with GitHub`: `Add New` → `Project` → `sayt` → `Import` → `Deploy`; `git switch -c yangi-rang` — поменяй цвет сайта, закоммить и `git push -u origin yangi-rang`; открой на GitHub Pull Request для этой ветки — бот Vercel напишет в нём ссылку `Preview`; проверь новый цвет в Preview, потом слей Pull Request — основной сайт обновится сам; отправь `ссылки` на основной сайт и на Preview.)
+(EN: Connect the site to Vercel: sign in to Vercel with `Continue with GitHub`: `Add New` → `Project` → `sayt` → `Import` → `Deploy`; `git switch -c yangi-rang` — change the site's colour, commit and `git push -u origin yangi-rang`; open a Pull Request for this branch on GitHub — the Vercel bot writes a `Preview` link in it; check the new colour in the Preview, then merge the Pull Request — the main site updates by itself; send the `links` to the main site and the Preview.)
 
 ======================================================================
 
@@ -234,11 +220,11 @@ Saytni Vercel'ga ulang va o'zgarishni Preview orqali tekshirib qo'shing.
 НАЗВАНИЕ (RU): Практика. Финальный проект: портфолио
 НАЗВАНИЕ (EN): Practice. Final project: a portfolio
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-Portfolio sayt yarating va uni butun kurs bo'yicha bilganlaringiz bilan internetga chiqaring.
-- Ish stolida `portfolio` repozitoriyini oching va birinchi sahifani commit qiling: ismingiz va o'zingiz haqingizda abzas
-- GitHub'da `portfolio` repozitoriyini oching va ulang
-- Uchta bo'limni (`haqimda`, `loyihalar`, `aloqa`) har birini alohida branchda qiling va Pull Request orqali qo'shing
-- Tarixda kamida `8 ta` tushunarli nomli commit bo'lsin
-- Portfolioni GitHub Pages'da oching va uning `havolasini` yuboring
-(RU: Сделай сайт-портфолио и выложи его в интернет со всем, что знаешь по курсу: открой на рабочем столе репозиторий `portfolio` и закоммить первую страницу — имя и абзац о себе; создай на GitHub репозиторий `portfolio` и свяжи с ним; сделай три раздела (`haqimda`, `loyihalar`, `aloqa`), каждый в своей ветке, и добавь их через Pull Request; в истории минимум `8` коммитов с понятными именами; открой портфолио на GitHub Pages и отправь его `ссылку`.)
-(EN: Make a portfolio site and put it online with everything you've learned in the course: make a `portfolio` repository on the desktop and commit the first page — your name and a paragraph about you; create a `portfolio` repository on GitHub and link it; make three sections (`haqimda`, `loyihalar`, `aloqa`), each in its own branch, and add them through Pull Requests; the history has at least `8` clearly named commits; open the portfolio on GitHub Pages and send its `link`.)
+Portfolio sayt yarating va internetga chiqaring.
+- Ish stolida `portfolio` papkasi: `git init`, birinchi sahifa (ismingiz va o'zingiz haqingizda abzas), commit
+- GitHub'da `portfolio` repozitoriyini yarating va `git push -u origin main` qiling
+- `haqimda`, `loyihalar`, `aloqa` bo'limlarini — har birini alohida branchda qilib, Pull Request orqali qo'shing
+- Tarixda kamida `8 ta` tushunarli nomli commit
+- `Settings` → `Pages`'ni yoqing va portfolio `havolasini` yuboring
+(RU: Сделай сайт-портфолио и выложи его в интернет: на рабочем столе папка `portfolio`: `git init`, первая страница (имя и абзац о себе), коммит; создай на GitHub репозиторий `portfolio` и сделай `git push -u origin main`; разделы `haqimda`, `loyihalar`, `aloqa` — каждый в своей ветке и через Pull Request; в истории минимум `8` коммитов с понятными именами; включи `Settings` → `Pages` и отправь `ссылку` на портфолио.)
+(EN: Make a portfolio site and put it online: a `portfolio` folder on the desktop: `git init`, the first page (your name and a paragraph about you), a commit; create a `portfolio` repository on GitHub and `git push -u origin main`; the `haqimda`, `loyihalar`, `aloqa` sections — each in its own branch and through a Pull Request; at least `8` clearly named commits in the history; turn on `Settings` → `Pages` and send the `link` to the portfolio.)
