@@ -1,0 +1,243 @@
+Курс: Dasturlash kursi
+Модуль: Git va GitHub
+Задания для компилятора к курсу «Git и GitHub» (14.12.2026, заказчик: «да теперь нужно сделать задания компилятора для гита»).
+Основа — задания раздела Git в Figma «Web Updated» (слайды «Amaliy vazifa» в конце уроков), разложенные по темам курса
+(lessons/git/_course.js, 15 тем), и новые задания на темы, к которым в Figma заданий нет (log и diff, restore, merge,
+конфликт, clone и pull, Pull Request). Расхождения с Figma: терминал — Git Bash в VS Code, а не cmd (так в курсе);
+git checkout → git switch (в курсе checkout — старое имя одной фразой); Netlify → Vercel (тема 14); папка сайта —
+`sayt` на рабочем столе, как во всём курсе. Задания Figma на README.md (три) не взяты: README в уроках не объясняется; аватар в профиле — тоже.
+Кода для компилятора нет: ученик работает в настоящем Git, на github.com и vercel.com и сдаёт на платформу скриншот
+или ссылку (как сказано в задании). Работу проверяет человек — промпта проверки нет, как у Tilda. Примера решения нет.
+Только пройденное: в задании темы N — команды тем 1…N. Темы 10–15 — с аккаунтом GitHub (GitHub пускает с 13 лет;
+младше — с родителями или учителем, как в уроке 10).
+Узбекский — апостроф ASCII; перевод — «(RU: …)» и «(EN: …)»: тема до первого «: », пункты через «; ».
+
+======================================================================
+
+1. НАЗВАНИЕ УРОКА: Amaliy ish. Git nima uchun kerak
+НАЗВАНИЕ (RU): Практика. Зачем нужен Git
+НАЗВАНИЕ (EN): Practice. Why we need Git
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Gitsiz versiyalarni saqlash qanchalik qiyin ekanini o'zingiz sinab ko'ring.
+- Ish stolida `loyiha` nomli papka oching, ichida `matn.txt` fayli bo'lsin
+- Faylga o'zingiz haqingizda bitta gap yozing va papkada uning nusxasini `matn-1.txt` deb saqlang
+- Yana ikki marta gap qo'shing va har safar yangi nusxa oling: `matn-final.txt`, `matn-final-2.txt`
+- Papkani `screenshotga` oling va tagiga yozing: qaysi fayl eng yangisi va ularda nima o'zgargan?
+(RU: Сам проверь, как трудно хранить версии без Git: создай на рабочем столе папку `loyiha`, в ней файл `matn.txt`; напиши в файл одно предложение о себе и сохрани его копию как `matn-1.txt`; ещё два раза добавь предложение и каждый раз делай новую копию: `matn-final.txt`, `matn-final-2.txt`; сделай `скриншот` папки и подпиши: какой файл самый новый и что в них менялось?)
+(EN: See for yourself how hard it is to keep versions without Git: make a folder `loyiha` on the desktop with a file `matn.txt` in it; write one sentence about yourself in the file and save a copy as `matn-1.txt`; add a sentence two more times and make a new copy each time: `matn-final.txt`, `matn-final-2.txt`; take a `screenshot` of the folder and write under it: which file is the newest and what changed in them?)
+
+======================================================================
+
+2. НАЗВАНИЕ УРОКА: Amaliy ish. Terminal: papkalar, cd va ls
+НАЗВАНИЕ (RU): Практика. Терминал: папки, cd и ls
+НАЗВАНИЕ (EN): Practice. The terminal: folders, cd and ls
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+VS Code va Git'ni o'rnating va terminalda ishlab ko'ring.
+- Kompyuteringizga `VS Code` va `Git` dasturlarini o'rnating
+- Ish stolida `sayt` papkasini oching, ichida `index.html` (sarlavhada ismingiz) va `style.css` fayllari bo'lsin
+- VS Code'da `Terminal` → `New Terminal` oching, terminal `Git Bash` bo'lsin
+- `git --version` yozib, Git o'rnatilganini tekshiring
+- `cd ..` bilan ish stoliga chiqing, `ls` bilan papkalarni ko'ring, `cd sayt` bilan qaytib kiring va yana `ls` yozing
+- VS Code oynasini terminal bilan birga `screenshotga` olib platformaga yuboring
+(RU: Установи VS Code и Git и поработай в терминале: установи на компьютер `VS Code` и `Git`; создай на рабочем столе папку `sayt`, в ней файлы `index.html` (в заголовке — твоё имя) и `style.css`; открой в VS Code `Terminal` → `New Terminal`, терминал должен быть `Git Bash`; напиши `git --version` и проверь, что Git установлен; выйди на рабочий стол через `cd ..`, посмотри папки через `ls`, вернись через `cd sayt` и снова напиши `ls`; сделай `скриншот` окна VS Code вместе с терминалом и отправь на платформу.)
+(EN: Install VS Code and Git and try the terminal: install `VS Code` and `Git` on your computer; make a folder `sayt` on the desktop with `index.html` (your name in the heading) and `style.css` in it; open `Terminal` → `New Terminal` in VS Code, the terminal must be `Git Bash`; type `git --version` to check Git is installed; go up to the desktop with `cd ..`, look at the folders with `ls`, go back with `cd sayt` and type `ls` again; take a `screenshot` of the VS Code window with the terminal and send it to the platform.)
+
+======================================================================
+
+3. НАЗВАНИЕ УРОКА: Amaliy ish. Birinchi repozitoriy: config, init, status
+НАЗВАНИЕ (RU): Практика. Первый репозиторий: config, init, status
+НАЗВАНИЕ (EN): Practice. Your first repository: config, init, status
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Git'ni sozlang va sayt papkasini repozitoriyga aylantiring.
+- `sayt` papkasida terminalni oching
+- `git config --global user.name` va `git config --global user.email` bilan ismingiz va pochtangizni yozing
+- `git config --global init.defaultBranch main` bilan asosiy branch nomini `main` qiling
+- `git init` yozing, keyin papkada `info.txt` faylini yarating va unga o'zingiz haqingizda yozing
+- `git status` yozing: fayllar `Untracked` bo'lib turgan bo'lishi kerak
+- Terminalni `screenshotga` olib platformaga yuboring
+(RU: Настрой Git и преврати папку сайта в репозиторий: открой терминал в папке `sayt`; запиши своё имя и почту через `git config --global user.name` и `git config --global user.email`; сделай главной веткой `main` через `git config --global init.defaultBranch main`; напиши `git init`, потом создай в папке файл `info.txt` и напиши в нём о себе; напиши `git status` — файлы должны быть `Untracked`; сделай `скриншот` терминала и отправь на платформу.)
+(EN: Set up Git and turn the site folder into a repository: open the terminal in the `sayt` folder; set your name and email with `git config --global user.name` and `git config --global user.email`; make `main` the main branch with `git config --global init.defaultBranch main`; type `git init`, then make an `info.txt` file in the folder and write about yourself in it; type `git status` — the files should be `Untracked`; take a `screenshot` of the terminal and send it to the platform.)
+
+======================================================================
+
+4. НАЗВАНИЕ УРОКА: Amaliy ish. Versiyani saqlaymiz: add va commit
+НАЗВАНИЕ (RU): Практика. Сохраняем версию: add и commit
+НАЗВАНИЕ (EN): Practice. Saving a version: add and commit
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Saytingizning uchta versiyasini saqlang.
+- `git add .` va `git commit -m "Add first version"` bilan birinchi versiyani saqlang
+- `index.html`'ga yangi abzas qo'shing va uni alohida commit qiling
+- `style.css`'da sarlavha rangini o'zgartiring va uni ham commit qiling
+- Har bir commitga nima o'zgarganini aytadigan `yaxshi nom` bering (`asdf` yoki `123` emas)
+- Oxirida `git status` yozing: `nothing to commit, working tree clean` chiqsin
+- Terminalni `screenshotga` olib platformaga yuboring
+(RU: Сохрани три версии своего сайта: сохрани первую версию через `git add .` и `git commit -m "Add first version"`; добавь в `index.html` новый абзац и сделай для него отдельный коммит; поменяй цвет заголовка в `style.css` и тоже сделай коммит; дай каждому коммиту `понятное имя`, которое говорит, что изменилось (не `asdf` и не `123`); в конце напиши `git status` — должно быть `nothing to commit, working tree clean`; сделай `скриншот` терминала и отправь на платформу.)
+(EN: Save three versions of your site: save the first version with `git add .` and `git commit -m "Add first version"`; add a new paragraph to `index.html` and commit it separately; change the heading colour in `style.css` and commit that too; give every commit a `clear name` that says what changed (not `asdf` or `123`); at the end type `git status` — it should say `nothing to commit, working tree clean`; take a `screenshot` of the terminal and send it to the platform.)
+
+======================================================================
+
+5. НАЗВАНИЕ УРОКА: Amaliy ish. Tarix: log va diff
+НАЗВАНИЕ (RU): Практика. История: log и diff
+НАЗВАНИЕ (EN): Practice. History: log and diff
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Saytingiz tarixini o'qing va o'zgarishni commitdan oldin ko'ring.
+- `style.css`'da fon rangini o'zgartiring, lekin hali commit qilmang
+- `git diff` yozing: eski qator `-` bilan, yangisi `+` bilan ko'rinadi
+- O'zgarishni `git add .` va `git commit -m "..."` bilan saqlang
+- `git log --oneline` yozing: kamida `4 ta` commit ko'rinsin, eng yangisi tepada
+- `git diff` va `git log` javoblarini `screenshotga` olib platformaga yuboring
+(RU: Прочитай историю своего сайта и посмотри изменение до коммита: поменяй цвет фона в `style.css`, но пока не делай коммит; напиши `git diff` — старая строка видна с `-`, новая с `+`; сохрани изменение через `git add .` и `git commit -m "..."`; напиши `git log --oneline` — должно быть видно не меньше `4` коммитов, самый новый сверху; сделай `скриншот` ответов `git diff` и `git log` и отправь на платформу.)
+(EN: Read your site's history and look at a change before committing: change the background colour in `style.css`, but don't commit yet; type `git diff` — the old line shows with `-`, the new one with `+`; save the change with `git add .` and `git commit -m "..."`; type `git log --oneline` — you should see at least `4` commits, the newest on top; take a `screenshot` of the `git diff` and `git log` answers and send it to the platform.)
+
+======================================================================
+
+6. НАЗВАНИЕ УРОКА: Amaliy ish. Buzilgan faylni qutqaramiz: restore
+НАЗВАНИЕ (RU): Практика. Спасаем испорченный файл: restore
+НАЗВАНИЕ (EN): Practice. Rescue a broken file: restore
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Faylni ataylab buzing va Git bilan qaytaring.
+- `index.html`'dan sarlavha qatorini o'chirib, faylni saqlang: sahifada sarlavha yo'qoladi
+- `git status` yozing: `modified: index.html` ko'rinsin
+- `git restore index.html` yozing
+- Sarlavha qaytganini sahifada tekshiring va yana `git status` yozing: papka toza bo'lsin
+- Ikkala `git status` javobini terminal bilan `screenshotga` olib platformaga yuboring
+(RU: Специально испорти файл и верни его через Git: удали из `index.html` строку заголовка и сохрани файл — заголовок пропадёт со страницы; напиши `git status` — должно быть видно `modified: index.html`; напиши `git restore index.html`; проверь на странице, что заголовок вернулся, и снова напиши `git status` — папка должна быть чистой; сделай `скриншот` терминала с обоими ответами `git status` и отправь на платформу.)
+(EN: Break a file on purpose and bring it back with Git: delete the heading line from `index.html` and save the file — the heading disappears from the page; type `git status` — you should see `modified: index.html`; type `git restore index.html`; check on the page that the heading is back and type `git status` again — the folder should be clean; take a `screenshot` of the terminal with both `git status` answers and send it to the platform.)
+
+======================================================================
+
+7. НАЗВАНИЕ УРОКА: Amaliy ish. Branchlar: switch -c va switch main
+НАЗВАНИЕ (RU): Практика. Ветки: switch -c и switch main
+НАЗВАНИЕ (EN): Practice. Branches: switch -c and switch main
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+O'z ismingiz bilan branch oching va unda ishlang.
+- `git switch -c` bilan o'z ismingizdagi branchni oching (masalan: `git switch -c ali`)
+- Shu branchda `index.html`'ga yangi bo'lim qo'shing va uni commit qiling
+- `git switch main` yozing: yangi bo'lim saytdan yo'qoladi
+- Yana o'z branchingizga o'ting: bo'lim qaytib keladi
+- Terminalni `screenshotga` oling: qavs ichida branch nomi ko'rinib tursin
+(RU: Открой ветку со своим именем и поработай в ней: открой ветку со своим именем через `git switch -c` (например: `git switch -c ali`); добавь в этой ветке новый раздел в `index.html` и сделай коммит; напиши `git switch main` — новый раздел пропадёт с сайта; снова перейди в свою ветку — раздел вернётся; сделай `скриншот` терминала — в скобках должно быть видно имя ветки.)
+(EN: Make a branch with your name and work in it: make a branch with your name with `git switch -c` (for example: `git switch -c ali`); add a new section to `index.html` in this branch and commit it; type `git switch main` — the new section disappears from the site; switch back to your branch — the section comes back; take a `screenshot` of the terminal — the branch name should be visible in the brackets.)
+
+======================================================================
+
+8. НАЗВАНИЕ УРОКА: Amaliy ish. Branchlarni birlashtiramiz: merge
+НАЗВАНИЕ (RU): Практика. Сливаем ветки: merge
+НАЗВАНИЕ (EN): Practice. Merging branches: merge
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Uchta branchda ishlab, hammasini main'ga qo'shing.
+- Uchta branch oching: `menyu`, `rang`, `footer`
+- Har bir branchda saytning `boshqa qismini` o'zgartiring va commit qiling (menyu, ranglar, sahifa oxiri)
+- `git switch main` qiling va har birini `git merge` bilan qo'shing (Git yangi commit ochsa — darsdagidek `-m` bilan: `git merge rang -m "Merge rang"`)
+- Birlashgan branchlarni `git branch -d` bilan o'chiring
+- `git log --oneline` va saytning yangi ko'rinishini `screenshotga` olib platformaga yuboring
+(RU: Поработай в трёх ветках и добавь всё в main: открой три ветки: `menyu`, `rang`, `footer`; в каждой ветке поменяй `свою часть` сайта и сделай коммит (меню, цвета, низ страницы); перейди в `main` через `git switch main` и добавь каждую ветку через `git merge` (если Git делает новый коммит — как на уроке, с `-m`: `git merge rang -m "Merge rang"`); удали слитые ветки через `git branch -d`; сделай `скриншот` ответа `git log --oneline` и нового вида сайта и отправь на платформу.)
+(EN: Work in three branches and add them all to main: make three branches: `menyu`, `rang`, `footer`; in each branch change `a different part` of the site and commit (menu, colours, page footer); go to `main` with `git switch main` and add each branch with `git merge` (if Git makes a new commit, use `-m` as in the lesson: `git merge rang -m "Merge rang"`); delete the merged branches with `git branch -d`; take a `screenshot` of the `git log --oneline` answer and the new look of the site and send it to the platform.)
+
+======================================================================
+
+9. НАЗВАНИЕ УРОКА: Amaliy ish. Konflikt: o'qish va hal qilish
+НАЗВАНИЕ (RU): Практика. Конфликт: прочитать и решить
+НАЗВАНИЕ (EN): Practice. A conflict: read it and solve it
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Konfliktni o'zingiz yarating va hal qiling.
+- `salom` branchini oching va unda `h1` sarlavha matnini o'zgartiring, commit qiling
+- `main`'ga qaytib, xuddi shu `h1` qatorini boshqacha o'zgartiring va commit qiling
+- `git merge salom` yozing: `CONFLICT` chiqishi kerak
+- VS Code'da keraklisini qoldiring, `<<<<<<<`, `=======`, `>>>>>>>` belgilarini o'chiring
+- `git add .` va `git commit -m "Merge salom"` bilan konfliktni yoping
+- `CONFLICT` xabari va oxirgi `git log --oneline`'ni `screenshotga` olib platformaga yuboring
+(RU: Сам создай конфликт и реши его: открой ветку `salom` и поменяй в ней текст заголовка `h1`, сделай коммит; вернись в `main` и поменяй ту же строку `h1` по-другому, сделай коммит; напиши `git merge salom` — должен появиться `CONFLICT`; в VS Code оставь нужный вариант и удали метки `<<<<<<<`, `=======`, `>>>>>>>`; закрой конфликт через `git add .` и `git commit -m "Merge salom"`; сделай `скриншот` сообщения `CONFLICT` и последнего `git log --oneline` и отправь на платформу.)
+(EN: Create a conflict yourself and solve it: make a branch `salom` and change the `h1` heading text in it, then commit; go back to `main`, change the same `h1` line differently and commit; type `git merge salom` — you should get a `CONFLICT`; in VS Code keep the version you want and delete the `<<<<<<<`, `=======`, `>>>>>>>` markers; close the conflict with `git add .` and `git commit -m "Merge salom"`; take a `screenshot` of the `CONFLICT` message and the last `git log --oneline` and send it to the platform.)
+
+======================================================================
+
+10. НАЗВАНИЕ УРОКА: Amaliy ish. GitHub: repozitoriy, kirish va push
+НАЗВАНИЕ (RU): Практика. GitHub: репозиторий, вход и push
+НАЗВАНИЕ (EN): Practice. GitHub: repository, sign-in and push
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Saytingizni GitHub'ga yuboring.
+- Brauzer orqali `github.com` saytiga kiring va o'z akkauntingizni yarating (13 yoshdan kichik bo'lsangiz — ota-onangiz yoki ustozingiz bilan)
+- `Username`'ni o'ylab toping: u saytingiz manzilida ham bo'ladi
+- `New` tugmasi bilan `sayt` nomli bo'sh repozitoriy oching
+- Terminalda `git remote add origin` va repozitoriy manzilini yozing
+- `git push -u origin main` yozing va brauzer orqali GitHub'ga kirishga ruxsat bering
+- GitHub'dagi repozitoriy sahifasini `screenshotga` olib platformaga yuboring: fayllar va commitlar soni ko'rinsin
+(RU: Отправь свой сайт на GitHub: зайди через браузер на `github.com` и создай свой аккаунт (если тебе меньше 13 лет — вместе с родителями или учителем); придумай `Username` — он будет и в адресе твоего сайта; кнопкой `New` создай пустой репозиторий `sayt`; напиши в терминале `git remote add origin` и адрес репозитория; напиши `git push -u origin main` и разреши вход в GitHub через браузер; сделай `скриншот` страницы репозитория на GitHub и отправь на платформу — должны быть видны файлы и число коммитов.)
+(EN: Send your site to GitHub: go to `github.com` in the browser and create your account (if you are under 13 — together with a parent or teacher); choose a `Username` — it will also be in your site's address; make an empty repository `sayt` with the `New` button; type `git remote add origin` and the repository address in the terminal; type `git push -u origin main` and allow the GitHub sign-in in the browser; take a `screenshot` of the repository page on GitHub and send it to the platform — the files and the number of commits should be visible.)
+
+======================================================================
+
+11. НАЗВАНИЕ УРОКА: Amaliy ish. GitHub Pages: havola bilan sayt
+НАЗВАНИЕ (RU): Практика. GitHub Pages: сайт по ссылке
+НАЗВАНИЕ (EN): Practice. GitHub Pages: a site with a link
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Saytingizni internetga chiqaring.
+- GitHub'dagi `sayt` repozitoriyida `Settings` → `Pages` bo'limini oching
+- Branch — `main`, papka — `/ (root)` tanlab, `Save` bosing
+- Bir daqiqadan keyin saytingiz `ismingiz.github.io/sayt` manzilida ochilishini tekshiring
+- Saytda bitta narsani o'zgartiring, `commit` va `push` qiling: internetdagi sayt ham yangilansin
+- Saytingizning `URL manzilini` matn ko'rinishida platformaga yuboring
+(RU: Выложи свой сайт в интернет: открой в репозитории `sayt` на GitHub раздел `Settings` → `Pages`; выбери ветку `main` и папку `/ (root)` и нажми `Save`; через минуту проверь, что сайт открывается по адресу `имя.github.io/sayt`; поменяй на сайте одну вещь, сделай `commit` и `push` — сайт в интернете тоже должен обновиться; отправь на платформу `адрес` своего сайта текстом.)
+(EN: Put your site online: in the `sayt` repository on GitHub open `Settings` → `Pages`; choose the `main` branch and the `/ (root)` folder and press `Save`; after a minute check that the site opens at `yourname.github.io/sayt`; change one thing on the site, `commit` and `push` — the online site should update too; send the `URL` of your site to the platform as text.)
+
+======================================================================
+
+12. НАЗВАНИЕ УРОКА: Amaliy ish. clone va pull: uyda va maktabda
+НАЗВАНИЕ (RU): Практика. clone и pull: дома и в школе
+НАЗВАНИЕ (EN): Practice. clone and pull: at home and at school
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Bitta saytda ikki joydan ishlab ko'ring.
+- Terminalda `cd ..` bilan uy papkasigacha chiqing, `cd Documents` qiling va `git clone` bilan GitHub'dagi `sayt` repozitoriyini yuklab oling: bu — «maktabdagi kompyuter»
+- `cd sayt` bilan yuklangan papkaga kiring, unda sahifa oxiriga `footer` qo'shing, `commit` va `push` qiling
+- Ish stolidagi `sayt` papkasiga qayting («uydagi kompyuter») va `git pull` yozing
+- `footer` uydagi papkada ham paydo bo'lganini tekshiring
+- `git pull` javobini terminal bilan `screenshotga` olib platformaga yuboring
+(RU: Поработай над одним сайтом из двух мест: в терминале поднимись через `cd ..` до домашней папки, сделай `cd Documents` и скачай репозиторий `sayt` с GitHub через `git clone` — это «компьютер в школе»; зайди в скачанную папку через `cd sayt` и добавь внизу страницы `footer`, сделай `commit` и `push`; вернись в папку `sayt` на рабочем столе («компьютер дома») и напиши `git pull`; проверь, что `footer` появился и в домашней папке; сделай `скриншот` терминала с ответом `git pull` и отправь на платформу.)
+(EN: Work on one site from two places: in the terminal go up to your home folder with `cd ..`, type `cd Documents` and download the `sayt` repository from GitHub with `git clone` — this is the “school computer”; go into the downloaded folder with `cd sayt` and add a `footer` at the bottom of the page, `commit` and `push`; go back to the `sayt` folder on the desktop (the “home computer”) and type `git pull`; check that the `footer` appeared in the home folder too; take a `screenshot` of the terminal with the `git pull` answer and send it to the platform.)
+
+======================================================================
+
+13. НАЗВАНИЕ УРОКА: Amaliy ish. Pull Request: GitHub'da birlashtirish
+НАЗВАНИЕ (RU): Практика. Pull Request: слияние на GitHub
+НАЗВАНИЕ (EN): Practice. Pull Request: merging on GitHub
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+O'zgarishni Pull Request orqali qo'shing.
+- `aloqa` branchini oching va saytga aloqa bo'limini qo'shing, commit qiling
+- `git push -u origin aloqa` bilan branchni GitHub'ga yuboring
+- GitHub'da `Compare & pull request` bosing, nom yozib `Create pull request` qiling
+- Pull Request sahifasida `Merge pull request` va `Confirm merge` bosing
+- Kompyuterda `git switch main` va `git pull` yozing: aloqa bo'limi main'da ham bo'lsin
+- Pull Request `havolasini` matn ko'rinishida platformaga yuboring
+(RU: Добавь изменение через Pull Request: открой ветку `aloqa`, добавь на сайт раздел контактов и сделай коммит; отправь ветку на GitHub через `git push -u origin aloqa`; на GitHub нажми `Compare & pull request`, напиши название и нажми `Create pull request`; на странице Pull Request нажми `Merge pull request` и `Confirm merge`; на компьютере напиши `git switch main` и `git pull` — раздел контактов должен появиться и в main; отправь на платформу `ссылку` на Pull Request текстом.)
+(EN: Add a change through a Pull Request: make a branch `aloqa`, add a contacts section to the site and commit; send the branch to GitHub with `git push -u origin aloqa`; on GitHub press `Compare & pull request`, write a title and press `Create pull request`; on the Pull Request page press `Merge pull request` and `Confirm merge`; on your computer type `git switch main` and `git pull` — the contacts section should be in main too; send the `link` to the Pull Request to the platform as text.)
+
+======================================================================
+
+14. НАЗВАНИЕ УРОКА: Amaliy ish. Vercel: GitHub'dan sayt bir bosishda
+НАЗВАНИЕ (RU): Практика. Vercel: сайт из GitHub одним нажатием
+НАЗВАНИЕ (EN): Practice. Vercel: a site from GitHub in one click
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Saytingizni Vercel orqali internetga chiqaring.
+- `vercel.com` saytida `Continue with GitHub` orqali ro'yxatdan o'ting
+- `Add New` → `Project` → `sayt` repozitoriyi yonida `Import` → `Deploy` bosing
+- Saytda bitta narsani o'zgartirib, `main`'ga `push` qiling: Vercel saytni o'zi yangilasin
+- Yangi branch oching, unda rangni o'zgartirib `push` qiling: Vercel alohida `Preview` havolasini beradi
+- Asosiy sayt va Preview `havolalarini` matn ko'rinishida platformaga yuboring
+(RU: Выложи свой сайт через Vercel: зарегистрируйся на `vercel.com` через `Continue with GitHub`; нажми `Add New` → `Project` → `Import` рядом с репозиторием `sayt` → `Deploy`; поменяй на сайте одну вещь и сделай `push` в `main` — Vercel должен сам обновить сайт; открой новую ветку, поменяй в ней цвет и сделай `push` — Vercel даст отдельную ссылку `Preview`; отправь на платформу `ссылки` на основной сайт и на Preview текстом.)
+(EN: Put your site online with Vercel: sign up on `vercel.com` with `Continue with GitHub`; press `Add New` → `Project` → `Import` next to the `sayt` repository → `Deploy`; change one thing on the site and `push` to `main` — Vercel should update the site by itself; make a new branch, change a colour in it and `push` — Vercel gives a separate `Preview` link; send the `links` to the main site and to the Preview to the platform as text.)
+
+======================================================================
+
+15. НАЗВАНИЕ УРОКА: Amaliy ish. Yakuniy loyiha: portfolio
+НАЗВАНИЕ (RU): Практика. Финальный проект: портфолио
+НАЗВАНИЕ (EN): Practice. Final project: a portfolio
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+O'z portfoliongizni yarating va internetga chiqaring.
+- Ish stolida `portfolio` papkasini oching, `git init` qiling va `index.html`'da o'zingiz haqingizda sahifa yarating
+- Ishni kamida `5 ta` yaxshi nomli commit bilan saqlang
+- Har bir yangi bo'limni alohida branchda qiling va `main`'ga qo'shing
+- GitHub'da `portfolio` repozitoriyini oching va `push` qiling
+- `GitHub Pages`'ni yoqing va portfolio `URL manzilini` matn ko'rinishida platformaga yuboring
+(RU: Создай своё портфолио и выложи его в интернет: открой на рабочем столе папку `portfolio`, сделай `git init` и создай в `index.html` страницу о себе; сохрани работу минимум `5` коммитами с понятными именами; каждый новый раздел делай в отдельной ветке и добавляй в `main`; создай на GitHub репозиторий `portfolio` и сделай `push`; включи `GitHub Pages` и отправь на платформу `адрес` портфолио текстом.)
+(EN: Make your own portfolio and put it online: make a folder `portfolio` on the desktop, run `git init` and create a page about yourself in `index.html`; save your work with at least `5` clearly named commits; make every new section in its own branch and add it to `main`; create a `portfolio` repository on GitHub and `push`; turn on `GitHub Pages` and send the `URL` of your portfolio to the platform as text.)
