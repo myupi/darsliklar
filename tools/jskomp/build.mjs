@@ -18,13 +18,9 @@ export function pageHtml(task, lang) {
 <html>
   <head>
     <title>${p.title}</title>
-    <style>
-${ind(p.css, 6)}
-    </style>
-  </head>
+${p.body ? '    <style>\n' + ind(p.css, 6) + '\n    </style>\n' : ''}  </head>
   <body>
-${ind(p.body, 4)}
-    <script>
+${p.body ? ind(p.body, 4) + '\n' : ''}    <script>
 ${ind(p.js, 6)}
     </script>
   </body>

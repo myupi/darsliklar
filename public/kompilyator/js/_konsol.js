@@ -57,6 +57,10 @@
       box.appendChild(h);
       document.body.appendChild(box);
     }
+    // Задание только с консолью (на странице одни скрипты) — консоль без отступа сверху, она и есть результат.
+    var alone = !Array.prototype.some.call(document.body.children, function (e) { return e !== box && e.tagName !== 'SCRIPT' && e.tagName !== 'STYLE'; });
+    box.style.cssText = alone ? 'margin:0;border:0;border-radius:0' : '';
+    document.body.style.margin = alone ? '0' : '';
     while (box.childNodes.length > 2) box.removeChild(box.lastChild);
     lines.slice(-40).forEach(function (ln) {
       var d = document.createElement('div');

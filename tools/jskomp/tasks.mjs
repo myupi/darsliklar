@@ -20,7 +20,7 @@ export const TASKS = [
   { n: 2, page: (t) => ({
     title: t('Men haqimda', 'Обо мне', 'About me'),
     css: BASE,
-    body: `<h1>${t('Men haqimda', 'Обо мне', 'About me')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       `console.log("${t('Ismim: Ali', 'Меня зовут Али', 'My name is Ali')}");`,
       `console.log("${t("Sevimli o'yinim: Minecraft", 'Любимая игра: Minecraft', 'Favourite game: Minecraft')}");`,
@@ -33,7 +33,7 @@ export const TASKS = [
   { n: 3, page: (t) => ({
     title: t('Kodi Run hisobi', 'Счёт Kodi Run', 'Kodi Run score'),
     css: BASE,
-    body: `<h1>${t('Kodi Run hisobi', 'Счёт Kodi Run', 'Kodi Run score')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       'let coins = 0;',
       'let lives = 3;',
@@ -51,7 +51,7 @@ export const TASKS = [
   { n: 4, page: (t) => ({
     title: t("O'yin sozlamalari", 'Настройки игры', 'Game settings'),
     css: BASE,
-    body: `<h1>${t("O'yin sozlamalari", 'Настройки игры', 'Game settings')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       'const gameName = "Kodi Run";',
       'const maxLives = 3;',
@@ -69,7 +69,7 @@ export const TASKS = [
   { n: 5, page: (t) => ({
     title: t("O'yinni saqlash", 'Сохранение игры', 'Saving the game'),
     css: BASE,
-    body: `<h1>${t("O'yinni saqlash", 'Сохранение игры', 'Saving the game')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       'let playerName = "Kodi";',
       'let coins = 120;',
@@ -89,7 +89,7 @@ export const TASKS = [
   { n: 6, page: (t) => ({
     title: t("Do'kon cheki", 'Чек лавки', 'Shop receipt'),
     css: BASE,
-    body: `<h1>${t("Do'kon cheki", 'Чек лавки', 'Shop receipt')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       `let item = "${t('Qilich', 'Меч', 'Sword')}";`,
       'let price = 50;',
@@ -104,7 +104,7 @@ export const TASKS = [
   { n: 7, page: (t) => ({
     title: t('Xarid hisobi', 'Расчёт покупки', 'Purchase maths'),
     css: BASE,
-    body: `<h1>${t('Xarid hisobi', 'Расчёт покупки', 'Purchase maths')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       'let price = 30;',
       'let count = 3;',
@@ -122,7 +122,7 @@ export const TASKS = [
   { n: 8, page: (t) => ({
     title: t('Tanga yetadimi?', 'Хватит ли монет?', 'Enough coins?'),
     css: BASE,
-    body: `<h1>${t('Tanga yetadimi?', 'Хватит ли монет?', 'Enough coins?')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       'let coins = 70;',
       'let swordPrice = 50;',
@@ -139,7 +139,7 @@ export const TASKS = [
   { n: 9, page: (t) => ({
     title: t('Sirli eshik', 'Таинственная дверь', 'The secret door'),
     css: BASE,
-    body: `<h1>${t('Sirli eshik', 'Таинственная дверь', 'The secret door')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       'let hasKey = true;',
       'let coins = 120;',
@@ -157,7 +157,7 @@ export const TASKS = [
   { n: 10, page: (t) => ({
     title: t("G'alaba yoki yo'q", 'Победа или нет', 'Win or not'),
     css: BASE,
-    body: `<h1>${t("G'alaba yoki yo'q", 'Победа или нет', 'Win or not')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       'let score = 85;',
       'let target = 70;',
@@ -179,7 +179,7 @@ export const TASKS = [
   { n: 11, page: (t) => ({
     title: t('Medallar', 'Медали', 'Medals'),
     css: BASE,
-    body: `<h1>${t('Medallar', 'Медали', 'Medals')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       'let score = 70;',
       'if (score > 100) {',
@@ -198,7 +198,7 @@ export const TASKS = [
   { n: 12, page: (t) => ({
     title: t('Boss xonasi', 'Комната босса', 'The boss room'),
     css: BASE,
-    body: `<h1>${t('Boss xonasi', 'Комната босса', 'The boss room')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       'let level = 6;',
       'let hasKey = true;',
@@ -221,7 +221,7 @@ export const TASKS = [
   { n: 13, page: (t) => ({
     title: t('Kodi tugmalari', 'Кнопки Коди', "Kodi's buttons"),
     css: BASE,
-    body: `<h1>${t('Kodi tugmalari', 'Кнопки Коди', "Kodi's buttons")}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       'let jumps = 0;',
       'function jump() {',
@@ -242,7 +242,7 @@ export const TASKS = [
   { n: 14, page: (t) => ({
     title: t("Sovg'alar", 'Подарки', 'Prizes'),
     css: BASE,
-    body: `<h1>${t("Sovg'alar", 'Подарки', 'Prizes')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       'function greet(name) {',
       `  console.log("${t('Salom', 'Привет', 'Hi')}, " + name + "!");`,
@@ -262,7 +262,7 @@ export const TASKS = [
   { n: 15, page: (t) => ({
     title: t("Do'kon kalkulyatori", 'Калькулятор лавки', 'Shop calculator'),
     css: BASE,
-    body: `<h1>${t("Do'kon kalkulyatori", 'Калькулятор лавки', 'Shop calculator')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       'function total(price, count) {',
       '  return price * count;',
@@ -285,7 +285,7 @@ export const TASKS = [
   { n: 16, page: (t) => ({
     title: t('Kodining sumkasi', 'Сумка Коди', "Kodi's bag"),
     css: BASE,
-    body: `<h1>${t('Kodining sumkasi', 'Сумка Коди', "Kodi's bag")}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       `let inv = [${t('"kalit", "qilich", "olma", "xarita"', '"ключ", "меч", "яблоко", "карта"', '"key", "sword", "apple", "map"')}];`,
       'console.log(inv);',
@@ -303,7 +303,7 @@ export const TASKS = [
   { n: 17, page: (t) => ({
     title: t('Darajalar', 'Уровни', 'Levels'),
     css: BASE,
-    body: `<h1>${t('Darajalar', 'Уровни', 'Levels')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       `let levels = [${t(`"O'rmon", "G'or", "Daryo", "Tog'", "Qasr"`, '"Лес", "Пещера", "Река", "Гора", "Замок"', '"Forest", "Cave", "River", "Mountain", "Castle"')}];`,
       `console.log("${t('Darajalar:', 'Уровней:', 'Levels:')}", levels.length);`,
@@ -321,7 +321,7 @@ export const TASKS = [
   { n: 18, page: (t) => ({
     title: t("Sumka o'sadi", 'Сумка растёт', 'The bag grows'),
     css: BASE,
-    body: `<h1>${t("Sumka o'sadi", 'Сумка растёт', 'The bag grows')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       `let inv = [${t('"olma", "kalit"', '"яблоко", "ключ"', '"apple", "key"')}];`,
       `inv.push("${t('qilich', 'меч', 'sword')}");`,
@@ -339,7 +339,7 @@ export const TASKS = [
   { n: 19, page: (t) => ({
     title: t('Sakrashlar', 'Прыжки', 'Jumps'),
     css: BASE,
-    body: `<h1>${t('Sakrashlar', 'Прыжки', 'Jumps')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       'for (let i = 1; i <= 5; i++) {',
       `  console.log("${t('Sakrash', 'Прыжок', 'Jump')} " + i);`,
@@ -358,7 +358,7 @@ export const TASKS = [
   { n: 20, page: (t) => ({
     title: t("Do'kon vitrinasi", 'Витрина лавки', 'Shop window'),
     css: BASE,
-    body: `<h1>${t("Do'kon vitrinasi", 'Витрина лавки', 'Shop window')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       `let items = [${t('"Qilich", "Qalqon", "Olma", "Kamon"', '"Меч", "Щит", "Яблоко", "Лук"', '"Sword", "Shield", "Apple", "Bow"')}];`,
       'let prices = [50, 70, 10, 35];',
@@ -378,7 +378,7 @@ export const TASKS = [
   { n: 21, page: (t) => ({
     title: t('Qahramon', 'Герой', 'The hero'),
     css: BASE,
-    body: `<h1>${t('Qahramon', 'Герой', 'The hero')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       'let hero = { name: "Kodi", lives: 3, coins: 40, level: 1 };',
       `console.log("${t('Ism:', 'Имя:', 'Name:')} " + hero.name);`,
@@ -398,7 +398,7 @@ export const TASKS = [
   { n: 22, page: (t) => ({
     title: t('Jamoa', 'Команда', 'The team'),
     css: BASE,
-    body: `<h1>${t('Jamoa', 'Команда', 'The team')}</h1>`,
+    body: '',   // только консоль: на странице ничего нет
     js: [
       'let team = [',
       '  { name: "Ali", coins: 40 },',
