@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Darajalar</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Darajalar</h1>
+    <script>
+      let levels = ["O'rmon", "G'or", "Daryo", "Tog'", "Qasr"];
+      console.log("Darajalar:", levels.length);
+      console.log("Oxirgisi:", levels[levels.length - 1]);
+      console.log("Boshi: " + levels[0] + ", oxiri: " + levels[levels.length - 1]);
+      if (levels.length > 3) {
+        console.log("Uzun o'yin");
+      } else {
+        console.log("Qisqa o'yin");
+      }
+    </script>
+  </body>
+</html>

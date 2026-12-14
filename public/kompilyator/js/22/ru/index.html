@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Команда</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Команда</h1>
+    <script>
+      let team = [
+        { name: "Ali", coins: 40 },
+        { name: "Madina", coins: 120 },
+        { name: "Sardor", coins: 75 }
+      ];
+      team.push({ name: "Kodi", coins: 60 });
+      console.log("Второй:", team[1].name);
+      let total = 0;
+      for (let i = 0; i < team.length; i++) {
+        console.log(team[i].name + ": " + team[i].coins + " монет");
+        total = total + team[i].coins;
+      }
+      console.log("У команды: " + total + " монет");
+    </script>
+  </body>
+</html>

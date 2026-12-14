@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Kodi's buttons</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Kodi's buttons</h1>
+    <script>
+      let jumps = 0;
+      function jump() {
+        jumps = jumps + 1;
+        console.log("Kodi jumped!");
+      }
+      function run() {
+        console.log("Kodi ran!");
+      }
+      jump();
+      run();
+      jump();
+      console.log("Jumps:", jumps);
+    </script>
+  </body>
+</html>

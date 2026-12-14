@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Game menu</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; background: #FA4F28; color: white; font-size: 15px; }
+      input, select { padding: 7px 10px; margin: 4px 0; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+      .hint { color: #6B7280; }
+    </style>
+  </head>
+  <body>
+    <h1>Kodi Run</h1>
+    <p id="score">Score: 0</p>
+    <p class="hint">Tap to jump</p>
+    <button>Start</button>
+    <button>Settings</button>
+    <script>
+      let title = document.querySelector("h1");
+      let score = document.querySelector("#score");
+      let hint = document.querySelector(".hint");
+      let btn = document.querySelector("button");
+      console.log(title);
+      console.log(score);
+      console.log(hint);
+      console.log(btn);
+      let coin = document.querySelector("#coin");
+      console.log(coin);
+    </script>
+  </body>
+</html>

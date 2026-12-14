@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Комната босса</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Комната босса</h1>
+    <script>
+      let level = 6;
+      let hasKey = true;
+      let coins = 40;
+      let isVip = true;
+      if (level > 5 && hasKey) {
+        console.log("Ты входишь к боссу");
+      } else {
+        console.log("Комната босса закрыта");
+      }
+      if (coins > 100 || isVip) {
+        console.log("Особая лавка открыта");
+      } else {
+        console.log("Особая лавка закрыта");
+      }
+    </script>
+  </body>
+</html>

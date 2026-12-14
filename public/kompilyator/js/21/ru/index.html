@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Герой</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Герой</h1>
+    <script>
+      let hero = { name: "Kodi", lives: 3, coins: 40, level: 1 };
+      console.log("Имя: " + hero.name);
+      console.log("Жизни: " + hero.lives);
+      console.log("Монеты: " + hero.coins);
+      hero.coins = hero.coins + 20;
+      hero.lives = hero.lives - 1;
+      hero.weapon = "меч";
+      console.log(hero);
+      if (hero.coins > 50) {
+        console.log("Иди в лавку!");
+      }
+    </script>
+  </body>
+</html>

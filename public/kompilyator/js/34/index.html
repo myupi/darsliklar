@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Har biriga salom</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; background: #FA4F28; color: white; font-size: 15px; }
+      input, select { padding: 7px 10px; margin: 4px 0; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+      li, .msg { margin: 4px 0; }
+      .read { color: #9CA3AF; }
+    </style>
+  </head>
+  <body>
+    <h2>Jamoa</h2>
+    <ul id="list"></ul>
+    <p class="msg">Salom!</p>
+    <p class="msg">Kim o'ynaydi?</p>
+    <p class="msg">Men!</p>
+    <button id="markBtn">Hammasi o'qildi</button>
+    <script>
+      let list = document.querySelector("#list");
+      let markBtn = document.querySelector("#markBtn");
+      let names = ["Ali", "Madina", "Sardor", "Kodi"];
+      function addName(name) {
+        let li = document.createElement("li");
+        li.textContent = name;
+        list.append(li);
+      }
+      function hello(name) {
+        console.log("Salom, " + name + "!");
+      }
+      function mark(msg) {
+        msg.classList.add("read");
+      }
+      function markAll() {
+        document.querySelectorAll(".msg").forEach(mark);
+      }
+      names.forEach(addName);
+      names.forEach(hello);
+      markBtn.addEventListener("click", markAll);
+    </script>
+  </body>
+</html>

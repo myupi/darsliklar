@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Darajalar</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      li { margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <h2>Darajalar</h2>
+    <ul>
+      <li class="level">O'rmon</li>
+      <li class="level">G'or</li>
+      <li class="level">Daryo</li>
+      <li class="level">Tog'</li>
+      <li class="level">Qasr</li>
+    </ul>
+    <script>
+      let levels = document.querySelectorAll(".level");
+      console.log(levels);
+      console.log("Darajalar soni:", levels.length);
+      console.log(levels[0]);
+      console.log(levels[levels.length - 1]);
+      for (let i = 0; i < levels.length; i++) {
+        console.log(levels[i]);
+      }
+      let stars = document.querySelectorAll(".star");
+      console.log("Yulduzlar:", stars.length);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Purchase maths</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Purchase maths</h1>
+    <script>
+      let price = 30;
+      let count = 3;
+      let coins = 100;
+      let total = price * count;
+      let left = coins - total;
+      let sale = (price - 5) * count;
+      console.log("Total: " + total + " coins");
+      console.log("Left: " + left + " coins");
+      console.log("With a discount: " + sale + " coins");
+    </script>
+  </body>
+</html>

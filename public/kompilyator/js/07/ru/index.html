@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Расчёт покупки</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Расчёт покупки</h1>
+    <script>
+      let price = 30;
+      let count = 3;
+      let coins = 100;
+      let total = price * count;
+      let left = coins - total;
+      let sale = (price - 5) * count;
+      console.log("Всего: " + total + " монет");
+      console.log("Останется: " + left + " монет");
+      console.log("Со скидкой: " + sale + " монет");
+    </script>
+  </body>
+</html>

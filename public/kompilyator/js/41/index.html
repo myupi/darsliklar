@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Sirli sandiq</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; background: #FA4F28; color: white; font-size: 15px; }
+      input, select { padding: 7px 10px; margin: 4px 0; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+      #chest { font-size: 22px; font-weight: bold; }
+    </style>
+  </head>
+  <body>
+    <p id="chest">Sandiq yopiq</p>
+    <button id="openBtn">Ochish</button>
+    <script>
+      let chestEl = document.querySelector("#chest");
+      let openBtn = document.querySelector("#openBtn");
+      function closeChest() {
+        chestEl.textContent = "Sandiq yana yopildi";
+        console.log("Yana 3 soniya o'tdi");
+      }
+      function openChest() {
+        chestEl.textContent = "Ichida 50 tanga!";
+        console.log("2 soniya o'tdi");
+        setTimeout(closeChest, 3000);
+      }
+      function start() {
+        chestEl.textContent = "Ochilmoqda...";
+        console.log("Bosildi");
+        setTimeout(openChest, 2000);
+        console.log("Kod kutib turmadi");
+      }
+      openBtn.addEventListener("click", start);
+    </script>
+  </body>
+</html>

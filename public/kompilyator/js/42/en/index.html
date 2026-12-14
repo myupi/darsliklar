@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Rocket launch</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; background: #FA4F28; color: white; font-size: 15px; }
+      input, select { padding: 7px 10px; margin: 4px 0; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+      #count { font-size: 44px; font-weight: bold; margin: 6px 0; }
+      #msg { color: #1E8E3E; font-weight: bold; font-size: 20px; }
+    </style>
+  </head>
+  <body>
+    <p id="count">5</p>
+    <p id="msg"></p>
+    <button id="startBtn">Start</button>
+    <script>
+      let countEl = document.querySelector("#count");
+      let msg = document.querySelector("#msg");
+      let startBtn = document.querySelector("#startBtn");
+      let n = 5;
+      let id = 0;
+      function tick() {
+        countEl.textContent = n;
+        console.log(n);
+        n = n - 1;
+        if (n < 0) {
+          clearInterval(id);
+          msg.textContent = "Lift-off!";
+        }
+      }
+      function start() {
+        id = setInterval(tick, 1000);
+      }
+      startBtn.addEventListener("click", start);
+    </script>
+  </body>
+</html>

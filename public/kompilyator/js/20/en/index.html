@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Shop window</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Shop window</h1>
+    <script>
+      let items = ["Sword", "Shield", "Apple", "Bow"];
+      let prices = [50, 70, 10, 35];
+      let total = 0;
+      for (let i = 0; i < items.length; i++) {
+        console.log((i + 1) + ". " + items[i] + " - " + prices[i] + " coins");
+        total = total + prices[i];
+        if (prices[i] < 40) {
+          console.log("   cheap!");
+        }
+      }
+      console.log("Total: " + total + " coins");
+    </script>
+  </body>
+</html>

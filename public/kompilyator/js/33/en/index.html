@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Cleaning the list</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; background: #FA4F28; color: white; font-size: 15px; }
+      input, select { padding: 7px 10px; margin: 4px 0; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+      li { margin: 4px 0; }
+      .spam { color: #C5221F; }
+    </style>
+  </head>
+  <body>
+    <h2>Players</h2>
+    <ul>
+      <li>Ali</li>
+      <li class="spam">ADVERT!!!</li>
+      <li>Madina</li>
+      <li class="spam">Free coins!!!</li>
+      <li>Sardor</li>
+    </ul>
+    <p id="count">Rows: 5</p>
+    <button id="spamBtn">Remove spam</button>
+    <button id="lastBtn">Remove the last</button>
+    <script>
+      let countEl = document.querySelector("#count");
+      let spamBtn = document.querySelector("#spamBtn");
+      let lastBtn = document.querySelector("#lastBtn");
+      function showCount() {
+        let items = document.querySelectorAll("li");
+        countEl.textContent = "Rows: " + items.length;
+      }
+      function removeSpam() {
+        let spams = document.querySelectorAll(".spam");
+        for (let i = 0; i < spams.length; i++) {
+          spams[i].remove();
+        }
+        showCount();
+      }
+      function removeLast() {
+        let items = document.querySelectorAll("li");
+        if (items.length > 0) {
+          items[items.length - 1].remove();
+        }
+        showCount();
+      }
+      spamBtn.addEventListener("click", removeSpam);
+      lastBtn.addEventListener("click", removeLast);
+    </script>
+  </body>
+</html>

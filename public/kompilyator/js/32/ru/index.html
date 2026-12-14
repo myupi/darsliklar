@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Чат Коди</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; background: #FA4F28; color: white; font-size: 15px; }
+      input, select { padding: 7px 10px; margin: 4px 0; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+      li { margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <h2>Чат Коди</h2>
+    <ul id="chat"></ul>
+    <input id="text">
+    <button id="send">Отправить</button>
+    <script>
+      let chat = document.querySelector("#chat");
+      let textInp = document.querySelector("#text");
+      let sendBtn = document.querySelector("#send");
+      let hellos = ["Привет!", "Добро пожаловать в чат"];
+      function addMsg(text) {
+        let li = document.createElement("li");
+        li.textContent = text;
+        chat.append(li);
+      }
+      for (let i = 0; i < hellos.length; i++) {
+        addMsg(hellos[i]);
+      }
+      function send() {
+        if (textInp.value === "") {
+          console.log("Пустое сообщение не отправлено");
+        } else {
+          addMsg(textInp.value);
+          textInp.value = "";
+        }
+      }
+      sendBtn.addEventListener("click", send);
+    </script>
+  </body>
+</html>

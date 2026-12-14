@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Кнопки Коди</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Кнопки Коди</h1>
+    <script>
+      let jumps = 0;
+      function jump() {
+        jumps = jumps + 1;
+        console.log("Коди прыгнул!");
+      }
+      function run() {
+        console.log("Коди побежал!");
+      }
+      jump();
+      run();
+      jump();
+      console.log("Прыжков:", jumps);
+    </script>
+  </body>
+</html>

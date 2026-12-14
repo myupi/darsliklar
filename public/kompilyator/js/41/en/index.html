@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Secret chest</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; background: #FA4F28; color: white; font-size: 15px; }
+      input, select { padding: 7px 10px; margin: 4px 0; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+      #chest { font-size: 22px; font-weight: bold; }
+    </style>
+  </head>
+  <body>
+    <p id="chest">The chest is closed</p>
+    <button id="openBtn">Open</button>
+    <script>
+      let chestEl = document.querySelector("#chest");
+      let openBtn = document.querySelector("#openBtn");
+      function closeChest() {
+        chestEl.textContent = "The chest closed again";
+        console.log("3 more seconds passed");
+      }
+      function openChest() {
+        chestEl.textContent = "50 coins inside!";
+        console.log("2 seconds passed");
+        setTimeout(closeChest, 3000);
+      }
+      function start() {
+        chestEl.textContent = "Opening...";
+        console.log("Clicked");
+        setTimeout(openChest, 2000);
+        console.log("The code did not wait");
+      }
+      openBtn.addEventListener("click", start);
+    </script>
+  </body>
+</html>

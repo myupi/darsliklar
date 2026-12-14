@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Охота за монетами</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; background: #FA4F28; color: white; font-size: 15px; }
+      input, select { padding: 7px 10px; margin: 4px 0; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+      #field { display: flex; flex-wrap: wrap; gap: 6px; width: 204px; margin: 8px 0; }
+      .cell { width: 64px; height: 64px; border-radius: 10px; background: #E5E7EB; }
+      .coin { background: gold; }
+    </style>
+  </head>
+  <body>
+    <h2>Охота за монетами</h2>
+    <p id="score">Монеты: 0</p>
+    <p id="time">Время: 10</p>
+    <div id="field"></div>
+    <button id="startBtn">Начать</button>
+    <script>
+      let field = document.querySelector("#field");
+      let scoreEl = document.querySelector("#score");
+      let timeEl = document.querySelector("#time");
+      let startBtn = document.querySelector("#startBtn");
+      let cells = [];
+      let score = 0;
+      let time = 10;
+      let coinCell = null;
+      let moveId = 0;
+      let timeId = 0;
+      function clearCoin(cell) {
+        cell.classList.remove("coin");
+      }
+      function moveCoin() {
+        cells.forEach(clearCoin);
+        coinCell = cells[Math.floor(Math.random() * cells.length)];
+        coinCell.classList.add("coin");
+      }
+      function hit(event) {
+        if (event.target === coinCell) {
+          score = score + 1;
+          scoreEl.textContent = `Монеты: ${score}`;
+          moveCoin();
+        }
+      }
+      for (let i = 0; i < 9; i++) {
+        let cell = document.createElement("div");
+        cell.classList.add("cell");
+        cell.addEventListener("click", hit);
+        field.append(cell);
+        cells.push(cell);
+      }
+      function tickTime() {
+        time = time - 1;
+        timeEl.textContent = `Время: ${time}`;
+        if (time === 0) {
+          clearInterval(moveId);
+          clearInterval(timeId);
+          cells.forEach(clearCoin);
+          coinCell = null;
+          scoreEl.textContent = `Игра окончена! Монеты: ${score}`;
+        }
+      }
+      function start() {
+        score = 0;
+        time = 10;
+        scoreEl.textContent = `Монеты: 0`;
+        moveCoin();
+        moveId = setInterval(moveCoin, 800);
+        timeId = setInterval(tickTime, 1000);
+      }
+      startBtn.addEventListener("click", start);
+    </script>
+  </body>
+</html>

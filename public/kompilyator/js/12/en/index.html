@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>The boss room</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>The boss room</h1>
+    <script>
+      let level = 6;
+      let hasKey = true;
+      let coins = 40;
+      let isVip = true;
+      if (level > 5 && hasKey) {
+        console.log("You enter the boss room");
+      } else {
+        console.log("The boss room is locked");
+      }
+      if (coins > 100 || isVip) {
+        console.log("The special shop is open");
+      } else {
+        console.log("The special shop is closed");
+      }
+    </script>
+  </body>
+</html>

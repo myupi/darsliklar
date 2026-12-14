@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Табло лавки</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      #coins { font-size: 22px; font-weight: bold; color: #B45309; }
+    </style>
+  </head>
+  <body>
+    <h2 id="title">Лавка</h2>
+    <p id="coins">Монеты: ?</p>
+    <p id="item">Пока ничего не куплено</p>
+    <script>
+      let coins = 50;
+      let item = "Щит";
+      let price = 30;
+      let titleEl = document.querySelector("#title");
+      let coinsEl = document.querySelector("#coins");
+      let itemEl = document.querySelector("#item");
+      console.log(titleEl.textContent);
+      coinsEl.textContent = "Монеты: " + coins;
+      coins = coins - price;
+      coinsEl.textContent = "Монеты: " + coins;
+      itemEl.textContent = "Куплено: " + item;
+      titleEl.textContent = "Лавка Коди";
+    </script>
+  </body>
+</html>

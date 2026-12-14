@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Game settings</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; background: #FA4F28; color: white; font-size: 15px; }
+      input, select { padding: 7px 10px; margin: 4px 0; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+    </style>
+  </head>
+  <body>
+    <h2>Settings</h2>
+    <select id="level">
+      <option value="easy">Easy</option>
+      <option value="normal">Normal</option>
+      <option value="hard">Hard</option>
+    </select>
+    <p><input type="checkbox" id="sound"> Sound</p>
+    <p id="info">Difficulty: easy</p>
+    <p id="soundInfo">Sound: off</p>
+    <script>
+      let level = document.querySelector("#level");
+      let sound = document.querySelector("#sound");
+      let info = document.querySelector("#info");
+      let soundInfo = document.querySelector("#soundInfo");
+      function showLevel() {
+        if (level.value === "hard") {
+          info.textContent = "Difficulty: hard. Be careful!";
+        } else {
+          info.textContent = "Difficulty: " + level.value;
+        }
+      }
+      function showSound() {
+        if (sound.checked) {
+          soundInfo.textContent = "Sound: on";
+        } else {
+          soundInfo.textContent = "Sound: off";
+        }
+      }
+      level.addEventListener("change", showLevel);
+      sound.addEventListener("change", showSound);
+    </script>
+  </body>
+</html>

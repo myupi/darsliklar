@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Shop search</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; background: #FA4F28; color: white; font-size: 15px; }
+      input, select { padding: 7px 10px; margin: 4px 0; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+      #result { font-weight: bold; }
+    </style>
+  </head>
+  <body>
+    <h2>Shop</h2>
+    <input id="search" placeholder="Item name">
+    <button id="findBtn">Search</button>
+    <p id="result"></p>
+    <script>
+      let searchInp = document.querySelector("#search");
+      let findBtn = document.querySelector("#findBtn");
+      let result = document.querySelector("#result");
+      let shop = [
+        { name: "Sword", price: 50 },
+        { name: "Shield", price: 70 },
+        { name: "Apple", price: 10 },
+        { name: "Bow", price: 35 }
+      ];
+      function isCheap(item) {
+        return item.price < 30;
+      }
+      let cheap = shop.find(isCheap);
+      if (cheap) {
+        console.log("First cheap one: " + cheap.name);
+      } else {
+        console.log("Nothing cheap");
+      }
+      function same(item) {
+        return item.name === searchInp.value;
+      }
+      function search() {
+        let res = shop.find(same);
+        if (res) {
+          result.textContent = res.name + ": " + res.price + " coins";
+        } else {
+          result.textContent = "No such item";
+        }
+      }
+      findBtn.addEventListener("click", search);
+    </script>
+  </body>
+</html>

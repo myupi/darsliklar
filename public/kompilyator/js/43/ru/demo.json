@@ -1,0 +1,1 @@
+[["click","#startBtn"],["wait",300],["click",".coin"],["wait",900],["click",".coin"],["wait",900],["click",".coin"],["wait",1500]]

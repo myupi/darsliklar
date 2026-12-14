@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Кто начинает?</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; background: #FA4F28; color: white; font-size: 15px; }
+      input, select { padding: 7px 10px; margin: 4px 0; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+      #box { width: 120px; padding: 18px 0; margin: 8px 0; text-align: center; border-radius: 10px; background: #E5E7EB; }
+    </style>
+  </head>
+  <body>
+    <p id="who"></p>
+    <button id="whoBtn">Кто начинает?</button>
+    <div id="box">цвет</div>
+    <button id="colorBtn">Случайный цвет</button>
+    <p id="chest"></p>
+    <button id="chestBtn">Открыть сундук</button>
+    <script>
+      let who = document.querySelector("#who");
+      let box = document.querySelector("#box");
+      let chest = document.querySelector("#chest");
+      let players = ["Ali", "Madina", "Sardor", "Kodi"];
+      let colors = ["tomato", "gold", "skyblue"];
+      function pickPlayer() {
+        let i = Math.floor(Math.random() * players.length);
+        who.textContent = `Начинает: ${players[i]}`;
+      }
+      function paint() {
+        let color = colors[Math.floor(Math.random() * colors.length)];
+        box.style.backgroundColor = color;
+        box.textContent = color;
+      }
+      function openChest() {
+        if (Math.random() < 0.1) {
+          chest.textContent = "Золотой сундук!";
+        } else {
+          chest.textContent = "Сундук пуст";
+        }
+      }
+      document.querySelector("#whoBtn").addEventListener("click", pickPlayer);
+      document.querySelector("#colorBtn").addEventListener("click", paint);
+      document.querySelector("#chestBtn").addEventListener("click", openChest);
+    </script>
+  </body>
+</html>

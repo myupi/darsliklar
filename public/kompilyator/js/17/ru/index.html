@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Уровни</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Уровни</h1>
+    <script>
+      let levels = ["Лес", "Пещера", "Река", "Гора", "Замок"];
+      console.log("Уровней:", levels.length);
+      console.log("Последний:", levels[levels.length - 1]);
+      console.log("Начало: " + levels[0] + ", конец: " + levels[levels.length - 1]);
+      if (levels.length > 3) {
+        console.log("Длинная игра");
+      } else {
+        console.log("Короткая игра");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Kodi tugmalari</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Kodi tugmalari</h1>
+    <script>
+      let jumps = 0;
+      function jump() {
+        jumps = jumps + 1;
+        console.log("Kodi sakradi!");
+      }
+      function run() {
+        console.log("Kodi yugurdi!");
+      }
+      jump();
+      run();
+      jump();
+      console.log("Sakrashlar:", jumps);
+    </script>
+  </body>
+</html>

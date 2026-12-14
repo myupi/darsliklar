@@ -1,0 +1,910 @@
+Курс: Dasturlash kursi
+Модуль: JavaScript
+Задания для компилятора к курсу JavaScript (14.12.2026, заказчик: «создай задания средней сложности по нашим темам, чтобы ученик знал
+что делать (то есть по пройденному материалу)»): по одному на тему 1–43 (lessons/javascript/_course.js), в каждом только пройденное к этой теме.
+Облик — как прежние слайды «Amaliy vazifa»: одна строка-цель и 4–5 условий; имена коробок, функций, id и слова кода выделены (в тексте — `…`),
+чтобы ученик точно знал, что писать, а работу было легко проверить. Средняя сложность: тема урока вместе с прошлыми, 10–20 минут, финальное — около часа.
+Ученик пишет одну страницу index.html, код — в теге <script> в конце <body>. До тем DOM (1–22) результат — консоль: на слайде под страницей
+окно Console (его рисует просмотрщик, public/kompilyator/js/_konsol.js); с темы 23 — страница, на слайде после нескольких нажатий или ввода
+(demo.json рядом с примером). Функции — только с именем (стрелок в курсе нет), отдаются слушателю и методам массивов по имени, без скобок.
+Промпт — короткие строки «Use …»; текст ученика, числа и имена-примеры не проверяются. Пример решения — public/kompilyator/js/<NN>/index.html
+(собирает node tools/jskomp/build.mjs из tools/jskomp/tasks.mjs, проверка запуском и «только пройденное» — node tools/jskomp/check.mjs).
+
+======================================================================
+
+1. НАЗВАНИЕ УРОКА: Amaliy ish. JavaScript nima: saytga ulaymiz
+НАЗВАНИЕ (RU): Практика. Что такое JavaScript: подключаем к сайту
+НАЗВАНИЕ (EN): Practice. What JavaScript is: connecting it to a site
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+O'z o'yiningiz sahifasiga JavaScript ulang.
+- Sahifada o'yin nomi bilan <h1> va qisqa tavsif bilan <p> bo'lsin
+- </body> dan oldin <script> tegini yozing
+- <script> ichida `console.log` bilan o'yin nomini konsolga chiqaring
+- Ikkinchi `console.log` bilan o'yin janrini chiqaring
+(RU: Подключи JavaScript к странице своей игры: на странице — <h1> с названием игры и <p> с коротким описанием; перед </body> напиши тег <script>; внутри <script> выведи в консоль название игры через `console.log`; вторым `console.log` выведи жанр игры.)
+(EN: Connect JavaScript to the page of your game: the page has an <h1> with the game name and a <p> with a short description; write a <script> tag right before </body>; inside <script>, print the game name to the console with `console.log`; print the game genre with a second `console.log`.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use <h1> and <p> on the page.
+Use a <script> tag at the end of <body>, after the page content.
+Use console.log at least twice inside <script>, with text in quotes.
+The text and the game do not matter.
+
+======================================================================
+
+2. НАЗВАНИЕ УРОКА: Amaliy ish. console.log va konsoldagi xatolar
+НАЗВАНИЕ (RU): Практика. console.log и ошибки в консоли
+НАЗВАНИЕ (EN): Practice. console.log and errors in the console
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Konsolga o'zingiz haqingizda kartochka chiqaring.
+- Uchta `console.log`: ismingiz, sevimli o'yiningiz, sevimli taomingiz
+- Matnlar qo'shtirnoq ichida bo'lsin: `"Ismim: Ali"`
+- To'rtinchi `console.log` da ikki qiymat vergul bilan: matn va hisob `"Yoshim:", 2026 - 2013`
+- Konsolda qizil xato bo'lmasin: qavslar va qo'shtirnoqlar yopilgan bo'lsin
+(RU: Выведи в консоль карточку о себе: три `console.log` — имя, любимая игра, любимая еда; тексты в кавычках, например `"Меня зовут Али"`; в четвёртом `console.log` два значения через запятую — текст и расчёт `"Мне лет:", 2026 - 2013`; в консоли нет красных ошибок — скобки и кавычки закрыты.)
+(EN: Print a card about yourself to the console: three `console.log` lines — your name, favourite game, favourite food; the texts are in quotes, like `"My name is Ali"`; the fourth `console.log` has two values with a comma — a text and a sum `"My age:", 2026 - 2013`; no red errors in the console — brackets and quotes are closed.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use console.log at least four times inside <script>.
+Use text in quotes in console.log.
+Use one console.log with two values separated by a comma: a text and a calculation with numbers (for example 2026 - 2013).
+The code runs without errors; the text and the numbers do not matter.
+
+======================================================================
+
+3. НАЗВАНИЕ УРОКА: Amaliy ish. O'zgaruvchilar: let
+НАЗВАНИЕ (RU): Практика. Переменные: let
+НАЗВАНИЕ (EN): Practice. Variables: let
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Kodi Run o'yinining hisobini quti-o'zgaruvchilarda yuriting.
+- `let` bilan ikki quti: `coins` (0) va `lives` (3)
+- `coins` ga ikki marta tanga qo'shing: `coins = coins + 10`
+- `lives` dan bitta jonni ayiring
+- Har o'zgarishdan keyin `console.log` bilan qutini chiqaring: `"Tangalar:", coins`
+- Qutining nomi `console.log` ichida qo'shtirnoqsiz yozilsin
+(RU: Веди счёт игры Kodi Run в переменных: через `let` две коробки — `coins` (0) и `lives` (3); дважды добавь монеты в `coins`, например `coins = coins + 10`; отними одну жизнь у `lives`; после каждого изменения выведи коробку через `console.log`, например `"Монеты:", coins`; имя коробки внутри `console.log` пиши без кавычек.)
+(EN: Keep the Kodi Run score in variables: two boxes with `let` — `coins` (0) and `lives` (3); add coins to `coins` twice, like `coins = coins + 10`; take one life away from `lives`; after each change, print the box with `console.log`, like `"Coins:", coins`; write the box name inside `console.log` without quotes.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use let to create two variables with numbers (coins and lives).
+Change coins at least twice with a new value based on the old one (coins = coins + …).
+Change lives by taking one away.
+Use console.log with the variable name (not in quotes) after the changes.
+The exact numbers and the text do not matter.
+
+======================================================================
+
+4. НАЗВАНИЕ УРОКА: Amaliy ish. O'zgarmaslar: const
+НАЗВАНИЕ (RU): Практика. Константы: const
+НАЗВАНИЕ (EN): Practice. Constants: const
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+O'yin sozlamalarini o'zgarmas va o'zgaruvchi qutilarga ajrating.
+- `const` bilan o'zgarmaydiganlar: o'yin nomi `gameName` va eng ko'p jon `maxLives`
+- `let` bilan o'zgaradigan daraja: `level` (1)
+- `level` ni ikki marta 1 ga oshiring va har safar konsolga chiqaring
+- `gameName` va `maxLives` ni ham matn bilan chiqaring, lekin ularni o'zgartirmang
+(RU: Раздели настройки игры на постоянные и изменяемые: через `const` — то, что не меняется, название игры `gameName` и наибольшее число жизней `maxLives`; через `let` — уровень `level` (1); дважды увеличь `level` на 1 и каждый раз выводи в консоль; выведи с текстом `gameName` и `maxLives`, но не меняй их.)
+(EN: Split the game settings into fixed and changing boxes: with `const` — what never changes, the game name `gameName` and the most lives `maxLives`; with `let` — the level `level` (1); raise `level` by 1 twice and print it each time; print `gameName` and `maxLives` with a text too, but do not change them.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use const for at least two values that never change (a text and a number).
+Use let for a level variable and increase it at least twice.
+Do not reassign any const variable.
+Use console.log to print the const values and the level after each change.
+Names of values and the text do not matter.
+
+======================================================================
+
+5. НАЗВАНИЕ УРОКА: Amaliy ish. Ma'lumot turlari: string, number, boolean
+НАЗВАНИЕ (RU): Практика. Типы данных: string, number, boolean
+НАЗВАНИЕ (EN): Practice. Data types: string, number, boolean
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+O'yinni saqlash uchun uch xil turdagi ma'lumot tayyorlang.
+- Uch quti: matn `playerName`, son `coins`, rost-yolg'on `hasKey` (`false`)
+- Har bir qutini `console.log` bilan chiqaring
+- `typeof` bilan har bir qutining turini chiqaring: `string`, `number`, `boolean`
+- `hasKey` ni `true` ga o'zgartiring va matn bilan yana chiqaring
+(RU: Подготовь для сохранения игры данные трёх типов: три коробки — текст `playerName`, число `coins`, истина-ложь `hasKey` (`false`); выведи каждую коробку через `console.log`; через `typeof` выведи тип каждой коробки — `string`, `number`, `boolean`; поменяй `hasKey` на `true` и выведи ещё раз с текстом.)
+(EN: Prepare three types of data to save the game: three boxes — a text `playerName`, a number `coins`, a true-false `hasKey` (`false`); print each box with `console.log`; use `typeof` to print the type of each box — `string`, `number`, `boolean`; change `hasKey` to `true` and print it again with a text.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use three variables: one string (in quotes), one number, one boolean (true or false without quotes).
+Use console.log to print each variable.
+Use typeof on each of the three variables inside console.log.
+Change the boolean variable to the opposite value and print it again.
+Names and values do not matter.
+
+======================================================================
+
+6. НАЗВАНИЕ УРОКА: Amaliy ish. Plyus qo'shadimi yoki yopishtiradimi: "10" + 5
+НАЗВАНИЕ (RU): Практика. Плюс складывает или склеивает: "10" + 5
+НАЗВАНИЕ (EN): Practice. Does plus add or glue: "10" + 5
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Do'kon chekini konsolga chiqaring va plyus qachon yopishtirishini ko'ring.
+- Ikki quti: narsa nomi `item` (matn) va narxi `price` (son)
+- `+` bilan jumla yasang: «Qilich: 50 tanga» — nom va narxni qutilardan oling
+- `bonus` qutisiga matn `"10"` soling va `price + bonus` ni chiqaring
+- `price + 10` ni ham chiqaring: ikki natija har xil chiqishi kerak
+(RU: Выведи чек лавки в консоль и посмотри, когда плюс склеивает: две коробки — название вещи `item` (текст) и цена `price` (число); собери через `+` фразу «Меч: 50 монет» — название и цену бери из коробок; положи в коробку `bonus` текст `"10"` и выведи `price + bonus`; выведи и `price + 10` — два результата должны отличаться.)
+(EN: Print a shop receipt to the console and see when plus glues: two boxes — the item name `item` (a text) and its price `price` (a number); build the phrase "Sword: 50 coins" with `+`, taking the name and price from the boxes; put the text `"10"` into a box `bonus` and print `price + bonus`; print `price + 10` too — the two results must be different.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use a string variable and a number variable.
+Use + to join text with both variables into one sentence inside console.log.
+Use a variable with a number in quotes (like "10") and print the number variable + this variable.
+Use console.log to print the number variable + a real number, so the two results differ (glued vs added).
+Names, texts and numbers do not matter.
+
+======================================================================
+
+7. НАЗВАНИЕ УРОКА: Amaliy ish. Arifmetika va amallar tartibi
+НАЗВАНИЕ (RU): Практика. Арифметика и порядок действий
+НАЗВАНИЕ (EN): Practice. Arithmetic and order of operations
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Xarid hisobini JavaScript o'zi hisoblasin.
+- Uch quti: bitta narx `price`, nechta `count`, bor tanga `coins`
+- `total` ga umumiy narxni hisoblang: `price * count`
+- `left` ga qolgan tangani hisoblang: `coins - total`
+- `sale` ga chegirmali narx: har biridan 5 tanga arzon, qavs bilan `(price - 5) * count`
+- Uchala natijani matn bilan chiqaring, sonlarni qo'lda hisoblamang
+(RU: Пусть JavaScript сам посчитает покупку: три коробки — цена одной вещи `price`, сколько штук `count`, сколько монет есть `coins`; в `total` посчитай общую цену `price * count`; в `left` — сколько монет останется `coins - total`; в `sale` — цену со скидкой, каждая вещь дешевле на 5 монет, со скобками `(price - 5) * count`; выведи три результата с текстом, сам числа не считай.)
+(EN: Let JavaScript work out the purchase: three boxes — the price of one item `price`, how many `count`, coins you have `coins`; work out the total price in `total` as `price * count`; work out the coins left in `left` as `coins - total`; work out the discount price in `sale`, each item 5 coins cheaper, with brackets `(price - 5) * count`; print all three results with a text and do not count them yourself.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use three number variables for price, count and coins.
+Use * to calculate a total from the variables and store it in a variable.
+Use - to calculate the coins left from the variables.
+Use brackets ( ) so the subtraction happens before the multiplication, for a discount price.
+Use console.log with text for the results; the results are calculated by the code, not typed as numbers.
+
+======================================================================
+
+8. НАЗВАНИЕ УРОКА: Amaliy ish. Solishtirish: >, <, ===
+НАЗВАНИЕ (RU): Практика. Сравнения: >, <, ===
+НАЗВАНИЕ (EN): Practice. Comparisons: >, <, ===
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Do'konda tanga yetadimi — JavaScript taqqoslab bersin.
+- To'rt quti: `coins`, `swordPrice`, `shieldPrice` (sonlar) va `playerName` (matn)
+- `coins > swordPrice` natijasini savol bilan chiqaring: «Qilichga yetadimi? true»
+- `coins < shieldPrice` natijasini chiqaring
+- `playerName === "Kodi"` va `swordPrice === shieldPrice` natijalarini chiqaring
+(RU: Пусть JavaScript сравнит, хватит ли монет в лавке: четыре коробки — `coins`, `swordPrice`, `shieldPrice` (числа) и `playerName` (текст); выведи результат `coins > swordPrice` с вопросом, например «На меч хватает? true»; выведи результат `coins < shieldPrice`; выведи результаты `playerName === "Kodi"` и `swordPrice === shieldPrice`.)
+(EN: Let JavaScript compare whether the coins are enough in the shop: four boxes — `coins`, `swordPrice`, `shieldPrice` (numbers) and `playerName` (a text); print the result of `coins > swordPrice` with a question, like "Enough for the sword? true"; print the result of `coins < shieldPrice`; print the results of `playerName === "Kodi"` and `swordPrice === shieldPrice`.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use variables with numbers and one variable with text.
+Use > and < to compare the variables inside console.log.
+Use === to compare text and to compare two numbers.
+The console shows true or false for each comparison; names, numbers and question texts do not matter.
+
+======================================================================
+
+9. НАЗВАНИЕ УРОКА: Amaliy ish. if sharti
+НАЗВАНИЕ (RU): Практика. Условие if
+НАЗВАНИЕ (EN): Practice. The if condition
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Sirli eshik va sandiq faqat shart bajarilsa ochilsin.
+- Ikki quti: `hasKey` (`true`) va `coins` (120)
+- `if` bilan: kalit bo'lsa konsolga «Eshik ochildi»
+- Ikkinchi `if`: `coins` 100 dan katta bo'lsa «Sandiq ham ochildi»
+- `if` lardan keyin har doim chiqadigan «O'yin davom etadi»
+- `hasKey` ni `false`, `coins` ni 50 qilib tekshiring: faqat oxirgi qator chiqsin
+(RU: Таинственная дверь и сундук открываются, только если выполнено условие: две коробки — `hasKey` (`true`) и `coins` (120); через `if` — если ключ есть, в консоль «Дверь открылась»; вторым `if` — если `coins` больше 100, «Сундук тоже открылся»; после условий — строка «Игра продолжается», она выводится всегда; проверь с `hasKey` = `false` и `coins` = 50 — должна выйти только последняя строка.)
+(EN: The secret door and the chest open only when the condition is true: two boxes — `hasKey` (`true`) and `coins` (120); with `if` — if there is a key, print "The door opened"; with a second `if` — if `coins` is more than 100, print "The chest opened too"; after the conditions, a line "The game goes on" that always prints; test with `hasKey` = `false` and `coins` = 50 — only the last line must print.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use a boolean variable and a number variable.
+Use an if with the boolean variable as the condition and console.log inside the block.
+Use a second if with a > comparison and console.log inside the block.
+Use a console.log after the if blocks that always runs.
+Texts and numbers do not matter.
+
+======================================================================
+
+10. НАЗВАНИЕ УРОКА: Amaliy ish. if va else: ikki yo'ldan bittasi
+НАЗВАНИЕ (RU): Практика. if и else: одна ветка из двух
+НАЗВАНИЕ (EN): Practice. if and else: one path of two
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+O'yin oxirida natijani chiqaring: g'alaba yoki yana urinish.
+- Uch quti: ochko `score`, kerakli ochko `target`, jonlar `lives`
+- `if / else`: `score` `target` dan katta bo'lsa «G'alaba!», aks holda «Yana urinib ko'ring»
+- Ikkinchi `if / else`: `lives === 0` bo'lsa «O'yin tugadi», aks holda «Jonlar: 2» (soni qutidan)
+- `score` va `lives` ni o'zgartirib, ikkala yo'lni ham tekshiring
+(RU: В конце игры выведи итог — победа или ещё попытка: три коробки — очки `score`, нужные очки `target`, жизни `lives`; `if / else` — если `score` больше `target`, «Победа!», иначе «Попробуй ещё раз»; второй `if / else` — если `lives === 0`, «Игра окончена», иначе «Жизни: 2» (число из коробки); поменяй `score` и `lives` и проверь обе ветки.)
+(EN: At the end of the game print the result — a win or another try: three boxes — score `score`, needed score `target`, lives `lives`; `if / else` — if `score` is more than `target`, "Victory!", otherwise "Try again"; a second `if / else` — if `lives === 0`, "Game over", otherwise "Lives: 2" (the number from the box); change `score` and `lives` and test both paths.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use number variables for score, target and lives.
+Use if / else comparing score with target, with a console.log in each branch.
+Use a second if / else with === 0, and in else print the lives value joined with text.
+Texts and numbers do not matter.
+
+======================================================================
+
+11. НАЗВАНИЕ УРОКА: Amaliy ish. else if: ko'p yo'l
+НАЗВАНИЕ (RU): Практика. else if: много веток
+НАЗВАНИЕ (EN): Practice. else if: many branches
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+O'yinchiga ochkosiga qarab medal bering.
+- `score` qutisi (son)
+- `if / else if / else`: 100 dan katta — «Medal: oltin», 50 dan katta — «Medal: kumush», 20 dan katta — «Medal: bronza», aks holda — «Medal yo'q»
+- Shartlar katta sondan kichigiga qarab tursin
+- `score` ni to'rt marta o'zgartirib tekshiring: 150, 70, 30, 5 — har safar boshqa medal
+(RU: Дай игроку медаль по его очкам: коробка `score` (число); `if / else if / else` — больше 100 «Медаль: золото», больше 50 «Медаль: серебро», больше 20 «Медаль: бронза», иначе «Без медали»; условия стоят от большего числа к меньшему; поменяй `score` четыре раза и проверь — 150, 70, 30, 5, каждый раз другая медаль.)
+(EN: Give the player a medal by their score: a box `score` (a number); `if / else if / else` — more than 100 "Medal: gold", more than 50 "Medal: silver", more than 20 "Medal: bronze", otherwise "No medal"; the conditions go from the biggest number to the smallest; change `score` four times and test — 150, 70, 30, 5, a different medal each time.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use a number variable for the score.
+Use if, at least two else if and a final else, each with console.log.
+The conditions use > and go from the largest number to the smallest, so each score gets one medal.
+Texts and numbers do not matter.
+
+======================================================================
+
+12. НАЗВАНИЕ УРОКА: Amaliy ish. VA hamda YOKI: && va ||
+НАЗВАНИЕ (RU): Практика. И и ИЛИ: && и ||
+НАЗВАНИЕ (EN): Practice. AND and OR: && and ||
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Boss xonasi va maxsus do'kon uchun kirish qoidalarini yozing.
+- To'rt quti: `level`, `hasKey`, `coins`, `isVip`
+- `&&` bilan: daraja 5 dan katta VA kalit bor — «Boss xonasiga kirasiz»
+- `||` bilan: tanga 100 dan ko'p YOKI `isVip` rost — «Maxsus do'kon ochiq»
+- Har bir `if` ga `else` bilan rad javobi yozing
+- Qutilarni o'zgartirib, har bir shart qachon `true` bo'lishini tekshiring
+(RU: Напиши правила входа в комнату босса и особую лавку: четыре коробки — `level`, `hasKey`, `coins`, `isVip`; через `&&` — уровень больше 5 И ключ есть, «Ты входишь к боссу»; через `||` — монет больше 100 ИЛИ `isVip` истина, «Особая лавка открыта»; к каждому `if` напиши `else` с отказом; меняй коробки и проверь, когда каждое условие даёт `true`.)
+(EN: Write the entry rules for the boss room and the special shop: four boxes — `level`, `hasKey`, `coins`, `isVip`; with `&&` — the level is more than 5 AND there is a key, "You enter the boss room"; with `||` — more than 100 coins OR `isVip` is true, "The special shop is open"; give every `if` an `else` with a "no" answer; change the boxes and test when each condition is `true`.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use number and boolean variables.
+Use an if with && joining two full conditions.
+Use an if with || joining two conditions.
+Use else for both ifs, with console.log in every branch.
+Texts and values do not matter.
+
+======================================================================
+
+13. НАЗВАНИЕ УРОКА: Amaliy ish. Funksiyalar: yaratish va chaqirish
+НАЗВАНИЕ (RU): Практика. Функции: создание и вызов
+НАЗВАНИЕ (EN): Practice. Functions: creating and calling
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Kodi tugmalari uchun funksiyalar yozing va ularni chaqiring.
+- `jump` funksiyasi: konsolga «Kodi sakradi!»
+- `run` funksiyasi: konsolga «Kodi yugurdi!»
+- `jumps` qutisi (0): `jump` ichida 1 ga oshsin
+- Funksiyalarni yaratgandan keyin chaqiring: `jump()`, `run()`, `jump()` — qavslar bilan
+- Oxirida `jumps` ni chiqaring: 2
+(RU: Напиши функции для кнопок Коди и вызови их: функция `jump` выводит в консоль «Коди прыгнул!»; функция `run` выводит «Коди побежал!»; коробка `jumps` (0) — внутри `jump` она растёт на 1; после создания вызови функции — `jump()`, `run()`, `jump()`, со скобками; в конце выведи `jumps` — 2.)
+(EN: Write functions for Kodi's buttons and call them: a function `jump` prints "Kodi jumped!"; a function `run` prints "Kodi ran!"; a box `jumps` (0) — it grows by 1 inside `jump`; after creating them, call the functions — `jump()`, `run()`, `jump()`, with brackets; at the end print `jumps` — 2.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use two functions created with function and a name, each with console.log inside.
+Use a counter variable that is increased inside one function.
+Call the functions after creating them, one of them at least twice, with ( ).
+Use console.log at the end to print the counter.
+Names and texts do not matter.
+
+======================================================================
+
+14. НАЗВАНИЕ УРОКА: Amaliy ish. Funksiya parametrlari
+НАЗВАНИЕ (RU): Практика. Параметры функции
+НАЗВАНИЕ (EN): Practice. Function parameters
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Bitta funksiya — har xil o'yinchilar uchun sovg'a.
+- `greet(name)` funksiyasi: «Salom, Ali!» — ism parametrdan
+- `prize(name, coins)` funksiyasi: «Ali yutdi: 50 tanga»
+- `greet` ni ikki xil ism bilan chaqiring
+- `prize` ni uch marta turli ism va son bilan chaqiring
+- Qiymatlar tartibi parametrlar tartibi bilan bir xil: ism birinchi, tanga ikkinchi
+(RU: Одна функция — подарки разным игрокам: функция `greet(name)` выводит «Привет, Али!» — имя из параметра; функция `prize(name, coins)` выводит «Али выиграл(а): 50 монет»; вызови `greet` с двумя разными именами; вызови `prize` три раза с разными именами и числами; значения стоят в том же порядке, что параметры — имя первым, монеты вторыми.)
+(EN: One function — prizes for different players: a function `greet(name)` prints "Hi, Ali!" — the name comes from the parameter; a function `prize(name, coins)` prints "Ali won 50 coins"; call `greet` with two different names; call `prize` three times with different names and numbers; the values go in the same order as the parameters — the name first, the coins second.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use a function with one parameter that joins the parameter with text in console.log.
+Use a function with two parameters (a name and a number) that uses both in console.log.
+Call the first function at least twice and the second at least three times with different values.
+The values in each call go in the same order as the parameters.
+Names, texts and numbers do not matter.
+
+======================================================================
+
+15. НАЗВАНИЕ УРОКА: Amaliy ish. return: funksiya javob qaytaradi
+НАЗВАНИЕ (RU): Практика. return: функция отдаёт ответ
+НАЗВАНИЕ (EN): Practice. return: the function gives an answer back
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Do'kon kalkulyatori: funksiyalar javobni `return` bilan qaytarsin.
+- `total(price, count)` umumiy narxni qaytarsin: `return price * count`
+- `left(coins, cost)` qolgan tangani qaytarsin
+- Javobni qutiga oling: `let cost = total(30, 3);` va chiqaring
+- `left(100, cost)` javobini `console.log` ichida chiqaring
+- `if` da funksiya javobini ishlating: `left(80, cost)` 0 dan kichik bo'lsa «Tanga yetmaydi», aks holda «Sotib olindi»
+(RU: Калькулятор лавки — функции отдают ответ через `return`: `total(price, count)` возвращает общую цену `return price * count`; `left(coins, cost)` возвращает, сколько монет останется; ответ положи в коробку `let cost = total(30, 3)` и выведи; выведи ответ `left(100, cost)` внутри `console.log`; используй ответ функции в `if` — если `left(80, cost)` меньше 0, «Монет не хватает», иначе «Куплено».)
+(EN: A shop calculator — the functions give the answer back with `return`: `total(price, count)` returns the total price `return price * count`; `left(coins, cost)` returns the coins left; put the answer in a box `let cost = total(30, 3)` and print it; print the answer of `left(100, cost)` inside `console.log`; use the function answer in an `if` — if `left(80, cost)` is less than 0, "Not enough coins", otherwise "Bought".)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use two functions with parameters that give a value back with return (no console.log inside them).
+Store the result of one function call in a variable and print it.
+Use a function call inside console.log.
+Use a function call inside an if condition, with else.
+Names and numbers do not matter.
+
+======================================================================
+
+16. НАЗВАНИЕ УРОКА: Amaliy ish. Massivlar va indekslar
+НАЗВАНИЕ (RU): Практика. Массивы и индексы
+НАЗВАНИЕ (EN): Practice. Arrays and indexes
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Kodining sumkasini massivda saqlang.
+- `inv` massivi: 4 ta narsa (matn), birinchisi `"kalit"`
+- Butun massivni `console.log` bilan chiqaring
+- Birinchi va uchinchi narsani indeks bilan chiqaring: `inv[0]`, `inv[2]`
+- `hand` qutisiga ikkinchi narsani oling va chiqaring
+- `if` bilan: `inv[0]` `"kalit"` ga teng bo'lsa «Kalit sumkada birinchi»
+(RU: Сохрани сумку Коди в массиве: массив `inv` — 4 вещи (текст), первая `"ключ"`; выведи весь массив через `console.log`; выведи первую и третью вещь по индексу — `inv[0]`, `inv[2]`; положи вторую вещь в коробку `hand` и выведи; через `if` — если `inv[0]` равно `"ключ"`, «Ключ в сумке первый».)
+(EN: Keep Kodi's bag in an array: an array `inv` — 4 items (texts), the first is `"key"`; print the whole array with `console.log`; print the first and the third item by index — `inv[0]`, `inv[2]`; put the second item into a box `hand` and print it; with `if` — if `inv[0]` equals `"key"`, "The key is first in the bag".)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use an array with at least four text items.
+Use console.log to print the whole array.
+Use indexes starting from 0 to print the first and the third item.
+Store an item from the array (by index) in another variable.
+Use an if that compares an array item by index with a text using ===.
+Item texts do not matter.
+
+======================================================================
+
+17. НАЗВАНИЕ УРОКА: Amaliy ish. length va oxirgi element
+НАЗВАНИЕ (RU): Практика. length и последний элемент
+НАЗВАНИЕ (EN): Practice. length and the last element
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+O'yin darajalari ro'yxatidan sonini va oxirgisini toping.
+- `levels` massivi: 5 ta daraja nomi
+- Nechta daraja borligini `levels.length` bilan chiqaring
+- Oxirgi darajani `levels[levels.length - 1]` bilan chiqaring — raqamni qo'lda yozmang
+- Bitta jumla: «Boshi: O'rmon, oxiri: Qasr»
+- `if`: daraja 3 tadan ko'p bo'lsa «Uzun o'yin», aks holda «Qisqa o'yin»
+(RU: Найди в списке уровней их число и последний уровень: массив `levels` — 5 названий; выведи, сколько уровней, через `levels.length`; выведи последний уровень через `levels[levels.length - 1]` — число руками не пиши; одна фраза «Начало: Лес, конец: Замок»; `if` — если уровней больше 3, «Длинная игра», иначе «Короткая игра».)
+(EN: Find the number of levels and the last one in the list: an array `levels` — 5 level names; print how many levels there are with `levels.length`; print the last level with `levels[levels.length - 1]` — do not type the number yourself; one sentence "Start: Forest, end: Castle"; `if` — if there are more than 3 levels, "A long game", otherwise "A short game".)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use an array with at least five items.
+Use .length of the array in console.log.
+Use array[array.length - 1] to get the last item (no hard-coded last index).
+Use .length in an if / else condition.
+Item texts do not matter.
+
+======================================================================
+
+18. НАЗВАНИЕ УРОКА: Amaliy ish. Massivlarni o'zgartirish: push va pop
+НАЗВАНИЕ (RU): Практика. Изменение массивов: push и pop
+НАЗВАНИЕ (EN): Practice. Changing arrays: push and pop
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Kodining sumkasi to'lsin va bo'shasin.
+- `inv` massivi 2 ta narsa bilan
+- `push` bilan ikkita yangi narsa qo'shing va massivni chiqaring
+- `pop` bilan oxirgi narsani oling va `used` qutisiga soling: «Ishlatildi: xarita»
+- Har o'zgarishdan keyin `inv.length` ni chiqaring: 4, keyin 3
+(RU: Пусть сумка Коди наполняется и пустеет: массив `inv` с 2 вещами; добавь через `push` две новые вещи и выведи массив; через `pop` достань последнюю вещь и положи в коробку `used` — «Использована: карта»; после каждого изменения выводи `inv.length` — 4, потом 3.)
+(EN: Let Kodi's bag fill up and empty: an array `inv` with 2 items; add two new items with `push` and print the array; take the last item with `pop` and put it in a box `used` — "Used: map"; print `inv.length` after each change — 4, then 3.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use an array with some items.
+Use push at least twice to add items to the end.
+Use pop and store the returned item in a variable, then print it.
+Use console.log with .length after the changes.
+Item texts do not matter.
+
+======================================================================
+
+19. НАЗВАНИЕ УРОКА: Amaliy ish. for sikli
+НАЗВАНИЕ (RU): Практика. Цикл for
+НАЗВАНИЕ (EN): Practice. The for loop
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Bir xil qatorlarni ko'chirmang — `for` sikli yozsin.
+- Birinchi `for`: «Sakrash 1» dan «Sakrash 5» gacha
+- Ikkinchi `for`: 10 dan 0 gacha 2 tadan kamayib: 10, 8, 6, 4, 2, 0
+- Uchinchi `for`: 1 dan 5 gacha `i * 10`: 10, 20, 30, 40, 50
+- Sikllardan keyin «Tayyor!» bir marta chiqsin
+(RU: Не копируй одинаковые строки — пусть их напишет цикл `for`: первый `for` — от «Прыжок 1» до «Прыжок 5»; второй `for` — от 10 до 0, уменьшаясь на 2 — 10, 8, 6, 4, 2, 0; третий `for` — от 1 до 5 выводит `i * 10` — 10, 20, 30, 40, 50; после циклов «Готово!» выводится один раз.)
+(EN: Do not copy the same lines — let a `for` loop write them: the first `for` — from "Jump 1" to "Jump 5"; the second `for` — from 10 down to 0 by 2 — 10, 8, 6, 4, 2, 0; the third `for` — from 1 to 5 prints `i * 10` — 10, 20, 30, 40, 50; after the loops "Done!" prints once.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use three for loops with let i, a condition and a step.
+One loop counts up and joins i with text.
+One loop counts down by 2 (i = i - 2 or i -= 2) and stops at 0.
+One loop prints a calculation with i.
+Use a console.log after the loops that runs once.
+
+======================================================================
+
+20. НАЗВАНИЕ УРОКА: Amaliy ish. Massivni sikl bilan aylanib chiqish
+НАЗВАНИЕ (RU): Практика. Перебор массива циклом
+НАЗВАНИЕ (EN): Practice. Looping through an array
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Do'kon vitrinasini sikl bilan chiqaring va jami narxni hisoblang.
+- Ikki massiv: `items` (4 nom) va `prices` (4 narx), tartibi mos
+- `for` sharti `i < items.length`: har qatorda «1. Qilich - 50 tanga» (raqam 1 dan)
+- `total` (0) ga har narxni qo'shing: `total = total + prices[i]`
+- Sikl ichida `if`: narx 40 dan kichik bo'lsa yana bir qator «arzon!»
+- Sikldan keyin «Jami: 165 tanga»
+(RU: Выведи витрину лавки циклом и посчитай общую цену: два массива — `items` (4 названия) и `prices` (4 цены), порядок совпадает; условие `for` — `i < items.length`, в каждой строке «1. Меч - 50 монет» (номер с 1); добавляй каждую цену в `total` (0) — `total = total + prices[i]`; в цикле `if` — если цена меньше 40, ещё строка «дёшево!»; после цикла «Всего: 165 монет».)
+(EN: Print the shop window with a loop and work out the total: two arrays — `items` (4 names) and `prices` (4 prices) in the same order; the `for` condition is `i < items.length`, each line "1. Sword - 50 coins" (numbers from 1); add each price to `total` (0) — `total = total + prices[i]`; inside the loop an `if` — if the price is under 40, one more line "cheap!"; after the loop "Total: 165 coins".)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use two arrays of the same length (names and prices).
+Use a for loop with i < array.length (no hard-coded number).
+Inside the loop, print the number i + 1, the name and the price by index.
+Use a total variable that adds every price inside the loop and is printed after the loop.
+Use an if inside the loop that checks the price.
+Names and prices do not matter.
+
+======================================================================
+
+21. НАЗВАНИЕ УРОКА: Amaliy ish. Obyektlar: xususiyatlarni nuqta bilan olish
+НАЗВАНИЕ (RU): Практика. Объекты: свойства через точку
+НАЗВАНИЕ (EN): Practice. Objects: properties with a dot
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Qahramonni bitta obyektda saqlang.
+- `hero` obyekti: `name`, `lives`, `coins`, `level`
+- `name`, `lives`, `coins` ni nuqta bilan matn bilan chiqaring: «Ism: Kodi»
+- `hero.coins` ga 20 qo'shing, `hero.lives` dan 1 ayiring
+- Yangi xususiyat qo'shing: `hero.weapon` va butun obyektni chiqaring
+- `if`: `hero.coins` 50 dan katta bo'lsa «Do'konga boring!»
+(RU: Храни героя в одном объекте: объект `hero` — `name`, `lives`, `coins`, `level`; выведи `name`, `lives`, `coins` через точку с текстом — «Имя: Kodi»; добавь 20 к `hero.coins`, отними 1 от `hero.lives`; добавь новое свойство `hero.weapon` и выведи весь объект; `if` — если `hero.coins` больше 50, «Иди в лавку!».)
+(EN: Keep the hero in one object: an object `hero` — `name`, `lives`, `coins`, `level`; print `name`, `lives`, `coins` with a dot and a text — "Name: Kodi"; add 20 to `hero.coins`, take 1 from `hero.lives`; add a new property `hero.weapon` and print the whole object; `if` — if `hero.coins` is more than 50, "Go to the shop!".)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use an object with at least four properties (text and numbers).
+Use dot notation (hero.name) to print properties with text.
+Change two number properties using their old values.
+Add a new property with dot notation and print the whole object.
+Use a property in an if condition.
+Property values do not matter.
+
+======================================================================
+
+22. НАЗВАНИЕ УРОКА: Amaliy ish. Obyektlar massivi
+НАЗВАНИЕ (RU): Практика. Массив объектов
+НАЗВАНИЕ (EN): Practice. Array of objects
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Jamoa jadvalini obyektlar massivi bilan yasang.
+- `team` massivi: 3 ta obyekt `{ name, coins }`
+- `push` bilan to'rtinchi o'yinchi-obyektni qo'shing
+- Ikkinchi o'yinchining ismini chiqaring: `team[1].name`
+- `for` bilan har o'yinchini chiqaring: «Ali: 40 tanga»
+- Sikl ichida jami tangani `total` ga yig'ing va sikldan keyin chiqaring
+(RU: Собери таблицу команды из массива объектов: массив `team` — 3 объекта `{ name, coins }`; добавь через `push` четвёртого игрока-объект; выведи имя второго игрока — `team[1].name`; через `for` выведи каждого игрока — «Ali: 40 монет»; в цикле собери все монеты в `total` и выведи его после цикла.)
+(EN: Build the team table from an array of objects: an array `team` — 3 objects `{ name, coins }`; add a fourth player object with `push`; print the second player's name — `team[1].name`; print every player with `for` — "Ali: 40 coins"; add up all the coins in `total` inside the loop and print it after the loop.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use an array of at least three objects with the same properties (a name and a number).
+Use push to add one more object.
+Use array[index].property to print one property.
+Use a for loop with array[i].property to print every object.
+Use a total variable that adds a number property inside the loop.
+Names and numbers do not matter.
+
+======================================================================
+
+23. НАЗВАНИЕ УРОКА: Amaliy ish. DOM: querySelector
+НАЗВАНИЕ (RU): Практика. DOM: querySelector
+НАЗВАНИЕ (EN): Practice. DOM: querySelector
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+O'yin menyusi sahifasidan kerakli elementlarni JavaScript bilan toping.
+- Sahifada: <h1>, id="score" li <p>, class="hint" li <p> va ikkita <button>
+- `querySelector` bilan `h1`, `#score`, `.hint` ni toping, qutilarga soling, konsolga chiqaring
+- `querySelector("button")` qaysi tugmani topganini konsolda tekshiring
+- Sahifada yo'q `#coin` ni qidiring — konsolda `null` chiqsin
+(RU: Найди нужные элементы меню игры через JavaScript: на странице — <h1>, <p> с id="score", <p> с class="hint" и две <button>; найди через `querySelector` `h1`, `#score`, `.hint`, положи в коробки, выведи в консоль; проверь в консоли, какую кнопку нашёл `querySelector("button")`; поищи `#coin`, которого нет на странице, — в консоли должно выйти `null`.)
+(EN: Find the menu elements of the game page with JavaScript: the page has an <h1>, a <p> with id="score", a <p> with class="hint" and two <button> elements; find `h1`, `#score`, `.hint` with `querySelector`, put them in boxes and print them to the console; check in the console which button `querySelector("button")` found; look for `#coin`, which is not on the page — the console must show `null`.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use <h1>, an element with an id, an element with a class and two <button> elements in HTML.
+Use document.querySelector with a tag, an #id and a .class selector, storing results in variables.
+Use console.log to print the found elements.
+Use querySelector with a selector that matches nothing and print the result (null).
+Texts, ids and class names do not matter.
+
+======================================================================
+
+24. НАЗВАНИЕ УРОКА: Amaliy ish. DOM: querySelectorAll
+НАЗВАНИЕ (RU): Практика. DOM: querySelectorAll
+НАЗВАНИЕ (EN): Practice. DOM: querySelectorAll
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Sahifadagi barcha darajalarni bitta ro'yxatga yig'ing.
+- Sahifada <ul> ichida 5 ta <li class="level">
+- `querySelectorAll(".level")` bilan hammasini `levels` ga oling va chiqaring
+- Nechta topilganini `levels.length` bilan chiqaring
+- Birinchi va oxirgi darajani indeks bilan, keyin `for` bilan har birini chiqaring
+- Sahifada yo'q `.star` ni qidiring: `length` 0 bo'lsin
+(RU: Собери все уровни страницы в один список: на странице <ul> с 5 элементами <li class="level">; через `querySelectorAll(".level")` возьми все в `levels` и выведи; выведи, сколько найдено, через `levels.length`; выведи первый и последний уровень по индексу, потом каждый через `for`; поищи `.star`, которого нет на странице, — `length` должен быть 0.)
+(EN: Gather all the levels on the page into one list: the page has a <ul> with 5 <li class="level"> elements; take them all into `levels` with `querySelectorAll(".level")` and print it; print how many were found with `levels.length`; print the first and the last level by index, then each one with `for`; look for `.star`, which is not on the page — its `length` must be 0.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use a list with several elements that share one class.
+Use document.querySelectorAll with that class and store the result in a variable.
+Use .length of the result in console.log.
+Use indexes to print the first and the last found element, and a for loop with i < list.length to print each one.
+Use querySelectorAll with a selector that matches nothing and print its length.
+Texts and class names do not matter.
+
+======================================================================
+
+25. НАЗВАНИЕ УРОКА: Amaliy ish. Sahifadagi matnni o'zgartiramiz
+НАЗВАНИЕ (RU): Практика. Меняем текст на странице
+НАЗВАНИЕ (EN): Practice. Changing text on the page
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Do'kon tablosi xariddan keyin o'zi yangilansin.
+- Sahifada: id="title" li <h2>, id="coins" li <p>, id="item" li <p>
+- Qutilar: `coins` (50), `item` (narsa nomi), `price` (30)
+- `#title` ning eski matnini `textContent` bilan o'qib konsolga chiqaring
+- Tabloga yozing: `#coins` — «Tangalar: 50» (son qutidan)
+- Xarid: `coins` dan `price` ni ayiring, keyin `#coins` ga yangi son, `#item` ga «Sotib olindi: Qalqon», `#title` ga yangi sarlavha
+(RU: Пусть табло лавки само обновляется после покупки: на странице — <h2> с id="title", <p> с id="coins", <p> с id="item"; коробки `coins` (50), `item` (название вещи), `price` (30); прочитай старый текст `#title` через `textContent` и выведи в консоль; запиши на табло `#coins` — «Монеты: 50» (число из коробки); покупка — отними `price` от `coins`, потом в `#coins` новое число, в `#item` «Куплено: Щит», в `#title` новый заголовок.)
+(EN: Let the shop board update itself after a purchase: the page has an <h2> with id="title", a <p> with id="coins", a <p> with id="item"; boxes `coins` (50), `item` (the item name), `price` (30); read the old text of `#title` with `textContent` and print it; write to the board `#coins` — "Coins: 50" (the number from the box); the purchase — take `price` from `coins`, then put the new number in `#coins`, "Bought: Shield" in `#item` and a new heading in `#title`.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use three elements with ids and find them with document.querySelector.
+Use textContent to read an element's text and print it with console.log.
+Use textContent = to write text joined with a variable into an element.
+Change a number variable and write the new value to the page again.
+Texts, ids and numbers do not matter.
+
+======================================================================
+
+26. НАЗВАНИЕ УРОКА: Amaliy ish. Elementning class va ko'rinishini o'zgartiramiz
+НАЗВАНИЕ (RU): Практика. Меняем классы и вид
+НАЗВАНИЕ (EN): Practice. Changing classes and appearance
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Darajalar tugmalari: birinchisi yonsin, qolganlari qulflansin.
+- <style> da ikki qoida: `.active` (yorqin fon) va `.locked` (kulrang)
+- Sahifada id="title" li sarlavha va `class="lvl"` li 4 ta tugma
+- `querySelectorAll` va `for` bilan hamma tugmaga `classList.add("locked")`
+- Birinchi tugmadan `locked` ni olib tashlang va `active` qo'shing
+- Sarlavhaga `style.color` va `style.fontSize` bering
+(RU: Кнопки уровней — первая горит, остальные заперты: в <style> два правила — `.active` (яркий фон) и `.locked` (серый); на странице — заголовок с id="title" и 4 кнопки с `class="lvl"`; через `querySelectorAll` и `for` добавь всем кнопкам `classList.add("locked")`; у первой кнопки убери `locked` и добавь `active`; заголовку задай `style.color` и `style.fontSize`.)
+(EN: Level buttons — the first one lights up, the rest are locked: two rules in <style> — `.active` (a bright background) and `.locked` (grey); the page has a heading with id="title" and 4 buttons with `class="lvl"`; add `classList.add("locked")` to every button with `querySelectorAll` and `for`; remove `locked` from the first button and add `active`; give the heading `style.color` and `style.fontSize`.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use two CSS rules for classes inside <style>.
+Use querySelectorAll and a for loop to add a class to every button with classList.add.
+Use classList.remove and classList.add on the first button (index 0).
+Use element.style with two properties (for example color and fontSize).
+Colors, class names and texts do not matter.
+
+======================================================================
+
+27. НАЗВАНИЕ УРОКА: Amaliy ish. Bosish: addEventListener
+НАЗВАНИЕ (RU): Практика. Клик: addEventListener
+НАЗВАНИЕ (EN): Practice. Click: addEventListener
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Bosishlarni sanaydigan hisoblagich yasang.
+- Sahifada: id="count" li <p> (0), id="plus" li «+1» tugmasi, id="reset" li «Nol» tugmasi
+- `count` qutisi (0)
+- `plus` funksiyasi: `count` ni 1 ga oshirsin, `#count` ga yozsin va konsolga chiqarsin
+- `reset` funksiyasi: `count` ni 0 qilib, sahifaga yozsin
+- `addEventListener("click", plus)` — funksiya nomi qavssiz
+(RU: Сделай счётчик нажатий: на странице — <p> с id="count" (0), кнопка «+1» с id="plus", кнопка «Ноль» с id="reset"; коробка `count` (0); функция `plus` увеличивает `count` на 1, пишет его в `#count` и выводит в консоль; функция `reset` делает `count` нулём и пишет на страницу; `addEventListener("click", plus)` — имя функции без скобок.)
+(EN: Make a click counter: the page has a <p> with id="count" (0), a "+1" button with id="plus", a "Zero" button with id="reset"; a box `count` (0); a function `plus` raises `count` by 1, writes it to `#count` and prints it to the console; a function `reset` sets `count` to 0 and writes it to the page; `addEventListener("click", plus)` — the function name without brackets.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use two buttons and a text element with ids.
+Use a counter variable and two named functions that change it and write it with textContent.
+Use addEventListener("click", functionName) on both buttons, with the function name without ( ).
+The counter grows by 1 on every click and goes back to 0 with the second button.
+Texts and ids do not matter.
+
+======================================================================
+
+28. НАЗВАНИЕ УРОКА: Amaliy ish. Kiritish: .value va input hodisasi
+НАЗВАНИЕ (RU): Практика. Ввод: .value и событие input
+НАЗВАНИЕ (EN): Practice. Input: .value and the input event
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Ism va yosh maydonlari har harfda sahifani yangilasin.
+- Sahifada: id="name" li <input>, id="hello" li <p>, id="age" li `type="number"` <input>, id="next" li <p>, «Tozalash» tugmasi
+- `input` hodisasi: har harfda `#hello` ga «Salom, Ali!» — `nameInp.value` funksiya ichida o'qilsin
+- Yosh maydoni: `#next` ga «Keyingi yili: 13» — `Number(ageInp.value) + 1`
+- «Tozalash» bosilsa: `nameInp.value = ""` va `#hello` yana «Salom!»
+(RU: Пусть поля имени и возраста обновляют страницу на каждую букву: на странице — <input> с id="name", <p> с id="hello", <input> `type="number"` с id="age", <p> с id="next", кнопка «Очистить»; событие `input` — на каждую букву в `#hello` «Привет, Али!», `nameInp.value` читается внутри функции; поле возраста — в `#next` «В следующем году: 13» через `Number(ageInp.value) + 1`; по нажатию «Очистить» — `nameInp.value = ""` и в `#hello` снова «Привет!».)
+(EN: Let the name and age fields update the page on every letter: the page has an <input> with id="name", a <p> with id="hello", an <input> `type="number"` with id="age", a <p> with id="next", a "Clear" button; the `input` event — on every letter `#hello` shows "Hi, Ali!", and `nameInp.value` is read inside the function; the age field — `#next` shows "Next year: 13" using `Number(ageInp.value) + 1`; when "Clear" is clicked — `nameInp.value = ""` and `#hello` is "Hi!" again.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use two <input> fields (one with type="number"), text elements and a button.
+Use addEventListener("input", …) on both fields with named functions.
+Read .value inside the functions and write it to the page with textContent.
+Use Number( ) on the number field value before adding to it.
+Use a click on the button to set the field .value to "" and reset the text.
+Texts and ids do not matter.
+
+======================================================================
+
+29. НАЗВАНИЕ УРОКА: Amaliy ish. Tanlov: change hodisasi
+НАЗВАНИЕ (RU): Практика. Выбор: событие change
+НАЗВАНИЕ (EN): Practice. Choice: the change event
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+O'yin sozlamalari: qiyinlik ro'yxati va ovoz galochkasi.
+- <select id="level"> 3 ta <option> bilan: `value` lari `easy`, `normal`, `hard`
+- Galochka <input type="checkbox" id="sound"> va ikki xabar: id="info", id="soundInfo"
+- `change` bo'lganda `#info` ga «Qiyinlik: normal» — `level.value` dan
+- `if`: `hard` tanlansa «Qiyinlik: hard. Ehtiyot bo'ling!»
+- Galochka `change` da `sound.checked` bo'yicha «Ovoz: yoqilgan» yoki «Ovoz: o'chiq»
+(RU: Настройки игры — список сложности и галочка звука: <select id="level"> с 3 <option>, их `value` — `easy`, `normal`, `hard`; галочка <input type="checkbox" id="sound"> и два сообщения — id="info", id="soundInfo"; при `change` в `#info` пишется «Сложность: normal» из `level.value`; `if` — при выборе `hard` «Сложность: hard. Будь осторожен!»; по `change` галочки — по `sound.checked` «Звук: включён» или «Звук: выключен».)
+(EN: Game settings — a difficulty list and a sound tick box: a <select id="level"> with 3 <option> elements whose `value` is `easy`, `normal`, `hard`; a tick box <input type="checkbox" id="sound"> and two messages — id="info", id="soundInfo"; on `change`, `#info` shows "Difficulty: normal" from `level.value`; `if` — when `hard` is chosen, "Difficulty: hard. Be careful!"; on the tick box `change`, by `sound.checked` show "Sound: on" or "Sound: off".)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use a <select> with options that have value attributes, and a checkbox.
+Use addEventListener("change", …) on the select and read select.value inside the function.
+Use an if / else on the selected value.
+Use addEventListener("change", …) on the checkbox and checkbox.checked in an if / else.
+Write the results to the page with textContent; texts and values do not matter.
+
+======================================================================
+
+30. НАЗВАНИЕ УРОКА: Amaliy ish. Formalar: submit
+НАЗВАНИЕ (RU): Практика. Формы: submit
+НАЗВАНИЕ (EN): Practice. Forms: submit
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Turnirga yozilish anketasi: yuborilganda sahifa yangilanmasin.
+- <form id="form"> ichida: ism <input id="name">, o'yin <select id="game">, «Yuborish» tugmasi; ostida <p id="msg">
+- `submit` hodisasini formaga ulang (tugmaga emas): `form.addEventListener("submit", send)`
+- `send(event)` boshida `event.preventDefault()` — qavslar bilan
+- `#msg` ga «Ali, siz Tanga ovi turniriga yozildingiz!» — ism va o'yin `value` dan
+- Yuborgandan keyin ism maydonini tozalang
+(RU: Анкета записи на турнир — при отправке страница не перезагружается: в <form id="form"> — поле имени <input id="name">, игра <select id="game">, кнопка «Отправить», под формой <p id="msg">; подключи событие `submit` к форме, а не к кнопке — `form.addEventListener("submit", send)`; в начале `send(event)` — `event.preventDefault()`, со скобками; в `#msg` — «Али, ты записан(а) на турнир Охота за монетами!» — имя и игра из `value`; после отправки очисти поле имени.)
+(EN: A tournament sign-up form — the page does not reload when it is sent: inside <form id="form"> — a name field <input id="name">, a game <select id="game">, a "Send" button, and under the form a <p id="msg">; connect the `submit` event to the form, not the button — `form.addEventListener("submit", send)`; start `send(event)` with `event.preventDefault()`, with brackets; `#msg` shows "Ali, you joined the Coin hunt tournament!" — the name and the game from `value`; clear the name field after sending.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use a <form> with an <input>, a <select> and a button.
+Use addEventListener("submit", …) on the form element (not on the button).
+Use event.preventDefault() at the start of the function.
+Read the input and select .value inside the function and write a message with textContent.
+Set the input .value to "" after sending.
+Texts and ids do not matter.
+
+======================================================================
+
+31. НАЗВАНИЕ УРОКА: Amaliy ish. Formani oddiy tekshirish
+НАЗВАНИЕ (RU): Практика. Простая проверка формы
+НАЗВАНИЕ (EN): Practice. Simple form check
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Laqab anketasi noto'g'ri laqabni qabul qilmasin.
+- <form id="form"> ichida <input id="nick"> va tugma, ostida <p id="msg">; <style> da `.bad` (qizil) va `.ok` (yashil)
+- `check(event)` da avval `event.preventDefault()`
+- `if`: maydon bo'sh (`nick.value === ""`) — «Laqab yozing» va `bad` class
+- `else if`: `nick.value.length < 3` — «Laqab kamida 3 harf bo'lsin» va `bad`
+- `else`: «Qabul qilindi: Ali», `bad` olib tashlansin, `ok` qo'shilsin, maydon tozalansin
+(RU: Анкета ника не принимает неправильный ник: в <form id="form"> — <input id="nick"> и кнопка, под ней <p id="msg">, в <style> — `.bad` (красный) и `.ok` (зелёный); в `check(event)` сначала `event.preventDefault()`; `if` — поле пустое (`nick.value === ""`), «Напиши ник» и класс `bad`; `else if` — `nick.value.length < 3`, «В нике хотя бы 3 буквы» и `bad`; `else` — «Принято: Али», `bad` убирается, `ok` добавляется, поле очищается.)
+(EN: The nickname form does not accept a wrong nickname: inside <form id="form"> — an <input id="nick"> and a button, under it a <p id="msg">, and in <style> — `.bad` (red) and `.ok` (green); in `check(event)` first `event.preventDefault()`; `if` — the field is empty (`nick.value === ""`), "Type a nickname" and the `bad` class; `else if` — `nick.value.length < 3`, "At least 3 letters, please" and `bad`; `else` — "Accepted: Ali", remove `bad`, add `ok`, clear the field.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use a form with an input and a message element, and two CSS classes in <style>.
+Use addEventListener("submit", …) on the form and event.preventDefault().
+Use if / else if / else: an empty value check (=== ""), a .value.length check, and an accepted case.
+Use classList.add / classList.remove to color the message.
+Clear the input value only when it is accepted.
+Texts, class names and the minimum length do not matter.
+
+======================================================================
+
+32. НАЗВАНИЕ УРОКА: Amaliy ish. Elementlar yaratamiz: createElement va append
+НАЗВАНИЕ (RU): Практика. Создаём элементы: createElement и append
+НАЗВАНИЕ (EN): Practice. Creating elements: createElement and append
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Kodi chati: yangi xabar ro'yxat oxiriga qo'shilsin.
+- Sahifada: bo'sh <ul id="chat">, <input id="text"> va id="send" li tugma
+- `addMsg(text)` funksiyasi: `createElement("li")`, `textContent` ga matn, `chat.append(li)`
+- Sahifa ochilganda `hellos` massividagi 2 ta salomni `for` bilan `addMsg` orqali qo'shing
+- Tugma bosilganda maydondagi matn qo'shilsin va maydon tozalansin
+- Bo'sh maydon bilan bosilsa xabar qo'shilmasin (`if`), konsolga izoh chiqsin
+(RU: Чат Коди — новое сообщение встаёт в конец списка: на странице — пустой <ul id="chat">, <input id="text"> и кнопка с id="send"; функция `addMsg(text)` — `createElement("li")`, текст в `textContent`, `chat.append(li)`; при открытии страницы добавь через `for` и `addMsg` 2 приветствия из массива `hellos`; по нажатию кнопки добавляется текст из поля, поле очищается; при пустом поле сообщение не добавляется (`if`), в консоль выводится пояснение.)
+(EN: Kodi chat — a new message goes to the end of the list: the page has an empty <ul id="chat">, an <input id="text"> and a button with id="send"; a function `addMsg(text)` — `createElement("li")`, the text in `textContent`, `chat.append(li)`; when the page opens, add the 2 greetings from the array `hellos` with `for` and `addMsg`; on a button click, the text from the field is added and the field is cleared; with an empty field no message is added (`if`), and a note goes to the console.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use an empty <ul>, an <input> and a button.
+Use a named function with a parameter that uses document.createElement("li"), textContent and append.
+Use a for loop over an array to add starting items with that function.
+Use a click listener that adds the input value and then sets the input value to "".
+Use an if so an empty value is not added.
+Texts and ids do not matter.
+
+======================================================================
+
+33. НАЗВАНИЕ УРОКА: Amaliy ish. Elementlarni o'chiramiz: remove
+НАЗВАНИЕ (RU): Практика. Удаляем элементы: remove
+НАЗВАНИЕ (EN): Practice. Removing elements: remove
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+O'yinchilar ro'yxatini spam va keraksiz qatorlardan tozalang.
+- Sahifada <ul> ichida 5 ta <li>, ikkitasi `class="spam"`; id="count" li <p>; tugmalar id="spamBtn" va id="lastBtn"
+- «Spamni o'chirish»: `querySelectorAll(".spam")` va `for` bilan har birini `remove()`
+- «Oxirgisini o'chirish»: `<li>` larni funksiya ichida qayta oling, oxirgisini `remove()`; ro'yxat bo'sh bo'lsa hech narsa qilmasin
+- Har o'chirishdan keyin `#count` ga qolgan qatorlar soni: «Qatorlar: 3»
+(RU: Очисти список игроков от спама и лишних строк: на странице — <ul> с 5 <li>, у двух `class="spam"`, <p> с id="count", кнопки с id="spamBtn" и id="lastBtn"; «Убрать спам» — `querySelectorAll(".spam")` и `for`, каждому `remove()`; «Убрать последнего» — заново возьми `<li>` внутри функции, последнему `remove()`, при пустом списке ничего не делай; после каждого удаления в `#count` — сколько строк осталось, «Строк: 3».)
+(EN: Clean the player list from spam and extra rows: the page has a <ul> with 5 <li> elements, two of them with `class="spam"`, a <p> with id="count", buttons with id="spamBtn" and id="lastBtn"; "Remove spam" — `querySelectorAll(".spam")` and `for`, `remove()` for each; "Remove the last" — take the `<li>` elements again inside the function and `remove()` the last one, doing nothing if the list is empty; after each removal `#count` shows the rows left, "Rows: 3".)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use a list with several <li>, some with a class, a text element and two buttons.
+Use querySelectorAll inside the click functions (not only once outside).
+Use a for loop with element.remove() to remove all elements with the class.
+Use list[list.length - 1].remove() with an if that checks the list is not empty.
+Write the number of rows left with .length and textContent after each removal.
+Texts, ids and class names do not matter.
+
+======================================================================
+
+34. НАЗВАНИЕ УРОКА: Amaliy ish. Har bir element bilan: forEach
+НАЗВАНИЕ (RU): Практика. С каждым элементом: forEach
+НАЗВАНИЕ (EN): Practice. With each element: forEach
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Jamoa ro'yxati va xabarlar — `forEach` har biri bilan ishlasin.
+- `names` massivi (4 ism) va bo'sh <ul id="list">
+- `addName(name)` funksiyasi `li` yaratib ro'yxatga qo'shsin; `names.forEach(addName)` — nom qavssiz
+- `hello(name)` funksiyasi konsolga «Salom, Ali!»; uni ham `forEach` bilan chaqiring
+- Sahifada `class="msg"` li 3 ta xabar va tugma: bosilganda `querySelectorAll(".msg").forEach(mark)`, `mark(msg)` har biriga `read` class qo'shsin
+(RU: Список команды и сообщения — пусть `forEach` работает с каждым: массив `names` (4 имени) и пустой <ul id="list">; функция `addName(name)` создаёт `li` и добавляет в список, `names.forEach(addName)` — имя без скобок; функция `hello(name)` выводит в консоль «Привет, Ali!», её тоже вызови через `forEach`; на странице 3 сообщения с `class="msg"` и кнопка — по нажатию `querySelectorAll(".msg").forEach(mark)`, `mark(msg)` добавляет каждому класс `read`.)
+(EN: The team list and messages — let `forEach` work with each one: an array `names` (4 names) and an empty <ul id="list">; a function `addName(name)` creates an `li` and adds it to the list, `names.forEach(addName)` — the name without brackets; a function `hello(name)` prints "Hi, Ali!", call it with `forEach` too; the page has 3 messages with `class="msg"` and a button — on a click `querySelectorAll(".msg").forEach(mark)`, and `mark(msg)` adds the class `read` to each one.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use an array of names and an empty <ul>.
+Use array.forEach(functionName) with named functions that take one parameter, without ( ) after the name.
+One function creates an <li> with createElement and append, another prints with console.log.
+Use querySelectorAll(...).forEach(...) to add a class to every found element on a click.
+Names, texts and class names do not matter.
+
+======================================================================
+
+35. НАЗВАНИЕ УРОКА: Amaliy ish. Qidiruv: find
+НАЗВАНИЕ (RU): Практика. Поиск: find
+НАЗВАНИЕ (EN): Practice. Search: find
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Do'kondan narsani `find` bilan qidiring.
+- `shop` massivi: 4 ta obyekt `{ name, price }`
+- `isCheap(item)` — `return item.price < 30`; `shop.find(isCheap)` natijasini chiqaring: «Birinchi arzon: Olma»
+- `if (cheap)` bilan tekshiring: topilmasa «Arzon narsa yo'q»
+- Sahifada <input id="search">, «Qidirish» tugmasi va <p id="result">
+- Tugma bosilganda `same(item)` nom bo'yicha topsin: «Kamon: 35 tanga», topilmasa «Bunday narsa yo'q»
+(RU: Ищи вещь в лавке через `find`: массив `shop` — 4 объекта `{ name, price }`; `isCheap(item)` — `return item.price < 30`, выведи результат `shop.find(isCheap)` — «Первая дешёвая: Яблоко»; проверь через `if (cheap)` — если не нашлось, «Дешёвых вещей нет»; на странице — <input id="search">, кнопка «Искать» и <p id="result">; по нажатию `same(item)` ищет по названию — «Лук: 35 монет», если не нашлось — «Такой вещи нет».)
+(EN: Search the shop with `find`: an array `shop` — 4 objects `{ name, price }`; `isCheap(item)` — `return item.price < 30`, print the result of `shop.find(isCheap)` — "First cheap one: Apple"; check with `if (cheap)` — if nothing is found, "Nothing cheap"; the page has an <input id="search">, a "Search" button and a <p id="result">; on a click `same(item)` finds the item by name — "Bow: 35 coins", or "No such item" if not found.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use an array of objects with name and price.
+Use a named check function with return of a comparison, passed to .find( ) by name.
+Use an if on the find result so undefined is handled.
+Use a second check function that compares item.name with the input .value, called from a click listener.
+Write the found item or a "not found" text to the page with textContent.
+Names and prices do not matter.
+
+======================================================================
+
+36. НАЗВАНИЕ УРОКА: Amaliy ish. Mosini ajratib olamiz: filter
+НАЗВАНИЕ (RU): Практика. Фильтрация: filter
+НАЗВАНИЕ (EN): Practice. Filtering: filter
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Jamoadan 100 tangasi bor o'yinchilarni ajratib, sahifaga chiqaring.
+- `team` massivi: 5 ta obyekt `{ name, coins }`
+- `isRich(p)` — `return p.coins >= 100`; `let rich = team.filter(isRich);`
+- `rich` dagi har o'yinchini `forEach` bilan <ul> ga chiqaring: «Madina: 120 tanga»
+- Sahifada boylar soni `rich.length`, konsolda esa `team.length` o'zgarmaganini ko'rsating
+- Ikkinchi `filter` (500 dan ko'p tanga) natijasi bo'sh bo'lsa (`length === 0`) konsolga «hech kim yo'q»
+(RU: Отбери игроков команды, у которых от 100 монет, и выведи на страницу: массив `team` — 5 объектов `{ name, coins }`; `isRich(p)` — `return p.coins >= 100`, `let rich = team.filter(isRich)`; выведи каждого из `rich` через `forEach` в <ul> — «Madina: 120 монет»; на странице — число богачей `rich.length`, в консоли покажи, что `team.length` не изменился; если результат второго `filter` (больше 500 монет) пуст (`length === 0`), в консоль «ни у кого нет».)
+(EN: Pick out the team players with 100 coins or more and show them on the page: an array `team` — 5 objects `{ name, coins }`; `isRich(p)` — `return p.coins >= 100`, `let rich = team.filter(isRich)`; show each player from `rich` in a <ul> with `forEach` — "Madina: 120 coins"; on the page the number of rich players `rich.length`, and in the console show that `team.length` has not changed; if a second `filter` (more than 500 coins) gives an empty result (`length === 0`), print "nobody" to the console.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use an array of objects with a name and a number.
+Use a named check function with return, passed to .filter( ) by name, and store the result in a new variable.
+Use forEach on the filtered array to add <li> elements to the page.
+Use .length of the filtered array, and print the original array length to show it did not change.
+Use a second filter whose result is checked with .length === 0.
+Names and numbers do not matter.
+
+======================================================================
+
+37. НАЗВАНИЕ УРОКА: Amaliy ish. Massivdan yangi massiv: map
+НАЗВАНИЕ (RU): Практика. Преобразование массива: map
+НАЗВАНИЕ (EN): Practice. Transforming an array: map
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Eski massivlardan `map` bilan yangilarini yasang.
+- `prices` massivi (4 son); `addTax(p)` — `return p + 5`
+- `let newPrices = prices.map(addTax);` va eski hamda yangi massivni konsolga chiqaring
+- `heroes` massivi: 3 ta obyekt `{ name, level }`; `getName(h)` «Kodi (3-daraja)» qaytarsin
+- `heroes.map(getName)` natijasini `forEach` bilan <ul> ga chiqaring
+- `names.length === heroes.length` ni konsolga chiqaring: `true`
+(RU: Сделай новые массивы из старых через `map`: массив `prices` (4 числа), `addTax(p)` — `return p + 5`; `let newPrices = prices.map(addTax)`, выведи в консоль старый и новый массив; массив `heroes` — 3 объекта `{ name, level }`, `getName(h)` возвращает «Kodi (уровень 3)»; выведи результат `heroes.map(getName)` в <ul> через `forEach`; выведи в консоль `names.length === heroes.length` — `true`.)
+(EN: Make new arrays from old ones with `map`: an array `prices` (4 numbers), `addTax(p)` — `return p + 5`; `let newPrices = prices.map(addTax)`, print the old and the new array; an array `heroes` — 3 objects `{ name, level }`, `getName(h)` returns "Kodi (level 3)"; show the result of `heroes.map(getName)` in a <ul> with `forEach`; print `names.length === heroes.length` — `true`.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use .map( ) with a named function that returns a new value, on an array of numbers.
+Store the map result in a new variable and print both the old and the new array.
+Use .map( ) on an array of objects with a function that returns text built from properties.
+Use forEach to add the mapped texts to the page as <li> elements.
+Print a comparison of the two lengths.
+Names and numbers do not matter.
+
+======================================================================
+
+38. НАЗВАНИЕ УРОКА: Amaliy ish. Shablon stringlar
+НАЗВАНИЕ (RU): Практика. Шаблонные строки
+НАЗВАНИЕ (EN): Practice. Template strings
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Qahramon kartasini shablon string bilan yozing — plyussiz.
+- `hero` obyekti: `name`, `level`, `coins`; sahifada id="card", id="need" li <p> va bo'sh <ul id="list">
+- `#card` ga orqa qo'shtirnoqda: «Kodi: 3-daraja» — `${hero.name}`, `${hero.level}`
+- `#need` ga hisob bilan: «Qilichgacha yana 60 tanga kerak» — `${100 - hero.coins}`
+- `label(item)` shablon qaytarsin: «Qilich: 100 tanga»; `shop.map(label).forEach(addItem)` bilan ro'yxatga chiqaring
+- Matnni yopishtirish uchun `+` ishlatmang
+(RU: Напиши карточку героя шаблонной строкой, без плюсов: объект `hero` — `name`, `level`, `coins`, на странице <p> с id="card" и id="need" и пустой <ul id="list">; в `#card` в обратных кавычках — «Kodi: уровень 3» через `${hero.name}`, `${hero.level}`; в `#need` с расчётом — «До меча нужно ещё 60 монет» через `${100 - hero.coins}`; `label(item)` возвращает шаблон «Меч: 100 монет», выведи в список через `shop.map(label).forEach(addItem)`; для склейки текста не используй `+`.)
+(EN: Write the hero card with a template string, no plus signs: an object `hero` — `name`, `level`, `coins`, the page has <p> elements with id="card" and id="need" and an empty <ul id="list">; in `#card`, in backticks — "Kodi: level 3" with `${hero.name}`, `${hero.level}`; in `#need`, with a sum — "60 more coins for the sword" with `${100 - hero.coins}`; `label(item)` returns the template "Sword: 100 coins", show them in the list with `shop.map(label).forEach(addItem)`; do not use `+` to glue text.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use template strings in backticks with ${ } for object properties.
+Use a calculation inside ${ }.
+Use a named function that returns a template string, used with .map( ).
+Use forEach to add the results to the page.
+Text is not joined with + anywhere.
+Texts and numbers do not matter.
+
+======================================================================
+
+39. НАЗВАНИЕ УРОКА: Amaliy ish. Tasodifiy sonlar: Math.random va Math.floor
+НАЗВАНИЕ (RU): Практика. Случайные числа: Math.random и Math.floor
+НАЗВАНИЕ (EN): Practice. Random numbers: Math.random and Math.floor
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Sehrli kubik: har bosishda 1 dan 6 gacha tasodifiy son.
+- Sahifada: id="dice" li <p>, id="info" li <p>, id="roll" li tugma, id="count" li <p>
+- `roll` funksiyasi: `Math.floor(Math.random() * 6) + 1` — 0 ham, 7 ham chiqmasin
+- `#dice` ga «Kubik: 4» (shablon string bilan)
+- `rolls` qutisi: har bosishda 1 ga oshib, `#count` ga «Tashlashlar: 3»
+- `if`: 6 tushsa `#info` ga «Omad! Yana tashlang», aks holda `#info` bo'sh
+(RU: Волшебный кубик — на каждое нажатие случайное число от 1 до 6: на странице — <p> с id="dice", <p> с id="info", кнопка с id="roll", <p> с id="count"; функция `roll` — `Math.floor(Math.random() * 6) + 1`, ни 0, ни 7 не выпадает; в `#dice` — «Кубик: 4» (шаблонной строкой); коробка `rolls` растёт на 1 с каждым нажатием, в `#count` — «Бросков: 3»; `if` — если выпало 6, в `#info` «Удача! Бросай ещё», иначе `#info` пустой.)
+(EN: A magic dice — a random number from 1 to 6 on every click: the page has a <p> with id="dice", a <p> with id="info", a button with id="roll", a <p> with id="count"; a function `roll` — `Math.floor(Math.random() * 6) + 1`, so neither 0 nor 7 comes up; `#dice` shows "Dice: 4" (with a template string); a box `rolls` grows by 1 on every click and `#count` shows "Rolls: 3"; `if` — if a 6 comes up, `#info` shows "Lucky! Roll again", otherwise `#info` is empty.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use Math.floor(Math.random() * 6) + 1 inside a click function, so the number is from 1 to 6.
+Write the number to the page with textContent.
+Use a counter variable that grows on every click and is written to the page.
+Use an if that checks for 6 and changes a message, with else that clears it.
+Texts and ids do not matter.
+
+======================================================================
+
+40. НАЗВАНИЕ УРОКА: Amaliy ish. Tasodif bilan mini-o'yinlar
+НАЗВАНИЕ (RU): Практика. Мини-игры со случайностью
+НАЗВАНИЕ (EN): Practice. Mini-games with randomness
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Uchta tugmali mini-o'yinlar: kim boshlaydi, tasodifiy rang, omadli sandiq.
+- `players` massivi (4 ism) va `colors` massivi (3 rang nomi)
+- «Kim boshlaydi?»: `players[Math.floor(Math.random() * players.length)]` — sonni qo'lda yozmang, `length` bilan
+- «Tasodifiy rang»: `colors` dan tasodifiy rang, `#box` ning `style.backgroundColor` va matni shu rang
+- «Sandiqni ochish»: `Math.random() < 0.1` bo'lsa «Oltin sandiq!», aks holda «Sandiq bo'sh»
+- Har natija sahifada yozilsin
+(RU: Мини-игры на трёх кнопках — кто начинает, случайный цвет, удачный сундук: массив `players` (4 имени) и массив `colors` (3 названия цвета); «Кто начинает?» — `players[Math.floor(Math.random() * players.length)]`, число руками не пиши, бери `length`; «Случайный цвет» — случайный цвет из `colors`, у `#box` такой `style.backgroundColor` и такой текст; «Открыть сундук» — если `Math.random() < 0.1`, «Золотой сундук!», иначе «Сундук пуст»; каждый результат пишется на странице.)
+(EN: Mini-games on three buttons — who starts, a random colour, a lucky chest: an array `players` (4 names) and an array `colors` (3 colour names); "Who starts?" — `players[Math.floor(Math.random() * players.length)]`, do not type the number, use `length`; "Random colour" — a random colour from `colors`, and `#box` gets that `style.backgroundColor` and that text; "Open the chest" — if `Math.random() < 0.1`, "A golden chest!", otherwise "The chest is empty"; every result is written on the page.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use two arrays and three buttons with click listeners.
+Use array[Math.floor(Math.random() * array.length)] to pick a random item (no hard-coded length, no + 1).
+Use the random color in element.style.backgroundColor.
+Use Math.random() < a small number in an if / else for a rare event.
+Write every result to the page with textContent.
+Names and colors do not matter.
+
+======================================================================
+
+41. НАЗВАНИЕ УРОКА: Amaliy ish. Taymer: setTimeout
+НАЗВАНИЕ (RU): Практика. Таймер setTimeout
+НАЗВАНИЕ (EN): Practice. The setTimeout timer
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Sirli sandiq: bosgandan keyin bir oz kutib ochilsin, keyin yana yopilsin.
+- Sahifada id="chest" li <p> («Sandiq yopiq») va id="openBtn" li tugma
+- Bosilganda darhol «Ochilmoqda...» va `setTimeout(openChest, 2000)` — funksiya nomi qavssiz
+- `openChest`: «Ichida 50 tanga!», keyin `setTimeout(closeChest, 3000)`
+- `closeChest`: «Sandiq yana yopildi»
+- Har funksiyada `console.log`: konsolda kod taymerni kutmasligi ko'rinsin («Kod kutib turmadi» «2 soniya o'tdi» dan oldin)
+(RU: Тайный сундук — открывается после ожидания и потом снова закрывается: на странице — <p> с id="chest" («Сундук закрыт») и кнопка с id="openBtn"; по нажатию сразу «Открывается...» и `setTimeout(openChest, 2000)` — имя функции без скобок; `openChest` — «Внутри 50 монет!», затем `setTimeout(closeChest, 3000)`; `closeChest` — «Сундук снова закрылся»; в каждой функции `console.log` — в консоли видно, что код не ждёт таймер («Код не стал ждать» раньше «Прошло 2 секунды»).)
+(EN: A secret chest — it opens after a short wait and then closes again: the page has a <p> with id="chest" ("The chest is closed") and a button with id="openBtn"; on a click, show "Opening..." at once and call `setTimeout(openChest, 2000)` — the function name without brackets; `openChest` — "50 coins inside!", then `setTimeout(closeChest, 3000)`; `closeChest` — "The chest closed again"; a `console.log` in every function — the console shows the code does not wait for the timer ("The code did not wait" comes before "2 seconds passed").)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use a click listener that changes the text at once and calls setTimeout(functionName, milliseconds).
+Use the function name without ( ) in setTimeout, and the time in milliseconds (1000 = 1 second).
+Use a second setTimeout inside the first timer function.
+Use console.log after setTimeout to show the code does not wait.
+Texts and times do not matter.
+
+======================================================================
+
+42. НАЗВАНИЕ УРОКА: Amaliy ish. setInterval va teskari sanoq
+НАЗВАНИЕ (RU): Практика. setInterval и обратный отсчёт
+НАЗВАНИЕ (EN): Practice. setInterval and the countdown
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+Raketa starti: 5 dan 0 gacha sanab, keyin uchsin.
+- Sahifada id="count" li <p> (5), id="msg" li <p> va «Start» tugmasi
+- `n` (5) va `id` (0) qutilari
+- «Start» bosilganda `id = setInterval(tick, 1000)` — taymer raqami `id` ga
+- `tick`: `#count` ga `n`, konsolga `n`, keyin `n` 1 ga kamaysin
+- `n < 0` bo'lganda `clearInterval(id)` va «Raketa uchdi!» — qavs ichida quti nomi `id`
+(RU: Старт ракеты — отсчёт от 5 до 0, потом взлёт: на странице — <p> с id="count" (5), <p> с id="msg" и кнопка «Старт»; коробки `n` (5) и `id` (0); по нажатию «Старт» — `id = setInterval(tick, 1000)`, номер таймера в `id`; `tick` — в `#count` пишется `n`, в консоль `n`, потом `n` уменьшается на 1; когда `n < 0` — `clearInterval(id)` и «Ракета взлетела!», в скобках имя коробки `id`.)
+(EN: A rocket launch — count from 5 to 0, then lift off: the page has a <p> with id="count" (5), a <p> with id="msg" and a "Start" button; boxes `n` (5) and `id` (0); on a "Start" click — `id = setInterval(tick, 1000)`, the timer number goes into `id`; `tick` — writes `n` to `#count` and to the console, then `n` goes down by 1; when `n < 0` — `clearInterval(id)` and "Lift-off!", with the box name `id` in the brackets.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use setInterval(functionName, 1000) in a click function and store its number in a variable.
+Use a counter that goes down by 1 inside the interval function and is written to the page.
+Use an if inside the interval function that calls clearInterval with the stored variable (not the function name).
+Show a final message after stopping.
+Texts and the start number do not matter.
+
+======================================================================
+
+43. НАЗВАНИЕ УРОКА: Amaliy ish. Yakuniy loyiha
+НАЗВАНИЕ (RU): Практика. Финальный проект
+НАЗВАНИЕ (EN): Practice. Final project
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+«Tanga ovi» o'yinini yasang: 10 soniyada tangani iloji boricha ko'p bosing.
+- `for` va `createElement` bilan 9 ta katak (`div.cell`) yarating, `#field` ga qo'shing va `cells` massiviga `push` qiling
+- `moveCoin`: `cells.forEach(clearCoin)` bilan tangani olib, tasodifiy katakka `coin` class bering; «Boshlash» bosilganda `setInterval(moveCoin, 800)`
+- Katak bosilsa (`event.target === coinCell`) ochko 1 ga oshsin: `#score` ga shablon string bilan «Tangalar: 3»
+- Har soniyada vaqt kamaysin (`#time`); 0 bo'lganda ikkala taymer `clearInterval`, «O'yin tugadi! Tangalar: 3»
+(RU: Сделай игру «Охота за монетами» — за 10 секунд нажми на монету как можно больше раз: через `for` и `createElement` создай 9 клеток (`div.cell`), добавь в `#field` и через `push` в массив `cells`; `moveCoin` — убирает монету через `cells.forEach(clearCoin)` и даёт случайной клетке класс `coin`, по нажатию «Начать» — `setInterval(moveCoin, 800)`; при нажатии на клетку (`event.target === coinCell`) очки растут на 1, в `#score` шаблонной строкой «Монеты: 3»; каждую секунду время уменьшается (`#time`), на 0 — `clearInterval` обоих таймеров и «Игра окончена! Монеты: 3».)
+(EN: Make the game "Coin hunt" — click the coin as many times as you can in 10 seconds: create 9 cells (`div.cell`) with `for` and `createElement`, add them to `#field` and `push` them into the array `cells`; `moveCoin` — removes the coin with `cells.forEach(clearCoin)` and gives a random cell the class `coin`, and the "Start" click runs `setInterval(moveCoin, 800)`; clicking a cell (`event.target === coinCell`) raises the score by 1, `#score` shows "Coins: 3" with a template string; the time goes down every second (`#time`), and at 0 — `clearInterval` for both timers and "Game over! Coins: 3".)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use a for loop with document.createElement, classList.add, append and push to build the cells.
+Use forEach to remove the coin class from all cells and Math.floor(Math.random() * cells.length) to pick a cell.
+Use addEventListener("click", …) on the cells with event.target compared to the coin cell.
+Use two setInterval timers (coin move and time) stored in variables, stopped with clearInterval when time reaches 0.
+Use template strings to write the score and the time to the page.
+Texts, sizes, colors and timings do not matter.

@@ -80,6 +80,32 @@ function DuoPage({ url, before, label }) {
 // Страница-пример на языке слайда (16.11.2026: «результат везде узбекский, сделай соответствующими языками»):
 // узбекская — <NN>/index.html, русская и английская — <NN>/ru/index.html и <NN>/en/index.html (картинки рядом, те же имена).
 const exampleUrl = (it, lang) => '/kompilyator/' + it.module + '/' + String(it.n).padStart(2, '0') + '/' + (lang && lang !== 'uz' ? lang + '/' : '') + 'index.html';
+// JavaScript (14.12.2026): страница-пример запускает свой код, под ней — консоль Chrome (public/kompilyator/js/_konsol.js):
+// до тем DOM результат задания — консоль. На слайде — режим «slide»: случайность постоянная, таймеры по виртуальным часам,
+// действия demo.json рядом с примером (нажать, напечатать, выбрать, отправить) выполняются до замера; в примере решения — живая страница.
+const JS_RUN = new Set(['js']);
+const JS_SANDBOX = 'allow-same-origin allow-scripts';
+function useJsDoc(it, url, mode) {
+  const on = JS_RUN.has(it.module);
+  const [doc, setDoc] = useState(null);   // { url, html, demo }
+  useEffect(() => {
+    if (!on) return undefined;
+    let dead = false;
+    const dir = url.replace(/index\.html$/, '');
+    const demo = mode === 'slide' ? fetch(dir + 'demo.json').then((r) => (r.ok ? r.json() : [])).catch(() => []) : Promise.resolve([]);
+    Promise.all([fetch(url).then((r) => (r.ok ? r.text() : '')).catch(() => ''), demo]).then(([html, acts]) => {
+      if (dead) return;
+      if (!html || html.indexOf('@vite/client') >= 0) { setDoc({ url, html: '', demo: [] }); return; }
+      const head = '<base href="' + dir + '"><script>window.__JSK_MODE=' + JSON.stringify(mode) + '</scr' + 'ipt><script src="/kompilyator/js/_konsol.js"></scr' + 'ipt>';
+      setDoc({ url, html: html.replace(/<head>/i, '<head>' + head), demo: Array.isArray(acts) ? acts : [] });
+    });
+    return () => { dead = true; };
+  }, [on, url, mode]);
+  if (!on) return null;
+  return doc && doc.url === url ? doc : { url, html: null, demo: [] };
+}
+// Свойства iframe страницы-примера: обычная страница без скриптов или (JavaScript) страница с кодом и консолью.
+const frameProps = (js, url) => (js ? { srcDoc: js.html || '', sandbox: JS_SANDBOX } : { src: url, sandbox: 'allow-same-origin' });
 
 // Теги и атрибуты в условии — красным, как на прежних слайдах «Amaliy vazifa».
 // Свойства CSS в тексте задания отмечены обратными кавычками: `width` (кавычки не показываются).
@@ -116,6 +142,7 @@ function StudentView({ it, lang }) {
   const slideRef = useRef(null);
   const [busy, setBusy] = useState('');
   const url = exampleUrl(it, lang);
+  const js = useJsDoc(it, url, 'slide');
   const two = TWO_SLIDES.has(it.module);
   const imgMode = IMG_RESULT.has(it.module);
   const [imgBad, setImgBad] = useState(false);
@@ -165,7 +192,7 @@ function StudentView({ it, lang }) {
       <div className="cmp-slide-top">{String(it.module).toUpperCase()}</div>
       <div className="cmp-slide-junior">JUNIOR</div>
       <div className="cmp-slide-title">{SLIDE_TITLE[lang] || SLIDE_TITLE.uz}</div>
-      <div className={'cmp-slide-card' + (noRes ? ' is-text' : withImg ? ' has-img' : duo ? ' is-duo' : '')}>
+      <div className={'cmp-slide-card' + (noRes ? ' is-text' : withImg ? ' has-img' : duo ? ' is-duo' : js ? ' is-js' : '')}>
         <div className="cmp-slide-text">
           <p className="cmp-slide-intro">{hl(T.intro)}</p>
           {T.steps.length ? <ol className="cmp-slide-list">{T.steps.map((x, i) => <li key={i}>{hl(x)}</li>)}</ol> : null}
@@ -183,8 +210,8 @@ function StudentView({ it, lang }) {
         ) : <div className="cmp-slide-res">
           {tabBar ? <div className="cmp-slide-tabbar"><span className="cmp-slide-tab"><i aria-hidden="true" />{tabTitle}</span></div> : null}
           <div ref={view} className="cmp-slide-view" style={fit ? { height: Math.ceil(fit.ch * fit.s) } : undefined}>
-            <iframe ref={frame} title={'Результат ' + it.n} src={url} sandbox="allow-same-origin" scrolling="no" onLoad={() => { tries.current = 0; if (tabBar) { try { setTabTitle(frame.current.contentDocument.title || ''); } catch (e) { /* no-op */ } } measure(); }}
-              style={fit ? { width: (100 / fit.s) + '%', height: fit.ch, transform: 'scale(' + fit.s + ')' } : undefined} />
+            {js && js.html === null ? null : <iframe key={url} ref={frame} title={'Результат ' + it.n} {...frameProps(js, url)} scrolling="no" onLoad={() => { tries.current = 0; if (js) { try { const w = frame.current.contentWindow; if (w.__demo) w.__demo(js.demo); } catch (e) { console.error('[js demo]', e); } } if (tabBar) { try { setTabTitle(frame.current.contentDocument.title || ''); } catch (e) { /* no-op */ } } measure(); }}
+              style={fit ? { width: (100 / fit.s) + '%', height: fit.ch, transform: 'scale(' + fit.s + ')' } : undefined} />}
           </div>
         </div>}
       </div>
@@ -291,6 +318,7 @@ const RES_LABEL = { uz: 'Natija', ru: 'Результат', en: 'Result' };
 function Example({ it }) {
   const [lang, setLang] = useState('uz');
   const url = exampleUrl(it, lang);
+  const js = useJsDoc(it, url, 'live');
   const [code, setCode] = useState(null);
   useEffect(() => {
     let dead = false;
@@ -322,7 +350,7 @@ function Example({ it }) {
         </div>
         <div className="cmp-result">
           <div className="cmp-result-bar"><i /><i /><i /><span>{RES_LABEL[lang]}</span></div>
-          <iframe title={'Пример ' + it.n} src={url} sandbox="allow-same-origin" />
+          {js && js.html === null ? null : <iframe key={url} title={'Пример ' + it.n} {...frameProps(js, url)} />}
         </div>
       </div>
     </section>

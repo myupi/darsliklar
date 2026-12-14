@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Turnir anketasi</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; background: #FA4F28; color: white; font-size: 15px; }
+      input, select { padding: 7px 10px; margin: 4px 0; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+      #msg { font-weight: bold; color: #1E8E3E; }
+    </style>
+  </head>
+  <body>
+    <h2>Turnirga yozilish</h2>
+    <form id="form">
+      <input id="name" placeholder="Ism">
+      <select id="game">
+        <option>Kodi Run</option>
+        <option>Tanga ovi</option>
+      </select>
+      <button>Yuborish</button>
+    </form>
+    <p id="msg"></p>
+    <script>
+      let form = document.querySelector("#form");
+      let nameInp = document.querySelector("#name");
+      let game = document.querySelector("#game");
+      let msg = document.querySelector("#msg");
+      function send(event) {
+        event.preventDefault();
+        msg.textContent = nameInp.value + ", siz " + game.value + " turniriga yozildingiz!";
+        nameInp.value = "";
+      }
+      form.addEventListener("submit", send);
+    </script>
+  </body>
+</html>

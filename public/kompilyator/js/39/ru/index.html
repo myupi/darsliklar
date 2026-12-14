@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Волшебный кубик</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; background: #FA4F28; color: white; font-size: 15px; }
+      input, select { padding: 7px 10px; margin: 4px 0; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+      #dice { font-size: 32px; font-weight: bold; margin: 6px 0; }
+      #info { color: #1E8E3E; font-weight: bold; }
+    </style>
+  </head>
+  <body>
+    <p id="dice">?</p>
+    <p id="info"></p>
+    <button id="roll">Бросить кубик</button>
+    <p id="count">Бросков: 0</p>
+    <script>
+      let dice = document.querySelector("#dice");
+      let info = document.querySelector("#info");
+      let count = document.querySelector("#count");
+      let rollBtn = document.querySelector("#roll");
+      let rolls = 0;
+      function roll() {
+        let n = Math.floor(Math.random() * 6) + 1;
+        dice.textContent = `Кубик: ${n}`;
+        rolls = rolls + 1;
+        count.textContent = `Бросков: ${rolls}`;
+        if (n === 6) {
+          info.textContent = "Удача! Бросай ещё";
+        } else {
+          info.textContent = "";
+        }
+      }
+      rollBtn.addEventListener("click", roll);
+    </script>
+  </body>
+</html>

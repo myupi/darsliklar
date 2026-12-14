@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Do'kon vitrinasi</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Do'kon vitrinasi</h1>
+    <script>
+      let items = ["Qilich", "Qalqon", "Olma", "Kamon"];
+      let prices = [50, 70, 10, 35];
+      let total = 0;
+      for (let i = 0; i < items.length; i++) {
+        console.log((i + 1) + ". " + items[i] + " - " + prices[i] + " tanga");
+        total = total + prices[i];
+        if (prices[i] < 40) {
+          console.log("   arzon!");
+        }
+      }
+      console.log("Jami: " + total + " tanga");
+    </script>
+  </body>
+</html>

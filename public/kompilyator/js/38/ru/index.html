@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Карточка героя</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      #card { font-size: 20px; font-weight: bold; color: #FA4F28; }
+      li { margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <p id="card"></p>
+    <p id="need"></p>
+    <ul id="list"></ul>
+    <script>
+      let card = document.querySelector("#card");
+      let need = document.querySelector("#need");
+      let list = document.querySelector("#list");
+      let hero = { name: "Kodi", level: 3, coins: 40 };
+      card.textContent = `${hero.name}: уровень ${hero.level}`;
+      need.textContent = `До меча нужно ещё ${100 - hero.coins} монет`;
+      let shop = [
+        { name: "Меч", price: 100 },
+        { name: "Щит", price: 70 }
+      ];
+      function label(item) {
+        return `${item.name}: ${item.price} монет`;
+      }
+      function addItem(text) {
+        let li = document.createElement("li");
+        li.textContent = text;
+        list.append(li);
+      }
+      shop.map(label).forEach(addItem);
+    </script>
+  </body>
+</html>

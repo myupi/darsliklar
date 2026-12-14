@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Enough coins?</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Enough coins?</h1>
+    <script>
+      let coins = 70;
+      let swordPrice = 50;
+      let shieldPrice = 90;
+      let playerName = "Kodi";
+      console.log("Enough for the sword?", coins > swordPrice);
+      console.log("Short for the shield?", coins < shieldPrice);
+      console.log("Is it Kodi?", playerName === "Kodi");
+      console.log("Same price?", swordPrice === shieldPrice);
+    </script>
+  </body>
+</html>

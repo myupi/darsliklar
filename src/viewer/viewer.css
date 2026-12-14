@@ -598,3 +598,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .cmp-duo-label { margin-bottom: .5cqw; font-size: 1.25cqw; font-weight: 700; color: #16A34A; text-align: center; }
 .cmp-duo-label.is-before { color: #E8141B; }
 .cmp-slide-card.is-duo { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1.6cqw; }
+/* JavaScript (14.12.2026): условия длиннее (имена коробок, id, слова кода), а страница-результат узкая — текст шире, шрифт чуть мельче. */
+.cmp-slide-card.is-js { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.6cqw; }
+.cmp-slide-card.is-js .cmp-slide-intro { font-size: 1.45cqw; margin-bottom: .7cqw; }
+.cmp-slide-card.is-js .cmp-slide-list { font-size: 1.32cqw; line-height: 1.42; }
+.cmp-slide-card.is-js .cmp-slide-list li { margin: .45cqw 0; }
+.cmp-slide-card.is-js .cmp-tag { white-space: normal; }

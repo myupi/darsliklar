@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Form guard</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; background: #FA4F28; color: white; font-size: 15px; }
+      input, select { padding: 7px 10px; margin: 4px 0; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+      .bad { color: #C5221F; }
+      .ok { color: #1E8E3E; }
+    </style>
+  </head>
+  <body>
+    <h2>Your nickname</h2>
+    <form id="form">
+      <input id="nick" placeholder="Nickname">
+      <button>Send</button>
+    </form>
+    <p id="msg"></p>
+    <script>
+      let form = document.querySelector("#form");
+      let nick = document.querySelector("#nick");
+      let msg = document.querySelector("#msg");
+      function check(event) {
+        event.preventDefault();
+        if (nick.value === "") {
+          msg.textContent = "Type a nickname";
+          msg.classList.add("bad");
+        } else if (nick.value.length < 3) {
+          msg.textContent = "At least 3 letters, please";
+          msg.classList.add("bad");
+        } else {
+          msg.textContent = "Accepted: " + nick.value;
+          msg.classList.remove("bad");
+          msg.classList.add("ok");
+          nick.value = "";
+        }
+      }
+      form.addEventListener("submit", check);
+    </script>
+  </body>
+</html>

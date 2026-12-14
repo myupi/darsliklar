@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Счётчик</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; background: #FA4F28; color: white; font-size: 15px; }
+      input, select { padding: 7px 10px; margin: 4px 0; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+      #count { font-size: 40px; font-weight: bold; margin: 8px 0; }
+    </style>
+  </head>
+  <body>
+    <p id="count">0</p>
+    <button id="plus">+1</button>
+    <button id="reset">Ноль</button>
+    <script>
+      let count = 0;
+      let countEl = document.querySelector("#count");
+      let plusBtn = document.querySelector("#plus");
+      let resetBtn = document.querySelector("#reset");
+      function plus() {
+        count = count + 1;
+        countEl.textContent = count;
+        console.log("Нажато:", count);
+      }
+      function reset() {
+        count = 0;
+        countEl.textContent = count;
+      }
+      plusBtn.addEventListener("click", plus);
+      resetBtn.addEventListener("click", reset);
+    </script>
+  </body>
+</html>

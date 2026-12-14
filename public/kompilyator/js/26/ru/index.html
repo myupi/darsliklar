@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Уровни</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      .lvl { padding: 8px 12px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; font-size: 15px; }
+      .active { background: #FA4F28; color: white; }
+      .locked { background: #E5E7EB; color: #9CA3AF; }
+    </style>
+  </head>
+  <body>
+    <h2 id="title">Уровни</h2>
+    <button class="lvl">Уровень 1</button>
+    <button class="lvl">Уровень 2</button>
+    <button class="lvl">Уровень 3</button>
+    <button class="lvl">Уровень 4</button>
+    <script>
+      let title = document.querySelector("#title");
+      let levels = document.querySelectorAll(".lvl");
+      for (let i = 0; i < levels.length; i++) {
+        levels[i].classList.add("locked");
+      }
+      levels[0].classList.remove("locked");
+      levels[0].classList.add("active");
+      title.style.color = "#FA4F28";
+      title.style.fontSize = "28px";
+    </script>
+  </body>
+</html>

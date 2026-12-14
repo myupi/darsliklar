@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Do'kon kalkulyatori</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Do'kon kalkulyatori</h1>
+    <script>
+      function total(price, count) {
+        return price * count;
+      }
+      function left(coins, cost) {
+        return coins - cost;
+      }
+      let cost = total(30, 3);
+      console.log("Narx:", cost);
+      console.log("Qoladi:", left(100, cost));
+      if (left(80, cost) < 0) {
+        console.log("Tanga yetmaydi");
+      } else {
+        console.log("Sotib olindi");
+      }
+    </script>
+  </body>
+</html>

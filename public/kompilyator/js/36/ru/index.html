@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Список богачей</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      li { margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <h2>От 100 монет</h2>
+    <ul id="list"></ul>
+    <p id="info"></p>
+    <script>
+      let list = document.querySelector("#list");
+      let info = document.querySelector("#info");
+      let team = [
+        { name: "Ali", coins: 40 },
+        { name: "Madina", coins: 120 },
+        { name: "Sardor", coins: 75 },
+        { name: "Kodi", coins: 150 },
+        { name: "Laylo", coins: 100 }
+      ];
+      function isRich(p) {
+        return p.coins >= 100;
+      }
+      function addRich(p) {
+        let li = document.createElement("li");
+        li.textContent = p.name + ": " + p.coins + " монет";
+        list.append(li);
+      }
+      let rich = team.filter(isRich);
+      rich.forEach(addRich);
+      info.textContent = "Богачей: " + rich.length;
+      console.log("В команде всё ещё:", team.length);
+      function isLegend(p) {
+        return p.coins > 500;
+      }
+      let legends = team.filter(isLegend);
+      if (legends.length === 0) {
+        console.log("Ни у кого нет больше 500 монет");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Levels</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Levels</h1>
+    <script>
+      let levels = ["Forest", "Cave", "River", "Mountain", "Castle"];
+      console.log("Levels:", levels.length);
+      console.log("Last one:", levels[levels.length - 1]);
+      console.log("Start: " + levels[0] + ", end: " + levels[levels.length - 1]);
+      if (levels.length > 3) {
+        console.log("A long game");
+      } else {
+        console.log("A short game");
+      }
+    </script>
+  </body>
+</html>

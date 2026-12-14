@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Поле имени</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 0; border-radius: 8px; background: #FA4F28; color: white; font-size: 15px; }
+      input, select { padding: 7px 10px; margin: 4px 0; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 15px; }
+      #hello { font-size: 20px; font-weight: bold; }
+    </style>
+  </head>
+  <body>
+    <p>Твоё имя:</p>
+    <input id="name">
+    <p id="hello">Привет!</p>
+    <p>Твой возраст:</p>
+    <input id="age" type="number">
+    <p id="next"></p>
+    <button id="clearBtn">Очистить</button>
+    <script>
+      let nameInp = document.querySelector("#name");
+      let helloEl = document.querySelector("#hello");
+      let ageInp = document.querySelector("#age");
+      let nextEl = document.querySelector("#next");
+      let clearBtn = document.querySelector("#clearBtn");
+      function hello() {
+        helloEl.textContent = "Привет, " + nameInp.value + "!";
+      }
+      function next() {
+        nextEl.textContent = "В следующем году: " + (Number(ageInp.value) + 1);
+      }
+      function clearName() {
+        nameInp.value = "";
+        helloEl.textContent = "Привет!";
+      }
+      nameInp.addEventListener("input", hello);
+      ageInp.addEventListener("input", next);
+      clearBtn.addEventListener("click", clearName);
+    </script>
+  </body>
+</html>

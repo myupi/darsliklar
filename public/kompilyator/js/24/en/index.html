@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Levels</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      li { margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <h2>Levels</h2>
+    <ul>
+      <li class="level">Forest</li>
+      <li class="level">Cave</li>
+      <li class="level">River</li>
+      <li class="level">Mountain</li>
+      <li class="level">Castle</li>
+    </ul>
+    <script>
+      let levels = document.querySelectorAll(".level");
+      console.log(levels);
+      console.log("Levels:", levels.length);
+      console.log(levels[0]);
+      console.log(levels[levels.length - 1]);
+      for (let i = 0; i < levels.length; i++) {
+        console.log(levels[i]);
+      }
+      let stars = document.querySelectorAll(".star");
+      console.log("Stars:", stars.length);
+    </script>
+  </body>
+</html>

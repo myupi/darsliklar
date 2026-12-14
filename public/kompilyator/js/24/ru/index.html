@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Уровни</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      li { margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <h2>Уровни</h2>
+    <ul>
+      <li class="level">Лес</li>
+      <li class="level">Пещера</li>
+      <li class="level">Река</li>
+      <li class="level">Гора</li>
+      <li class="level">Замок</li>
+    </ul>
+    <script>
+      let levels = document.querySelectorAll(".level");
+      console.log(levels);
+      console.log("Уровней:", levels.length);
+      console.log(levels[0]);
+      console.log(levels[levels.length - 1]);
+      for (let i = 0; i < levels.length; i++) {
+        console.log(levels[i]);
+      }
+      let stars = document.querySelectorAll(".star");
+      console.log("Звёзд:", stars.length);
+    </script>
+  </body>
+</html>

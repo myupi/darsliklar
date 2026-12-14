@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Yangi massiv</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; color: #1F2937; }
+      h1, h2 { margin: 0 0 10px; }
+      li { margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <h2>Qahramonlar</h2>
+    <ul id="list"></ul>
+    <script>
+      let list = document.querySelector("#list");
+      let prices = [50, 70, 10, 35];
+      function addTax(p) {
+        return p + 5;
+      }
+      let newPrices = prices.map(addTax);
+      console.log("Eski:", prices);
+      console.log("Yangi:", newPrices);
+      let heroes = [
+        { name: "Kodi", level: 3 },
+        { name: "Robo", level: 5 },
+        { name: "Laylo", level: 2 }
+      ];
+      function getName(h) {
+        return h.name + " (" + h.level + "-daraja)";
+      }
+      function addItem(text) {
+        let li = document.createElement("li");
+        li.textContent = text;
+        list.append(li);
+      }
+      let names = heroes.map(getName);
+      names.forEach(addItem);
+      console.log(names.length === heroes.length);
+    </script>
+  </body>
+</html>
