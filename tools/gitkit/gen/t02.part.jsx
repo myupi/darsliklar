@@ -54,19 +54,19 @@ const TX = {
     "one": true
    },
    {
-    "uz": "Sayt ochiladi",
-    "ru": "Откроется сайт",
-    "en": "The site opens"
+    "uz": "Sayt brauzerda ochiladi",
+    "ru": "Сайт откроется в браузере",
+    "en": "The site opens in the browser"
    },
    {
-    "uz": "Kompyuterdagi hamma fayllar",
-    "ru": "Все файлы компьютера",
-    "en": "Every file on the computer"
+    "uz": "Kompyuterdagi hamma fayllar ro'yxati",
+    "ru": "Список всех файлов компьютера",
+    "en": "A list of every file on the computer"
    },
    {
-    "uz": "Qizil xabar chiqadi",
-    "ru": "Появится красная ошибка",
-    "en": "A red error appears"
+    "uz": "Qizil xato xabari chiqadi",
+    "ru": "Появится красное сообщение об ошибке",
+    "en": "A red error message appears"
    }
   ],
   "askDone": {
@@ -226,7 +226,7 @@ const TX = {
     "en": "The terminal doesn’t know that word. The command for going into a folder is cd."
    },
    "lsArg": {
-    "uz": "Oz qoldi! Bu boshqa papkani ko'rsatadi. Hozirgi papka uchun ls yolg'iz o'zi yetadi.",
+    "uz": "Hechqisi yo'q! Bu boshqa papkani ko'rsatadi. Hozirgi papka uchun ls yolg'iz o'zi yetadi.",
     "ru": "Почти! Так покажется другая папка. Для текущей хватит одного ls.",
     "en": "Almost! That shows a different folder. For the current one, ls on its own is enough."
    },

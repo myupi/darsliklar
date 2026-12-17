@@ -973,9 +973,9 @@ const QS = [
     uz: { ctx: "Kodi menyu branchida «Add menu» commitini qildi.", q: "main branchida menyu bormi?",
       opts: ["Ha, commit hamma branchga tushadi", "Yo'q, u faqat menyu branchida", "Ha, lekin faqat GitHub'da", "Yo'q, commit hech qayerda saqlanmadi"],
       ok: "To'g'ri! Grafda Add menu yuqori — menyu chizig'ida. main eski joyida qoldi.", hint: "Grafda Add menu qaysi chiziqda turibdi? main yozuvi qayerda?", alt: "menyu branchidagi commit" },
-    ru: { ctx: 'Коди сделал коммит «Add menu» в ветке menyu.', q: 'Есть ли меню в ветке main?',
-      opts: ['Да, коммит попадает во все ветки', 'Нет, оно только в ветке menyu', 'Да, но только на GitHub', 'Нет, коммит нигде не сохранился'],
-      ok: 'Верно! В графе Add menu наверху — на линии menyu. main остался на месте.', hint: 'На какой линии графа стоит Add menu? Где метка main?', alt: 'Коммит в ветке menyu' },
+    ru: { ctx: 'Коди сделал commit «Add menu» в ветке menyu.', q: 'Есть ли меню в ветке main?',
+      opts: ['Да, commit попадает во все ветки', 'Нет, оно только в ветке menyu', 'Да, но только на GitHub', 'Нет, commit нигде не сохранился'],
+      ok: 'Верно! В графе Add menu наверху — на линии menyu. main остался на месте.', hint: 'На какой линии графа стоит Add menu? Где метка main?', alt: 'Commit в ветке menyu' },
     en: { ctx: 'Kodi made the “Add menu” commit on the menyu branch.', q: 'Does the main branch have the menu?',
       opts: ['Yes, a commit goes to every branch', 'No, it’s only on the menyu branch', 'Yes, but only on GitHub', 'No, the commit wasn’t saved anywhere'],
       ok: 'Right! In the graph Add menu is on top — on the menyu line. main stayed where it was.', hint: 'Which line of the graph is Add menu on? Where is the main label?', alt: 'A commit on the menyu branch' } },
@@ -991,17 +991,17 @@ const QS = [
   { id: 'git-04q1t5', target: 'git-04q1', ptype: 'Git', tag: 'switch-main', correct: 3,
     w: 'repo', pre: ['git switch -c menyu', '#ed:menu', 'git add .', 'git commit -m "Add menu"', 'git switch main'], graph: true,
     uz: { ctx: "Kodi menyuni menyu branchida saqladi va main'ga qaytdi.", q: "Papkadagi index.html'da menyu bormi?",
-      opts: ["Ha, menyu endi doim papkada", "Menyu butunlay o'chib ketdi", "Fayl bo'sh qoldi", "Yo'q: papka main'dagidek bo'ldi, menyu menyu branchida kutib turibdi"],
+      opts: ["Ha, menyu endi doim papkada turadi", "Menyu butunlay o'chib ketdi, qaytmaydi", "index.html fayli bo'sh qoldi", "Yo'q: menyu menyu branchida kutib turibdi"],
       ok: "Xuddi shunday! switch papkani tanlangan branchdagidek qiladi. Menyu yo'qolmadi — switch menyu uni qaytaradi.", hint: "main'da Add menu commiti bormi? switch papkani qaysi branchga moslaydi?", alt: "main'ga qaytish" },
     ru: { ctx: 'Коди сохранил меню в ветке menyu и вернулся в main.', q: 'Есть ли меню в index.html в папке?',
-      opts: ['Да, теперь меню всегда в папке', 'Меню удалилось навсегда', 'Файл стал пустым', 'Нет: папка стала как в main, меню ждёт в ветке menyu'],
-      ok: 'Именно! switch делает папку такой, как в выбранной ветке. Меню не пропало — switch menyu его вернёт.', hint: 'Есть ли в main коммит Add menu? Под какую ветку switch подстраивает папку?', alt: 'Возврат в main' },
+      opts: ["Да, теперь меню всегда в папке", "Меню удалилось навсегда, не вернётся", "Файл index.html стал пустым", "Нет: меню ждёт в ветке menyu"],
+      ok: 'Именно! switch делает папку такой, как в выбранной ветке. Меню не пропало — switch menyu его вернёт.', hint: 'Есть ли в main commit Add menu? Под какую ветку switch подстраивает папку?', alt: 'Возврат в main' },
     en: { ctx: 'Kodi saved the menu on the menyu branch and went back to main.', q: 'Is the menu in index.html in the folder?',
-      opts: ['Yes, the menu is now always in the folder', 'The menu is gone forever', 'The file became empty', 'No: the folder matches main; the menu waits on menyu'],
+      opts: ["Yes, the menu is in the folder for good", "The menu is gone forever, it won’t return", "The index.html file became empty", "No: the menu waits on the menyu branch"],
       ok: 'Exactly! switch makes the folder match the branch. The menu isn’t lost: switch menyu brings it back.', hint: 'Does main have the Add menu commit? Which branch does switch match the folder to?', alt: 'Going back to main' } }
 ];
 
-const GQ_REAL = {"git-04q1t1":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git switch -c menyu"},{"k":"out","t":"Switched to a new branch 'menyu'","c":""},{"k":"cmd","p":"___","t":""}],"reveal":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git switch -c menyu"},{"k":"out","t":"Switched to a new branch 'menyu'","c":""},{"k":"cmd","p":"~/Desktop/sayt (menyu) $","t":""}]},"git-04q1t2":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git ___"}]},"git-04q1t3":{"graph":{"c":[{"m":"Add first version","lane":0,"par":[]},{"m":"Add menu","lane":1,"par":[0]}],"br":[{"n":"main","at":0,"lane":0},{"n":"menyu","at":1,"lane":1}],"head":"menyu"}},"git-04q1t4":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git checkout -b rang"},{"k":"out","t":"Switched to a new branch 'rang'","c":""}]},"git-04q1t5":{"graph":{"c":[{"m":"Add first version","lane":0,"par":[]},{"m":"Add menu","lane":1,"par":[0]}],"br":[{"n":"main","at":0,"lane":0},{"n":"menyu","at":1,"lane":1}],"head":"main"}}};
+const GQ_REAL = {"git-04q1t1":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git switch -c menyu"},{"k":"out","t":"Switched to a new branch 'menyu'","c":""},{"k":"cmd","p":"___","t":""}],"reveal":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git switch -c menyu"},{"k":"out","t":"Switched to a new branch 'menyu'","c":""},{"k":"cmd","p":"~/Desktop/sayt (menyu) $","t":""}]},"git-04q1t2":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git ___"}],"reveal":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git switch -c rang"},{"k":"out","t":"Switched to a new branch 'rang'","c":""}]},"git-04q1t3":{"graph":{"c":[{"m":"Add first version","lane":0,"par":[]},{"m":"Add menu","lane":1,"par":[0]}],"br":[{"n":"main","at":0,"lane":0},{"n":"menyu","at":1,"lane":1}],"head":"menyu"}},"git-04q1t4":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git checkout -b rang"},{"k":"out","t":"Switched to a new branch 'rang'","c":""}]},"git-04q1t5":{"graph":{"c":[{"m":"Add first version","lane":0,"par":[]},{"m":"Add menu","lane":1,"par":[0]}],"br":[{"n":"main","at":0,"lane":0},{"n":"menyu","at":1,"lane":1}],"head":"main"}}};
 QS.forEach((q) => Object.assign(q, GQ_REAL[q.id]));
 gqAutoVis(QS);
 export default function GitTest04Q1t2(props) { return <><style>{GQ_CSS}</style><AqTest Q={QS[1]} {...props} /></>; }

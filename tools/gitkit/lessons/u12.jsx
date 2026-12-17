@@ -20,7 +20,7 @@ const C = gkC(TX, {
     right: P("Zo'r! Oldin pull, oxirida push.", 'Здорово! Сначала pull, в конце push.', 'Great! pull first, push last.') },
   s7: { eyebrow: P('Tuzatamiz', 'Чиним', 'Fixing'), ask: P('Muammoli qatorni bosing', 'Нажми строку с проблемой', 'Tap the line with the problem'), askDone: P('Hammasi ishladi', 'Всё сработало', 'Everything worked'),
     why: { R1: TX.s7.why.R1, R2: TX.s7.why.R2, R3: TX.s7.why.R3, below: P("Bu qator hali ishlamadi. Muammo tepada.", 'Эта строка ещё не запускалась. Проблема выше.', "This line hasn't run yet. The problem is above.") } },
-  s8: { eyebrow: P('Ikki kompyuter', 'Два компьютера', 'Two computers'), ask: P("Maktabda oling, yangilik qo'shing, yuboring; uyda olib keling", 'В школе забери, добавь новинку, отправь; дома забери', 'Get it at school, add something, send it; bring it home'), askDone: P('Ikkala kompyuterda yangilik', 'Новинка на обоих компьютерах', 'The update is on both computers') },
+  s8: { eyebrow: P('Ikki kompyuter', 'Два компьютера', 'Two computers'), ask: P("Maktabda oling, tugma bilan yangilik qo'shing, yuboring; uyda olib keling", 'В школе забери, добавь новинку, отправь; дома забери', 'Get it at school, add something, send it; bring it home'), askDone: P('Ikkala kompyuterda yangilik', 'Новинка на обоих компьютерах', 'The update is on both computers') },
   e2: { eyebrow: P('Xulosa', 'Итог', 'Summary'), eyebrowNext: TX.e2.eyebrow }
 });
 const URL0 = 'https://github.com/kodi/sayt.git';
@@ -102,7 +102,7 @@ function whyClone(line, res, r) {
 const EDITOR = P("Git nom uchun muharrir ochardi. minus minus no-edit qo'shing.", 'Git открыл бы редактор для подписи — добавь --no-edit.', 'Git would open an editor for the message: add --no-edit.');
 const CARDS8 = [
   { label: P("Yangilik qo'shish", 'Добавить новость', 'Add news'), act: afterH1('<p>Yangilik: robot klubi ochildi!</p>') },
-  { label: P('Futer', 'Подвал', 'Footer'), act: FOOTER },
+  { label: P('Footer', 'Подвал', 'Footer'), act: FOOTER },
   { label: P('Aloqa', 'Контакты', 'Contacts'), act: gkBody('<p>Telefon: +998 90 000 00 00</p>') }
 ];
 let S8_N = 0;

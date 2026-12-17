@@ -297,9 +297,9 @@ const TX = {
  },
  "s10": {
   "say": {
-   "uz": "Oxirgi vazifa. Endi buyruqlarni aytmayman. Portfolioga to'rtinchi kartochkani qo'shing va uni internetdagi saytda chiqaring. Butun yo'l sizning qo'lingizda!",
-   "ru": "Последнее задание. Команды я больше не подсказываю. Добавь в портфолио четвёртую карточку и выведи её на сайт в интернете. Весь путь — в твоих руках!",
-   "en": "The last task. I won’t tell you the commands anymore. Add a fourth card to the portfolio and get it onto the site online. The whole path is in your hands!"
+   "uz": "Oxirgi vazifa. Endi buyruqlarni aytmayman. Portfolioga to'rtinchi kartochkani qo'shing: pastdagi tugmalardan birini bosing, masalan O'yin, u index.html fayliga yangi loyiha kartochkasini yozadi. Keyin uni internetdagi saytda chiqaring. Butun yo'l sizning qo'lingizda!",
+   "ru": "Последнее задание. Команды я больше не подсказываю. Добавь в портфолио четвёртую карточку: нажми одну из кнопок внизу, например «Игра», она допишет в index.html карточку нового проекта. Потом выведи её на сайт в интернете. Весь путь — в твоих руках!",
+   "en": "The last task. I won’t tell you the commands anymore. Add a fourth card to the portfolio: press one of the buttons below, for example Game, and it writes a new project card into index.html. Then get it onto the site online. The whole path is in your hands!"
   },
   "check": [
    {
@@ -332,9 +332,9 @@ const TX = {
     "en": "At the start I said Git was only for big companies. Now we know that’s not true. You save versions yourself, rescue a broken file, try ideas on a branch, work with a friend, and your site is online."
    },
    {
-    "uz": "Bu havolani ota-onangizga, do'stlaringizga yuboring: bu sizning birinchi haqiqiy portfolio saytingiz! Keyingi kurs React. U yerda Git har kuni yoningizda bo'ladi.",
-    "ru": "Отправь эту ссылку родителям и друзьям: это твой первый настоящий сайт-портфолио! Следующий курс — React. Там Git будет рядом с тобой каждый день.",
-    "en": "Send this link to your parents and friends: it’s your first real portfolio site! The next course is React. There, Git will be with you every day."
+    "uz": "Bu havolani ota-onangizga, do'stlaringizga yuboring: bu birinchi haqiqiy portfolio saytingiz! Keyingi kursda esa Telegram-bot yaratasiz.",
+    "ru": "Отправь эту ссылку родителям и друзьям: это твой первый настоящий сайт-портфолио! А на следующем курсе ты создашь Telegram-бота.",
+    "en": "Send this link to your parents and friends: it’s your first real portfolio site! In the next course you’ll make a Telegram bot."
    }
   ],
   "roles": [

@@ -54,14 +54,14 @@ const TX = {
     "en": "First, Git gets to know you: every commit is saved with its author."
    },
    {
-    "uz": "Bu git config. Birinchi qator ism, ikkinchisi pochta. Ikki so'zli ism qo'shtirnoq ichida yoziladi.",
-    "ru": "Это git config. Первая строка — имя, вторая — почта. Имя из двух слов пишут в кавычках.",
-    "en": "This is git config. The first line is your name, the second your email. A two-word name goes in quotes."
+    "uz": "Bu git config: birinchi qator ism, ikkinchisi pochta. Pochta keyin GitHub'da hammaga ko'rinadi, shuning uchun o'ylab topilganini yozamiz.",
+    "ru": "Это git config: первая строка — имя, вторая — почта. Потом почту на GitHub увидят все, поэтому пишем придуманную.",
+    "en": "This is git config: the first line is your name, the second your email. Later everyone on GitHub will see the email, so we write a made-up one."
    },
    {
-    "uz": "Uchinchi qator asosiy branch nomini main qiladi.",
-    "ru": "Третья строка делает имя основной ветки main.",
-    "en": "The third line makes the main branch name main."
+    "uz": "Uchinchi qator asosiy branch nomini main qiladi. Branch, ya'ni tarixning bir yo'li degani, main esa asosiy yo'l.",
+    "ru": "Третья строка делает имя основной ветки main. Ветка (branch) — это одна дорожка истории, а main — главная.",
+    "en": "The third line makes the main branch name main. A branch is one path of the history, and main is the main one."
    },
    {
     "uz": "Bu bir marta qilinadi. Busiz Git commit qilishga ruxsat bermaydi: kimligingizni bilmaydi-ku.",
@@ -90,9 +90,9 @@ const TX = {
  "s3": {
   "ask": {
    "R2": {
-    "uz": "Pochtangizni yozing",
-    "ru": "Напиши свою почту",
-    "en": "Write your email"
+    "uz": "O'ylab topilgan pochta yozing",
+    "ru": "Напиши придуманную почту",
+    "en": "Write a made-up email"
    },
    "R3": {
     "uz": "Asosiy branch nomini main qiling",

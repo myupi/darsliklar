@@ -946,7 +946,7 @@ const GQ_CSS = `
 
 // ТЕСТЫ К ТЕМЕ 8 «Сливаем ветки: merge» (урок 4, часть 2 курса «Git и GitHub», 13.12.2026) — 5 вопросов.
 // Тема: merge делают, стоя в main: git merge ветка; Fast-forward — main просто догоняет ветку; не с той стороны — Already up to date;
-// git branch -d после слияния коммиты не теряет; коммит слияния — у него два родителя.
+// git branch -d после слияния commit не теряет; commit слияния — у него два родителя.
 // Верные ответы: B, C, A, D, B. Ответы терминала — настоящие (node tools/webtest/gitcheck.mjs 8).
 const SLUG = 'vetki';
 const QS = [
@@ -963,49 +963,49 @@ const QS = [
   { id: 'git-04q2t2', target: 'git-04q2', ptype: 'Git', tag: 'ff', correct: 2,
     w: 'repo', pre: ['git switch -c menyu', '#ed:menu', 'git add .', 'git commit -m "Add menu"', 'git switch main'], run: ['git merge menyu'], graph: true,
     uz: { ctx: "Merge'dan keyin terminal «Fast-forward» deb yozdi.", q: "Bu nimani bildiradi?",
-      opts: ["Merge to'xtab qoldi, xato bor", "Menyu commiti o'chirildi", "main shunchaki menyu commitigacha oldinga surildi", "Ikki branchdan yangi uchinchi branch yasaldi"],
+      opts: ["Merge yarmida to'xtab qoldi, xato bor", "Menyu commiti tarixdan o'chirib tashlandi", "main menyu commitigacha oldinga surildi", "Ikki branchdan yangi uchinchi branch yasaldi"],
       ok: "Ha! main'da yangi narsa yo'q edi, shuning uchun Git uni menyu commitiga olib bordi. Grafda main endi Add menu'da.", hint: "Grafga qarang: main yozuvi qaysi commitda turibdi?", alt: "Fast-forward bilan merge" },
     ru: { ctx: 'После merge терминал написал «Fast-forward».', q: 'Что это значит?',
-      opts: ['Слияние остановилось, есть ошибка', 'Коммит меню удалён', 'main просто передвинулся вперёд до коммита меню', 'Из двух веток сделали третью'],
-      ok: 'Да! В main нового не было, поэтому Git просто довёл его до коммита меню. В графе main теперь на Add menu.', hint: 'Посмотри на граф: у какого коммита стоит метка main?', alt: 'Слияние с Fast-forward' },
+      opts: ["Слияние остановилось на полпути, ошибка", "Commit меню стёрт из истории", "main сдвинулся вперёд до commit меню", "Из двух веток получилась третья"],
+      ok: 'Да! В main нового не было, поэтому Git просто довёл его до commit меню. В графе main теперь на Add menu.', hint: 'Посмотри на граф: у какого commit стоит метка main?', alt: 'Слияние с Fast-forward' },
     en: { ctx: 'After the merge the terminal said “Fast-forward”.', q: 'What does it mean?',
-      opts: ['The merge stopped; there’s an error', 'The menu commit was deleted', 'main simply moved forward to the menu commit', 'A third branch was made from the two'],
+      opts: ["The merge stopped halfway; there’s an error", "The menu commit was wiped from history", "main moved forward to the menu commit", "A third branch was made from the two"],
       ok: 'Yes! main had nothing new, so Git just moved it up to the menu commit. In the graph main is now on Add menu.', hint: 'Look at the graph: which commit has the main label?', alt: 'A merge with Fast-forward' } },
   { id: 'git-04q2t3', target: 'git-04q2', ptype: 'Git', tag: 'wrong-side', correct: 0, mono: true,
     w: 'repo', pre: ['git switch -c menyu', '#ed:menu', 'git add .', 'git commit -m "Add menu"'], run: ['git merge main'], hide: true, chk: { mode: 'out' },
     opts: ['Already up to date.', 'Fast-forward', 'CONFLICT (content): Merge conflict in index.html', 'nothing to commit, working tree clean'],
     uz: { ctx: "Kodi menyu branchida qoldi va git merge main yozdi.", q: "Git nima javob beradi?",
-      ok: "To'g'ri! menyuda main'dagi hamma narsa allaqachon bor — qo'shadigan narsa yo'q. Merge main'da turib qilinadi.", hint: "main'da menyuda yo'q bo'lgan biror commit bormi?", alt: "menyu branchida git merge main" },
+      ok: "To'g'ri! menyuda main'dagi hamma narsa allaqachon bor — qo'shadigan narsa yo'q. Merge main'da turib qilinadi. Already up to date — «hammasi allaqachon bor» degani.", hint: "main'da menyuda yo'q bo'lgan biror commit bormi?", alt: "menyu branchida git merge main" },
     ru: { ctx: 'Коди остался в ветке menyu и написал git merge main.', q: 'Что ответит Git?',
-      ok: 'Верно! В menyu уже есть всё из main — добавлять нечего. merge делают, стоя в main.', hint: 'Есть ли в main коммит, которого нет в menyu?', alt: 'git merge main в ветке menyu' },
+      ok: 'Верно! В menyu уже есть всё из main — добавлять нечего. merge делают, стоя в main. Already up to date — значит «всё уже есть».', hint: 'Есть ли в main commit, которого нет в menyu?', alt: 'git merge main в ветке menyu' },
     en: { ctx: 'Kodi stayed on the menyu branch and typed git merge main.', q: 'What will Git answer?',
-      ok: 'Right! menyu already has everything from main — nothing to add. You merge while standing on main.', hint: 'Does main have any commit that menyu doesn’t?', alt: 'git merge main on the menyu branch' } },
+      ok: 'Right! menyu already has everything from main — nothing to add. You merge while standing on main. Already up to date means everything is already there.', hint: 'Does main have any commit that menyu doesn’t?', alt: 'git merge main on the menyu branch' } },
   { id: 'git-04q2t4', target: 'git-04q2', ptype: 'Git', tag: 'branch-d', correct: 3,
     w: 'repo', pre: ['git switch -c menyu', '#ed:menu', 'git add .', 'git commit -m "Add menu"', 'git switch main', 'git merge menyu'], run: ['git branch -d menyu', 'git log --oneline'],
     uz: { ctx: "Merge'dan keyin Kodi menyu branchini o'chirdi.", q: "«Add menu» commiti bilan nima bo'ldi?",
-      opts: ["U ham o'chib ketdi", "U faqat GitHub'da qoldi", "U boshqa branchga ko'chdi", "U joyida: commit main'da bor, faqat menyu degan nom o'chdi"],
+      opts: ["U ham branch bilan birga o'chib ketdi", "U faqat GitHub'da saqlanib qoldi, xolos", "U boshqa bir branchga ko'chib o'tdi", "Joyida: main'da bor, faqat nom o'chdi"],
       ok: "To'g'ri! log'da Add menu turibdi. Branch — commitga yopishtirilgan yorliq, xolos.", hint: "log javobiga qarang: Add menu ro'yxatda bormi?", alt: "branch -d dan keyingi log" },
-    ru: { ctx: 'После merge Коди удалил ветку menyu.', q: 'Что стало с коммитом «Add menu»?',
-      opts: ['Тоже удалился', 'Остался только на GitHub', 'Переехал в другую ветку', 'На месте: коммит есть в main, удалилось только имя menyu'],
-      ok: 'Верно! В log есть Add menu. Ветка — это просто ярлык на коммите.', hint: 'Посмотри на ответ log: есть ли там Add menu?', alt: 'log после branch -d' },
+    ru: { ctx: 'После merge Коди удалил ветку menyu.', q: 'Что стало с commit «Add menu»?',
+      opts: ["Удалился вместе с веткой", "Остался только на GitHub", "Переехал в какую-то другую ветку", "На месте: он в main, удалено имя"],
+      ok: 'Верно! В log есть Add menu. Ветка — это просто ярлык на commit.', hint: 'Посмотри на ответ log: есть ли там Add menu?', alt: 'log после branch -d' },
     en: { ctx: 'After the merge Kodi deleted the menyu branch.', q: 'What happened to the “Add menu” commit?',
-      opts: ['It was deleted too', 'It stayed only on GitHub', 'It moved to another branch', 'It’s still there: main has it; only the name menyu was removed'],
+      opts: ["It was deleted along with the branch", "It stayed only on GitHub, nowhere else", "It moved over to some other branch", "Still there: main has it, only the name went"],
       ok: 'Right! Add menu is in the log. A branch is just a label stuck on a commit.', hint: 'Look at the log: is Add menu in the list?', alt: 'log after branch -d' } },
   { id: 'git-04q2t5', target: 'git-04q2', ptype: 'Git', tag: 'merge-commit', correct: 1,
     w: 'repo', pre: ['git switch -c rang', '#ed:colour', 'git add .', 'git commit -m "Change colour"', 'git switch main', '#ed:aloqa', 'git add .', 'git commit -m "Add contacts"'],
     run: ['git merge rang -m "Merge rang"'], graph: true,
     uz: { ctx: "Ikkala branchda ham yangi commit bor edi. Kodi rangni main'ga qo'shdi.", q: "Grafdagi oxirgi «Merge rang» commiti nima?",
-      opts: ["Oddiy commit, faqat rang branchidan", "Ikki chiziqni birlashtirgan commit: unda ikkala branchning ishi bor", "Xato commit, uni o'chirish kerak", "Bo'sh commit, unda hech narsa yo'q"],
+      opts: ["Oddiy commit, faqat rang branchidan", "Ikki branch ishini birlashtirgan commit", "Xato commit, uni o'chirib tashlash kerak", "Bo'sh commit, ichida hech narsa yo'q"],
       ok: "Ha! Merge commitiga ikki chiziq kiradi: main'dan Add contacts va rangdan Change colour. Saytda ikkalasi bor.", hint: "Grafda Merge rangga nechta chiziq kirayapti? Ular qayerdan keladi?", alt: "Merge commiti bilan graf" },
-    ru: { ctx: 'В обеих ветках были новые коммиты. Коди слил rang в main.', q: 'Что такое последний коммит «Merge rang» в графе?',
-      opts: ['Обычный коммит, только из ветки rang', 'Коммит, соединивший две линии: в нём работа обеих веток', 'Ошибочный коммит, его надо удалить', 'Пустой коммит, в нём ничего нет'],
-      ok: 'Да! В коммит слияния входят две линии: Add contacts из main и Change colour из rang. На сайте есть оба.', hint: 'Сколько линий входит в Merge rang? Откуда они идут?', alt: 'Граф с коммитом слияния' },
+    ru: { ctx: 'В каждой из двух веток был свой новый commit. Коди слил rang в main.', q: 'Что такое последний commit «Merge rang» в графе?',
+      opts: ["Обычный commit, только из ветки rang", "Commit, соединивший работу двух веток", "Ошибочный commit, его надо удалить", "Пустой commit, в нём ничего нет"],
+      ok: 'Да! В commit слияния входят две линии: Add contacts из main и Change colour из rang. На сайте есть оба.', hint: 'Сколько линий входит в Merge rang? Откуда они идут?', alt: 'Граф с commit слияния' },
     en: { ctx: 'Both branches had new commits. Kodi merged rang into main.', q: 'What is the last commit, “Merge rang”, in the graph?',
-      opts: ['A normal commit, only from the rang branch', 'A commit joining two lines: it has the work of both branches', 'A bad commit that must be deleted', 'An empty commit with nothing in it'],
+      opts: ["A normal commit, only from the rang branch", "A commit joining the work of two branches", "A bad commit that must be deleted", "An empty commit with nothing in it"],
       ok: 'Yes! Two lines go into the merge commit: Add contacts from main and Change colour from rang. The site has both.', hint: 'How many lines go into Merge rang? Where do they come from?', alt: 'A graph with a merge commit' } }
 ];
 
-const GQ_REAL = {"git-04q2t1":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git merge ___"}],"graph":{"c":[{"m":"Add first version","lane":0,"par":[]},{"m":"Add menu","lane":1,"par":[0]}],"br":[{"n":"main","at":0,"lane":0},{"n":"menyu","at":1,"lane":1}],"head":"main"}},"git-04q2t2":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git merge menyu"},{"k":"out","t":"Updating 6824da4..8a042ee","c":""},{"k":"out","t":"Fast-forward","c":""},{"k":"out","t":" index.html | changed","c":"d"}],"graph":{"c":[{"m":"Add first version","lane":0,"par":[]},{"m":"Add menu","lane":0,"par":[0]}],"br":[{"n":"main","at":1,"lane":0},{"n":"menyu","at":1,"lane":0}],"head":"main"}},"git-04q2t3":{"term":[{"k":"cmd","p":"~/Desktop/sayt (menyu) $","t":"git merge main"},{"k":"out","t":"___"}],"reveal":[{"k":"cmd","p":"~/Desktop/sayt (menyu) $","t":"git merge main"},{"k":"out","t":"Already up to date.","c":""}]},"git-04q2t4":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git branch -d menyu"},{"k":"out","t":"Deleted branch menyu (was 8a042ee).","c":""},{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git log --oneline"},{"k":"out","t":"8a042ee (HEAD -> main) Add menu","c":"","hash":"8a042ee","lab":" (HEAD -> main)","msg":"Add menu"},{"k":"out","t":"6824da4 Add first version","c":"","hash":"6824da4","lab":"","msg":"Add first version"}]},"git-04q2t5":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git merge rang -m \"Merge rang\""},{"k":"out","t":"Merge made by the 'ort' strategy.","c":""}],"graph":{"c":[{"m":"Add first version","lane":0,"par":[]},{"m":"Change colour","lane":1,"par":[0]},{"m":"Add contacts","lane":0,"par":[0]},{"m":"Merge rang","lane":0,"par":[2,1]}],"br":[{"n":"main","at":3,"lane":0},{"n":"rang","at":1,"lane":1}],"head":"main"}}};
+const GQ_REAL = {"git-04q2t1":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git merge ___"}],"reveal":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git merge menyu"},{"k":"out","t":"Updating 6824da4..8a042ee","c":""},{"k":"out","t":"Fast-forward","c":""},{"k":"out","t":" index.html | 1 +","c":"d"},{"k":"out","t":" 1 file changed, 1 insertion(+)","c":"d"}],"graph":{"c":[{"m":"Add first version","lane":0,"par":[]},{"m":"Add menu","lane":1,"par":[0]}],"br":[{"n":"main","at":0,"lane":0},{"n":"menyu","at":1,"lane":1}],"head":"main"}},"git-04q2t2":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git merge menyu"},{"k":"out","t":"Updating 6824da4..8a042ee","c":""},{"k":"out","t":"Fast-forward","c":""},{"k":"out","t":" index.html | 1 +","c":"d"},{"k":"out","t":" 1 file changed, 1 insertion(+)","c":"d"}],"graph":{"c":[{"m":"Add first version","lane":0,"par":[]},{"m":"Add menu","lane":0,"par":[0]}],"br":[{"n":"main","at":1,"lane":0},{"n":"menyu","at":1,"lane":0}],"head":"main"}},"git-04q2t3":{"term":[{"k":"cmd","p":"~/Desktop/sayt (menyu) $","t":"git merge main"},{"k":"out","t":"___"}],"reveal":[{"k":"cmd","p":"~/Desktop/sayt (menyu) $","t":"git merge main"},{"k":"out","t":"Already up to date.","c":""}]},"git-04q2t4":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git branch -d menyu"},{"k":"out","t":"Deleted branch menyu (was 8a042ee).","c":""},{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git log --oneline"},{"k":"out","t":"8a042ee (HEAD -> main) Add menu","c":"","hash":"8a042ee","lab":" (HEAD -> main)","msg":"Add menu"},{"k":"out","t":"6824da4 Add first version","c":"","hash":"6824da4","lab":"","msg":"Add first version"}]},"git-04q2t5":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git merge rang -m \"Merge rang\""},{"k":"out","t":"Merge made by the 'ort' strategy.","c":""}],"graph":{"c":[{"m":"Add first version","lane":0,"par":[]},{"m":"Change colour","lane":1,"par":[0]},{"m":"Add contacts","lane":0,"par":[0]},{"m":"Merge rang","lane":0,"par":[2,1]}],"br":[{"n":"main","at":3,"lane":0},{"n":"rang","at":1,"lane":1}],"head":"main"}}};
 QS.forEach((q) => Object.assign(q, GQ_REAL[q.id]));
 gqAutoVis(QS);
 export default function GitTest04Q2t1(props) { return <><style>{GQ_CSS}</style><AqTest Q={QS[0]} {...props} /></>; }

@@ -18,7 +18,7 @@ const C = gkC(TX, {
       noC: P("Yangi branch ochish uchun switch so'zidan keyin -c kerak.", 'Чтобы создать ветку, после switch нужен -c.', 'To create a branch, switch needs -c.'),
       cyr: P('Klaviatura ruschada qolibdi: lotin harflari bilan yozing.', 'Раскладка русская: пиши латиницей.', 'The keyboard is in Russian: type in Latin letters.'),
       glued: P("So'zlar o'rtasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.'),
-      typo: P("Git bu so'zni tanimadi. Uning javobini o'qing.", 'Git не узнал слово. Прочитай его ответ.', "Git didn't know the word. Read its answer.") }),
+      typo: P("Git bu so'zni tanimadi: buyruqda harf xato. Git javobining oxirida to'g'ri so'zni taklif qiladi.", 'Git не узнал слово: в команде опечатка. В конце ответа Git предлагает правильное слово.', "Git didn't know the word: there's a typo in the command. At the end of its answer, Git suggests the right word.") }),
     right: [P("To'g'ri! Branch tayyor.", 'Верно! Ветка готова.', 'Right! The branch is ready.'), P("To'g'ri! Branch GitHub saytida.", 'Верно! Ветка на GitHub.', 'Right! The branch is on GitHub.'), P("Zo'r! Birlashtirilgan sayt uyda.", 'Здорово! Слитый сайт дома.', 'Great! The merged site is home.')] },
   s6: { eyebrow: P('Butun yo\'l', 'Весь путь', 'The whole path'), ask: P('Kartochkalarni bajarilish tartibida bosing', 'Нажми карточки в порядке выполнения', 'Tap the cards in the order they happen'), askDone: P("Yo'l to'g'ri", 'Путь верный', 'The path is right'),
     right: P("Zo'r! Terminal, GitHub va yana terminal.", 'Здорово! Терминал, GitHub и снова терминал.', 'Great! Terminal, GitHub, then terminal again.') },
@@ -104,7 +104,7 @@ function PrDesk({ term }) {
 const CARDS8 = [
   { label: P('Menyu', 'Меню', 'Menu'), act: MENU },
   { label: P('Aloqa tugmasi', 'Кнопка контактов', 'Contact button'), act: gkBody('<button>Aloqa</button>') },
-  { label: P('Futer', 'Подвал', 'Footer'), act: gkBody('<footer>Kodi, 2026</footer>') },
+  { label: P('Footer', 'Подвал', 'Footer'), act: gkBody('<footer>Kodi, 2026</footer>') },
   { label: P("Bitta so'z", 'Одно слово', 'One word'), act: gkSub('index.html', '<h1>Salom!</h1>', '<h1>Assalomu alaykum!</h1>') }
 ];
 const EV6 = {

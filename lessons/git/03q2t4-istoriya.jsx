@@ -945,7 +945,7 @@ const GQ_CSS = `
 `;
 
 // ТЕСТЫ К ТЕМЕ 6 «Спасаем испорченный файл: restore» (урок 3, часть 2 курса «Git и GitHub», 13.12.2026) — 5 вопросов.
-// Тема: git restore файл — вернуть файл как в последнем коммите; несохранённое пропадает навсегда; после restore — «чисто»;
+// Тема: git restore файл — вернуть файл как в последнем commit; несохранённое пропадает навсегда; после restore — «чисто»;
 // имя файла пишут точно.
 // Верные ответы: C, A, D, B, C. Ответы терминала — настоящие (node tools/webtest/gitcheck.mjs 6).
 const SLUG = 'istoriya';
@@ -954,56 +954,56 @@ const QS = [
     w: ['menu'], pre: ['#ed:broke'], run: ['git status', 'git ___ index.html'], blank: 'git ___ index.html', chk: { mode: 'cmd', want: { clean: true } },
     opts: ['add', 'commit', 'restore', 'log'],
     uz: { ctx: "Kodi index.html'dan sarlavhani tasodifan o'chirib yubordi. Hali add qilmagan.", q: "Faylni oxirgi versiyadagidek qaytarish uchun nima yoziladi?",
-      ok: "Qoyil! git restore faylni oxirgi commitdagi holatga qaytaradi — sarlavha joyida.", hint: "Restore — «tiklash» degani. add va commit buzilgan faylni saqlab qo'yardi.", alt: "Buzilgan index.html va status" },
+      ok: "Qoyil! git restore qizil faylni oxirgi commitdagi holatga qaytaradi — sarlavha joyida.", hint: "add va commit buzilgan faylni saqlab qo'yardi. Qaysi buyruq faylni avvalgi holiga qaytaradi?", alt: "Buzilgan index.html va status" },
     ru: { ctx: 'Коди случайно удалил заголовок из index.html. add ещё не делал.', q: 'Что написать, чтобы вернуть файл как в последней версии?',
-      ok: 'Отлично! git restore возвращает файл к последнему коммиту — заголовок на месте.', hint: 'Restore — «восстановить». add и commit сохранили бы испорченный файл.', alt: 'Испорченный index.html и status' },
+      ok: 'Отлично! git restore возвращает красный файл к последнему commit — заголовок на месте.', hint: 'add и commit сохранили бы испорченный файл. Какая команда возвращает файл как было?', alt: 'Испорченный index.html и status' },
     en: { ctx: 'Kodi accidentally deleted the heading from index.html. He hasn’t run add.', q: 'What do you type to bring the file back as in the last version?',
-      ok: 'Nice! git restore brings the file back to the last commit — the heading is there again.', hint: 'Restore means “bring back”. add and commit would save the broken file.', alt: 'A broken index.html and status' } },
+      ok: 'Nice! git restore brings a red file back to the last commit — the heading is there again.', hint: 'add and commit would save the broken file. Which command brings a file back to how it was?', alt: 'A broken index.html and status' } },
   { id: 'git-03q2t2', target: 'git-03q2', ptype: 'Git', tag: 'restore-to', correct: 0,
-    w: ['menu', 'colour'], pre: ['#ed:broke'], run: ['git restore index.html'],
+    w: ['menu', 'colour', 'aloqa'], pre: ['#ed:broke'], run: ['git restore index.html'],
     uz: { ctx: "Kodi buzilgan index.html'ni restore qildi.", q: "Fayl qaysi holatga qaytdi?",
       opts: ["Oxirgi commit qilingan holatga", "Eng birinchi versiyaga", "Kompyuter yoqilgan paytdagi holatga", "Bo'sh faylga"],
-      ok: "To'g'ri! restore oxirgi saqlangan versiyani oladi. Bu yerda bu Change colour versiyasi.", hint: "Git faylni qayerdan olib keladi? Qaysi versiya eng oxirgi saqlangan?", alt: "git restore index.html" },
+      ok: "To'g'ri! restore oxirgi saqlangan versiyani oladi. Bu yerda bu Add contacts versiyasi.", hint: "Git faylni qayerdan olib keladi? Qaysi versiya eng oxirgi saqlangan?", alt: "git restore index.html" },
     ru: { ctx: 'Коди сделал restore испорченного index.html.', q: 'К какому состоянию вернулся файл?',
-      opts: ['К последнему коммиту', 'К самой первой версии', 'К тому, что было при включении компьютера', 'К пустому файлу'],
-      ok: 'Верно! restore берёт последнюю сохранённую версию. Здесь это Change colour.', hint: 'Откуда Git берёт файл? Какая версия сохранена последней?', alt: 'git restore index.html' },
+      opts: ['К последнему commit', 'К самой первой версии', 'К тому, что было при включении компьютера', 'К пустому файлу'],
+      ok: 'Верно! restore берёт последнюю сохранённую версию. Здесь это Add contacts.', hint: 'Откуда Git берёт файл? Какая версия сохранена последней?', alt: 'git restore index.html' },
     en: { ctx: 'Kodi ran restore on the broken index.html.', q: 'What state did the file go back to?',
       opts: ['The last commit', 'The very first version', 'How it was when the computer was turned on', 'An empty file'],
-      ok: 'Right! restore takes the last saved version. Here that’s Change colour.', hint: 'Where does Git take the file from? Which version was saved last?', alt: 'git restore index.html' } },
+      ok: 'Right! restore takes the last saved version. Here that’s Add contacts.', hint: 'Where does Git take the file from? Which version was saved last?', alt: 'git restore index.html' } },
   { id: 'git-03q2t3', target: 'git-03q2', ptype: 'Git', tag: 'restore-clean', correct: 3, mono: true,
     w: ['menu'], pre: ['#ed:broke'], run: ['git restore index.html', 'git status'], hide: true, chk: { mode: 'out' },
-    opts: ['modified:   index.html', 'Untracked files:', 'no changes added to commit', 'nothing to commit, working tree clean'],
+    opts: ["modified:   index.html", "nothing added to commit but untracked files present", "Changes not staged for commit:", "nothing to commit, working tree clean"],
     uz: { ctx: "restore'dan keyin Kodi git status yozdi.", q: "status nima deydi?",
-      ok: "Ha! Fayl oxirgi versiya bilan bir xil bo'ldi — saqlanmagan o'zgarish qolmadi.", hint: "restore'dan keyin fayl commitdagi bilan farq qiladimi?", alt: "restore'dan keyingi status" },
+      ok: "Ha! Fayl oxirgi versiya bilan bir xil bo'ldi — saqlanmagan o'zgarish qolmadi. nothing to commit — «saqlaydigan narsa yo'q» degani.", hint: "restore'dan keyin fayl commitdagi bilan farq qiladimi?", alt: "restore'dan keyingi status" },
     ru: { ctx: 'После restore Коди написал git status.', q: 'Что скажет status?',
-      ok: 'Да! Файл стал таким же, как в последней версии, — несохранённых изменений нет.', hint: 'Отличается ли файл после restore от коммита?', alt: 'status после restore' },
+      ok: 'Да! Файл стал таким же, как в последней версии, — несохранённых изменений нет. nothing to commit — значит «сохранять нечего».', hint: 'Отличается ли файл после restore от commit?', alt: 'status после restore' },
     en: { ctx: 'After restore, Kodi typed git status.', q: 'What will status say?',
-      ok: 'Yes! The file is the same as the last version — there are no unsaved changes.', hint: 'Is the file any different from the commit after restore?', alt: 'status after restore' } },
+      ok: 'Yes! The file is the same as the last version — there are no unsaved changes. nothing to commit means there is nothing to save.', hint: 'Is the file any different from the commit after restore?', alt: 'status after restore' } },
   { id: 'git-03q2t4', target: 'git-03q2', ptype: 'Git', tag: 'restore-lost', correct: 1,
     w: 'repo', pre: ['#ed:aloqa'], run: ['git status'],
     uz: { ctx: "Kodi aloqa qatorini yozdi, lekin commit qilmadi. Endi u git restore index.html yozmoqchi.", q: "Aloqa qatori bilan nima bo'ladi?",
-      opts: ["Keyingi commitda o'zi qaytadi", "Butunlay yo'qoladi: u hech qaysi versiyada yo'q", "GitHub'da saqlanib qoladi", "Boshqa faylga ko'chadi"],
+      opts: ["Keyingi commitda o'zi qaytib keladi", "Butunlay yo'qoladi: u hech qayerda yo'q", "GitHub'da nusxasi saqlanib qoladi", "Boshqa fayl ichiga ko'chib o'tadi"],
       ok: "To'g'ri! restore saqlanmagan o'zgarishni o'chiradi, uni qaytarib bo'lmaydi. Kerakli narsani oldin commit qiling.", hint: "Aloqa qatori qaysi versiyada turibdi? Restore'dan keyin uni qayerdan olib bo'ladi?", alt: "Commit qilinmagan aloqa qatori" },
-    ru: { ctx: 'Коди написал строку с контактами, но не сделал коммит. Теперь он хочет написать git restore index.html.', q: 'Что будет со строкой контактов?',
-      opts: ['Сама вернётся в следующем коммите', 'Пропадёт навсегда: её нет ни в одной версии', 'Сохранится на GitHub', 'Переедет в другой файл'],
+    ru: { ctx: 'Коди написал строку с контактами, но не сделал commit. Теперь он хочет написать git restore index.html.', q: 'Что будет со строкой контактов?',
+      opts: ["Сама вернётся в следующем commit", "Пропадёт навсегда: её нигде нет", "Копия останется на GitHub", "Переедет внутрь другого файла"],
       ok: 'Верно! restore стирает несохранённое, вернуть его нельзя. Нужное сначала закоммить.', hint: 'В какой версии есть строка контактов? Откуда её взять после restore?', alt: 'Незакоммиченная строка контактов' },
     en: { ctx: 'Kodi wrote a contacts line but didn’t commit. Now he wants to type git restore index.html.', q: 'What happens to the contacts line?',
-      opts: ['It comes back by itself in the next commit', 'It’s gone for good: it’s in no version', 'It stays on GitHub', 'It moves to another file'],
+      opts: ["It comes back by itself in the next commit", "It’s gone for good: it’s nowhere", "A copy stays on GitHub", "It moves into another file"],
       ok: 'Right! restore wipes unsaved changes, and they can’t be brought back. Commit what you need first.', hint: 'Which version has the contacts line? Where would you get it from after restore?', alt: 'An uncommitted contacts line' } },
   { id: 'git-03q2t5', target: 'git-03q2', ptype: 'Git', tag: 'restore-typo', correct: 2,
     w: 'repo', pre: ['#ed:broke'], run: ['git restore index.htm'],
     uz: { ctx: "Kodi restore yozdi, lekin qizil xabar chiqdi.", q: "Nima noto'g'ri bo'ldi?",
-      opts: ["restore bu papkada ishlamaydi", "Faylni oldin add qilish kerak edi", "Fayl nomi noto'g'ri: index.htm emas, index.html", "Fayl allaqachon tiklangan"],
+      opts: ["restore bu papkada umuman ishlamaydi", "Faylni oldin git add qilish kerak edi", "Nomda harf yetishmaydi: index.html kerak", "Fayl allaqachon tiklanib bo'lgan"],
       ok: "Topdingiz! Oxirida l harfi yetmayapti. Git index.htm degan faylni bilmaydi.", hint: "Xabardagi fayl nomini papkadagi fayl nomi bilan harfma-harf solishtiring.", alt: "pathspec xabari" },
     ru: { ctx: 'Коди написал restore, но появилось красное сообщение.', q: 'Что пошло не так?',
-      opts: ['restore не работает в этой папке', 'Файл надо было сначала добавить через add', 'Имя файла неверное: не index.htm, а index.html', 'Файл уже восстановлен'],
+      opts: ["restore вообще не работает в этой папке", "Файл надо было сначала добавить через add", "В имени не хватает буквы: нужен index.html", "Файл уже восстановлен раньше"],
       ok: 'Нашёл! В конце не хватает буквы l. Файла index.htm Git не знает.', hint: 'Сравни имя файла в сообщении с именем файла в папке по буквам.', alt: 'Сообщение pathspec' },
     en: { ctx: 'Kodi typed restore, but a red message appeared.', q: 'What went wrong?',
-      opts: ['restore doesn’t work in this folder', 'The file had to be added first', 'Wrong file name: not index.htm but index.html', 'The file is already restored'],
+      opts: ["restore doesn’t work in this folder at all", "The file had to go through git add first", "A letter is missing: it should be index.html", "The file was already restored before"],
       ok: 'Found it! The l at the end is missing. Git doesn’t know a file called index.htm.', hint: 'Compare the file name in the message with the file in the folder, letter by letter.', alt: 'The pathspec message' } }
 ];
 
-const GQ_REAL = {"git-03q2t1":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git status"},{"k":"out","t":"On branch main","c":""},{"k":"out","t":"","c":""},{"k":"out","t":"Changes not staged for commit:","c":""},{"k":"out","t":"  (use \"git add <file>...\" to update what will be committed)","c":"d"},{"k":"out","t":"  (use \"git restore <file>...\" to discard changes in working directory)","c":"d"},{"k":"out","t":"\tmodified:   index.html","c":"r"},{"k":"out","t":"","c":""},{"k":"out","t":"no changes added to commit (use \"git add\" and/or \"git commit -a\")","c":""},{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git ___ index.html"}]},"git-03q2t2":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git restore index.html"}]},"git-03q2t3":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git restore index.html"},{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git status"},{"k":"out","t":"___"}],"reveal":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git restore index.html"},{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git status"},{"k":"out","t":"On branch main","c":""},{"k":"out","t":"","c":""},{"k":"out","t":"nothing to commit, working tree clean","c":""}]},"git-03q2t4":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git status"},{"k":"out","t":"On branch main","c":""},{"k":"out","t":"","c":""},{"k":"out","t":"Changes not staged for commit:","c":""},{"k":"out","t":"  (use \"git add <file>...\" to update what will be committed)","c":"d"},{"k":"out","t":"  (use \"git restore <file>...\" to discard changes in working directory)","c":"d"},{"k":"out","t":"\tmodified:   index.html","c":"r"},{"k":"out","t":"","c":""},{"k":"out","t":"no changes added to commit (use \"git add\" and/or \"git commit -a\")","c":""}]},"git-03q2t5":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git restore index.htm"},{"k":"out","t":"error: pathspec 'index.htm' did not match any file(s) known to git","c":"e"}]}};
+const GQ_REAL = {"git-03q2t1":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git status"},{"k":"out","t":"On branch main","c":""},{"k":"out","t":"","c":""},{"k":"out","t":"Changes not staged for commit:","c":""},{"k":"out","t":"  (use \"git add <file>...\" to update what will be committed)","c":"d"},{"k":"out","t":"  (use \"git restore <file>...\" to discard changes in working directory)","c":"d"},{"k":"out","t":"\tmodified:   index.html","c":"r"},{"k":"out","t":"","c":""},{"k":"out","t":"no changes added to commit (use \"git add\" and/or \"git commit -a\")","c":""},{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git ___ index.html"}],"reveal":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git status"},{"k":"out","t":"On branch main","c":""},{"k":"out","t":"","c":""},{"k":"out","t":"Changes not staged for commit:","c":""},{"k":"out","t":"  (use \"git add <file>...\" to update what will be committed)","c":"d"},{"k":"out","t":"  (use \"git restore <file>...\" to discard changes in working directory)","c":"d"},{"k":"out","t":"\tmodified:   index.html","c":"r"},{"k":"out","t":"","c":""},{"k":"out","t":"no changes added to commit (use \"git add\" and/or \"git commit -a\")","c":""},{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git restore index.html"}]},"git-03q2t2":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git restore index.html"}]},"git-03q2t3":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git restore index.html"},{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git status"},{"k":"out","t":"___"}],"reveal":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git restore index.html"},{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git status"},{"k":"out","t":"On branch main","c":""},{"k":"out","t":"","c":""},{"k":"out","t":"nothing to commit, working tree clean","c":""}]},"git-03q2t4":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git status"},{"k":"out","t":"On branch main","c":""},{"k":"out","t":"","c":""},{"k":"out","t":"Changes not staged for commit:","c":""},{"k":"out","t":"  (use \"git add <file>...\" to update what will be committed)","c":"d"},{"k":"out","t":"  (use \"git restore <file>...\" to discard changes in working directory)","c":"d"},{"k":"out","t":"\tmodified:   index.html","c":"r"},{"k":"out","t":"","c":""},{"k":"out","t":"no changes added to commit (use \"git add\" and/or \"git commit -a\")","c":""}]},"git-03q2t5":{"term":[{"k":"cmd","p":"~/Desktop/sayt (main) $","t":"git restore index.htm"},{"k":"out","t":"error: pathspec 'index.htm' did not match any file(s) known to git","c":"e"}]}};
 QS.forEach((q) => Object.assign(q, GQ_REAL[q.id]));
 gqAutoVis(QS);
 export default function GitTest03Q2t4(props) { return <><style>{GQ_CSS}</style><AqTest Q={QS[3]} {...props} /></>; }

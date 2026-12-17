@@ -4,14 +4,14 @@ const AF = Object.getPrototypeOf(async function () {}).constructor;
 const step = (name, body, shot) => ({ name, shot: shot === undefined ? name.split(':')[0] + '-done' : shot, run: new AF('qa', body) });
 const STEPS = [
   step('вопрос: выбор и «Tekshirish»', `
-    await qa.waitFor(() => qa.q('.aq-opt[data-v="1"]'), 30000, 'варианты');
+    await qa.waitFor(() => qa.q('.aq-opt[data-v="2"]'), 30000, 'варианты');
     qa.expect(!!qa.q('.quiz-shell-check:disabled'), '«Tekshirish» платформы закрыта до выбора');
-    await qa.click('.aq-opt[data-v="1"]', 'вариант B');
+    await qa.click('.aq-opt[data-v="2"]', 'вариант C');
     await qa.waitFor(() => qa.q('.quiz-shell-check:not(:disabled)'), 5000, '«Tekshirish» открылась (onReady)');
     qa.expect(!qa.qa('.aq button').some((b) => !b.matches('.aq-opt') && !b.closest('.aq-doc')), 'своей кнопки у теста нет');
     await qa.click('.quiz-shell-check', 'Tekshirish');
     await qa.waitFor(() => qa.q('.aq-fb'), 5000, 'ответ засчитан');
-    qa.expect(!!qa.q('.aq-fb.is-ok') && !!qa.q('.aq-opt[data-v="1"].is-ok'), '«Barakalla!», вариант зелёный');
+    qa.expect(!!qa.q('.aq-fb.is-ok') && !!qa.q('.aq-opt[data-v="2"].is-ok'), '«Barakalla!», вариант зелёный');
     qa.expect(qa.qa('.aq-opt:not(:disabled)').length === 0, 'вторая попытка невозможна');`),
   step('завершение один раз', `
     await qa.waitFor(() => qa.q('.quiz-shell-next'), 5000, '«Keyingisi» платформы'); await qa.click('.quiz-shell-next', 'Keyingisi');

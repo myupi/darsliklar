@@ -166,6 +166,12 @@ for (const t of topics) {
       if (q.blank) { const last = lines.map((x) => x.k).lastIndexOf('cmd'); lines = lines.slice(0, last + 1); lines[last] = Object.assign({}, lines[last], { t: q.blank }); }
       if (q.run && q.run.length) {
         out.term = lines;
+        // 16.12.2026 (отчёт проверки, п. 25): после верного ответа «?» в команде заменяется верным вариантом и виден ответ Git.
+        if (q.blank && !q.hide && !q.hidePrompt) {
+          const fill = q.blank.replace('___', (q.opts || q.uz.opts)[q.correct]);
+          const r = G.gkRun(p.before, fill); const last = lines.length - 1;
+          out.reveal = lines.slice(0, last).concat([Object.assign({}, lines[last], { t: fill })]).concat(r.out.map((x) => Object.assign({ k: 'out' }, x)));
+        }
         if (q.hide) {
           const o = p.outs[p.outs.length - 1];
           out.term = lines.slice(0, o.at).concat([{ k: 'out', t: '___' }]).concat(lines.slice(o.at + o.n));

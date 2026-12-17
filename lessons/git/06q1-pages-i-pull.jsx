@@ -6932,9 +6932,9 @@ const TX = {
  "s2": {
   "steps": [
    {
-    "uz": "GitHub'da tekin xizmat bor: GitHub Pages. U repozitoriy fayllaridan haqiqiy sayt yasaydi. Settings, ya'ni sozlamalar degani, keyin Pages.",
-    "ru": "На GitHub есть бесплатный сервис — GitHub Pages. Он делает из файлов репозитория настоящий сайт. Settings, то есть настройки, потом Pages.",
-    "en": "GitHub has a free service: GitHub Pages. It turns a repository's files into a real site. Settings, then Pages."
+    "uz": "GitHub'da tekin xizmat bor: GitHub Pages. U ochiq, Public repozitoriydan haqiqiy sayt yasaydi. Settings, ya'ni sozlamalar, keyin Pages.",
+    "ru": "На GitHub есть бесплатный сервис — GitHub Pages. Он делает сайт из открытого, Public, репозитория. Settings, то есть настройки, потом Pages.",
+    "en": "GitHub has a free service: GitHub Pages. It makes a real site from a public repository. Settings, then Pages."
    },
    {
     "uz": "main branch va bosh papka, keyin Save.",
@@ -7009,9 +7009,9 @@ const TX = {
     "en": "If we open the link right away, the site is still the old one. Look, the sign is yellow: GitHub is rebuilding the site."
    },
    {
-    "uz": "Bir daqiqadan keyin belgi yashil. Sahifani yangilaymiz: yangilik joyida! Eslab qoling: sayt faqat push dan keyin yangilanadi.",
-    "ru": "Через минуту значок зелёный. Обновляем страницу — новость на месте! Запомни: сайт обновляется только после push.",
-    "en": "A minute later the sign is green. We refresh the page, and the news is there! Remember: the site only updates after push."
+    "uz": "Bir necha daqiqada, ba'zan o'n daqiqagacha, belgi yashil bo'ladi. Sahifani yangilaymiz: yangilik joyida! Sayt faqat push dan keyin yangilanadi.",
+    "ru": "Через несколько минут, иногда до десяти, значок станет зелёным. Обновляем страницу — новость на месте! Сайт обновляется только после push.",
+    "en": "In a few minutes, sometimes up to ten, the sign turns green. We refresh the page, and the news is there! The site updates only after a push."
    }
   ]
  },
@@ -7028,9 +7028,9 @@ const TX = {
     "en": "Not quite: Pages looks for index.html in the root folder. If it’s in another folder, you get 404, page not found."
    },
    "R2": {
-    "uz": "Oz qoldi! Windows katta va kichik harfni kechiradi, internetdagi sayt esa kechirmaydi. Rasm buziladi.",
-    "ru": "Почти! Windows прощает разницу между заглавными и маленькими буквами, а сайт в интернете — нет. Картинка сломается.",
-    "en": "Almost! Windows forgives the difference between capital and small letters, but a site on the internet doesn’t. The picture breaks."
+    "uz": "Oz qoldi! Kompyuteringiz katta va kichik harfni kechiradi, internetdagi sayt esa kechirmaydi. Rasm buziladi.",
+    "ru": "Почти! Твой компьютер прощает разницу между заглавными и маленькими буквами, а сайт в интернете — нет. Картинка сломается.",
+    "en": "Almost! Your computer forgives the difference between capital and small letters, but a site on the internet doesn’t. The picture breaks."
    },
    "R3": {
     "uz": "Unday emas: commit kompyuterda qoldi. push qilinmaguncha sayt eski.",
@@ -7092,9 +7092,9 @@ const TX = {
  },
  "s8": {
   "say": {
-   "uz": "Endi o'zingiz: saytga bitta yangilik qo'shing va uni internetda chiqaring. Keyin havolani ochib tekshiring.",
-   "ru": "Теперь сам: добавь на сайт новинку и опубликуй её. Потом открой ссылку и проверь.",
-   "en": "Now on your own: add something new to the site and publish it. Then open the link and check."
+   "uz": "Endi o'zingiz: pastdagi tugma bilan saytga bitta yangilik qo'shing va uni internetda chiqaring. Keyin havolani ochib tekshiring.",
+   "ru": "Теперь сам: добавь на сайт новинку кнопкой внизу и опубликуй её. Потом открой ссылку и проверь.",
+   "en": "Now on your own: add something new to the site with a button below and publish it. Then open the link and check."
   },
   "check": [
    {
@@ -9366,6 +9366,29 @@ function useKzTransition(screenKey) {
   }, [screenKey]);
   return go;
 }
+// Озвучка курса Git (16.12.2026, повторная проверка): флаги команд звучат словами — «-m» → «minus m», «--oneline» → «minus minus
+// oneline»; знак «->» (HEAD -> main) — одним словом «strelka / стрелка / arrow»; «cd..» — «cd, nuqta nuqta». На экране текст прежний.
+const gkSayBase = spokenHtml;
+// eslint-disable-next-line no-func-assign
+spokenHtml = (text, lang) => {
+  const mn = { uz: 'minus', ru: 'минус', en: 'minus' }[lang] || 'minus';
+  const ar = { uz: 'strelka', ru: 'стрелка', en: 'arrow' }[lang] || 'arrow';
+  const dd = { uz: 'nuqta nuqta', ru: 'точка точка', en: 'dot dot' }[lang] || 'dot dot';
+  let t = String(text || '');
+  t = t.replace(/\s*->\s*/g, ' ' + ar + ' ');
+  t = t.replace(/\bcd\s*\.\.(?=\s|$|[,.!?»”])/g, 'cd ' + dd);
+  t = t.replace(/(^|[\s«“"(])--([a-z][a-z-]*)/g, (all, p0, w) => p0 + mn + ' ' + mn + ' ' + w.replace(/-/g, ' '));
+  t = t.replace(/(^|[\s«“"(])-([a-z])(?![\w-])/g, (all, p0, w) => p0 + mn + ' ' + w);
+  const dt = { uz: 'nuqta', ru: 'точка', en: 'dot' }[lang] || 'dot';
+  t = t.replace(/(^|[\s«“"(])\.git\b/g, (all, p0) => p0 + dt + ' git');
+  const sl = { uz: 'qiya chiziq', ru: 'косая черта', en: 'slash' }[lang] || 'slash';
+  t = t.replace(/([A-Za-z0-9])\/(?=[A-Za-z0-9])/g, '$1 ' + sl + ' ');
+  // имена файлов и слово HTML — одинаково во всех репликах: «index nuqta eych-ti-em-el», «style nuqta css»
+  const hw = lang === 'uz' ? 'eych-ti-em-el' : 'HTML';
+  t = t.replace(/\b([A-Za-z0-9_-]+)\.(html|css|png|jpg|txt)\b/g, (all, n, e) => n + ' ' + dt + ' ' + (e === 'html' ? hw : e));
+  if (lang === 'uz') t = t.replace(/\bhtml\b/gi, hw);
+  return gkSayBase(t, lang);
+};
 // =============================================================================
 // УЧЕБНЫЙ GIT КУРСА «GIT И GITHUB» (12.12.2026) — честная модель терминала Git Bash в VS Code, папок, Git и GitHub.
 // Чистые функции без React: gkRun(S, строка) → { S, out, code, cmd }. S не меняется — возвращается новое состояние.
@@ -9562,6 +9585,21 @@ function gkDiffLines(a, b) {
   while (i < n) { out.push({ k: '-', t: a[i] }); i += 1; }
   while (j < m) { out.push({ k: '+', t: b[j] }); j += 1; }
   return out;
+}
+// Сводка изменений как у настоящего Git (16.12.2026, отчёт проверки, п. 64): « 1 file changed, 2 insertions(+), 1 deletion(-)».
+function gkStat(before, after) {
+  before = before || {}; after = after || {};
+  const ps = Object.keys(Object.assign({}, before, after)).filter((p) => !gkSame(before[p], after[p])).sort();
+  let ins = 0; let del = 0; const per = [];
+  ps.forEach((p) => {
+    const A = Array.isArray(before[p]) ? before[p] : []; const B = Array.isArray(after[p]) ? after[p] : [];
+    const d = gkDiffLines(A, B); const pl = d.filter((x) => x.k === '+').length; const mi = d.filter((x) => x.k === '-').length;
+    ins += pl; del += mi; per.push({ p, pl, mi, add: !(p in before), rm: !(p in after) });
+  });
+  const parts = [' ' + ps.length + ' file' + (ps.length === 1 ? '' : 's') + ' changed'];
+  if (ins) parts.push(ins + ' insertion' + (ins === 1 ? '' : 's') + '(+)');
+  if (del) parts.push(del + ' deletion' + (del === 1 ? '' : 's') + '(-)');
+  return { n: ps.length, ins, del, per, line: parts.join(', ') };
 }
 // Вывод git diff для набора путей: строки терминала.
 function gkDiffOut(paths, from, to) {
@@ -9780,9 +9818,10 @@ function gkCommit(S, A, rp) {
   C.au = S.cfg.name;
   R.commits[C.id] = C; R.order.push(C.id);
   const root = !gkHeadId(R);
-  const n = root ? Object.keys(R.idx).length : st.staged.length;
+  const prev = root ? {} : R.commits[par[0]].snap;
+  const stat = gkStat(prev, C.snap);
   R.br[R.head] = C.id; R.merging = null;
-  return { out: [gkO('[' + R.head + (root ? ' (root-commit)' : '') + ' ' + C.id + '] ' + msg), gkO(' ' + n + ' file' + (n === 1 ? '' : 's') + ' changed')], code: 0, commit: C.id };
+  return { out: [gkO('[' + R.head + (root ? ' (root-commit)' : '') + ' ' + C.id + '] ' + msg), gkO(stat.line)].concat(stat.per.filter((x) => x.add).map((x) => gkO(' create mode 100644 ' + x.p))), code: 0, commit: C.id };
 }
 function gkLog(S, A, rp) {
   const R = rp.R;
@@ -9928,7 +9967,9 @@ function gkMergeInto(S, rp, other, name, opt) {
     const snap = R.commits[other].snap;
     const ch = Object.keys(Object.assign({}, before, snap)).filter((p) => !gkSame(before[p], snap[p]));
     R.br[R.head] = other; R.idx = gkCopy(snap); gkSetWork(S, rp, Object.assign(gkUntracked(S, rp), gkCopy(snap)));
-    return { out: [gkO('Updating ' + (head || '0000000') + '..' + other), gkO('Fast-forward')].concat(ch.map((p) => gkO(' ' + p + ' | changed', 'd'))), code: 0, ff: true };
+    const stat = gkStat(before, snap);
+    const w = Math.max(...stat.per.map((x) => x.p.length), 1);
+    return { out: [gkO('Updating ' + (head || '0000000') + '..' + other), gkO('Fast-forward')].concat(stat.per.map((x) => gkO(' ' + x.p.padEnd(w) + ' | ' + (x.pl + x.mi) + ' ' + '+'.repeat(x.pl) + '-'.repeat(x.mi), 'd')), [gkO(stat.line, 'd')]), code: 0, ff: true, files: ch };
   }
   const base = gkBase(R.commits, head, other);
   const bs = base ? R.commits[base].snap : {}; const os = before; const ts = R.commits[other].snap;
@@ -9940,7 +9981,7 @@ function gkMergeInto(S, rp, other, name, opt) {
     if (!(p in ts) && gkSame(bs[p], os[p]) && p in bs) return; // удалён в той ветке
     res[p] = m.c;
     if (!gkSame(bs[p], os[p]) && !gkSame(bs[p], ts[p])) out.push(gkO('Auto-merging ' + p));
-    if (m.conflict) { conf.push(p); out.push(gkO('CONFLICT (content): Merge conflict in ' + p, 'r')); }
+    if (m.conflict) { conf.push(p); out.push(gkO('CONFLICT (content): Merge conflict in ' + p)); }
   });
   // commit слияния без -m: Git Bash открыл бы редактор (vim) — в курсе пишем с -m
   if (!conf.length && o.ed && !o.msg) return { out: [gkO('hint: Waiting for your editor to close the file...', 'd')], code: 1, editor: true };
@@ -10018,7 +10059,9 @@ function gkPush(S, A, rp) {
   Object.keys(R.commits).forEach((id) => { if (gkAnc(R.commits, loc)[id]) hub.commits[id] = gkCopy(R.commits[id]); });
   hub.br[br] = loc;
   if (hub.pages && hub.pages.br === br) hub.pages = Object.assign({}, hub.pages, { next: loc, state: 'building' });
-  const out = [gkO('Enumerating objects: done.', 'd'), gkO('Writing objects: 100%, done.', 'd'), gkO('To ' + url)];
+  const nNew = Object.keys(R.commits).filter((id) => gkAnc(R.commits, loc)[id] && !(rem && gkAnc(R.commits, rem)[id])).length;
+  const nObj = Math.max(3, nNew * 3);
+  const out = [gkO('Enumerating objects: ' + nObj + ', done.', 'd'), gkO('Writing objects: 100% (' + nObj + '/' + nObj + '), done.', 'd'), gkO('To ' + url)];
   out.push(gkO(rem ? '   ' + rem + '..' + loc + '  ' + br + ' -> ' + br : ' * [new branch]      ' + br + ' -> ' + br));
   if (u) out.push(gkO("branch '" + br + "' set up to track 'origin/" + br + "'."));
   return { out, code: 0, pushed: br, newBranch: !rem };
@@ -10060,7 +10103,8 @@ function gkClone(S, A) {
   gkPut(S.fs, at.concat('.git'), Object.assign(gkDir(), { git: true }));
   S.repos[at.join('/')] = R;
   gkSetWork(S, { root: at, R }, gkCopy(R.idx));
-  return { out: [gkO("Cloning into '" + dir + "'..."), gkO('remote: Enumerating objects: done.', 'd'), gkO('Receiving objects: 100%, done.', 'd')], code: 0, cloned: dir };
+  const nObj = Math.max(3, R.order.length * 3);   // как у настоящего Git: число объектов (примерно по три на commit)
+  return { out: [gkO("Cloning into '" + dir + "'..."), gkO('remote: Enumerating objects: ' + nObj + ', done.', 'd'), gkO('Receiving objects: 100% (' + nObj + '/' + nObj + '), done.', 'd')], code: 0, cloned: dir };
 }
 
 // ── Главный вход ─────────────────────────────────────────────────────────────

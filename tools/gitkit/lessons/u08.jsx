@@ -72,7 +72,8 @@ function whyMerge(line, res, S0) {
 }
 const isGit = (res, sub) => !res.code && res.argv && res.argv[0] === 'git' && res.argv[1] === sub;
 const KT = () => onBr(B0(), 'katta-sarlavha', BIGT, 'Big title');
-const KB = () => gkHist(onBr(B0(), 'katta-tugma', BTN, 'Big button'), ['git switch main']).S;
+// 16.12.2026 (повторная проверка): начинаем на самой ветке katta-tugma — первое условие «main ustidasiz» не горит до действия.
+const KB = () => onBr(B0(), 'katta-tugma', BTN, 'Big button');
 let KB_TIP = null;
 
 const SCREENS = gkScreens([

@@ -1,7 +1,7 @@
 // Тексты Урока 1 курса «Git и GitHub» — дословно из решения docs/resheniya-git/urok-01/02-redaktor.md (раздел 3) и
 // 03-reshenie.md. Подписи заданий (eyebrow, ask, askDone), которых в решении нет, — короткие, по смыслу экрана.
 const M = {
-  m1: L3("Sayt ochildi", 'Сайт создан', 'Site created'),
+  m1: L3("Sayt yaratildi", 'Сайт создан', 'Site created'),
   m2: L3("Menyu qo'shildi", 'Добавлено меню', 'Menu added'),
   m3: L3("Rasm qo'shildi", 'Добавлено фото', 'Photo added'),
   m4: L3("Rang o'zgardi", 'Изменён цвет', 'Colour changed'),
@@ -39,18 +39,18 @@ const C = {
       L3("Endi boshqacha: papka bitta, nusxalar o'rniga Git ishlaydi. U saytning tarixini saqlaydi, xuddi vaqt mashinasidek.",
         'Теперь по-другому: папка одна, а вместо копий работает Git. Он хранит историю сайта — как машина времени.',
         "Now it's different: one folder, and Git works instead of copies. It keeps the site's history, like a time machine."),
-      L3("Sayt tayyor bo'lganda, Git uning suratini olib qo'yadi. Bunday surat commit deyiladi. Commit, ya'ni saqlangan versiya degani. Har bir commit o'z nomi bilan saqlanadi: mana, «Sayt ochildi».",
+      L3("Sayt tayyor bo'lganda, Git uning suratini olib qo'yadi. Bu surat commit, ya'ni saqlangan versiya degani. Har bir commit o'z nomi bilan saqlanadi: mana, «Sayt yaratildi».",
         'Когда сайт готов, Git делает его снимок. Такой снимок называется commit. Commit — это сохранённая версия. Каждый commit хранится со своей подписью: вот, «Сайт создан».',
         'When the site is ready, Git takes a snapshot of it. That snapshot is called a commit. A commit is a saved version. Each commit is kept with its own message: here, “Site created”.'),
       L3("Menyu qo'shdik: yana bitta commit, «Menyu qo'shildi». Oldingi doiracha joyida qoldi.",
         'Добавили меню — ещё один commit, «Добавлено меню». Прежний кружок остался на месте.',
         'We added a menu: one more commit, “Menu added”. The earlier circle stayed in place.'),
-      L3("Rangni o'zgartirdik: uchinchi commit. Eskisi chapda, yangisi o'ngda. Bu saytning tarixi.",
-        'Поменяли цвет — третий commit. Старые слева, новые справа. Это история сайта.',
-        "We changed the colour: the third commit. Older on the left, newer on the right. This is the site's history."),
-      L3("Eng qizig'i shu: istalgan doirachaga qaytish mumkin. Mana, birinchi versiya, xuddi o'sha kundagidek. Hech narsa yo'qolmagan!",
-        'А самое интересное: можно вернуться к любому кружку. Вот первая версия — точно такая, как в тот день. Ничего не пропало!',
-        'And here’s the best part: you can go back to any circle. Here’s the first version, exactly as it was that day. Nothing is lost!')
+      L3("Rasm qo'shdik, keyin rangni o'zgartirdik: yana ikkita commit. Eskisi chapda, yangisi o'ngda. Bu saytning tarixi. Voy, oxirgisida menyu yo'qolibdi!",
+        'Добавили фото, потом поменяли цвет — в истории ещё два кружка. Старые слева, новые справа. Это история сайта. Ой, в последнем пропало меню!',
+        "We added a photo, then changed the colour: two more commits. Older on the left, newer on the right. This is the site's history. Oops, the menu is gone in the last one!"),
+      L3("Hechqisi yo'q, eng qizig'i shu: istalgan doirachaga qaytish mumkin. Mana, birinchi versiya, xuddi o'sha kundagidek. Hech narsa yo'qolmagan!",
+        'Не страшно, ведь самое интересное: можно вернуться к любому кружку. Вот первая версия — точно такая, как в тот день. Ничего не пропало!',
+        'No worries, here’s the best part: you can go back to any circle. Here’s the first version, exactly as it was that day. Nothing is lost!')
     ],
     help: [
       L3("O'ngdagi tarix chizig'iga qarang: har bir doiracha bitta commit.", 'Смотри на линию истории справа: каждый кружок — один commit.', 'Look at the history line on the right: each circle is one commit.'),
@@ -112,12 +112,12 @@ const C = {
       change: L3("o'zgarish", 'изменения', 'changes'),
       asdf: L3('asdf', 'asdf', 'asdf'),
       good: L3("Aloqa bo'limi qo'shildi", 'Добавлен раздел «Контакты»', 'Added the Contact section'),
-      newver: L3("yangi versiya", 'новая версия', 'new version')
+      newver: L3("Saytga yana nimadir qo'shildi", 'На сайт добавили ещё кое-что', 'Added something else to the site')
     },
     no: {
       change: L3("Unday emas: har bir commit o'zi o'zgarish-ku. Bir oydan keyin bu nomdan nima o'zgarganini bilib bo'lmaydi.", 'Не так: любой commit — это изменение. Через месяц по этой подписи не понять, что поменялось.', 'Not quite: every commit is a change. A month from now, this message won’t tell you what changed.'),
       asdf: L3("Hechqisi yo'q! Lekin bu shunchaki harflar. Ular hech narsa aytmaydi.", 'Ничего! Но это просто буквы — они ничего не говорят.', 'No problem! But these are just letters; they don’t say anything.'),
-      newver: L3("Oz qoldi! Har bir commit yangi versiya. Aynan nima qo'shildi?", 'Почти! Каждый commit — новая версия. А что именно добавилось?', 'Almost! Every commit is a new version. What exactly was added?')
+      newver: L3("Hechqisi yo'q! Bu nomdan nima qo'shilgani bilinmaydi. Aynan nima qo'shildi?", 'Почти! По этой подписи не понять, что добавили. А что именно добавилось?', 'Almost! This message doesn’t say what was added. What exactly was added?')
     },
     right: L3("Ajoyib! Nomdan darrov bilinadi: «Aloqa» bo'limi qo'shilgan. Yaxshi nom nima o'zgarganini aytadi.", 'Отлично! По подписи сразу ясно: добавлен раздел «Контакты». Хорошая подпись говорит, что изменилось.', 'Great! The message tells you right away: the Contact section was added. A good message says what changed.')
   },
@@ -167,7 +167,7 @@ const C = {
       { q: L3("Loyihani do'stlarga ko'rsatish mumkin", 'Можно показать проект друзьям', 'You can show the project to friends'), a: 'github',
         no: L3("Oz qoldi! Git faqat sizning kompyuteringizda. Do'stlar loyihani GitHub saytida ko'radi.", 'Почти! Git — только на твоём компьютере. Друзья увидят проект на GitHub.', 'Almost! Git lives only on your computer. Friends see the project on GitHub.') },
       { q: L3("Kompyuter buzilsa ham, loyiha nusxasi saqlanib qoladi", 'Даже если компьютер сломается, копия проекта сохранится', 'Even if the computer breaks, a copy of the project is kept'), a: 'github',
-        no: L3("Oz qoldi! Git kompyuter ichida, u kompyuter bilan birga buziladi. Nusxa internetda, GitHub saytida qoladi.", 'Почти! Git внутри компьютера — сломается вместе с ним. Копия останется в интернете, на GitHub.', 'Almost! Git is inside the computer, so it breaks along with it. The copy stays on the internet, on GitHub.') }
+        no: L3("Hechqisi yo'q! Git kompyuter ichida, u kompyuter bilan birga buziladi. Nusxa internetda, GitHub saytida qoladi.", 'Почти! Git внутри компьютера — сломается вместе с ним. Копия останется в интернете, на GitHub.', 'Almost! Git is inside the computer, so it breaks along with it. The copy stays on the internet, on GitHub.') }
     ],
     right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r!", 'Здорово!', 'Awesome!'), L3("Ajoyib, hammasini topdingiz!", 'Отлично, всё угадал!', 'Great, you got them all!')]
   },

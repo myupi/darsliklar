@@ -37,14 +37,14 @@ const TX = {
     "en": "Git: Already up to date"
    },
    {
-    "uz": "Branch o'chib ketadi",
-    "ru": "Ветка удалится",
-    "en": "The branch is deleted"
+    "uz": "dizayn branchi o'chib ketadi",
+    "ru": "Ветка dizayn удалится",
+    "en": "The dizayn branch is deleted"
    },
    {
-    "uz": "Qizil xabar",
-    "ru": "Красная ошибка",
-    "en": "A red error"
+    "uz": "Qizil xato xabari chiqadi",
+    "ru": "Появится красное сообщение об ошибке",
+    "en": "A red error message appears"
    }
   ],
   "askDone": {
@@ -97,9 +97,9 @@ const TX = {
     "en": "Now a trickier case. While we worked on dizayn, a new commit landed on main too: a footer at the bottom of the site."
    },
    {
-    "uz": "Bu safar Git ikkalasini birlashtiradigan yangi commit yasaydi va nom so'raydi. Muharrir ochilmasin deb, minus m bilan yozamiz.",
-    "ru": "На этот раз Git делает новый commit, который соединяет обе, и просит подпись. Чтобы не открылся редактор, пишем с минус m.",
-    "en": "This time Git makes a new commit that joins both, and it asks for a message. So the editor doesn’t open, we write it with minus m."
+    "uz": "Bu safar Git ikkalasini birlashtiradigan yangi commit yasaydi va nom so'raydi. Minus m bilan yozamiz, shunda muharrir ochilmaydi.",
+    "ru": "На этот раз Git делает новый commit, который соединяет обе, и просит подпись. Пишем с минус m, тогда редактор не откроется.",
+    "en": "This time Git makes a new commit that joins both, and it asks for a message. We write it with minus m, so the editor doesn’t open."
    },
    {
     "uz": "Mana, yangi doiracha: unga ikkita strelka keladi, biri main tomondan, biri dizayn tomondan. Saytda qora fon ham, futer ham bor.",
@@ -121,7 +121,7 @@ const TX = {
     "en": "Not quite: standing on dizayn, there’s nothing to bring in from dizayn."
    },
    "R2": {
-    "uz": "Oz qoldi! merge branchni o'chirmaydi. Ikkalasi ham ro'yxatda qoladi.",
+    "uz": "Hechqisi yo'q! merge branchni o'chirmaydi. Ikkalasi ham ro'yxatda qoladi.",
     "ru": "Почти! merge ветку не удаляет. Обе остаются в списке.",
     "en": "Almost! merge doesn’t delete the branch. Both stay on the list."
    },
@@ -223,9 +223,9 @@ const TX = {
  },
  "s7": {
   "say": {
-   "uz": "Endi o'zingiz: o'tgan darsdagi tajribangizni ishlab turgan saytga olib keling va branchni tozalang.",
-   "ru": "Теперь сам: принеси свой эксперимент с прошлого урока на рабочий сайт и убери ветку.",
-   "en": "Now on your own: bring your experiment from the last lesson onto the working site and clean up the branch."
+   "uz": "Endi o'zingiz! Siz katta-tugma degan tayyor branch ustidasiz: unda tugma kattaroq. Uni ishlab turgan saytga olib keling va branchni o'chiring.",
+   "ru": "Теперь сам! Ты на готовой ветке katta-tugma: в ней кнопка больше. Принеси её на рабочий сайт и удали ветку.",
+   "en": "Now on your own! You’re on a ready branch called katta-tugma: the button is bigger there. Bring it onto the working site and delete the branch."
   },
   "check": [
    {
@@ -291,9 +291,9 @@ const TX = {
     "en": "At the start I said merge works wherever you type it. Now we know that’s not true. merge brings another branch into the current one. That’s why we switch to main first."
    },
    {
-    "uz": "Demak, switch main, keyin merge, oxirida branch minus d. Lekin ikkala branch ham aynan bitta qatorni o'zgartirgan bo'lsa-chi? Git qaysi birini tanlaydi? Keyingi darsda!",
-    "ru": "Итак: switch main, потом merge, в конце branch минус d. А если обе ветки поменяли одну и ту же строку? Что выберет Git? На следующем уроке!",
-    "en": "So: switch main, then merge, and finally branch minus d. But what if both branches changed the very same line? Which one will Git choose? In the next lesson!"
+    "uz": "Demak, switch main, keyin merge, oxirida git branch, minus d. Lekin ikkala branch ham aynan bitta qatorni o'zgartirgan bo'lsa-chi? Git qaysi birini tanlaydi? Keyingi darsda!",
+    "ru": "Итак: switch main, потом merge, в конце git branch, минус d. А если обе ветки поменяли одну и ту же строку? Что выберет Git? На следующем уроке!",
+    "en": "So: switch main, then merge, and finally git branch, minus d. But what if both branches changed the very same line? Which one will Git choose? In the next lesson!"
    }
   ],
   "roles": [

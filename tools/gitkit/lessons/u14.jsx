@@ -369,7 +369,7 @@ function PrDesk14({ term }) {
 const CARDS8 = [
   { label: P('Galereya menyusi', 'Меню с галереей', 'Gallery menu'), act: MENU2 },
   { label: P('Aloqa', 'Контакты', 'Contacts'), act: ALOQA },
-  { label: P('Futer', 'Подвал', 'Footer'), act: FOOT },
+  { label: P('Footer', 'Подвал', 'Footer'), act: FOOT },
   { label: P('Yangi rang', 'Новый цвет', 'New colour'), act: RANG }
 ];
 // S6: шаги Vercel в карточках порядка

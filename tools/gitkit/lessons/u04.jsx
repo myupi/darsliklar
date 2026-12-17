@@ -53,23 +53,23 @@ const C = gkC(TX, {
       P("Maktab kompyuterida git add qildik. Sariq yozuv: warning, ya'ni ogohlantirish degani. Bu xato emas, fayl baribir qutiga tushdi.",
         'На школьном компьютере сделали git add. Жёлтая надпись: warning, то есть предупреждение. Это не ошибка, файл всё равно попал в коробку.',
         "On the school computer we ran git add. A yellow line: a warning. It's not an error, the file still went into the box."),
-      P("Endi commit, va Git to'xtadi: Author identity unknown, ya'ni muallif noma'lum degani. Git o'zi yozdi: git config kerak. Ularni yozamiz.",
-        'Теперь commit, и Git остановился: Author identity unknown, то есть автор неизвестен. Git сам написал: нужен git config. Пишем.',
-        'Now the commit, and Git stopped: Author identity unknown. Git itself wrote that git config is needed. We type it.'),
+      P("Endi commit, va Git to'xtadi: Author identity unknown, ya'ni muallif noma'lum. git config har bir kompyuterda bir marta yoziladi, bu yerda hali yo'q. Yozamiz.",
+        'Теперь commit, и Git остановился: Author identity unknown, автор неизвестен. git config пишут один раз на каждом компьютере, а здесь его нет. Пишем.',
+        "Now the commit, and Git stopped: Author identity unknown. git config is set once on each computer, and this one doesn't have it. We type it."),
       P("Saqlandi! Sariq warning ishni to'xtatmaydi. Git to'xtasa, xabarni oxirigacha o'qing: ko'pincha yo'lni o'zi aytadi.",
         'Сохранено! Жёлтый warning не мешает. Если Git остановился, дочитай сообщение: часто он сам подсказывает путь.',
         "Saved! A yellow warning doesn't stop you. If Git stops, read the message to the end: it often shows the way.")
     ],
     help: [
-      P("Sariq yozuv ogohlantirish degani: Windows qator oxirini o'zicha yozadi. fatal so'zi esa Git to'xtaganini bildiradi.",
-        'Жёлтая надпись — предупреждение: Windows по-своему пишет конец строки. Слово fatal — Git остановился.',
-        'A yellow line is a warning: Windows writes line endings its own way. The word fatal means Git stopped.'),
+      P("Sariq yozuv ogohlantirish degani: ishni to'xtatmaydi. fatal so'zi esa Git to'xtaganini bildiradi.",
+        'Жёлтая надпись — предупреждение: работе она не мешает. Слово fatal — Git остановился.',
+        "A yellow line is a warning: it doesn't stop the work. The word fatal means Git stopped."),
       P("Author identity unknown — git config user.name va user.email yozilmagan.", 'Author identity unknown — не заданы git config user.name и user.email.', 'Author identity unknown means git config user.name and user.email are not set.'),
       P("Yo'l belgisiga o'xshaydi: sariq — ehtiyot bo'l, STOP — to'xta va o'qi.", 'Как дорожные знаки: жёлтый — осторожно, STOP — остановись и прочитай.', 'Like road signs: yellow means careful, STOP means stop and read.')
     ] },
   s5: { eyebrow: P('Tartib', 'Порядок', 'Order'), ask: P('Qatorlarni bajarilish tartibida bosing', 'Нажми строки в порядке выполнения', 'Tap the lines in the order they run'),
     askDone: P("Tartib to'g'ri: Aloqa saqlandi", 'Порядок верный: Aloqa сохранена', 'The order is right: Aloqa is saved'),
-    right: P("Zo'r! Aloqa bo'limi versiya bo'lib saqlandi.", 'Здорово! Раздел Aloqa сохранён версией.', 'Great! The Aloqa section is saved as a version.') },
+    right: P("Zo'r! Aloqa bo'limi versiya bo'lib saqlandi.", 'Здорово! Раздел контактов Aloqa сохранён версией.', 'Great! The Aloqa (contacts) section is saved as a version.') },
   s6: { eyebrow: P('Tuzatamiz', 'Чиним', 'Fixing'), ask: P('Muammoli qatorni bosing', 'Нажми строку с проблемой', 'Tap the line with the problem'), askDone: P('Hamma qator ishladi', 'Все строки сработали', 'Every line worked') },
   s7: { eyebrow: P("O'z versiyangiz", 'Своя версия', 'Your own version'), ask: P("O'zgartirish tugmasini bosing va versiyani saqlang", 'Нажми «Изменить» и сохрани версию', 'Press Change and save the version'),
     askDone: P('Versiya saqlandi', 'Версия сохранена', 'The version is saved') },
@@ -183,7 +183,7 @@ const CARDS = [
 ];
 
 const SCREENS = gkScreens([
-  { id: 'h2', code: 'HOOK', kind: 'guess', init: W0, cmd: 'git commit -m "Sayt ochildi"', a: 1, view: (term, ph) => <Z term={term} typed={ph.typed} /> },
+  { id: 'h2', code: 'HOOK', kind: 'guess', init: W0, cmd: 'git commit -m "Sayt yaratildi"', a: 1, view: (term, ph) => <Z term={term} typed={ph.typed} /> },
   { id: 's1', code: 'SHOW', kind: 'show', init: W0,
     script: [{ cmd: 'git add index.html' }, { say: 0 }, { cmd: 'git add .' }, { say: 1, pose: 'point' }, { cmd: 'git commit -m "Add first version"' }, { say: 2, pose: 'cheer' }, { cmd: 'git status' }, { say: 3, pose: 'smile' }],
     view: (term) => <Z term={term} /> },

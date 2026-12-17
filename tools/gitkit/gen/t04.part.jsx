@@ -47,24 +47,24 @@ const TX = {
   ],
   "opts": [
    {
-    "uz": "Tarixda doiracha paydo bo'ladi",
-    "ru": "В истории появится кружок",
-    "en": "A circle appears in the history"
+    "uz": "Tarixda yangi doiracha paydo bo'ladi",
+    "ru": "В истории появится новый кружок",
+    "en": "A new circle appears in the history"
    },
    {
-    "uz": "Git: hech narsa qo'shilmagan, fayllar kuzatilmayapti",
-    "ru": "Git: ничего не добавлено, файлы не отслеживаются",
-    "en": "Git: nothing added, files untracked"
+    "uz": "Git: commitga hech narsa qo'shilmagan",
+    "ru": "Git: в commit ничего не добавлено",
+    "en": "Git: nothing added to the commit"
    },
    {
-    "uz": "Fayllar o'chib ketadi",
-    "ru": "Файлы удалятся",
-    "en": "The files get deleted"
+    "uz": "Papkadagi hamma fayllar o'chib ketadi",
+    "ru": "Все файлы в папке удалятся",
+    "en": "All the files in the folder get deleted"
    },
    {
-    "uz": "Qizil fatal xabari",
-    "ru": "Красное сообщение fatal",
-    "en": "A red fatal message"
+    "uz": "Qizil fatal xabari chiqadi",
+    "ru": "Появится красное сообщение fatal",
+    "en": "A red fatal message appears"
    }
   ],
   "askDone": {
@@ -81,14 +81,14 @@ const TX = {
     "en": "Saving is two steps. First, git add: it puts a file into staging, that is, the place for files of the next version. index.html turned green."
    },
    {
-    "uz": "Nuqta bilan git add papkadagi hamma narsani qo'shadi.",
-    "ru": "git add с точкой добавляет всё в папке.",
-    "en": "git add with a dot adds everything in the folder."
+    "uz": "Nuqta bilan git add papkadagi hamma narsani qo'shadi. Shuning uchun papkada parol va shaxsiy fayllar bo'lmasin.",
+    "ru": "git add с точкой добавляет всё в папке. Поэтому в папке не должно быть паролей и личных файлов.",
+    "en": "git add with a dot adds everything in the folder. So keep passwords and personal files out of it."
    },
    {
-    "uz": "Ikkinchi qadam git commit, minus m va qo'shtirnoq ichida nom. Tarixda birinchi doiracha!",
-    "ru": "Второй шаг — git commit, минус m и подпись в кавычках. В истории первый кружок!",
-    "en": "The second step is git commit, minus m and a message in quotes. The first circle in the history!"
+    "uz": "Ikkinchi qadam git commit, minus m va qo'shtirnoq ichida nom. Nomni odatda inglizcha yozishadi: Add first version, ya'ni birinchi versiya.",
+    "ru": "Второй шаг — git commit, минус m и подпись в кавычках. Подпись обычно пишут по-английски: Add first version, первая версия.",
+    "en": "The second step is git commit, minus m and a message in quotes. The message is usually in English: Add first version."
    },
    {
     "uz": "git status: hammasi saqlangan, tayyorlov qutisi yana bo'sh.",
@@ -127,7 +127,7 @@ const TX = {
     "en": "Not quite: add only puts in the file you named. The rest stay red."
    },
    "R2": {
-    "uz": "Oz qoldi! Versiyaga faqat tayyorlov qutisidagi fayl kiradi.",
+    "uz": "Hechqisi yo'q! Versiyaga faqat tayyorlov qutisidagi fayl kiradi.",
     "ru": "Почти! В версию попадает только то, что в подготовке.",
     "en": "Almost! Only what’s in staging goes into the version."
    },

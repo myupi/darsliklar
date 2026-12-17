@@ -6925,14 +6925,14 @@ const TX = {
     "en": "Git: Already up to date"
    },
    {
-    "uz": "Branch o'chib ketadi",
-    "ru": "Ветка удалится",
-    "en": "The branch is deleted"
+    "uz": "dizayn branchi o'chib ketadi",
+    "ru": "Ветка dizayn удалится",
+    "en": "The dizayn branch is deleted"
    },
    {
-    "uz": "Qizil xabar",
-    "ru": "Красная ошибка",
-    "en": "A red error"
+    "uz": "Qizil xato xabari chiqadi",
+    "ru": "Появится красное сообщение об ошибке",
+    "en": "A red error message appears"
    }
   ],
   "askDone": {
@@ -6985,9 +6985,9 @@ const TX = {
     "en": "Now a trickier case. While we worked on dizayn, a new commit landed on main too: a footer at the bottom of the site."
    },
    {
-    "uz": "Bu safar Git ikkalasini birlashtiradigan yangi commit yasaydi va nom so'raydi. Muharrir ochilmasin deb, minus m bilan yozamiz.",
-    "ru": "На этот раз Git делает новый commit, который соединяет обе, и просит подпись. Чтобы не открылся редактор, пишем с минус m.",
-    "en": "This time Git makes a new commit that joins both, and it asks for a message. So the editor doesn’t open, we write it with minus m."
+    "uz": "Bu safar Git ikkalasini birlashtiradigan yangi commit yasaydi va nom so'raydi. Minus m bilan yozamiz, shunda muharrir ochilmaydi.",
+    "ru": "На этот раз Git делает новый commit, который соединяет обе, и просит подпись. Пишем с минус m, тогда редактор не откроется.",
+    "en": "This time Git makes a new commit that joins both, and it asks for a message. We write it with minus m, so the editor doesn’t open."
    },
    {
     "uz": "Mana, yangi doiracha: unga ikkita strelka keladi, biri main tomondan, biri dizayn tomondan. Saytda qora fon ham, futer ham bor.",
@@ -7009,7 +7009,7 @@ const TX = {
     "en": "Not quite: standing on dizayn, there’s nothing to bring in from dizayn."
    },
    "R2": {
-    "uz": "Oz qoldi! merge branchni o'chirmaydi. Ikkalasi ham ro'yxatda qoladi.",
+    "uz": "Hechqisi yo'q! merge branchni o'chirmaydi. Ikkalasi ham ro'yxatda qoladi.",
     "ru": "Почти! merge ветку не удаляет. Обе остаются в списке.",
     "en": "Almost! merge doesn’t delete the branch. Both stay on the list."
    },
@@ -7111,9 +7111,9 @@ const TX = {
  },
  "s7": {
   "say": {
-   "uz": "Endi o'zingiz: o'tgan darsdagi tajribangizni ishlab turgan saytga olib keling va branchni tozalang.",
-   "ru": "Теперь сам: принеси свой эксперимент с прошлого урока на рабочий сайт и убери ветку.",
-   "en": "Now on your own: bring your experiment from the last lesson onto the working site and clean up the branch."
+   "uz": "Endi o'zingiz! Siz katta-tugma degan tayyor branch ustidasiz: unda tugma kattaroq. Uni ishlab turgan saytga olib keling va branchni o'chiring.",
+   "ru": "Теперь сам! Ты на готовой ветке katta-tugma: в ней кнопка больше. Принеси её на рабочий сайт и удали ветку.",
+   "en": "Now on your own! You’re on a ready branch called katta-tugma: the button is bigger there. Bring it onto the working site and delete the branch."
   },
   "check": [
    {
@@ -7179,9 +7179,9 @@ const TX = {
     "en": "At the start I said merge works wherever you type it. Now we know that’s not true. merge brings another branch into the current one. That’s why we switch to main first."
    },
    {
-    "uz": "Demak, switch main, keyin merge, oxirida branch minus d. Lekin ikkala branch ham aynan bitta qatorni o'zgartirgan bo'lsa-chi? Git qaysi birini tanlaydi? Keyingi darsda!",
-    "ru": "Итак: switch main, потом merge, в конце branch минус d. А если обе ветки поменяли одну и ту же строку? Что выберет Git? На следующем уроке!",
-    "en": "So: switch main, then merge, and finally branch minus d. But what if both branches changed the very same line? Which one will Git choose? In the next lesson!"
+    "uz": "Demak, switch main, keyin merge, oxirida git branch, minus d. Lekin ikkala branch ham aynan bitta qatorni o'zgartirgan bo'lsa-chi? Git qaysi birini tanlaydi? Keyingi darsda!",
+    "ru": "Итак: switch main, потом merge, в конце git branch, минус d. А если обе ветки поменяли одну и ту же строку? Что выберет Git? На следующем уроке!",
+    "en": "So: switch main, then merge, and finally git branch, minus d. But what if both branches changed the very same line? Which one will Git choose? In the next lesson!"
    }
   ],
   "roles": [
@@ -9413,6 +9413,29 @@ function useKzTransition(screenKey) {
   }, [screenKey]);
   return go;
 }
+// Озвучка курса Git (16.12.2026, повторная проверка): флаги команд звучат словами — «-m» → «minus m», «--oneline» → «minus minus
+// oneline»; знак «->» (HEAD -> main) — одним словом «strelka / стрелка / arrow»; «cd..» — «cd, nuqta nuqta». На экране текст прежний.
+const gkSayBase = spokenHtml;
+// eslint-disable-next-line no-func-assign
+spokenHtml = (text, lang) => {
+  const mn = { uz: 'minus', ru: 'минус', en: 'minus' }[lang] || 'minus';
+  const ar = { uz: 'strelka', ru: 'стрелка', en: 'arrow' }[lang] || 'arrow';
+  const dd = { uz: 'nuqta nuqta', ru: 'точка точка', en: 'dot dot' }[lang] || 'dot dot';
+  let t = String(text || '');
+  t = t.replace(/\s*->\s*/g, ' ' + ar + ' ');
+  t = t.replace(/\bcd\s*\.\.(?=\s|$|[,.!?»”])/g, 'cd ' + dd);
+  t = t.replace(/(^|[\s«“"(])--([a-z][a-z-]*)/g, (all, p0, w) => p0 + mn + ' ' + mn + ' ' + w.replace(/-/g, ' '));
+  t = t.replace(/(^|[\s«“"(])-([a-z])(?![\w-])/g, (all, p0, w) => p0 + mn + ' ' + w);
+  const dt = { uz: 'nuqta', ru: 'точка', en: 'dot' }[lang] || 'dot';
+  t = t.replace(/(^|[\s«“"(])\.git\b/g, (all, p0) => p0 + dt + ' git');
+  const sl = { uz: 'qiya chiziq', ru: 'косая черта', en: 'slash' }[lang] || 'slash';
+  t = t.replace(/([A-Za-z0-9])\/(?=[A-Za-z0-9])/g, '$1 ' + sl + ' ');
+  // имена файлов и слово HTML — одинаково во всех репликах: «index nuqta eych-ti-em-el», «style nuqta css»
+  const hw = lang === 'uz' ? 'eych-ti-em-el' : 'HTML';
+  t = t.replace(/\b([A-Za-z0-9_-]+)\.(html|css|png|jpg|txt)\b/g, (all, n, e) => n + ' ' + dt + ' ' + (e === 'html' ? hw : e));
+  if (lang === 'uz') t = t.replace(/\bhtml\b/gi, hw);
+  return gkSayBase(t, lang);
+};
 // =============================================================================
 // УЧЕБНЫЙ GIT КУРСА «GIT И GITHUB» (12.12.2026) — честная модель терминала Git Bash в VS Code, папок, Git и GitHub.
 // Чистые функции без React: gkRun(S, строка) → { S, out, code, cmd }. S не меняется — возвращается новое состояние.
@@ -9609,6 +9632,21 @@ function gkDiffLines(a, b) {
   while (i < n) { out.push({ k: '-', t: a[i] }); i += 1; }
   while (j < m) { out.push({ k: '+', t: b[j] }); j += 1; }
   return out;
+}
+// Сводка изменений как у настоящего Git (16.12.2026, отчёт проверки, п. 64): « 1 file changed, 2 insertions(+), 1 deletion(-)».
+function gkStat(before, after) {
+  before = before || {}; after = after || {};
+  const ps = Object.keys(Object.assign({}, before, after)).filter((p) => !gkSame(before[p], after[p])).sort();
+  let ins = 0; let del = 0; const per = [];
+  ps.forEach((p) => {
+    const A = Array.isArray(before[p]) ? before[p] : []; const B = Array.isArray(after[p]) ? after[p] : [];
+    const d = gkDiffLines(A, B); const pl = d.filter((x) => x.k === '+').length; const mi = d.filter((x) => x.k === '-').length;
+    ins += pl; del += mi; per.push({ p, pl, mi, add: !(p in before), rm: !(p in after) });
+  });
+  const parts = [' ' + ps.length + ' file' + (ps.length === 1 ? '' : 's') + ' changed'];
+  if (ins) parts.push(ins + ' insertion' + (ins === 1 ? '' : 's') + '(+)');
+  if (del) parts.push(del + ' deletion' + (del === 1 ? '' : 's') + '(-)');
+  return { n: ps.length, ins, del, per, line: parts.join(', ') };
 }
 // Вывод git diff для набора путей: строки терминала.
 function gkDiffOut(paths, from, to) {
@@ -9827,9 +9865,10 @@ function gkCommit(S, A, rp) {
   C.au = S.cfg.name;
   R.commits[C.id] = C; R.order.push(C.id);
   const root = !gkHeadId(R);
-  const n = root ? Object.keys(R.idx).length : st.staged.length;
+  const prev = root ? {} : R.commits[par[0]].snap;
+  const stat = gkStat(prev, C.snap);
   R.br[R.head] = C.id; R.merging = null;
-  return { out: [gkO('[' + R.head + (root ? ' (root-commit)' : '') + ' ' + C.id + '] ' + msg), gkO(' ' + n + ' file' + (n === 1 ? '' : 's') + ' changed')], code: 0, commit: C.id };
+  return { out: [gkO('[' + R.head + (root ? ' (root-commit)' : '') + ' ' + C.id + '] ' + msg), gkO(stat.line)].concat(stat.per.filter((x) => x.add).map((x) => gkO(' create mode 100644 ' + x.p))), code: 0, commit: C.id };
 }
 function gkLog(S, A, rp) {
   const R = rp.R;
@@ -9975,7 +10014,9 @@ function gkMergeInto(S, rp, other, name, opt) {
     const snap = R.commits[other].snap;
     const ch = Object.keys(Object.assign({}, before, snap)).filter((p) => !gkSame(before[p], snap[p]));
     R.br[R.head] = other; R.idx = gkCopy(snap); gkSetWork(S, rp, Object.assign(gkUntracked(S, rp), gkCopy(snap)));
-    return { out: [gkO('Updating ' + (head || '0000000') + '..' + other), gkO('Fast-forward')].concat(ch.map((p) => gkO(' ' + p + ' | changed', 'd'))), code: 0, ff: true };
+    const stat = gkStat(before, snap);
+    const w = Math.max(...stat.per.map((x) => x.p.length), 1);
+    return { out: [gkO('Updating ' + (head || '0000000') + '..' + other), gkO('Fast-forward')].concat(stat.per.map((x) => gkO(' ' + x.p.padEnd(w) + ' | ' + (x.pl + x.mi) + ' ' + '+'.repeat(x.pl) + '-'.repeat(x.mi), 'd')), [gkO(stat.line, 'd')]), code: 0, ff: true, files: ch };
   }
   const base = gkBase(R.commits, head, other);
   const bs = base ? R.commits[base].snap : {}; const os = before; const ts = R.commits[other].snap;
@@ -9987,7 +10028,7 @@ function gkMergeInto(S, rp, other, name, opt) {
     if (!(p in ts) && gkSame(bs[p], os[p]) && p in bs) return; // удалён в той ветке
     res[p] = m.c;
     if (!gkSame(bs[p], os[p]) && !gkSame(bs[p], ts[p])) out.push(gkO('Auto-merging ' + p));
-    if (m.conflict) { conf.push(p); out.push(gkO('CONFLICT (content): Merge conflict in ' + p, 'r')); }
+    if (m.conflict) { conf.push(p); out.push(gkO('CONFLICT (content): Merge conflict in ' + p)); }
   });
   // commit слияния без -m: Git Bash открыл бы редактор (vim) — в курсе пишем с -m
   if (!conf.length && o.ed && !o.msg) return { out: [gkO('hint: Waiting for your editor to close the file...', 'd')], code: 1, editor: true };
@@ -10065,7 +10106,9 @@ function gkPush(S, A, rp) {
   Object.keys(R.commits).forEach((id) => { if (gkAnc(R.commits, loc)[id]) hub.commits[id] = gkCopy(R.commits[id]); });
   hub.br[br] = loc;
   if (hub.pages && hub.pages.br === br) hub.pages = Object.assign({}, hub.pages, { next: loc, state: 'building' });
-  const out = [gkO('Enumerating objects: done.', 'd'), gkO('Writing objects: 100%, done.', 'd'), gkO('To ' + url)];
+  const nNew = Object.keys(R.commits).filter((id) => gkAnc(R.commits, loc)[id] && !(rem && gkAnc(R.commits, rem)[id])).length;
+  const nObj = Math.max(3, nNew * 3);
+  const out = [gkO('Enumerating objects: ' + nObj + ', done.', 'd'), gkO('Writing objects: 100% (' + nObj + '/' + nObj + '), done.', 'd'), gkO('To ' + url)];
   out.push(gkO(rem ? '   ' + rem + '..' + loc + '  ' + br + ' -> ' + br : ' * [new branch]      ' + br + ' -> ' + br));
   if (u) out.push(gkO("branch '" + br + "' set up to track 'origin/" + br + "'."));
   return { out, code: 0, pushed: br, newBranch: !rem };
@@ -10107,7 +10150,8 @@ function gkClone(S, A) {
   gkPut(S.fs, at.concat('.git'), Object.assign(gkDir(), { git: true }));
   S.repos[at.join('/')] = R;
   gkSetWork(S, { root: at, R }, gkCopy(R.idx));
-  return { out: [gkO("Cloning into '" + dir + "'..."), gkO('remote: Enumerating objects: done.', 'd'), gkO('Receiving objects: 100%, done.', 'd')], code: 0, cloned: dir };
+  const nObj = Math.max(3, R.order.length * 3);   // как у настоящего Git: число объектов (примерно по три на commit)
+  return { out: [gkO("Cloning into '" + dir + "'..."), gkO('remote: Enumerating objects: ' + nObj + ', done.', 'd'), gkO('Receiving objects: 100% (' + nObj + '/' + nObj + '), done.', 'd')], code: 0, cloned: dir };
 }
 
 // ── Главный вход ─────────────────────────────────────────────────────────────
@@ -11570,7 +11614,8 @@ function whyMerge(line, res, S0) {
 }
 const isGit = (res, sub) => !res.code && res.argv && res.argv[0] === 'git' && res.argv[1] === sub;
 const KT = () => onBr(B0(), 'katta-sarlavha', BIGT, 'Big title');
-const KB = () => gkHist(onBr(B0(), 'katta-tugma', BTN, 'Big button'), ['git switch main']).S;
+// 16.12.2026 (повторная проверка): начинаем на самой ветке katta-tugma — первое условие «main ustidasiz» не горит до действия.
+const KB = () => onBr(B0(), 'katta-tugma', BTN, 'Big button');
 let KB_TIP = null;
 
 const SCREENS = gkScreens([

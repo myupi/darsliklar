@@ -2,7 +2,7 @@
 Запуск: 11.12.2026 · Без агентов. Правила — `/uzbekcha`.
 
 ## 1. Слова
-- «--oneline» в речи — «minus minus oneline»; «HEAD» — «hed»; «q» — «q harfi».
+- «--oneline» в речи — «minus minus oneline»; «HEAD» — «HEAD»; «q» — «q harfi».
 - `-` / `+` в речи — словами: «minus belgili qator», «plyus belgili qator».
 - Пример с чатом в помощи S2 спорный (в чате новое снизу) — заменить: «Kundalikning eng oxirgi yozuvi birinchi sahifada turganga o'xshaydi» тоже путано. Берём: «Yangiliklar lentasiga o'xshaydi: eng yangisi tepada».
 
@@ -22,13 +22,13 @@
 
 **S2.steps[0]:** «git log har bir commit haqida to'liq yozadi: raqami, muallifi, sanasi va nomi. Uzun ro'yxatdan q harfi bilan chiqasiz.» / «git log пишет о каждом commit всё: номер, автора, дату и подпись. Из длинного списка выходят клавишей q.» / “git log shows each commit in full: number, author, date and message. You leave a long list with the q key.”
 **S2.steps[1]:** «Qisqasi: git log minus minus oneline. Har bir commit bitta qatorda. Eng yangisi tepada.» / «Короче: git log минус минус oneline. Каждый commit в одну строку. Самый новый — сверху.» / “Shorter: git log minus minus oneline. Each commit on one line. The newest is at the top.”
-**S2.steps[2]:** «Tepadagi hed va main hozir qayerda turganimizni ko'rsatadi. Tarix bitta: chiziqda yangisi o'ngda, terminalda tepada.» / «HEAD и main сверху показывают, где мы сейчас. История одна: на линии новое справа, в терминале — сверху.» / “HEAD and main at the top show where we are now. One history: on the line the newest is on the right, in the terminal at the top.”
+**S2.steps[2]:** «Tepadagi HEAD yozuviga qarang. HEAD, ya'ni «siz shu yerdasiz» belgisi degani: u main bilan birga hozir qayerda turganimizni ko'rsatadi. Tarix bitta: chiziqda yangisi o'ngda, terminalda tepada.» / «Смотри на надпись HEAD сверху. HEAD — это значок «ты здесь»: вместе с main он показывает, где мы сейчас. История одна: на линии новое справа, в терминале — сверху.» / “Look at HEAD at the top. HEAD is the “you are here” mark: together with main it shows where we are now. One history: on the line the newest is on the right, in the terminal at the top.”
 **S2.help:** «Terminaldagi qatorlarga va Tarix doirachalariga qarang: har bir qator bitta doiracha.» / «Смотри на строки в терминале и кружки истории: каждая строка — один кружок.» / “Look at the terminal lines and the history circles: each line is one circle.” · «git log tarixni yangisidan eskisiga qarab o'qiydi.» / «git log читает историю от новой к старой.» / “git log reads the history from newest to oldest.” · «Yangiliklar lentasiga o'xshaydi: eng yangisi tepada.» / «Как лента новостей: самое свежее сверху.» / “Like a news feed: the latest is at the top.”
 
 **S3.say:** «Qani, o'ylab ko'ring.» / «Ну-ка, подумай.» / “Go on, think.”
 **S3.no.R1:** «Unday emas: oneline har bir commitni bitta qatorga yozadi. Commit to'rtta, qator ham to'rtta.» / «Не так: oneline пишет каждый commit в одну строку. Commit четыре — и строк четыре.» / “Not quite: oneline puts each commit on one line. Four commits, four lines.”
-**S3.no.R2:** «Oz qoldi! Terminalda eng yangisi tepada turadi.» / «Почти! В терминале самое новое сверху.» / “Almost! In the terminal the newest is at the top.”
-**S3.no.R3:** «Unday emas: hed hozir turgan joyimizni ko'rsatadi, ya'ni main branchning oxirgi versiyasini.» / «Не так: HEAD показывает, где мы сейчас, — последнюю версию ветки main.» / “Not quite: HEAD shows where we are right now, the latest version of the main branch.”
+**S3.no.R2:** «Hechqisi yo'q! Terminalda eng yangisi tepada turadi.» / «Почти! В терминале самое новое сверху.» / “Almost! In the terminal the newest is at the top.”
+**S3.no.R3:** «Unday emas: HEAD hozir turgan joyimizni ko'rsatadi, ya'ni main branchning oxirgi versiyasini.» / «Не так: HEAD показывает, где мы сейчас: последнюю версию ветки main.» / “Not quite: HEAD shows where we are right now, the latest version of the main branch.”
 
 **S4.ask.R1:** «Tarixni qisqa qilib ko'rsating» / «Покажи историю коротко» / “Show the history in short” · **R2:** «To'liq tarixni ko'rsating» / «Покажи полную историю» / “Show the full history” · **R2q:** «Oxirgi commit muallifi qaysi qatorda yozilgan? Shu qatorni bosing.» / «В какой строке записан автор последнего commit? Нажми её.» / “Which line shows the author of the latest commit? Tap it.”
 **S4.why:** online «Oz qoldi! So'zda bitta harf ortiqcha: oneline, ya'ni bir qator.» / «Почти! В слове лишняя буква: oneline — «одна строка».» / “Almost! There’s an extra letter: oneline, as in one line.” · oneDash «Oneline oldida ikkita minus kerak.» / «Перед oneline нужны два минуса.» / “oneline needs two minus signs in front.” · space «Minuslar bilan so'z orasida bo'sh joy bo'lmaydi.» / «Между минусами и словом пробела нет.» / “There’s no space between the minus signs and the word.”
@@ -42,7 +42,7 @@
 **S6.steps[2]:** «Diqqat: git diff faqat hali add qilinmagan o'zgarishni ko'rsatadi. add qilsak, diff bo'sh qoladi. Tayyorlov qutisidagini ko'rish uchun minus minus staged qo'shiladi.» / «Внимание: git diff показывает только то, что ещё не добавлено через add. После add diff пустой. Чтобы увидеть подготовленное, добавляют минус минус staged.» / “Note: git diff only shows changes that haven’t been added yet. After add, diff is empty. To see what’s staged, you add minus minus staged.”
 
 **S7.say:** «Qani, diff nima ko'rsatadi deb o'ylaysiz?» / «Ну-ка, как думаешь, что покажет diff?» / “Go on, what do you think diff will show?”
-**S7.no.R1:** «Oz qoldi! Qiymat almashganda eski qator minus bilan, yangisi plyus bilan chiqadi.» / «Почти! Когда значение меняется, старая строка идёт с минусом, новая — с плюсом.» / “Almost! When a value changes, the old line shows with a minus and the new one with a plus.”
+**S7.no.R1:** «Hechqisi yo'q! Qiymat almashganda eski qator minus bilan, yangisi plyus bilan chiqadi.» / «Почти! Когда значение меняется, старая строка идёт с минусом, новая — с плюсом.» / “Almost! When a value changes, the old line shows with a minus and the new one with a plus.”
 **S7.no.R2:** «Unday emas: o'zgarish bor, lekin u allaqachon tayyorlov qutisida. Oddiy diff uni ko'rsatmaydi.» / «Не так: изменение есть, но оно уже в подготовке. Обычный diff его не показывает.» / “Not quite: the change is there, but it’s already staged. Plain diff doesn’t show it.”
 **S7.twin:** «Qator o'chirilsa, faqat minus belgili qator bo'ladi.» / «Если строку удалили, будет только строка с минусом.» / “If a line is deleted, there’s only a line with a minus.”
 

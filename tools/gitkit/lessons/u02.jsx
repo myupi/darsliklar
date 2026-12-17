@@ -14,9 +14,9 @@ const C = gkC(TX, {
       P("Bizga ikkita dastur kerak: VS Code va Git. Oldin VS Code, ya'ni kod yoziladigan muharrir degani.",
         'Нам нужны две программы: VS Code и Git. Сначала VS Code, то есть редактор для кода.',
         'We need two programs: VS Code and Git. First VS Code, that is, the code editor.'),
-      P("Google'da vs code deb qidiramiz. code.visualstudio.com — rasmiy sayt.",
-        'Ищем в Google vs code. code.visualstudio.com — официальный сайт.',
-        'We search Google for vs code. code.visualstudio.com is the official site.'),
+      P("Google'da VS Code deb qidiramiz. Reklama deb yozilgan natijani bosmaymiz: bizga Microsoft'ning rasmiy sayti kerak.",
+        'Ищем в Google VS Code. Результат с пометкой «Реклама» не нажимаем: нужен официальный сайт Microsoft.',
+        "We search Google for VS Code. We don't click a result marked Ad: we need Microsoft's official site."),
       P('Download for Windows tugmasini bosamiz.',
         'Нажимаем Download for Windows.',
         'We press Download for Windows.'),
@@ -108,9 +108,9 @@ const C = gkC(TX, {
       P("Go Live bosamiz. Sarlavha to'q sariq, demak CSS ulandi.",
         'Жмём Go Live. Заголовок оранжевый, значит CSS подключён.',
         'We press Go Live. The heading is orange, so the CSS is connected.'),
-      P('Papka, ikki fayl va ulangan CSS tayyor.',
-        'Папка, два файла и подключённый CSS готовы.',
-        'The folder, two files and the connected CSS are ready.'),
+      P("Rasmlar uchun yana bitta papka ochdik: rasmlar. Mana, papka, ikki fayl va ulangan CSS tayyor.",
+        'Для картинок создали ещё одну папку: rasmlar. Вот, папка, два файла и подключённый CSS готовы.',
+        'We made one more folder for pictures: rasmlar. There: the folder, two files and the connected CSS are ready.'),
       P("html ichida head va body bor. body'ga h1 sarlavha yozamiz.",
         'Внутри html есть head и body. В body пишем заголовок h1.',
         'Inside html are head and body. We write an h1 heading in body.'),
@@ -150,9 +150,9 @@ const C = gkC(TX, {
       P("Birinchi: muharrir. Visual Studio Code'ni tanlaymiz, shunda Git notanish dasturni ochmaydi.",
         'Первое: редактор. Выбираем Visual Studio Code, тогда Git не откроет незнакомую программу.',
         "First: the editor. We pick Visual Studio Code, so Git won't open an unfamiliar program."),
-      P('Ikkinchi: asosiy branch nomi. Override, keyin main. Branch nima ekanini keyin bilamiz.',
-        'Второе: имя основной ветки. Override, потом main. Что такое ветка, узнаем позже.',
-        "Second: the main branch name. Override, then main. We'll learn what a branch is later."),
+      P("Ikkinchi: asosiy branch nomi. Branch, ya'ni tarixning bir yo'li, main esa asosiy yo'l. Override the default branch name, keyin main.",
+        'Второе: имя основной ветки. Ветка (branch) — это дорожка истории, а main — главная. Override the default branch name, потом main.',
+        "Second: the main branch name. A branch is a path of the history, and main is the main one. Override the default branch name, then main."),
       P("Qolganida hech narsani o'zgartirmaymiz: Next, keyin Install.",
         'Дальше ничего не меняем: Next, потом Install.',
         'We change nothing else: Next, then Install.'),
@@ -819,7 +819,7 @@ const SVS_SCRIPT = [
   { say: 4, pose: 'point' }, g2press(), g2st({ inst: 'run', pt: null }, 1300), g2st({ inst: true, live: true, pt: 'golive' }, 900),
   { say: 5, pose: 'smile' }
 ];
-const SVF_END = { app: 'code', sc: 'code', auto: true, live: true, served: true, h1t: 'Salom, dunyo!', ptext: 'Salom, dunyo!', folder: true, files: ['index.html', 'style.css'], tabs: ['index.html', 'style.css'], tab: 'index.html', em: 'full', h1: true, cl: 3, link: true, prev: 'side', typing: false, pt: null };
+const SVF_END = { app: 'code', sc: 'code', auto: true, live: true, served: true, h1t: 'Salom, dunyo!', ptext: 'Salom, dunyo!', folder: true, files: ['index.html', 'style.css'], dirs: ['rasmlar'], tabs: ['index.html', 'style.css'], tab: 'index.html', em: 'full', h1: true, cl: 3, link: true, prev: 'side', typing: false, pt: null };
 const SVF_SCRIPT = [
   { say: 0 },
   g2st({ app: 'code', sc: 'code', auto: true, live: true, pt: 'file' }, 900),
@@ -838,6 +838,7 @@ const SVF_SCRIPT = [
   g2st({ typing: false, pt: 'golive' }, 900),
   { say: 10, pose: 'point' }, g2press(), g2st({ served: true, pt: null }, 500), g2st({ prev: 'full' }, 1600),
   { say: 13, pose: 'point' }, g2st({ prev: 'side' }, 900), g2st({ h1t: 'Salom, dunyo!', typing: true }, 1100), g2st({ typing: false }, 700), g2st({ ptext: 'Salom, dunyo!' }, 1400),
+  g2st({ dirs: ['rasmlar'] }, 900),
   { say: 11, pose: 'smile' }
 ];
 const S0_SCRIPT = [

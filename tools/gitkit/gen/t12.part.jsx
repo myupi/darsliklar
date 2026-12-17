@@ -66,9 +66,9 @@ const TX = {
  "s1": {
   "steps": [
    {
-    "uz": "GitHub sahifasida yashil Code tugmasi bor. HTTPS manzilini nusxalaymiz va git clone so'zidan keyin qo'yamiz. Clone, ya'ni to'liq nusxa olish degani.",
-    "ru": "На странице GitHub есть зелёная кнопка Code. Копируем адрес HTTPS и вставляем после git clone. Clone — это полная копия.",
-    "en": "On the GitHub page there’s a green Code button. We copy the HTTPS address and paste it after git clone. Clone means making a full copy."
+    "uz": "Yashil Code tugmasidan https bilan boshlanadigan manzilni nusxalab, git clone'dan keyin qo'yamiz. Clone, ya'ni to'liq nusxa olish degani.",
+    "ru": "С зелёной кнопки Code копируем адрес, который начинается с https, и вставляем после git clone. Clone — это полная копия.",
+    "en": "From the green Code button we copy the address that starts with https and paste it after git clone. Clone means making a full copy."
    },
    {
     "uz": "Mana, sayt papkasi paydo bo'ldi. Ichiga kirib, tarixni ko'ramiz: hamma commit joyida, xuddi uydagidek.",
@@ -102,9 +102,9 @@ const TX = {
  "s2": {
   "steps": [
    {
-    "uz": "Maktabda yangi abzas qo'shdik: add, commit, push. GitHub tomonda yangi doiracha paydo bo'ldi.",
-    "ru": "В школе добавили новый абзац: add, commit, push. На стороне GitHub появился новый кружок.",
-    "en": "At school we added a new paragraph: add, commit, push. A new circle appeared on the GitHub side."
+    "uz": "Maktabda yangi abzas qo'shdik: add, commit, push. GitHub'da yangi doiracha chiqdi. Ketishdan oldin GitHub'dan chiqamiz: Sign out.",
+    "ru": "В школе добавили абзац: add, commit, push. На GitHub появился новый кружок. Перед уходом выходим из GitHub: Sign out.",
+    "en": "At school we added a paragraph: add, commit, push. A new circle appeared on GitHub. Before leaving, we sign out of GitHub."
    },
    {
     "uz": "Endi uyga qaytdik. Qarang: uydagi saytda yangi abzas yo'q, Tarixda ham o'sha doiracha yo'q.",
@@ -131,7 +131,7 @@ const TX = {
     "en": "Not quite: clone remembers the address itself. origin is already there."
    },
    "R2": {
-    "uz": "Oz qoldi! Uydagi kompyuter o'zi hech narsa olmaydi. pull qilinmaguncha sayt eski.",
+    "uz": "Hechqisi yo'q! Uydagi kompyuter o'zi hech narsa olmaydi. pull qilinmaguncha sayt eski.",
     "ru": "Почти! Домашний компьютер сам ничего не берёт. Пока нет pull, сайт старый.",
     "en": "Almost! The home computer doesn’t take anything by itself. Until you pull, the site is the old one."
    },
@@ -196,9 +196,9 @@ const TX = {
     "en": "Don't worry: GitHub has the school commit, and we don't. Git is protecting that work."
    },
    {
-    "uz": "Bir marta sozlaymiz: pull birlashtirsin. Keyin git pull, minus minus no edit. Ikki tarix birlashdi.",
-    "ru": "Один раз настраиваем: pull пусть сливает. Потом git pull, минус минус no edit. Две истории слились.",
-    "en": "We set it once: pull should merge. Then git pull, minus minus no edit. The two histories merged."
+    "uz": "Bir marta sozlaymiz: pull birlashtirsin. Keyin git pull, minus minus no edit: shunda muharrir ochilmaydi. Ikki tarix birlashdi.",
+    "ru": "Один раз настраиваем: pull пусть сливает. Потом git pull, минус минус no edit: тогда редактор не откроется. Две истории слились.",
+    "en": "We set it once: pull should merge. Then git pull, minus minus no edit: that way the editor doesn’t open. The two histories merged."
    },
    {
     "uz": "Endi push o'tdi. Ishni pull bilan boshlasangiz, bunday kam bo'ladi.",
@@ -252,9 +252,9 @@ const TX = {
  },
  "s8": {
   "say": {
-   "uz": "Endi o'zingiz: maktab kompyuterida saytni oling, yangilik qo'shing va yuboring. Keyin uyga qaytib, yangilikni olib keling.",
-   "ru": "Теперь сам: на школьном компьютере скачай сайт, добавь новинку и отправь. Потом вернись домой и забери новинку.",
-   "en": "Now on your own: get the site on the school computer, add something new and send it. Then go home and bring the update over."
+   "uz": "Endi o'zingiz: maktab kompyuterida saytni oling. Pastdagi tugma bilan yangilik qo'shing, masalan Yangilik qo'shish: u index.html fayliga yoziladi. Uni saqlab, yuboring va Sign out qiling. Keyin uyga qaytib, yangilikni olib keling.",
+   "ru": "Теперь сам: на школьном компьютере скачай сайт. Добавь новинку кнопкой внизу, например «Добавить новость»: она запишется в index.html. Сохрани, отправь и сделай Sign out. Потом вернись домой и забери новинку.",
+   "en": "Now on your own: get the site on the school computer. Add something with a button below, for example Add news: it goes into index.html. Save it, send it and sign out. Then go home and bring the update over."
   },
   "check": [
    {
@@ -292,9 +292,9 @@ const TX = {
     "en": "At the start I thought the home computer would update by itself. Now we know it doesn’t. Computers don’t talk to each other on their own. Updates come home only through git pull."
    },
    {
-    "uz": "Demak, yangi kompyuterda bir marta clone, ishdan oldin pull, ishdan keyin push. Endi do'stim saytimga yordam bermoqchi. Uning o'zgarishini saytga qo'shishdan oldin qanday tekshiraman? Keyingi darsda!",
-    "ru": "Итак: на новом компьютере один раз clone, перед работой pull, после работы push. А теперь мой друг хочет помочь с сайтом. Как проверить его правку, прежде чем она попадёт на сайт? На следующем уроке!",
-    "en": "So: clone once on a new computer, pull before work, push after work. Now my friend wants to help with my site. How do I check his change before it goes onto the site? In the next lesson!"
+    "uz": "Demak: yangi kompyuterda bir marta clone, ishdan oldin pull, keyin push. Do'stim yordam bermoqchi: uning o'zgarishini qanday tekshiraman? Keyingi darsda!",
+    "ru": "Итак: на новом компьютере один раз clone, перед работой pull, после — push. Друг хочет помочь: как проверить его правку? На следующем уроке!",
+    "en": "So: clone once on a new computer, pull before work, push after. My friend wants to help: how do I check his change? In the next lesson!"
    }
   ],
   "roles": [

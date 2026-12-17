@@ -183,14 +183,14 @@ function S1({ p }) {
 }
 
 // =============================================================================
-// S2. ПОКАЗ «МАШИНА ВРЕМЕНИ» — одна папка; на линии «Tarix» по шагам появляются три commit, потом первый загорается сам.
+// S2. ПОКАЗ «МАШИНА ВРЕМЕНИ» — одна папка; на линии «Tarix» по шагам появляются четыре commit (те же, что в S3), потом первый загорается сам.
 // =============================================================================
 function S2({ p }) {
   const c = C.s2;
   const [rec, put] = useRec('s2');
   const solved = !!(rec && rec.done);
-  const ALL = [{ k: 'm1', m: M.m1 }, { k: 'm2', m: M.m2 }, { k: 'm4', m: M.m4 }];
-  const [n, setN] = useState(solved ? 3 : 0);
+  const ALL = TX4;
+  const [n, setN] = useState(solved ? 4 : 0);
   const [sel, setSel] = useState(solved ? 'm1' : null);
   const [born, setBorn] = useState(null);
   const [site, setSite] = useState(solved ? SITE.v1 : SITE.v1);
@@ -203,7 +203,8 @@ function S2({ p }) {
     { say: [{ text: c.steps[1], pose: 'point' }] },
     { wait: 500 * ms1(), act: add(1, SITE.v2) },
     { say: [{ text: c.steps[2], pose: 'point' }] },
-    { wait: 500 * ms1(), act: add(2, SITE.v2c) },
+    { wait: 500 * ms1(), act: add(2, SITE.v3) },
+    { wait: 700 * ms1(), act: add(3, SITE.v4) },
     { say: [{ text: c.steps[3], pose: 'explain' }] },
     { wait: 500 * ms1(), act: () => { sfx('blip', true); setBorn(null); setSel('m1'); setSite(SITE.v1); } },
     { say: [{ text: c.steps[4], pose: 'smile' }] },
@@ -217,7 +218,7 @@ function S2({ p }) {
         <KzAsk text={solved || demo.done ? c.askDone : c.ask} hint={help.now} />
         <div className="kz-scene g1-scene">
           <GBrowser s={site} />
-          <Tarix items={ALL.slice(0, n)} sel={sel} born={born} slots={3} def={def ? c.def : null} />
+          <Tarix items={ALL.slice(0, n)} sel={sel} born={born} slots={4} def={def ? c.def : null} />
         </div>
       </Sheet>
     </StageB>
@@ -285,6 +286,8 @@ function S4({ p }) {
     }, reduceMotion() ? 100 : 700);
   };
   const items = TX4.concat(grown ? [{ k: 'm5', m: M.m5 }] : []);
+  // 16.12.2026 (повторная проверка): верный вариант (индекс 0) не всегда первым — порядок перемешан один раз за показ экрана.
+  const [ord] = useState(() => { const a = c.opts.map((x, i) => i); for (let k = a.length - 1; k > 0; k -= 1) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } if (a[0] === 0) a.push(a.shift()); return a; });
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={c.ask} nav={navOf(p, canGo)}>
       <Sheet cls="g1-sheet">
@@ -294,9 +297,9 @@ function S4({ p }) {
           <div className="g1-col">
             <Tarix items={items} sel={grown ? 'm5' : null} born={grown && !solved ? 'm5' : null} slots={grown ? 5 : 4} />
             <div className="g1-opts">
-              {c.opts.map((o, i) => (
+              {ord.map((i) => (
                 <button key={i} type="button" data-v={i} className={'kz-btn g1-opt' + (ans === i ? (i === 0 ? ' is-ok' : ' is-pick') : '') + (grown && i === 0 && ans !== 0 ? ' is-right' : '')}
-                  disabled={!canTap || ans !== null} onClick={() => choose(i)}>{pick(o)}</button>
+                  disabled={!canTap || ans !== null} onClick={() => choose(i)}>{pick(c.opts[i])}</button>
               ))}
             </div>
           </div>

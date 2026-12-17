@@ -37,19 +37,19 @@ const TX = {
     "en": "The file goes back to the last commit"
    },
    {
-    "uz": "Fayl o'chib ketadi",
-    "ru": "Файл удалится",
-    "en": "The file gets deleted"
+    "uz": "Fayl papkadan butunlay o'chib ketadi",
+    "ru": "Файл совсем удалится из папки",
+    "en": "The file is deleted from the folder"
    },
    {
-    "uz": "Oxirgi commit yo'qoladi",
-    "ru": "Пропадёт последний commit",
-    "en": "The last commit disappears"
+    "uz": "Tarixdagi oxirgi commit yo'qoladi",
+    "ru": "Из истории пропадёт последний commit",
+    "en": "The last commit disappears from history"
    },
    {
-    "uz": "Hech narsa bo'lmaydi",
-    "ru": "Ничего не будет",
-    "en": "Nothing happens"
+    "uz": "Hech narsa bo'lmaydi, sayt oppoq qoladi",
+    "ru": "Ничего не будет, сайт останется белым",
+    "en": "Nothing happens; the site stays white"
    }
   ],
   "askDone": {
@@ -83,9 +83,9 @@ const TX = {
     "en": "Look at the file and the history circles: what changed and what didn’t?"
    },
    {
-    "uz": "restore faylni oxirgi commitdan oladi. Tarix joyida qoladi.",
-    "ru": "restore берёт файл из последнего commit. История остаётся.",
-    "en": "restore takes the file from the last commit. The history stays."
+    "uz": "restore qizil faylni oxirgi commitdan oladi. Tarix joyida qoladi.",
+    "ru": "restore берёт красный файл из последнего commit. История остаётся.",
+    "en": "restore takes a red file from the last commit. The history stays."
    },
    {
     "uz": "O'yinda oxirgi saqlangan joydan qayta boshlashga o'xshaydi.",
@@ -201,7 +201,7 @@ const TX = {
     "en": "Almost! If you restore a good change, it’s lost. Save it instead: add and commit."
    },
    "R3": {
-    "uz": "Oz qoldi! Fayl tayyorlov qutisida. Oldin minus minus staged bilan chiqaring, keyin tiklang.",
+    "uz": "Hechqisi yo'q! Fayl tayyorlov qutisida. Oldin minus minus staged bilan chiqaring, keyin tiklang.",
     "ru": "Почти! Файл в подготовке. Сначала вынь его через минус минус staged, потом восстанови.",
     "en": "Almost! The file is staged. First take it out with minus minus staged, then restore it."
    }
@@ -233,9 +233,9 @@ const TX = {
  },
  "s7": {
   "say": {
-   "uz": "Endi qutqaruv operatsiyasi! index.html faylida menyu yo'qolgan, bu yomon. style.css faylida esa tugma rangi yangi va chiroyli. Yaxshisini saqlang, yomonini tiklang.",
-   "ru": "А теперь спасательная операция! В index.html пропало меню — это плохо. А в style.css новый цвет кнопки — красивый. Хорошее сохрани, плохое восстанови.",
-   "en": "Now for a rescue mission! In index.html the menu is gone, which is bad. In style.css the button has a nice new colour. Save the good, restore the bad."
+   "uz": "Qutqaruv operatsiyasi! index.html'da menyu yo'qolgan, style.css'da esa tugma rangi yangi va chiroyli. Oldin yomonini tiklang, keyin yaxshisini saqlang.",
+   "ru": "Спасательная операция! В index.html пропало меню, а в style.css новый красивый цвет кнопки. Сначала восстанови плохое, потом сохрани хорошее.",
+   "en": "A rescue mission! In index.html the menu is gone, and in style.css the button has a nice new colour. First restore the bad, then save the good."
   },
   "check": [
    {
@@ -292,9 +292,9 @@ const TX = {
     "mark": true
    },
    {
-    "uz": "restore faylni oxirgi commitdagi holatga qaytaradi",
-    "ru": "restore возвращает файл к последнему commit",
-    "en": "restore takes the file back to the last commit",
+    "uz": "restore qizil, add qilinmagan faylni oxirgi commitdagi holatga qaytaradi",
+    "ru": "restore возвращает красный, не добавленный файл к последнему commit",
+    "en": "restore takes a red, not added file back to the last commit",
     "mark": true
    },
    {

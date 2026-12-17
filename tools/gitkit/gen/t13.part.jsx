@@ -20,9 +20,9 @@ const TX = {
  "s1": {
   "say": [
    {
-    "uz": "Sinfdoshim saytimga galereya qo'shmoqchi. U o'z branchini GitHub saytiga yubordi. Qarang, sahifada sariq yozuv paydo bo'ldi: Compare and pull request.",
-    "ru": "Одноклассник хочет добавить на мой сайт галерею. Он отправил свою ветку на GitHub. Смотри, на странице появилась жёлтая полоса: Compare & pull request.",
-    "en": "My classmate wants to add a gallery to my site. He sent his branch to GitHub. Look, a yellow bar appeared on the page: Compare & pull request."
+    "uz": "Hammuallif sinfdoshim saytimga galereya qo'shmoqchi. U branchini GitHub'ga yubordi. Qarang, sariq yozuv chiqdi: Compare and pull request.",
+    "ru": "Одноклассник, соавтор проекта, хочет добавить галерею. Он отправил ветку на GitHub. Смотри, жёлтая полоса: Compare and pull request.",
+    "en": "My classmate, a collaborator, wants to add a gallery. He sent his branch to GitHub. Look, a yellow bar: Compare and pull request."
    },
    {
     "uz": "Pull request… Bu git pull buyrug'ining o'zi-ku, faqat inglizcha! Demak, galereya saytimga o'zi tushib keladi, hech narsa bosmasam ham bo'ladi. Shundaymi? Javobini dars oxirida topamiz.",
@@ -138,9 +138,9 @@ const TX = {
     "en": "Bring the merged site home"
    },
    "R1": {
-    "uz": "O'zgarishingiz uchun branch oching",
-    "ru": "Создай ветку для своей правки",
-    "en": "Make a branch for your change"
+    "uz": "Menyu uchun yangi branch oching, nomi menyu",
+    "ru": "Создай новую ветку для меню, имя — menyu",
+    "en": "Make a new branch for the menu, named menyu"
    }
   },
   "why": {

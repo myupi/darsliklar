@@ -76,9 +76,9 @@ const TX = {
     "en": "For a new repository we tap New and type the name: sayt."
    },
    {
-    "uz": "Public, ya'ni ochiq: uni hamma ko'ra oladi. README qo'shmaymiz, chunki fayllarimiz allaqachon bor. Create repository tugmasini bosamiz.",
-    "ru": "Public — открытый: его смогут видеть все. README не добавляем, потому что файлы у нас уже есть. Нажимаем Create repository.",
-    "en": "Public means open: everyone can see it. We don’t add a README, because we already have files. We tap Create repository."
+    "uz": "Public, ya'ni ochiq: uni hamma ko'radi, shuning uchun papkada parol va shaxsiy fayllar bo'lmasin. README, ya'ni loyiha haqidagi faylni qo'shmaymiz.",
+    "ru": "Public — открытый: его увидят все, поэтому в папке не должно быть паролей и личных файлов. README, файл о проекте, не добавляем.",
+    "en": "Public means open: everyone will see it, so keep passwords and personal files out of the folder. We don’t add a README, a file about the project."
    },
    {
     "uz": "Repozitoriy bo'm-bo'sh. GitHub uning manzilini va tayyor buyruqlarni ko'rsatyapti. Endi fayllarni kompyuterdan o'zimiz yuborishimiz kerak.",
@@ -131,9 +131,9 @@ const TX = {
  "s3": {
   "steps": [
    {
-    "uz": "Avval Gitga GitHub manzilini aytamiz: git remote add origin va manzil. origin, ya'ni shu manzilning qisqa nomi degani.",
-    "ru": "Сначала скажем Git адрес GitHub: git remote add origin и адрес. origin — короткое имя этого адреса.",
-    "en": "First we tell Git the GitHub address: git remote add origin and the address. origin is the short name for that address."
+    "uz": "Avval Gitga GitHub manzilini aytamiz: git remote add origin va manzil. Remote, ya'ni uzoqdagi nusxa, origin esa uning qisqa nomi.",
+    "ru": "Сначала скажем Git адрес GitHub: git remote add origin и адрес. Remote — удалённая копия, а origin — её короткое имя.",
+    "en": "First we tell Git the GitHub address: git remote add origin and the address. A remote is a copy far away, and origin is its short name."
    },
    {
     "uz": "Endi yuboramiz: git push, minus u, origin, main. Push, ya'ni yuborish degani. Birinchi marta VS Code GitHub saytiga kirishni so'raydi. Brauzerda ruxsat beramiz. Parolni terminalga yozmaymiz: bu usul ikki ming yigirma birinchi yildan beri ishlamaydi.",
@@ -142,13 +142,13 @@ const TX = {
    },
    {
     "uz": "Qarang! Doirachalar uchib, GitHub tomonga o'tdi. Sahifani yangilaymiz: fayllar ham, to'rtta commit ham o'sha yerda.",
-    "ru": "Смотри! Кружки улетели на сторону GitHub. Обновляем страницу: и файлы, и четыре commit на месте.",
+    "ru": "Смотри! Кружки улетели на сторону GitHub. Обновляем страницу: и файлы, и все четыре кружка на месте.",
     "en": "Look! The circles flew over to GitHub. We refresh the page: the files and all four commits are there."
    },
    {
-    "uz": "Commit ostidagi pochta hammaga ko'rinadi. Shuning uchun GitHub bergan maxsus pochtani git config bilan yozamiz.",
-    "ru": "Почта под commit видна всем. Поэтому записываем через git config специальную почту от GitHub.",
-    "en": "The email under a commit is visible to everyone. So we set the special email GitHub gives us with git config."
+    "uz": "Commit ostidagi pochta hammaga ko'rinadi. Shuning uchun GitHub bergan yashirin pochtani yozamiz: u Settings, Emails bo'limida turadi.",
+    "ru": "Почта под commit видна всем. Поэтому записываем скрытую почту от GitHub: она в разделе Settings, Emails.",
+    "en": "The email under a commit is visible to everyone. So we set the hidden email GitHub gives us: it’s in Settings, Emails."
    }
   ]
  },
@@ -272,9 +272,9 @@ const TX = {
  },
  "s8": {
   "say": {
-   "uz": "Endi o'zingiz: saytga bitta yangilik qo'shing, uni saqlang va GitHub saytiga yuboring. Keyin sahifani tekshiring.",
-   "ru": "Теперь сам: добавь на сайт одну новинку, сохрани и отправь на GitHub. Потом проверь страницу.",
-   "en": "Now on your own: add something new to the site, save it and send it to GitHub. Then check the page."
+   "uz": "Endi o'zingiz: pastdagi tugmalardan birini bosing, masalan Yangilik qo'shish: u index.html fayliga yangi bo'lim yozadi. Keyin uni saqlang va GitHub saytiga yuboring. Oxirida sahifani tekshiring.",
+   "ru": "Теперь сам: нажми одну из кнопок внизу, например «Добавить новость»: она допишет в index.html новый раздел. Потом сохрани это и отправь на GitHub. В конце проверь страницу.",
+   "en": "Now on your own: press one of the buttons below, for example Add news: it writes a new section into index.html. Then save it and send it to GitHub. Finally, check the page."
   },
   "check": [
    {

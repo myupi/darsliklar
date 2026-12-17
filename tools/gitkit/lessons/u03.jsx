@@ -116,7 +116,7 @@ const SCREENS = gkScreens([
       { init: WH({}, ['git init']), cmd: 'git status', a: 1, q: P("git status nima deydi?", 'Что скажет git status?', 'What will git status say?'),
         opts: [P("nothing to commit — hammasi saqlangan", 'nothing to commit — всё сохранено', 'nothing to commit: all saved'), P("Untracked files — fayllar qizil", 'Untracked files — файлы красные', 'Untracked files: the files are red'),
           P("Fayllar yashil", 'Файлы зелёные', 'The files are green'), P('not a git repository', 'not a git repository', 'not a git repository')] },
-      { init: () => gkWorld({ cwd: [] }), a: 0, q: P("Uy papkasida (~) git init yozilsa-chi?", 'А если написать git init в домашней папке (~)?', 'What if git init is typed in the home folder (~)?'),
+      { init: () => gkWorld({ cwd: [] }), a: 0, q: P("Uy papkasida git init yozilsa-chi?", 'А если написать git init в домашней папке?', 'What if git init is typed in the home folder?'),
         opts: [P('Git butun uy papkasini kuzata boshlaydi', 'Git начнёт следить за всей домашней папкой', 'Git starts watching the whole home folder'), P('Faqat sayt papkasini kuzatadi', 'Будет следить только за sayt', 'It watches only the sayt folder'),
           P("Hech narsa bo'lmaydi", 'Ничего не будет', 'Nothing happens'), P('Qizil xabar chiqadi', 'Появится красная ошибка', 'A red error appears')],
         view: (term) => <><GTerm hist={term.hist} prompt={gkPrompt(term.S)} typed="git init" /><TreeS S={term.S} /></> }

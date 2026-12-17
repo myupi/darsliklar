@@ -6935,24 +6935,24 @@ const TX = {
   ],
   "opts": [
    {
-    "uz": "Tarixda doiracha paydo bo'ladi",
-    "ru": "В истории появится кружок",
-    "en": "A circle appears in the history"
+    "uz": "Tarixda yangi doiracha paydo bo'ladi",
+    "ru": "В истории появится новый кружок",
+    "en": "A new circle appears in the history"
    },
    {
-    "uz": "Git: hech narsa qo'shilmagan, fayllar kuzatilmayapti",
-    "ru": "Git: ничего не добавлено, файлы не отслеживаются",
-    "en": "Git: nothing added, files untracked"
+    "uz": "Git: commitga hech narsa qo'shilmagan",
+    "ru": "Git: в commit ничего не добавлено",
+    "en": "Git: nothing added to the commit"
    },
    {
-    "uz": "Fayllar o'chib ketadi",
-    "ru": "Файлы удалятся",
-    "en": "The files get deleted"
+    "uz": "Papkadagi hamma fayllar o'chib ketadi",
+    "ru": "Все файлы в папке удалятся",
+    "en": "All the files in the folder get deleted"
    },
    {
-    "uz": "Qizil fatal xabari",
-    "ru": "Красное сообщение fatal",
-    "en": "A red fatal message"
+    "uz": "Qizil fatal xabari chiqadi",
+    "ru": "Появится красное сообщение fatal",
+    "en": "A red fatal message appears"
    }
   ],
   "askDone": {
@@ -6969,14 +6969,14 @@ const TX = {
     "en": "Saving is two steps. First, git add: it puts a file into staging, that is, the place for files of the next version. index.html turned green."
    },
    {
-    "uz": "Nuqta bilan git add papkadagi hamma narsani qo'shadi.",
-    "ru": "git add с точкой добавляет всё в папке.",
-    "en": "git add with a dot adds everything in the folder."
+    "uz": "Nuqta bilan git add papkadagi hamma narsani qo'shadi. Shuning uchun papkada parol va shaxsiy fayllar bo'lmasin.",
+    "ru": "git add с точкой добавляет всё в папке. Поэтому в папке не должно быть паролей и личных файлов.",
+    "en": "git add with a dot adds everything in the folder. So keep passwords and personal files out of it."
    },
    {
-    "uz": "Ikkinchi qadam git commit, minus m va qo'shtirnoq ichida nom. Tarixda birinchi doiracha!",
-    "ru": "Второй шаг — git commit, минус m и подпись в кавычках. В истории первый кружок!",
-    "en": "The second step is git commit, minus m and a message in quotes. The first circle in the history!"
+    "uz": "Ikkinchi qadam git commit, minus m va qo'shtirnoq ichida nom. Nomni odatda inglizcha yozishadi: Add first version, ya'ni birinchi versiya.",
+    "ru": "Второй шаг — git commit, минус m и подпись в кавычках. Подпись обычно пишут по-английски: Add first version, первая версия.",
+    "en": "The second step is git commit, minus m and a message in quotes. The message is usually in English: Add first version."
    },
    {
     "uz": "git status: hammasi saqlangan, tayyorlov qutisi yana bo'sh.",
@@ -7015,7 +7015,7 @@ const TX = {
     "en": "Not quite: add only puts in the file you named. The rest stay red."
    },
    "R2": {
-    "uz": "Oz qoldi! Versiyaga faqat tayyorlov qutisidagi fayl kiradi.",
+    "uz": "Hechqisi yo'q! Versiyaga faqat tayyorlov qutisidagi fayl kiradi.",
     "ru": "Почти! В версию попадает только то, что в подготовке.",
     "en": "Almost! Only what’s in staging goes into the version."
    },
@@ -9447,6 +9447,29 @@ function useKzTransition(screenKey) {
   }, [screenKey]);
   return go;
 }
+// Озвучка курса Git (16.12.2026, повторная проверка): флаги команд звучат словами — «-m» → «minus m», «--oneline» → «minus minus
+// oneline»; знак «->» (HEAD -> main) — одним словом «strelka / стрелка / arrow»; «cd..» — «cd, nuqta nuqta». На экране текст прежний.
+const gkSayBase = spokenHtml;
+// eslint-disable-next-line no-func-assign
+spokenHtml = (text, lang) => {
+  const mn = { uz: 'minus', ru: 'минус', en: 'minus' }[lang] || 'minus';
+  const ar = { uz: 'strelka', ru: 'стрелка', en: 'arrow' }[lang] || 'arrow';
+  const dd = { uz: 'nuqta nuqta', ru: 'точка точка', en: 'dot dot' }[lang] || 'dot dot';
+  let t = String(text || '');
+  t = t.replace(/\s*->\s*/g, ' ' + ar + ' ');
+  t = t.replace(/\bcd\s*\.\.(?=\s|$|[,.!?»”])/g, 'cd ' + dd);
+  t = t.replace(/(^|[\s«“"(])--([a-z][a-z-]*)/g, (all, p0, w) => p0 + mn + ' ' + mn + ' ' + w.replace(/-/g, ' '));
+  t = t.replace(/(^|[\s«“"(])-([a-z])(?![\w-])/g, (all, p0, w) => p0 + mn + ' ' + w);
+  const dt = { uz: 'nuqta', ru: 'точка', en: 'dot' }[lang] || 'dot';
+  t = t.replace(/(^|[\s«“"(])\.git\b/g, (all, p0) => p0 + dt + ' git');
+  const sl = { uz: 'qiya chiziq', ru: 'косая черта', en: 'slash' }[lang] || 'slash';
+  t = t.replace(/([A-Za-z0-9])\/(?=[A-Za-z0-9])/g, '$1 ' + sl + ' ');
+  // имена файлов и слово HTML — одинаково во всех репликах: «index nuqta eych-ti-em-el», «style nuqta css»
+  const hw = lang === 'uz' ? 'eych-ti-em-el' : 'HTML';
+  t = t.replace(/\b([A-Za-z0-9_-]+)\.(html|css|png|jpg|txt)\b/g, (all, n, e) => n + ' ' + dt + ' ' + (e === 'html' ? hw : e));
+  if (lang === 'uz') t = t.replace(/\bhtml\b/gi, hw);
+  return gkSayBase(t, lang);
+};
 // =============================================================================
 // УЧЕБНЫЙ GIT КУРСА «GIT И GITHUB» (12.12.2026) — честная модель терминала Git Bash в VS Code, папок, Git и GitHub.
 // Чистые функции без React: gkRun(S, строка) → { S, out, code, cmd }. S не меняется — возвращается новое состояние.
@@ -9643,6 +9666,21 @@ function gkDiffLines(a, b) {
   while (i < n) { out.push({ k: '-', t: a[i] }); i += 1; }
   while (j < m) { out.push({ k: '+', t: b[j] }); j += 1; }
   return out;
+}
+// Сводка изменений как у настоящего Git (16.12.2026, отчёт проверки, п. 64): « 1 file changed, 2 insertions(+), 1 deletion(-)».
+function gkStat(before, after) {
+  before = before || {}; after = after || {};
+  const ps = Object.keys(Object.assign({}, before, after)).filter((p) => !gkSame(before[p], after[p])).sort();
+  let ins = 0; let del = 0; const per = [];
+  ps.forEach((p) => {
+    const A = Array.isArray(before[p]) ? before[p] : []; const B = Array.isArray(after[p]) ? after[p] : [];
+    const d = gkDiffLines(A, B); const pl = d.filter((x) => x.k === '+').length; const mi = d.filter((x) => x.k === '-').length;
+    ins += pl; del += mi; per.push({ p, pl, mi, add: !(p in before), rm: !(p in after) });
+  });
+  const parts = [' ' + ps.length + ' file' + (ps.length === 1 ? '' : 's') + ' changed'];
+  if (ins) parts.push(ins + ' insertion' + (ins === 1 ? '' : 's') + '(+)');
+  if (del) parts.push(del + ' deletion' + (del === 1 ? '' : 's') + '(-)');
+  return { n: ps.length, ins, del, per, line: parts.join(', ') };
 }
 // Вывод git diff для набора путей: строки терминала.
 function gkDiffOut(paths, from, to) {
@@ -9861,9 +9899,10 @@ function gkCommit(S, A, rp) {
   C.au = S.cfg.name;
   R.commits[C.id] = C; R.order.push(C.id);
   const root = !gkHeadId(R);
-  const n = root ? Object.keys(R.idx).length : st.staged.length;
+  const prev = root ? {} : R.commits[par[0]].snap;
+  const stat = gkStat(prev, C.snap);
   R.br[R.head] = C.id; R.merging = null;
-  return { out: [gkO('[' + R.head + (root ? ' (root-commit)' : '') + ' ' + C.id + '] ' + msg), gkO(' ' + n + ' file' + (n === 1 ? '' : 's') + ' changed')], code: 0, commit: C.id };
+  return { out: [gkO('[' + R.head + (root ? ' (root-commit)' : '') + ' ' + C.id + '] ' + msg), gkO(stat.line)].concat(stat.per.filter((x) => x.add).map((x) => gkO(' create mode 100644 ' + x.p))), code: 0, commit: C.id };
 }
 function gkLog(S, A, rp) {
   const R = rp.R;
@@ -10009,7 +10048,9 @@ function gkMergeInto(S, rp, other, name, opt) {
     const snap = R.commits[other].snap;
     const ch = Object.keys(Object.assign({}, before, snap)).filter((p) => !gkSame(before[p], snap[p]));
     R.br[R.head] = other; R.idx = gkCopy(snap); gkSetWork(S, rp, Object.assign(gkUntracked(S, rp), gkCopy(snap)));
-    return { out: [gkO('Updating ' + (head || '0000000') + '..' + other), gkO('Fast-forward')].concat(ch.map((p) => gkO(' ' + p + ' | changed', 'd'))), code: 0, ff: true };
+    const stat = gkStat(before, snap);
+    const w = Math.max(...stat.per.map((x) => x.p.length), 1);
+    return { out: [gkO('Updating ' + (head || '0000000') + '..' + other), gkO('Fast-forward')].concat(stat.per.map((x) => gkO(' ' + x.p.padEnd(w) + ' | ' + (x.pl + x.mi) + ' ' + '+'.repeat(x.pl) + '-'.repeat(x.mi), 'd')), [gkO(stat.line, 'd')]), code: 0, ff: true, files: ch };
   }
   const base = gkBase(R.commits, head, other);
   const bs = base ? R.commits[base].snap : {}; const os = before; const ts = R.commits[other].snap;
@@ -10021,7 +10062,7 @@ function gkMergeInto(S, rp, other, name, opt) {
     if (!(p in ts) && gkSame(bs[p], os[p]) && p in bs) return; // удалён в той ветке
     res[p] = m.c;
     if (!gkSame(bs[p], os[p]) && !gkSame(bs[p], ts[p])) out.push(gkO('Auto-merging ' + p));
-    if (m.conflict) { conf.push(p); out.push(gkO('CONFLICT (content): Merge conflict in ' + p, 'r')); }
+    if (m.conflict) { conf.push(p); out.push(gkO('CONFLICT (content): Merge conflict in ' + p)); }
   });
   // commit слияния без -m: Git Bash открыл бы редактор (vim) — в курсе пишем с -m
   if (!conf.length && o.ed && !o.msg) return { out: [gkO('hint: Waiting for your editor to close the file...', 'd')], code: 1, editor: true };
@@ -10099,7 +10140,9 @@ function gkPush(S, A, rp) {
   Object.keys(R.commits).forEach((id) => { if (gkAnc(R.commits, loc)[id]) hub.commits[id] = gkCopy(R.commits[id]); });
   hub.br[br] = loc;
   if (hub.pages && hub.pages.br === br) hub.pages = Object.assign({}, hub.pages, { next: loc, state: 'building' });
-  const out = [gkO('Enumerating objects: done.', 'd'), gkO('Writing objects: 100%, done.', 'd'), gkO('To ' + url)];
+  const nNew = Object.keys(R.commits).filter((id) => gkAnc(R.commits, loc)[id] && !(rem && gkAnc(R.commits, rem)[id])).length;
+  const nObj = Math.max(3, nNew * 3);
+  const out = [gkO('Enumerating objects: ' + nObj + ', done.', 'd'), gkO('Writing objects: 100% (' + nObj + '/' + nObj + '), done.', 'd'), gkO('To ' + url)];
   out.push(gkO(rem ? '   ' + rem + '..' + loc + '  ' + br + ' -> ' + br : ' * [new branch]      ' + br + ' -> ' + br));
   if (u) out.push(gkO("branch '" + br + "' set up to track 'origin/" + br + "'."));
   return { out, code: 0, pushed: br, newBranch: !rem };
@@ -10141,7 +10184,8 @@ function gkClone(S, A) {
   gkPut(S.fs, at.concat('.git'), Object.assign(gkDir(), { git: true }));
   S.repos[at.join('/')] = R;
   gkSetWork(S, { root: at, R }, gkCopy(R.idx));
-  return { out: [gkO("Cloning into '" + dir + "'..."), gkO('remote: Enumerating objects: done.', 'd'), gkO('Receiving objects: 100%, done.', 'd')], code: 0, cloned: dir };
+  const nObj = Math.max(3, R.order.length * 3);   // как у настоящего Git: число объектов (примерно по три на commit)
+  return { out: [gkO("Cloning into '" + dir + "'..."), gkO('remote: Enumerating objects: ' + nObj + ', done.', 'd'), gkO('Receiving objects: 100% (' + nObj + '/' + nObj + '), done.', 'd')], code: 0, cloned: dir };
 }
 
 // ── Главный вход ─────────────────────────────────────────────────────────────
@@ -11585,23 +11629,23 @@ const C = gkC(TX, {
       P("Maktab kompyuterida git add qildik. Sariq yozuv: warning, ya'ni ogohlantirish degani. Bu xato emas, fayl baribir qutiga tushdi.",
         'На школьном компьютере сделали git add. Жёлтая надпись: warning, то есть предупреждение. Это не ошибка, файл всё равно попал в коробку.',
         "On the school computer we ran git add. A yellow line: a warning. It's not an error, the file still went into the box."),
-      P("Endi commit, va Git to'xtadi: Author identity unknown, ya'ni muallif noma'lum degani. Git o'zi yozdi: git config kerak. Ularni yozamiz.",
-        'Теперь commit, и Git остановился: Author identity unknown, то есть автор неизвестен. Git сам написал: нужен git config. Пишем.',
-        'Now the commit, and Git stopped: Author identity unknown. Git itself wrote that git config is needed. We type it.'),
+      P("Endi commit, va Git to'xtadi: Author identity unknown, ya'ni muallif noma'lum. git config har bir kompyuterda bir marta yoziladi, bu yerda hali yo'q. Yozamiz.",
+        'Теперь commit, и Git остановился: Author identity unknown, автор неизвестен. git config пишут один раз на каждом компьютере, а здесь его нет. Пишем.',
+        "Now the commit, and Git stopped: Author identity unknown. git config is set once on each computer, and this one doesn't have it. We type it."),
       P("Saqlandi! Sariq warning ishni to'xtatmaydi. Git to'xtasa, xabarni oxirigacha o'qing: ko'pincha yo'lni o'zi aytadi.",
         'Сохранено! Жёлтый warning не мешает. Если Git остановился, дочитай сообщение: часто он сам подсказывает путь.',
         "Saved! A yellow warning doesn't stop you. If Git stops, read the message to the end: it often shows the way.")
     ],
     help: [
-      P("Sariq yozuv ogohlantirish degani: Windows qator oxirini o'zicha yozadi. fatal so'zi esa Git to'xtaganini bildiradi.",
-        'Жёлтая надпись — предупреждение: Windows по-своему пишет конец строки. Слово fatal — Git остановился.',
-        'A yellow line is a warning: Windows writes line endings its own way. The word fatal means Git stopped.'),
+      P("Sariq yozuv ogohlantirish degani: ishni to'xtatmaydi. fatal so'zi esa Git to'xtaganini bildiradi.",
+        'Жёлтая надпись — предупреждение: работе она не мешает. Слово fatal — Git остановился.',
+        "A yellow line is a warning: it doesn't stop the work. The word fatal means Git stopped."),
       P("Author identity unknown — git config user.name va user.email yozilmagan.", 'Author identity unknown — не заданы git config user.name и user.email.', 'Author identity unknown means git config user.name and user.email are not set.'),
       P("Yo'l belgisiga o'xshaydi: sariq — ehtiyot bo'l, STOP — to'xta va o'qi.", 'Как дорожные знаки: жёлтый — осторожно, STOP — остановись и прочитай.', 'Like road signs: yellow means careful, STOP means stop and read.')
     ] },
   s5: { eyebrow: P('Tartib', 'Порядок', 'Order'), ask: P('Qatorlarni bajarilish tartibida bosing', 'Нажми строки в порядке выполнения', 'Tap the lines in the order they run'),
     askDone: P("Tartib to'g'ri: Aloqa saqlandi", 'Порядок верный: Aloqa сохранена', 'The order is right: Aloqa is saved'),
-    right: P("Zo'r! Aloqa bo'limi versiya bo'lib saqlandi.", 'Здорово! Раздел Aloqa сохранён версией.', 'Great! The Aloqa section is saved as a version.') },
+    right: P("Zo'r! Aloqa bo'limi versiya bo'lib saqlandi.", 'Здорово! Раздел контактов Aloqa сохранён версией.', 'Great! The Aloqa (contacts) section is saved as a version.') },
   s6: { eyebrow: P('Tuzatamiz', 'Чиним', 'Fixing'), ask: P('Muammoli qatorni bosing', 'Нажми строку с проблемой', 'Tap the line with the problem'), askDone: P('Hamma qator ishladi', 'Все строки сработали', 'Every line worked') },
   s7: { eyebrow: P("O'z versiyangiz", 'Своя версия', 'Your own version'), ask: P("O'zgartirish tugmasini bosing va versiyani saqlang", 'Нажми «Изменить» и сохрани версию', 'Press Change and save the version'),
     askDone: P('Versiya saqlandi', 'Версия сохранена', 'The version is saved') },
@@ -11715,7 +11759,7 @@ const CARDS = [
 ];
 
 const SCREENS = gkScreens([
-  { id: 'h2', code: 'HOOK', kind: 'guess', init: W0, cmd: 'git commit -m "Sayt ochildi"', a: 1, view: (term, ph) => <Z term={term} typed={ph.typed} /> },
+  { id: 'h2', code: 'HOOK', kind: 'guess', init: W0, cmd: 'git commit -m "Sayt yaratildi"', a: 1, view: (term, ph) => <Z term={term} typed={ph.typed} /> },
   { id: 's1', code: 'SHOW', kind: 'show', init: W0,
     script: [{ cmd: 'git add index.html' }, { say: 0 }, { cmd: 'git add .' }, { say: 1, pose: 'point' }, { cmd: 'git commit -m "Add first version"' }, { say: 2, pose: 'cheer' }, { cmd: 'git status' }, { say: 3, pose: 'smile' }],
     view: (term) => <Z term={term} /> },

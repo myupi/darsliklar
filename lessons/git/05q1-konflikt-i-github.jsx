@@ -6913,9 +6913,9 @@ const TX = {
     "en": "Last time we had a question: what if both branches change the same line? Let’s test it. On main the heading is Kodi sayti, and on the sarlavha branch it’s Kodi olami. Merging…"
    },
    {
-    "uz": "Voy! Git qizil konflikt yozuvini chiqardi, saytimda esa g'alati belgilar paydo bo'ldi. Git saytimni buzdi! Endi hammasini o'chirib, qaytadan yozishga to'g'ri keladi, shundaymi? Javobini dars oxirida topamiz.",
-    "ru": "Ой! Git выдал красную надпись CONFLICT, а на сайте появились странные значки. Git сломал мой сайт! Теперь придётся всё стереть и писать заново, так? Ответ найдём в конце урока.",
-    "en": "Oh no! Git printed a red CONFLICT message, and strange symbols appeared on my site. Git broke my site! Now I’ll have to delete everything and write it again, right? We’ll find out at the end of the lesson."
+    "uz": "Voy! Git CONFLICT deb yozdi, saytimda g'alati belgilar chiqdi. Git saytimni buzdi! Endi hammasini qaytadan yozamanmi? Javobini dars oxirida topamiz.",
+    "ru": "Ой! Git написал CONFLICT, а на сайте появились странные значки. Git сломал мой сайт! Теперь всё писать заново? Ответ найдём в конце урока.",
+    "en": "Oh no! Git wrote CONFLICT, and strange symbols appeared on my site. Git broke my site! Do I write it all again? We’ll find out at the end of the lesson."
    }
   ],
   "askDone": {
@@ -6927,9 +6927,9 @@ const TX = {
  "s2": {
   "steps": [
    {
-    "uz": "git status: index.html'ni ikkala branch o'zgartirgan. Boshidagi merging so'zi: birlashtirish hali tugamagan.",
-    "ru": "git status: index.html изменили обе ветки. Слово MERGING в начале строки: слияние ещё не закончено.",
-    "en": "git status: both branches changed index.html. MERGING at the start of the line: the merge isn't finished."
+    "uz": "git status: index.html'ni ikkala branch o'zgartirgan. Buyruq qatorida, qavs ichida MERGING so'zi chiqdi: birlashtirish hali tugamagan.",
+    "ru": "git status: index.html изменили обе ветки. В строке команды, в скобках, появилось слово MERGING: слияние ещё не закончено.",
+    "en": "git status: both branches changed index.html. In the command line, in brackets, the word MERGING appeared: the merge isn't finished."
    },
    {
     "uz": "Faylda kichik belgilardan keyin bizning versiya, main'dagi: Kodi sayti. Tenglik belgilari ajratib turadi.",
@@ -6983,9 +6983,9 @@ const TX = {
     "en": "Almost! Git won’t remove the markers by itself. They’ll stay on the site too."
    },
    "R3": {
-    "uz": "Unday emas: o'zgarishlar har xil qatorlarda bo'lsa, Git ularni o'zi birlashtiradi. Konflikt faqat bitta qator ikki xil bo'lsa chiqadi.",
-    "ru": "Не так: если правки в разных строках, Git сливает их сам. Конфликт бывает, только когда одна строка стала разной.",
-    "en": "Not quite: if the changes are on different lines, Git merges them itself. A conflict only happens when the same line differs."
+    "uz": "Unday emas: uzoq qatorlardagi o'zgarishlarni Git o'zi birlashtiradi. Konflikt bitta qator yoki yonma-yon qatorlar o'zgarganda chiqadi.",
+    "ru": "Не так: правки в далёких строках Git сливает сам. Конфликт бывает, когда поменяли одну строку или соседние.",
+    "en": "Not quite: Git merges changes on lines far apart by itself. A conflict happens when the same line or lines next to each other change."
    }
   }
  },
@@ -7040,9 +7040,9 @@ const TX = {
     "en": "Git won’t allow it yet: it still sees the file as unresolved. Do add first."
    },
    "noM": {
-    "uz": "Minus m siz Git nom uchun muharrir ochardi. Nomni minus m bilan bering.",
-    "ru": "Без минус m Git открыл бы редактор для подписи. Дай подпись через минус m.",
-    "en": "Without minus m, Git would open an editor for the message. Give it with minus m."
+    "uz": "Minus m siz Git nom uchun muharrir ochardi. Nomni minus m bilan bering. Muharrir ochilib qolsa, VS Code'da faylni saqlab, yoping.",
+    "ru": "Без минус m Git открыл бы редактор для подписи. Дай подпись через минус m. Если редактор открылся, сохрани файл в VS Code и закрой его.",
+    "en": "Without minus m, Git would open an editor for the message. Give it with minus m. If the editor opens, save the file in VS Code and close it."
    }
   },
   "right": {
@@ -7059,7 +7059,7 @@ const TX = {
   },
   "no": {
    "keep": {
-    "uz": "Oz qoldi! Bu kerakli qator edi. Qaytarish bilan joyiga qo'ying.",
+    "uz": "Hechqisi yo'q! Bu kerakli qator edi. Qaytarish bilan joyiga qo'ying.",
     "ru": "Почти! Это была нужная строка. Верни её кнопкой «Вернуть».",
     "en": "Almost! That was the line we need. Put it back with Undo."
    }
@@ -7141,9 +7141,9 @@ const TX = {
     "en": "At the start I was scared the conflict had broken the site. Now we know it hadn’t. Git just asked which version to keep. We chose, removed the markers, and did add and commit."
    },
    {
-    "uz": "Bilasizmi? Birlashtirishni butunlay bekor qilish ham mumkin: git merge, minus minus abort. Hammasi avvalgidek bo'ladi. Endi bir savol: saytim faqat shu kompyuterda. Kompyuter buzilsa-chi? Do'stlar uni qanday ko'radi? Keyingi darsda!",
-    "ru": "Знаешь? Слияние можно и совсем отменить: git merge, минус минус abort. Всё станет как было. А теперь вопрос: мой сайт есть только на этом компьютере. А если компьютер сломается? Как его увидят друзья? На следующем уроке!",
-    "en": "Did you know? You can also cancel a merge completely: git merge, minus minus abort. Everything goes back to how it was. Now a question: my site lives only on this computer. What if the computer breaks? How will my friends see it? In the next lesson!"
+    "uz": "Bilasizmi? Birlashtirishni bekor qilsa ham bo'ladi: git merge, minus minus abort. Saytim esa faqat shu kompyuterda. Kompyuter buzilsa-chi? Keyingi darsda!",
+    "ru": "Знаешь? Слияние можно и отменить: git merge, минус минус abort. А мой сайт есть только на этом компьютере. А если он сломается? На следующем уроке!",
+    "en": "Did you know? You can also cancel a merge: git merge, minus minus abort. But my site lives only on this computer. What if it breaks? In the next lesson!"
    }
   ],
   "roles": [
@@ -9375,6 +9375,29 @@ function useKzTransition(screenKey) {
   }, [screenKey]);
   return go;
 }
+// Озвучка курса Git (16.12.2026, повторная проверка): флаги команд звучат словами — «-m» → «minus m», «--oneline» → «minus minus
+// oneline»; знак «->» (HEAD -> main) — одним словом «strelka / стрелка / arrow»; «cd..» — «cd, nuqta nuqta». На экране текст прежний.
+const gkSayBase = spokenHtml;
+// eslint-disable-next-line no-func-assign
+spokenHtml = (text, lang) => {
+  const mn = { uz: 'minus', ru: 'минус', en: 'minus' }[lang] || 'minus';
+  const ar = { uz: 'strelka', ru: 'стрелка', en: 'arrow' }[lang] || 'arrow';
+  const dd = { uz: 'nuqta nuqta', ru: 'точка точка', en: 'dot dot' }[lang] || 'dot dot';
+  let t = String(text || '');
+  t = t.replace(/\s*->\s*/g, ' ' + ar + ' ');
+  t = t.replace(/\bcd\s*\.\.(?=\s|$|[,.!?»”])/g, 'cd ' + dd);
+  t = t.replace(/(^|[\s«“"(])--([a-z][a-z-]*)/g, (all, p0, w) => p0 + mn + ' ' + mn + ' ' + w.replace(/-/g, ' '));
+  t = t.replace(/(^|[\s«“"(])-([a-z])(?![\w-])/g, (all, p0, w) => p0 + mn + ' ' + w);
+  const dt = { uz: 'nuqta', ru: 'точка', en: 'dot' }[lang] || 'dot';
+  t = t.replace(/(^|[\s«“"(])\.git\b/g, (all, p0) => p0 + dt + ' git');
+  const sl = { uz: 'qiya chiziq', ru: 'косая черта', en: 'slash' }[lang] || 'slash';
+  t = t.replace(/([A-Za-z0-9])\/(?=[A-Za-z0-9])/g, '$1 ' + sl + ' ');
+  // имена файлов и слово HTML — одинаково во всех репликах: «index nuqta eych-ti-em-el», «style nuqta css»
+  const hw = lang === 'uz' ? 'eych-ti-em-el' : 'HTML';
+  t = t.replace(/\b([A-Za-z0-9_-]+)\.(html|css|png|jpg|txt)\b/g, (all, n, e) => n + ' ' + dt + ' ' + (e === 'html' ? hw : e));
+  if (lang === 'uz') t = t.replace(/\bhtml\b/gi, hw);
+  return gkSayBase(t, lang);
+};
 // =============================================================================
 // УЧЕБНЫЙ GIT КУРСА «GIT И GITHUB» (12.12.2026) — честная модель терминала Git Bash в VS Code, папок, Git и GitHub.
 // Чистые функции без React: gkRun(S, строка) → { S, out, code, cmd }. S не меняется — возвращается новое состояние.
@@ -9571,6 +9594,21 @@ function gkDiffLines(a, b) {
   while (i < n) { out.push({ k: '-', t: a[i] }); i += 1; }
   while (j < m) { out.push({ k: '+', t: b[j] }); j += 1; }
   return out;
+}
+// Сводка изменений как у настоящего Git (16.12.2026, отчёт проверки, п. 64): « 1 file changed, 2 insertions(+), 1 deletion(-)».
+function gkStat(before, after) {
+  before = before || {}; after = after || {};
+  const ps = Object.keys(Object.assign({}, before, after)).filter((p) => !gkSame(before[p], after[p])).sort();
+  let ins = 0; let del = 0; const per = [];
+  ps.forEach((p) => {
+    const A = Array.isArray(before[p]) ? before[p] : []; const B = Array.isArray(after[p]) ? after[p] : [];
+    const d = gkDiffLines(A, B); const pl = d.filter((x) => x.k === '+').length; const mi = d.filter((x) => x.k === '-').length;
+    ins += pl; del += mi; per.push({ p, pl, mi, add: !(p in before), rm: !(p in after) });
+  });
+  const parts = [' ' + ps.length + ' file' + (ps.length === 1 ? '' : 's') + ' changed'];
+  if (ins) parts.push(ins + ' insertion' + (ins === 1 ? '' : 's') + '(+)');
+  if (del) parts.push(del + ' deletion' + (del === 1 ? '' : 's') + '(-)');
+  return { n: ps.length, ins, del, per, line: parts.join(', ') };
 }
 // Вывод git diff для набора путей: строки терминала.
 function gkDiffOut(paths, from, to) {
@@ -9789,9 +9827,10 @@ function gkCommit(S, A, rp) {
   C.au = S.cfg.name;
   R.commits[C.id] = C; R.order.push(C.id);
   const root = !gkHeadId(R);
-  const n = root ? Object.keys(R.idx).length : st.staged.length;
+  const prev = root ? {} : R.commits[par[0]].snap;
+  const stat = gkStat(prev, C.snap);
   R.br[R.head] = C.id; R.merging = null;
-  return { out: [gkO('[' + R.head + (root ? ' (root-commit)' : '') + ' ' + C.id + '] ' + msg), gkO(' ' + n + ' file' + (n === 1 ? '' : 's') + ' changed')], code: 0, commit: C.id };
+  return { out: [gkO('[' + R.head + (root ? ' (root-commit)' : '') + ' ' + C.id + '] ' + msg), gkO(stat.line)].concat(stat.per.filter((x) => x.add).map((x) => gkO(' create mode 100644 ' + x.p))), code: 0, commit: C.id };
 }
 function gkLog(S, A, rp) {
   const R = rp.R;
@@ -9937,7 +9976,9 @@ function gkMergeInto(S, rp, other, name, opt) {
     const snap = R.commits[other].snap;
     const ch = Object.keys(Object.assign({}, before, snap)).filter((p) => !gkSame(before[p], snap[p]));
     R.br[R.head] = other; R.idx = gkCopy(snap); gkSetWork(S, rp, Object.assign(gkUntracked(S, rp), gkCopy(snap)));
-    return { out: [gkO('Updating ' + (head || '0000000') + '..' + other), gkO('Fast-forward')].concat(ch.map((p) => gkO(' ' + p + ' | changed', 'd'))), code: 0, ff: true };
+    const stat = gkStat(before, snap);
+    const w = Math.max(...stat.per.map((x) => x.p.length), 1);
+    return { out: [gkO('Updating ' + (head || '0000000') + '..' + other), gkO('Fast-forward')].concat(stat.per.map((x) => gkO(' ' + x.p.padEnd(w) + ' | ' + (x.pl + x.mi) + ' ' + '+'.repeat(x.pl) + '-'.repeat(x.mi), 'd')), [gkO(stat.line, 'd')]), code: 0, ff: true, files: ch };
   }
   const base = gkBase(R.commits, head, other);
   const bs = base ? R.commits[base].snap : {}; const os = before; const ts = R.commits[other].snap;
@@ -9949,7 +9990,7 @@ function gkMergeInto(S, rp, other, name, opt) {
     if (!(p in ts) && gkSame(bs[p], os[p]) && p in bs) return; // удалён в той ветке
     res[p] = m.c;
     if (!gkSame(bs[p], os[p]) && !gkSame(bs[p], ts[p])) out.push(gkO('Auto-merging ' + p));
-    if (m.conflict) { conf.push(p); out.push(gkO('CONFLICT (content): Merge conflict in ' + p, 'r')); }
+    if (m.conflict) { conf.push(p); out.push(gkO('CONFLICT (content): Merge conflict in ' + p)); }
   });
   // commit слияния без -m: Git Bash открыл бы редактор (vim) — в курсе пишем с -m
   if (!conf.length && o.ed && !o.msg) return { out: [gkO('hint: Waiting for your editor to close the file...', 'd')], code: 1, editor: true };
@@ -10027,7 +10068,9 @@ function gkPush(S, A, rp) {
   Object.keys(R.commits).forEach((id) => { if (gkAnc(R.commits, loc)[id]) hub.commits[id] = gkCopy(R.commits[id]); });
   hub.br[br] = loc;
   if (hub.pages && hub.pages.br === br) hub.pages = Object.assign({}, hub.pages, { next: loc, state: 'building' });
-  const out = [gkO('Enumerating objects: done.', 'd'), gkO('Writing objects: 100%, done.', 'd'), gkO('To ' + url)];
+  const nNew = Object.keys(R.commits).filter((id) => gkAnc(R.commits, loc)[id] && !(rem && gkAnc(R.commits, rem)[id])).length;
+  const nObj = Math.max(3, nNew * 3);
+  const out = [gkO('Enumerating objects: ' + nObj + ', done.', 'd'), gkO('Writing objects: 100% (' + nObj + '/' + nObj + '), done.', 'd'), gkO('To ' + url)];
   out.push(gkO(rem ? '   ' + rem + '..' + loc + '  ' + br + ' -> ' + br : ' * [new branch]      ' + br + ' -> ' + br));
   if (u) out.push(gkO("branch '" + br + "' set up to track 'origin/" + br + "'."));
   return { out, code: 0, pushed: br, newBranch: !rem };
@@ -10069,7 +10112,8 @@ function gkClone(S, A) {
   gkPut(S.fs, at.concat('.git'), Object.assign(gkDir(), { git: true }));
   S.repos[at.join('/')] = R;
   gkSetWork(S, { root: at, R }, gkCopy(R.idx));
-  return { out: [gkO("Cloning into '" + dir + "'..."), gkO('remote: Enumerating objects: done.', 'd'), gkO('Receiving objects: 100%, done.', 'd')], code: 0, cloned: dir };
+  const nObj = Math.max(3, R.order.length * 3);   // как у настоящего Git: число объектов (примерно по три на commit)
+  return { out: [gkO("Cloning into '" + dir + "'..."), gkO('remote: Enumerating objects: ' + nObj + ', done.', 'd'), gkO('Receiving objects: 100% (' + nObj + '/' + nObj + '), done.', 'd')], code: 0, cloned: dir };
 }
 
 // ── Главный вход ─────────────────────────────────────────────────────────────

@@ -66,6 +66,29 @@ Object.assign(NOT_SPOKEN_IN, { rounds: { a: 1, q: 1 } });
 /*@FILE:kollazh-paper.jsx@*/
 /*@FILE:kollazh-kit.jsx@*/
 /*@FILE:kollazh-trans.jsx@*/
+// Озвучка курса Git (16.12.2026, повторная проверка): флаги команд звучат словами — «-m» → «minus m», «--oneline» → «minus minus
+// oneline»; знак «->» (HEAD -> main) — одним словом «strelka / стрелка / arrow»; «cd..» — «cd, nuqta nuqta». На экране текст прежний.
+const gkSayBase = spokenHtml;
+// eslint-disable-next-line no-func-assign
+spokenHtml = (text, lang) => {
+  const mn = { uz: 'minus', ru: 'минус', en: 'minus' }[lang] || 'minus';
+  const ar = { uz: 'strelka', ru: 'стрелка', en: 'arrow' }[lang] || 'arrow';
+  const dd = { uz: 'nuqta nuqta', ru: 'точка точка', en: 'dot dot' }[lang] || 'dot dot';
+  let t = String(text || '');
+  t = t.replace(/\\s*->\\s*/g, ' ' + ar + ' ');
+  t = t.replace(/\\bcd\\s*\\.\\.(?=\\s|$|[,.!?»”])/g, 'cd ' + dd);
+  t = t.replace(/(^|[\\s«“"(])--([a-z][a-z-]*)/g, (all, p0, w) => p0 + mn + ' ' + mn + ' ' + w.replace(/-/g, ' '));
+  t = t.replace(/(^|[\\s«“"(])-([a-z])(?![\\w-])/g, (all, p0, w) => p0 + mn + ' ' + w);
+  const dt = { uz: 'nuqta', ru: 'точка', en: 'dot' }[lang] || 'dot';
+  t = t.replace(/(^|[\\s«“"(])\\.git\\b/g, (all, p0) => p0 + dt + ' git');
+  const sl = { uz: 'qiya chiziq', ru: 'косая черта', en: 'slash' }[lang] || 'slash';
+  t = t.replace(/([A-Za-z0-9])\\/(?=[A-Za-z0-9])/g, '$1 ' + sl + ' ');
+  // имена файлов и слово HTML — одинаково во всех репликах: «index nuqta eych-ti-em-el», «style nuqta css»
+  const hw = lang === 'uz' ? 'eych-ti-em-el' : 'HTML';
+  t = t.replace(/\\b([A-Za-z0-9_-]+)\\.(html|css|png|jpg|txt)\\b/g, (all, n, e) => n + ' ' + dt + ' ' + (e === 'html' ? hw : e));
+  if (lang === 'uz') t = t.replace(/\\bhtml\\b/gi, hw);
+  return gkSayBase(t, lang);
+};
 /*@FILE:../gk-engine.jsx@*/
 /*@FILE:../gk-ui.jsx@*/
 ${+nn >= 10 ? '/*@FILE:../gk-hub.jsx@*/' : ''}

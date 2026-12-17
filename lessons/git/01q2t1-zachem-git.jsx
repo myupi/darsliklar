@@ -960,13 +960,13 @@ const QS = [
       ok: 'Right! ls shows what’s in the current folder: two files and the rasmlar folder.', hint: 'Which folder are you in now? Look at the last word of the path.', alt: 'ls in the sayt folder' } },
   { id: 'git-01q2t2', target: 'git-01q2', ptype: 'Git', tag: 'cd-path', correct: 1, mono: true,
     w: 'home', run: ['ls Desktop', 'cd ___'], blank: 'cd ___', chk: { mode: 'cmd', want: { cwd: 'Desktop/sayt' } },
-    opts: ['sayt', 'Desktop/sayt', '..', 'Desktop sayt'],
+    opts: ["sayt", "Desktop/sayt", "..", "sayt/Desktop"],
     uz: { ctx: "Terminal uy papkasida (~). sayt papkasi Desktop ichida.", q: "Bir buyruqda sayt papkasiga kirish uchun nima yoziladi?",
-      ok: "Barchasi joyida! Desktop/sayt — yo'l: oldin Desktop, uning ichida sayt.", hint: "sayt to'g'ridan-to'g'ri ~ ichida emas. Yo'lda papkalar qaysi belgi bilan ajratiladi?", alt: "Uy papkasidagi terminal" },
+      ok: "Barchasi joyida! Desktop/sayt — yo'l: oldin Desktop, uning ichida sayt.", hint: "sayt to'g'ridan-to'g'ri ~ ichida emas. Yo'l tashqi papkadan boshlanadi: qaysi papka qaysining ichida?", alt: "Uy papkasidagi terminal" },
     ru: { ctx: 'Терминал в домашней папке (~). Папка sayt лежит внутри Desktop.', q: 'Что написать, чтобы одной командой войти в папку sayt?',
-      ok: 'Всё так! Desktop/sayt — это путь: сначала Desktop, внутри неё sayt.', hint: 'sayt лежит не прямо в ~. Каким знаком в пути разделяют папки?', alt: 'Терминал в домашней папке' },
+      ok: 'Всё так! Desktop/sayt — это путь: сначала Desktop, внутри неё sayt.', hint: 'sayt лежит не прямо в ~. Путь начинается с внешней папки: какая в какой лежит?', alt: 'Терминал в домашней папке' },
     en: { ctx: 'The terminal is in the home folder (~). The sayt folder is inside Desktop.', q: 'What do you type to get into sayt with one command?',
-      ok: 'Spot on! Desktop/sayt is a path: first Desktop, and sayt inside it.', hint: 'sayt isn’t directly in ~. Which sign separates folders in a path?', alt: 'The terminal in the home folder' } },
+      ok: 'Spot on! Desktop/sayt is a path: first Desktop, and sayt inside it.', hint: 'sayt isn’t directly in ~. A path starts with the outer folder: which one is inside which?', alt: 'The terminal in the home folder' } },
   { id: 'git-01q2t3', target: 'git-01q2', ptype: 'Git', tag: 'cd-up', correct: 0, mono: true,
     w: 'site', run: ['cd ..'], hidePrompt: true, chk: { mode: 'prompt' },
     opts: ['~/Desktop $', '~ $', '~/Desktop/sayt $', '~/sayt $'],
@@ -979,28 +979,28 @@ const QS = [
   { id: 'git-01q2t4', target: 'git-01q2', ptype: 'Git', tag: 'cd-error', correct: 3,
     w: 'home', run: ['cd sayt'],
     uz: { ctx: "Terminal uy papkasida (~). Kodi cd sayt yozdi.", q: "Nega terminal qizil xabar chiqardi?",
-      opts: ["sayt papkasi kompyuterda umuman yo'q", "cd buyrug'i faqat fayllar bilan ishlaydi", "Papka nomini katta harf bilan yozish kerak", "sayt papkasi Desktop ichida, Kodi esa hozir ~ da"],
+      opts: ["sayt papkasi bu kompyuterda umuman yo'q", "cd buyrug'i faqat fayllar bilan ishlaydi", "Papka nomini katta harf bilan yozish kerak", "sayt Desktop ichida, Kodi esa hozir ~ da"],
       ok: "To'g'ri! cd faqat shu papkadagi papkani ko'radi. sayt Desktop ichida, demak, oldin cd Desktop kerak.", hint: "Yo'lga qarang: Kodi hozir qayerda? sayt papkasi qayerda turadi?", alt: "No such file or directory xabari" },
     ru: { ctx: 'Терминал в домашней папке (~). Коди написал cd sayt.', q: 'Почему терминал выдал красное сообщение?',
-      opts: ['Папки sayt на компьютере вообще нет', 'cd работает только с файлами', 'Имя папки надо писать с большой буквы', 'Папка sayt внутри Desktop, а Коди сейчас в ~'],
+      opts: ["Папки sayt на компьютере вообще нет", "cd работает только с файлами", "Имя папки надо писать с большой буквы", "sayt внутри Desktop, а Коди сейчас в ~"],
       ok: 'Верно! cd видит только папки в текущей папке. sayt лежит внутри Desktop — значит, сначала cd Desktop.', hint: 'Посмотри на путь: где сейчас Коди? А где лежит папка sayt?', alt: 'Сообщение No such file or directory' },
     en: { ctx: 'The terminal is in the home folder (~). Kodi typed cd sayt.', q: 'Why did the terminal show a red message?',
-      opts: ['There is no sayt folder on the computer at all', 'cd only works with files', 'The folder name must start with a capital letter', 'sayt is inside Desktop, but Kodi is in ~ now'],
+      opts: ["There is no sayt folder on the computer at all", "cd only works with files", "The folder name must start with a capital letter", "sayt is in Desktop, and Kodi is in ~"],
       ok: 'Right! cd only sees folders in the current folder. sayt is inside Desktop, so first cd Desktop.', hint: 'Look at the path: where is Kodi now? Where is the sayt folder?', alt: 'The No such file or directory message' } },
   { id: 'git-01q2t5', target: 'git-01q2', ptype: 'Git', tag: 'ls-cd', correct: 2,
     w: 'desk', run: ['ls', 'cd maktab'],
     uz: { ctx: "Kodi ls va cd buyruqlarini ishlatdi.", q: "Bu ikki buyruq nima qiladi?",
-      opts: ["ls papka ochadi, cd papkani o'chiradi", "ls papkaga kiradi, cd ro'yxat ko'rsatadi", "ls papkada nima borligini ko'rsatadi, cd papkaga kiradi", "Ikkalasi ham bir xil ish qiladi"],
+      opts: ["ls papka ochadi, cd esa papkani o'chiradi", "ls papkaga kiradi, cd esa ro'yxat ko'rsatadi", "ls ichini ko'rsatadi, cd papkaga kiradi", "Ikkalasi ham bir xil ishni qiladi"],
       ok: "Xuddi shunday! ls — qarash, cd — kirish. cd maktabdan keyin yo'l ~/Desktop/maktab bo'ldi.", hint: "ls'dan keyin terminal nima chiqardi? cd'dan keyin yo'l qanday o'zgardi?", alt: "Desktop papkasida ls va cd" },
     ru: { ctx: 'Коди воспользовался командами ls и cd.', q: 'Что делают эти две команды?',
-      opts: ['ls создаёт папку, cd удаляет папку', 'ls входит в папку, cd показывает список', 'ls показывает, что в папке, cd входит в папку', 'Обе делают одно и то же'],
+      opts: ["ls создаёт папку, а cd удаляет папку", "ls входит в папку, а cd показывает список", "ls показывает содержимое, cd входит в папку", "Обе команды делают одно и то же"],
       ok: 'Именно! ls — посмотреть, cd — войти. После cd maktab путь стал ~/Desktop/maktab.', hint: 'Что вывел терминал после ls? Как изменился путь после cd?', alt: 'ls и cd в папке Desktop' },
     en: { ctx: 'Kodi used the ls and cd commands.', q: 'What do these two commands do?',
-      opts: ['ls makes a folder, cd deletes a folder', 'ls goes into a folder, cd shows a list', 'ls shows what’s in the folder, cd goes into a folder', 'Both do the same thing'],
+      opts: ["ls makes a folder, and cd deletes a folder", "ls goes into a folder, and cd shows a list", "ls shows what’s inside, cd goes into a folder", "Both commands do exactly the same thing"],
       ok: 'Exactly! ls is “look”, cd is “go in”. After cd maktab the path became ~/Desktop/maktab.', hint: 'What did the terminal print after ls? How did the path change after cd?', alt: 'ls and cd in the Desktop folder' } }
 ];
 
-const GQ_REAL = {"git-01q2t1":{"term":[{"k":"cmd","p":"~/Desktop/sayt $","t":"ls"},{"k":"out","t":"___"}],"reveal":[{"k":"cmd","p":"~/Desktop/sayt $","t":"ls"},{"k":"out","t":"index.html  rasmlar/  style.css","c":"ls","items":["index.html","rasmlar/","style.css"]}]},"git-01q2t2":{"term":[{"k":"cmd","p":"~ $","t":"ls Desktop"},{"k":"out","t":"maktab/  musiqa/  sayt/","c":"ls","items":["maktab/","musiqa/","sayt/"]},{"k":"cmd","p":"~ $","t":"cd ___"}]},"git-01q2t3":{"term":[{"k":"cmd","p":"~/Desktop/sayt $","t":"cd .."},{"k":"cmd","p":"___","t":""}],"reveal":[{"k":"cmd","p":"~/Desktop/sayt $","t":"cd .."},{"k":"cmd","p":"~/Desktop $","t":""}]},"git-01q2t4":{"term":[{"k":"cmd","p":"~ $","t":"cd sayt"},{"k":"out","t":"bash: cd: sayt: No such file or directory","c":"e"}]},"git-01q2t5":{"term":[{"k":"cmd","p":"~/Desktop $","t":"ls"},{"k":"out","t":"maktab/  musiqa/  sayt/","c":"ls","items":["maktab/","musiqa/","sayt/"]},{"k":"cmd","p":"~/Desktop $","t":"cd maktab"}]}};
+const GQ_REAL = {"git-01q2t1":{"term":[{"k":"cmd","p":"~/Desktop/sayt $","t":"ls"},{"k":"out","t":"___"}],"reveal":[{"k":"cmd","p":"~/Desktop/sayt $","t":"ls"},{"k":"out","t":"index.html  rasmlar/  style.css","c":"ls","items":["index.html","rasmlar/","style.css"]}]},"git-01q2t2":{"term":[{"k":"cmd","p":"~ $","t":"ls Desktop"},{"k":"out","t":"maktab/  musiqa/  sayt/","c":"ls","items":["maktab/","musiqa/","sayt/"]},{"k":"cmd","p":"~ $","t":"cd ___"}],"reveal":[{"k":"cmd","p":"~ $","t":"ls Desktop"},{"k":"out","t":"maktab/  musiqa/  sayt/","c":"ls","items":["maktab/","musiqa/","sayt/"]},{"k":"cmd","p":"~ $","t":"cd Desktop/sayt"}]},"git-01q2t3":{"term":[{"k":"cmd","p":"~/Desktop/sayt $","t":"cd .."},{"k":"cmd","p":"___","t":""}],"reveal":[{"k":"cmd","p":"~/Desktop/sayt $","t":"cd .."},{"k":"cmd","p":"~/Desktop $","t":""}]},"git-01q2t4":{"term":[{"k":"cmd","p":"~ $","t":"cd sayt"},{"k":"out","t":"bash: cd: sayt: No such file or directory","c":"e"}]},"git-01q2t5":{"term":[{"k":"cmd","p":"~/Desktop $","t":"ls"},{"k":"out","t":"maktab/  musiqa/  sayt/","c":"ls","items":["maktab/","musiqa/","sayt/"]},{"k":"cmd","p":"~/Desktop $","t":"cd maktab"}]}};
 QS.forEach((q) => Object.assign(q, GQ_REAL[q.id]));
 gqAutoVis(QS);
 export default function GitTest01Q2t1(props) { return <><style>{GQ_CSS}</style><AqTest Q={QS[0]} {...props} /></>; }

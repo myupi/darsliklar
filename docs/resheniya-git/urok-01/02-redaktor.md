@@ -30,7 +30,7 @@ UI.git → 'Git' · UI.github → 'GitHub'
 ```
 Подписи commit на экране:
 ```
-M1 → L3("Sayt ochildi", 'Сайт создан', 'Site created')
+M1 → L3("Sayt yaratildi", 'Сайт создан', 'Site created')
 M2 → L3("Menyu qo'shildi", 'Добавлено меню', 'Menu added')
 M3 → L3("Rasm qo'shildi", 'Добавлено фото', 'Photo added')
 M4 → L3("Rang o'zgardi", 'Изменён цвет', 'Colour changed')
@@ -118,7 +118,7 @@ C.s5.ask → L3("Bu commit uchun eng yaxshi nomni tanlang", 'Выбери луч
 C.s5.opts → [ "o'zgarish" / 'изменения' / 'changes', 'asdf', "Aloqa bo'limi qo'shildi" / 'Добавлен раздел «Контакты»' / 'Added the Contact section', "yangi versiya" / 'новая версия' / 'new version' ]
 C.s5.no.change → L3("Unday emas: har bir commit o'zi o'zgarish-ku. Bir oydan keyin bu nomdan nima o'zgarganini bilib bo'lmaydi.", 'Не так: любой commit — это изменение. Через месяц по этой подписи не понять, что поменялось.', 'Not quite: every commit is a change. A month from now, this message won’t tell you what changed.')
 C.s5.no.asdf → L3("Hechqisi yo'q! Lekin bu shunchaki harflar. Ular hech narsa aytmaydi.", 'Ничего! Но это просто буквы — они ничего не говорят.', 'No problem! But these are just letters; they don’t say anything.')
-C.s5.no.newver → L3("Oz qoldi! Har bir commit yangi versiya. Aynan nima qo'shildi?", 'Почти! Каждый commit — новая версия. А что именно добавилось?', 'Almost! Every commit is a new version. What exactly was added?')
+C.s5.no.newver → L3("Hechqisi yo'q! Har bir commit yangi versiya. Aynan nima qo'shildi?", 'Почти! Каждый commit — новая версия. А что именно добавилось?', 'Almost! Every commit is a new version. What exactly was added?')
 C.s5.right → L3("Ajoyib! Nomdan darrov bilinadi: «Aloqa» bo'limi qo'shilgan. Yaxshi nom nima o'zgarganini aytadi.", 'Отлично! По подписи сразу ясно: добавлен раздел «Контакты». Хорошая подпись говорит, что изменилось.', 'Great! The message tells you right away: the Contact section was added. A good message says what changed.')
 ```
 Подписи вариантов в речи не звучат (`asdf` голос прочитал бы по буквам): разбор опирается на то, что видно на экране.
@@ -159,7 +159,7 @@ C.s8.rounds → [
  { q: L3("Loyihani do'stlarga ko'rsatish mumkin", 'Можно показать проект друзьям', 'You can show the project to friends'), a: 'github',
    no: L3("Oz qoldi! Git faqat sizning kompyuteringizda. Do'stlar loyihani GitHub saytida ko'radi.", 'Почти! Git — только на твоём компьютере. Друзья увидят проект на GitHub.', 'Almost! Git lives only on your computer. Friends see the project on GitHub.') },
  { q: L3("Kompyuter buzilsa ham, loyiha nusxasi saqlanib qoladi", 'Даже если компьютер сломается, копия проекта сохранится', 'Even if the computer breaks, a copy of the project is kept'), a: 'github',
-   no: L3("Oz qoldi! Git kompyuter ichida, u kompyuter bilan birga buziladi. Nusxa internetda, GitHub saytida qoladi.", 'Почти! Git внутри компьютера — сломается вместе с ним. Копия останется в интернете, на GitHub.', 'Almost! Git is inside the computer, so it breaks along with it. The copy stays on the internet, on GitHub.') } ]
+   no: L3("Hechqisi yo'q! Git kompyuter ichida, u kompyuter bilan birga buziladi. Nusxa internetda, GitHub saytida qoladi.", 'Почти! Git внутри компьютера — сломается вместе с ним. Копия останется в интернете, на GitHub.', 'Almost! Git is inside the computer, so it breaks along with it. The copy stays on the internet, on GitHub.') } ]
 C.s8.right → [ L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r!", 'Здорово!', 'Awesome!'), L3("Ajoyib, hammasini topdingiz!", 'Отлично, всё угадал!', 'Great, you got them all!') ]
 ```
 

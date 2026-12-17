@@ -44,9 +44,9 @@ const TX = {
  "s2": {
   "steps": [
    {
-    "uz": "GitHub'da tekin xizmat bor: GitHub Pages. U repozitoriy fayllaridan haqiqiy sayt yasaydi. Settings, ya'ni sozlamalar degani, keyin Pages.",
-    "ru": "На GitHub есть бесплатный сервис — GitHub Pages. Он делает из файлов репозитория настоящий сайт. Settings, то есть настройки, потом Pages.",
-    "en": "GitHub has a free service: GitHub Pages. It turns a repository's files into a real site. Settings, then Pages."
+    "uz": "GitHub'da tekin xizmat bor: GitHub Pages. U ochiq, Public repozitoriydan haqiqiy sayt yasaydi. Settings, ya'ni sozlamalar, keyin Pages.",
+    "ru": "На GitHub есть бесплатный сервис — GitHub Pages. Он делает сайт из открытого, Public, репозитория. Settings, то есть настройки, потом Pages.",
+    "en": "GitHub has a free service: GitHub Pages. It makes a real site from a public repository. Settings, then Pages."
    },
    {
     "uz": "main branch va bosh papka, keyin Save.",
@@ -121,9 +121,9 @@ const TX = {
     "en": "If we open the link right away, the site is still the old one. Look, the sign is yellow: GitHub is rebuilding the site."
    },
    {
-    "uz": "Bir daqiqadan keyin belgi yashil. Sahifani yangilaymiz: yangilik joyida! Eslab qoling: sayt faqat push dan keyin yangilanadi.",
-    "ru": "Через минуту значок зелёный. Обновляем страницу — новость на месте! Запомни: сайт обновляется только после push.",
-    "en": "A minute later the sign is green. We refresh the page, and the news is there! Remember: the site only updates after push."
+    "uz": "Bir necha daqiqada, ba'zan o'n daqiqagacha, belgi yashil bo'ladi. Sahifani yangilaymiz: yangilik joyida! Sayt faqat push dan keyin yangilanadi.",
+    "ru": "Через несколько минут, иногда до десяти, значок станет зелёным. Обновляем страницу — новость на месте! Сайт обновляется только после push.",
+    "en": "In a few minutes, sometimes up to ten, the sign turns green. We refresh the page, and the news is there! The site updates only after a push."
    }
   ]
  },
@@ -140,9 +140,9 @@ const TX = {
     "en": "Not quite: Pages looks for index.html in the root folder. If it’s in another folder, you get 404, page not found."
    },
    "R2": {
-    "uz": "Oz qoldi! Windows katta va kichik harfni kechiradi, internetdagi sayt esa kechirmaydi. Rasm buziladi.",
-    "ru": "Почти! Windows прощает разницу между заглавными и маленькими буквами, а сайт в интернете — нет. Картинка сломается.",
-    "en": "Almost! Windows forgives the difference between capital and small letters, but a site on the internet doesn’t. The picture breaks."
+    "uz": "Oz qoldi! Kompyuteringiz katta va kichik harfni kechiradi, internetdagi sayt esa kechirmaydi. Rasm buziladi.",
+    "ru": "Почти! Твой компьютер прощает разницу между заглавными и маленькими буквами, а сайт в интернете — нет. Картинка сломается.",
+    "en": "Almost! Your computer forgives the difference between capital and small letters, but a site on the internet doesn’t. The picture breaks."
    },
    "R3": {
     "uz": "Unday emas: commit kompyuterda qoldi. push qilinmaguncha sayt eski.",
@@ -204,9 +204,9 @@ const TX = {
  },
  "s8": {
   "say": {
-   "uz": "Endi o'zingiz: saytga bitta yangilik qo'shing va uni internetda chiqaring. Keyin havolani ochib tekshiring.",
-   "ru": "Теперь сам: добавь на сайт новинку и опубликуй её. Потом открой ссылку и проверь.",
-   "en": "Now on your own: add something new to the site and publish it. Then open the link and check."
+   "uz": "Endi o'zingiz: pastdagi tugma bilan saytga bitta yangilik qo'shing va uni internetda chiqaring. Keyin havolani ochib tekshiring.",
+   "ru": "Теперь сам: добавь на сайт новинку кнопкой внизу и опубликуй её. Потом открой ссылку и проверь.",
+   "en": "Now on your own: add something new to the site with a button below and publish it. Then open the link and check."
   },
   "check": [
    {

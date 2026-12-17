@@ -20,7 +20,7 @@ const C = gkC(TX, {
     right: [P("To'g'ri!", 'Верно!', 'Right!'), P('Barakalla!', 'Молодец!', 'Well done!'), P("Zo'r!", 'Здорово!', 'Great!')] },
   s6: { eyebrow: P('Tuzatamiz', 'Чиним', 'Fixing'), ask: P('Muammoli qatorni bosing', 'Нажми строку с проблемой', 'Tap the line with the problem'), askDone: P('Sayt yana butun', 'Сайт снова целый', 'The site is whole again'),
     why: { below: P('Bu qator to\'g\'ri. Muammo tepada.', 'Эта строка верная. Проблема выше.', 'This line is fine. The problem is above.') } },
-  s7: { eyebrow: P('Qutqaruv', 'Спасательная операция', 'Rescue'), ask: P("Yaxshisini saqlang, yomonini tiklang", 'Хорошее сохрани, плохое верни', 'Keep the good, restore the bad'), askDone: P('Operatsiya bajarildi', 'Операция выполнена', 'Mission done') },
+  s7: { eyebrow: P('Qutqaruv', 'Спасательная операция', 'Rescue'), ask: P("Oldin index.html'ni tiklang, keyin style.css'ni saqlang", 'Сначала верни index.html, потом сохрани style.css', 'First restore index.html, then save style.css'), askDone: P('Operatsiya bajarildi', 'Операция выполнена', 'Mission done') },
   s8: { eyebrow: P("To'g'rimi?", 'Верно?', 'True?'), ask: P("Gap to'g'rimi yoki yo'q?", 'Утверждение верно или нет?', 'Is the statement true or not?'), askDone: P('Hammasi topildi', 'Всё угадано', 'All answered'),
     why: [P("Unday emas: Tarix joyida qoladi, restore faqat faylni qaytaradi.", 'Нет: история остаётся, restore возвращает только файл.', 'No: the history stays, restore only brings the file back.'),
       P("To'g'ri: saqlanmagan o'zgarishni qaytarib bo'lmaydi.", 'Верно: несохранённое уже не вернуть.', "True: unsaved changes can't be brought back."),

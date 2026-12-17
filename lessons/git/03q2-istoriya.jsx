@@ -6925,19 +6925,19 @@ const TX = {
     "en": "The file goes back to the last commit"
    },
    {
-    "uz": "Fayl o'chib ketadi",
-    "ru": "Файл удалится",
-    "en": "The file gets deleted"
+    "uz": "Fayl papkadan butunlay o'chib ketadi",
+    "ru": "Файл совсем удалится из папки",
+    "en": "The file is deleted from the folder"
    },
    {
-    "uz": "Oxirgi commit yo'qoladi",
-    "ru": "Пропадёт последний commit",
-    "en": "The last commit disappears"
+    "uz": "Tarixdagi oxirgi commit yo'qoladi",
+    "ru": "Из истории пропадёт последний commit",
+    "en": "The last commit disappears from history"
    },
    {
-    "uz": "Hech narsa bo'lmaydi",
-    "ru": "Ничего не будет",
-    "en": "Nothing happens"
+    "uz": "Hech narsa bo'lmaydi, sayt oppoq qoladi",
+    "ru": "Ничего не будет, сайт останется белым",
+    "en": "Nothing happens; the site stays white"
    }
   ],
   "askDone": {
@@ -6971,9 +6971,9 @@ const TX = {
     "en": "Look at the file and the history circles: what changed and what didn’t?"
    },
    {
-    "uz": "restore faylni oxirgi commitdan oladi. Tarix joyida qoladi.",
-    "ru": "restore берёт файл из последнего commit. История остаётся.",
-    "en": "restore takes the file from the last commit. The history stays."
+    "uz": "restore qizil faylni oxirgi commitdan oladi. Tarix joyida qoladi.",
+    "ru": "restore берёт красный файл из последнего commit. История остаётся.",
+    "en": "restore takes a red file from the last commit. The history stays."
    },
    {
     "uz": "O'yinda oxirgi saqlangan joydan qayta boshlashga o'xshaydi.",
@@ -7089,7 +7089,7 @@ const TX = {
     "en": "Almost! If you restore a good change, it’s lost. Save it instead: add and commit."
    },
    "R3": {
-    "uz": "Oz qoldi! Fayl tayyorlov qutisida. Oldin minus minus staged bilan chiqaring, keyin tiklang.",
+    "uz": "Hechqisi yo'q! Fayl tayyorlov qutisida. Oldin minus minus staged bilan chiqaring, keyin tiklang.",
     "ru": "Почти! Файл в подготовке. Сначала вынь его через минус минус staged, потом восстанови.",
     "en": "Almost! The file is staged. First take it out with minus minus staged, then restore it."
    }
@@ -7121,9 +7121,9 @@ const TX = {
  },
  "s7": {
   "say": {
-   "uz": "Endi qutqaruv operatsiyasi! index.html faylida menyu yo'qolgan, bu yomon. style.css faylida esa tugma rangi yangi va chiroyli. Yaxshisini saqlang, yomonini tiklang.",
-   "ru": "А теперь спасательная операция! В index.html пропало меню — это плохо. А в style.css новый цвет кнопки — красивый. Хорошее сохрани, плохое восстанови.",
-   "en": "Now for a rescue mission! In index.html the menu is gone, which is bad. In style.css the button has a nice new colour. Save the good, restore the bad."
+   "uz": "Qutqaruv operatsiyasi! index.html'da menyu yo'qolgan, style.css'da esa tugma rangi yangi va chiroyli. Oldin yomonini tiklang, keyin yaxshisini saqlang.",
+   "ru": "Спасательная операция! В index.html пропало меню, а в style.css новый красивый цвет кнопки. Сначала восстанови плохое, потом сохрани хорошее.",
+   "en": "A rescue mission! In index.html the menu is gone, and in style.css the button has a nice new colour. First restore the bad, then save the good."
   },
   "check": [
    {
@@ -7180,9 +7180,9 @@ const TX = {
     "mark": true
    },
    {
-    "uz": "restore faylni oxirgi commitdagi holatga qaytaradi",
-    "ru": "restore возвращает файл к последнему commit",
-    "en": "restore takes the file back to the last commit",
+    "uz": "restore qizil, add qilinmagan faylni oxirgi commitdagi holatga qaytaradi",
+    "ru": "restore возвращает красный, не добавленный файл к последнему commit",
+    "en": "restore takes a red, not added file back to the last commit",
     "mark": true
    },
    {
@@ -9441,6 +9441,29 @@ function useKzTransition(screenKey) {
   }, [screenKey]);
   return go;
 }
+// Озвучка курса Git (16.12.2026, повторная проверка): флаги команд звучат словами — «-m» → «minus m», «--oneline» → «minus minus
+// oneline»; знак «->» (HEAD -> main) — одним словом «strelka / стрелка / arrow»; «cd..» — «cd, nuqta nuqta». На экране текст прежний.
+const gkSayBase = spokenHtml;
+// eslint-disable-next-line no-func-assign
+spokenHtml = (text, lang) => {
+  const mn = { uz: 'minus', ru: 'минус', en: 'minus' }[lang] || 'minus';
+  const ar = { uz: 'strelka', ru: 'стрелка', en: 'arrow' }[lang] || 'arrow';
+  const dd = { uz: 'nuqta nuqta', ru: 'точка точка', en: 'dot dot' }[lang] || 'dot dot';
+  let t = String(text || '');
+  t = t.replace(/\s*->\s*/g, ' ' + ar + ' ');
+  t = t.replace(/\bcd\s*\.\.(?=\s|$|[,.!?»”])/g, 'cd ' + dd);
+  t = t.replace(/(^|[\s«“"(])--([a-z][a-z-]*)/g, (all, p0, w) => p0 + mn + ' ' + mn + ' ' + w.replace(/-/g, ' '));
+  t = t.replace(/(^|[\s«“"(])-([a-z])(?![\w-])/g, (all, p0, w) => p0 + mn + ' ' + w);
+  const dt = { uz: 'nuqta', ru: 'точка', en: 'dot' }[lang] || 'dot';
+  t = t.replace(/(^|[\s«“"(])\.git\b/g, (all, p0) => p0 + dt + ' git');
+  const sl = { uz: 'qiya chiziq', ru: 'косая черта', en: 'slash' }[lang] || 'slash';
+  t = t.replace(/([A-Za-z0-9])\/(?=[A-Za-z0-9])/g, '$1 ' + sl + ' ');
+  // имена файлов и слово HTML — одинаково во всех репликах: «index nuqta eych-ti-em-el», «style nuqta css»
+  const hw = lang === 'uz' ? 'eych-ti-em-el' : 'HTML';
+  t = t.replace(/\b([A-Za-z0-9_-]+)\.(html|css|png|jpg|txt)\b/g, (all, n, e) => n + ' ' + dt + ' ' + (e === 'html' ? hw : e));
+  if (lang === 'uz') t = t.replace(/\bhtml\b/gi, hw);
+  return gkSayBase(t, lang);
+};
 // =============================================================================
 // УЧЕБНЫЙ GIT КУРСА «GIT И GITHUB» (12.12.2026) — честная модель терминала Git Bash в VS Code, папок, Git и GitHub.
 // Чистые функции без React: gkRun(S, строка) → { S, out, code, cmd }. S не меняется — возвращается новое состояние.
@@ -9637,6 +9660,21 @@ function gkDiffLines(a, b) {
   while (i < n) { out.push({ k: '-', t: a[i] }); i += 1; }
   while (j < m) { out.push({ k: '+', t: b[j] }); j += 1; }
   return out;
+}
+// Сводка изменений как у настоящего Git (16.12.2026, отчёт проверки, п. 64): « 1 file changed, 2 insertions(+), 1 deletion(-)».
+function gkStat(before, after) {
+  before = before || {}; after = after || {};
+  const ps = Object.keys(Object.assign({}, before, after)).filter((p) => !gkSame(before[p], after[p])).sort();
+  let ins = 0; let del = 0; const per = [];
+  ps.forEach((p) => {
+    const A = Array.isArray(before[p]) ? before[p] : []; const B = Array.isArray(after[p]) ? after[p] : [];
+    const d = gkDiffLines(A, B); const pl = d.filter((x) => x.k === '+').length; const mi = d.filter((x) => x.k === '-').length;
+    ins += pl; del += mi; per.push({ p, pl, mi, add: !(p in before), rm: !(p in after) });
+  });
+  const parts = [' ' + ps.length + ' file' + (ps.length === 1 ? '' : 's') + ' changed'];
+  if (ins) parts.push(ins + ' insertion' + (ins === 1 ? '' : 's') + '(+)');
+  if (del) parts.push(del + ' deletion' + (del === 1 ? '' : 's') + '(-)');
+  return { n: ps.length, ins, del, per, line: parts.join(', ') };
 }
 // Вывод git diff для набора путей: строки терминала.
 function gkDiffOut(paths, from, to) {
@@ -9855,9 +9893,10 @@ function gkCommit(S, A, rp) {
   C.au = S.cfg.name;
   R.commits[C.id] = C; R.order.push(C.id);
   const root = !gkHeadId(R);
-  const n = root ? Object.keys(R.idx).length : st.staged.length;
+  const prev = root ? {} : R.commits[par[0]].snap;
+  const stat = gkStat(prev, C.snap);
   R.br[R.head] = C.id; R.merging = null;
-  return { out: [gkO('[' + R.head + (root ? ' (root-commit)' : '') + ' ' + C.id + '] ' + msg), gkO(' ' + n + ' file' + (n === 1 ? '' : 's') + ' changed')], code: 0, commit: C.id };
+  return { out: [gkO('[' + R.head + (root ? ' (root-commit)' : '') + ' ' + C.id + '] ' + msg), gkO(stat.line)].concat(stat.per.filter((x) => x.add).map((x) => gkO(' create mode 100644 ' + x.p))), code: 0, commit: C.id };
 }
 function gkLog(S, A, rp) {
   const R = rp.R;
@@ -10003,7 +10042,9 @@ function gkMergeInto(S, rp, other, name, opt) {
     const snap = R.commits[other].snap;
     const ch = Object.keys(Object.assign({}, before, snap)).filter((p) => !gkSame(before[p], snap[p]));
     R.br[R.head] = other; R.idx = gkCopy(snap); gkSetWork(S, rp, Object.assign(gkUntracked(S, rp), gkCopy(snap)));
-    return { out: [gkO('Updating ' + (head || '0000000') + '..' + other), gkO('Fast-forward')].concat(ch.map((p) => gkO(' ' + p + ' | changed', 'd'))), code: 0, ff: true };
+    const stat = gkStat(before, snap);
+    const w = Math.max(...stat.per.map((x) => x.p.length), 1);
+    return { out: [gkO('Updating ' + (head || '0000000') + '..' + other), gkO('Fast-forward')].concat(stat.per.map((x) => gkO(' ' + x.p.padEnd(w) + ' | ' + (x.pl + x.mi) + ' ' + '+'.repeat(x.pl) + '-'.repeat(x.mi), 'd')), [gkO(stat.line, 'd')]), code: 0, ff: true, files: ch };
   }
   const base = gkBase(R.commits, head, other);
   const bs = base ? R.commits[base].snap : {}; const os = before; const ts = R.commits[other].snap;
@@ -10015,7 +10056,7 @@ function gkMergeInto(S, rp, other, name, opt) {
     if (!(p in ts) && gkSame(bs[p], os[p]) && p in bs) return; // удалён в той ветке
     res[p] = m.c;
     if (!gkSame(bs[p], os[p]) && !gkSame(bs[p], ts[p])) out.push(gkO('Auto-merging ' + p));
-    if (m.conflict) { conf.push(p); out.push(gkO('CONFLICT (content): Merge conflict in ' + p, 'r')); }
+    if (m.conflict) { conf.push(p); out.push(gkO('CONFLICT (content): Merge conflict in ' + p)); }
   });
   // commit слияния без -m: Git Bash открыл бы редактор (vim) — в курсе пишем с -m
   if (!conf.length && o.ed && !o.msg) return { out: [gkO('hint: Waiting for your editor to close the file...', 'd')], code: 1, editor: true };
@@ -10093,7 +10134,9 @@ function gkPush(S, A, rp) {
   Object.keys(R.commits).forEach((id) => { if (gkAnc(R.commits, loc)[id]) hub.commits[id] = gkCopy(R.commits[id]); });
   hub.br[br] = loc;
   if (hub.pages && hub.pages.br === br) hub.pages = Object.assign({}, hub.pages, { next: loc, state: 'building' });
-  const out = [gkO('Enumerating objects: done.', 'd'), gkO('Writing objects: 100%, done.', 'd'), gkO('To ' + url)];
+  const nNew = Object.keys(R.commits).filter((id) => gkAnc(R.commits, loc)[id] && !(rem && gkAnc(R.commits, rem)[id])).length;
+  const nObj = Math.max(3, nNew * 3);
+  const out = [gkO('Enumerating objects: ' + nObj + ', done.', 'd'), gkO('Writing objects: 100% (' + nObj + '/' + nObj + '), done.', 'd'), gkO('To ' + url)];
   out.push(gkO(rem ? '   ' + rem + '..' + loc + '  ' + br + ' -> ' + br : ' * [new branch]      ' + br + ' -> ' + br));
   if (u) out.push(gkO("branch '" + br + "' set up to track 'origin/" + br + "'."));
   return { out, code: 0, pushed: br, newBranch: !rem };
@@ -10135,7 +10178,8 @@ function gkClone(S, A) {
   gkPut(S.fs, at.concat('.git'), Object.assign(gkDir(), { git: true }));
   S.repos[at.join('/')] = R;
   gkSetWork(S, { root: at, R }, gkCopy(R.idx));
-  return { out: [gkO("Cloning into '" + dir + "'..."), gkO('remote: Enumerating objects: done.', 'd'), gkO('Receiving objects: 100%, done.', 'd')], code: 0, cloned: dir };
+  const nObj = Math.max(3, R.order.length * 3);   // как у настоящего Git: число объектов (примерно по три на commit)
+  return { out: [gkO("Cloning into '" + dir + "'..."), gkO('remote: Enumerating objects: ' + nObj + ', done.', 'd'), gkO('Receiving objects: 100% (' + nObj + '/' + nObj + '), done.', 'd')], code: 0, cloned: dir };
 }
 
 // ── Главный вход ─────────────────────────────────────────────────────────────
@@ -11546,7 +11590,7 @@ const C = gkC(TX, {
     right: [P("To'g'ri!", 'Верно!', 'Right!'), P('Barakalla!', 'Молодец!', 'Well done!'), P("Zo'r!", 'Здорово!', 'Great!')] },
   s6: { eyebrow: P('Tuzatamiz', 'Чиним', 'Fixing'), ask: P('Muammoli qatorni bosing', 'Нажми строку с проблемой', 'Tap the line with the problem'), askDone: P('Sayt yana butun', 'Сайт снова целый', 'The site is whole again'),
     why: { below: P('Bu qator to\'g\'ri. Muammo tepada.', 'Эта строка верная. Проблема выше.', 'This line is fine. The problem is above.') } },
-  s7: { eyebrow: P('Qutqaruv', 'Спасательная операция', 'Rescue'), ask: P("Yaxshisini saqlang, yomonini tiklang", 'Хорошее сохрани, плохое верни', 'Keep the good, restore the bad'), askDone: P('Operatsiya bajarildi', 'Операция выполнена', 'Mission done') },
+  s7: { eyebrow: P('Qutqaruv', 'Спасательная операция', 'Rescue'), ask: P("Oldin index.html'ni tiklang, keyin style.css'ni saqlang", 'Сначала верни index.html, потом сохрани style.css', 'First restore index.html, then save style.css'), askDone: P('Operatsiya bajarildi', 'Операция выполнена', 'Mission done') },
   s8: { eyebrow: P("To'g'rimi?", 'Верно?', 'True?'), ask: P("Gap to'g'rimi yoki yo'q?", 'Утверждение верно или нет?', 'Is the statement true or not?'), askDone: P('Hammasi topildi', 'Всё угадано', 'All answered'),
     why: [P("Unday emas: Tarix joyida qoladi, restore faqat faylni qaytaradi.", 'Нет: история остаётся, restore возвращает только файл.', 'No: the history stays, restore only brings the file back.'),
       P("To'g'ri: saqlanmagan o'zgarishni qaytarib bo'lmaydi.", 'Верно: несохранённое уже не вернуть.', "True: unsaved changes can't be brought back."),

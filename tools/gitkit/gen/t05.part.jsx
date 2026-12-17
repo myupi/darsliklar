@@ -44,9 +44,9 @@ const TX = {
     "en": "Shorter: git log minus minus oneline. Each commit on one line. The newest is at the top."
    },
    {
-    "uz": "Tepadagi hed va main hozir qayerda turganimizni ko'rsatadi. Tarix bitta: chiziqda yangisi o'ngda, terminalda tepada.",
-    "ru": "HEAD и main сверху показывают, где мы сейчас. История одна: на линии новое справа, в терминале — сверху.",
-    "en": "HEAD and main at the top show where we are now. One history: on the line the newest is on the right, in the terminal at the top."
+    "uz": "Tepadagi HEAD yozuviga qarang. HEAD, ya'ni «siz shu yerdasiz» belgisi degani: u main bilan birga hozir qayerda turganimizni ko'rsatadi. Tarix bitta: chiziqda yangisi o'ngda, terminalda tepada.",
+    "ru": "Смотри на надпись HEAD сверху. HEAD — это значок «ты здесь»: вместе с main он показывает, где мы сейчас. История одна: на линии новое справа, в терминале — сверху.",
+    "en": "Look at HEAD at the top. HEAD is the “you are here” mark: together with main it shows where we are now. One history: on the line the newest is on the right, in the terminal at the top."
    }
   ],
   "help": [
@@ -80,13 +80,13 @@ const TX = {
     "en": "Not quite: oneline puts each commit on one line. Four commits, four lines."
    },
    "R2": {
-    "uz": "Oz qoldi! Terminalda eng yangisi tepada turadi.",
+    "uz": "Hechqisi yo'q! Terminalda eng yangisi tepada turadi.",
     "ru": "Почти! В терминале самое новое сверху.",
     "en": "Almost! In the terminal the newest is at the top."
    },
    "R3": {
-    "uz": "Unday emas: hed hozir turgan joyimizni ko'rsatadi, ya'ni main branchning oxirgi versiyasini.",
-    "ru": "Не так: HEAD показывает, где мы сейчас, — последнюю версию ветки main.",
+    "uz": "Unday emas: HEAD hozir turgan joyimizni ko'rsatadi, ya'ni main branchning oxirgi versiyasini.",
+    "ru": "Не так: HEAD показывает, где мы сейчас: последнюю версию ветки main.",
     "en": "Not quite: HEAD shows where we are right now, the latest version of the main branch."
    }
   }
@@ -185,7 +185,7 @@ const TX = {
   },
   "no": {
    "R1": {
-    "uz": "Oz qoldi! Qiymat almashganda eski qator minus bilan, yangisi plyus bilan chiqadi.",
+    "uz": "Hechqisi yo'q! Qiymat almashganda eski qator minus bilan, yangisi plyus bilan chiqadi.",
     "ru": "Почти! Когда значение меняется, старая строка идёт с минусом, новая — с плюсом.",
     "en": "Almost! When a value changes, the old line shows with a minus and the new one with a plus."
    },

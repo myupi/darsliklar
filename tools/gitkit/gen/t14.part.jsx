@@ -66,9 +66,9 @@ const TX = {
     "en": "The free Hobby plan, that is, for my own projects. Then Continue with GitHub: no separate password needed."
    },
    {
-    "uz": "Authorize Vercel, keyin Add New, Project va sayt yonidagi Import.",
-    "ru": "Authorize Vercel, потом Add New, Project и Import рядом с sayt.",
-    "en": "Authorize Vercel, then Add New, Project and Import next to sayt."
+    "uz": "Authorize Vercel: shu bilan Vercel'ga GitHub'dagi repozitoriylaringizni ko'rishga ruxsat beramiz. Keyin Add New, Project va sayt yonidagi Import.",
+    "ru": "Authorize Vercel: так мы разрешаем Vercel видеть твои репозитории на GitHub. Потом Add New, Project и Import рядом с sayt.",
+    "en": "Authorize Vercel: this lets Vercel see your repositories on GitHub. Then Add New, Project and Import next to sayt."
    },
    {
     "uz": "Hech narsani o'zgartirmaymiz, Deploy. Vercel saytni GitHub'dan olib, internetga chiqaradi.",
@@ -93,9 +93,9 @@ const TX = {
     "en": "Vercel takes the site from the GitHub repository. You connect it once."
    },
    {
-    "uz": "Do'kon kartasiga o'xshaydi: bir marta bog'laysiz, keyin hammasi o'zi ishlaydi.",
-    "ru": "Как привязать карту в магазине: один раз привязал, дальше всё само.",
-    "en": "Like linking a card in a shop: you link it once, and then it all works by itself."
+    "uz": "Bu Live Server'ga o'xshaydi: bir marta ulaysiz, keyin hammasi o'zi yangilanadi. Pul ham, karta ham kerak emas.",
+    "ru": "Как Live Server: один раз подключил, дальше всё обновляется само. Ни денег, ни карты не нужно.",
+    "en": "Like Live Server: you connect it once, and then everything updates by itself. No money or card needed."
    }
   ]
  },
@@ -126,14 +126,14 @@ const TX = {
  "s3": {
   "steps": [
    {
-    "uz": "Kundalik ish: menyuni o'zgartirib, add, commit, push. Vercel'ni ochmaymiz ham: Deployments'da yangi qator, Building, keyin Ready.",
-    "ru": "Обычная работа: меняем меню, add, commit, push. Vercel даже не открываем: в Deployments новая строка, Building, потом Ready.",
-    "en": "Everyday work: change the menu, add, commit, push. We don't even open Vercel: a new row in Deployments, Building, then Ready."
+    "uz": "Kundalik ish: menyuni o'zgartirdik, add, commit, push. Deployments'da yangi qator: Production, ya'ni asosiy sayt. Oldin Building, keyin Ready.",
+    "ru": "Обычная работа: поменяли меню, add, commit, push. В Deployments новая строка: Production, то есть основной сайт. Сначала Building, потом Ready.",
+    "en": "Everyday work: we changed the menu, add, commit, push. A new row in Deployments: Production, the main site. First Building, then Ready."
    },
    {
     "uz": "Sayt o'zi yangilandi. Endi Aloqa bo'limini alohida branchda qilib, shu branchni yuboramiz.",
-    "ru": "Сайт обновился сам. Теперь делаем раздел Aloqa в отдельной ветке и отправляем её.",
-    "en": "The site updated by itself. Now we make the Aloqa section on its own branch and push that branch."
+    "ru": "Сайт обновился сам. Теперь делаем раздел контактов Aloqa в отдельной ветке и отправляем её.",
+    "en": "The site updated by itself. Now we make the Aloqa (contacts) section on its own branch and push that branch."
    },
    {
     "uz": "Yangi qatorda Preview, ya'ni oldindan ko'rish degani: shu branch uchun alohida havola. Asosiy sayt o'zgarmadi.",
@@ -266,9 +266,9 @@ const TX = {
     "en": "They pushed main, so the rang branch never reached GitHub. No Preview link appeared."
    },
    "R3": {
-    "uz": "Futer hamma uchun edi, lekin main emas, rang branchi yuborildi. Asosiy sayt uchun main yuboriladi: git push.",
-    "ru": "Подвал был для всех, но отправили не main, а ветку rang. Для основного сайта отправляют main: git push.",
-    "en": "The footer was for everyone, but they pushed the rang branch, not main. For the main site you push main: git push."
+    "uz": "Add footer, ya'ni sayt pastidagi qator, hamma uchun edi, lekin main emas, rang branchi yuborildi. Asosiy sayt uchun main yuboriladi: git push.",
+    "ru": "Add footer, нижняя строка сайта, был для всех, но отправили не main, а ветку rang. Для основного сайта отправляют main: git push.",
+    "en": "Add footer, the line at the bottom of the site, was for everyone, but they pushed the rang branch, not main. For the main site you push main: git push."
    }
   }
  },
