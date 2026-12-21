@@ -126,7 +126,7 @@ function TqVis({ q, L, ok }) {
     const f = aqFree(box.current); const el = inner.current;
     if (!f || !el) return;
     const parts = el.children.length;
-    el.style.zoom = '1'; el.style.setProperty('--tqz', '1'); el.removeAttribute('data-row'); el.removeAttribute('data-solo');
+    el.style.zoom = '1'; el.style.setProperty('--tqz', '1'); el.removeAttribute('data-row'); el.removeAttribute('data-solo'); el.removeAttribute('data-full'); el.style.width = '';
     el.querySelectorAll('.tq-body').forEach((b) => { b.style.maxHeight = ''; b.style.minHeight = ''; });
     if (parts > 1 && f.width >= 600) el.setAttribute('data-row', '');
     const fit = () => Math.min((f.free - 4) / Math.max(1, el.scrollHeight), f.width / Math.max(1, el.scrollWidth));
@@ -143,6 +143,9 @@ function TqVis({ q, L, ok }) {
     }
     const zz = Math.max(0.45, Math.min(1.35, Math.floor(z * 100) / 100));
     el.style.zoom = String(zz); el.style.setProperty('--tqz', String(zz));
+    // 21.12.2026 (заказчик: картинка уже вариантов под ней): окна растягиваются во всю ширину колонки теста.
+    // Края окон — по краям кнопок-вариантов (они ровно по краям .aq-vis); боковых полей у .tq-inn тогда нет.
+    el.setAttribute('data-full', ''); el.style.width = Math.floor(f.width / zz) + 'px';
   }, [tick, ok]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div ref={box} className="tq-vis">
@@ -168,6 +171,9 @@ const TQ_CSS = `
 .tq-inn { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; font-family: Inter, system-ui, sans-serif; color: #1F2433; text-align: left; }
 .tq-inn[data-row] { flex-direction: row; align-items: flex-start; }
 .tq-inn[data-solo] > :not(:first-child) { display: none; }
+.tq-inn[data-full] { flex: none; padding-left: 0 !important; padding-right: 0 !important; }
+.tq-inn[data-full] > :is(.tq-ph, .tq-rules) { width: auto; align-self: stretch; }
+.tq-inn[data-full][data-row] > * { flex: 1 1 0; min-width: 0; }
 .tq-slot { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 1.35em; padding: 0 7px; border-radius: 6px; background: #FA4F28; color: #fff; font-weight: 800; vertical-align: middle; }
 .tq-ph { width: 300px; display: flex; flex-direction: column; background: #fff; border: 1.5px solid #D5D9E3; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 26px rgba(15, 23, 42, .10); }
 .tq-head { display: flex; align-items: center; gap: 9px; padding: 8px 12px; border-bottom: 1px solid #E3E6EE; background: #fff; }
