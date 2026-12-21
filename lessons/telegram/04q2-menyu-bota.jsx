@@ -892,6 +892,16 @@ const ttsPlain = (s, lang) => {
   t = t.replace(/\bH (one|two|three|four|five|six)\b/g, (all, n) => 'h' + TTS_NUM[n])
     .replace(/\bH T M L\b/g, 'HTML').replace(/\bI M G\b/g, 'img').replace(/\bS R C\b/g, 'src')
     .replace(/\bU L\b/g, 'ul').replace(/\bO L\b/g, 'ol').replace(/\bL I\b/g, 'li');
+  // 15.12.2026: квадратные скобки кода (inv[1], team[i].name, NodeList []) сервис озвучки принимает за теги эмоций
+  // и не озвучивает реплику — в голос они уходят словами, на экране код прежний.
+  if (/[\[\]]/.test(t)) {
+    const QB = { uz: [' kvadrat qavsda ', "bo'sh kvadrat qavs", ' nuqta '], ru: [', в квадратных скобках ', 'пустые квадратные скобки', ' точка '], en: [', in square brackets ', 'empty square brackets', ' dot '] }[lang] || [' ', '', ' '];
+    for (let k = 0; k < 3 && /\[[^\[\]]*\]/.test(t); k += 1) {
+      t = t.replace(/\[\s*\]/g, ' ' + QB[1] + ' ').replace(/\[([^\[\]]+)\](?=\.[A-Za-z_])\./g, (all, x) => QB[0] + x.trim() + QB[2])
+        .replace(/\[([^\[\]]+)\]/g, (all, x) => QB[0] + x.trim() + ' ');
+    }
+    t = t.replace(/[\[\]]/g, ' ').replace(/ ,/g, ',');
+  }
   // 25.11.2026 (v4 turbo): узбекское «HTML» — как в разборе «Голос Коди» (имя файла index.html не трогаем).
   if (lang === 'uz') t = t.replace(/(^|[^.\w/<])HTML(?![\w.])/gi, '$1eych-ti-em-el');
   // 09.12.2026: ☰ — словами («кнопка ☰» → «кнопка меню»), эмодзи — прочь (swapTtsSymbols в tools/build-canon.mjs).
@@ -951,7 +961,9 @@ const EMO = {
 };
 const emoHash = (s) => { let h = 0; for (let i = 0; i < s.length; i += 1) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); };
 const emoTag = (text, lang) => {
-  const s = String(text || '').trim();
+  // 21.12.2026: в текстах апостроф ASCII (zo'r), в правилах — ‘ (zo‘r): сравниваем в одном виде.
+  const s0 = String(text || '').trim();
+  const s = lang === 'uz' ? s0.replace(/['ʻʼ’]/g, '‘') : s0;
   const L = EMO.win[lang] ? lang : 'ru';
   const is = (k) => EMO[k][L].test(s);
   if (is('oops')) return '[embarrassed] ';
@@ -6882,7 +6894,7 @@ const CANON_SCREEN_CSS = CANON_SCREEN_CSS_BASE + CANON_MECH_CSS + CANON_DZ_CSS +
 // ===== УРОК 8 · Telegram-бот: кнопки меню и ключевые слова =====
 //
 // ЗАМЫСЕЛ. Друг пишет слово без косой черты — бот молчит. Загадка (Коди ошибается): «команды надо учить наизусть».
-// Manybot: Config Main Menu → Add Menu Item — кнопка внизу отправляет своё слово (ключевое слово), бот отвечает только на точное
+// Manybot: Config. Main Menu → Add Menu Item — кнопка внизу отправляет своё слово (ключевое слово), бот отвечает только на точное
 // слово; Greeting — приветствие после START. Дуга: крючок → показ → «что будет?» → своя кнопка → показ приветствия → своё
 // приветствие → «ответит ли?» → «где это делают?» → вывод: бот готов, курс пройден.
 // =============================================================================
@@ -6907,10 +6919,10 @@ const KODI_U = 'RobotKlubiUz_bot';
 const KLUB = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6', pic: 'robot', uname: '@' + KODI_U };
 const FRIEND = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6' };
 const BTN_T = L3('Sayt', 'Сайт', 'Website');
-const SITE = { url: 'https://robotklub.uz', name: L3('Robot klubi', 'Робот-клуб', 'Robot Club') };
+const SITE = { url: 'https://junior-it.uz/robot', name: L3('Robot klubi', 'Робот-клуб', 'Robot Club') };
 
 const M = {
-  owner: { text: "Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Ты подписался на бота Robot klubi.', '') },
+  owner: { text: "Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Подписка на бота Robot klubi оформлена.', '') },
   cmdMenu: { text: "You can create custom commands that your bot will reply to with predefined messages. Use the menu below to create new custom commands, change the look of the bot's menu or select a command to edit it.", tr: L3("Bu yerda o'z buyruqlaringizni yaratasiz: bot ularga tayyor javob beradi. Pastdagi tugmalar bilan yangi buyruq yaratish, bot menyusini sozlash yoki buyruqni tahrirlash mumkin.", 'Здесь ты создаёшь свои команды: бот отвечает на них готовыми сообщениями. Кнопками внизу можно создать команду, настроить меню бота или изменить команду.', '') },
   mainMenu: { text: "You can customize the user menu layout. Select an element to move, rename or delete it.", tr: L3("Bu yerda menyu tugmalarini sozlaysiz: tugmani tanlab, joyini, nomini o'zgartirish yoki o'chirish mumkin.", 'Здесь настраиваются кнопки меню: выбери кнопку, чтобы передвинуть, переименовать или удалить её.', '') },
   // Сверено вживую 16.12.2026: Custom Commands → Config. Main Menu → Add Menu Item → команда → название.
@@ -6992,9 +7004,9 @@ const C = {
   s1: {
     eyebrow: L3('Menyu tugmasi', 'Кнопка меню', 'A menu button'),
     steps: [
-      L3("Botimizda Custom Commands ichiga kirdik. Endi Config Main Menu tugmasini bosamiz. Diqqat qiling: bu yozish joyi yonidagi Menyu tugmasi emas, chat pastidagi tugmalar. Keyin Add Menu Item tugmasi, ya'ni tugma qo'shish degani.",
-        'Мы в боте, внутри Custom Commands. Жмём Config Main Menu. Обрати внимание: это не кнопка «Меню» у поля ввода, а кнопки внизу чата. Потом Add Menu Item — добавить кнопку.',
-        'We’re in our bot, inside Custom Commands. We tap Config Main Menu. Notice: this isn’t the Menu button by the message field, it’s the buttons at the bottom of the chat. Then Add Menu Item, to add a button.'),
+      L3("Botimizda Custom Commands ichiga kirdik. Endi Config. Main Menu tugmasini bosamiz. Diqqat qiling: bu yozish joyi yonidagi Menyu tugmasi emas, chat pastidagi tugmalar. Keyin Add Menu Item tugmasi, ya'ni tugma qo'shish degani.",
+        'Мы в боте, внутри Custom Commands. Жмём Config. Main Menu. Обрати внимание: это не кнопка «Меню» у поля ввода, а кнопки внизу чата. Потом Add Menu Item — добавить кнопку.',
+        'We’re in our bot, inside Custom Commands. We tap Config. Main Menu. Notice: this isn’t the Menu button by the message field, it’s the buttons at the bottom of the chat. Then Add Menu Item, to add a button.'),
       L3("Manybot qaysi buyruq uchun tugma qilishni so'rayapti. O'tgan darsda yaratgan narx buyrug'ini tanlaymiz. Keyin tugma nomi: Narxlar. Saqlandi!",
         'Manybot спрашивает, для какой команды сделать кнопку. Выбираем команду narx, которую создали на прошлом уроке. Потом название кнопки: Цены. Сохранено!',
         'Manybot asks which command the button is for. We pick the narx command we made in the last lesson. Then the button title: Prices. Saved!'),
@@ -7044,7 +7056,7 @@ const C = {
       L3("Jadval buyrug'ini tanlang", 'Выбери команду jadval', 'Pick the jadval command'), L3("Tugma nomini yozing: Jadval", 'Напиши название кнопки: Расписание', 'Type the button title: Schedule')],
     askDone: L3("Do'stingizda yangi tugma!", 'У друга новая кнопка!', 'Your friend has a new button!'),
     no: {
-      kb: L3("Unday emas: chat pastidagi tugmalar Config Main Menu ichida.", 'Не так: кнопки внизу чата — в Config Main Menu.', 'Not quite: the buttons at the bottom of the chat are in Config Main Menu.'),
+      kb: L3("Unday emas: chat pastidagi tugmalar Config. Main Menu ichida.", 'Не так: кнопки внизу чата — в Config. Main Menu.', 'Not quite: the buttons at the bottom of the chat are in Config. Main Menu.'),
       back: L3("Bu safar adashdingiz! Bu tugma orqaga qaytaradi.", 'В этот раз мимо! Эта кнопка возвращает назад.', 'Missed this time! This button goes back.'),
       narx: L3("Gap shunda: narx buyrug'i kurs narxini aytadi. Bizga darslar jadvali kerak.", 'Дело в том, что команда narx говорит цену курса. Нам нужно расписание занятий.', 'The thing is, the narx command tells the course price. We need the class schedule.'),
       manzil: L3("Unday emas: manzil buyrug'i klub qayerdaligini aytadi. Bizga darslar jadvali kerak.", 'Не так: команда manzil говорит, где клуб. Нам нужно расписание занятий.', 'Not quite: the manzil command tells where the club is. We need the class schedule.'),
@@ -7061,9 +7073,9 @@ const C = {
   s4: {
     eyebrow: L3('Post', 'Пост', 'A post'),
     steps: [
-      L3("Botda START bosgan har bir odam obunachi bo'ladi. Bot ularning hammasiga bitta xabar yubora oladi. Bizga Send New Post kerak, ya'ni yangi post yuborish degani. Panelda shu tugmani bosamiz.",
-        'Каждый, кто нажал START в боте, становится подписчиком. Бот может отправить им всем одно сообщение. В панели жмём Send New Post — отправить новый пост.',
-        'Everyone who tapped START in the bot becomes a subscriber. The bot can send all of them one message. In the panel we tap Send New Post, which means send a new post.'),
+      L3("Botda START bosgan har bir odam obunachi bo'ladi. Bot ularning hammasiga bitta xabar yubora oladi. Bizga Send New Post to Subscribers kerak, ya'ni yangi post yuborish degani. Panelda shu tugmani bosamiz.",
+        'Каждый, кто нажал START в боте, становится подписчиком. Бот может отправить им всем одно сообщение. В панели жмём Send New Post to Subscribers — отправить новый пост.',
+        'Everyone who tapped START in the bot becomes a subscriber. The bot can send all of them one message. In the panel we tap Send New Post to Subscribers, which means send a new post.'),
       L3("Postni yozamiz: shanba kuni musobaqa. Manybot jim turadi, pastda tugmalar bor. Bizga Send Post to Subscribers kerak, ya'ni obunachilarga yuborish degani. Shu tugmani bosamiz.",
         'Пишем пост: в субботу соревнование. Manybot молчит, внизу кнопки. Жмём Send Post to Subscribers — отправить подписчикам.',
         'We write the post: a contest on Saturday. Manybot stays quiet, the buttons are below. We tap Send Post to Subscribers.'),
@@ -7082,17 +7094,19 @@ const C = {
   s5: {
     eyebrow: L3("O'z postingiz", 'Свой пост', 'Your own post'),
     say: [
-      L3("Endi o'zingiz obunachilarga post yuboring. Oldin panelda kerakli tugmani bosing.", 'Теперь сам отправь подписчикам пост. Сначала нажми нужную кнопку в панели.', 'Now send your subscribers a post yourself. First tap the right panel button.'),
-      L3("Postni yozing: klubda qanday yangilik bor?", 'Напиши пост: какая новость в клубе?', 'Write the post: what’s new at the club?'),
+      L3("Endi o'zingiz obunachilarga post yuboring. Oldin panelda kerakli tugmani bosing.", 'Теперь твоя очередь отправить подписчикам пост. Сначала нажми нужную кнопку в панели.', 'Now send your subscribers a post yourself. First tap the right panel button.'),
+      L3("Postni yozing: klubda qanday yangilik bor? Postni hamma obunachi o'qiydi, shuning uchun faqat klub haqida yozamiz: boshqa odamlar haqida yozmaymiz va begona havola qo'ymaymiz.", 'Напиши пост: какая новость в клубе? Пост читают все подписчики, поэтому пишем только про клуб: не пишем про других людей и не вставляем чужие ссылки.', 'Write the post: what’s new at the club? Every subscriber reads it, so we write only about the club: nothing about other people and no outside links.'),
       L3("Post tayyor. Endi obunachilarga yuborish tugmasini bosing.", 'Пост готов. Теперь нажми кнопку отправки подписчикам.', 'The post is ready. Now tap the button that sends it to subscribers.')
     ],
     ask: [L3("Hammaga post yozish uchun panelda kerakli tugmani bosing", 'Чтобы написать пост всем, нажми нужную кнопку в панели', 'To post to everyone, tap the right panel button'), L3("Postni yozing va yuboring", 'Напиши пост и отправь', 'Type the post and send it'),
       L3("Send Post to Subscribers tugmasini bosing", 'Нажми Send Post to Subscribers', 'Tap Send Post to Subscribers')],
     askDone: L3("Do'stingiz sizning postingizni oldi!", 'Друг получил твой пост!', 'Your friend got your post!'),
     no: {
-      kb: L3("Gap shunda: hammaga xabar Send New Post orqali ketadi.", 'Дело в том, что сообщение всем уходит через Send New Post.', 'The thing is, a message to everyone goes through Send New Post.'),
+      kb: L3("Gap shunda: hammaga xabar Send New Post to Subscribers orqali ketadi.", 'Дело в том, что сообщение всем уходит через Send New Post to Subscribers.', 'The thing is, a message to everyone goes through Send New Post to Subscribers.'),
       cancel: L3("Hechqisi yo'q! Bu tugma postni yubormaydi. Bizga obunachilarga yuborish kerak.", 'Ничего страшного! Эта кнопка пост не отправляет. Нам нужно отправить подписчикам.', 'No worries! This button doesn’t send the post. We need to send it to subscribers.'),
-      short: L3("Juda qisqa. Yangilikni bir-ikki gap bilan yozing.", 'Слишком коротко. Напиши новость одним-двумя предложениями.', 'Too short. Write the news in a sentence or two.')
+      short: L3("Juda qisqa. Yangilikni bir-ikki gap bilan yozing.", 'Слишком коротко. Напиши новость одним-двумя предложениями.', 'Too short. Write the news in a sentence or two.'),
+      link: L3("To'xtang! Postda havola yoki username bor. Hammaga boradigan postga begona havola qo'ymaymiz.", 'Стоп! В посте ссылка или username. В пост для всех чужие ссылки не ставим.', 'Hold on! The post has a link or a username. We don’t put outside links in a post for everyone.'),
+      phone: L3("To'xtang! Postda telefon raqami bor. Uni hamma ko'radi, shuning uchun raqamni olib tashlang.", 'Стоп! В посте номер телефона. Его увидят все, убери номер.', 'Hold on! The post has a phone number. Everyone would see it, so take the number out.')
     },
     right: L3("Ajoyib! Do'stingiz hech narsa yozmasdan sizning postingizni oldi.", 'Отлично! Друг получил твой пост, ничего не написав.', 'Great! Your friend got your post without writing anything.')
   },
@@ -7104,14 +7118,15 @@ const C = {
     rounds: [
       { msg: NARX_B, a: 'reply' },
       { msg: L3('Narxlarr', 'Ценыы', 'Pricess'), a: 'silent' },
+      { msg: L3('narxlar', 'цены', 'prices'), a: 'silent' },
       { msg: L3('Narx', 'Цена', 'Price'), a: 'silent' },
       { msg: '/manzil', a: 'reply' }
     ],
     no: {
       reply: L3("Unday emas: so'z qoidadagi bilan harfma-harf bir xil. Bot javob beradi.", 'Не так: слово совпадает с правилом до буквы. Бот ответит.', 'Not quite: the word matches the rule letter for letter. The bot replies.'),
-      silent: L3("Bu safar adashdingiz! Harflarni solishtiring. Qoidada aynan shunday so'z bormi?", 'В этот раз мимо! Сравни буквы. Есть в правилах ровно такое слово?', 'Missed this time! Compare the letters. Is that exact word in the rules?')
+      silent: L3("Bu safar adashdingiz! Harflarni solishtiring, katta yoki kichik harf ham muhim. Qoidada aynan shunday so'z bormi?", 'В этот раз мимо! Сравни буквы, большая или маленькая буква тоже важна. Есть в правилах ровно такое слово?', 'Missed this time! Compare the letters; capital or small matters too. Is that exact word in the rules?')
     },
-    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r!", 'Отлично!', 'Great!'), L3("Ajoyib, kalit so'zlarni yaxshi tushundingiz!", 'Отлично, ты разобрался с ключевыми словами!', 'Great, you understand keywords!')]
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r!", 'Отлично!', 'Great!'), L3("Ajoyib, kalit so'zlarni yaxshi tushundingiz!", 'Отлично, с ключевыми словами всё ясно!', 'Great, you understand keywords!')]
   },
   s7: {
     eyebrow: L3('Qayerda?', 'Где?', 'Where?'),
@@ -7142,9 +7157,9 @@ const C = {
       { k: 'post', text: L3("Post esa hamma obunachilarga o'zi boradi.",
         'А пост сам приходит всем подписчикам.',
         'And a post reaches all subscribers by itself.') },
-      { k: 'all', text: L3("Qarang, botimiz to'liq tayyor: tashqi ko'rinish, buyruqlar, sayt tugmasi, menyu va postlar. Hammasi kodsiz! Siz Telegram-bot kursini tugatdingiz. Tabriklayman!",
-        'Смотри, наш бот полностью готов: внешний вид, команды, кнопка-сайт, меню и посты. И всё без кода! Ты прошёл курс «Telegram-бот». Поздравляю!',
-        'Look, our bot is completely ready: the look, commands, the website button, the menu and posts. All without code! You’ve finished the Telegram bot course. Congratulations!') }
+      { k: 'all', text: L3("Qarang, o'quv telefonida botni to'liq yig'dik: tashqi ko'rinish, buyruqlar, sayt tugmasi, menyu va postlar. Hammasi kodsiz! Haqiqiy botni uyda kattalar bilan birga xuddi shunday yasaysiz. Telegram-bot kursi tugadi. Tabriklayman!",
+        'Смотри, на учебном телефоне мы собрали бота целиком: внешний вид, команды, кнопка-сайт, меню и посты. И всё без кода! Настоящего бота ты так же сделаешь дома вместе со взрослым. Курс «Telegram-бот» пройден. Поздравляю!',
+        'Look, on the practice phone we built the whole bot: the look, commands, the website button, the menu and posts. All without code! You’ll make a real bot the same way at home with an adult. The Telegram bot course is complete. Congratulations!') }
     ],
     roles: {
       kb: L3("Tugma so'zni yuboradi", 'Кнопка отправляет слово', 'A button sends a word'),
@@ -9512,12 +9527,15 @@ function TgPhone({ bot, time, msgs, onBtn, start, onStart, kb, onKb, menu, onMen
 }
 
 // Маленькое окно чата (s3 части 1, раунды «бот или человек»): шапка и одно-два сообщения.
+// Пустой чат друга (21.12.2026, проверка А-3: без сообщений он сжимался в пустую зелёную полоску).
+const TG_MINI_EMPTY = L3("Hali xabar yo'q", 'Пока сообщений нет', 'No messages yet');
 function TgMini({ who, msgs, hl, cls, kb, onKb, kbHl, start, onStart }) {
   const pick = usePick();
   return (
     <div className={'tg-mini' + (hl ? ' is-hl' : '') + (cls ? ' ' + cls : '')} translate="no">
       <div className="tg-mini-h"><TgAva ini={who.ini} col={who.col} pic={who.pic} /><span className="tg-hn"><b>{pick(who.name)}</b><span className="tg-sub">{pick(who.sub)}</span></span></div>
-      <div className="tg-mini-b">
+      <div className={'tg-mini-b' + ((msgs || []).length ? '' : ' is-empty')}>
+        {(msgs || []).length ? null : <span className="tg-mini-none">{pick(TG_MINI_EMPTY)}</span>}
         {(msgs || []).map((m, i) => (
           <div key={m.id || i} className={'tg-m is-' + m.from + (m.born ? ' is-born' : ' is-old')}>
             <div className={'tg-bub' + (m.pic ? ' is-pic' : '')}>{m.pic ? <span className="tg-mpic">{TG_PICS[m.pic]}</span> : <TgText t={m.text} />}{m.link ? <span className="tg-link">{m.link}</span> : null}{m.t ? <span className="tg-time">{m.t}</span> : null}</div>
@@ -9536,6 +9554,8 @@ function TgMini({ who, msgs, hl, cls, kb, onKb, kbHl, start, onStart }) {
 }
 
 // Сайт внутри Telegram (кнопка меню-сайт): адрес и простая страница клуба. site: { url, name? }.
+// Карточки сайта клуба (21.12.2026, проверка А-4: пустые белые карточки выглядели недоделанными).
+const TG_SITE_CARDS = [['#FA4F28', L3('Darslar', 'Занятия', 'Classes')], ['#12A150', L3('Ustozlar', 'Учителя', 'Teachers')], ['#3390EC', L3('Robotlar', 'Роботы', 'Robots')]];
 function TgSite({ site }) {
   const pick = usePick();
   const own = !!site.own;
@@ -9548,7 +9568,7 @@ function TgSite({ site }) {
         <div className="tg-site-b">
           <div className="tg-site-nav"><i className="tg-site-logo" />{own ? null : <><span /><span /><span /></>}</div>
           <div className="tg-site-hero"><b>{pick(site.name || (own ? UI.siteOwn : UI.siteName))}</b><span>{own ? String(site.url).replace(/^https?:\/\//i, '').replace(/\/$/, '') : pick(UI.siteText)}</span><em>{pick(UI.siteBtn)}</em></div>
-          <div className="tg-site-cards"><i /><i /><i /></div>
+          <div className="tg-site-cards">{TG_SITE_CARDS.map(([col, t], i) => <i key={i} style={{ '--c': col }}><b />{pick(t)}</i>)}</div>
         </div>
       )}
     </div>
@@ -9938,7 +9958,7 @@ function S3({ p }) {
       chat.later(2500, () => {
         sfx('pop', true); setFriend((f) => f.concat([{ from: 'bot', text: JADVAL, born: true }])); setBusy(false);
         put({ done: true, msgs: ref.current.map((m) => Object.assign({}, m, { old: true })) });
-        log(logOf(T, 's3', 'menu-item', { answer: v }));
+        log(logOf(T, 's3', 'menu-item', { len: v.length }));
         sayNow(c.right, 'cheer');
       });
     }, 600);
@@ -9962,7 +9982,7 @@ function S3({ p }) {
 }
 
 // =============================================================================
-// S4. ПОКАЗ «ПОСТ» — Send New Post → текст → Send; друг ничего не писал — пост пришёл сам.
+// S4. ПОКАЗ «ПОСТ» — Send New Post to Subscribers → текст → Send; друг ничего не писал — пост пришёл сам.
 // =============================================================================
 const AT_POST = (text) => OWNER().concat([{ id: 3, from: 'me', text: 'Send New Post to Subscribers', old: true }, mmsg('askPost', 4), { id: 5, from: 'me', text: text, old: true }, { id: 7, from: 'me', text: 'Send Post to Subscribers', old: true }, mmsg('postSent', 8)]);
 function S4({ p }) {
@@ -9994,7 +10014,7 @@ function S4({ p }) {
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={help.next || c.ask} nav={navOf(p, canGo)}>
       <Sheet cls="tg-sheet">
         <KzAsk text={solved || demo.done ? c.askDone : c.ask} hint={help.now} />
-        <div className="kz-scene tg-scene tg-own">
+        <div className="kz-scene tg-scene tg-own is-post">
           <TgPhone bot={OWNER_BOT} msgs={chat.msgs} kb={kb} hl={hl} />
           <RulesFriend friend={friend} kb={[KB_NARX, KB_JADVAL]} />
         </div>
@@ -10004,7 +10024,7 @@ function S4({ p }) {
 }
 
 // =============================================================================
-// S5. «СВОЙ ПОСТ» — Send New Post → свой текст → Send; друг получает. Ввод в голос не идёт.
+// S5. «СВОЙ ПОСТ» — Send New Post to Subscribers → свой текст → Send; друг получает. Ввод в голос не идёт.
 // =============================================================================
 const F_BASE = () => [{ from: 'me', text: NARX_B }, { from: 'bot', text: NARX }];
 function S5({ p }) {
@@ -10038,7 +10058,7 @@ function S5({ p }) {
         chat.later(900, () => {
           sfx('pop', true); setFriend((f) => f.concat([{ from: 'bot', text: post, born: true }])); setBusy(false);
           put({ done: true, v: post, msgs: ref.current.map((m) => Object.assign({}, m, { old: true })) });
-          log(logOf(T, 's5', 'post', { answer: post }));
+          log(logOf(T, 's5', 'post', { len: post.length }));
           sayNow(c.right, 'cheer');
         });
       }, 500);
@@ -10048,6 +10068,9 @@ function S5({ p }) {
     const v = val.trim();
     if (!v || !live || ph !== 1) return;
     if (v.length < 15 || v.split(/\s+/).length < 3) { T.miss(c.no.short, sayNow); return; }
+    // 21.12.2026 (проверка Б-4): в посте всем подписчикам — без ссылок и телефона.
+    if (/https?:\/\/|www\.|t\.me\/|@[A-Za-z0-9_]{4,}/i.test(v)) { T.miss(c.no.link, sayNow); return; }
+    if (/\+?\d[\d\s()-]{6,}\d/.test(v)) { T.miss(c.no.phone, sayNow); return; }
     setVal(''); setBusy(true); setPost(v);
     chat.push({ from: 'me', text: v }); sfx('tap', true); chat.later(500, () => { setBusy(false); T.setMsg(null); setPh(2); sayNow(c.say[2], 'smile'); });
   };
@@ -10056,7 +10079,7 @@ function S5({ p }) {
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ask} nav={navOf(p, canGo)}>
       <Sheet cls="tg-sheet">
         <KzAsk text={ask} hint={T.msg} err={!!T.msg} />
-        <div className={'kz-scene tg-scene tg-own' + (ph === 1 ? ' is-type' : '')}>
+        <div className={'kz-scene tg-scene tg-own is-post' + (ph === 1 ? ' is-type' : '')}>
           <TgPhone bot={OWNER_BOT} msgs={chat.msgs} kb={ph === 0 ? PANEL : ph === 2 ? SEND_KB : null} onKb={live && (ph === 0 || ph === 2) ? onKb : null}
             hl={ph === 1 && live ? 'input' : null}
             input={ph >= 1 ? { value: val, onChange: setVal, onSend: onSend, disabled: !live || ph !== 1, ph: ph === 1 ? UI.phPost : UI.msgPh, max: 160 } : null} />
@@ -10168,7 +10191,7 @@ const SCREENS = [
   { id: 's4', code: 'SHOW', Comp: S4 },
   { id: 's5', code: 'LEVEL-2', Comp: S5 },
   { id: 's6', code: 'LEVEL-1', Comp: S6 },
-  { id: 's7', code: 'LEVEL-1', Comp: S7 },
+  { id: 's7', code: 'CHECK', Comp: S7 },
   { id: 'e2', code: 'ACHIEVEMENT', Comp: E2 }
 ];
 
@@ -13419,7 +13442,7 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 
 /* Карточка «Bot qoidalari» */
 .r28 .tg-rules { align-self: center; width: 100%; max-width: 440px; justify-self: center; background: #fff; border: 1.5px solid var(--tg-line); border-radius: 18px; padding: 12px; box-shadow: 0 4px 0 #F1F2F7; font-family: var(--p17-font, Inter, sans-serif); color: var(--tg-ink); text-align: left; }
-.r28 .tg-rules.is-void { border-style: dashed; background: none; box-shadow: none; min-height: 160px; }
+.r28 .tg-rules.is-void { border-color: transparent; background: none; box-shadow: none; min-height: 160px; }
 .r28 .tg-rules-h { display: flex; align-items: center; gap: 8px; font: 800 15px/1.2 var(--p17-font, Inter, sans-serif); margin-bottom: 8px; }
 .r28 .tg-rules-ico { width: 16px; height: 18px; border-radius: 3px; border: 2.5px solid var(--tg-or); box-sizing: border-box; background: linear-gradient(var(--tg-or) 0 0) 50% 35% / 7px 2px no-repeat, linear-gradient(var(--tg-or) 0 0) 50% 65% / 7px 2px no-repeat; }
 .r28 .tg-rl { display: flex; flex-direction: column; gap: 6px; }
@@ -13508,7 +13531,7 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .tg-r-on { font-size: 12px; padding: 2px 6px; }
   .r28 .tg-ph { border-radius: 18px; max-height: none; }
   .r28 .tg-st { display: none; }
-  .r28 .tg-ph.is-night .tg-hd::after { content: '03:00'; margin-left: auto; font: 700 12px/1 var(--p17-font, Inter, sans-serif); color: #fff; background: #2A3350; padding: 3px 7px; border-radius: 8px; }
+  .r28 .tg-ph.is-night .tg-hd::after { content: '20:30'; margin-left: auto; font: 700 12px/1 var(--p17-font, Inter, sans-serif); color: #fff; background: #2A3350; padding: 3px 7px; border-radius: 8px; }
   .r28 .tg-hd { padding: 7px 10px; }
   .r28 .tg-ava { width: 34px; height: 34px; font-size: 13px; }
   .r28 .tg-bub { font-size: 14px; }
@@ -13749,6 +13772,45 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .tg-sheet .kz-scene.tg-end .kz-roles { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; justify-items: stretch; }
 .r28 .tg-sheet .kz-scene.tg-end .kz-roles > .kz-role { margin-left: 0; margin-right: 0; }
 @media (max-width: 759px) and (min-height: 701px) { .r28 .tg-sheet .kz-scene.tg-end2 { align-content: center; } }
+
+/* Ноутбук (21.12.2026, проверка модуля, А-2): телефон шире — меньше пустых полей по бокам. */
+@media (min-width: 1200px) and (min-height: 700px) {
+  .r28 .kz-scene.tg-scene { grid-template-columns: minmax(0, 410px) minmax(0, 1fr); max-width: 1000px; }
+  .r28 .kz-scene.tg-scene.is-one { grid-template-columns: minmax(0, 430px); }
+}
+
+/* «Безопасный бот» (21.12.2026, урок 3): три правила полосой над заданием. */
+.r28 .tg-safe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-family: var(--p17-font, Inter, sans-serif); }
+.r28 .tg-safe-r { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 12px; background: #F0FAF3; border: 1.5px solid #BFE8CC; font-size: 13.5px; font-weight: 600; line-height: 1.25; color: var(--tg-ink); }
+.r28 .tg-safe-r i { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: var(--tg-green); color: #fff; font: 800 12px/22px var(--p17-font, Inter, sans-serif); text-align: center; font-style: normal; }
+@media (max-width: 759px) {
+  .r28 .tg-safe { grid-template-columns: 1fr; gap: 4px; }
+  .r28 .tg-safe-r { padding: 5px 9px; font-size: 12.5px; }
+  .r28 .tg-safe-r i { width: 18px; height: 18px; line-height: 18px; font-size: 11px; }
+}
+
+/* Сайт клуба внутри Telegram (21.12.2026, А-4): карточки с подписью, адрес обычным шрифтом. */
+.r28 .tg-site-cards i { display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 7px 8px; height: auto; min-height: 46px; font: 600 12px/1.2 var(--p17-font, Inter, sans-serif); font-style: normal; color: var(--tg-ink, #1F2433); }
+.r28 .tg-site-cards i b { width: 18px; height: 5px; border-radius: 3px; background: var(--c); }
+.r28 .tg-site-url { font: 600 12.5px/1.2 var(--p17-font, Inter, sans-serif); }
+/* Адрес сайта в рамке под заданием (21.12.2026, урок 7, Б-5): переписать буква в букву. */
+.r28 .tg-addr { align-self: center; margin: 2px auto 6px; padding: 7px 14px; border-radius: 10px; border: 1.5px dashed var(--tg-blue, #3390EC); background: #EEF6FE; font: 700 15px/1.2 var(--p17-font, Inter, sans-serif); color: #1F2433; letter-spacing: .01em; user-select: all; }
+@media (max-width: 759px) { .r28 .tg-addr { margin: 0 auto 4px; padding: 5px 10px; font-size: 14px; } }
+
+/* Пустой чат друга (21.12.2026, А-3): надпись вместо полоски. */
+.r28 .tg-mini .tg-mini-b.is-empty { min-height: 52px !important; align-items: center; justify-content: center; }
+.r28 .tg-mini-none { align-self: center; margin: auto; padding: 3px 12px; border-radius: 999px; background: rgba(31, 36, 51, .22); color: #fff; font: 600 12.5px/1.3 var(--p17-font, Inter, sans-serif); }
+/* Планшет стоя (21.12.2026, А-3): варианты и подсказки — над телефоном, иначе телефон их закрывает. */
+@media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
+  .r28 .kz-scene.tg-scene > .tg-side { order: -1; max-width: none; }
+}
+/* Ноутбук (21.12.2026): колонка задания не уже 440 px — иначе узкий чат друга обрезал надписи (урок 6, вступление). */
+@media (min-width: 761px) {
+  .r28 .tg-sheet .kz-scene.tg-quiz { grid-template-columns: minmax(min(440px, 100%), auto); }
+}
+@media (min-width: 761px) {
+  .r28 .tg-sheet .kz-scene.tg-quiz > .tg-mini.tg-mini { max-width: none; width: auto; }
+}
 /* ===== Курс «Telegram-бот», урок 3 «Конструктор ботов» (15.12.2026) — цепочка, копия токена, системная строка ===== */
 .r28 .tg-m.is-sys { align-self: center; max-width: 100%; }
 .r28 .tg-m.is-sys .tg-bub { background: rgba(31, 36, 51, .28); color: #fff; box-shadow: none; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; font-style: italic; }
@@ -13860,4 +13922,11 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .tg-end .tg-endph { height: 220px; max-width: 300px; }
 }
 .r28 .tg-end .tg-endph .tg-web { top: 0; border-radius: 0; animation-delay: .6s; }
+
+/* Маленький телефон (21.12.2026, проверка А-5): на экранах поста у друга прячем кнопки внизу его чата —
+   так панель хозяина (Send New Post…, Form Replies, Settings) видна целиком. Пост приходит другу и без них. */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .kz-scene.tg-own.is-post .tg-mini .tg-mkb { display: none; }
+  .r28 .kz-scene.tg-own.is-post .tg-mini .tg-mini-b { max-height: 84px; overflow: hidden; justify-content: flex-end; }
+}
 `;

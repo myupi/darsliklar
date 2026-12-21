@@ -68,7 +68,7 @@ const C = {
   s1: {
     eyebrow: L3('Kirish', 'Начало', 'Start'),
     say: [
-      L3("Robot klubimizga ham bot kerak: jadval va narxlarni aytsin. Faqat bir muammo bor. Menimcha, o'z botingni qilish uchun dasturchi bo'lish va uzoq kod yozish kerak. Siz nima deb o'ylaysiz? Keling, oldin BotFather degan botni ochamiz. START tugmasini bosing.",
+      L3("Robot klubimizga ham bot kerak: jadval va narxlarni aytsin. Faqat bir muammo bor. Menimcha, o'z botingizni qilish uchun dasturchi bo'lish va uzoq kod yozish kerak. Siz nima deb o'ylaysiz? Keling, oldin BotFather degan botni ochamiz. START tugmasini bosing.",
         'Нашему Робот-клубу тоже нужен бот: пусть называет расписание и цены. Только есть проблема. Мне кажется, чтобы сделать своего бота, надо быть программистом и долго писать код. Как думаешь? Давай сначала откроем бота BotFather. Нажми START.',
         'Our Robot Club needs a bot too, to tell people the class times and prices. There’s just one problem. I think you have to be a programmer and write code for ages to make your own bot. What do you think? Let’s open a bot called BotFather first. Tap START.'),
       L3("Qarang, bu ham bot! U boshqa botlarni yaratadi. BotFather, ya'ni botlarning otasi degani. Rostdan ham kod kerakmi? Dars oxirida bilib olamiz.",
@@ -90,9 +90,9 @@ const C = {
       L3("Ikkinchisi: username aynan BotFather, ortiqcha harf va qo'shimchasiz. Diqqat qiling: oxirida bot yo'q, chunki bu Telegram'ning o'z boti. Bu istisno: qolgan hamma botlarning, sizning botingizning ham, username'i bot bilan tugaydi.",
         'Вторая: username ровно BotFather, без лишних букв и добавок. Обрати внимание: «bot» в конце нет — это собственный бот Telegram. Это исключение: у всех остальных ботов, и у твоего тоже, username заканчивается на bot.',
         'The second: the username is exactly BotFather, with no extra letters or additions. Notice there’s no “bot” at the end, because it’s Telegram’s own bot. It’s an exception: every other bot, yours too, has a username ending in bot.'),
-      L3("Qolganlari soxta. Ular tokeningizni o'g'irlab, botingizni egallab olishi mumkin. Shuning uchun faqat galochkali BotFather'ga yozamiz.",
-        'Остальные — подделки. Они могут украсть токен и захватить твоего бота. Поэтому пишем только BotFather с галочкой.',
-        'The rest are fakes. They could steal your token and take over your bot. So we only write to the BotFather with the check mark.')
+      L3("Qolganlari soxta. Ular tokeningizni o'g'irlab, botingizni boshqarib olishi mumkin. Shuning uchun faqat galochkali BotFather'ga yozamiz.",
+        'Остальные — подделки. Они могут украсть токен и начать управлять твоим ботом. Поэтому пишем только BotFather с галочкой.',
+        'The rest are fakes. They could steal your token and start controlling your bot. So we only write to the BotFather with the check mark.')
     ],
     help: [
       L3("Qidiruv natijalariga qarang: Kodi gapirgan qator yonadi.", 'Смотри на результаты поиска: загорается строка, о которой говорит Коди.', 'Look at the search results: the row Kodi talks about lights up.'),
@@ -105,7 +105,7 @@ const C = {
   s3: {
     eyebrow: L3('Qaysi biri?', 'Который?', 'Which one?'),
     say: L3("Endi o'zingiz toping. Har safar ro'yxatda faqat bitta haqiqiy BotFather bor. Uni bosing.",
-      'Теперь найди сам. В каждом списке только один настоящий BotFather. Нажми на него.',
+      'Теперь твоя очередь. В каждом списке только один настоящий BotFather. Нажми на него.',
       'Now find it yourself. Each list has only one real BotFather. Tap it.'),
     ask: L3("Haqiqiy BotFather'ni bosing", 'Нажми на настоящий BotFather', 'Tap the real BotFather'),
     askDone: L3("Galochka va aynan BotFather", 'Галочка и ровно BotFather', 'A check mark and exactly BotFather'),
@@ -121,18 +121,18 @@ const C = {
   s4: {
     eyebrow: L3('Yangi bot', 'Новый бот', 'A new bot'),
     steps: [
-      L3("Endi Robot klubi uchun bot yaratamiz. BotFather'ga newbot buyrug'ini yuboramiz.",
-        'Теперь создадим бота для Робот-клуба. Отправляем BotFather команду newbot.',
+      L3("Endi Robot klubi uchun bot yaratamiz. BotFather'ga newbot, ya'ni «yangi bot» buyrug'ini yuboramiz.",
+        'Теперь создадим бота для Робот-клуба. Отправляем BotFather команду newbot — «новый бот».',
         'Now let’s create a bot for the Robot Club. We send BotFather the newbot command.'),
-      L3("BotFather nom so'radi. Nom, ya'ni chat tepasida ko'rinadigan ism degani. Unda bo'sh joy va o'zbekcha harflar bo'lishi mumkin.",
+      L3("BotFather nom so'radi. Nom, ya'ni chat tepasida ko'rinadigan ism degani. Unda bo'sh joy va istalgan harflar bo'lishi mumkin.",
         'BotFather спросил имя. Имя — это то, что видно вверху чата. В нём можно пробелы и любые буквы.',
         'BotFather asked for a name. The name is what shows at the top of the chat. It can have spaces and any letters.'),
-      L3("Endi username so'radi. Username, ya'ni botning manzili degani. Robotklubi deb yozib ko'ramiz.",
-        'Теперь он спросил username. Username — это адрес бота. Попробуем написать robotklubi.',
-        'Now it asks for a username. The username is the bot’s address. Let’s try robotklubi.'),
-      L3("BotFather rad etdi: username bot bilan tugashi shart. Oxiriga bot qo'shamiz.",
-        'BotFather отказал: username обязан заканчиваться на bot. Добавляем bot в конец.',
-        'BotFather said no: the username must end in bot. Let’s add bot at the end.'),
+      L3("Endi username so'radi. Username, ya'ni botning manzili degani. RobotKlubiUz deb yozib ko'ramiz.",
+        'Теперь он спросил username. Username — это адрес бота. Попробуем написать RobotKlubiUz.',
+        'Now it asks for a username. The username is the bot’s address. Let’s try RobotKlubiUz.'),
+      L3("BotFather rad etdi: username bot bilan tugashi shart. Oxiriga pastki chiziq va bot qo'shamiz: RobotKlubiUz_bot.",
+        'BotFather отказал: username обязан заканчиваться на bot. Добавляем в конец подчёркивание и bot: RobotKlubiUz_bot.',
+        'BotFather said no: the username must end in bot. Let’s add an underscore and bot at the end: RobotKlubiUz_bot.'),
       L3("Tayyor! Bot yaratildi. Pastdagi uzun qator esa token. Bu juda muhim narsa, uni birozdan keyin o'rganamiz.",
         'Готово! Бот создан. А длинная строка внизу — токен. Это очень важная вещь, разберём её чуть позже.',
         'Done! The bot is created. The long line at the bottom is the token. It’s very important, and we’ll look at it shortly.')
@@ -153,9 +153,9 @@ const C = {
     ask: L3("BotFather qabul qiladigan username'ni tanlang", 'Выбери username, который примет BotFather', 'Pick a username BotFather will accept'),
     askDone: L3("Lotin harflari, raqam, _ va oxirida bot", 'Латиница, цифры, _ и bot в конце', 'Latin letters, digits, _ and bot at the end'),
     rounds: [
-      { opts: [{ k: 'end', u: 'robotklub' }, { k: 'space', u: 'robot klub bot' }, { k: 'ok', u: 'RobotKlubUz_bot' }] },
+      { opts: [{ k: 'end', u: 'robotklub' }, { k: 'space', u: 'robot klub bot' }, { k: 'ok', u: 'RobotKlubiUz_bot' }] },
       { opts: [{ k: 'ok', u: 'KodiQuiz2026_bot' }, { k: 'dash', u: 'kodi-quiz-bot' }, { k: 'end', u: 'kodi_quiz' }] },
-      { opts: [{ k: 'taken', u: 'robot_bot' }, { k: 'cyr', u: L3('робот_bot', 'робот_bot', 'робот_bot') }, { k: 'ok', u: 'Sardor_robot_bot' }] }
+      { opts: [{ k: 'taken', u: 'robot_bot' }, { k: 'cyr', u: L3('робот_bot', 'робот_bot', 'робот_bot') }, { k: 'ok', u: 'Super_robot_bot' }] }
     ],
     no: {
       end: L3("BotFather rad etdi: username oxirida bot yo'q.", 'BotFather отказал: в конце username нет bot.', 'BotFather said no: the username doesn’t end in bot.'),
@@ -172,27 +172,56 @@ const C = {
       L3("Endi navbat sizga! O'z botingizni yarating. BotFather nom so'rayapti: botingizga ism o'ylab toping va pastdagi maydonga yozing.",
         'Теперь твоя очередь! Создай своего бота. BotFather спрашивает имя: придумай имя бота и напиши его в поле внизу.',
         'Now it’s your turn! Create your own bot. BotFather is asking for a name: think of a name for your bot and type it in the field below.'),
-      L3("Zo'r nom! Endi username o'ylab toping. Esingizda bo'lsin: lotin harflari, raqam, pastki chiziq va oxirida bot.",
-        'Отличное имя! Теперь придумай username. Помни: латинские буквы, цифры, подчёркивание и bot в конце.',
-        'Great name! Now think of a username. Remember: Latin letters, digits, underscores and bot at the end.')
+      L3("Zo'r nom! Endi username o'ylab toping. Esingizda bo'lsin: lotin harflari, raqam, pastki chiziq va oxirida bot. Username'ni hamma ko'radi, shuning uchun unda ismingiz, familiyangiz, maktabingiz va tug'ilgan yilingiz bo'lmasin.",
+        'Отличное имя! Теперь придумай username. Помни: латинские буквы, цифры, подчёркивание и bot в конце. Username видят все, поэтому в нём не должно быть твоего имени, фамилии, школы и года рождения.',
+        'Great name! Now think of a username. Remember: Latin letters, digits, underscores and bot at the end. Everyone can see the username, so it mustn’t have your name, surname, school or birth year.')
     ],
     no: {
       end: L3("BotFather rad etdi: username bot bilan tugashi kerak. Oxiriga bot qo'shing.", 'BotFather отказал: username должен заканчиваться на bot. Добавь bot в конец.', 'BotFather said no: the username must end in bot. Add bot at the end.'),
       bad: L3("BotFather qabul qilmadi. Tekshiring: faqat lotin harflari, raqam va pastki chiziq, bo'sh joysiz.", 'BotFather не принял. Проверь: только латинские буквы, цифры и подчёркивание, без пробелов.', 'BotFather didn’t accept it. Check: only Latin letters, digits and underscores, no spaces.'),
       len: L3("BotFather qabul qilmadi: username juda qisqa. Kamida beshta belgi bo'lsin.", 'BotFather не принял: username слишком короткий. Нужно хотя бы пять знаков.', 'BotFather didn’t accept it: the username is too short. It needs at least five characters.'),
-      long: L3("BotFather qabul qilmadi: username juda uzun. Qisqaroq yozing.", 'BotFather не принял: username слишком длинный. Напиши короче.', 'BotFather didn’t accept it: the username is too long. Make it shorter.'),
+      long: L3("BotFather qabul qilmadi: username juda uzun. Ko'pi bilan 32 ta belgi bo'lsin.", 'BotFather не принял: username слишком длинный. Можно не больше 32 знаков.', 'BotFather didn’t accept it: the username is too long. It can have at most 32 characters.'),
       first: L3("BotFather qabul qilmadi: username harf bilan boshlanishi kerak, raqam yoki pastki chiziq bilan emas.", 'BotFather не принял: username должен начинаться с буквы, а не с цифры или подчёркивания.', 'BotFather didn’t accept it: a username must start with a letter, not a digit or underscore.'),
-      taken: L3("Bu username band ekan. Boshqasini o'ylab toping: masalan, ismingiz yoki raqam qo'shing.", 'Этот username занят. Придумай другой: например, добавь своё имя или цифры.', 'That username is taken. Think of another: for example, add your name or some digits.')
+      taken: L3("Bu username band ekan. Boshqasini o'ylab toping: masalan, oxiriga helper yoki club so'zini qo'shing.", 'Этот username занят. Придумай другой: например, добавь в конец слово helper или club.', 'That username is taken. Think of another: for example, add the word helper or club before the end.')
     },
     hints: [
       L3("Username oxiriga qarang: bot bilan tugayaptimi?", 'Посмотри на конец username: он заканчивается на bot?', 'Look at the end of the username: does it end in bot?'),
       L3("Faqat lotin harflari, raqam va pastki chiziq ishlatiladi. Bo'sh joy va chiziqcha bo'lmaydi.", 'Только латинские буквы, цифры и подчёркивание. Без пробелов и дефисов.', 'Only Latin letters, digits and underscores. No spaces or hyphens.'),
-      L3("Shu ko'rinishda yozing: harflar, keyin pastki chiziq, oxirida bot. Masalan: Lola2013_bot. O'zingiznikini o'ylab toping.", 'Пиши так: буквы, потом подчёркивание, в конце bot. Например: Lola2013_bot. Придумай свой.', 'Write it like this: letters, then an underscore, then bot at the end. For example: Lola2013_bot. Make up your own.')
+      L3("Shu ko'rinishda yozing: harflar, keyin pastki chiziq, oxirida bot. Masalan: RoboFan_bot. O'zingiznikini o'ylab toping.", 'Пиши так: буквы, потом подчёркивание, в конце bot. Например: RoboFan_bot. Придумай свой.', 'Write it like this: letters, then an underscore, then bot at the end. For example: RoboFan_bot. Make up your own.')
     ],
     askName: L3("Botingiz nomini yozing va yuboring", 'Напиши имя бота и отправь', 'Type your bot’s name and send it'),
     askUname: L3("Botingiz username'ini yozing va yuboring", 'Напиши username бота и отправь', 'Type your bot’s username and send it'),
     askDone: L3("Botingiz tayyor!", 'Твой бот готов!', 'Your bot is ready!'),
     right: L3("Voy, botingiz tayyor! BotFather sizni tabrikladi va token berdi. Tokenni hozircha hech kimga ko'rsatmang.", 'Ура, твой бот готов! BotFather поздравил тебя и дал токен. Пока никому токен не показывай.', 'Wow, your bot is ready! BotFather congratulated you and gave you a token. Don’t show the token to anyone for now.')
+  },
+  s6s: {
+    eyebrow: L3('Xavfsiz bot', 'Безопасный бот', 'A safe bot'),
+    say: L3("Botingiz tayyor! Endi muhim gap. Botni hamma ko'radi: nomini, username'ini, tavsifini va rasmini. Shuning uchun uchta qoida bor. Birinchisi: Telegram akkauntini kattalar bilan birga ochamiz. Ikkinchisi: botda ismingiz, familiyangiz, maktabingiz, telefoningiz va manzilingiz bo'lmaydi. Uchinchisi: botga oyingizga ko'rsatishdan uyalmaydigan narsanigina yozamiz.",
+      'Твой бот готов! Теперь важное. Бота видят все: его имя, username, описание и картинку. Поэтому есть три правила. Первое: аккаунт Telegram заводим вместе со взрослым. Второе: в боте нет твоего имени, фамилии, школы, телефона и адреса. Третье: пишем в бота только то, что не стыдно показать маме.',
+      'Your bot is ready! Now something important. Everyone can see a bot: its name, username, description and picture. So there are three rules. One: we set up the Telegram account together with an adult. Two: the bot has no name, surname, school, phone number or address of yours. Three: we only put in the bot what we’d happily show our mum.'),
+    ask: L3("Qaysi biri xavfsiz? Tanlang", 'Что из этого безопасно? Выбери', 'Which one is safe? Choose'),
+    askDone: L3("Botda shaxsiy ma'lumot yo'q", 'В боте нет личных данных', 'The bot has no personal data'),
+    rules: [
+      L3("Akkaunt kattalar bilan birga ochiladi", 'Аккаунт заводим со взрослым', 'Set up the account with an adult'),
+      L3("Ism, maktab, telefon, manzil yozilmaydi", 'Без имени, школы, телефона и адреса', 'No name, school, phone or address'),
+      L3("Botni hamma ko'radi", 'Бота видят все', 'Everyone can see the bot')
+    ],
+    rounds: [
+      { q: L3("Botingizga username tanlang", 'Выбери username для бота', 'Pick a username for your bot'), a: 2,
+        opts: ['Lola_Karimova_bot', 'Maktab45_Lola_bot', 'RoboFan_bot'],
+        no: [L3("Unday emas: bu yerda ism va familiya bor. Username'ni hamma ko'radi va qidiruvda topadi.", 'Не так: тут имя и фамилия. Username видят все и находят через поиск.', 'Not quite: this has a first name and a surname. Everyone sees a username and can find it in search.'),
+          L3("Oz qoldi! Bu yerda maktab raqami va ism bor. Shunda sizni osongina topishadi.", 'Почти! Тут номер школы и имя. По ним тебя легко найти.', 'Almost! This has a school number and a name. That makes you easy to find.')] },
+      { q: L3("Bot tavsifiga qaysi gap mos?", 'Какая фраза подойдёт для описания бота?', 'Which line fits the bot’s description?'), a: 0,
+        opts: [L3("Robotlar haqida qiziq faktlar", 'Интересные факты о роботах', 'Fun facts about robots'), L3("Men Lola, 45-maktabda o'qiyman", 'Я Лола, учусь в школе № 45', 'I’m Lola, I go to School 45'), L3("Menga yozing: 90 123 45 67", 'Пиши мне: 90 123 45 67', 'Write to me: 90 123 45 67')],
+        no: [null, L3("Shoshilmang! Tavsifni hamma o'qiydi: unda ism va maktab bo'lmaydi.", 'Не спеши! Описание читают все: в нём не бывает имени и школы.', 'Not so fast! Everyone reads the description: it never has your name or school.'),
+          L3("Gap shunda: telefon raqamini begonalar ham ko'radi. Uni botga yozmaymiz.", 'Дело в том, что номер телефона увидят и чужие люди. Его в бота не пишем.', 'The thing is, strangers would see the phone number too. We don’t put it in the bot.')] },
+      { q: L3("Bot uchun Telegram akkaunti kerak. Nima qilasiz?", 'Для бота нужен аккаунт Telegram. Что сделаешь?', 'You need a Telegram account for the bot. What do you do?'), a: 1,
+        opts: [L3("Yoshimni kattaroq qilib yozaman", 'Напишу, что я старше', 'I say I’m older than I am'), L3("Ota-onam yoki ustozim bilan birga ochaman", 'Заведу вместе с родителями или учителем', 'I set it up with a parent or teacher'), L3("Begona odamning raqami bilan ochaman", 'Заведу на номер чужого человека', 'I use a stranger’s phone number')],
+        no: [L3("Unday emas: yoshni yolg'on yozmaymiz. Akkauntni kattalar bilan birga ochamiz.", 'Не так: возраст не обманываем. Аккаунт заводим вместе со взрослым.', 'Not quite: we don’t lie about our age. We set up the account together with an adult.'),
+          null,
+          L3("Hechqisi yo'q, lekin begona raqam bo'lmaydi: akkaunt o'sha odamniki bo'lib qoladi. Kattalar bilan birga ochamiz.", 'Ничего страшного, но чужой номер нельзя: аккаунт станет того человека. Заводим со взрослым.', 'No worries, but not a stranger’s number: the account would be theirs. We set it up with an adult.')] }
+    ],
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Отлично!', 'Well done!'), L3("Ajoyib, botingiz xavfsiz!", 'Отлично, бот в безопасности!', 'Great, your bot is safe!')]
   },
   s7: {
     eyebrow: L3('Token', 'Токен', 'Token'),
@@ -200,11 +229,11 @@ const C = {
       L3("Token, ya'ni botning kaliti degani. Kimda token bo'lsa, o'sha botni boshqara oladi: uning nomidan xabar yozadi va sozlamalarini o'zgartiradi.",
         'Токен — это ключ от бота. У кого токен, тот и управляет ботом: пишет от его имени и меняет настройки.',
         'A token is the key to your bot. Whoever has the token controls the bot: they can write as the bot and change its settings.'),
-      L3("Shuning uchun tokenni do'stlarga ham, notanish botlarga ham bermaymiz. Faqat bir marta, keyingi darslarda, uni o'zimiz tanlagan konstruktorga beramiz. Skrinshot yuborsangiz, token qatorini bo'yab yashiring.",
-        'Поэтому токен не даём ни друзьям, ни незнакомым ботам. Только один раз, на следующих уроках, мы сами отдадим его конструктору, который выберем. Если отправляешь скриншот, закрась строку с токеном.',
-        'That’s why we never give the token to friends or to unknown bots. Only once, in a later lesson, will we give it to a builder we choose ourselves. If you send a screenshot, paint over the token line.'),
-      L3("Token tasodifan chatga tushib qolsa, qo'rqmang. BotFather'ga revoke buyrug'ini yuboramiz.",
-        'Если токен случайно попал в чат, не бойся. Отправляем BotFather команду revoke.',
+      L3("Shuning uchun tokenni do'stlarga ham, notanish botlarga ham bermaymiz. Faqat bir marta, keyingi darslarda, kattalar bilan birga uni o'zimiz tanlagan konstruktorga beramiz. Skrinshot yuborsangiz, token qatorini bo'yab yashiring.",
+        'Поэтому токен не даём ни друзьям, ни незнакомым ботам. Только один раз, на следующих уроках, вместе со взрослым отдадим его конструктору, который выберем сами. Если отправляешь скриншот, закрась строку с токеном.',
+        'That’s why we never give the token to friends or to unknown bots. Only once, in a later lesson, will we give it, together with an adult, to a builder we choose ourselves. If you send a screenshot, paint over the token line.'),
+      L3("Token tasodifan chatga tushib qolsa, qo'rqmang. BotFather'ga revoke, ya'ni «bekor qilish» buyrug'ini yuboramiz.",
+        'Если токен случайно попал в чат, не бойся. Отправляем BotFather команду revoke — «отозвать».',
         'If the token accidentally ends up in a chat, don’t panic. We send BotFather the revoke command.'),
       L3("BotFather eski tokenni o'chirdi va yangisini berdi. Eski kalit endi ishlamaydi, botingiz yana xavfsiz.",
         'BotFather отключил старый токен и выдал новый. Старый ключ больше не работает, бот снова в безопасности.',
@@ -228,7 +257,7 @@ const C = {
     rounds: [
       { q: L3("Do'stingiz yozdi: «Tokeningni ber, botingni chiroyli qilib beraman»", 'Друг пишет: «Дай токен, я тебе бота красиво настрою»', 'A friend writes: “Give me your token and I’ll make your bot look nice”'), a: 1,
         opts: [L3("Tokenni yuboraman", 'Отправлю токен', 'I send the token'), L3("Bermayman, botni o'zim sozlayman", 'Не дам, настрою бота сам', 'I won’t, I’ll set up the bot myself'), L3("Yarmini yuboraman", 'Отправлю половину', 'I send half of it')],
-        no: [L3("Shoshilmang! Token bilan do'stingiz botni to'liq boshqara oladi. Botni o'zingiz sozlay olasiz.", 'Не спеши! С токеном друг сможет полностью управлять ботом. А настроить бота ты можешь сам.', 'Not so fast! With the token, your friend can fully control the bot. You can set it up yourself.'), null,
+        no: [L3("Shoshilmang! Token bilan do'stingiz botni to'liq boshqara oladi. Botni o'zingiz sozlay olasiz.", 'Не спеши! С токеном друг сможет полностью управлять ботом. А настроить бота можно и без него.', 'Not so fast! With the token, your friend can fully control the bot. You can set it up yourself.'), null,
           L3("Unday emas: tokenning bir qismini ham bermaymiz. Kalit kalitligicha qoladi.", 'Не так: даже часть токена не даём. Ключ есть ключ.', 'Not quite: we don’t give even part of the token. A key is a key.')] },
       { q: L3("Guruhga skrinshot yubormoqchisiz, unda token ko'rinib turibdi", 'Хочешь отправить в группу скриншот, на нём виден токен', 'You want to send a screenshot to a group, and the token is visible on it'), a: 2,
         opts: [L3("Shundayligicha yuboraman", 'Отправлю как есть', 'I send it as it is'), L3("Token atrofiga ramka chizaman", 'Обведу токен рамкой', 'I draw a frame around the token'), L3("Token qatorini bo'yab yashiraman", 'Закрашу строку с токеном', 'I paint over the token line')],
@@ -237,7 +266,7 @@ const C = {
       { q: L3("Token tasodifan sinf guruhiga ketib qoldi", 'Токен случайно ушёл в чат класса', 'The token accidentally went to your class group chat'), a: 2,
         opts: [L3("Hech narsa qilmayman", 'Ничего не сделаю', 'I do nothing'), L3("Xabarni o'chiraman, bo'ldi", 'Удалю сообщение, и всё', 'I delete the message, that’s all'), L3("BotFather'da revoke qilib, yangi token olaman", 'Сделаю revoke в BotFather и получу новый токен', 'I use revoke in BotFather and get a new token')],
         no: [L3("Hechqisi yo'q! Tokenni kimdir ko'rib qolgan bo'lishi mumkin. Uni almashtirish kerak.", 'Ничего страшного! Токен уже мог кто-то увидеть. Его надо заменить.', 'No worries! Someone may already have seen the token. It needs to be replaced.'),
-          L3("Oz qoldi! O'chirguncha kimdir ko'chirib olgan bo'lishi mumkin. Eski kalitni revoke bilan o'chiramiz.", 'Почти! Пока ты удалял, кто-то мог его переписать. Старый ключ отключаем через revoke.', 'Almost! Someone could have copied it before you deleted it. We switch off the old key with revoke.'), null] }
+          L3("Oz qoldi! O'chirguncha kimdir ko'chirib olgan bo'lishi mumkin. Eski kalitni revoke bilan o'chiramiz.", 'Почти! Пока сообщение не удалено, кто-то мог его переписать. Старый ключ отключаем через revoke.', 'Almost! Someone could have copied it before you deleted it. We switch off the old key with revoke.'), null] }
     ],
     right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Ajoyib, tokeningiz xavfsiz!", 'Отлично, твой токен в безопасности!', 'Great, your token is safe!')]
   },
@@ -253,9 +282,9 @@ const C = {
       { k: 'token', text: L3("Token esa botning kaliti: uni hech kimga bermaymiz, chiqib ketsa revoke qilamiz.",
         'А токен — ключ от бота: никому не даём, а если утёк — делаем revoke.',
         'And the token is the bot’s key: we never give it away, and if it leaks, we use revoke.') },
-      { k: 'end', text: L3("Lekin botlarimiz hozircha juda oddiy: rasmi ham, tavsifi ham yo'q. Darslarda Robot klubi botini birga sozlaymiz, xuddi shuni o'z botingizda ham qila olasiz. Keyingi darsda uni chiroyli qilamiz!",
-        'Но наши боты пока совсем простые: ни картинки, ни описания. Дальше мы вместе настроим бота Робот-клуба, а всё то же самое ты сможешь сделать и со своим ботом. На следующем уроке сделаем его красивым!',
-        'But our bots are still very plain: no picture, no description. Next we’ll set up the Robot Club bot together, and you can do the same with your own bot. In the next lesson we’ll make it look great!') }
+      { k: 'end', text: L3("Lekin botlarimiz hozircha juda oddiy: rasmi ham, tavsifi ham yo'q. Darslarda Robot klubi botini birga sozlaymiz, xuddi shuni o'z botingizda ham uyda, kattalar bilan birga qila olasiz. Keyingi darsda uni chiroyli qilamiz!",
+        'Но наши боты пока совсем простые: ни картинки, ни описания. Дальше мы вместе настроим бота Робот-клуба, а всё то же самое можно сделать и со своим ботом дома, вместе со взрослым. На следующем уроке сделаем его красивым!',
+        'But our bots are still very plain: no picture, no description. Next we’ll set up the Robot Club bot together, and you can do the same with your own bot at home, together with an adult. In the next lesson we’ll make it look great!') }
     ],
     roles: {
       father: L3("BotFather — botlarni yaratadi", 'BotFather создаёт ботов', 'BotFather creates bots'),

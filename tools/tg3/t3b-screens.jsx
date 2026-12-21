@@ -186,7 +186,7 @@ function S3({ p }) {
         chat.later(1500, () => {
           sfx('pop', true); setFriend((f) => f.concat([{ from: 'bot', text: v, born: true }])); setBusy(false);
           put({ done: true, v: v, msgs: ref.current.map((m) => Object.assign({}, m, { old: true })) });
-          log(logOf(T, 's3', 'create-command', { answer: v }));
+          log(logOf(T, 's3', 'create-command', { len: v.length }));
           sayNow(c.right, 'cheer');
         });
       }, 500);
@@ -443,6 +443,6 @@ const SCREENS = [
   { id: 's4', code: 'SHOW', Comp: S4 },
   { id: 's5', code: 'LEVEL-1', Comp: S5 },
   { id: 's6', code: 'LEVEL-2', Comp: S6 },
-  { id: 's7', code: 'LEVEL-1', Comp: S7 },
+  { id: 's7', code: 'CHECK', Comp: S7 },
   { id: 'e2', code: 'ACHIEVEMENT', Comp: E2 }
 ];

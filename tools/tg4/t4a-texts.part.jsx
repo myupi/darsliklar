@@ -9,7 +9,7 @@ const KODI_CMDS = [
   { k: 'manzil', cmd: '/manzil', desc: L3('Klub manzili', 'Адрес клуба', 'Club address') }
 ];
 const KLUB = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6', pic: 'robot', uname: '@' + KODI_U, desc: '' };
-const SITE_URL = 'https://robotklub.uz';
+const SITE_URL = 'https://junior-it.uz/robot';
 const SITE = { url: SITE_URL, name: L3('Robot klubi', 'Робот-клуб', 'Robot Club') };
 const BTN_T = L3('Sayt', 'Сайт', 'Website');
 
@@ -80,9 +80,9 @@ const C = {
       L3("BotFather'ga yozamiz: qiya chiziq setmenubutton. Ya'ni menyu tugmasini sozlash degani. BotFather botni so'rayapti, Robot klubini tanlaymiz.",
         'Пишем BotFather: косая черта setmenubutton — настроить кнопку меню. BotFather спрашивает бота, выбираем Робот-клуб.',
         'We write to BotFather: slash setmenubutton, which means set up the menu button. BotFather asks which bot, and we pick the Robot Club.'),
-      L3("Endi sayt manzilini yuboramiz. Diqqat qiling: manzil https bilan boshlanadi. Https, ya'ni himoyalangan sayt degani. Telegram faqat shunday saytni ochadi.",
-        'Теперь отправляем адрес сайта. Обрати внимание: адрес начинается с https. Это значит, что сайт защищённый. Telegram открывает только такие сайты.',
-        'Now we send the website address. Notice: the address starts with https. It means the site is secure. Telegram only opens sites like that.'),
+      L3("Endi sayt manzilini yuboramiz. Diqqat qiling: manzil https bilan boshlanadi. Telegram faqat shunday boshlanadigan havolani qabul qiladi.",
+        'Теперь отправляем адрес сайта. Обрати внимание: адрес начинается с https. Telegram принимает только ссылки, которые начинаются так.',
+        'Now we send the website address. Notice: the address starts with https. Telegram only accepts links that start like that.'),
       L3("Keyin tugma nomi: Sayt. Tayyor! Botimizga qarang: yozish joyi yonidagi Menyu tugmasi endi buyruqlar ro'yxatini emas, saytni ochadi.",
         'Потом название кнопки: Сайт. Готово! Посмотри на бота: кнопка «Меню» у поля ввода теперь открывает не список команд, а сайт.',
         'Then the button title: Website. Done! Look at our bot: the Menu button by the message field now opens the website, not the list of commands.'),
@@ -106,14 +106,14 @@ const C = {
     ask: L3("BotFather qabul qiladigan havolani tanlang", 'Выбери ссылку, которую примет BotFather', 'Pick a link BotFather will accept'),
     askDone: L3("Havola https bilan boshlanadi", 'Ссылка начинается с https', 'The link starts with https'),
     rounds: [
-      { opts: [{ k: 'noHttps', t: 'robotklub.uz' }, { k: 'ok', t: 'https://robotklub.uz' }, { k: 'uname', t: '@RobotKlubiUz_bot' }] },
+      { opts: [{ k: 'noHttps', t: 'junior-it.uz/robot' }, { k: 'ok', t: 'https://junior-it.uz/robot' }, { k: 'uname', t: '@RobotKlubiUz_bot' }] },
       { opts: [{ k: 'ok', t: 'https://kodi.github.io/klub' }, { k: 'http', t: 'http://kodi.github.io/klub' }, { k: 'space', t: 'https://kodi.github.io/ klub' }] },
       { opts: [{ k: 'cmd', t: '/sayt' }, { k: 'typo', t: 'htps://robotklub.vercel.app' }, { k: 'ok', t: 'https://robotklub.vercel.app' }] }
     ],
     no: {
       noHttps: L3("BotFather qabul qilmadi: havola boshida https yo'q.", 'BotFather не принял: в начале ссылки нет https.', 'BotFather didn’t accept it: there’s no https at the start of the link.'),
       uname: L3("Unday emas: bu botning username'i, sayt manzili emas.", 'Не так: это имя пользователя бота, а не адрес сайта.', 'Not quite: that’s the bot’s username, not a website address.'),
-      http: L3("Oz qoldi! Havola https bilan boshlanadi, s harfi bilan. Bu havola himoyalangan emas.", 'Почти! Ссылка начинается с https, с буквой s. Эта ссылка не защищённая.', 'Almost! The link must start with https, with an s. This link isn’t secure.'),
+      http: L3("Oz qoldi! Havola https bilan, ya'ni s harfi bilan boshlanishi kerak. Bu yerda s yo'q.", 'Почти! Ссылка должна начинаться с https, с буквой s. Здесь s нет.', 'Almost! The link must start with https, with an s. There’s no s here.'),
       space: L3("BotFather qabul qilmadi: havolada bo'sh joy bo'lmaydi.", 'BotFather не принял: в ссылке не бывает пробелов.', 'BotFather didn’t accept it: a link can’t have spaces.'),
       cmd: L3("Gap shunda: bu bot buyrug'i, sayt manzili emas.", 'Дело в том, что это команда бота, а не адрес сайта.', 'The thing is, that’s a bot command, not a website address.'),
       typo: L3("Harflarni bittalab o'qing: boshida bitta t harfi yetmayapti.", 'Прочитай по буквам: в начале не хватает одной буквы t.', 'Read it letter by letter: one t is missing at the start.')
@@ -127,9 +127,9 @@ const C = {
         'Теперь твоя очередь! Поставь боту Робот-клуба кнопку со своим сайтом. Напиши BotFather команду настройки кнопки меню.',
         'Now it’s your turn! Give the Robot Club bot a button with your own website. Write BotFather the command to set up the menu button.'),
       L3("BotFather botni so'rayapti. Robot klubini tanlang.", 'BotFather спрашивает бота. Выбери Робот-клуб.', 'BotFather asks which bot. Pick the Robot Club.'),
-      L3("Endi saytingiz manzilini yozing. Git darslarida qilgan saytingiz bo'lsa, o'shani yozing. Sayt bo'lmasa, klub saytini yozing: robotklub nuqta uz, boshida https bilan.",
-        'Теперь напиши адрес своего сайта. Если есть сайт с уроков Git, напиши его. А если сайта нет, напиши адрес сайта клуба: robotklub точка uz, с https в начале.',
-        'Now type your website address. If you have the site from the Git lessons, use that one. If you don’t have a site, type the club’s: robotklub dot uz, with https at the start.'),
+      L3("Endi sayt manzilini yozing. Klub saytining manzili topshiriq ostida turibdi, uni harfma-harf yozing. Boshqa sayt yozsangiz ham bo'ladi, faqat boshi https bilan bo'lsin.",
+        'Теперь напиши адрес сайта. Адрес сайта клуба написан под заданием, перепиши его буква в букву. Можно и другой сайт, только чтобы в начале было https.',
+        'Now type the website address. The club site’s address is under the task; copy it letter by letter. You can use another site too, as long as it starts with https.'),
       L3("Zo'r! Endi tugmaga qisqa nom bering.", 'Отлично! Теперь дай кнопке короткое название.', 'Great! Now give the button a short title.'),
       L3("Tugma tayyor! Botda uni bosib ko'ring.", 'Кнопка готова! Нажми её в боте.', 'The button is ready! Tap it in your bot.')
     ],
@@ -140,10 +140,10 @@ const C = {
     no: {
       cmd: L3("Bu boshqa buyruq. Bizga menyu tugmasini sozlaydigan buyruq kerak: set, menu, button so'zlari birga.", 'Это другая команда. Нужна команда настройки кнопки меню: слова set, menu, button вместе.', 'That’s another command. We need the one that sets up the menu button: the words set, menu, button together.'),
       pick: L3("Pastdagi tugmalardan Robot klubini tanlang.", 'Выбери Робот-клуб в кнопках ниже.', 'Pick the Robot Club from the buttons below.'),
-      noHttps: L3("BotFather qabul qilmadi: havola https bilan boshlanadi.", 'BotFather не принял: ссылка начинается с https.', 'BotFather didn’t accept it: the link starts with https.'),
+      noHttps: L3("BotFather qabul qilmadi: havola https bilan boshlanishi kerak.", 'BotFather не принял: ссылка должна начинаться с https.', 'BotFather didn’t accept it: the link must start with https.'),
       http: L3("Oz qoldi! https kerak, s harfi bilan.", 'Почти! Нужно https, с буквой s.', 'Almost! It needs https, with an s.'),
       space: L3("BotFather qabul qilmadi: havolada bo'sh joy bo'lmaydi.", 'BotFather не принял: в ссылке не бывает пробелов.', 'BotFather didn’t accept it: a link can’t have spaces.'),
-      noDot: L3("Bu sayt manziliga o'xshamaydi. Manzilda nuqta bo'ladi, masalan robotklub nuqta uz.", 'Это не похоже на адрес сайта. В адресе есть точка, например robotklub точка uz.', 'That doesn’t look like a website address. An address has a dot, like robotklub dot uz.'),
+      noDot: L3("Bu sayt manziliga o'xshamaydi. Manzilda nuqta bo'ladi. Topshiriq ostidagi manzilga qarang.", 'Это не похоже на адрес сайта. В адресе есть точка. Посмотри на адрес под заданием.', 'That doesn’t look like a website address. An address has a dot. Look at the address under the task.'),
       titleUrl: L3("Bu havola. Endi esa tugma nomi kerak: bitta-ikkita so'z.", 'Это ссылка. А сейчас нужно название кнопки: одно-два слова.', 'That’s a link. Now we need the button title: a word or two.'),
       long: L3("Nom juda uzun, tugmaga sig'maydi. Qisqaroq yozing.", 'Название слишком длинное, на кнопке не поместится. Напиши короче.', 'The title is too long to fit on the button. Make it shorter.'),
       tap: L3("Tugma botingizda, yozish joyining chap tomonida.", 'Кнопка в твоём боте, слева от поля ввода.', 'The button is in your bot, to the left of the message field.')
@@ -208,7 +208,7 @@ const C = {
       typo: L3("Unday emas: tugma bor, sayt ochildi, lekin sahifa topilmadi. Manzilni harfma-harf o'qing.", 'Не так: кнопка есть, сайт открылся, но страница не найдена. Прочитай адрес по буквам.', 'Not quite: the button is there and opened, but the page wasn’t found. Read the address letter by letter.'),
       bot: L3("Gap shunda: BotFather hammasini qabul qildi. Qaysi bot tanlanganiga qarang.", 'Дело в том, что BotFather всё принял. Посмотри, какой бот выбран.', 'The thing is, BotFather accepted everything. Look at which bot was chosen.')
     },
-    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Ajoyib, endi tugmani o'zingiz tuzata olasiz!", 'Отлично, теперь ты сам починишь кнопку!', 'Great, now you can fix the button yourself!')]
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Ajoyib, endi tugmani o'zingiz tuzata olasiz!", 'Отлично, теперь кнопку можно починить самостоятельно!', 'Great, now you can fix the button yourself!')]
   },
   s8: {
     eyebrow: L3("To'g'ri yoki yo'q", 'Верно или нет', 'True or false'),
@@ -229,7 +229,7 @@ const C = {
       t: L3("O'ylab ko'ring-chi: tugmani qayerda sozladik? Esingizda bo'lsa, BotFather'da.", 'Подумай: где мы настраивали кнопку? В BotFather.', 'Think about it: where did we set up the button? In BotFather.'),
       f: L3("Shoshilmang! Esingizdami, biz faqat havola va nom yubordik, xolos.", 'Не спеши! Вспомни: мы отправили только ссылку и название.', 'Not so fast! Remember: we only sent a link and a title.')
     },
-    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r, sayt tugmasini butunlay tushundingiz!", 'Отлично, ты полностью разобрался с кнопкой-сайтом!', 'Great, you fully understand the website button!')]
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r, sayt tugmasini butunlay tushundingiz!", 'Отлично, с кнопкой-сайтом всё ясно!', 'Great, you fully understand the website button!')]
   },
   e1: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),

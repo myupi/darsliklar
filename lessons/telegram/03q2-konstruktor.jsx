@@ -892,6 +892,16 @@ const ttsPlain = (s, lang) => {
   t = t.replace(/\bH (one|two|three|four|five|six)\b/g, (all, n) => 'h' + TTS_NUM[n])
     .replace(/\bH T M L\b/g, 'HTML').replace(/\bI M G\b/g, 'img').replace(/\bS R C\b/g, 'src')
     .replace(/\bU L\b/g, 'ul').replace(/\bO L\b/g, 'ol').replace(/\bL I\b/g, 'li');
+  // 15.12.2026: квадратные скобки кода (inv[1], team[i].name, NodeList []) сервис озвучки принимает за теги эмоций
+  // и не озвучивает реплику — в голос они уходят словами, на экране код прежний.
+  if (/[\[\]]/.test(t)) {
+    const QB = { uz: [' kvadrat qavsda ', "bo'sh kvadrat qavs", ' nuqta '], ru: [', в квадратных скобках ', 'пустые квадратные скобки', ' точка '], en: [', in square brackets ', 'empty square brackets', ' dot '] }[lang] || [' ', '', ' '];
+    for (let k = 0; k < 3 && /\[[^\[\]]*\]/.test(t); k += 1) {
+      t = t.replace(/\[\s*\]/g, ' ' + QB[1] + ' ').replace(/\[([^\[\]]+)\](?=\.[A-Za-z_])\./g, (all, x) => QB[0] + x.trim() + QB[2])
+        .replace(/\[([^\[\]]+)\]/g, (all, x) => QB[0] + x.trim() + ' ');
+    }
+    t = t.replace(/[\[\]]/g, ' ').replace(/ ,/g, ',');
+  }
   // 25.11.2026 (v4 turbo): узбекское «HTML» — как в разборе «Голос Коди» (имя файла index.html не трогаем).
   if (lang === 'uz') t = t.replace(/(^|[^.\w/<])HTML(?![\w.])/gi, '$1eych-ti-em-el');
   // 09.12.2026: ☰ — словами («кнопка ☰» → «кнопка меню»), эмодзи — прочь (swapTtsSymbols в tools/build-canon.mjs).
@@ -951,7 +961,9 @@ const EMO = {
 };
 const emoHash = (s) => { let h = 0; for (let i = 0; i < s.length; i += 1) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); };
 const emoTag = (text, lang) => {
-  const s = String(text || '').trim();
+  // 21.12.2026: в текстах апостроф ASCII (zo'r), в правилах — ‘ (zo‘r): сравниваем в одном виде.
+  const s0 = String(text || '').trim();
+  const s = lang === 'uz' ? s0.replace(/['ʻʼ’]/g, '‘') : s0;
   const L = EMO.win[lang] ? lang : 'ru';
   const is = (k) => EMO[k][L].test(s);
   if (is('oops')) return '[embarrassed] ';
@@ -6908,7 +6920,7 @@ const KLUB = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6', pic: 'robot', una
 const FRIEND = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6' };
 
 const M = {
-  owner: { text: "Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Ты подписался на бота Robot klubi.', '') },
+  owner: { text: "Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Подписка на бота Robot klubi оформлена.', '') },
   cmdMenu: { text: "You can create custom commands that your bot will reply to with predefined messages. Use the menu below to create new custom commands, change the look of the bot's menu or select a command to edit it.", tr: L3("Bu yerda o'z buyruqlaringizni yaratasiz: bot ularga tayyor javob beradi. Pastdagi tugmalar bilan yangi buyruq yaratish, bot menyusini sozlash yoki buyruqni tahrirlash mumkin.", 'Здесь ты создаёшь свои команды: бот отвечает на них готовыми сообщениями. Кнопками внизу можно создать команду, настроить меню бота или изменить команду.', '') },
   askName: { text: "Enter the command name. Please use only latin letters, numbers and '_'.\n\nSome examples:\n/website\n/pricelist\n/contacts", tr: L3("Buyruq nomini yozing. Faqat lotin harflari, raqam va pastki chiziq.", 'Напиши название команды. Только латинские буквы, цифры и подчёркивание.', '') },
   badName: { text: "Please use only latin letters, numbers and '_'.", tr: L3("Faqat lotin harflari, raqam va pastki chiziqdan foydalaning.", 'Используй только латинские буквы, цифры и подчёркивание.', '') },
@@ -6988,9 +7000,9 @@ const C = {
       L3("Botimizni ochamiz, panelda Custom Commands tugmasini bosamiz. Keyin Create Command, ya'ni buyruq yaratish degani.",
         'Открываем бота, в панели жмём Custom Commands. Потом Create Command — создать команду.',
         'We open our bot and tap Custom Commands in the panel. Then Create Command.'),
-      L3("Bot buyruq nomini so'rayapti. Qiya chiziq va so'z yozamiz: narx. Chiziqni yozmasak ham bo'ladi: Manybot uni o'zi qo'yadi. Biz baribir yozamiz, shunda buyruq ekani darrov ko'rinadi.",
-        'Бот спрашивает название команды. Пишем косую черту и слово: narx. Можно и без черты: Manybot поставит её сам. Но мы пишем, так сразу видно, что это команда.',
-        'The bot asks for the command name. We write a slash and a word: narx. You can skip the slash: Manybot adds it by itself. But we write it, so it’s clear right away that it’s a command.'),
+      L3("Bot buyruq nomini so'rayapti. Qiya chiziq va so'z yozamiz: narx. Buyruqni yaratganda chiziqni unutsak, Manybot uni o'zi qo'yadi. Lekin botga yozganda chiziq shart: qiya chiziq, keyin narx. Chiziqsiz narx oddiy so'z, bot unga jim turadi.",
+        'Бот спрашивает название команды. Пишем косую черту и слово: narx. Если при создании забыть черту, Manybot поставит её сам. Но когда пишут боту, черта обязательна: косая черта, потом narx. Без черты narx — обычное слово, и бот промолчит.',
+        'The bot asks for the command name. We write a slash and a word: narx. If you forget the slash while creating it, Manybot adds it by itself. But when people write to the bot, the slash is a must: a slash, then narx. Without it, narx is just a word, and the bot stays silent.'),
       L3("Endi javobni yuboramiz: kurs narxi. Keyin Save tugmasini bosamiz. Saqlandi! O'ngdagi qoidalarga qarang: yangi qator paydo bo'ldi.",
         'Теперь отправляем ответ: цену курса. Потом жмём Save. Сохранено! Посмотри на правила справа: появилась новая строка.',
         'Now we send the reply: the course price. Then we tap Save. Saved! Look at the rules on the right: a new line appeared.'),
@@ -7152,7 +7164,7 @@ const C = {
       slash: L3("Bu safar adashdingiz! Xabar boshiga qarang. Qiya chiziq bormi?", 'В этот раз мимо! Посмотри на начало сообщения. Косая черта есть?', 'Missed this time! Look at the start of the message. Is there a slash?'),
       none: L3("Shoshilmang! Qoidalar ro'yxatini tekshiring. Bunday buyruq bormi?", 'Не спеши! Проверь список правил. Есть там такая команда?', 'Not so fast! Check the list of rules. Is that command there?')
     },
-    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Ajoyib, endi botni o'zingiz tuzata olasiz!", 'Отлично, теперь ты сам можешь починить бота!', 'Great, now you can fix the bot yourself!')]
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Ajoyib, endi botni o'zingiz tuzata olasiz!", 'Отлично, теперь бота можно починить самостоятельно!', 'Great, now you can fix the bot yourself!')]
   },
   e2: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
@@ -7163,9 +7175,9 @@ const C = {
       { k: 'create', text: L3("Yo'li oddiy: Custom Commands, Create Command, nom, javob va Save.",
         'Путь простой: Custom Commands, Create Command, название, ответ и Save.',
         'The path is simple: Custom Commands, Create Command, a name, a reply and Save.') },
-      { k: 'exact', text: L3("Esingizda bo'lsin: bot faqat aniq buyruqqa javob beradi. Bitta harf adashsa yoki qiya chiziq bo'lmasa, jim turadi. Yana bir maslahat: haqiqiy Manybot ba'zan bir necha daqiqa kechikib javob beradi. Botingiz jim tursa, shoshilmang: besh-o'n daqiqa kuting, keyin buyruqni yana tekshiring.",
-        'Помни: бот отвечает только на точную команду. С опечаткой или без косой черты он молчит. И совет: настоящий Manybot иногда отвечает с опозданием на несколько минут. Если твой бот молчит, не спеши: подожди минут пять-десять и проверь команду ещё раз.',
-        'Remember: the bot only answers the exact command. With a typo or no slash, it stays silent. And a tip: the real Manybot sometimes replies a few minutes late. If your bot is silent, don’t rush: wait five or ten minutes, then check the command again.') },
+      { k: 'exact', text: L3("Esingizda bo'lsin: bot faqat aniq buyruqqa javob beradi. Harf adashsa yoki qiya chiziq bo'lmasa, jim turadi. Haqiqiy Manybot esa ba'zan bir necha daqiqa kechikadi: bot jim tursa, biroz kuting.",
+        'Помни: бот отвечает только на точную команду. С опечаткой или без косой черты он молчит. А настоящий Manybot иногда опаздывает на несколько минут: если бот молчит, немного подожди.',
+        'Remember: the bot only answers the exact command. With a typo or no slash, it stays silent. And the real Manybot is sometimes a few minutes late: if the bot is silent, wait a little.') },
       { k: 'next', text: L3("Keyingi darsda botga sayt ochadigan tugma va chiroyli menyu qo'shamiz!",
         'На следующем уроке добавим боту кнопку с сайтом и красивое меню!',
         'In the next lesson we’ll add a website button and a nice menu to the bot!') }
@@ -9536,12 +9548,15 @@ function TgPhone({ bot, time, msgs, onBtn, start, onStart, kb, onKb, menu, onMen
 }
 
 // Маленькое окно чата (s3 части 1, раунды «бот или человек»): шапка и одно-два сообщения.
+// Пустой чат друга (21.12.2026, проверка А-3: без сообщений он сжимался в пустую зелёную полоску).
+const TG_MINI_EMPTY = L3("Hali xabar yo'q", 'Пока сообщений нет', 'No messages yet');
 function TgMini({ who, msgs, hl, cls, kb, onKb, kbHl, start, onStart }) {
   const pick = usePick();
   return (
     <div className={'tg-mini' + (hl ? ' is-hl' : '') + (cls ? ' ' + cls : '')} translate="no">
       <div className="tg-mini-h"><TgAva ini={who.ini} col={who.col} pic={who.pic} /><span className="tg-hn"><b>{pick(who.name)}</b><span className="tg-sub">{pick(who.sub)}</span></span></div>
-      <div className="tg-mini-b">
+      <div className={'tg-mini-b' + ((msgs || []).length ? '' : ' is-empty')}>
+        {(msgs || []).length ? null : <span className="tg-mini-none">{pick(TG_MINI_EMPTY)}</span>}
         {(msgs || []).map((m, i) => (
           <div key={m.id || i} className={'tg-m is-' + m.from + (m.born ? ' is-born' : ' is-old')}>
             <div className={'tg-bub' + (m.pic ? ' is-pic' : '')}>{m.pic ? <span className="tg-mpic">{TG_PICS[m.pic]}</span> : <TgText t={m.text} />}{m.link ? <span className="tg-link">{m.link}</span> : null}{m.t ? <span className="tg-time">{m.t}</span> : null}</div>
@@ -9560,6 +9575,8 @@ function TgMini({ who, msgs, hl, cls, kb, onKb, kbHl, start, onStart }) {
 }
 
 // Сайт внутри Telegram (кнопка меню-сайт): адрес и простая страница клуба. site: { url, name? }.
+// Карточки сайта клуба (21.12.2026, проверка А-4: пустые белые карточки выглядели недоделанными).
+const TG_SITE_CARDS = [['#FA4F28', L3('Darslar', 'Занятия', 'Classes')], ['#12A150', L3('Ustozlar', 'Учителя', 'Teachers')], ['#3390EC', L3('Robotlar', 'Роботы', 'Robots')]];
 function TgSite({ site }) {
   const pick = usePick();
   const own = !!site.own;
@@ -9572,7 +9589,7 @@ function TgSite({ site }) {
         <div className="tg-site-b">
           <div className="tg-site-nav"><i className="tg-site-logo" />{own ? null : <><span /><span /><span /></>}</div>
           <div className="tg-site-hero"><b>{pick(site.name || (own ? UI.siteOwn : UI.siteName))}</b><span>{own ? String(site.url).replace(/^https?:\/\//i, '').replace(/\/$/, '') : pick(UI.siteText)}</span><em>{pick(UI.siteBtn)}</em></div>
-          <div className="tg-site-cards"><i /><i /><i /></div>
+          <div className="tg-site-cards">{TG_SITE_CARDS.map(([col, t], i) => <i key={i} style={{ '--c': col }}><b />{pick(t)}</i>)}</div>
         </div>
       )}
     </div>
@@ -9963,7 +9980,7 @@ function S3({ p }) {
         chat.later(1500, () => {
           sfx('pop', true); setFriend((f) => f.concat([{ from: 'bot', text: v, born: true }])); setBusy(false);
           put({ done: true, v: v, msgs: ref.current.map((m) => Object.assign({}, m, { old: true })) });
-          log(logOf(T, 's3', 'create-command', { answer: v }));
+          log(logOf(T, 's3', 'create-command', { len: v.length }));
           sayNow(c.right, 'cheer');
         });
       }, 500);
@@ -10220,7 +10237,7 @@ const SCREENS = [
   { id: 's4', code: 'SHOW', Comp: S4 },
   { id: 's5', code: 'LEVEL-1', Comp: S5 },
   { id: 's6', code: 'LEVEL-2', Comp: S6 },
-  { id: 's7', code: 'LEVEL-1', Comp: S7 },
+  { id: 's7', code: 'CHECK', Comp: S7 },
   { id: 'e2', code: 'ACHIEVEMENT', Comp: E2 }
 ];
 
@@ -13471,7 +13488,7 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 
 /* Карточка «Bot qoidalari» */
 .r28 .tg-rules { align-self: center; width: 100%; max-width: 440px; justify-self: center; background: #fff; border: 1.5px solid var(--tg-line); border-radius: 18px; padding: 12px; box-shadow: 0 4px 0 #F1F2F7; font-family: var(--p17-font, Inter, sans-serif); color: var(--tg-ink); text-align: left; }
-.r28 .tg-rules.is-void { border-style: dashed; background: none; box-shadow: none; min-height: 160px; }
+.r28 .tg-rules.is-void { border-color: transparent; background: none; box-shadow: none; min-height: 160px; }
 .r28 .tg-rules-h { display: flex; align-items: center; gap: 8px; font: 800 15px/1.2 var(--p17-font, Inter, sans-serif); margin-bottom: 8px; }
 .r28 .tg-rules-ico { width: 16px; height: 18px; border-radius: 3px; border: 2.5px solid var(--tg-or); box-sizing: border-box; background: linear-gradient(var(--tg-or) 0 0) 50% 35% / 7px 2px no-repeat, linear-gradient(var(--tg-or) 0 0) 50% 65% / 7px 2px no-repeat; }
 .r28 .tg-rl { display: flex; flex-direction: column; gap: 6px; }
@@ -13560,7 +13577,7 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .tg-r-on { font-size: 12px; padding: 2px 6px; }
   .r28 .tg-ph { border-radius: 18px; max-height: none; }
   .r28 .tg-st { display: none; }
-  .r28 .tg-ph.is-night .tg-hd::after { content: '03:00'; margin-left: auto; font: 700 12px/1 var(--p17-font, Inter, sans-serif); color: #fff; background: #2A3350; padding: 3px 7px; border-radius: 8px; }
+  .r28 .tg-ph.is-night .tg-hd::after { content: '20:30'; margin-left: auto; font: 700 12px/1 var(--p17-font, Inter, sans-serif); color: #fff; background: #2A3350; padding: 3px 7px; border-radius: 8px; }
   .r28 .tg-hd { padding: 7px 10px; }
   .r28 .tg-ava { width: 34px; height: 34px; font-size: 13px; }
   .r28 .tg-bub { font-size: 14px; }
@@ -13801,6 +13818,45 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .tg-sheet .kz-scene.tg-end .kz-roles { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; justify-items: stretch; }
 .r28 .tg-sheet .kz-scene.tg-end .kz-roles > .kz-role { margin-left: 0; margin-right: 0; }
 @media (max-width: 759px) and (min-height: 701px) { .r28 .tg-sheet .kz-scene.tg-end2 { align-content: center; } }
+
+/* Ноутбук (21.12.2026, проверка модуля, А-2): телефон шире — меньше пустых полей по бокам. */
+@media (min-width: 1200px) and (min-height: 700px) {
+  .r28 .kz-scene.tg-scene { grid-template-columns: minmax(0, 410px) minmax(0, 1fr); max-width: 1000px; }
+  .r28 .kz-scene.tg-scene.is-one { grid-template-columns: minmax(0, 430px); }
+}
+
+/* «Безопасный бот» (21.12.2026, урок 3): три правила полосой над заданием. */
+.r28 .tg-safe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-family: var(--p17-font, Inter, sans-serif); }
+.r28 .tg-safe-r { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 12px; background: #F0FAF3; border: 1.5px solid #BFE8CC; font-size: 13.5px; font-weight: 600; line-height: 1.25; color: var(--tg-ink); }
+.r28 .tg-safe-r i { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: var(--tg-green); color: #fff; font: 800 12px/22px var(--p17-font, Inter, sans-serif); text-align: center; font-style: normal; }
+@media (max-width: 759px) {
+  .r28 .tg-safe { grid-template-columns: 1fr; gap: 4px; }
+  .r28 .tg-safe-r { padding: 5px 9px; font-size: 12.5px; }
+  .r28 .tg-safe-r i { width: 18px; height: 18px; line-height: 18px; font-size: 11px; }
+}
+
+/* Сайт клуба внутри Telegram (21.12.2026, А-4): карточки с подписью, адрес обычным шрифтом. */
+.r28 .tg-site-cards i { display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 7px 8px; height: auto; min-height: 46px; font: 600 12px/1.2 var(--p17-font, Inter, sans-serif); font-style: normal; color: var(--tg-ink, #1F2433); }
+.r28 .tg-site-cards i b { width: 18px; height: 5px; border-radius: 3px; background: var(--c); }
+.r28 .tg-site-url { font: 600 12.5px/1.2 var(--p17-font, Inter, sans-serif); }
+/* Адрес сайта в рамке под заданием (21.12.2026, урок 7, Б-5): переписать буква в букву. */
+.r28 .tg-addr { align-self: center; margin: 2px auto 6px; padding: 7px 14px; border-radius: 10px; border: 1.5px dashed var(--tg-blue, #3390EC); background: #EEF6FE; font: 700 15px/1.2 var(--p17-font, Inter, sans-serif); color: #1F2433; letter-spacing: .01em; user-select: all; }
+@media (max-width: 759px) { .r28 .tg-addr { margin: 0 auto 4px; padding: 5px 10px; font-size: 14px; } }
+
+/* Пустой чат друга (21.12.2026, А-3): надпись вместо полоски. */
+.r28 .tg-mini .tg-mini-b.is-empty { min-height: 52px !important; align-items: center; justify-content: center; }
+.r28 .tg-mini-none { align-self: center; margin: auto; padding: 3px 12px; border-radius: 999px; background: rgba(31, 36, 51, .22); color: #fff; font: 600 12.5px/1.3 var(--p17-font, Inter, sans-serif); }
+/* Планшет стоя (21.12.2026, А-3): варианты и подсказки — над телефоном, иначе телефон их закрывает. */
+@media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
+  .r28 .kz-scene.tg-scene > .tg-side { order: -1; max-width: none; }
+}
+/* Ноутбук (21.12.2026): колонка задания не уже 440 px — иначе узкий чат друга обрезал надписи (урок 6, вступление). */
+@media (min-width: 761px) {
+  .r28 .tg-sheet .kz-scene.tg-quiz { grid-template-columns: minmax(min(440px, 100%), auto); }
+}
+@media (min-width: 761px) {
+  .r28 .tg-sheet .kz-scene.tg-quiz > .tg-mini.tg-mini { max-width: none; width: auto; }
+}
 /* ===== Курс «Telegram-бот», урок 3 «Конструктор ботов» (15.12.2026) — цепочка, копия токена, системная строка ===== */
 .r28 .tg-m.is-sys { align-self: center; max-width: 100%; }
 .r28 .tg-m.is-sys .tg-bub { background: rgba(31, 36, 51, .28); color: #fff; box-shadow: none; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; font-style: italic; }

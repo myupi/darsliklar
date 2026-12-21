@@ -185,7 +185,7 @@ function S3({ p }) {
       chat.later(2500, () => {
         sfx('pop', true); setFriend((f) => f.concat([{ from: 'bot', text: JADVAL, born: true }])); setBusy(false);
         put({ done: true, msgs: ref.current.map((m) => Object.assign({}, m, { old: true })) });
-        log(logOf(T, 's3', 'menu-item', { answer: v }));
+        log(logOf(T, 's3', 'menu-item', { len: v.length }));
         sayNow(c.right, 'cheer');
       });
     }, 600);
@@ -209,7 +209,7 @@ function S3({ p }) {
 }
 
 // =============================================================================
-// S4. ПОКАЗ «ПОСТ» — Send New Post → текст → Send; друг ничего не писал — пост пришёл сам.
+// S4. ПОКАЗ «ПОСТ» — Send New Post to Subscribers → текст → Send; друг ничего не писал — пост пришёл сам.
 // =============================================================================
 const AT_POST = (text) => OWNER().concat([{ id: 3, from: 'me', text: 'Send New Post to Subscribers', old: true }, mmsg('askPost', 4), { id: 5, from: 'me', text: text, old: true }, { id: 7, from: 'me', text: 'Send Post to Subscribers', old: true }, mmsg('postSent', 8)]);
 function S4({ p }) {
@@ -241,7 +241,7 @@ function S4({ p }) {
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={help.next || c.ask} nav={navOf(p, canGo)}>
       <Sheet cls="tg-sheet">
         <KzAsk text={solved || demo.done ? c.askDone : c.ask} hint={help.now} />
-        <div className="kz-scene tg-scene tg-own">
+        <div className="kz-scene tg-scene tg-own is-post">
           <TgPhone bot={OWNER_BOT} msgs={chat.msgs} kb={kb} hl={hl} />
           <RulesFriend friend={friend} kb={[KB_NARX, KB_JADVAL]} />
         </div>
@@ -251,7 +251,7 @@ function S4({ p }) {
 }
 
 // =============================================================================
-// S5. «СВОЙ ПОСТ» — Send New Post → свой текст → Send; друг получает. Ввод в голос не идёт.
+// S5. «СВОЙ ПОСТ» — Send New Post to Subscribers → свой текст → Send; друг получает. Ввод в голос не идёт.
 // =============================================================================
 const F_BASE = () => [{ from: 'me', text: NARX_B }, { from: 'bot', text: NARX }];
 function S5({ p }) {
@@ -285,7 +285,7 @@ function S5({ p }) {
         chat.later(900, () => {
           sfx('pop', true); setFriend((f) => f.concat([{ from: 'bot', text: post, born: true }])); setBusy(false);
           put({ done: true, v: post, msgs: ref.current.map((m) => Object.assign({}, m, { old: true })) });
-          log(logOf(T, 's5', 'post', { answer: post }));
+          log(logOf(T, 's5', 'post', { len: post.length }));
           sayNow(c.right, 'cheer');
         });
       }, 500);
@@ -295,6 +295,9 @@ function S5({ p }) {
     const v = val.trim();
     if (!v || !live || ph !== 1) return;
     if (v.length < 15 || v.split(/\s+/).length < 3) { T.miss(c.no.short, sayNow); return; }
+    // 21.12.2026 (проверка Б-4): в посте всем подписчикам — без ссылок и телефона.
+    if (/https?:\/\/|www\.|t\.me\/|@[A-Za-z0-9_]{4,}/i.test(v)) { T.miss(c.no.link, sayNow); return; }
+    if (/\+?\d[\d\s()-]{6,}\d/.test(v)) { T.miss(c.no.phone, sayNow); return; }
     setVal(''); setBusy(true); setPost(v);
     chat.push({ from: 'me', text: v }); sfx('tap', true); chat.later(500, () => { setBusy(false); T.setMsg(null); setPh(2); sayNow(c.say[2], 'smile'); });
   };
@@ -303,7 +306,7 @@ function S5({ p }) {
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ask} nav={navOf(p, canGo)}>
       <Sheet cls="tg-sheet">
         <KzAsk text={ask} hint={T.msg} err={!!T.msg} />
-        <div className={'kz-scene tg-scene tg-own' + (ph === 1 ? ' is-type' : '')}>
+        <div className={'kz-scene tg-scene tg-own is-post' + (ph === 1 ? ' is-type' : '')}>
           <TgPhone bot={OWNER_BOT} msgs={chat.msgs} kb={ph === 0 ? PANEL : ph === 2 ? SEND_KB : null} onKb={live && (ph === 0 || ph === 2) ? onKb : null}
             hl={ph === 1 && live ? 'input' : null}
             input={ph >= 1 ? { value: val, onChange: setVal, onSend: onSend, disabled: !live || ph !== 1, ph: ph === 1 ? UI.phPost : UI.msgPh, max: 160 } : null} />
@@ -415,6 +418,6 @@ const SCREENS = [
   { id: 's4', code: 'SHOW', Comp: S4 },
   { id: 's5', code: 'LEVEL-2', Comp: S5 },
   { id: 's6', code: 'LEVEL-1', Comp: S6 },
-  { id: 's7', code: 'LEVEL-1', Comp: S7 },
+  { id: 's7', code: 'CHECK', Comp: S7 },
   { id: 'e2', code: 'ACHIEVEMENT', Comp: E2 }
 ];

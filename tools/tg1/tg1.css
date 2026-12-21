@@ -104,7 +104,7 @@
 
 /* Карточка «Bot qoidalari» */
 .r28 .tg-rules { align-self: center; width: 100%; max-width: 440px; justify-self: center; background: #fff; border: 1.5px solid var(--tg-line); border-radius: 18px; padding: 12px; box-shadow: 0 4px 0 #F1F2F7; font-family: var(--p17-font, Inter, sans-serif); color: var(--tg-ink); text-align: left; }
-.r28 .tg-rules.is-void { border-style: dashed; background: none; box-shadow: none; min-height: 160px; }
+.r28 .tg-rules.is-void { border-color: transparent; background: none; box-shadow: none; min-height: 160px; }
 .r28 .tg-rules-h { display: flex; align-items: center; gap: 8px; font: 800 15px/1.2 var(--p17-font, Inter, sans-serif); margin-bottom: 8px; }
 .r28 .tg-rules-ico { width: 16px; height: 18px; border-radius: 3px; border: 2.5px solid var(--tg-or); box-sizing: border-box; background: linear-gradient(var(--tg-or) 0 0) 50% 35% / 7px 2px no-repeat, linear-gradient(var(--tg-or) 0 0) 50% 65% / 7px 2px no-repeat; }
 .r28 .tg-rl { display: flex; flex-direction: column; gap: 6px; }
@@ -193,7 +193,7 @@
   .r28 .tg-r-on { font-size: 12px; padding: 2px 6px; }
   .r28 .tg-ph { border-radius: 18px; max-height: none; }
   .r28 .tg-st { display: none; }
-  .r28 .tg-ph.is-night .tg-hd::after { content: '03:00'; margin-left: auto; font: 700 12px/1 var(--p17-font, Inter, sans-serif); color: #fff; background: #2A3350; padding: 3px 7px; border-radius: 8px; }
+  .r28 .tg-ph.is-night .tg-hd::after { content: '20:30'; margin-left: auto; font: 700 12px/1 var(--p17-font, Inter, sans-serif); color: #fff; background: #2A3350; padding: 3px 7px; border-radius: 8px; }
   .r28 .tg-hd { padding: 7px 10px; }
   .r28 .tg-ava { width: 34px; height: 34px; font-size: 13px; }
   .r28 .tg-bub { font-size: 14px; }
@@ -434,3 +434,42 @@
 .r28 .tg-sheet .kz-scene.tg-end .kz-roles { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; justify-items: stretch; }
 .r28 .tg-sheet .kz-scene.tg-end .kz-roles > .kz-role { margin-left: 0; margin-right: 0; }
 @media (max-width: 759px) and (min-height: 701px) { .r28 .tg-sheet .kz-scene.tg-end2 { align-content: center; } }
+
+/* Ноутбук (21.12.2026, проверка модуля, А-2): телефон шире — меньше пустых полей по бокам. */
+@media (min-width: 1200px) and (min-height: 700px) {
+  .r28 .kz-scene.tg-scene { grid-template-columns: minmax(0, 410px) minmax(0, 1fr); max-width: 1000px; }
+  .r28 .kz-scene.tg-scene.is-one { grid-template-columns: minmax(0, 430px); }
+}
+
+/* «Безопасный бот» (21.12.2026, урок 3): три правила полосой над заданием. */
+.r28 .tg-safe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-family: var(--p17-font, Inter, sans-serif); }
+.r28 .tg-safe-r { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 12px; background: #F0FAF3; border: 1.5px solid #BFE8CC; font-size: 13.5px; font-weight: 600; line-height: 1.25; color: var(--tg-ink); }
+.r28 .tg-safe-r i { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: var(--tg-green); color: #fff; font: 800 12px/22px var(--p17-font, Inter, sans-serif); text-align: center; font-style: normal; }
+@media (max-width: 759px) {
+  .r28 .tg-safe { grid-template-columns: 1fr; gap: 4px; }
+  .r28 .tg-safe-r { padding: 5px 9px; font-size: 12.5px; }
+  .r28 .tg-safe-r i { width: 18px; height: 18px; line-height: 18px; font-size: 11px; }
+}
+
+/* Сайт клуба внутри Telegram (21.12.2026, А-4): карточки с подписью, адрес обычным шрифтом. */
+.r28 .tg-site-cards i { display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 7px 8px; height: auto; min-height: 46px; font: 600 12px/1.2 var(--p17-font, Inter, sans-serif); font-style: normal; color: var(--tg-ink, #1F2433); }
+.r28 .tg-site-cards i b { width: 18px; height: 5px; border-radius: 3px; background: var(--c); }
+.r28 .tg-site-url { font: 600 12.5px/1.2 var(--p17-font, Inter, sans-serif); }
+/* Адрес сайта в рамке под заданием (21.12.2026, урок 7, Б-5): переписать буква в букву. */
+.r28 .tg-addr { align-self: center; margin: 2px auto 6px; padding: 7px 14px; border-radius: 10px; border: 1.5px dashed var(--tg-blue, #3390EC); background: #EEF6FE; font: 700 15px/1.2 var(--p17-font, Inter, sans-serif); color: #1F2433; letter-spacing: .01em; user-select: all; }
+@media (max-width: 759px) { .r28 .tg-addr { margin: 0 auto 4px; padding: 5px 10px; font-size: 14px; } }
+
+/* Пустой чат друга (21.12.2026, А-3): надпись вместо полоски. */
+.r28 .tg-mini .tg-mini-b.is-empty { min-height: 52px !important; align-items: center; justify-content: center; }
+.r28 .tg-mini-none { align-self: center; margin: auto; padding: 3px 12px; border-radius: 999px; background: rgba(31, 36, 51, .22); color: #fff; font: 600 12.5px/1.3 var(--p17-font, Inter, sans-serif); }
+/* Планшет стоя (21.12.2026, А-3): варианты и подсказки — над телефоном, иначе телефон их закрывает. */
+@media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
+  .r28 .kz-scene.tg-scene > .tg-side { order: -1; max-width: none; }
+}
+/* Ноутбук (21.12.2026): колонка задания не уже 440 px — иначе узкий чат друга обрезал надписи (урок 6, вступление). */
+@media (min-width: 761px) {
+  .r28 .tg-sheet .kz-scene.tg-quiz { grid-template-columns: minmax(min(440px, 100%), auto); }
+}
+@media (min-width: 761px) {
+  .r28 .tg-sheet .kz-scene.tg-quiz > .tg-mini.tg-mini { max-width: none; width: auto; }
+}

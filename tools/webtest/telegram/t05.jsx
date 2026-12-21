@@ -1,6 +1,6 @@
 // ТЕСТЫ К ТЕМЕ 5 «Конструктор: подключаем бота» (урок 3, часть 1 курса «Telegram-бот», 16.12.2026) — 5 вопросов.
 // Тема: BotFather — тело, конструктор — мозг; Manybot подключается через /addbot и токен; панель хозяина видит только хозяин;
-// кнопки панели. Слова Manybot — настоящие (сверено вживую 16.12.2026). Верные ответы: A, C, B, D, C.
+// кнопки панели. Слова Manybot — настоящие (сверено вживую 16.12.2026). Верные ответы: A, B, B, D, C.
 const SLUG = 'konstruktor';
 const TQ_RB = { name: 'Robot klubi', pic: 'robot' };
 const TQ_MB = { name: 'Manybot', ini: 'MB', col: '#5B8DEF' };
@@ -17,18 +17,18 @@ const QS = [
     en: { ctx: "The bot has a picture and a description.", q: "Why is the BotFather bot silent after START?",
       opts: ["BotFather gave only a body, the builder teaches it to reply", "The bot broke, now you need /revoke", "The bot answers only people who know its username", "You had to tap START twice in a row"],
       ok: 'Right! BotFather is the body: name, picture, menu. The brain that answers is in the builder.', hint: 'What can BotFather do: create, change the look, or answer?', alt: 'START was tapped, no answer' } },
-  { id: 'telegram-03q1t2', target: 'telegram-03q1', ptype: 'Telegram', tag: 'needs-token', correct: 2,
+  { id: 'telegram-03q1t2', target: 'telegram-03q1', ptype: 'Telegram', tag: 'needs-token', correct: 1,
     chat: Object.assign({}, TQ_MB, { msgs: [{ me: true, t: '/addbot' },
       { t: 'Good. Send the API token in the next message.', tr: { uz: "Yaxshi. Tokenni keyingi xabarda yuboring.", ru: 'Хорошо. Пришли токен следующим сообщением.', en: '' } },
       { me: true, t: '___' }] }),
     uz: { ctx: "/addbot yubordingiz, Manybot xabar kutyapti.", q: "Botni ulash uchun Manybot'ga nima yuborasiz?",
-      opts: ["Botning username'ini, @ belgisi bilan", "Botning chat tepasidagi ismini", "BotFather bergan botning tokenini", "O'zimning telefon raqamimni"],
+      opts: ["Botning username'ini, @ belgisi bilan", "BotFather bergan botning tokenini", "Botning chat tepasidagi ismini", "O'zimning telefon raqamimni"],
       ok: "Ha! Token — botning kaliti. Konstruktorni o'zimiz tanladik, shuning uchun kalitni unga beramiz.", hint: "Username'ni hamma biladi, u bilan botni boshqarib bo'lmaydi. Botning kaliti nima edi?", alt: "Manybot token kutyapti" },
-    ru: { ctx: "Ты отправил /addbot, Manybot ждёт сообщение.", q: "Что отправить Manybot, чтобы подключить бота?",
-      opts: ['Username бота, со значком @', 'Имя бота, которое вверху чата', 'Токен бота, который дал BotFather', 'Свой номер телефона'],
+    ru: { ctx: "Команда /addbot отправлена, Manybot ждёт сообщение.", q: "Что отправить Manybot, чтобы подключить бота?",
+      opts: ['Username бота, со значком @', 'Токен бота, который дал BotFather', 'Имя бота, которое вверху чата', 'Свой номер телефона'],
       ok: 'Да! Токен — ключ от бота. Конструктор мы выбрали сами, поэтому ключ даём ему.', hint: 'Username знают все, по нему ботом не управляют. Что было ключом от бота?', alt: 'Manybot ждёт токен' },
     en: { ctx: "You sent /addbot, and Manybot is waiting.", q: "What do you send Manybot to connect the bot?",
-      opts: ['The bot’s username, with the @ sign', 'The bot’s name at the top of the chat', 'The bot’s token from BotFather', 'My phone number'],
+      opts: ['The bot’s username, with the @ sign', 'The bot’s token from BotFather', 'The bot’s name at the top of the chat', 'My phone number'],
       ok: 'Yes! The token is the key to the bot. We chose the builder ourselves, so we give it the key.', hint: 'Everyone knows the username, it can’t control the bot. What was the key to the bot?', alt: 'Manybot is waiting for the token' } },
   { id: 'telegram-03q1t3', target: 'telegram-03q1', ptype: 'Telegram', hl: { r: [0] }, tag: 'who-does-what', correct: 1,
     rules: { title: { uz: 'Vazifa', ru: 'Задача', en: 'Task' }, rows: [['/narx', { uz: "«Oyiga 300 000 so'm»", ru: '«300 000 сумов в месяц»', en: '"300,000 sum a month"' }]] },
@@ -42,7 +42,7 @@ const QS = [
       opts: ['In BotFather, with /setcommands', 'In the builder, in Custom Commands', 'In Telegram settings, through the bot description', 'In every subscriber’s own chat'],
       ok: 'Right! Replies are written in the builder. BotFather creates the bot and changes its look.', hint: 'Can BotFather answer? Who gives the bot a brain?', alt: 'Task: an answer to the /narx command' } },
   { id: 'telegram-03q1t4', target: 'telegram-03q1', ptype: 'Telegram', hl: { kb: true }, tag: 'panel-owner', correct: 3,
-    chat: Object.assign({}, TQ_RB, { sub: { uz: 'Siz — egasi', ru: 'Ты — хозяин', en: 'You are the owner' }, msgs: [{ t: 'Congratulations! You subscribed to Robot klubi.', tr: { uz: "Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", ru: 'Поздравляем! Ты подписался на бота Robot klubi.', en: '' } }], kb: TQ_PANEL }),
+    chat: Object.assign({}, TQ_RB, { sub: { uz: 'Siz — egasi', ru: 'Ты — хозяин', en: 'You are the owner' }, msgs: [{ t: 'Congratulations! You subscribed to Robot klubi.', tr: { uz: "Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", ru: 'Поздравляем! Подписка на бота Robot klubi оформлена.', en: '' } }], kb: TQ_PANEL }),
     uz: { ctx: "Siz botning egasisiz. Do'stingiz ham shu botni ochdi.", q: "Egasida pastda panel bor. Do'stingiz nimani ko'radi?",
       opts: ["Xuddi shu boshqaruv panelini", "Panelni, lekin tugmalari kulrang", "Bo'sh chat: bot do'st bilan gaplashmaydi", "Oddiy botni: salom va menyu"],
       ok: "Aynan! Panelni faqat egasi ko'radi. Obunachi oddiy botni ko'radi.", hint: "Do'kon egasi omborga kira oladi. Xaridor-chi?", alt: "Egasi ko'radigan panel" },
@@ -56,9 +56,9 @@ const QS = [
     opts: ['Custom Commands', 'Form Replies', 'Send New Post to Subscribers', 'Settings'],
     chat: Object.assign({}, TQ_RB, { sub: { uz: 'Siz — egasi', ru: 'Ты — хозяин', en: 'You are the owner' }, msgs: [], kb: TQ_PANEL }),
     uz: { ctx: "«Ertaga dars yo'q» deb yozmoqchisiz.", q: "Paneldagi qaysi tugma hamma obunachilarga yozadi?",
-      ok: "To'g'ri! Send New Post yangi post yuborish degani: bitta xabar hamma obunachiga boradi.", hint: "Subscribers obunachilar degani. Qaysi tugmada shu so'z bor?", alt: "Egasining boshqaruv paneli" },
+      ok: "To'g'ri! Send New Post to Subscribers yangi post yuborish degani: bitta xabar hamma obunachiga boradi.", hint: "Subscribers obunachilar degani. Qaysi tugmada shu so'z bor?", alt: "Egasining boshqaruv paneli" },
     ru: { ctx: "Хочешь написать «Завтра занятий нет».", q: "Какая кнопка панели пишет всем подписчикам?",
-      ok: 'Верно! Send New Post — отправить новый пост: одно сообщение уходит всем подписчикам.', hint: 'Subscribers — это подписчики. В какой кнопке есть это слово?', alt: 'Панель управления хозяина' },
+      ok: 'Верно! Send New Post to Subscribers — отправить новый пост: одно сообщение уходит всем подписчикам.', hint: 'Subscribers — это подписчики. В какой кнопке есть это слово?', alt: 'Панель управления хозяина' },
     en: { ctx: 'You want to write "No class tomorrow".', q: "Which panel button writes to all subscribers?",
-      ok: 'Right! Send New Post sends one message to all subscribers.', hint: 'Which button has the word Subscribers in it?', alt: 'The owner’s control panel' } }
+      ok: 'Right! Send New Post to Subscribers sends one message to all subscribers.', hint: 'Which button has the word Subscribers in it?', alt: 'The owner’s control panel' } }
 ];

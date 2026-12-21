@@ -60,7 +60,7 @@ function AqPrompt({ L, rows }) {
 // главная кнопка, карточки, раздел цели, подвал. Страница рисуется в ширину 800 px (на телефоне — 390 px, мобильная
 // версия, 480 px) и уменьшается под окно, как в уроках; сайт виден целиком, без прокрутки внутри окна.
 // site: { title, em, nav: [3], badge, sub, cta, cards: [{ ic, h, p }], goal: { h, fields: [], btn } | null, foot, noFoot, focus, c, c2, bg }
-function AqBrowser({ title, children, phone, compact, innerRef, style }) {
+function AqBrowser({ title, children, phone, compact, innerRef, style, url }) {   // url — адрес строки (тесты React: localhost:5173); без него — index.html
   return (
     <div ref={innerRef} style={style} className={'aq-br' + (phone ? ' is-phone' : '') + (compact ? ' is-compact' : '')}>
       <div className="aq-br-bar">
@@ -68,7 +68,7 @@ function AqBrowser({ title, children, phone, compact, innerRef, style }) {
         <i className="aq-br-plus" />
         <span className="aq-br-win"><i className="aq-w-min" /><i className="aq-w-max" /><i className="aq-br-x" /></span>
       </div>
-      <div className="aq-br-tool"><span className="aq-br-ar">‹ ›</span><span className="aq-br-url"><i className="aq-br-lock" />index.html</span></div>
+      <div className="aq-br-tool"><span className="aq-br-ar">‹ ›</span><span className="aq-br-url"><i className="aq-br-lock" />{url || 'index.html'}</span></div>
       <div className="aq-br-body">{children}</div>
     </div>
   );
@@ -934,15 +934,15 @@ const QS = [
       { me: true, t: '/start' },
       { t: { uz: "Salom! 1-savol: Quyosh sistemasidagi eng katta sayyora qaysi?", ru: 'Привет! Вопрос 1: какая планета самая большая в Солнечной системе?', en: 'Hi! Question 1: which planet is the biggest in the Solar System?' },
         btns: [[{ uz: 'Mars', ru: 'Марс', en: 'Mars' }, { uz: 'Yupiter', ru: 'Юпитер', en: 'Jupiter' }, { uz: 'Yer', ru: 'Земля', en: 'Earth' }]] }] },
-    uz: { ctx: "Kodi Kodi Quiz botida START bosdi.", q: "Kechasi soat uchda bir soniyada kim javob berdi?",
-      opts: ["Uxlamaydigan va tez yozadigan odam", "Qoidalar bo'yicha javob beradigan dastur", "Kechasi navbatchilik qiladigan Telegram xodimi", "Xabarni boshqa odamga yuboradigan do'st"],
-      ok: "To'g'ri! Bot bu dastur: u qoidani topadi va darrov javob beradi. U uxlamaydi va charchamaydi.", hint: "Odam kechasi soat uchda bir soniyada javob bera oladimi? Kim charchamaydi?", alt: "Kodi Quiz boti bilan chat" },
-    ru: { ctx: "Коди нажал START в боте Kodi Quiz.", q: "Кто ответил за секунду в три часа ночи?",
-      opts: ['Человек, который не спит и быстро печатает', 'Программа, которая отвечает по правилам', 'Сотрудник Telegram, который дежурит ночью', 'Друг, который пересылает сообщения'],
-      ok: 'Верно! Бот — это программа: находит правило и сразу отвечает. Он не спит и не устаёт.', hint: 'Может ли человек в три часа ночи ответить за секунду? Кто не устаёт?', alt: 'Чат с ботом Kodi Quiz' },
-    en: { ctx: "Kodi tapped START in the Kodi Quiz bot.", q: "Who answered in one second at 3 a.m.?",
-      opts: ['A person who never sleeps and types fast', 'A program that answers by rules', 'A Telegram worker on the night shift', 'A friend who forwards the messages'],
-      ok: 'Right! A bot is a program: it finds a rule and answers at once. It never sleeps or gets tired.', hint: 'Can a person answer in one second at three in the morning? Who never gets tired?', alt: 'A chat with the Kodi Quiz bot' } },
+    uz: { ctx: "Kodi Kodi Quiz botida START bosdi.", q: "Bir soniyada kim javob berdi?",
+      opts: ["Juda tez yozadigan va charchamaydigan odam", "Qoidalar bo'yicha javob beradigan dastur", "Navbatchilik qiladigan Telegram xodimi", "Xabarni boshqa odamga yuboradigan do'st"],
+      ok: "To'g'ri! Bot bu dastur: u qoidani topadi va darrov javob beradi. U charchamaydi.", hint: "Odam har safar bir soniyada javob bera oladimi? Kim charchamaydi?", alt: "Kodi Quiz boti bilan chat" },
+    ru: { ctx: "Коди нажал START в боте Kodi Quiz.", q: "Кто ответил за одну секунду?",
+      opts: ['Человек, который очень быстро печатает', 'Программа, которая отвечает по правилам', 'Сотрудник Telegram, который дежурит в чате', 'Друг, который пересылает сообщения'],
+      ok: 'Верно! Бот — это программа: находит правило и сразу отвечает. Он не устаёт.', hint: 'Может ли человек каждый раз отвечать за секунду? Кто не устаёт?', alt: 'Чат с ботом Kodi Quiz' },
+    en: { ctx: "Kodi tapped START in the Kodi Quiz bot.", q: "Who answered in one second?",
+      opts: ['A person who types very fast', 'A program that answers by rules', 'A Telegram worker on duty in the chat', 'A friend who forwards the messages'],
+      ok: 'Right! A bot is a program: it finds a rule and answers at once. It never gets tired.', hint: 'Can a person answer in one second every time? Who never gets tired?', alt: 'A chat with the Kodi Quiz bot' } },
   { id: 'telegram-01q1t2', target: 'telegram-01q1', ptype: 'Telegram', hl: { r: [0] }, tag: 'answers-all', correct: 3,
     rules: { rows: [['START', { uz: '1-savol va tugmalar', ru: 'вопрос 1 и кнопки', en: 'question 1 and buttons' }], [{ uz: 'Yupiter', ru: 'Юпитер', en: 'Jupiter' }, { uz: "«To'g'ri!» va ball", ru: '«Верно!» и балл', en: '"Right!" and a point' }]] },
     uz: { ctx: "Madina, Sardor va Lola Kodi Quiz botiga yozishyapti.", q: "Uch kishi bir vaqtda START bosdi. Bot nima qiladi?",
@@ -956,7 +956,7 @@ const QS = [
       ok: 'Exactly! The rule works for everyone. A bot can chat with thousands of people at once.', hint: 'There is one rule: START means a question. Who does this rule work for?', alt: 'A bot rules card' } },
   { id: 'telegram-01q1t3', target: 'telegram-01q1', ptype: 'Telegram', tag: 'bot-signs', correct: 2,
     search: { title: { uz: 'Chatlar', ru: 'Чаты', en: 'Chats' }, abc: true, items: [
-      { name: 'Madina', u: '@madina_2013', ini: 'M', col: '#E17076', sub: { uz: 'tarmoqda', ru: 'в сети', en: 'online' } },
+      { name: 'Madina', u: '@madina_art', ini: 'M', col: '#E17076', sub: { uz: 'tarmoqda', ru: 'в сети', en: 'online' } },
       { name: 'Sardor', u: '@sardor_fc', ini: 'S', col: '#7BC862', sub: { uz: 'yaqinda', ru: 'был(а) недавно', en: 'last seen recently' } },
       { name: { uz: 'Ob-havo', ru: 'Погода', en: 'Weather' }, u: '@ObHavoUzBot', ini: 'OH', col: '#2AABEE', sub: { uz: 'bot', ru: 'бот', en: 'bot' } },
       { name: 'Lola', u: '@lola_art', ini: 'L', col: '#EE7AAE', sub: { uz: 'tarmoqda', ru: 'в сети', en: 'online' } }] },

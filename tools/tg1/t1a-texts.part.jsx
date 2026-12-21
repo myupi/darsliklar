@@ -69,15 +69,15 @@ const C = {
   s1: {
     eyebrow: L3('Kirish', 'Начало', 'Start'),
     say: [
-      L3("Salom! Kecha tunda uxlay olmadim. Soat uch edi, men Kodi Quiz degan botni ochdim. Qani, siz ham ko'ring: pastdagi START tugmasini bosing.",
-        'Привет! Вчера ночью я не мог уснуть. Было три часа, и я открыл бота Kodi Quiz. Давай, посмотри и ты: нажми внизу кнопку START.',
-        'Hi! Last night I couldn’t sleep. It was three o’clock, and I opened a bot called Kodi Quiz. Go on, have a look too: tap the START button at the bottom.'),
+      L3("Salom! Kecha kechqurun uy vazifasini tugatib, Kodi Quiz degan botni ochdim. Qani, siz ham ko'ring: pastdagi START tugmasini bosing.",
+        'Привет! Вчера вечером я доделал домашку и открыл бота Kodi Quiz. Давай, посмотри и ты: нажми внизу кнопку START.',
+        'Hi! Yesterday evening I finished my homework and opened a bot called Kodi Quiz. Go on, have a look too: tap the START button at the bottom.'),
       L3("Voy, savol darrov keldi! Endi javob tugmalaridan birini tanlang.",
         'Ого, вопрос пришёл сразу! Теперь выбери одну из кнопок ответа.',
         'Wow, the question came right away! Now pick one of the answer buttons.'),
-      L3("Ko'rdingizmi? Tunda, soat uchda ham bir soniyada javob keldi. Menimcha, bu bot ortida juda tez yozadigan bir odam o'tiradi. Siz nima deb o'ylaysiz, men haqmanmi? Javobini dars oxirida birga topamiz.",
-        'Видел? Даже ночью, в три часа, ответ пришёл за секунду. Мне кажется, за этим ботом сидит человек, который очень быстро печатает. Как думаешь, я прав? Ответ найдём вместе в конце урока.',
-        'Did you see that? Even at three in the morning, the answer came in a second. I think there’s a person behind this bot who types really fast. What do you think, am I right? We’ll find the answer together at the end of the lesson.')
+      L3("Ko'rdingizmi? Javob bir soniyada keldi. Menimcha, bu bot ortida juda tez yozadigan bir odam o'tiradi. Siz nima deb o'ylaysiz, men haqmanmi? Javobini dars oxirida birga topamiz.",
+        'Видишь? Ответ пришёл за секунду. Мне кажется, за этим ботом сидит человек, который очень быстро печатает. Как думаешь, я прав? Ответ найдём вместе в конце урока.',
+        'Did you see that? The answer came in a second. I think there’s a person behind this bot who types really fast. What do you think, am I right? We’ll find the answer together at the end of the lesson.')
     ],
     ask: L3("START tugmasini bosing", 'Нажми START', 'Tap START'),
     ask2: L3("Javob tugmalaridan birini bosing", 'Нажми одну из кнопок ответа', 'Tap one of the answer buttons'),
@@ -95,9 +95,9 @@ const C = {
       L3("Yupiter tugmasi bosildi. Bot qoidalar ichidan shu tugmaning qoidasini topdi va javobni yubordi. O'ylab o'tirmadi: qoidani topdi, xolos.",
         'Нажали кнопку «Юпитер». Бот нашёл среди правил правило для этой кнопки и отправил ответ. Он не раздумывал: просто нашёл правило.',
         'The Jupiter button was tapped. The bot found the rule for that button and sent the answer. It didn’t think it over; it just found the rule.'),
-      L3("Shuning uchun bot charchamaydi va uxlamaydi. Kunduzi ham, tunda soat uchda ham qoida bir xil ishlaydi, javob esa darrov keladi.",
-        'Поэтому бот не устаёт и не спит. И днём, и в три часа ночи правило работает одинаково, а ответ приходит сразу.',
-        'That’s why a bot never gets tired and never sleeps. In the daytime or at three in the morning, the rule works the same, and the answer comes right away.')
+      L3("Shuning uchun bot charchamaydi. Ertalab ham, kechqurun ham qoida bir xil ishlaydi, javob esa tez keladi.",
+        'Поэтому бот не устаёт. И утром, и вечером правило работает одинаково, а ответ приходит быстро.',
+        'That’s why a bot never gets tired. In the morning or in the evening, the rule works the same, and the answer comes quickly.')
     ],
     help: [
       L3("Chapda chat, o'ngda botning qoidalari. Qaysi qoida yonsa, o'sha javob chatga keladi.", 'Слева чат, справа правила бота. Какое правило загорелось, тот ответ и приходит в чат.', 'On the left is the chat, on the right the bot’s rules. Whichever rule lights up, that answer arrives in the chat.'),
@@ -155,10 +155,10 @@ const C = {
   s5: {
     eyebrow: L3('Bot yoki odam?', 'Бот или человек?', 'Bot or person?'),
     say: L3("Qani, endi o'zingiz toping: kim bot, kim odam? Chatning tepasiga va xabarga qarang.",
-      'Ну-ка, теперь найди сам: кто бот, а кто человек? Смотри на верх чата и на сообщение.',
+      'Ну-ка, теперь твоя очередь: кто бот, а кто человек? Смотри на шапку чата и на сообщение.',
       'Now find out yourself: who’s a bot and who’s a person? Look at the top of the chat and at the message.'),
     ask: L3("Bu chat kimniki: bot yoki odam?", 'Чей это чат: бот или человек?', 'Whose chat is this: a bot or a person?'),
-    askDone: L3("Belgilardan botni tanidingiz", 'Ты узнал бота по приметам', 'You spotted the bots by their signs'),
+    askDone: L3("Belgilardan botni tanidingiz", 'Ботов видно по приметам', 'You spotted the bots by their signs'),
     rounds: [
       { who: 'obhavo', a: 'bot', msgs: [{ from: 'bot', text: L3("Toshkent: +5°, bulutli. Soyabon olib chiqing!", 'Ташкент: +5°, облачно. Возьми зонт!', 'Tashkent: +5°, cloudy. Take an umbrella!'), t: '07:00' }],
         no: L3("Unday emas: chat tepasida, nomi ostida «bot» deb yozilgan. Bu ob-havo boti.", 'Не так: вверху чата, под именем, написано «бот». Это бот погоды.', 'Not quite: at the top of the chat, under the name, it says “bot”. This is a weather bot.') },
@@ -169,7 +169,7 @@ const C = {
       { who: 'sardor', a: 'person', msgs: [{ from: 'bot', text: L3("Kechirasan, kech javob berdim, futboldan endi qaytdim!", 'Прости, поздно ответил, только с футбола вернулся!', 'Sorry for the late reply, I just got back from football!'), t: '21:47' }],
         no: L3("Oz qoldi! Bot charchamaydi va futbolga bormaydi. Nomi ostida «bot» ham yo'q. Bu do'stingiz Sardor.", 'Почти! Бот не устаёт и на футбол не ходит. И «бот» под именем нет. Это твой друг Сардор.', 'Almost! A bot doesn’t get tired or go to football. And there’s no “bot” under the name. This is your friend Sardor.') }
     ],
-    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r!", 'Здорово!', 'Awesome!'), L3("Ajoyib, hammasini topdingiz!", 'Отлично, всё угадал!', 'Great, you got them all!')]
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r!", 'Здорово!', 'Awesome!'), L3("Ajoyib, hammasini topdingiz!", 'Отлично, все ответы верные!', 'Great, you got them all!')]
   },
   s6: {
     eyebrow: L3('Qanday botlar bor?', 'Какие бывают боты?', 'What bots are there?'),
@@ -206,12 +206,12 @@ const C = {
       { q: L3("Har kuni bitta inglizcha so'z yodlamoqchisiz", 'Хочешь каждый день учить одно английское слово', 'You want to learn one English word every day'), a: 'eng', opts: ['quiz', 'qr', 'eng'] }
     ],
     no: {
-      quiz: L3("Oz qoldi! Viktorina boti savol beradi va ball hisoblaydi. Bu yerda boshqa ish kerak.", 'Почти! Бот-викторина задаёт вопросы и считает баллы. Здесь нужно другое дело.', 'Almost! A quiz bot asks questions and counts points. This job needs something else.'),
-      conv: L3("Oz qoldi! Konvertor bot fayl turini o'zgartiradi. Bu yerda boshqa ish kerak.", 'Почти! Бот-конвертер меняет тип файла. Здесь нужно другое дело.', 'Almost! A converter bot changes a file’s type. This job needs something else.'),
-      stik: L3("Oz qoldi! Stiker boti rasmdan stiker yasaydi. Bu yerda boshqa ish kerak.", 'Почти! Бот стикеров делает стикер из фото. Здесь нужно другое дело.', 'Almost! A sticker bot makes stickers from photos. This job needs something else.'),
-      qr: L3("Oz qoldi! QR bot havolani QR-kodga aylantiradi. Bu yerda boshqa ish kerak.", 'Почти! QR-бот превращает ссылку в QR-код. Здесь нужно другое дело.', 'Almost! A QR bot turns a link into a QR code. This job needs something else.'),
-      eng: L3("Oz qoldi! Ingliz tili boti so'z o'rgatadi. Bu yerda boshqa ish kerak.", 'Почти! Бот английского учит словам. Здесь нужно другое дело.', 'Almost! An English bot teaches words. This job needs something else.'),
-      ai: L3("Oz qoldi! Sun'iy intellekt boti savolga javob yozadi. Bu yerda boshqa ish kerak.", 'Почти! Бот с ИИ пишет ответы на вопросы. Здесь нужно другое дело.', 'Almost! An AI bot writes answers to questions. This job needs something else.')
+      quiz: L3("Oz qoldi! Viktorina boti savol beradi va ball hisoblaydi. Bu ishga boshqa bot kerak.", 'Почти! Бот-викторина задаёт вопросы и считает баллы. Для этого дела нужен другой бот.', 'Almost! A quiz bot asks questions and counts points. This job needs a different bot.'),
+      conv: L3("Oz qoldi! Konvertor bot fayl turini o'zgartiradi. Bu ishga boshqa bot kerak.", 'Почти! Бот-конвертер меняет тип файла. Для этого дела нужен другой бот.', 'Almost! A converter bot changes a file’s type. This job needs a different bot.'),
+      stik: L3("Oz qoldi! Stiker boti rasmdan stiker yasaydi. Bu ishga boshqa bot kerak.", 'Почти! Бот стикеров делает стикер из фото. Для этого дела нужен другой бот.', 'Almost! A sticker bot makes stickers from photos. This job needs a different bot.'),
+      qr: L3("Oz qoldi! QR bot havolani QR-kodga aylantiradi. Bu ishga boshqa bot kerak.", 'Почти! QR-бот превращает ссылку в QR-код. Для этого дела нужен другой бот.', 'Almost! A QR bot turns a link into a QR code. This job needs a different bot.'),
+      eng: L3("Oz qoldi! Ingliz tili boti so'z o'rgatadi. Bu ishga boshqa bot kerak.", 'Почти! Бот английского учит словам. Для этого дела нужен другой бот.', 'Almost! An English bot teaches words. This job needs a different bot.'),
+      ai: L3("Oz qoldi! Sun'iy intellekt boti savolga javob yozadi. Bu ishga boshqa bot kerak.", 'Почти! Бот с ИИ пишет ответы на вопросы. Для этого дела нужен другой бот.', 'Almost! An AI bot writes answers to questions. This job needs a different bot.')
     },
     right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r!", 'Здорово!', 'Awesome!'), L3("Ajoyib, hammasini topdingiz!", 'Отлично, всё правильно!', 'Great, all correct!')]
   },
@@ -224,7 +224,7 @@ const C = {
     askDone: L3("Botning username'i «bot» bilan tugaydi", 'Username бота заканчивается на «bot»', 'A bot’s username ends with “bot”'),
     items: [
       { k: 'obhavo', u: '@ObHavoUzBot', bot: true }, { k: 'botir', u: '@botir_aka' }, { k: 'quiz', u: '@kodi_quiz_bot', bot: true },
-      { k: 'madina', u: '@madina_2013' }, { k: 'klub', u: '@robotlar_klubi' }, { k: 'stik', u: '@StikerYasaBot', bot: true }
+      { k: 'madina', u: '@madina_art' }, { k: 'klub', u: '@robotlar_klubi' }, { k: 'stik', u: '@StikerYasaBot', bot: true }
     ],
     no: {
       botir: L3("Diqqat qiling: «bot» so'zi boshida turibdi. Botning username'i esa «bot» bilan tugaydi. Botir esa odamning ismi.", 'Обрати внимание: «bot» стоит в начале. А username бота заканчивается на «bot». Ботир — имя человека.', 'Look closely: “bot” is at the start. A bot’s username ends with “bot”. Botir is a person’s name.'),
@@ -233,10 +233,10 @@ const C = {
     },
     hints: [
       L3("Har bir username'ning oxiriga qarang.", 'Смотри на конец каждого username.', 'Look at the end of each username.'),
-      L3("Bot username'i oxirgi uchta harfi «bot» bo'ladi, katta yoki kichik harf farqi yo'q.", 'У бота последние три буквы username — «bot», большие или маленькие — неважно.', 'A bot’s username ends in the three letters “bot”, capital or small.'),
-      L3("Botlar: ObHavoUzBot, kodi_quiz_bot va StikerYasaBot.", 'Боты: ObHavoUzBot, kodi_quiz_bot и StikerYasaBot.', 'The bots: ObHavoUzBot, kodi_quiz_bot and StikerYasaBot.')
+      L3("Bot username'ining oxirgi uchta harfi «bot» bo'ladi, katta yoki kichik harf farqi yo'q.", 'У бота последние три буквы username — «bot», большие или маленькие — неважно.', 'A bot’s username ends in the three letters “bot”, capital or small.'),
+      L3("Birinchisi: ObHavoUzBot. Qolgan ikkitasini o'zingiz toping.", 'Первый: ObHavoUzBot. Остальные два найди по этой же примете.', 'The first one: ObHavoUzBot. Find the other two yourself.')
     ],
-    right: L3("Zo'r! Uchala botni topdingiz: username'i «bot» bilan tugaydi.", 'Здорово! Ты нашёл всех трёх ботов: их username заканчивается на «bot».', 'Awesome! You found all three bots: their usernames end with “bot”.'),
+    right: L3("Zo'r! Uchala botni topdingiz: username'i «bot» bilan tugaydi.", 'Здорово! Все три бота найдены: их username заканчивается на «bot».', 'Awesome! You found all three bots: their usernames end with “bot”.'),
     hit: L3("Bu bot!", 'Это бот!', 'That’s a bot!')
   },
   e1: {
@@ -251,9 +251,9 @@ const C = {
       { k: 'signs', text: L3("Botni belgilaridan tanib olasiz: nomi ostida «bot», username oxirida «bot», START va Menyu tugmalari. Turlari esa ko'p: viktorina, konvertor, stiker, QR va boshqalar.",
         'Бота узнаёшь по приметам: «бот» под именем, «bot» в конце username, кнопки START и «Меню». А видов много: викторина, конвертер, стикеры, QR и другие.',
         'You can spot a bot by its signs: “bot” under the name, “bot” at the end of the username, the START and Menu buttons. And there are lots of kinds: quiz, converter, sticker, QR and more.') },
-      { k: 'kinds', text: L3("Lekin bot qoidalarni qanday tushunadi? Qiya chiziqli buyruqlar va tugmalar nima? Buni keyingi darsda ko'ramiz!",
-        'Но как бот понимает правила? Что такое команды с косой чертой и кнопки? Это увидим на следующем уроке!',
-        'But how does a bot understand its rules? What are slash commands and buttons? We’ll see in the next lesson!') }
+      { k: 'kinds', text: L3("Darsdagi telefon esa o'quv telefoni, ya'ni mashq uchun. Haqiqiy botni uyda kattalar bilan birga yasaysiz. Lekin bot qoidalarni qanday tushunadi? Qiya chiziqli buyruqlar va tugmalar nima? Buni keyingi darsda ko'ramiz!",
+        'А телефон в уроке — учебный, для тренировки. Настоящего бота ты сделаешь дома вместе со взрослым. Но как бот понимает правила? Что такое команды с косой чертой и кнопки? Это увидим на следующем уроке!',
+        'The phone in the lesson is a practice phone. You’ll make a real bot at home together with an adult. But how does a bot understand its rules? What are slash commands and buttons? We’ll see in the next lesson!') }
     ],
     roles: {
       prog: L3("Bot — Telegram'dagi dastur", 'Бот — программа в Telegram', 'A bot: a program in Telegram'),

@@ -33,7 +33,7 @@ const M = {
     tr: L3("Token qabul qilindi! Oxirgi qadam: botingiz nima qilishini bir-ikki so'z bilan yozing yoki o'tkazib yuboring.", 'Токен принят! Последний шаг: напиши пару слов о том, что делает бот, или пропусти.', '') },
   connected: { text: "Ok! You can always add a description later.\n\nCongratulations! Your bot is ready.\n\nInvite your audience to your bot using this link: http://telegram.me/{u}",
     tr: L3("Tavsifni keyin ham qo'shish mumkin. Tabriklaymiz! Botingiz tayyor. Do'stlaringizni shu havola orqali chaqiring.", 'Описание можно добавить потом. Поздравляем! Твой бот готов. Зови друзей по этой ссылке.', '') },
-  owner: { text: "Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Ты подписался на бота Robot klubi.', '') },
+  owner: { text: "Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Подписка на бота Robot klubi оформлена.', '') },
 };
 const LANG_KB = [{ k: 'en', label: 'English' }, { k: 'es', label: 'Español' }, { k: 'it', label: 'Italiano' }, { k: 'he', label: 'עברית' }];
 const START_KB = [{ k: 'new', label: 'Create a New Bot' }, { k: 'help', label: 'Help' }, { k: 'tut', label: 'Tutorials' }];
@@ -103,14 +103,14 @@ const C = {
       L3("Konstruktor, ya'ni tayyor dastur degani. Unda qoidalarni tugmalar bilan yozasiz, kod kerak emas. Biz Manybot konstruktorini olamiz.",
         'Конструктор — это готовая программа. В нём правила задаются кнопками, код не нужен. Мы возьмём конструктор Manybot.',
         'A bot builder is a ready-made program. You set the rules with buttons, no code needed. We’ll use a builder called Manybot.'),
-      L3("Konstruktor botga token orqali ulanadi. Token botning kaliti, uni odamlarga hech qachon bermaymiz. Konstruktorni esa o'zimiz tanladik: bu uyga o'zingiz chaqirgan ustaga kalit berishdek gap.",
-        'Конструктор подключается к боту через токен. Токен — ключ от бота, людям его никогда не даём. А конструктор мы выбрали сами: это как дать ключ мастеру, которого ты сам позвал.',
-        'The builder connects to the bot with the token. The token is the bot’s key, and we never give it to people. But we chose this builder ourselves, like giving a key to a repairman you called yourself.')
+      L3("Konstruktor botga token orqali ulanadi. Diqqat qiling: BotFather Telegram'ning rasmiy boti, Manybot esa tashqi xizmat. Shuning uchun tokenni faqat kattalar bilan birga beramiz va username'ni tekshiramiz: u aynan @Manybot bo'lishi kerak. Bu uyga o'zingiz chaqirgan ustaga kalit berishdek gap.",
+        'Конструктор подключается к боту через токен. Обрати внимание: BotFather — официальный бот Telegram, а Manybot — внешний сервис. Поэтому токен отдаём только вместе со взрослым и проверяем username: он должен быть ровно @Manybot. Это как дать ключ мастеру, которого вы сами позвали.',
+        'The builder connects to the bot with the token. Note: BotFather is Telegram’s official bot, but Manybot is an outside service. So we hand over the token only together with an adult, and we check the username: it must be exactly @Manybot. It’s like giving a key to a repairman you called yourselves.')
     ],
     help: [
       L3("Zanjirga qarang: Kodi gapirgan qism yonadi.", 'Смотри на цепочку: загорается часть, о которой говорит Коди.', 'Look at the chain: the part Kodi talks about lights up.'),
       L3("BotFather botga tana beradi, konstruktor esa miya. Ular token bilan ulanadi.", 'BotFather даёт боту тело, а конструктор — мозг. Их соединяет токен.', 'BotFather gives the bot a body, and the builder gives it a brain. The token connects them.'),
-      L3("Qo'g'irchoq teatriga o'xshaydi: qo'g'irchoq bor, lekin uni ip bilan boshqaradigan odam kerak.", 'Как кукольный театр: кукла есть, но нужен тот, кто водит её за ниточки.', 'It’s like a puppet show: there’s a puppet, but someone has to work the strings.')
+      L3("Telefon va ilovaga o'xshaydi: telefon bor, lekin ilova o'rnatmasangiz, unda o'yin bo'lmaydi.", 'Как телефон и приложение: телефон есть, но без приложения игры в нём не будет.', 'It’s like a phone and an app: you have the phone, but without the app there’s no game on it.')
     ],
     ask: L3("Zanjirni kuzating", 'Смотри на цепочку', 'Watch the chain'),
     askDone: L3("Konstruktor botga token orqali ulanadi", 'Конструктор подключается через токен', 'The builder connects with the token')
@@ -137,11 +137,11 @@ const C = {
   s4: {
     eyebrow: L3('Manybot', 'Manybot', 'Manybot'),
     steps: [
-      L3("Manybot ham bot. Uni Telegram qidiruvida topib, START bosamiz. U oldin tilni so'raydi, biz English tugmasini bosamiz.",
-        'Manybot — тоже бот. Находим его в поиске Telegram и жмём START. Сначала он спрашивает язык, жмём English.',
-        'Manybot is a bot too. We find it in Telegram search and tap START. First it asks for a language, so we tap English.'),
-      L3("Botni ulash uchun addbot buyrug'ini yuboramiz. Manybot tokenni nusxalashni aytadi, nusxalagach, pastdagi tugmani bosamiz.",
-        'Чтобы подключить бота, отправляем команду addbot. Manybot просит скопировать токен, а потом нажать кнопку внизу.',
+      L3("Manybot ham bot. Uni Telegram qidiruvida topamiz va username aynan @Manybot ekanini tekshiramiz, keyin START bosamiz. U oldin tilni so'raydi, biz English tugmasini bosamiz.",
+        'Manybot — тоже бот. Находим его в поиске Telegram, проверяем, что username ровно @Manybot, и жмём START. Сначала он спрашивает язык, жмём English.',
+        'Manybot is a bot too. We find it in Telegram search, check that the username is exactly @Manybot, then tap START. First it asks for a language, so we tap English.'),
+      L3("Botni ulash uchun addbot, ya'ni «bot qo'shish» buyrug'ini yuboramiz. Manybot tokenni nusxalashni aytadi, nusxalagach, pastdagi tugmani bosamiz.",
+        'Чтобы подключить бота, отправляем команду addbot — «добавить бота». Manybot просит скопировать токен, а потом нажать кнопку внизу.',
         'To connect our bot, we send the addbot command. Manybot asks us to copy the token and then tap the button below.'),
       L3("Tokenni BotFather chatidan nusxalaymiz: token ustiga bosib turamiz va nusxalaymiz.",
         'Копируем токен из чата BotFather: долго нажимаем на токен и копируем.',
@@ -181,9 +181,9 @@ const C = {
       L3("Custom Commands, ya'ni o'z buyruqlaringiz degani. Shu yerda botga javoblarni o'rgatamiz.",
         'Custom Commands — свои команды. Здесь мы учим бота отвечать.',
         'Custom Commands are your own commands. This is where we teach the bot to reply.'),
-      L3("Send New Post to Subscribers hamma obunachilarga xabar yuboradi. Form Replies anketa javoblarini yig'adi, Settings esa sozlamalarni ochadi. Chat pastidagi tugmalar esa Custom Commands ichida, Config Main Menu tugmasida.",
-        'Send New Post to Subscribers — отправить сообщение всем подписчикам. Form Replies — анкеты, Settings — настройки. А кнопки внизу чата — внутри Custom Commands, в кнопке Config Main Menu.',
-        'Send New Post to Subscribers sends a message to all subscribers. Form Replies is for forms, Settings is the settings. The buttons at the bottom of the chat live inside Custom Commands, under Config Main Menu.'),
+      L3("Send New Post to Subscribers, ya'ni hamma obunachilarga post. Form Replies, ya'ni anketalar: bot javoblarni yig'adi. Bu javoblar odamlarning ma'lumoti, ularni boshqalarga ko'rsatmaymiz. Settings, ya'ni sozlamalar. Chat pastidagi tugmalar esa Custom Commands ichida, Config. Main Menu tugmasida.",
+        'Send New Post to Subscribers — пост всем подписчикам. Form Replies — анкеты: бот собирает ответы. Эти ответы — данные людей, другим их не показываем. Settings — настройки. А кнопки внизу чата — внутри Custom Commands, в кнопке Config. Main Menu.',
+        'Send New Post to Subscribers is a post to all subscribers. Form Replies are forms: the bot collects answers. Those answers are people’s data, so we don’t show them to others. Settings are the settings. The buttons at the bottom of the chat live inside Custom Commands, under Config. Main Menu.'),
       L3("Do'stingiz esa xuddi shu botni oddiy ko'radi: salom va menyu. Panelni faqat egasi ko'radi.",
         'А твой друг видит этого же бота обычным: приветствие и меню. Панель видит только хозяин.',
         'Your friend sees the same bot as a normal bot: a greeting and a menu. Only the owner sees the panel.')
@@ -210,11 +210,11 @@ const C = {
     ],
     no: {
       cmds: L3("Bu safar adashdingiz! Custom Commands buyruqlarga javob o'rgatadi.", 'В этот раз мимо! Custom Commands учит отвечать на команды.', 'Missed this time! Custom Commands teaches replies to commands.'),
-      post: L3("Shoshilmang! Send New Post hamma obunachilarga bitta xabar yuboradi.", 'Не спеши! Send New Post отправляет одно сообщение всем подписчикам.', 'Not so fast! Send New Post sends one message to all subscribers.'),
+      post: L3("Shoshilmang! Send New Post to Subscribers hamma obunachilarga bitta xabar yuboradi.", 'Не спеши! Send New Post to Subscribers отправляет одно сообщение всем подписчикам.', 'Not so fast! Send New Post to Subscribers sends one message to all subscribers.'),
       form: L3("Unday emas: Form Replies anketa uchun: bot savol beradi va javoblarni yig'adi.", 'Не так: Form Replies — анкеты, то есть сбор ответов на вопросы бота.', 'Not quite: Form Replies is for forms, collecting answers to the bot’s questions.'),
       set: L3("Bu safar adashdingiz! Settings umumiy sozlamalarni ochadi: tavsif, til. Kerakli tugmaning nomiga qarang.", 'В этот раз мимо! Settings — общие настройки: описание, язык. Посмотри на название нужной кнопки.', 'Missed this time! Settings is general settings: description, language. Look at the name of the button you need.')
     },
-    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Ajoyib, panelni tanidingiz!", 'Отлично, ты разобрался в панели!', 'Great, you know your way around the panel!')]
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Ajoyib, panelni tanidingiz!", 'Отлично, с панелью всё ясно!', 'Great, you know your way around the panel!')]
   },
   s8: {
     eyebrow: L3("To'g'rimi?", 'Верно или нет?', 'True or false?'),
@@ -233,20 +233,20 @@ const C = {
       { q: L3("Konstruktor bilan javob yozish uchun kod kerak emas", 'Чтобы задать ответы в конструкторе, код не нужен', 'You don’t need code to set replies in a builder'), a: 't',
         no: L3("Aslida to'g'ri: biz tugmalarni bosdik va matn yozdik, kod yozmadik.", 'На самом деле верно: мы нажимали кнопки и писали текст, а код не писали.', 'Actually it’s true: we tapped buttons and typed text, and wrote no code.') },
       { q: L3("Tokenni so'ragan har qanday botga berish mumkin", 'Токен можно дать любому боту, который его попросит', 'You can give the token to any bot that asks for it'), a: 'f',
-        no: L3("Bu safar adashdingiz! Tokenni faqat o'zimiz tanlagan konstruktorga beramiz. Notanish botlarga hech qachon bermaymiz.", 'В этот раз мимо! Токен даём только конструктору, который выбрали сами. Незнакомым ботам — никогда.', 'Missed this time! We give the token only to a builder we chose ourselves. Never to unknown bots.') }
+        no: L3("Bu safar adashdingiz! Tokenni faqat o'zimiz tanlagan konstruktorga, kattalar bilan birga beramiz. Notanish botlarga hech qachon bermaymiz.", 'В этот раз мимо! Токен даём только конструктору, который выбрали сами, и вместе со взрослым. Незнакомым ботам — никогда.', 'Missed this time! We give the token only to a builder we chose ourselves, together with an adult. Never to unknown bots.') }
     ],
     no: {
       t: L3("Aslida bu gap to'g'ri. Yana o'ylab ko'ring: kim botni yaratadi, kim javob beradi?", 'На самом деле это утверждение верно. Подумай ещё: кто создаёт бота, а кто отвечает?', 'Not quite, this one is true. Think again: who creates the bot, and who replies?'),
       f: L3("Aslida bu gap noto'g'ri. Esingizda bo'lsin: konstruktorga token kerak, panelni esa faqat egasi ko'radi.", 'На самом деле это утверждение неверно. Помни: конструктору нужен токен, а панель видит только хозяин.', 'Not quite, this one is false. Remember: the builder needs the token, and only the owner sees the panel.')
     },
-    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r!", 'Отлично!', 'Great!'), L3("Ajoyib, hammasini to'g'ri topdingiz!", 'Отлично, ты всё угадал правильно!', 'Great, you got them all right!')]
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r!", 'Отлично!', 'Great!'), L3("Ajoyib, hammasini to'g'ri topdingiz!", 'Отлично, все ответы верные!', 'Great, you got them all right!')]
   },
   e1: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
     say: [
-      { k: 'mine', text: L3("Dars boshidagi savolni eslaysizmi? Men konstruktorga ulasak, bot bizniki bo'lmay qoladi degan edim. Endi bilamiz: unday emas. Nomi, username va rasmi o'sha, panelni esa faqat siz ko'rasiz. Xohlasangiz, BotFather'da revoke qilib, konstruktorni o'chirib qo'yasiz.",
-        'Помнишь вопрос из начала урока? Я говорил, что после конструктора бот станет не нашим. Теперь мы знаем: это не так. Имя, username и картинка те же, а панель видишь только ты. Если захочешь, сделаешь revoke в BotFather и отключишь конструктор.',
-        'Remember the question from the start of the lesson? I said the bot wouldn’t be ours after connecting a builder. Now we know that’s not true. The name, username and picture are the same, and only you see the panel. If you want, you can use revoke in BotFather to disconnect the builder.') },
+      { k: 'mine', text: L3("Dars boshidagi savolni eslaysizmi? Men konstruktorga ulasak, bot bizniki bo'lmay qoladi degan edim. Endi bilamiz: unday emas. Nomi, username va rasmi o'sha, panelni esa faqat siz ko'rasiz. Bot kerak bo'lmay qolsa, BotFather'da revoke qilasiz: eski token o'chadi va konstruktor botni boshqara olmaydi.",
+        'Помнишь вопрос из начала урока? Я говорил, что после конструктора бот станет не нашим. Теперь мы знаем: это не так. Имя, username и картинка те же, а панель видишь только ты. Когда бот станет не нужен, сделай revoke в BotFather: старый токен отключится, и конструктор больше не сможет управлять ботом.',
+        'Remember the question from the start of the lesson? I said the bot wouldn’t be ours after connecting a builder. Now we know that’s not true. The name, username and picture are the same, and only you see the panel. When you no longer need the bot, use revoke in BotFather: the old token stops working, and the builder can no longer control the bot.') },
       { k: 'kons', text: L3("BotFather botga tana beradi, konstruktor esa miya: u javob beradi.",
         'BotFather даёт боту тело, а конструктор — мозг: он отвечает.',
         'BotFather gives the bot a body, and the builder gives it a brain: it replies.') },

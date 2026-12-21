@@ -60,7 +60,7 @@ function AqPrompt({ L, rows }) {
 // главная кнопка, карточки, раздел цели, подвал. Страница рисуется в ширину 800 px (на телефоне — 390 px, мобильная
 // версия, 480 px) и уменьшается под окно, как в уроках; сайт виден целиком, без прокрутки внутри окна.
 // site: { title, em, nav: [3], badge, sub, cta, cards: [{ ic, h, p }], goal: { h, fields: [], btn } | null, foot, noFoot, focus, c, c2, bg }
-function AqBrowser({ title, children, phone, compact, innerRef, style }) {
+function AqBrowser({ title, children, phone, compact, innerRef, style, url }) {   // url — адрес строки (тесты React: localhost:5173); без него — index.html
   return (
     <div ref={innerRef} style={style} className={'aq-br' + (phone ? ' is-phone' : '') + (compact ? ' is-compact' : '')}>
       <div className="aq-br-bar">
@@ -68,7 +68,7 @@ function AqBrowser({ title, children, phone, compact, innerRef, style }) {
         <i className="aq-br-plus" />
         <span className="aq-br-win"><i className="aq-w-min" /><i className="aq-w-max" /><i className="aq-br-x" /></span>
       </div>
-      <div className="aq-br-tool"><span className="aq-br-ar">‹ ›</span><span className="aq-br-url"><i className="aq-br-lock" />index.html</span></div>
+      <div className="aq-br-tool"><span className="aq-br-ar">‹ ›</span><span className="aq-br-url"><i className="aq-br-lock" />{url || 'index.html'}</span></div>
       <div className="aq-br-body">{children}</div>
     </div>
   );
@@ -942,7 +942,7 @@ const QS = [
       ok: 'Right! description is the block people read before START.', hint: 'Read the names: description, about, userpic, commands. Which one is the description?', alt: 'The description block in an empty chat' } },
   { id: 'telegram-02q2t2', target: 'telegram-02q2', ptype: 'Telegram', hl: { p: ['about'] }, tag: 'setabouttext', correct: 3, mono: true,
     opts: ['/setuserpic', '/setcommands', '/setdescription', '/setabouttext'],
-    profile: Object.assign({}, TQ_RB, { u: '@robotklubi_bot', about: '___' }),
+    profile: Object.assign({}, TQ_RB, { u: '@RobotKlubiUz_bot', about: '___' }),
     uz: { ctx: "Bot profilida bu joy hali bo'sh.", q: "Profildagi «bot haqida» matnini qaysi buyruq o'zgartiradi?",
       ok: "Ha! about text «bot haqida» matni degani. U profilda ko'rinadi.", hint: "«Haqida» inglizchada about. Qaysi buyruqda shu so'z bor?", alt: "Bot profili" },
     ru: { ctx: "В профиле бота это место пока пустое.", q: "Какая команда меняет текст «о боте» в профиле?",
@@ -957,7 +957,7 @@ const QS = [
     uz: { ctx: "/setcommands yubordingiz, BotFather shaklni ko'rsatdi.", q: "BotFather buyruqlar ro'yxatining qaysi qatorini qabul qiladi?",
       opts: ["jadval - Darslar jadvali", "jadval Darslar jadvali", "Darslar jadvali - jadval", "dars jadvali - Jadval"],
       ok: "To'g'ri! Oldin buyruq, keyin chiziqcha, keyin tavsif. Qiya chiziqni BotFather o'zi qo'yadi.", hint: "Namunaga qarang: command1 - Description. Nima birinchi, o'rtada nima turadi?", alt: "BotFather buyruqlar ro'yxatini kutyapti" },
-    ru: { ctx: "Ты отправил /setcommands, BotFather показал формат.", q: "Какую строку списка команд примет BotFather?",
+    ru: { ctx: "Команда /setcommands отправлена, BotFather показал формат.", q: "Какую строку списка команд примет BotFather?",
       opts: ['jadval - Расписание занятий', 'jadval Расписание занятий', 'Расписание занятий - jadval', 'dars jadvali - Расписание'],
       ok: 'Верно! Сначала команда, потом дефис, потом описание. Косую черту BotFather поставит сам.', hint: 'Посмотри на образец: command1 - Description. Что первым, что посередине?', alt: 'BotFather ждёт список команд' },
     en: { ctx: "You sent /setcommands, and BotFather showed the format.", q: "Which command-list line will BotFather accept?",
@@ -980,7 +980,7 @@ const QS = [
     uz: { ctx: "Robot klubi boti uchun uchta buyruq yubordingiz.", q: "Do'stingiz /setcommands buyruqlarini qayerda ko'radi?",
       opts: ["Yozish maydoni yonidagi Menyu tugmasida", "Profildagi «bot haqida» matnida", "START bosishdan oldin bo'sh chatda", "Chat tepasida, botning ismi yonida"],
       ok: "To'g'ri! Menyu tugmasi buyruqlar ro'yxatini ochadi. Uni yodlash shart emas.", hint: "commands buyruqlar degani. Buyruqlar ro'yxatini qaysi tugma ochardi?", alt: "BotFather buyruqlar ro'yxatini yangiladi" },
-    ru: { ctx: "Ты отправил три команды для бота Робот-клуба.", q: "Где друг увидит команды из /setcommands?",
+    ru: { ctx: "Три команды для бота Робот-клуба отправлены.", q: "Где друг увидит команды из /setcommands?",
       opts: ['В кнопке «Меню» у поля ввода', 'В профиле, в тексте «о боте»', 'В пустом чате до START', 'Вверху чата, рядом с именем бота'],
       ok: 'Верно! «Меню» открывает список команд. Запоминать их не нужно.', hint: 'commands — это команды. Какая кнопка открывала список команд?', alt: 'BotFather обновил список команд' },
     en: { ctx: "You sent three commands for the Robot club bot.", q: "Where will a friend see the /setcommands list?",

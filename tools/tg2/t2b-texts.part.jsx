@@ -67,13 +67,13 @@ const C = {
     eyebrow: L3('Kirish', 'Начало', 'Start'),
     say: [
       L3("Mana ikkita bot. Ikkalasi ham bir xil ishlaydi: jadval va narxlarni aytadi. Agar ularni birinchi marta ko'rsangiz, qaysi birida START tugmasini bosardingiz?",
-        'Вот два бота. Оба работают одинаково: называют расписание и цены. Если бы ты увидел их впервые, в каком нажал бы START?',
+        'Вот два бота. Оба работают одинаково: называют расписание и цены. Если видишь их впервые, в каком нажмёшь START?',
         'Here are two bots. Both work the same way: they tell you the class times and prices. If you saw them for the first time, which one would you tap START in?'),
       L3("Ko'pchilik shunday tanlaydi: rasmi va tavsifi bor botga ishonch ko'proq. Bizning botimiz esa hozir A botga o'xshaydi. Menimcha, uni chiroyli qilish uchun botni o'chirib, qaytadan yaratish kerak. Shundaymi? Dars oxirida bilib olamiz.",
         'Так выбирает большинство: боту с картинкой и описанием доверяют больше. А наш бот сейчас похож на бота A. Мне кажется, чтобы сделать его красивым, надо удалить бота и создать заново. Так ли это? Узнаем в конце урока.',
         'That’s how most people choose: a bot with a picture and a description feels more trustworthy. Our bot looks like bot A right now. I think to make it look nice, we have to delete the bot and create it again. Is that true? We’ll find out at the end of the lesson.')
     ],
-    ask: L3("Qaysi botda START tugmasini bosardingiz?", 'В каком боте ты нажал бы START?', 'Which bot would you tap START in?'),
+    ask: L3("Qaysi botda START tugmasini bosardingiz?", 'В каком боте нажмёшь START?', 'Which bot would you tap START in?'),
     askDone: L3("Topishmoq: botni qaytadan yaratish kerakmi?", 'Загадка: нужно ли создавать бота заново?', 'Riddle: do we need to create the bot again?')
   },
   s1: {
@@ -147,12 +147,13 @@ const C = {
   },
   s4: {
     eyebrow: L3("O'z tavsifingiz", 'Своё описание', 'Your own description'),
-    say: L3("Endi navbat sizga! Siz o'z botingizga tavsif yozing. Bot kim va nima qila olishini ayting. Yozib, yuboring, o'ngda natijani ko'rasiz.",
-      'Теперь твоя очередь! Напиши описание для своего бота. Скажи, кто он и что умеет. Напиши, отправь, и справа увидишь результат.',
-      'Now it’s your turn! Write a description for your own bot. Say who it is and what it can do. Type it, send it, and you’ll see the result on the right.'),
-    ask: L3("Botingiz tavsifini yozing va yuboring", 'Напиши описание бота и отправь', 'Type your bot’s description and send it'),
+    say: L3("Endi navbat sizga! O'z botingizga tavsif yozing: bir-ikki gap, bot kim va nima qila oladi. Tavsifni hamma o'qiydi, shuning uchun unda ismingiz, maktabingiz va telefoningiz bo'lmaydi. Yozib, yuboring, o'ngda natijani ko'rasiz.",
+      'Теперь твоя очередь! Напиши описание своего бота: одно-два предложения о том, кто он и что умеет. Описание читают все, поэтому в нём нет твоего имени, школы и телефона. Напиши, отправь, и справа увидишь результат.',
+      'Now it’s your turn! Write a description for your bot: one or two sentences about who it is and what it can do. Everyone reads the description, so it has no name, school or phone number of yours. Type it, send it, and you’ll see the result on the right.'),
+    ask: L3("Bir-ikki gap yozing: bot kim va nima qila oladi", 'Одно-два предложения: кто бот и что умеет', 'One or two sentences: who the bot is and what it can do'),
     askDone: L3("Botingizning tavsifi tayyor!", 'Описание твоего бота готово!', 'Your bot’s description is ready!'),
     no: {
+      phone: L3("To'xtang! Tavsifni hamma o'qiydi, unda telefon raqami bo'lmaydi. Raqamni olib tashlang.", 'Стоп! Описание читают все, номера телефона в нём быть не должно. Убери номер.', 'Hold on! Everyone reads the description, so it can’t have a phone number. Take the number out.'),
       short: L3("Bu juda qisqa. Odam bot nima qilishini tushunmaydi. Kamida bitta to'liq gap yozing: bot kim va nima qiladi.", 'Слишком коротко. Человек не поймёт, что делает бот. Напиши хотя бы одно полное предложение: кто бот и что он делает.', 'That’s too short. People won’t understand what the bot does. Write at least one full sentence: who the bot is and what it does.')
     },
     hints: [
@@ -182,7 +183,7 @@ const C = {
       pic: L3("Oz qoldi! Rasm chiroyli, lekin klubimiz robotlar haqida. Robot rasmini tanlang.", 'Почти! Картинка красивая, но наш клуб про роботов. Выбери робота.', 'Almost! The picture is nice, but our club is about robots. Pick the robot.')
     },
     hints: [
-      L3("Buyruq nomida rasm so'zi bor.", 'В названии команды есть слово «картинка».', 'The command’s name has the word picture in it.'),
+      L3("Buyruq nomida pic qismi bor: inglizcha qisqa qilib rasm shunday deyiladi.", 'В названии команды есть pic: так по-английски коротко называют картинку.', 'The command’s name has pic in it: that’s short for picture.'),
       L3("Rasm inglizcha userpic deyiladi.", 'Картинка профиля по-английски — userpic.', 'A profile picture is called a userpic.'),
       L3("setuserpic tugmasini bosing.", 'Нажми setuserpic.', 'Tap setuserpic.')
     ],

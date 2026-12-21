@@ -218,11 +218,12 @@ function S4({ p }) {
     if (!v || busy || !canTap || solved) return;
     const ok = v.length >= 15 && /\S\s+\S/.test(v);
     if (!ok) { T.miss(c.no.short, sayNow); return; }
+    if (/\+?\d[\d\s()-]{6,}\d/.test(v)) { T.miss(c.no.phone, sayNow); return; }   // 21.12.2026: телефон в описании — нет (Б-3)
     setVal(''); setBusy(true);
     sayTo(chat, v, fm('descOk'), () => {
       setBusy(false); T.hit(); sfx('ok', true); setDesc(v);
       put({ done: true, v: v });
-      log(logOf(T, 's4', 'write-description', { answer: v }));
+      log(logOf(T, 's4', 'write-description', { len: v.length }));
       sayNow(c.right, 'cheer');
     }, 600);
   };
@@ -428,6 +429,6 @@ const SCREENS = [
   { id: 's4', code: 'LEVEL-2', Comp: S4 },
   { id: 's5', code: 'LEVEL-2', Comp: S5 },
   { id: 's6', code: 'SHOW', Comp: S6 },
-  { id: 's7', code: 'LEVEL-1', Comp: S7 },
+  { id: 's7', code: 'CHECK', Comp: S7 },
   { id: 'e2', code: 'ACHIEVEMENT', Comp: E2 }
 ];

@@ -46,7 +46,7 @@ function S1({ p }) {
       <Sheet cls="tg-sheet">
         <KzAsk text={ask} />
         <div className="kz-scene tg-scene is-one">
-          <TgPhone bot={QUIZ} time="03:00" cls="is-night" msgs={chat.msgs} start={phase === 0 && !solved} onStart={canTap ? onStart : null}
+          <TgPhone bot={QUIZ} time="20:30" cls="is-night" msgs={chat.msgs} start={phase === 0 && !solved} onStart={canTap ? onStart : null}
             hl={phase === 0 && canTap ? 'start' : null} onBtn={phase === 1 ? onBtn : null} />
         </div>
       </Sheet>
@@ -90,7 +90,7 @@ function S2({ p }) {
       <Sheet cls="tg-sheet">
         <KzAsk text={solved || demo.done ? c.askDone : c.ask} hint={help.now} />
         <div className="kz-scene tg-scene">
-          <TgPhone bot={QUIZ} time={night || solved ? '03:00' : '16:20'} cls={night || solved ? 'is-night is-glow' : ''} msgs={chat.msgs} start={!chat.msgs.length} hl={hl === 'start' && !chat.msgs.length ? 'start' : hl === 'jup' ? 'btn:jup' : null} />
+          <TgPhone bot={QUIZ} time={night || solved ? '20:30' : '16:20'} cls={night || solved ? 'is-night is-glow' : ''} msgs={chat.msgs} start={!chat.msgs.length} hl={hl === 'start' && !chat.msgs.length ? 'start' : hl === 'jup' ? 'btn:jup' : null} />
           {rules ? <TgRules rules={QUIZ.rules} hl={hl} cls="kz-a-drop" /> : <div className="tg-rules is-void" />}
         </div>
       </Sheet>

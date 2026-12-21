@@ -892,6 +892,16 @@ const ttsPlain = (s, lang) => {
   t = t.replace(/\bH (one|two|three|four|five|six)\b/g, (all, n) => 'h' + TTS_NUM[n])
     .replace(/\bH T M L\b/g, 'HTML').replace(/\bI M G\b/g, 'img').replace(/\bS R C\b/g, 'src')
     .replace(/\bU L\b/g, 'ul').replace(/\bO L\b/g, 'ol').replace(/\bL I\b/g, 'li');
+  // 15.12.2026: квадратные скобки кода (inv[1], team[i].name, NodeList []) сервис озвучки принимает за теги эмоций
+  // и не озвучивает реплику — в голос они уходят словами, на экране код прежний.
+  if (/[\[\]]/.test(t)) {
+    const QB = { uz: [' kvadrat qavsda ', "bo'sh kvadrat qavs", ' nuqta '], ru: [', в квадратных скобках ', 'пустые квадратные скобки', ' точка '], en: [', in square brackets ', 'empty square brackets', ' dot '] }[lang] || [' ', '', ' '];
+    for (let k = 0; k < 3 && /\[[^\[\]]*\]/.test(t); k += 1) {
+      t = t.replace(/\[\s*\]/g, ' ' + QB[1] + ' ').replace(/\[([^\[\]]+)\](?=\.[A-Za-z_])\./g, (all, x) => QB[0] + x.trim() + QB[2])
+        .replace(/\[([^\[\]]+)\]/g, (all, x) => QB[0] + x.trim() + ' ');
+    }
+    t = t.replace(/[\[\]]/g, ' ').replace(/ ,/g, ',');
+  }
   // 25.11.2026 (v4 turbo): узбекское «HTML» — как в разборе «Голос Коди» (имя файла index.html не трогаем).
   if (lang === 'uz') t = t.replace(/(^|[^.\w/<])HTML(?![\w.])/gi, '$1eych-ti-em-el');
   // 09.12.2026: ☰ — словами («кнопка ☰» → «кнопка меню»), эмодзи — прочь (swapTtsSymbols в tools/build-canon.mjs).
@@ -951,7 +961,9 @@ const EMO = {
 };
 const emoHash = (s) => { let h = 0; for (let i = 0; i < s.length; i += 1) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); };
 const emoTag = (text, lang) => {
-  const s = String(text || '').trim();
+  // 21.12.2026: в текстах апостроф ASCII (zo'r), в правилах — ‘ (zo‘r): сравниваем в одном виде.
+  const s0 = String(text || '').trim();
+  const s = lang === 'uz' ? s0.replace(/['ʻʼ’]/g, '‘') : s0;
   const L = EMO.win[lang] ? lang : 'ru';
   const is = (k) => EMO[k][L].test(s);
   if (is('oops')) return '[embarrassed] ';
@@ -6938,7 +6950,7 @@ const KLUB_RULES = [
   { k: 'manzil', on: KB_M, say: SAY.manzil, short: L3('manzil', 'адрес', 'the address'), off: true }
 ];
 const KLUB = {
-  name: L3('Robot klubi', 'Робот-клуб', 'Robot Club'), ini: 'RK', col: '#7B5CD6', uname: '@RobotKlubBot',
+  name: L3('Robot klubi', 'Робот-клуб', 'Robot Club'), ini: 'RK', col: '#7B5CD6', uname: '@RobotKlubiUz_bot',
   about: L3("Robot klubi: darslar jadvali, narxlar va manzil.", 'Робот-клуб: расписание, цены и адрес.', 'Robot Club: class times, prices and the address.'),
   rules: KLUB_RULES, none: SAY.none
 };
@@ -6975,8 +6987,8 @@ const C = {
     eyebrow: L3('Kirish', 'Начало', 'Start'),
     say: [
       L3("Bu Robot klubining boti. Unga «Salom, qalaysan?» deb yozamiz. Bot nima javob beradi? Nima deb o'ylaysiz?",
-        'Это бот Робот-клуба. Напишем ему: «Привет, как дела?». Что ответит бот? Как думаешь?',
-        'This is the Robot Club bot. Let’s write to it: “Hi, how are you?”. What will the bot answer? What do you think?'),
+        'Это бот Робот-клуба. Напишем ему «Привет, как дела?» Что ответит бот? Как думаешь?',
+        'This is the Robot Club bot. Let’s write “Hi, how are you?” to it. What will the bot answer? What do you think?'),
       L3("Qiziq-a? Men bot aqlli, har qanday so'zni tushunadi deb o'ylardim. Unda nega «tushunmadim» dedi? Siz nima deysiz, bot aqllimi? Javobini dars oxirida birga topamiz.",
         'Интересно, да? Я думал, бот умный и понимает любые слова. Тогда почему он сказал «не понял»? Как думаешь, бот умный? Ответ найдём вместе в конце урока.',
         'Interesting, right? I thought the bot was smart and understood any words. Then why did it say “didn’t understand”? What do you think, is the bot smart? We’ll find the answer together at the end of the lesson.')
@@ -7018,7 +7030,7 @@ const C = {
   s2: {
     eyebrow: L3('Qaysi buyruq?', 'Какая команда?', 'Which command?'),
     say: L3("Endi o'zingiz buyruq yuboring. Vazifani o'qing va kerakli buyruqni bosing. Bot nima javob berishini chatda ko'rasiz.",
-      'Теперь отправь команду сам. Прочитай задание и нажми нужную команду. Что ответит бот, увидишь в чате.',
+      'Теперь твоя очередь отправить команду. Прочитай задание и нажми нужную команду. Что ответит бот, увидишь в чате.',
       'Now send a command yourself. Read the task and tap the right command. You’ll see the bot’s answer in the chat.'),
     ask: L3("Kerakli buyruqni bosing", 'Нажми нужную команду', 'Tap the right command'),
     askDone: L3("Buyruq qoidaga mos kelsa, bot javob beradi", 'Команда совпала с правилом — бот отвечает', 'When a command matches a rule, the bot answers'),
@@ -7028,7 +7040,7 @@ const C = {
       { q: L3("Bot qaysi buyruqlarni bilishini so'rang", 'Спроси, какие команды знает бот', 'Ask which commands the bot knows'), a: 'help',
         opts: [{ k: 'start', t: '/start' }, { k: 'noslash', t: 'help' }, { k: 'help', t: '/help' }] },
       { q: L3("Darslar qachon bo'lishini bilib oling", 'Узнай, когда занятия', 'Find out when the classes are'), a: 'jadval',
-        opts: [{ k: 'jadval', t: CMD_J }, { k: 'help', t: '/help' }, { k: 'dars', t: L3('/dars', '/zanyatiya', '/classes') }] }
+        opts: [{ k: 'jadval', t: CMD_J }, { k: 'help', t: '/help' }, { k: 'dars', t: L3('/dars', '/dars', '/dars') }] }
     ],
     no: {
       noslash: L3("Oz qoldi! Qiya chiziq yo'q, shuning uchun bot buni oddiy so'z deb o'yladi va tushunmadi. Buyruq qiya chiziq bilan boshlanadi.", 'Почти! Нет косой черты, поэтому бот принял это за обычное слово и не понял. Команда начинается с косой черты.', 'Almost! There’s no slash, so the bot took it as an ordinary word and didn’t understand. A command starts with a slash.'),
@@ -7045,23 +7057,23 @@ const C = {
       L3("Har safar buyruq yozish noqulay. Shuning uchun botlarda tugmalar bor. Qarang, klaviatura o'rnida tugmalar paydo bo'ldi.",
         'Каждый раз писать команду неудобно. Поэтому у ботов есть кнопки. Смотри: вместо клавиатуры появились кнопки.',
         'Typing a command every time is awkward. That’s why bots have buttons. Look, buttons appeared in place of the keyboard.'),
-      L3("Tugmani bosish, ya'ni uning yozuvini botga yuborish degani. Narxlar tugmasini bosamiz: chatga shu so'z ketdi, bot esa narxni aytdi.",
-        'Нажать кнопку — значит отправить боту её надпись. Нажимаем «Цены»: в чат ушло это слово, а бот назвал цену.',
-        'Tapping a button means sending its label to the bot. We tap Prices: that word went to the chat, and the bot told us the price.'),
-      L3("Ba'zi tugmalar xabarning tagida turadi. Ularni bossangiz, bot darrov javob beradi.",
-        'Некоторые кнопки стоят под сообщением. Нажмёшь — бот сразу отвечает.',
-        'Some buttons sit under a message. Tap one and the bot answers right away.'),
+      L3("Pastdagi tugmani bosish, ya'ni uning yozuvini botga yuborish degani. Narxlar tugmasini bosamiz: chatga shu so'z ketdi, bot esa narxni aytdi.",
+        'Нажать кнопку внизу — значит отправить боту её надпись. Нажимаем «Цены»: в чат ушло это слово, а бот назвал цену.',
+        'Tapping a button at the bottom means sending its label to the bot. We tap Prices: that word went to the chat, and the bot told us the price.'),
+      L3("Ba'zi tugmalar esa xabarning tagida turadi. Ular chatga so'z yozmaydi, lekin bossangiz, bot baribir darrov javob beradi.",
+        'А некоторые кнопки стоят под сообщением. Они не пишут слово в чат, но нажмёшь — и бот всё равно сразу ответит.',
+        'And some buttons sit under a message. They don’t write a word in the chat, but tap one and the bot still answers right away.'),
       L3("Diqqat qiling: har bir tugma ham qoidaga bog'langan. Qoidasi bo'lmasa, tugma bosilsa ham bot hech narsani tushunmaydi.",
         'Обрати внимание: каждая кнопка тоже связана с правилом. Нет правила — бот ничего не поймёт, даже если кнопку нажали.',
         'Note that every button is tied to a rule too. With no rule, the bot understands nothing even when the button is tapped.')
     ],
     help: [
       L3("Pastda tugmalar, o'ngda qoidalar. Tugma bosilsa, uning qoidasi yonadi.", 'Внизу кнопки, справа правила. Нажали кнопку — загорается её правило.', 'The buttons are at the bottom, the rules on the right. When a button is tapped, its rule lights up.'),
-      L3("Tugma o'z yozuvini botga yuboradi. Bot esa shu so'zning qoidasini qidiradi.", 'Кнопка отправляет боту свою надпись. А бот ищет правило для этого слова.', 'A button sends its label to the bot. The bot looks for the rule for that word.'),
+      L3("Pastdagi tugma o'z yozuvini botga yuboradi. Bot esa shu so'zning qoidasini qidiradi.", 'Кнопка внизу отправляет боту свою надпись. А бот ищет правило для этого слова.', 'A button at the bottom sends its label to the bot. The bot looks for the rule for that word.'),
       L3("Lift tugmasiga o'xshaydi: 5 ni bossangiz, lift beshinchi qavatga boradi. Raqamni aytib o'tirmaysiz.", 'Как кнопка в лифте: нажал 5 — лифт едет на пятый этаж. Номер вслух говорить не надо.', 'It’s like a lift button: press 5 and the lift goes to the fifth floor. You don’t have to say the number.')
     ],
     ask: L3("Tugmalar va qoidalarni kuzating", 'Смотри на кнопки и правила', 'Watch the buttons and the rules'),
-    askDone: L3("Tugma o'z yozuvini botga yuboradi", 'Кнопка отправляет боту свою надпись', 'A button sends its label to the bot')
+    askDone: L3("Pastdagi tugma o'z yozuvini botga yuboradi", 'Кнопка внизу отправляет боту свою надпись', 'A button at the bottom sends its label to the bot')
   },
   s4: {
     eyebrow: L3('Kerakli tugma', 'Нужная кнопка', 'The right button'),
@@ -7097,7 +7109,7 @@ const C = {
       'Теперь посмотри на правила и скажи заранее: что бот ответит на это сообщение?',
       'Now look at the rules and say in advance: what will the bot answer to this message?'),
     ask: L3("Qoidalarga qarang: bot nima javob beradi?", 'Смотри на правила: что ответит бот?', 'Look at the rules: what will the bot answer?'),
-    askDone: L3("Bot faqat qoidadagi so'zga javob beradi", 'Бот отвечает только на слово из правил', 'A bot answers only to a word in its rules'),
+    askDone: L3("Bunday bot faqat qoidadagi so'zga javob beradi", 'Такой бот отвечает только на слово из правил', 'A bot like this answers only to a word in its rules'),
     rounds: [
       { msg: '/help', a: 0, opts: [SAY.help, SAY.none, SAY.jadval],
         no: [null, L3("Oz qoldi! help so'zi qoidalarda bor. Qoidaga qarang, u buyruqlar ro'yxatini yuboradi.", 'Почти! Слово help есть в правилах. Посмотри, оно присылает список команд.', 'Almost! The word help is in the rules. See, it sends the list of commands.'),
@@ -7130,7 +7142,7 @@ const C = {
     ask2: L3("Manzil tugmasini yana bosing", 'Снова нажми «Адрес»', 'Tap Address again'),
     askDone: L3("Yangi qoida — yangi javob", 'Новое правило — новый ответ', 'A new rule, a new answer'),
     opts: [
-      { k: 'cmd', on: L3('/manzil', '/adres', '/address'), say: SAY.manzil },
+      { k: 'cmd', on: L3('/manzil', '/manzil', '/manzil'), say: SAY.manzil },
       { k: 'ok', on: KB_M, say: SAY.manzil },
       { k: 'price', on: KB_M, say: SAY.narx }
     ],
@@ -7149,7 +7161,7 @@ const C = {
     ask: L3("Gap to'g'rimi?", 'Это верно?', 'Is this true?'),
     askDone: L3("Bot qoidalar bo'yicha ishlaydi", 'Бот работает по правилам', 'A bot works by its rules'),
     rounds: [
-      { q: L3("Bot faqat qoidasida bor so'zlarga javob beradi", 'Бот отвечает только на слова из своих правил', 'A bot answers only to words in its rules'), a: 't',
+      { q: L3("Robot klubi boti faqat qoidasida bor so'zlarga javob beradi", 'Бот Робот-клуба отвечает только на слова из своих правил', 'The Robot Club bot answers only to words in its rules'), a: 't',
         no: L3("Aslida to'g'ri: qoidada yo'q so'zga bot «tushunmadim» deydi.", 'На самом деле верно: на слово не из правил бот говорит «не понял».', 'Actually it’s true: to a word not in the rules, the bot says “didn’t understand”.') },
       { q: L3("/start va start bot uchun bir xil", '/start и start для бота одно и то же', '/start and start are the same for a bot'), a: 'f',
         no: L3("Hechqisi yo'q! Qiya chiziqsiz start oddiy so'z bo'lib qoladi va bot uni tushunmaydi.", 'Ничего страшного! Без косой черты start — обычное слово, и бот его не поймёт.', 'No worries! Without the slash, start is just an ordinary word, and the bot won’t understand it.') },
@@ -7158,7 +7170,7 @@ const C = {
       { q: L3("Robot klubi boti har qanday savolga o'zi javob o'ylab topadi", 'Бот Робот-клуба сам придумывает ответ на любой вопрос', 'The Robot Club bot makes up an answer to any question by itself'), a: 'f',
         no: L3("Unday emas: bu bot javobni o'ylab topmaydi, faqat qoidadagi javobni yuboradi.", 'Не так: этот бот ответы не придумывает, а присылает ответ из правила.', 'Not quite: this bot doesn’t make up answers; it only sends the answer from a rule.') }
     ],
-    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r!", 'Здорово!', 'Awesome!'), L3("Ajoyib, hammasini topdingiz!", 'Отлично, всё угадал!', 'Great, you got them all!')]
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r!", 'Здорово!', 'Awesome!'), L3("Ajoyib, hammasini topdingiz!", 'Отлично, все ответы верные!', 'Great, you got them all!')]
   },
   e2: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
@@ -7169,9 +7181,9 @@ const C = {
       { k: 'cmd', text: L3("Buyruq qiya chiziq bilan boshlanadi, Menyu esa barcha buyruqlarni ko'rsatadi.",
         'Команда начинается с косой черты, а «Меню» показывает все команды.',
         'A command starts with a slash, and the Menu shows all the commands.') },
-      { k: 'btn', text: L3("Tugma o'z yozuvini botga yuboradi. Unga ham qoida kerak: Manzil tugmasini shunday tuzatdik.",
-        'Кнопка отправляет боту свою надпись. Ей тоже нужно правило: так мы починили кнопку «Адрес».',
-        'A button sends its label to the bot. It needs a rule too: that’s how we fixed the Address button.') },
+      { k: 'btn', text: L3("Pastdagi tugma o'z yozuvini botga yuboradi. Unga ham qoida kerak: Manzil tugmasini shunday tuzatdik.",
+        'Кнопка внизу отправляет боту свою надпись. Ей тоже нужно правило: так мы починили кнопку «Адрес».',
+        'A button at the bottom sends its label to the bot. It needs a rule too: that’s how we fixed the Address button.') },
       { k: 'next', text: L3("Bot aqlli ko'rinadi, chunki qoidalarini odam yaxshi yozgan. Keyingi darsda esa o'z botimizni yaratamiz!",
         'Бот кажется умным, потому что человек хорошо написал его правила. А на следующем уроке мы создадим своего бота!',
         'A bot seems smart because a person wrote its rules well. And in the next lesson, we’ll create our own bot!') }
@@ -9544,12 +9556,15 @@ function TgPhone({ bot, time, msgs, onBtn, start, onStart, kb, onKb, menu, onMen
 }
 
 // Маленькое окно чата (s3 части 1, раунды «бот или человек»): шапка и одно-два сообщения.
+// Пустой чат друга (21.12.2026, проверка А-3: без сообщений он сжимался в пустую зелёную полоску).
+const TG_MINI_EMPTY = L3("Hali xabar yo'q", 'Пока сообщений нет', 'No messages yet');
 function TgMini({ who, msgs, hl, cls, kb, onKb, kbHl, start, onStart }) {
   const pick = usePick();
   return (
     <div className={'tg-mini' + (hl ? ' is-hl' : '') + (cls ? ' ' + cls : '')} translate="no">
       <div className="tg-mini-h"><TgAva ini={who.ini} col={who.col} pic={who.pic} /><span className="tg-hn"><b>{pick(who.name)}</b><span className="tg-sub">{pick(who.sub)}</span></span></div>
-      <div className="tg-mini-b">
+      <div className={'tg-mini-b' + ((msgs || []).length ? '' : ' is-empty')}>
+        {(msgs || []).length ? null : <span className="tg-mini-none">{pick(TG_MINI_EMPTY)}</span>}
         {(msgs || []).map((m, i) => (
           <div key={m.id || i} className={'tg-m is-' + m.from + (m.born ? ' is-born' : ' is-old')}>
             <div className={'tg-bub' + (m.pic ? ' is-pic' : '')}>{m.pic ? <span className="tg-mpic">{TG_PICS[m.pic]}</span> : <TgText t={m.text} />}{m.link ? <span className="tg-link">{m.link}</span> : null}{m.t ? <span className="tg-time">{m.t}</span> : null}</div>
@@ -9568,6 +9583,8 @@ function TgMini({ who, msgs, hl, cls, kb, onKb, kbHl, start, onStart }) {
 }
 
 // Сайт внутри Telegram (кнопка меню-сайт): адрес и простая страница клуба. site: { url, name? }.
+// Карточки сайта клуба (21.12.2026, проверка А-4: пустые белые карточки выглядели недоделанными).
+const TG_SITE_CARDS = [['#FA4F28', L3('Darslar', 'Занятия', 'Classes')], ['#12A150', L3('Ustozlar', 'Учителя', 'Teachers')], ['#3390EC', L3('Robotlar', 'Роботы', 'Robots')]];
 function TgSite({ site }) {
   const pick = usePick();
   const own = !!site.own;
@@ -9580,7 +9597,7 @@ function TgSite({ site }) {
         <div className="tg-site-b">
           <div className="tg-site-nav"><i className="tg-site-logo" />{own ? null : <><span /><span /><span /></>}</div>
           <div className="tg-site-hero"><b>{pick(site.name || (own ? UI.siteOwn : UI.siteName))}</b><span>{own ? String(site.url).replace(/^https?:\/\//i, '').replace(/\/$/, '') : pick(UI.siteText)}</span><em>{pick(UI.siteBtn)}</em></div>
-          <div className="tg-site-cards"><i /><i /><i /></div>
+          <div className="tg-site-cards">{TG_SITE_CARDS.map(([col, t], i) => <i key={i} style={{ '--c': col }}><b />{pick(t)}</i>)}</div>
         </div>
       )}
     </div>
@@ -13449,7 +13466,7 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 
 /* Карточка «Bot qoidalari» */
 .r28 .tg-rules { align-self: center; width: 100%; max-width: 440px; justify-self: center; background: #fff; border: 1.5px solid var(--tg-line); border-radius: 18px; padding: 12px; box-shadow: 0 4px 0 #F1F2F7; font-family: var(--p17-font, Inter, sans-serif); color: var(--tg-ink); text-align: left; }
-.r28 .tg-rules.is-void { border-style: dashed; background: none; box-shadow: none; min-height: 160px; }
+.r28 .tg-rules.is-void { border-color: transparent; background: none; box-shadow: none; min-height: 160px; }
 .r28 .tg-rules-h { display: flex; align-items: center; gap: 8px; font: 800 15px/1.2 var(--p17-font, Inter, sans-serif); margin-bottom: 8px; }
 .r28 .tg-rules-ico { width: 16px; height: 18px; border-radius: 3px; border: 2.5px solid var(--tg-or); box-sizing: border-box; background: linear-gradient(var(--tg-or) 0 0) 50% 35% / 7px 2px no-repeat, linear-gradient(var(--tg-or) 0 0) 50% 65% / 7px 2px no-repeat; }
 .r28 .tg-rl { display: flex; flex-direction: column; gap: 6px; }
@@ -13538,7 +13555,7 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .tg-r-on { font-size: 12px; padding: 2px 6px; }
   .r28 .tg-ph { border-radius: 18px; max-height: none; }
   .r28 .tg-st { display: none; }
-  .r28 .tg-ph.is-night .tg-hd::after { content: '03:00'; margin-left: auto; font: 700 12px/1 var(--p17-font, Inter, sans-serif); color: #fff; background: #2A3350; padding: 3px 7px; border-radius: 8px; }
+  .r28 .tg-ph.is-night .tg-hd::after { content: '20:30'; margin-left: auto; font: 700 12px/1 var(--p17-font, Inter, sans-serif); color: #fff; background: #2A3350; padding: 3px 7px; border-radius: 8px; }
   .r28 .tg-hd { padding: 7px 10px; }
   .r28 .tg-ava { width: 34px; height: 34px; font-size: 13px; }
   .r28 .tg-bub { font-size: 14px; }
@@ -13779,4 +13796,40 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .tg-sheet .kz-scene.tg-end .kz-roles { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; justify-items: stretch; }
 .r28 .tg-sheet .kz-scene.tg-end .kz-roles > .kz-role { margin-left: 0; margin-right: 0; }
 @media (max-width: 759px) and (min-height: 701px) { .r28 .tg-sheet .kz-scene.tg-end2 { align-content: center; } }
+
+/* Ноутбук (21.12.2026, проверка модуля, А-2): телефон шире — меньше пустых полей по бокам. */
+@media (min-width: 1200px) and (min-height: 700px) {
+  .r28 .kz-scene.tg-scene { grid-template-columns: minmax(0, 410px) minmax(0, 1fr); max-width: 1000px; }
+  .r28 .kz-scene.tg-scene.is-one { grid-template-columns: minmax(0, 430px); }
+}
+
+/* «Безопасный бот» (21.12.2026, урок 3): три правила полосой над заданием. */
+.r28 .tg-safe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-family: var(--p17-font, Inter, sans-serif); }
+.r28 .tg-safe-r { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 12px; background: #F0FAF3; border: 1.5px solid #BFE8CC; font-size: 13.5px; font-weight: 600; line-height: 1.25; color: var(--tg-ink); }
+.r28 .tg-safe-r i { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: var(--tg-green); color: #fff; font: 800 12px/22px var(--p17-font, Inter, sans-serif); text-align: center; font-style: normal; }
+@media (max-width: 759px) {
+  .r28 .tg-safe { grid-template-columns: 1fr; gap: 4px; }
+  .r28 .tg-safe-r { padding: 5px 9px; font-size: 12.5px; }
+  .r28 .tg-safe-r i { width: 18px; height: 18px; line-height: 18px; font-size: 11px; }
+}
+
+/* Сайт клуба внутри Telegram (21.12.2026, А-4): карточки с подписью, адрес обычным шрифтом. */
+.r28 .tg-site-cards i { display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 7px 8px; height: auto; min-height: 46px; font: 600 12px/1.2 var(--p17-font, Inter, sans-serif); font-style: normal; color: var(--tg-ink, #1F2433); }
+.r28 .tg-site-cards i b { width: 18px; height: 5px; border-radius: 3px; background: var(--c); }
+.r28 .tg-site-url { font: 600 12.5px/1.2 var(--p17-font, Inter, sans-serif); }
+/* Адрес сайта в рамке под заданием (21.12.2026, урок 7, Б-5): переписать буква в букву. */
+.r28 .tg-addr { align-self: center; margin: 2px auto 6px; padding: 7px 14px; border-radius: 10px; border: 1.5px dashed var(--tg-blue, #3390EC); background: #EEF6FE; font: 700 15px/1.2 var(--p17-font, Inter, sans-serif); color: #1F2433; letter-spacing: .01em; user-select: all; }
+@media (max-width: 759px) { .r28 .tg-addr { margin: 0 auto 4px; padding: 5px 10px; font-size: 14px; } }
+
+/* Пустой чат друга (21.12.2026, А-3): надпись вместо полоски. */
+.r28 .tg-mini .tg-mini-b.is-empty { min-height: 52px !important; align-items: center; justify-content: center; }
+.r28 .tg-mini-none { align-self: center; margin: auto; padding: 3px 12px; border-radius: 999px; background: rgba(31, 36, 51, .22); color: #fff; font: 600 12.5px/1.3 var(--p17-font, Inter, sans-serif); }
+/* Планшет стоя (21.12.2026, А-3): варианты и подсказки — над телефоном, иначе телефон их закрывает. */
+@media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
+  .r28 .kz-scene.tg-scene > .tg-side { order: -1; max-width: none; }
+}
+/* Ноутбук (21.12.2026): колонка задания не уже 440 px — иначе узкий чат друга обрезал надписи (урок 6, вступление). */
+@media (min-width: 761px) {
+  .r28 .tg-sheet .kz-scene.tg-quiz { grid-template-columns: minmax(min(440px, 100%), auto); }
+}
 `;

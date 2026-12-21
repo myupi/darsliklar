@@ -1,6 +1,6 @@
 // ТЕСТЫ К ТЕМЕ 6 «Свои команды» (урок 3, часть 2 курса «Telegram-бот», 16.12.2026) — 5 вопросов.
 // Тема: Custom Commands → Create Command → название → ответ → Save; название — латиница, цифры, _; ответ — текст, картинка,
-// ссылка; бот отвечает только на точную команду. Слова Manybot — настоящие (сверено вживую 16.12.2026). Верные ответы: B, C, D, A, D.
+// ссылка; бот отвечает только на точную команду. Слова Manybot — настоящие (сверено вживую 16.12.2026). Верные ответы: B, A, D, A, D.
 const SLUG = 'konstruktor';
 const TQ_RB = { name: 'Robot klubi', pic: 'robot' };
 const TQ_FR = { name: 'Robot klubi', pic: 'robot', sub: { uz: "do'stingiz ko'radi", ru: 'видит друг', en: 'your friend sees' } };
@@ -9,27 +9,27 @@ const QS = [
   { id: 'telegram-03q2t1', target: 'telegram-03q2', ptype: 'Telegram', hl: { kb: true }, tag: 'create-path', correct: 1,
     chat: Object.assign({}, TQ_RB, { sub: { uz: 'Siz — egasi', ru: 'Ты — хозяин', en: 'You are the owner' }, msgs: [], kb: [['Send New Post to Subscribers', 'Custom Commands'], ['Form Replies', 'Settings']] }),
     uz: { ctx: "Siz egasisiz, pastda — Manybot paneli.", q: "Botga /narx buyrug'ini qaysi tartibda o'rgatasiz?",
-      opts: ["Create Command → Save → nom → javob", "Custom Commands → Create Command → nom → javob → Save", "Settings → nom → javob → Send New Post", "Send New Post → nom → javob → Save"],
+      opts: ["Create Command → Save → nom → javob", "Custom Commands → Create Command → nom → javob → Save", "Settings → nom → javob → Send New Post to Subscribers", "Send New Post to Subscribers → nom → javob → Save"],
       ok: "To'g'ri! Oldin bo'lim, keyin yangi buyruq, nom va javob. Oxirida Save — shunda saqlanadi.", hint: "Javob yozilmasdan saqlab bo'ladimi? Buyruqlar qaysi bo'limda turadi?", alt: "Egasining paneli" },
     ru: { ctx: "Ты хозяин, внизу — панель Manybot.", q: "В каком порядке научить бота команде /narx?",
-      opts: ["Create Command → Save → название → ответ", "Custom Commands → Create Command → название → ответ → Save", "Settings → название → ответ → Send New Post", "Send New Post → название → ответ → Save"],
+      opts: ["Create Command → Save → название → ответ", "Custom Commands → Create Command → название → ответ → Save", "Settings → название → ответ → Send New Post to Subscribers", "Send New Post to Subscribers → название → ответ → Save"],
       ok: 'Верно! Сначала раздел, потом новая команда, название и ответ. В конце Save — тогда сохранится.', hint: 'Можно ли сохранить, пока ответ не написан? В каком разделе живут команды?', alt: 'Панель хозяина' },
     en: { ctx: "You own the bot; the panel is at the bottom.", q: "In what order do you teach the bot /narx?",
-      opts: ["Create Command → Save → name → reply", "Custom Commands → Create Command → name → reply → Save", "Settings → name → reply → Send New Post", "Send New Post → name → reply → Save"],
+      opts: ["Create Command → Save → name → reply", "Custom Commands → Create Command → name → reply → Save", "Settings → name → reply → Send New Post to Subscribers", "Send New Post to Subscribers → name → reply → Save"],
       ok: 'Right! Section, new command, name, reply, and Save at the end.', hint: 'Can you save before the reply is written? Which section holds the commands?', alt: 'The owner’s panel' } },
-  { id: 'telegram-03q2t2', target: 'telegram-03q2', ptype: 'Telegram', hl: { m: [1] }, tag: 'command-name', correct: 2, mono: true,
-    opts: ['/dars jadvali', '/dars-jadvali', '/dars_jadvali', '/дарс'],
+  { id: 'telegram-03q2t2', target: 'telegram-03q2', ptype: 'Telegram', hl: { m: [1] }, tag: 'command-name', correct: 0, mono: true,
+    opts: ['/dars_jadvali', '/dars-jadvali', '/dars jadvali', '/дарс'],
     chat: Object.assign({}, TQ_RB, { sub: { uz: 'Siz — egasi', ru: 'Ты — хозяин', en: 'You are the owner' }, mbtn: false, msgs: [{ me: true, t: 'Create Command' },
       { t: "Enter the command name. Please use only latin letters, numbers and '_'.", tr: { uz: "Buyruq nomini yozing. Faqat lotin harflari, raqam va pastki chiziq.", ru: 'Напиши название команды. Только латинские буквы, цифры и подчёркивание.', en: '' } },
       { me: true, t: '___' }] }),
     uz: { ctx: "Create Command tugmasini bosdingiz.", q: "Manybot buyruqning qaysi nomini qabul qiladi?",
       ok: "Ha! Faqat lotin harflari, raqam va pastki chiziq. So'zlarni pastki chiziq bilan ulaymiz.", hint: "Manybot nima deyapti: qaysi belgilar mumkin? Bo'sh joy va chiziqcha ular orasida bormi?", alt: "Manybot buyruq nomini so'rayapti" },
-    ru: { ctx: "Ты нажал Create Command.", q: "Какое название команды примет Manybot?",
+    ru: { ctx: "Нажата кнопка Create Command.", q: "Какое название команды примет Manybot?",
       ok: 'Да! Только латинские буквы, цифры и подчёркивание. Слова соединяют подчёркиванием.', hint: 'Что пишет Manybot: какие знаки можно? Есть ли среди них пробел и дефис?', alt: 'Manybot спрашивает название команды' },
     en: { ctx: "You tapped Create Command.", q: "Which command name will Manybot accept?",
       ok: 'Yes! Only Latin letters, digits and an underscore. Words are joined with an underscore.', hint: 'What does Manybot say: which characters are allowed? Are a space and a hyphen among them?', alt: 'Manybot asks for the command name' } },
   { id: 'telegram-03q2t3', target: 'telegram-03q2', ptype: 'Telegram', hl: { m: [0, 2] }, tag: 'reply-kinds', correct: 3,
-    chat: Object.assign({}, TQ_FR, { msgs: [{ me: true, t: '/manzil' }, { t: '___', real: { pic: 'map' } }, { me: true, t: '/sayt' }, { t: '___', real: { t: { uz: "Yozilish sahifasi:", ru: 'Страница записи:', en: 'Sign-up page:' }, link: 'https://robotklub.uz' } }] }),
+    chat: Object.assign({}, TQ_FR, { msgs: [{ me: true, t: '/manzil' }, { t: '___', real: { pic: 'map' } }, { me: true, t: '/sayt' }, { t: '___', real: { t: { uz: "Yozilish sahifasi:", ru: 'Страница записи:', en: 'Sign-up page:' }, link: 'https://junior-it.uz/robot' } }] }),
     uz: { ctx: "Do'stingiz /manzil va /sayt yozdi, javoblar yashirin.", q: "Konstruktorda buyruq javobiga nima qo'yish mumkin?",
       opts: ["Faqat matn: rasm qo'yish uchun dasturchi kerak", "Faqat matn va havola, rasm qo'yib bo'lmaydi", "Faqat bitta rasm, unga matn yozib bo'lmaydi", "Matn, rasm va havolani, kod yozmasdan"],
       ok: "To'g'ri! /manzil xarita rasmini, /sayt esa havolani yuboradi. Kod yozmadik.", hint: "Darsda /manzil va /sayt buyruqlari nima yuborgan edi?", alt: "Ikki buyruq, javoblar yashirin" },

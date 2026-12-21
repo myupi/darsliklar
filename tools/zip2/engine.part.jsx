@@ -26,7 +26,8 @@ function zipSpeechIds(text, lang) {
   const all = typeof SPEECH_INDEX !== 'undefined' ? SPEECH_INDEX : null;
   const idx = (all && all[lang]) || {};
   const ids = [];
-  String(text || '').split('⁠').forEach((part) => {
+  // U+200B — невидимый хвост повторного разбора ошибки (zwN, zwOdd): записи его не содержат (21.12.2026).
+  String(text || '').replace(/[\u200B\uFEFF]/g, '').split('⁠').forEach((part) => {
     if (!sanitizeForTts(part, lang)) return;
     const whole = zipFind(idx, part, lang);
     if (whole) { ids.push(whole); return; }

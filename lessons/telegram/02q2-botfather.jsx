@@ -892,6 +892,16 @@ const ttsPlain = (s, lang) => {
   t = t.replace(/\bH (one|two|three|four|five|six)\b/g, (all, n) => 'h' + TTS_NUM[n])
     .replace(/\bH T M L\b/g, 'HTML').replace(/\bI M G\b/g, 'img').replace(/\bS R C\b/g, 'src')
     .replace(/\bU L\b/g, 'ul').replace(/\bO L\b/g, 'ol').replace(/\bL I\b/g, 'li');
+  // 15.12.2026: квадратные скобки кода (inv[1], team[i].name, NodeList []) сервис озвучки принимает за теги эмоций
+  // и не озвучивает реплику — в голос они уходят словами, на экране код прежний.
+  if (/[\[\]]/.test(t)) {
+    const QB = { uz: [' kvadrat qavsda ', "bo'sh kvadrat qavs", ' nuqta '], ru: [', в квадратных скобках ', 'пустые квадратные скобки', ' точка '], en: [', in square brackets ', 'empty square brackets', ' dot '] }[lang] || [' ', '', ' '];
+    for (let k = 0; k < 3 && /\[[^\[\]]*\]/.test(t); k += 1) {
+      t = t.replace(/\[\s*\]/g, ' ' + QB[1] + ' ').replace(/\[([^\[\]]+)\](?=\.[A-Za-z_])\./g, (all, x) => QB[0] + x.trim() + QB[2])
+        .replace(/\[([^\[\]]+)\]/g, (all, x) => QB[0] + x.trim() + ' ');
+    }
+    t = t.replace(/[\[\]]/g, ' ').replace(/ ,/g, ',');
+  }
   // 25.11.2026 (v4 turbo): узбекское «HTML» — как в разборе «Голос Коди» (имя файла index.html не трогаем).
   if (lang === 'uz') t = t.replace(/(^|[^.\w/<])HTML(?![\w.])/gi, '$1eych-ti-em-el');
   // 09.12.2026: ☰ — словами («кнопка ☰» → «кнопка меню»), эмодзи — прочь (swapTtsSymbols в tools/build-canon.mjs).
@@ -951,7 +961,9 @@ const EMO = {
 };
 const emoHash = (s) => { let h = 0; for (let i = 0; i < s.length; i += 1) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); };
 const emoTag = (text, lang) => {
-  const s = String(text || '').trim();
+  // 21.12.2026: в текстах апостроф ASCII (zo'r), в правилах — ‘ (zo‘r): сравниваем в одном виде.
+  const s0 = String(text || '').trim();
+  const s = lang === 'uz' ? s0.replace(/['ʻʼ’]/g, '‘') : s0;
   const L = EMO.win[lang] ? lang : 'ru';
   const is = (k) => EMO[k][L].test(s);
   if (is('oops')) return '[embarrassed] ';
@@ -6969,13 +6981,13 @@ const C = {
     eyebrow: L3('Kirish', 'Начало', 'Start'),
     say: [
       L3("Mana ikkita bot. Ikkalasi ham bir xil ishlaydi: jadval va narxlarni aytadi. Agar ularni birinchi marta ko'rsangiz, qaysi birida START tugmasini bosardingiz?",
-        'Вот два бота. Оба работают одинаково: называют расписание и цены. Если бы ты увидел их впервые, в каком нажал бы START?',
+        'Вот два бота. Оба работают одинаково: называют расписание и цены. Если видишь их впервые, в каком нажмёшь START?',
         'Here are two bots. Both work the same way: they tell you the class times and prices. If you saw them for the first time, which one would you tap START in?'),
       L3("Ko'pchilik shunday tanlaydi: rasmi va tavsifi bor botga ishonch ko'proq. Bizning botimiz esa hozir A botga o'xshaydi. Menimcha, uni chiroyli qilish uchun botni o'chirib, qaytadan yaratish kerak. Shundaymi? Dars oxirida bilib olamiz.",
         'Так выбирает большинство: боту с картинкой и описанием доверяют больше. А наш бот сейчас похож на бота A. Мне кажется, чтобы сделать его красивым, надо удалить бота и создать заново. Так ли это? Узнаем в конце урока.',
         'That’s how most people choose: a bot with a picture and a description feels more trustworthy. Our bot looks like bot A right now. I think to make it look nice, we have to delete the bot and create it again. Is that true? We’ll find out at the end of the lesson.')
     ],
-    ask: L3("Qaysi botda START tugmasini bosardingiz?", 'В каком боте ты нажал бы START?', 'Which bot would you tap START in?'),
+    ask: L3("Qaysi botda START tugmasini bosardingiz?", 'В каком боте нажмёшь START?', 'Which bot would you tap START in?'),
     askDone: L3("Topishmoq: botni qaytadan yaratish kerakmi?", 'Загадка: нужно ли создавать бота заново?', 'Riddle: do we need to create the bot again?')
   },
   s1: {
@@ -7049,12 +7061,13 @@ const C = {
   },
   s4: {
     eyebrow: L3("O'z tavsifingiz", 'Своё описание', 'Your own description'),
-    say: L3("Endi navbat sizga! Siz o'z botingizga tavsif yozing. Bot kim va nima qila olishini ayting. Yozib, yuboring, o'ngda natijani ko'rasiz.",
-      'Теперь твоя очередь! Напиши описание для своего бота. Скажи, кто он и что умеет. Напиши, отправь, и справа увидишь результат.',
-      'Now it’s your turn! Write a description for your own bot. Say who it is and what it can do. Type it, send it, and you’ll see the result on the right.'),
-    ask: L3("Botingiz tavsifini yozing va yuboring", 'Напиши описание бота и отправь', 'Type your bot’s description and send it'),
+    say: L3("Endi navbat sizga! O'z botingizga tavsif yozing: bir-ikki gap, bot kim va nima qila oladi. Tavsifni hamma o'qiydi, shuning uchun unda ismingiz, maktabingiz va telefoningiz bo'lmaydi. Yozib, yuboring, o'ngda natijani ko'rasiz.",
+      'Теперь твоя очередь! Напиши описание своего бота: одно-два предложения о том, кто он и что умеет. Описание читают все, поэтому в нём нет твоего имени, школы и телефона. Напиши, отправь, и справа увидишь результат.',
+      'Now it’s your turn! Write a description for your bot: one or two sentences about who it is and what it can do. Everyone reads the description, so it has no name, school or phone number of yours. Type it, send it, and you’ll see the result on the right.'),
+    ask: L3("Bir-ikki gap yozing: bot kim va nima qila oladi", 'Одно-два предложения: кто бот и что умеет', 'One or two sentences: who the bot is and what it can do'),
     askDone: L3("Botingizning tavsifi tayyor!", 'Описание твоего бота готово!', 'Your bot’s description is ready!'),
     no: {
+      phone: L3("To'xtang! Tavsifni hamma o'qiydi, unda telefon raqami bo'lmaydi. Raqamni olib tashlang.", 'Стоп! Описание читают все, номера телефона в нём быть не должно. Убери номер.', 'Hold on! Everyone reads the description, so it can’t have a phone number. Take the number out.'),
       short: L3("Bu juda qisqa. Odam bot nima qilishini tushunmaydi. Kamida bitta to'liq gap yozing: bot kim va nima qiladi.", 'Слишком коротко. Человек не поймёт, что делает бот. Напиши хотя бы одно полное предложение: кто бот и что он делает.', 'That’s too short. People won’t understand what the bot does. Write at least one full sentence: who the bot is and what it does.')
     },
     hints: [
@@ -7084,7 +7097,7 @@ const C = {
       pic: L3("Oz qoldi! Rasm chiroyli, lekin klubimiz robotlar haqida. Robot rasmini tanlang.", 'Почти! Картинка красивая, но наш клуб про роботов. Выбери робота.', 'Almost! The picture is nice, but our club is about robots. Pick the robot.')
     },
     hints: [
-      L3("Buyruq nomida rasm so'zi bor.", 'В названии команды есть слово «картинка».', 'The command’s name has the word picture in it.'),
+      L3("Buyruq nomida pic qismi bor: inglizcha qisqa qilib rasm shunday deyiladi.", 'В названии команды есть pic: так по-английски коротко называют картинку.', 'The command’s name has pic in it: that’s short for picture.'),
       L3("Rasm inglizcha userpic deyiladi.", 'Картинка профиля по-английски — userpic.', 'A profile picture is called a userpic.'),
       L3("setuserpic tugmasini bosing.", 'Нажми setuserpic.', 'Tap setuserpic.')
     ],
@@ -9519,12 +9532,15 @@ function TgPhone({ bot, time, msgs, onBtn, start, onStart, kb, onKb, menu, onMen
 }
 
 // Маленькое окно чата (s3 части 1, раунды «бот или человек»): шапка и одно-два сообщения.
+// Пустой чат друга (21.12.2026, проверка А-3: без сообщений он сжимался в пустую зелёную полоску).
+const TG_MINI_EMPTY = L3("Hali xabar yo'q", 'Пока сообщений нет', 'No messages yet');
 function TgMini({ who, msgs, hl, cls, kb, onKb, kbHl, start, onStart }) {
   const pick = usePick();
   return (
     <div className={'tg-mini' + (hl ? ' is-hl' : '') + (cls ? ' ' + cls : '')} translate="no">
       <div className="tg-mini-h"><TgAva ini={who.ini} col={who.col} pic={who.pic} /><span className="tg-hn"><b>{pick(who.name)}</b><span className="tg-sub">{pick(who.sub)}</span></span></div>
-      <div className="tg-mini-b">
+      <div className={'tg-mini-b' + ((msgs || []).length ? '' : ' is-empty')}>
+        {(msgs || []).length ? null : <span className="tg-mini-none">{pick(TG_MINI_EMPTY)}</span>}
         {(msgs || []).map((m, i) => (
           <div key={m.id || i} className={'tg-m is-' + m.from + (m.born ? ' is-born' : ' is-old')}>
             <div className={'tg-bub' + (m.pic ? ' is-pic' : '')}>{m.pic ? <span className="tg-mpic">{TG_PICS[m.pic]}</span> : <TgText t={m.text} />}{m.link ? <span className="tg-link">{m.link}</span> : null}{m.t ? <span className="tg-time">{m.t}</span> : null}</div>
@@ -9543,6 +9559,8 @@ function TgMini({ who, msgs, hl, cls, kb, onKb, kbHl, start, onStart }) {
 }
 
 // Сайт внутри Telegram (кнопка меню-сайт): адрес и простая страница клуба. site: { url, name? }.
+// Карточки сайта клуба (21.12.2026, проверка А-4: пустые белые карточки выглядели недоделанными).
+const TG_SITE_CARDS = [['#FA4F28', L3('Darslar', 'Занятия', 'Classes')], ['#12A150', L3('Ustozlar', 'Учителя', 'Teachers')], ['#3390EC', L3('Robotlar', 'Роботы', 'Robots')]];
 function TgSite({ site }) {
   const pick = usePick();
   const own = !!site.own;
@@ -9555,7 +9573,7 @@ function TgSite({ site }) {
         <div className="tg-site-b">
           <div className="tg-site-nav"><i className="tg-site-logo" />{own ? null : <><span /><span /><span /></>}</div>
           <div className="tg-site-hero"><b>{pick(site.name || (own ? UI.siteOwn : UI.siteName))}</b><span>{own ? String(site.url).replace(/^https?:\/\//i, '').replace(/\/$/, '') : pick(UI.siteText)}</span><em>{pick(UI.siteBtn)}</em></div>
-          <div className="tg-site-cards"><i /><i /><i /></div>
+          <div className="tg-site-cards">{TG_SITE_CARDS.map(([col, t], i) => <i key={i} style={{ '--c': col }}><b />{pick(t)}</i>)}</div>
         </div>
       )}
     </div>
@@ -9978,11 +9996,12 @@ function S4({ p }) {
     if (!v || busy || !canTap || solved) return;
     const ok = v.length >= 15 && /\S\s+\S/.test(v);
     if (!ok) { T.miss(c.no.short, sayNow); return; }
+    if (/\+?\d[\d\s()-]{6,}\d/.test(v)) { T.miss(c.no.phone, sayNow); return; }   // 21.12.2026: телефон в описании — нет (Б-3)
     setVal(''); setBusy(true);
     sayTo(chat, v, fm('descOk'), () => {
       setBusy(false); T.hit(); sfx('ok', true); setDesc(v);
       put({ done: true, v: v });
-      log(logOf(T, 's4', 'write-description', { answer: v }));
+      log(logOf(T, 's4', 'write-description', { len: v.length }));
       sayNow(c.right, 'cheer');
     }, 600);
   };
@@ -10188,7 +10207,7 @@ const SCREENS = [
   { id: 's4', code: 'LEVEL-2', Comp: S4 },
   { id: 's5', code: 'LEVEL-2', Comp: S5 },
   { id: 's6', code: 'SHOW', Comp: S6 },
-  { id: 's7', code: 'LEVEL-1', Comp: S7 },
+  { id: 's7', code: 'CHECK', Comp: S7 },
   { id: 'e2', code: 'ACHIEVEMENT', Comp: E2 }
 ];
 
@@ -13439,7 +13458,7 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 
 /* Карточка «Bot qoidalari» */
 .r28 .tg-rules { align-self: center; width: 100%; max-width: 440px; justify-self: center; background: #fff; border: 1.5px solid var(--tg-line); border-radius: 18px; padding: 12px; box-shadow: 0 4px 0 #F1F2F7; font-family: var(--p17-font, Inter, sans-serif); color: var(--tg-ink); text-align: left; }
-.r28 .tg-rules.is-void { border-style: dashed; background: none; box-shadow: none; min-height: 160px; }
+.r28 .tg-rules.is-void { border-color: transparent; background: none; box-shadow: none; min-height: 160px; }
 .r28 .tg-rules-h { display: flex; align-items: center; gap: 8px; font: 800 15px/1.2 var(--p17-font, Inter, sans-serif); margin-bottom: 8px; }
 .r28 .tg-rules-ico { width: 16px; height: 18px; border-radius: 3px; border: 2.5px solid var(--tg-or); box-sizing: border-box; background: linear-gradient(var(--tg-or) 0 0) 50% 35% / 7px 2px no-repeat, linear-gradient(var(--tg-or) 0 0) 50% 65% / 7px 2px no-repeat; }
 .r28 .tg-rl { display: flex; flex-direction: column; gap: 6px; }
@@ -13528,7 +13547,7 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .tg-r-on { font-size: 12px; padding: 2px 6px; }
   .r28 .tg-ph { border-radius: 18px; max-height: none; }
   .r28 .tg-st { display: none; }
-  .r28 .tg-ph.is-night .tg-hd::after { content: '03:00'; margin-left: auto; font: 700 12px/1 var(--p17-font, Inter, sans-serif); color: #fff; background: #2A3350; padding: 3px 7px; border-radius: 8px; }
+  .r28 .tg-ph.is-night .tg-hd::after { content: '20:30'; margin-left: auto; font: 700 12px/1 var(--p17-font, Inter, sans-serif); color: #fff; background: #2A3350; padding: 3px 7px; border-radius: 8px; }
   .r28 .tg-hd { padding: 7px 10px; }
   .r28 .tg-ava { width: 34px; height: 34px; font-size: 13px; }
   .r28 .tg-bub { font-size: 14px; }
@@ -13769,6 +13788,42 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .tg-sheet .kz-scene.tg-end .kz-roles { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; justify-items: stretch; }
 .r28 .tg-sheet .kz-scene.tg-end .kz-roles > .kz-role { margin-left: 0; margin-right: 0; }
 @media (max-width: 759px) and (min-height: 701px) { .r28 .tg-sheet .kz-scene.tg-end2 { align-content: center; } }
+
+/* Ноутбук (21.12.2026, проверка модуля, А-2): телефон шире — меньше пустых полей по бокам. */
+@media (min-width: 1200px) and (min-height: 700px) {
+  .r28 .kz-scene.tg-scene { grid-template-columns: minmax(0, 410px) minmax(0, 1fr); max-width: 1000px; }
+  .r28 .kz-scene.tg-scene.is-one { grid-template-columns: minmax(0, 430px); }
+}
+
+/* «Безопасный бот» (21.12.2026, урок 3): три правила полосой над заданием. */
+.r28 .tg-safe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-family: var(--p17-font, Inter, sans-serif); }
+.r28 .tg-safe-r { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 12px; background: #F0FAF3; border: 1.5px solid #BFE8CC; font-size: 13.5px; font-weight: 600; line-height: 1.25; color: var(--tg-ink); }
+.r28 .tg-safe-r i { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: var(--tg-green); color: #fff; font: 800 12px/22px var(--p17-font, Inter, sans-serif); text-align: center; font-style: normal; }
+@media (max-width: 759px) {
+  .r28 .tg-safe { grid-template-columns: 1fr; gap: 4px; }
+  .r28 .tg-safe-r { padding: 5px 9px; font-size: 12.5px; }
+  .r28 .tg-safe-r i { width: 18px; height: 18px; line-height: 18px; font-size: 11px; }
+}
+
+/* Сайт клуба внутри Telegram (21.12.2026, А-4): карточки с подписью, адрес обычным шрифтом. */
+.r28 .tg-site-cards i { display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 7px 8px; height: auto; min-height: 46px; font: 600 12px/1.2 var(--p17-font, Inter, sans-serif); font-style: normal; color: var(--tg-ink, #1F2433); }
+.r28 .tg-site-cards i b { width: 18px; height: 5px; border-radius: 3px; background: var(--c); }
+.r28 .tg-site-url { font: 600 12.5px/1.2 var(--p17-font, Inter, sans-serif); }
+/* Адрес сайта в рамке под заданием (21.12.2026, урок 7, Б-5): переписать буква в букву. */
+.r28 .tg-addr { align-self: center; margin: 2px auto 6px; padding: 7px 14px; border-radius: 10px; border: 1.5px dashed var(--tg-blue, #3390EC); background: #EEF6FE; font: 700 15px/1.2 var(--p17-font, Inter, sans-serif); color: #1F2433; letter-spacing: .01em; user-select: all; }
+@media (max-width: 759px) { .r28 .tg-addr { margin: 0 auto 4px; padding: 5px 10px; font-size: 14px; } }
+
+/* Пустой чат друга (21.12.2026, А-3): надпись вместо полоски. */
+.r28 .tg-mini .tg-mini-b.is-empty { min-height: 52px !important; align-items: center; justify-content: center; }
+.r28 .tg-mini-none { align-self: center; margin: auto; padding: 3px 12px; border-radius: 999px; background: rgba(31, 36, 51, .22); color: #fff; font: 600 12.5px/1.3 var(--p17-font, Inter, sans-serif); }
+/* Планшет стоя (21.12.2026, А-3): варианты и подсказки — над телефоном, иначе телефон их закрывает. */
+@media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
+  .r28 .kz-scene.tg-scene > .tg-side { order: -1; max-width: none; }
+}
+/* Ноутбук (21.12.2026): колонка задания не уже 440 px — иначе узкий чат друга обрезал надписи (урок 6, вступление). */
+@media (min-width: 761px) {
+  .r28 .tg-sheet .kz-scene.tg-quiz { grid-template-columns: minmax(min(440px, 100%), auto); }
+}
 /* ===== Курс «Telegram-бот», урок 2 «BotFather» (15.12.2026) — карточка токена, паспорт бота ===== */
 .r28 .tg-tok { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 16px; background: #fff; border: 2px solid #CDEFD9; box-shadow: 0 4px 0 #ECF8F1; font-family: var(--p17-font, Inter, sans-serif); transition: border-color .3s, box-shadow .3s; }
 .r28 .tg-tok-h { display: flex; align-items: center; gap: 8px; }

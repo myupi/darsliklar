@@ -1,6 +1,6 @@
 // ТЕСТЫ К ТЕМЕ 2 «Как бот понимает: команды и кнопки» (урок 1, часть 2 курса «Telegram-бот», 16.12.2026) — 5 вопросов.
 // Тема: бот понимает только слова из правил; команда — с косой чертой; «Меню» — список команд; кнопка отправляет свою надпись;
-// кнопке тоже нужно правило. Верные ответы: A, B, C, D, A.
+// кнопке тоже нужно правило. Верные ответы: A, B, B, C, A.
 const SLUG = 'chto-takoe-bot';
 const TQ_ROBOT = { name: 'Robot klubi', pic: 'robot' };
 const TQ_NONE = { t: { uz: "Kechirasiz, tushunmadim. /help buyrug'ini yuboring.", ru: 'Извини, не понял. Отправь команду /help.', en: 'Sorry, I didn’t understand. Send the /help command.' } };
@@ -8,11 +8,11 @@ const TQ_R2 = [['/start', { uz: 'salom va tugmalar', ru: 'привет и кно
   ['/jadval', { uz: 'darslar jadvali', ru: 'расписание', en: 'class times' }], [{ uz: 'Narxlar', ru: 'Цены', en: 'Prices' }, { uz: 'narx', ru: 'цена', en: 'price' }]];
 const QS = [
   { id: 'telegram-01q2t1', target: 'telegram-01q2', ptype: 'Telegram', hl: { m: [0] }, tag: 'only-rules', correct: 0,
-    chat: Object.assign({}, TQ_ROBOT, { msgs: [{ me: true, t: { uz: 'Salom, ishlaring qalay?', ru: 'Привет, как дела?', en: 'Hi, how are you?' } }, Object.assign({ t: '___', real: TQ_NONE })] }),
+    chat: Object.assign({}, TQ_ROBOT, { msgs: [{ me: true, t: { uz: 'Salom, qalaysan?', ru: 'Привет, как дела?', en: 'Hi, how are you?' } }, Object.assign({ t: '___', real: TQ_NONE })] }),
     rules: { rows: TQ_R2, none: true },
-    uz: { ctx: "Robot klubi botiga oddiy gap yozildi.", q: "Bot «Salom, ishlaring qalay?» gapiga nima deydi?",
+    uz: { ctx: "Robot klubi botiga oddiy gap yozildi.", q: "Bot «Salom, qalaysan?» gapiga nima deydi?",
       opts: ["«Kechirasiz, tushunmadim. /help yuboring»", "«Yaxshi, rahmat! O'zingiz-chi, ishlar qalay?»", "Salom beradi va darslar jadvalini yuboradi", "Hech narsa demaydi, jim turib qoladi"],
-      ok: "To'g'ri! Bu gap qoidalarda yo'q, shuning uchun «boshqa hammasi» qoidasi ishladi: «tushunmadim».", hint: "Qoidalarda «Salom, ishlaring qalay» bormi? Yo'q bo'lsa, qaysi qator ishlaydi?", alt: "Robot klubi boti bilan chat va qoidalar" },
+      ok: "To'g'ri! Bu gap qoidalarda yo'q, shuning uchun «boshqa hammasi» qoidasi ishladi: «tushunmadim».", hint: "Qoidalarda «Salom, qalaysan» bormi? Yo'q bo'lsa, qaysi qator ishlaydi?", alt: "Robot klubi boti bilan chat va qoidalar" },
     ru: { ctx: 'Боту Робот-клуба написали обычную фразу.', q: "Что бот ответит на «Привет, как дела?»?",
       opts: ["«Извини, не понял. Отправь /help»", "«Хорошо, спасибо! А у тебя как?»", "Поздоровается и пришлёт расписание", "Ничего не скажет, просто промолчит"],
       ok: 'Верно! Этой фразы нет в правилах, поэтому сработала строка «всё остальное»: «не понял».', hint: 'Есть ли в правилах «Привет, как дела»? Если нет, какая строка сработает?', alt: 'Чат с ботом Робот-клуба и правила' },
@@ -31,28 +31,28 @@ const QS = [
     en: { ctx: "To start over, someone wrote start to the bot.", q: 'Why didn’t the bot say hello to "start"?',
       opts: ["The bot broke, it must be created again", "Without the slash, start is just a word", "The bot sleeps at night and answers only by day", "start had to be typed in capital letters"],
       ok: 'Exactly! A command begins with a slash: /start. Without it, it’s a plain word.', hint: 'Compare start in the rules and in the message. What is missing at the beginning?', alt: 'A chat with the word start and the rules' } },
-  { id: 'telegram-01q2t3', target: 'telegram-01q2', ptype: 'Telegram', hl: { k: [[0, 1]] }, tag: 'button-sends-text', correct: 2,
+  { id: 'telegram-01q2t3', target: 'telegram-01q2', ptype: 'Telegram', hl: { k: [[0, 1]] }, tag: 'button-sends-text', correct: 1,
     chat: Object.assign({}, TQ_ROBOT, { msgs: [{ t: { uz: "Salom! Men Robot klubi botiman. Pastdagi tugmalarni bosing yoki /help deb yozing.", ru: 'Привет! Я бот Робот-клуба. Нажимай кнопки внизу или напиши /help.', en: 'Hi! I’m the Robot club bot. Tap the buttons below or write /help.' } }],
       kb: [[{ uz: 'Jadval', ru: 'Расписание', en: 'Schedule' }, { uz: 'Narxlar', ru: 'Цены', en: 'Prices' }, { uz: 'Manzil', ru: 'Адрес', en: 'Address' }]] }),
     uz: { ctx: "Chat pastida klaviatura o'rnida tugmalar turibdi.", q: "Narxlar tugmasini bossangiz nima bo'ladi?",
-      opts: ["Narxlar yozilgan alohida sayt Telegram ichida ochiladi", "Bot narxni o'zi o'ylab topib, javob yozadi", "Chatga «Narxlar» so'zi ketadi, bot uning qoidasini topadi", "Botning hamma buyruqlari ro'yxati pastdan ochiladi"],
+      opts: ["Narxlar yozilgan alohida sayt Telegram ichida ochiladi", "Chatga «Narxlar» so'zi ketadi, bot uning qoidasini topadi", "Bot narxni o'zi o'ylab topib, javob yozadi", "Botning hamma buyruqlari ro'yxati pastdan ochiladi"],
       ok: "To'g'ri! Tugma botga o'z yozuvini yuboradi. Bot esa shu so'zga qoida qidiradi.", hint: "Tugmani bosish — uning yozuvini yozib yuborish bilan bir xil. Bot keyin nima qiladi?", alt: "Pastida tugmalari bor chat" },
     ru: { ctx: 'Внизу чата вместо клавиатуры стоят кнопки.', q: 'Что будет, если нажать «Цены»?',
-      opts: ["Внутри Telegram откроется отдельный сайт с ценами", "Бот сам придумает цену и напишет ответ", "В чат уйдёт слово «Цены», бот найдёт его правило", "Снизу откроется список всех команд бота"],
+      opts: ["Внутри Telegram откроется отдельный сайт с ценами", "В чат уйдёт слово «Цены», бот найдёт его правило", "Бот сам придумает цену и напишет ответ", "Снизу откроется список всех команд бота"],
       ok: 'Верно! Кнопка отправляет боту свою надпись. А бот ищет правило для этого слова.', hint: 'Нажать кнопку — то же, что написать и отправить её надпись. Что бот делает потом?', alt: 'Чат с кнопками внизу' },
     en: { ctx: 'At the bottom of the chat there are buttons instead of the keyboard.', q: 'What happens if you tap Prices?',
-      opts: ["A separate price website opens inside Telegram", "The bot makes up the price itself and writes back", "The word “Prices” goes to the chat, the bot finds its rule", "A list of all the bot’s commands opens at the bottom"],
+      opts: ["A separate price website opens inside Telegram", "The word “Prices” goes to the chat, the bot finds its rule", "The bot makes up the price itself and writes back", "A list of all the bot’s commands opens at the bottom"],
       ok: 'Right! A button sends the bot its own label. Then the bot looks for a rule for that word.', hint: 'Tapping a button is the same as typing and sending its label. What does the bot do next?', alt: 'A chat with buttons at the bottom' } },
-  { id: 'telegram-01q2t4', target: 'telegram-01q2', ptype: 'Telegram', tag: 'menu-list', correct: 3,
+  { id: 'telegram-01q2t4', target: 'telegram-01q2', ptype: 'Telegram', tag: 'menu-list', correct: 2,
     chat: Object.assign({}, TQ_ROBOT, { msgs: [{ t: { uz: "Salom! Men Robot klubi botiman. Buyruqni tanlang.", ru: 'Привет! Я бот Робот-клуба. Выбери команду.', en: 'Hi! I’m the Robot club bot. Choose a command.' } }], mbtn: '___' }),
     uz: { ctx: "Robot klubi boti buyruq tanlashni so'rayapti.", q: "Buyruqlarni unutsangiz, ularni qayerdan ko'rasiz?",
-      opts: ["Botni biladigan do'stdan so'rayman", "Bot javob berguncha so'zlarni tanlab yozaman", "Botga «qanday buyruqlar bor?» deb yozaman", "Yozish maydoni yonidagi Menyu tugmasini bosaman"],
+      opts: ["Botni biladigan do'stdan so'rayman", "Bot javob berguncha so'zlarni tanlab yozaman", "Yozish maydoni yonidagi Menyu tugmasini bosaman", "Botga «qanday buyruqlar bor?» deb yozaman"],
       ok: "Ha! Menyu tugmasi buyruqlar ro'yxatini ochadi. Buyruqni yodlash shart emas.", hint: "Yozish maydonining chap tomonida ko'k tugma bor. U nimani ochadi?", alt: "Yozish maydoni yonida yashirin tugma" },
     ru: { ctx: "Бот Робот-клуба просит выбрать команду.", q: "Где посмотреть команды бота, если забыл их?",
-      opts: ['Спрошу у друга, который знает бота', 'Буду писать слова, пока бот не ответит', 'Напишу боту «какие есть команды?»', 'Нажму кнопку «Меню» у поля ввода'],
+      opts: ['Спрошу у друга, который знает бота', 'Буду писать слова, пока бот не ответит', 'Нажму кнопку «Меню» у поля ввода', 'Напишу боту «какие есть команды?»'],
       ok: 'Да! «Меню» открывает список команд. Запоминать их не нужно.', hint: 'Слева от поля ввода есть синяя кнопка. Что она открывает?', alt: 'Скрытая кнопка у поля ввода' },
     en: { ctx: "The Robot club bot asks you to choose a command.", q: "You forgot the bot’s commands. Where can you see them?",
-      opts: ['I’ll ask a friend who knows the bot', 'I’ll type words until the bot answers', 'I’ll write "what commands are there?"', 'I’ll tap the Menu button by the input field'],
+      opts: ['I’ll ask a friend who knows the bot', 'I’ll type words until the bot answers', 'I’ll tap the Menu button by the input field', 'I’ll write "what commands are there?"'],
       ok: 'Yes! Menu opens the list of commands. You don’t need to remember them.', hint: 'There is a blue button to the left of the input field. What does it open?', alt: 'A hidden button by the input field' } },
   { id: 'telegram-01q2t5', target: 'telegram-01q2', ptype: 'Telegram', hl: { m: [0], k: [[0, 2]] }, tag: 'button-needs-rule', correct: 0,
     chat: Object.assign({}, TQ_ROBOT, { msgs: [{ me: true, t: { uz: 'Manzil', ru: 'Адрес', en: 'Address' } }, TQ_NONE],

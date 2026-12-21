@@ -6,7 +6,7 @@ const KLUB = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6', pic: 'robot', una
 const FRIEND = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6' };
 
 const M = {
-  owner: { text: "Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Ты подписался на бота Robot klubi.', '') },
+  owner: { text: "Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Подписка на бота Robot klubi оформлена.', '') },
   cmdMenu: { text: "You can create custom commands that your bot will reply to with predefined messages. Use the menu below to create new custom commands, change the look of the bot's menu or select a command to edit it.", tr: L3("Bu yerda o'z buyruqlaringizni yaratasiz: bot ularga tayyor javob beradi. Pastdagi tugmalar bilan yangi buyruq yaratish, bot menyusini sozlash yoki buyruqni tahrirlash mumkin.", 'Здесь ты создаёшь свои команды: бот отвечает на них готовыми сообщениями. Кнопками внизу можно создать команду, настроить меню бота или изменить команду.', '') },
   askName: { text: "Enter the command name. Please use only latin letters, numbers and '_'.\n\nSome examples:\n/website\n/pricelist\n/contacts", tr: L3("Buyruq nomini yozing. Faqat lotin harflari, raqam va pastki chiziq.", 'Напиши название команды. Только латинские буквы, цифры и подчёркивание.', '') },
   badName: { text: "Please use only latin letters, numbers and '_'.", tr: L3("Faqat lotin harflari, raqam va pastki chiziqdan foydalaning.", 'Используй только латинские буквы, цифры и подчёркивание.', '') },
@@ -86,9 +86,9 @@ const C = {
       L3("Botimizni ochamiz, panelda Custom Commands tugmasini bosamiz. Keyin Create Command, ya'ni buyruq yaratish degani.",
         'Открываем бота, в панели жмём Custom Commands. Потом Create Command — создать команду.',
         'We open our bot and tap Custom Commands in the panel. Then Create Command.'),
-      L3("Bot buyruq nomini so'rayapti. Qiya chiziq va so'z yozamiz: narx. Chiziqni yozmasak ham bo'ladi: Manybot uni o'zi qo'yadi. Biz baribir yozamiz, shunda buyruq ekani darrov ko'rinadi.",
-        'Бот спрашивает название команды. Пишем косую черту и слово: narx. Можно и без черты: Manybot поставит её сам. Но мы пишем, так сразу видно, что это команда.',
-        'The bot asks for the command name. We write a slash and a word: narx. You can skip the slash: Manybot adds it by itself. But we write it, so it’s clear right away that it’s a command.'),
+      L3("Bot buyruq nomini so'rayapti. Qiya chiziq va so'z yozamiz: narx. Buyruqni yaratganda chiziqni unutsak, Manybot uni o'zi qo'yadi. Lekin botga yozganda chiziq shart: qiya chiziq, keyin narx. Chiziqsiz narx oddiy so'z, bot unga jim turadi.",
+        'Бот спрашивает название команды. Пишем косую черту и слово: narx. Если при создании забыть черту, Manybot поставит её сам. Но когда пишут боту, черта обязательна: косая черта, потом narx. Без черты narx — обычное слово, и бот промолчит.',
+        'The bot asks for the command name. We write a slash and a word: narx. If you forget the slash while creating it, Manybot adds it by itself. But when people write to the bot, the slash is a must: a slash, then narx. Without it, narx is just a word, and the bot stays silent.'),
       L3("Endi javobni yuboramiz: kurs narxi. Keyin Save tugmasini bosamiz. Saqlandi! O'ngdagi qoidalarga qarang: yangi qator paydo bo'ldi.",
         'Теперь отправляем ответ: цену курса. Потом жмём Save. Сохранено! Посмотри на правила справа: появилась новая строка.',
         'Now we send the reply: the course price. Then we tap Save. Saved! Look at the rules on the right: a new line appeared.'),
@@ -250,7 +250,7 @@ const C = {
       slash: L3("Bu safar adashdingiz! Xabar boshiga qarang. Qiya chiziq bormi?", 'В этот раз мимо! Посмотри на начало сообщения. Косая черта есть?', 'Missed this time! Look at the start of the message. Is there a slash?'),
       none: L3("Shoshilmang! Qoidalar ro'yxatini tekshiring. Bunday buyruq bormi?", 'Не спеши! Проверь список правил. Есть там такая команда?', 'Not so fast! Check the list of rules. Is that command there?')
     },
-    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Ajoyib, endi botni o'zingiz tuzata olasiz!", 'Отлично, теперь ты сам можешь починить бота!', 'Great, now you can fix the bot yourself!')]
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Ajoyib, endi botni o'zingiz tuzata olasiz!", 'Отлично, теперь бота можно починить самостоятельно!', 'Great, now you can fix the bot yourself!')]
   },
   e2: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
@@ -261,9 +261,9 @@ const C = {
       { k: 'create', text: L3("Yo'li oddiy: Custom Commands, Create Command, nom, javob va Save.",
         'Путь простой: Custom Commands, Create Command, название, ответ и Save.',
         'The path is simple: Custom Commands, Create Command, a name, a reply and Save.') },
-      { k: 'exact', text: L3("Esingizda bo'lsin: bot faqat aniq buyruqqa javob beradi. Bitta harf adashsa yoki qiya chiziq bo'lmasa, jim turadi. Yana bir maslahat: haqiqiy Manybot ba'zan bir necha daqiqa kechikib javob beradi. Botingiz jim tursa, shoshilmang: besh-o'n daqiqa kuting, keyin buyruqni yana tekshiring.",
-        'Помни: бот отвечает только на точную команду. С опечаткой или без косой черты он молчит. И совет: настоящий Manybot иногда отвечает с опозданием на несколько минут. Если твой бот молчит, не спеши: подожди минут пять-десять и проверь команду ещё раз.',
-        'Remember: the bot only answers the exact command. With a typo or no slash, it stays silent. And a tip: the real Manybot sometimes replies a few minutes late. If your bot is silent, don’t rush: wait five or ten minutes, then check the command again.') },
+      { k: 'exact', text: L3("Esingizda bo'lsin: bot faqat aniq buyruqqa javob beradi. Harf adashsa yoki qiya chiziq bo'lmasa, jim turadi. Haqiqiy Manybot esa ba'zan bir necha daqiqa kechikadi: bot jim tursa, biroz kuting.",
+        'Помни: бот отвечает только на точную команду. С опечаткой или без косой черты он молчит. А настоящий Manybot иногда опаздывает на несколько минут: если бот молчит, немного подожди.',
+        'Remember: the bot only answers the exact command. With a typo or no slash, it stays silent. And the real Manybot is sometimes a few minutes late: if the bot is silent, wait a little.') },
       { k: 'next', text: L3("Keyingi darsda botga sayt ochadigan tugma va chiroyli menyu qo'shamiz!",
         'На следующем уроке добавим боту кнопку с сайтом и красивое меню!',
         'In the next lesson we’ll add a website button and a nice menu to the bot!') }

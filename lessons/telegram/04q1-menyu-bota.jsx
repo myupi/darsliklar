@@ -892,6 +892,16 @@ const ttsPlain = (s, lang) => {
   t = t.replace(/\bH (one|two|three|four|five|six)\b/g, (all, n) => 'h' + TTS_NUM[n])
     .replace(/\bH T M L\b/g, 'HTML').replace(/\bI M G\b/g, 'img').replace(/\bS R C\b/g, 'src')
     .replace(/\bU L\b/g, 'ul').replace(/\bO L\b/g, 'ol').replace(/\bL I\b/g, 'li');
+  // 15.12.2026: квадратные скобки кода (inv[1], team[i].name, NodeList []) сервис озвучки принимает за теги эмоций
+  // и не озвучивает реплику — в голос они уходят словами, на экране код прежний.
+  if (/[\[\]]/.test(t)) {
+    const QB = { uz: [' kvadrat qavsda ', "bo'sh kvadrat qavs", ' nuqta '], ru: [', в квадратных скобках ', 'пустые квадратные скобки', ' точка '], en: [', in square brackets ', 'empty square brackets', ' dot '] }[lang] || [' ', '', ' '];
+    for (let k = 0; k < 3 && /\[[^\[\]]*\]/.test(t); k += 1) {
+      t = t.replace(/\[\s*\]/g, ' ' + QB[1] + ' ').replace(/\[([^\[\]]+)\](?=\.[A-Za-z_])\./g, (all, x) => QB[0] + x.trim() + QB[2])
+        .replace(/\[([^\[\]]+)\]/g, (all, x) => QB[0] + x.trim() + ' ');
+    }
+    t = t.replace(/[\[\]]/g, ' ').replace(/ ,/g, ',');
+  }
   // 25.11.2026 (v4 turbo): узбекское «HTML» — как в разборе «Голос Коди» (имя файла index.html не трогаем).
   if (lang === 'uz') t = t.replace(/(^|[^.\w/<])HTML(?![\w.])/gi, '$1eych-ti-em-el');
   // 09.12.2026: ☰ — словами («кнопка ☰» → «кнопка меню»), эмодзи — прочь (swapTtsSymbols в tools/build-canon.mjs).
@@ -951,7 +961,9 @@ const EMO = {
 };
 const emoHash = (s) => { let h = 0; for (let i = 0; i < s.length; i += 1) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); };
 const emoTag = (text, lang) => {
-  const s = String(text || '').trim();
+  // 21.12.2026: в текстах апостроф ASCII (zo'r), в правилах — ‘ (zo‘r): сравниваем в одном виде.
+  const s0 = String(text || '').trim();
+  const s = lang === 'uz' ? s0.replace(/['ʻʼ’]/g, '‘') : s0;
   const L = EMO.win[lang] ? lang : 'ru';
   const is = (k) => EMO[k][L].test(s);
   if (is('oops')) return '[embarrassed] ';
@@ -6911,7 +6923,7 @@ const KODI_CMDS = [
   { k: 'manzil', cmd: '/manzil', desc: L3('Klub manzili', 'Адрес клуба', 'Club address') }
 ];
 const KLUB = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6', pic: 'robot', uname: '@' + KODI_U, desc: '' };
-const SITE_URL = 'https://robotklub.uz';
+const SITE_URL = 'https://junior-it.uz/robot';
 const SITE = { url: SITE_URL, name: L3('Robot klubi', 'Робот-клуб', 'Robot Club') };
 const BTN_T = L3('Sayt', 'Сайт', 'Website');
 
@@ -6982,9 +6994,9 @@ const C = {
       L3("BotFather'ga yozamiz: qiya chiziq setmenubutton. Ya'ni menyu tugmasini sozlash degani. BotFather botni so'rayapti, Robot klubini tanlaymiz.",
         'Пишем BotFather: косая черта setmenubutton — настроить кнопку меню. BotFather спрашивает бота, выбираем Робот-клуб.',
         'We write to BotFather: slash setmenubutton, which means set up the menu button. BotFather asks which bot, and we pick the Robot Club.'),
-      L3("Endi sayt manzilini yuboramiz. Diqqat qiling: manzil https bilan boshlanadi. Https, ya'ni himoyalangan sayt degani. Telegram faqat shunday saytni ochadi.",
-        'Теперь отправляем адрес сайта. Обрати внимание: адрес начинается с https. Это значит, что сайт защищённый. Telegram открывает только такие сайты.',
-        'Now we send the website address. Notice: the address starts with https. It means the site is secure. Telegram only opens sites like that.'),
+      L3("Endi sayt manzilini yuboramiz. Diqqat qiling: manzil https bilan boshlanadi. Telegram faqat shunday boshlanadigan havolani qabul qiladi.",
+        'Теперь отправляем адрес сайта. Обрати внимание: адрес начинается с https. Telegram принимает только ссылки, которые начинаются так.',
+        'Now we send the website address. Notice: the address starts with https. Telegram only accepts links that start like that.'),
       L3("Keyin tugma nomi: Sayt. Tayyor! Botimizga qarang: yozish joyi yonidagi Menyu tugmasi endi buyruqlar ro'yxatini emas, saytni ochadi.",
         'Потом название кнопки: Сайт. Готово! Посмотри на бота: кнопка «Меню» у поля ввода теперь открывает не список команд, а сайт.',
         'Then the button title: Website. Done! Look at our bot: the Menu button by the message field now opens the website, not the list of commands.'),
@@ -7008,14 +7020,14 @@ const C = {
     ask: L3("BotFather qabul qiladigan havolani tanlang", 'Выбери ссылку, которую примет BotFather', 'Pick a link BotFather will accept'),
     askDone: L3("Havola https bilan boshlanadi", 'Ссылка начинается с https', 'The link starts with https'),
     rounds: [
-      { opts: [{ k: 'noHttps', t: 'robotklub.uz' }, { k: 'ok', t: 'https://robotklub.uz' }, { k: 'uname', t: '@RobotKlubiUz_bot' }] },
+      { opts: [{ k: 'noHttps', t: 'junior-it.uz/robot' }, { k: 'ok', t: 'https://junior-it.uz/robot' }, { k: 'uname', t: '@RobotKlubiUz_bot' }] },
       { opts: [{ k: 'ok', t: 'https://kodi.github.io/klub' }, { k: 'http', t: 'http://kodi.github.io/klub' }, { k: 'space', t: 'https://kodi.github.io/ klub' }] },
       { opts: [{ k: 'cmd', t: '/sayt' }, { k: 'typo', t: 'htps://robotklub.vercel.app' }, { k: 'ok', t: 'https://robotklub.vercel.app' }] }
     ],
     no: {
       noHttps: L3("BotFather qabul qilmadi: havola boshida https yo'q.", 'BotFather не принял: в начале ссылки нет https.', 'BotFather didn’t accept it: there’s no https at the start of the link.'),
       uname: L3("Unday emas: bu botning username'i, sayt manzili emas.", 'Не так: это имя пользователя бота, а не адрес сайта.', 'Not quite: that’s the bot’s username, not a website address.'),
-      http: L3("Oz qoldi! Havola https bilan boshlanadi, s harfi bilan. Bu havola himoyalangan emas.", 'Почти! Ссылка начинается с https, с буквой s. Эта ссылка не защищённая.', 'Almost! The link must start with https, with an s. This link isn’t secure.'),
+      http: L3("Oz qoldi! Havola https bilan, ya'ni s harfi bilan boshlanishi kerak. Bu yerda s yo'q.", 'Почти! Ссылка должна начинаться с https, с буквой s. Здесь s нет.', 'Almost! The link must start with https, with an s. There’s no s here.'),
       space: L3("BotFather qabul qilmadi: havolada bo'sh joy bo'lmaydi.", 'BotFather не принял: в ссылке не бывает пробелов.', 'BotFather didn’t accept it: a link can’t have spaces.'),
       cmd: L3("Gap shunda: bu bot buyrug'i, sayt manzili emas.", 'Дело в том, что это команда бота, а не адрес сайта.', 'The thing is, that’s a bot command, not a website address.'),
       typo: L3("Harflarni bittalab o'qing: boshida bitta t harfi yetmayapti.", 'Прочитай по буквам: в начале не хватает одной буквы t.', 'Read it letter by letter: one t is missing at the start.')
@@ -7029,9 +7041,9 @@ const C = {
         'Теперь твоя очередь! Поставь боту Робот-клуба кнопку со своим сайтом. Напиши BotFather команду настройки кнопки меню.',
         'Now it’s your turn! Give the Robot Club bot a button with your own website. Write BotFather the command to set up the menu button.'),
       L3("BotFather botni so'rayapti. Robot klubini tanlang.", 'BotFather спрашивает бота. Выбери Робот-клуб.', 'BotFather asks which bot. Pick the Robot Club.'),
-      L3("Endi saytingiz manzilini yozing. Git darslarida qilgan saytingiz bo'lsa, o'shani yozing. Sayt bo'lmasa, klub saytini yozing: robotklub nuqta uz, boshida https bilan.",
-        'Теперь напиши адрес своего сайта. Если есть сайт с уроков Git, напиши его. А если сайта нет, напиши адрес сайта клуба: robotklub точка uz, с https в начале.',
-        'Now type your website address. If you have the site from the Git lessons, use that one. If you don’t have a site, type the club’s: robotklub dot uz, with https at the start.'),
+      L3("Endi sayt manzilini yozing. Klub saytining manzili topshiriq ostida turibdi, uni harfma-harf yozing. Boshqa sayt yozsangiz ham bo'ladi, faqat boshi https bilan bo'lsin.",
+        'Теперь напиши адрес сайта. Адрес сайта клуба написан под заданием, перепиши его буква в букву. Можно и другой сайт, только чтобы в начале было https.',
+        'Now type the website address. The club site’s address is under the task; copy it letter by letter. You can use another site too, as long as it starts with https.'),
       L3("Zo'r! Endi tugmaga qisqa nom bering.", 'Отлично! Теперь дай кнопке короткое название.', 'Great! Now give the button a short title.'),
       L3("Tugma tayyor! Botda uni bosib ko'ring.", 'Кнопка готова! Нажми её в боте.', 'The button is ready! Tap it in your bot.')
     ],
@@ -7042,10 +7054,10 @@ const C = {
     no: {
       cmd: L3("Bu boshqa buyruq. Bizga menyu tugmasini sozlaydigan buyruq kerak: set, menu, button so'zlari birga.", 'Это другая команда. Нужна команда настройки кнопки меню: слова set, menu, button вместе.', 'That’s another command. We need the one that sets up the menu button: the words set, menu, button together.'),
       pick: L3("Pastdagi tugmalardan Robot klubini tanlang.", 'Выбери Робот-клуб в кнопках ниже.', 'Pick the Robot Club from the buttons below.'),
-      noHttps: L3("BotFather qabul qilmadi: havola https bilan boshlanadi.", 'BotFather не принял: ссылка начинается с https.', 'BotFather didn’t accept it: the link starts with https.'),
+      noHttps: L3("BotFather qabul qilmadi: havola https bilan boshlanishi kerak.", 'BotFather не принял: ссылка должна начинаться с https.', 'BotFather didn’t accept it: the link must start with https.'),
       http: L3("Oz qoldi! https kerak, s harfi bilan.", 'Почти! Нужно https, с буквой s.', 'Almost! It needs https, with an s.'),
       space: L3("BotFather qabul qilmadi: havolada bo'sh joy bo'lmaydi.", 'BotFather не принял: в ссылке не бывает пробелов.', 'BotFather didn’t accept it: a link can’t have spaces.'),
-      noDot: L3("Bu sayt manziliga o'xshamaydi. Manzilda nuqta bo'ladi, masalan robotklub nuqta uz.", 'Это не похоже на адрес сайта. В адресе есть точка, например robotklub точка uz.', 'That doesn’t look like a website address. An address has a dot, like robotklub dot uz.'),
+      noDot: L3("Bu sayt manziliga o'xshamaydi. Manzilda nuqta bo'ladi. Topshiriq ostidagi manzilga qarang.", 'Это не похоже на адрес сайта. В адресе есть точка. Посмотри на адрес под заданием.', 'That doesn’t look like a website address. An address has a dot. Look at the address under the task.'),
       titleUrl: L3("Bu havola. Endi esa tugma nomi kerak: bitta-ikkita so'z.", 'Это ссылка. А сейчас нужно название кнопки: одно-два слова.', 'That’s a link. Now we need the button title: a word or two.'),
       long: L3("Nom juda uzun, tugmaga sig'maydi. Qisqaroq yozing.", 'Название слишком длинное, на кнопке не поместится. Напиши короче.', 'The title is too long to fit on the button. Make it shorter.'),
       tap: L3("Tugma botingizda, yozish joyining chap tomonida.", 'Кнопка в твоём боте, слева от поля ввода.', 'The button is in your bot, to the left of the message field.')
@@ -7110,7 +7122,7 @@ const C = {
       typo: L3("Unday emas: tugma bor, sayt ochildi, lekin sahifa topilmadi. Manzilni harfma-harf o'qing.", 'Не так: кнопка есть, сайт открылся, но страница не найдена. Прочитай адрес по буквам.', 'Not quite: the button is there and opened, but the page wasn’t found. Read the address letter by letter.'),
       bot: L3("Gap shunda: BotFather hammasini qabul qildi. Qaysi bot tanlanganiga qarang.", 'Дело в том, что BotFather всё принял. Посмотри, какой бот выбран.', 'The thing is, BotFather accepted everything. Look at which bot was chosen.')
     },
-    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Ajoyib, endi tugmani o'zingiz tuzata olasiz!", 'Отлично, теперь ты сам починишь кнопку!', 'Great, now you can fix the button yourself!')]
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Ajoyib, endi tugmani o'zingiz tuzata olasiz!", 'Отлично, теперь кнопку можно починить самостоятельно!', 'Great, now you can fix the button yourself!')]
   },
   s8: {
     eyebrow: L3("To'g'ri yoki yo'q", 'Верно или нет', 'True or false'),
@@ -7131,7 +7143,7 @@ const C = {
       t: L3("O'ylab ko'ring-chi: tugmani qayerda sozladik? Esingizda bo'lsa, BotFather'da.", 'Подумай: где мы настраивали кнопку? В BotFather.', 'Think about it: where did we set up the button? In BotFather.'),
       f: L3("Shoshilmang! Esingizdami, biz faqat havola va nom yubordik, xolos.", 'Не спеши! Вспомни: мы отправили только ссылку и название.', 'Not so fast! Remember: we only sent a link and a title.')
     },
-    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r, sayt tugmasini butunlay tushundingiz!", 'Отлично, ты полностью разобрался с кнопкой-сайтом!', 'Great, you fully understand the website button!')]
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r, sayt tugmasini butunlay tushundingiz!", 'Отлично, с кнопкой-сайтом всё ясно!', 'Great, you fully understand the website button!')]
   },
   e1: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
@@ -9515,12 +9527,15 @@ function TgPhone({ bot, time, msgs, onBtn, start, onStart, kb, onKb, menu, onMen
 }
 
 // Маленькое окно чата (s3 части 1, раунды «бот или человек»): шапка и одно-два сообщения.
+// Пустой чат друга (21.12.2026, проверка А-3: без сообщений он сжимался в пустую зелёную полоску).
+const TG_MINI_EMPTY = L3("Hali xabar yo'q", 'Пока сообщений нет', 'No messages yet');
 function TgMini({ who, msgs, hl, cls, kb, onKb, kbHl, start, onStart }) {
   const pick = usePick();
   return (
     <div className={'tg-mini' + (hl ? ' is-hl' : '') + (cls ? ' ' + cls : '')} translate="no">
       <div className="tg-mini-h"><TgAva ini={who.ini} col={who.col} pic={who.pic} /><span className="tg-hn"><b>{pick(who.name)}</b><span className="tg-sub">{pick(who.sub)}</span></span></div>
-      <div className="tg-mini-b">
+      <div className={'tg-mini-b' + ((msgs || []).length ? '' : ' is-empty')}>
+        {(msgs || []).length ? null : <span className="tg-mini-none">{pick(TG_MINI_EMPTY)}</span>}
         {(msgs || []).map((m, i) => (
           <div key={m.id || i} className={'tg-m is-' + m.from + (m.born ? ' is-born' : ' is-old')}>
             <div className={'tg-bub' + (m.pic ? ' is-pic' : '')}>{m.pic ? <span className="tg-mpic">{TG_PICS[m.pic]}</span> : <TgText t={m.text} />}{m.link ? <span className="tg-link">{m.link}</span> : null}{m.t ? <span className="tg-time">{m.t}</span> : null}</div>
@@ -9539,6 +9554,8 @@ function TgMini({ who, msgs, hl, cls, kb, onKb, kbHl, start, onStart }) {
 }
 
 // Сайт внутри Telegram (кнопка меню-сайт): адрес и простая страница клуба. site: { url, name? }.
+// Карточки сайта клуба (21.12.2026, проверка А-4: пустые белые карточки выглядели недоделанными).
+const TG_SITE_CARDS = [['#FA4F28', L3('Darslar', 'Занятия', 'Classes')], ['#12A150', L3('Ustozlar', 'Учителя', 'Teachers')], ['#3390EC', L3('Robotlar', 'Роботы', 'Robots')]];
 function TgSite({ site }) {
   const pick = usePick();
   const own = !!site.own;
@@ -9551,7 +9568,7 @@ function TgSite({ site }) {
         <div className="tg-site-b">
           <div className="tg-site-nav"><i className="tg-site-logo" />{own ? null : <><span /><span /><span /></>}</div>
           <div className="tg-site-hero"><b>{pick(site.name || (own ? UI.siteOwn : UI.siteName))}</b><span>{own ? String(site.url).replace(/^https?:\/\//i, '').replace(/\/$/, '') : pick(UI.siteText)}</span><em>{pick(UI.siteBtn)}</em></div>
-          <div className="tg-site-cards"><i /><i /><i /></div>
+          <div className="tg-site-cards">{TG_SITE_CARDS.map(([col, t], i) => <i key={i} style={{ '--c': col }}><b />{pick(t)}</i>)}</div>
         </div>
       )}
     </div>
@@ -9936,7 +9953,7 @@ function S4({ p }) {
     if (!live || ph !== 4) return;
     sfx('tap', true); T.setMsg(null); setPh(5); store.set('tg4Site', { url: url, title: title });
     put({ done: true, url: url, title: title, msgs: ref.current.map((m) => Object.assign({}, m, { old: true })) });
-    log(logOf(T, 's4', 'menu-button', { answer: url }));
+    log(logOf(T, 's4', 'menu-button', { len: url.length }));
     setTimeout(() => sayNow(c.right, 'cheer'), 500);
   };
   const ask = solved || ph === 5 ? c.askDone : c.ask[ph];
@@ -9946,6 +9963,7 @@ function S4({ p }) {
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ph === 0 ? (T.next() || ask) : ask} nav={navOf(p, canGo)}>
       <Sheet cls="tg-sheet">
         <KzAsk text={ask} hint={ph === 0 ? T.now() : T.msg} err={!!T.msg} />
+        {ph === 2 && !solved ? <div className="tg-addr" translate="no">{SITE_URL}</div> : null}
         <div className={'kz-scene tg-scene tg-two' + (ph >= 4 ? ' is-bot' : '') + (typing ? ' is-type' : '')}>
           <TgPhone bot={FATHER} msgs={chat.msgs} kb={ph === 1 ? PICK_KB : null} onKb={live && ph === 1 ? onKb : null} cls="tg-bf"
             hl={typing && live ? 'input' : null}
@@ -10025,9 +10043,9 @@ function S6({ p }) {
 // S7. «ПОЧЕМУ НЕ ВЫШЛО?» — нет https (ответ BotFather), опечатка (сайт 404), другой бот (выбран не тот).
 // =============================================================================
 function Clue({ kind }) {
-  if (kind === 'chat') return <TgMini who={FATHER} msgs={[{ from: 'me', text: 'robotklub.uz' }, { from: 'bot', text: F.badUrl.text }]} cls="is-big" />;
+  if (kind === 'chat') return <TgMini who={FATHER} msgs={[{ from: 'me', text: 'junior-it.uz/robot' }, { from: 'bot', text: F.badUrl.text }]} cls="is-big" />;
   if (kind === 'site') return (
-    <div className="tg-clue-site"><TgSite site={{ url: 'https://robotklb.uz', bad: true }} /></div>
+    <div className="tg-clue-site"><TgSite site={{ url: 'https://junior-it.uz/robt', bad: true }} /></div>
   );
   return <TgMini who={FATHER} msgs={[{ from: 'me', text: '/setmenubutton' }, { from: 'me', text: UI.otherBot }, { from: 'me', text: SITE_URL }, { from: 'bot', text: F.ok.text }]} cls="is-big" />;
 }
@@ -13375,7 +13393,7 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 
 /* Карточка «Bot qoidalari» */
 .r28 .tg-rules { align-self: center; width: 100%; max-width: 440px; justify-self: center; background: #fff; border: 1.5px solid var(--tg-line); border-radius: 18px; padding: 12px; box-shadow: 0 4px 0 #F1F2F7; font-family: var(--p17-font, Inter, sans-serif); color: var(--tg-ink); text-align: left; }
-.r28 .tg-rules.is-void { border-style: dashed; background: none; box-shadow: none; min-height: 160px; }
+.r28 .tg-rules.is-void { border-color: transparent; background: none; box-shadow: none; min-height: 160px; }
 .r28 .tg-rules-h { display: flex; align-items: center; gap: 8px; font: 800 15px/1.2 var(--p17-font, Inter, sans-serif); margin-bottom: 8px; }
 .r28 .tg-rules-ico { width: 16px; height: 18px; border-radius: 3px; border: 2.5px solid var(--tg-or); box-sizing: border-box; background: linear-gradient(var(--tg-or) 0 0) 50% 35% / 7px 2px no-repeat, linear-gradient(var(--tg-or) 0 0) 50% 65% / 7px 2px no-repeat; }
 .r28 .tg-rl { display: flex; flex-direction: column; gap: 6px; }
@@ -13464,7 +13482,7 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .tg-r-on { font-size: 12px; padding: 2px 6px; }
   .r28 .tg-ph { border-radius: 18px; max-height: none; }
   .r28 .tg-st { display: none; }
-  .r28 .tg-ph.is-night .tg-hd::after { content: '03:00'; margin-left: auto; font: 700 12px/1 var(--p17-font, Inter, sans-serif); color: #fff; background: #2A3350; padding: 3px 7px; border-radius: 8px; }
+  .r28 .tg-ph.is-night .tg-hd::after { content: '20:30'; margin-left: auto; font: 700 12px/1 var(--p17-font, Inter, sans-serif); color: #fff; background: #2A3350; padding: 3px 7px; border-radius: 8px; }
   .r28 .tg-hd { padding: 7px 10px; }
   .r28 .tg-ava { width: 34px; height: 34px; font-size: 13px; }
   .r28 .tg-bub { font-size: 14px; }
@@ -13705,6 +13723,45 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .tg-sheet .kz-scene.tg-end .kz-roles { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; justify-items: stretch; }
 .r28 .tg-sheet .kz-scene.tg-end .kz-roles > .kz-role { margin-left: 0; margin-right: 0; }
 @media (max-width: 759px) and (min-height: 701px) { .r28 .tg-sheet .kz-scene.tg-end2 { align-content: center; } }
+
+/* Ноутбук (21.12.2026, проверка модуля, А-2): телефон шире — меньше пустых полей по бокам. */
+@media (min-width: 1200px) and (min-height: 700px) {
+  .r28 .kz-scene.tg-scene { grid-template-columns: minmax(0, 410px) minmax(0, 1fr); max-width: 1000px; }
+  .r28 .kz-scene.tg-scene.is-one { grid-template-columns: minmax(0, 430px); }
+}
+
+/* «Безопасный бот» (21.12.2026, урок 3): три правила полосой над заданием. */
+.r28 .tg-safe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-family: var(--p17-font, Inter, sans-serif); }
+.r28 .tg-safe-r { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 12px; background: #F0FAF3; border: 1.5px solid #BFE8CC; font-size: 13.5px; font-weight: 600; line-height: 1.25; color: var(--tg-ink); }
+.r28 .tg-safe-r i { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: var(--tg-green); color: #fff; font: 800 12px/22px var(--p17-font, Inter, sans-serif); text-align: center; font-style: normal; }
+@media (max-width: 759px) {
+  .r28 .tg-safe { grid-template-columns: 1fr; gap: 4px; }
+  .r28 .tg-safe-r { padding: 5px 9px; font-size: 12.5px; }
+  .r28 .tg-safe-r i { width: 18px; height: 18px; line-height: 18px; font-size: 11px; }
+}
+
+/* Сайт клуба внутри Telegram (21.12.2026, А-4): карточки с подписью, адрес обычным шрифтом. */
+.r28 .tg-site-cards i { display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 7px 8px; height: auto; min-height: 46px; font: 600 12px/1.2 var(--p17-font, Inter, sans-serif); font-style: normal; color: var(--tg-ink, #1F2433); }
+.r28 .tg-site-cards i b { width: 18px; height: 5px; border-radius: 3px; background: var(--c); }
+.r28 .tg-site-url { font: 600 12.5px/1.2 var(--p17-font, Inter, sans-serif); }
+/* Адрес сайта в рамке под заданием (21.12.2026, урок 7, Б-5): переписать буква в букву. */
+.r28 .tg-addr { align-self: center; margin: 2px auto 6px; padding: 7px 14px; border-radius: 10px; border: 1.5px dashed var(--tg-blue, #3390EC); background: #EEF6FE; font: 700 15px/1.2 var(--p17-font, Inter, sans-serif); color: #1F2433; letter-spacing: .01em; user-select: all; }
+@media (max-width: 759px) { .r28 .tg-addr { margin: 0 auto 4px; padding: 5px 10px; font-size: 14px; } }
+
+/* Пустой чат друга (21.12.2026, А-3): надпись вместо полоски. */
+.r28 .tg-mini .tg-mini-b.is-empty { min-height: 52px !important; align-items: center; justify-content: center; }
+.r28 .tg-mini-none { align-self: center; margin: auto; padding: 3px 12px; border-radius: 999px; background: rgba(31, 36, 51, .22); color: #fff; font: 600 12.5px/1.3 var(--p17-font, Inter, sans-serif); }
+/* Планшет стоя (21.12.2026, А-3): варианты и подсказки — над телефоном, иначе телефон их закрывает. */
+@media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
+  .r28 .kz-scene.tg-scene > .tg-side { order: -1; max-width: none; }
+}
+/* Ноутбук (21.12.2026): колонка задания не уже 440 px — иначе узкий чат друга обрезал надписи (урок 6, вступление). */
+@media (min-width: 761px) {
+  .r28 .tg-sheet .kz-scene.tg-quiz { grid-template-columns: minmax(min(440px, 100%), auto); }
+}
+@media (min-width: 761px) {
+  .r28 .tg-sheet .kz-scene.tg-quiz > .tg-mini.tg-mini { max-width: none; width: auto; }
+}
 /* ===== Курс «Telegram-бот», урок 3 «Конструктор ботов» (15.12.2026) — цепочка, копия токена, системная строка ===== */
 .r28 .tg-m.is-sys { align-self: center; max-width: 100%; }
 .r28 .tg-m.is-sys .tg-bub { background: rgba(31, 36, 51, .28); color: #fff; box-shadow: none; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; font-style: italic; }
@@ -13816,4 +13873,11 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .tg-end .tg-endph { height: 220px; max-width: 300px; }
 }
 .r28 .tg-end .tg-endph .tg-web { top: 0; border-radius: 0; animation-delay: .6s; }
+
+/* Маленький телефон (21.12.2026, проверка А-5): на экранах поста у друга прячем кнопки внизу его чата —
+   так панель хозяина (Send New Post…, Form Replies, Settings) видна целиком. Пост приходит другу и без них. */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .kz-scene.tg-own.is-post .tg-mini .tg-mkb { display: none; }
+  .r28 .kz-scene.tg-own.is-post .tg-mini .tg-mini-b { max-height: 84px; overflow: hidden; justify-content: flex-end; }
+}
 `;

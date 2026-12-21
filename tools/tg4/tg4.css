@@ -18,3 +18,10 @@
   .r28 .tg-end .tg-endph { height: 220px; max-width: 300px; }
 }
 .r28 .tg-end .tg-endph .tg-web { top: 0; border-radius: 0; animation-delay: .6s; }
+
+/* Маленький телефон (21.12.2026, проверка А-5): на экранах поста у друга прячем кнопки внизу его чата —
+   так панель хозяина (Send New Post…, Form Replies, Settings) видна целиком. Пост приходит другу и без них. */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .kz-scene.tg-own.is-post .tg-mini .tg-mkb { display: none; }
+  .r28 .kz-scene.tg-own.is-post .tg-mini .tg-mini-b { max-height: 84px; overflow: hidden; justify-content: flex-end; }
+}

@@ -24,7 +24,7 @@ const KLUB_RULES = [
   { k: 'manzil', on: KB_M, say: SAY.manzil, short: L3('manzil', 'адрес', 'the address'), off: true }
 ];
 const KLUB = {
-  name: L3('Robot klubi', 'Робот-клуб', 'Robot Club'), ini: 'RK', col: '#7B5CD6', uname: '@RobotKlubBot',
+  name: L3('Robot klubi', 'Робот-клуб', 'Robot Club'), ini: 'RK', col: '#7B5CD6', uname: '@RobotKlubiUz_bot',
   about: L3("Robot klubi: darslar jadvali, narxlar va manzil.", 'Робот-клуб: расписание, цены и адрес.', 'Robot Club: class times, prices and the address.'),
   rules: KLUB_RULES, none: SAY.none
 };
@@ -61,8 +61,8 @@ const C = {
     eyebrow: L3('Kirish', 'Начало', 'Start'),
     say: [
       L3("Bu Robot klubining boti. Unga «Salom, qalaysan?» deb yozamiz. Bot nima javob beradi? Nima deb o'ylaysiz?",
-        'Это бот Робот-клуба. Напишем ему: «Привет, как дела?». Что ответит бот? Как думаешь?',
-        'This is the Robot Club bot. Let’s write to it: “Hi, how are you?”. What will the bot answer? What do you think?'),
+        'Это бот Робот-клуба. Напишем ему «Привет, как дела?» Что ответит бот? Как думаешь?',
+        'This is the Robot Club bot. Let’s write “Hi, how are you?” to it. What will the bot answer? What do you think?'),
       L3("Qiziq-a? Men bot aqlli, har qanday so'zni tushunadi deb o'ylardim. Unda nega «tushunmadim» dedi? Siz nima deysiz, bot aqllimi? Javobini dars oxirida birga topamiz.",
         'Интересно, да? Я думал, бот умный и понимает любые слова. Тогда почему он сказал «не понял»? Как думаешь, бот умный? Ответ найдём вместе в конце урока.',
         'Interesting, right? I thought the bot was smart and understood any words. Then why did it say “didn’t understand”? What do you think, is the bot smart? We’ll find the answer together at the end of the lesson.')
@@ -104,7 +104,7 @@ const C = {
   s2: {
     eyebrow: L3('Qaysi buyruq?', 'Какая команда?', 'Which command?'),
     say: L3("Endi o'zingiz buyruq yuboring. Vazifani o'qing va kerakli buyruqni bosing. Bot nima javob berishini chatda ko'rasiz.",
-      'Теперь отправь команду сам. Прочитай задание и нажми нужную команду. Что ответит бот, увидишь в чате.',
+      'Теперь твоя очередь отправить команду. Прочитай задание и нажми нужную команду. Что ответит бот, увидишь в чате.',
       'Now send a command yourself. Read the task and tap the right command. You’ll see the bot’s answer in the chat.'),
     ask: L3("Kerakli buyruqni bosing", 'Нажми нужную команду', 'Tap the right command'),
     askDone: L3("Buyruq qoidaga mos kelsa, bot javob beradi", 'Команда совпала с правилом — бот отвечает', 'When a command matches a rule, the bot answers'),
@@ -114,7 +114,7 @@ const C = {
       { q: L3("Bot qaysi buyruqlarni bilishini so'rang", 'Спроси, какие команды знает бот', 'Ask which commands the bot knows'), a: 'help',
         opts: [{ k: 'start', t: '/start' }, { k: 'noslash', t: 'help' }, { k: 'help', t: '/help' }] },
       { q: L3("Darslar qachon bo'lishini bilib oling", 'Узнай, когда занятия', 'Find out when the classes are'), a: 'jadval',
-        opts: [{ k: 'jadval', t: CMD_J }, { k: 'help', t: '/help' }, { k: 'dars', t: L3('/dars', '/zanyatiya', '/classes') }] }
+        opts: [{ k: 'jadval', t: CMD_J }, { k: 'help', t: '/help' }, { k: 'dars', t: L3('/dars', '/dars', '/dars') }] }
     ],
     no: {
       noslash: L3("Oz qoldi! Qiya chiziq yo'q, shuning uchun bot buni oddiy so'z deb o'yladi va tushunmadi. Buyruq qiya chiziq bilan boshlanadi.", 'Почти! Нет косой черты, поэтому бот принял это за обычное слово и не понял. Команда начинается с косой черты.', 'Almost! There’s no slash, so the bot took it as an ordinary word and didn’t understand. A command starts with a slash.'),
@@ -131,23 +131,23 @@ const C = {
       L3("Har safar buyruq yozish noqulay. Shuning uchun botlarda tugmalar bor. Qarang, klaviatura o'rnida tugmalar paydo bo'ldi.",
         'Каждый раз писать команду неудобно. Поэтому у ботов есть кнопки. Смотри: вместо клавиатуры появились кнопки.',
         'Typing a command every time is awkward. That’s why bots have buttons. Look, buttons appeared in place of the keyboard.'),
-      L3("Tugmani bosish, ya'ni uning yozuvini botga yuborish degani. Narxlar tugmasini bosamiz: chatga shu so'z ketdi, bot esa narxni aytdi.",
-        'Нажать кнопку — значит отправить боту её надпись. Нажимаем «Цены»: в чат ушло это слово, а бот назвал цену.',
-        'Tapping a button means sending its label to the bot. We tap Prices: that word went to the chat, and the bot told us the price.'),
-      L3("Ba'zi tugmalar xabarning tagida turadi. Ularni bossangiz, bot darrov javob beradi.",
-        'Некоторые кнопки стоят под сообщением. Нажмёшь — бот сразу отвечает.',
-        'Some buttons sit under a message. Tap one and the bot answers right away.'),
+      L3("Pastdagi tugmani bosish, ya'ni uning yozuvini botga yuborish degani. Narxlar tugmasini bosamiz: chatga shu so'z ketdi, bot esa narxni aytdi.",
+        'Нажать кнопку внизу — значит отправить боту её надпись. Нажимаем «Цены»: в чат ушло это слово, а бот назвал цену.',
+        'Tapping a button at the bottom means sending its label to the bot. We tap Prices: that word went to the chat, and the bot told us the price.'),
+      L3("Ba'zi tugmalar esa xabarning tagida turadi. Ular chatga so'z yozmaydi, lekin bossangiz, bot baribir darrov javob beradi.",
+        'А некоторые кнопки стоят под сообщением. Они не пишут слово в чат, но нажмёшь — и бот всё равно сразу ответит.',
+        'And some buttons sit under a message. They don’t write a word in the chat, but tap one and the bot still answers right away.'),
       L3("Diqqat qiling: har bir tugma ham qoidaga bog'langan. Qoidasi bo'lmasa, tugma bosilsa ham bot hech narsani tushunmaydi.",
         'Обрати внимание: каждая кнопка тоже связана с правилом. Нет правила — бот ничего не поймёт, даже если кнопку нажали.',
         'Note that every button is tied to a rule too. With no rule, the bot understands nothing even when the button is tapped.')
     ],
     help: [
       L3("Pastda tugmalar, o'ngda qoidalar. Tugma bosilsa, uning qoidasi yonadi.", 'Внизу кнопки, справа правила. Нажали кнопку — загорается её правило.', 'The buttons are at the bottom, the rules on the right. When a button is tapped, its rule lights up.'),
-      L3("Tugma o'z yozuvini botga yuboradi. Bot esa shu so'zning qoidasini qidiradi.", 'Кнопка отправляет боту свою надпись. А бот ищет правило для этого слова.', 'A button sends its label to the bot. The bot looks for the rule for that word.'),
+      L3("Pastdagi tugma o'z yozuvini botga yuboradi. Bot esa shu so'zning qoidasini qidiradi.", 'Кнопка внизу отправляет боту свою надпись. А бот ищет правило для этого слова.', 'A button at the bottom sends its label to the bot. The bot looks for the rule for that word.'),
       L3("Lift tugmasiga o'xshaydi: 5 ni bossangiz, lift beshinchi qavatga boradi. Raqamni aytib o'tirmaysiz.", 'Как кнопка в лифте: нажал 5 — лифт едет на пятый этаж. Номер вслух говорить не надо.', 'It’s like a lift button: press 5 and the lift goes to the fifth floor. You don’t have to say the number.')
     ],
     ask: L3("Tugmalar va qoidalarni kuzating", 'Смотри на кнопки и правила', 'Watch the buttons and the rules'),
-    askDone: L3("Tugma o'z yozuvini botga yuboradi", 'Кнопка отправляет боту свою надпись', 'A button sends its label to the bot')
+    askDone: L3("Pastdagi tugma o'z yozuvini botga yuboradi", 'Кнопка внизу отправляет боту свою надпись', 'A button at the bottom sends its label to the bot')
   },
   s4: {
     eyebrow: L3('Kerakli tugma', 'Нужная кнопка', 'The right button'),
@@ -183,7 +183,7 @@ const C = {
       'Теперь посмотри на правила и скажи заранее: что бот ответит на это сообщение?',
       'Now look at the rules and say in advance: what will the bot answer to this message?'),
     ask: L3("Qoidalarga qarang: bot nima javob beradi?", 'Смотри на правила: что ответит бот?', 'Look at the rules: what will the bot answer?'),
-    askDone: L3("Bot faqat qoidadagi so'zga javob beradi", 'Бот отвечает только на слово из правил', 'A bot answers only to a word in its rules'),
+    askDone: L3("Bunday bot faqat qoidadagi so'zga javob beradi", 'Такой бот отвечает только на слово из правил', 'A bot like this answers only to a word in its rules'),
     rounds: [
       { msg: '/help', a: 0, opts: [SAY.help, SAY.none, SAY.jadval],
         no: [null, L3("Oz qoldi! help so'zi qoidalarda bor. Qoidaga qarang, u buyruqlar ro'yxatini yuboradi.", 'Почти! Слово help есть в правилах. Посмотри, оно присылает список команд.', 'Almost! The word help is in the rules. See, it sends the list of commands.'),
@@ -216,7 +216,7 @@ const C = {
     ask2: L3("Manzil tugmasini yana bosing", 'Снова нажми «Адрес»', 'Tap Address again'),
     askDone: L3("Yangi qoida — yangi javob", 'Новое правило — новый ответ', 'A new rule, a new answer'),
     opts: [
-      { k: 'cmd', on: L3('/manzil', '/adres', '/address'), say: SAY.manzil },
+      { k: 'cmd', on: L3('/manzil', '/manzil', '/manzil'), say: SAY.manzil },
       { k: 'ok', on: KB_M, say: SAY.manzil },
       { k: 'price', on: KB_M, say: SAY.narx }
     ],
@@ -235,7 +235,7 @@ const C = {
     ask: L3("Gap to'g'rimi?", 'Это верно?', 'Is this true?'),
     askDone: L3("Bot qoidalar bo'yicha ishlaydi", 'Бот работает по правилам', 'A bot works by its rules'),
     rounds: [
-      { q: L3("Bot faqat qoidasida bor so'zlarga javob beradi", 'Бот отвечает только на слова из своих правил', 'A bot answers only to words in its rules'), a: 't',
+      { q: L3("Robot klubi boti faqat qoidasida bor so'zlarga javob beradi", 'Бот Робот-клуба отвечает только на слова из своих правил', 'The Robot Club bot answers only to words in its rules'), a: 't',
         no: L3("Aslida to'g'ri: qoidada yo'q so'zga bot «tushunmadim» deydi.", 'На самом деле верно: на слово не из правил бот говорит «не понял».', 'Actually it’s true: to a word not in the rules, the bot says “didn’t understand”.') },
       { q: L3("/start va start bot uchun bir xil", '/start и start для бота одно и то же', '/start and start are the same for a bot'), a: 'f',
         no: L3("Hechqisi yo'q! Qiya chiziqsiz start oddiy so'z bo'lib qoladi va bot uni tushunmaydi.", 'Ничего страшного! Без косой черты start — обычное слово, и бот его не поймёт.', 'No worries! Without the slash, start is just an ordinary word, and the bot won’t understand it.') },
@@ -244,7 +244,7 @@ const C = {
       { q: L3("Robot klubi boti har qanday savolga o'zi javob o'ylab topadi", 'Бот Робот-клуба сам придумывает ответ на любой вопрос', 'The Robot Club bot makes up an answer to any question by itself'), a: 'f',
         no: L3("Unday emas: bu bot javobni o'ylab topmaydi, faqat qoidadagi javobni yuboradi.", 'Не так: этот бот ответы не придумывает, а присылает ответ из правила.', 'Not quite: this bot doesn’t make up answers; it only sends the answer from a rule.') }
     ],
-    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r!", 'Здорово!', 'Awesome!'), L3("Ajoyib, hammasini topdingiz!", 'Отлично, всё угадал!', 'Great, you got them all!')]
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r!", 'Здорово!', 'Awesome!'), L3("Ajoyib, hammasini topdingiz!", 'Отлично, все ответы верные!', 'Great, you got them all!')]
   },
   e2: {
     eyebrow: L3('Xulosa', 'Вывод', 'Summary'),
@@ -255,9 +255,9 @@ const C = {
       { k: 'cmd', text: L3("Buyruq qiya chiziq bilan boshlanadi, Menyu esa barcha buyruqlarni ko'rsatadi.",
         'Команда начинается с косой черты, а «Меню» показывает все команды.',
         'A command starts with a slash, and the Menu shows all the commands.') },
-      { k: 'btn', text: L3("Tugma o'z yozuvini botga yuboradi. Unga ham qoida kerak: Manzil tugmasini shunday tuzatdik.",
-        'Кнопка отправляет боту свою надпись. Ей тоже нужно правило: так мы починили кнопку «Адрес».',
-        'A button sends its label to the bot. It needs a rule too: that’s how we fixed the Address button.') },
+      { k: 'btn', text: L3("Pastdagi tugma o'z yozuvini botga yuboradi. Unga ham qoida kerak: Manzil tugmasini shunday tuzatdik.",
+        'Кнопка внизу отправляет боту свою надпись. Ей тоже нужно правило: так мы починили кнопку «Адрес».',
+        'A button at the bottom sends its label to the bot. It needs a rule too: that’s how we fixed the Address button.') },
       { k: 'next', text: L3("Bot aqlli ko'rinadi, chunki qoidalarini odam yaxshi yozgan. Keyingi darsda esa o'z botimizni yaratamiz!",
         'Бот кажется умным, потому что человек хорошо написал его правила. А на следующем уроке мы создадим своего бота!',
         'A bot seems smart because a person wrote its rules well. And in the next lesson, we’ll create our own bot!') }

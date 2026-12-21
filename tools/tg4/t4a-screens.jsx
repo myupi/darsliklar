@@ -180,7 +180,7 @@ function S4({ p }) {
     if (!live || ph !== 4) return;
     sfx('tap', true); T.setMsg(null); setPh(5); store.set('tg4Site', { url: url, title: title });
     put({ done: true, url: url, title: title, msgs: ref.current.map((m) => Object.assign({}, m, { old: true })) });
-    log(logOf(T, 's4', 'menu-button', { answer: url }));
+    log(logOf(T, 's4', 'menu-button', { len: url.length }));
     setTimeout(() => sayNow(c.right, 'cheer'), 500);
   };
   const ask = solved || ph === 5 ? c.askDone : c.ask[ph];
@@ -190,6 +190,7 @@ function S4({ p }) {
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={ph === 0 ? (T.next() || ask) : ask} nav={navOf(p, canGo)}>
       <Sheet cls="tg-sheet">
         <KzAsk text={ask} hint={ph === 0 ? T.now() : T.msg} err={!!T.msg} />
+        {ph === 2 && !solved ? <div className="tg-addr" translate="no">{SITE_URL}</div> : null}
         <div className={'kz-scene tg-scene tg-two' + (ph >= 4 ? ' is-bot' : '') + (typing ? ' is-type' : '')}>
           <TgPhone bot={FATHER} msgs={chat.msgs} kb={ph === 1 ? PICK_KB : null} onKb={live && ph === 1 ? onKb : null} cls="tg-bf"
             hl={typing && live ? 'input' : null}
@@ -269,9 +270,9 @@ function S6({ p }) {
 // S7. «ПОЧЕМУ НЕ ВЫШЛО?» — нет https (ответ BotFather), опечатка (сайт 404), другой бот (выбран не тот).
 // =============================================================================
 function Clue({ kind }) {
-  if (kind === 'chat') return <TgMini who={FATHER} msgs={[{ from: 'me', text: 'robotklub.uz' }, { from: 'bot', text: F.badUrl.text }]} cls="is-big" />;
+  if (kind === 'chat') return <TgMini who={FATHER} msgs={[{ from: 'me', text: 'junior-it.uz/robot' }, { from: 'bot', text: F.badUrl.text }]} cls="is-big" />;
   if (kind === 'site') return (
-    <div className="tg-clue-site"><TgSite site={{ url: 'https://robotklb.uz', bad: true }} /></div>
+    <div className="tg-clue-site"><TgSite site={{ url: 'https://junior-it.uz/robt', bad: true }} /></div>
   );
   return <TgMini who={FATHER} msgs={[{ from: 'me', text: '/setmenubutton' }, { from: 'me', text: UI.otherBot }, { from: 'me', text: SITE_URL }, { from: 'bot', text: F.ok.text }]} cls="is-big" />;
 }

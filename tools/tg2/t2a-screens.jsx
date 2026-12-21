@@ -109,7 +109,7 @@ function S4({ p }) {
   const solved = !!(rec && rec.done);
   const doneMsgs = START_F().concat([
     { id: 3, from: 'me', text: '/newbot', old: true }, fmsg('name', null, 4), { id: 5, from: 'me', text: 'Robot klubi', old: true }, fmsg('uname', null, 6),
-    { id: 7, from: 'me', text: 'robotklubi', old: true }, fmsg('end', null, 8), { id: 9, from: 'me', text: KODI_U, old: true }, fmsg('done', { u: KODI_U, t: tgMask(KODI_TOKEN) }, 10)
+    { id: 7, from: 'me', text: 'RobotKlubiUz', old: true }, fmsg('end', null, 8), { id: 9, from: 'me', text: KODI_U, old: true }, fmsg('done', { u: KODI_U, t: tgMask(KODI_TOKEN) }, 10)
   ]);
   const chat = useChat(FATHER, solved ? doneMsgs : START_F());
   const [speaker, say, spoken, sayNow] = useVoice([{ text: c.steps[0], pose: 'explain' }]);
@@ -118,7 +118,7 @@ function S4({ p }) {
     { say: [{ text: c.steps[1], pose: 'point' }] },
     { wait: 1300 * ms1(), act: () => sayTo(chat, 'Robot klubi', fm('uname'), null, 500) },
     { say: [{ text: c.steps[2], pose: 'point' }] },
-    { wait: 1300 * ms1(), act: () => sayTo(chat, 'robotklubi', fm('end'), null, 500) },
+    { wait: 1300 * ms1(), act: () => sayTo(chat, 'RobotKlubiUz', fm('end'), null, 500) },
     { say: [{ text: c.steps[3], pose: 'think' }] },
     { wait: 1500 * ms1(), act: () => sayTo(chat, KODI_U, fm('done', { u: KODI_U, t: tgMask(KODI_TOKEN) }), null, 600) },
     { say: [{ text: c.steps[4], pose: 'smile' }] },
@@ -298,6 +298,34 @@ function S7({ p }) {
 }
 
 // =============================================================================
+// S6S. «БЕЗОПАСНЫЙ БОТ» (21.12.2026, проверка модуля Б-2, Б-3) — три правила и три раунда: username, описание, аккаунт.
+// =============================================================================
+function S6S({ p }) {
+  const pick = usePick();
+  const c = C.s6s;
+  const R0 = useRounds({ id: 's6s', type: 'bot-safety', c, total: c.rounds.length, getNo: (r, k) => c.rounds[r].no[+String(k).slice(1)] });
+  const R = c.rounds[R0.r];
+  return (
+    <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={R0.speaker} done={R0.canGo} hint={c.ask} nav={navOf(p, R0.canGo)}>
+      <Sheet cls="tg-sheet">
+        <KzAsk text={R0.solved ? c.askDone : c.ask} hint={R0.solved ? null : R0.msg} err={!!R0.msg} />
+        <div className="kz-scene tg-quiz">
+          <div className="tg-safe">{c.rules.map((x, i) => <span key={i} className="tg-safe-r"><i aria-hidden="true">{i + 1}</i>{pick(x)}</span>)}</div>
+          <RoundDots n={c.rounds.length} r={R0.r} ok={!!R0.okK} />
+          <div key={R0.r} className="tg-goal kz-a-drop"><span>{pick(UI.goal)}</span><b>{pick(R.q)}</b></div>
+          <div className="tg-opts is-col">
+            {R.opts.map((o, i) => (
+              <button key={R0.r + '-' + i} type="button" data-v={'o' + i} translate="no" className={'kz-btn tg-opt' + (R0.okK === 'o' + i || (R0.solved && i === R.a) ? ' is-ok' : '') + (R0.bad === 'o' + i ? ' is-bad' : '')}
+                disabled={!R0.canTap || R0.solved || !!R0.okK} onClick={() => R0.tap('o' + i, 'o' + R.a)}>{pick(o)}</button>
+            ))}
+          </div>
+        </div>
+      </Sheet>
+    </StageB>
+  );
+}
+
+// =============================================================================
 // S8. «ЧТО ДЕЛАТЬ С ТОКЕНОМ?» — три случая, по три ответа.
 // =============================================================================
 function S8({ p }) {
@@ -370,6 +398,7 @@ const SCREENS = [
   { id: 's4', code: 'SHOW', Comp: S4 },
   { id: 's5', code: 'LEVEL-1', Comp: S5 },
   { id: 's6', code: 'LEVEL-2', Comp: S6 },
+  { id: 's6s', code: 'LEVEL-1', Comp: S6S },
   { id: 's7', code: 'SHOW', Comp: S7 },
   { id: 's8', code: 'CHECK', Comp: S8 },
   { id: 'e1', code: 'ACHIEVEMENT', Comp: E1 }

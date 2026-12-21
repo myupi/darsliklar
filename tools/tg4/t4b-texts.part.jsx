@@ -5,10 +5,10 @@ const KODI_U = 'RobotKlubiUz_bot';
 const KLUB = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6', pic: 'robot', uname: '@' + KODI_U };
 const FRIEND = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6' };
 const BTN_T = L3('Sayt', 'Сайт', 'Website');
-const SITE = { url: 'https://robotklub.uz', name: L3('Robot klubi', 'Робот-клуб', 'Robot Club') };
+const SITE = { url: 'https://junior-it.uz/robot', name: L3('Robot klubi', 'Робот-клуб', 'Robot Club') };
 
 const M = {
-  owner: { text: "Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Ты подписался на бота Robot klubi.', '') },
+  owner: { text: "Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Подписка на бота Robot klubi оформлена.', '') },
   cmdMenu: { text: "You can create custom commands that your bot will reply to with predefined messages. Use the menu below to create new custom commands, change the look of the bot's menu or select a command to edit it.", tr: L3("Bu yerda o'z buyruqlaringizni yaratasiz: bot ularga tayyor javob beradi. Pastdagi tugmalar bilan yangi buyruq yaratish, bot menyusini sozlash yoki buyruqni tahrirlash mumkin.", 'Здесь ты создаёшь свои команды: бот отвечает на них готовыми сообщениями. Кнопками внизу можно создать команду, настроить меню бота или изменить команду.', '') },
   mainMenu: { text: "You can customize the user menu layout. Select an element to move, rename or delete it.", tr: L3("Bu yerda menyu tugmalarini sozlaysiz: tugmani tanlab, joyini, nomini o'zgartirish yoki o'chirish mumkin.", 'Здесь настраиваются кнопки меню: выбери кнопку, чтобы передвинуть, переименовать или удалить её.', '') },
   // Сверено вживую 16.12.2026: Custom Commands → Config. Main Menu → Add Menu Item → команда → название.
@@ -90,9 +90,9 @@ const C = {
   s1: {
     eyebrow: L3('Menyu tugmasi', 'Кнопка меню', 'A menu button'),
     steps: [
-      L3("Botimizda Custom Commands ichiga kirdik. Endi Config Main Menu tugmasini bosamiz. Diqqat qiling: bu yozish joyi yonidagi Menyu tugmasi emas, chat pastidagi tugmalar. Keyin Add Menu Item tugmasi, ya'ni tugma qo'shish degani.",
-        'Мы в боте, внутри Custom Commands. Жмём Config Main Menu. Обрати внимание: это не кнопка «Меню» у поля ввода, а кнопки внизу чата. Потом Add Menu Item — добавить кнопку.',
-        'We’re in our bot, inside Custom Commands. We tap Config Main Menu. Notice: this isn’t the Menu button by the message field, it’s the buttons at the bottom of the chat. Then Add Menu Item, to add a button.'),
+      L3("Botimizda Custom Commands ichiga kirdik. Endi Config. Main Menu tugmasini bosamiz. Diqqat qiling: bu yozish joyi yonidagi Menyu tugmasi emas, chat pastidagi tugmalar. Keyin Add Menu Item tugmasi, ya'ni tugma qo'shish degani.",
+        'Мы в боте, внутри Custom Commands. Жмём Config. Main Menu. Обрати внимание: это не кнопка «Меню» у поля ввода, а кнопки внизу чата. Потом Add Menu Item — добавить кнопку.',
+        'We’re in our bot, inside Custom Commands. We tap Config. Main Menu. Notice: this isn’t the Menu button by the message field, it’s the buttons at the bottom of the chat. Then Add Menu Item, to add a button.'),
       L3("Manybot qaysi buyruq uchun tugma qilishni so'rayapti. O'tgan darsda yaratgan narx buyrug'ini tanlaymiz. Keyin tugma nomi: Narxlar. Saqlandi!",
         'Manybot спрашивает, для какой команды сделать кнопку. Выбираем команду narx, которую создали на прошлом уроке. Потом название кнопки: Цены. Сохранено!',
         'Manybot asks which command the button is for. We pick the narx command we made in the last lesson. Then the button title: Prices. Saved!'),
@@ -142,7 +142,7 @@ const C = {
       L3("Jadval buyrug'ini tanlang", 'Выбери команду jadval', 'Pick the jadval command'), L3("Tugma nomini yozing: Jadval", 'Напиши название кнопки: Расписание', 'Type the button title: Schedule')],
     askDone: L3("Do'stingizda yangi tugma!", 'У друга новая кнопка!', 'Your friend has a new button!'),
     no: {
-      kb: L3("Unday emas: chat pastidagi tugmalar Config Main Menu ichida.", 'Не так: кнопки внизу чата — в Config Main Menu.', 'Not quite: the buttons at the bottom of the chat are in Config Main Menu.'),
+      kb: L3("Unday emas: chat pastidagi tugmalar Config. Main Menu ichida.", 'Не так: кнопки внизу чата — в Config. Main Menu.', 'Not quite: the buttons at the bottom of the chat are in Config. Main Menu.'),
       back: L3("Bu safar adashdingiz! Bu tugma orqaga qaytaradi.", 'В этот раз мимо! Эта кнопка возвращает назад.', 'Missed this time! This button goes back.'),
       narx: L3("Gap shunda: narx buyrug'i kurs narxini aytadi. Bizga darslar jadvali kerak.", 'Дело в том, что команда narx говорит цену курса. Нам нужно расписание занятий.', 'The thing is, the narx command tells the course price. We need the class schedule.'),
       manzil: L3("Unday emas: manzil buyrug'i klub qayerdaligini aytadi. Bizga darslar jadvali kerak.", 'Не так: команда manzil говорит, где клуб. Нам нужно расписание занятий.', 'Not quite: the manzil command tells where the club is. We need the class schedule.'),
@@ -159,9 +159,9 @@ const C = {
   s4: {
     eyebrow: L3('Post', 'Пост', 'A post'),
     steps: [
-      L3("Botda START bosgan har bir odam obunachi bo'ladi. Bot ularning hammasiga bitta xabar yubora oladi. Bizga Send New Post kerak, ya'ni yangi post yuborish degani. Panelda shu tugmani bosamiz.",
-        'Каждый, кто нажал START в боте, становится подписчиком. Бот может отправить им всем одно сообщение. В панели жмём Send New Post — отправить новый пост.',
-        'Everyone who tapped START in the bot becomes a subscriber. The bot can send all of them one message. In the panel we tap Send New Post, which means send a new post.'),
+      L3("Botda START bosgan har bir odam obunachi bo'ladi. Bot ularning hammasiga bitta xabar yubora oladi. Bizga Send New Post to Subscribers kerak, ya'ni yangi post yuborish degani. Panelda shu tugmani bosamiz.",
+        'Каждый, кто нажал START в боте, становится подписчиком. Бот может отправить им всем одно сообщение. В панели жмём Send New Post to Subscribers — отправить новый пост.',
+        'Everyone who tapped START in the bot becomes a subscriber. The bot can send all of them one message. In the panel we tap Send New Post to Subscribers, which means send a new post.'),
       L3("Postni yozamiz: shanba kuni musobaqa. Manybot jim turadi, pastda tugmalar bor. Bizga Send Post to Subscribers kerak, ya'ni obunachilarga yuborish degani. Shu tugmani bosamiz.",
         'Пишем пост: в субботу соревнование. Manybot молчит, внизу кнопки. Жмём Send Post to Subscribers — отправить подписчикам.',
         'We write the post: a contest on Saturday. Manybot stays quiet, the buttons are below. We tap Send Post to Subscribers.'),
@@ -180,17 +180,19 @@ const C = {
   s5: {
     eyebrow: L3("O'z postingiz", 'Свой пост', 'Your own post'),
     say: [
-      L3("Endi o'zingiz obunachilarga post yuboring. Oldin panelda kerakli tugmani bosing.", 'Теперь сам отправь подписчикам пост. Сначала нажми нужную кнопку в панели.', 'Now send your subscribers a post yourself. First tap the right panel button.'),
-      L3("Postni yozing: klubda qanday yangilik bor?", 'Напиши пост: какая новость в клубе?', 'Write the post: what’s new at the club?'),
+      L3("Endi o'zingiz obunachilarga post yuboring. Oldin panelda kerakli tugmani bosing.", 'Теперь твоя очередь отправить подписчикам пост. Сначала нажми нужную кнопку в панели.', 'Now send your subscribers a post yourself. First tap the right panel button.'),
+      L3("Postni yozing: klubda qanday yangilik bor? Postni hamma obunachi o'qiydi, shuning uchun faqat klub haqida yozamiz: boshqa odamlar haqida yozmaymiz va begona havola qo'ymaymiz.", 'Напиши пост: какая новость в клубе? Пост читают все подписчики, поэтому пишем только про клуб: не пишем про других людей и не вставляем чужие ссылки.', 'Write the post: what’s new at the club? Every subscriber reads it, so we write only about the club: nothing about other people and no outside links.'),
       L3("Post tayyor. Endi obunachilarga yuborish tugmasini bosing.", 'Пост готов. Теперь нажми кнопку отправки подписчикам.', 'The post is ready. Now tap the button that sends it to subscribers.')
     ],
     ask: [L3("Hammaga post yozish uchun panelda kerakli tugmani bosing", 'Чтобы написать пост всем, нажми нужную кнопку в панели', 'To post to everyone, tap the right panel button'), L3("Postni yozing va yuboring", 'Напиши пост и отправь', 'Type the post and send it'),
       L3("Send Post to Subscribers tugmasini bosing", 'Нажми Send Post to Subscribers', 'Tap Send Post to Subscribers')],
     askDone: L3("Do'stingiz sizning postingizni oldi!", 'Друг получил твой пост!', 'Your friend got your post!'),
     no: {
-      kb: L3("Gap shunda: hammaga xabar Send New Post orqali ketadi.", 'Дело в том, что сообщение всем уходит через Send New Post.', 'The thing is, a message to everyone goes through Send New Post.'),
+      kb: L3("Gap shunda: hammaga xabar Send New Post to Subscribers orqali ketadi.", 'Дело в том, что сообщение всем уходит через Send New Post to Subscribers.', 'The thing is, a message to everyone goes through Send New Post to Subscribers.'),
       cancel: L3("Hechqisi yo'q! Bu tugma postni yubormaydi. Bizga obunachilarga yuborish kerak.", 'Ничего страшного! Эта кнопка пост не отправляет. Нам нужно отправить подписчикам.', 'No worries! This button doesn’t send the post. We need to send it to subscribers.'),
-      short: L3("Juda qisqa. Yangilikni bir-ikki gap bilan yozing.", 'Слишком коротко. Напиши новость одним-двумя предложениями.', 'Too short. Write the news in a sentence or two.')
+      short: L3("Juda qisqa. Yangilikni bir-ikki gap bilan yozing.", 'Слишком коротко. Напиши новость одним-двумя предложениями.', 'Too short. Write the news in a sentence or two.'),
+      link: L3("To'xtang! Postda havola yoki username bor. Hammaga boradigan postga begona havola qo'ymaymiz.", 'Стоп! В посте ссылка или username. В пост для всех чужие ссылки не ставим.', 'Hold on! The post has a link or a username. We don’t put outside links in a post for everyone.'),
+      phone: L3("To'xtang! Postda telefon raqami bor. Uni hamma ko'radi, shuning uchun raqamni olib tashlang.", 'Стоп! В посте номер телефона. Его увидят все, убери номер.', 'Hold on! The post has a phone number. Everyone would see it, so take the number out.')
     },
     right: L3("Ajoyib! Do'stingiz hech narsa yozmasdan sizning postingizni oldi.", 'Отлично! Друг получил твой пост, ничего не написав.', 'Great! Your friend got your post without writing anything.')
   },
@@ -202,14 +204,15 @@ const C = {
     rounds: [
       { msg: NARX_B, a: 'reply' },
       { msg: L3('Narxlarr', 'Ценыы', 'Pricess'), a: 'silent' },
+      { msg: L3('narxlar', 'цены', 'prices'), a: 'silent' },
       { msg: L3('Narx', 'Цена', 'Price'), a: 'silent' },
       { msg: '/manzil', a: 'reply' }
     ],
     no: {
       reply: L3("Unday emas: so'z qoidadagi bilan harfma-harf bir xil. Bot javob beradi.", 'Не так: слово совпадает с правилом до буквы. Бот ответит.', 'Not quite: the word matches the rule letter for letter. The bot replies.'),
-      silent: L3("Bu safar adashdingiz! Harflarni solishtiring. Qoidada aynan shunday so'z bormi?", 'В этот раз мимо! Сравни буквы. Есть в правилах ровно такое слово?', 'Missed this time! Compare the letters. Is that exact word in the rules?')
+      silent: L3("Bu safar adashdingiz! Harflarni solishtiring, katta yoki kichik harf ham muhim. Qoidada aynan shunday so'z bormi?", 'В этот раз мимо! Сравни буквы, большая или маленькая буква тоже важна. Есть в правилах ровно такое слово?', 'Missed this time! Compare the letters; capital or small matters too. Is that exact word in the rules?')
     },
-    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r!", 'Отлично!', 'Great!'), L3("Ajoyib, kalit so'zlarni yaxshi tushundingiz!", 'Отлично, ты разобрался с ключевыми словами!', 'Great, you understand keywords!')]
+    right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r!", 'Отлично!', 'Great!'), L3("Ajoyib, kalit so'zlarni yaxshi tushundingiz!", 'Отлично, с ключевыми словами всё ясно!', 'Great, you understand keywords!')]
   },
   s7: {
     eyebrow: L3('Qayerda?', 'Где?', 'Where?'),
@@ -240,9 +243,9 @@ const C = {
       { k: 'post', text: L3("Post esa hamma obunachilarga o'zi boradi.",
         'А пост сам приходит всем подписчикам.',
         'And a post reaches all subscribers by itself.') },
-      { k: 'all', text: L3("Qarang, botimiz to'liq tayyor: tashqi ko'rinish, buyruqlar, sayt tugmasi, menyu va postlar. Hammasi kodsiz! Siz Telegram-bot kursini tugatdingiz. Tabriklayman!",
-        'Смотри, наш бот полностью готов: внешний вид, команды, кнопка-сайт, меню и посты. И всё без кода! Ты прошёл курс «Telegram-бот». Поздравляю!',
-        'Look, our bot is completely ready: the look, commands, the website button, the menu and posts. All without code! You’ve finished the Telegram bot course. Congratulations!') }
+      { k: 'all', text: L3("Qarang, o'quv telefonida botni to'liq yig'dik: tashqi ko'rinish, buyruqlar, sayt tugmasi, menyu va postlar. Hammasi kodsiz! Haqiqiy botni uyda kattalar bilan birga xuddi shunday yasaysiz. Telegram-bot kursi tugadi. Tabriklayman!",
+        'Смотри, на учебном телефоне мы собрали бота целиком: внешний вид, команды, кнопка-сайт, меню и посты. И всё без кода! Настоящего бота ты так же сделаешь дома вместе со взрослым. Курс «Telegram-бот» пройден. Поздравляю!',
+        'Look, on the practice phone we built the whole bot: the look, commands, the website button, the menu and posts. All without code! You’ll make a real bot the same way at home with an adult. The Telegram bot course is complete. Congratulations!') }
     ],
     roles: {
       kb: L3("Tugma so'zni yuboradi", 'Кнопка отправляет слово', 'A button sends a word'),
