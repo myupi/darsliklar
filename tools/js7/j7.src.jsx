@@ -607,6 +607,13 @@ const C = {
     ok: L3("Ajoyib! Funksiyangiz {n} marta chaqirildi va har safar butun blok bajarildi. O'yinimda endi sizning voqeangiz bor!",
  'Отлично! Вызовов было {n}, и каждый раз блок выполнился целиком. Теперь в моей игре есть твоё событие!',
  'Excellent! Your function was called {n} times, and the whole block ran every time. Now my game has your event!'),
+    // 15.12.2026: варианты на 2–5 вызовов целыми фразами — на платформе звучит только записанная фраза.
+    okN: [
+      L3("Ajoyib! Funksiyangiz ikki marta chaqirildi va har safar butun blok bajarildi. O'yinimda endi sizning voqeangiz bor!", 'Отлично! Вызовов было два, и каждый раз блок выполнился целиком. Теперь в моей игре есть твоё событие!', 'Excellent! Your function was called two times, and the whole block ran every time. Now my game has your event!'),
+      L3("Ajoyib! Funksiyangiz uch marta chaqirildi va har safar butun blok bajarildi. O'yinimda endi sizning voqeangiz bor!", 'Отлично! Вызовов было три, и каждый раз блок выполнился целиком. Теперь в моей игре есть твоё событие!', 'Excellent! Your function was called three times, and the whole block ran every time. Now my game has your event!'),
+      L3("Ajoyib! Funksiyangiz to'rt marta chaqirildi va har safar butun blok bajarildi. O'yinimda endi sizning voqeangiz bor!", 'Отлично! Вызовов было четыре, и каждый раз блок выполнился целиком. Теперь в моей игре есть твоё событие!', 'Excellent! Your function was called four times, and the whole block ran every time. Now my game has your event!'),
+      L3("Ajoyib! Funksiyangiz besh marta chaqirildi va har safar butun blok bajarildi. O'yinimda endi sizning voqeangiz bor!", 'Отлично! Вызовов было пять, и каждый раз блок выполнился целиком. Теперь в моей игре есть твоё событие!', 'Excellent! Your function was called five times, and the whole block ran every time. Now my game has your event!')
+    ],
     okMany: L3("Ajoyib! Funksiyangiz ko'p marta chaqirildi va har safar butun blok bajarildi. O'yinimda endi sizning voqeangiz bor!",
  'Отлично! Вызовов много, и каждый раз блок выполнился целиком. Теперь в моей игре есть твоё событие!',
  'Excellent! Your function was called many times, and the whole block ran every time. Now my game has your event!')
@@ -637,7 +644,7 @@ const C = {
 /*@L2_HELPERS@*/
 // Какие поля текстов озвучиваются (как в уроках 11–12; новые поля текста — добавить сюда).
 Object.assign(SPOKEN, { steps: 1, help: 1, hints: 1, msgs: 1, ok: 1, right: 1, no: 1, why: 1, fixNo: 1, wrongLine: 1, below: 1, hint1: 1, hint2: 1, hint3: 1, hint3Line: 1, miss: 1,
-  two: 1, riddle: 1, wrong: 1, wrongLine5: 1, belowRt: 1, fnOk: 1, r2say: 1, r3say: 1, hint3None: 1, hintLit: 1, swap: 1, okMany: 1, cm: 1, litWhy: 1 });
+  two: 1, riddle: 1, wrong: 1, wrongLine5: 1, belowRt: 1, fnOk: 1, r2say: 1, r3say: 1, hint3None: 1, hintLit: 1, swap: 1, okMany: 1, okN: 1, cm: 1, litWhy: 1 });
 Object.assign(NOT_SPOKEN_IN, { rounds: { goal: 1, example: 1 } });
 
 /*@FILE:gen/b16-chrome.jsx@*/

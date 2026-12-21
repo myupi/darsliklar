@@ -699,20 +699,22 @@ function GqOut({ o, L }) {
   const t = gqL(o.t, L);
   return <span className={'gq-o' + (o.c ? ' is-' + o.c : '')}>{t === '___' ? <GqSlot /> : t ? gqSlots(t) : ' '}</span>;
 }
-function GqTerm({ lines, L, fresh }) {
+// hl — куски текста строк, о которых спрашивает вопрос: такие строки подсвечены (не ответ, а место, куда смотреть).
+const gqHit = (t, hl) => !!(hl && hl.length && t && hl.some((x) => String(t).indexOf(x) >= 0));
+function GqTerm({ lines, L, fresh, hl }) {
   return (
     <div className={'gq-term' + (fresh ? ' is-fresh' : '')}>
       <div className="gq-term-h"><span>TERMINAL</span><span className="gq-term-sh">bash</span></div>
       <div className="gq-term-b">
         {lines.map((h, i) => (h.k === 'cmd'
-          ? <div key={i} className="gq-line"><GqPrompt p={h.p} />{h.t ? ' ' : ''}{h.t ? gqSlots(h.t) : null}</div>
-          : <div key={i} className="gq-line"><GqOut o={h} L={L} /></div>))}
+          ? <div key={i} className={'gq-line' + (gqHit(h.t, hl) ? ' is-mark' : '')}><GqPrompt p={h.p} />{h.t ? ' ' : ''}{h.t ? gqSlots(h.t) : null}</div>
+          : <div key={i} className={'gq-line' + (gqHit(h.items ? h.items.join(' ') : h.msg !== undefined ? h.msg : gqL(h.t, L), hl) ? ' is-mark' : '')}><GqOut o={h} L={L} /></div>))}
       </div>
     </div>
   );
 }
 // Граф: { c: [{ m, lane, par: [номер] }], br: [{ n, at, lane }], head } — main (полоса 0) внизу, старые коммиты слева.
-function GqGraph({ g, L, title }) {
+function GqGraph({ g, L, title, hl }) {
   const lanes = Math.max(1, ...g.c.map((x) => x.lane + 1));
   const W = 98, H = 50, padX = 52, top = 30;
   const w = padX * 2 + Math.max(0, g.c.length - 1) * W + 40;
@@ -730,6 +732,7 @@ function GqGraph({ g, L, title }) {
         }))}
         {g.c.map((x, i) => (
           <g key={i}>
+            {hl && gqL(x.m, L) === hl ? <circle cx={X(i)} cy={Y(x.lane)} r="17" fill="rgba(250, 79, 40, .18)" stroke="#FA4F28" strokeWidth="1.5" strokeDasharray="3 3" /> : null}
             <circle cx={X(i)} cy={Y(x.lane)} r="9" fill="#fff" stroke={x.lane === 0 ? '#FA4F28' : '#7C3AED'} strokeWidth="3" />
             {x.q ? <text x={X(i)} y={Y(x.lane) + 4} textAnchor="middle" className="gq-g-q">?</text> : null}
             <text x={X(i)} y={Y(x.lane) + 25} textAnchor="middle" className="gq-g-m">{cut(gqL(x.m, L))}</text>
@@ -787,7 +790,7 @@ function GqFile({ f }) {
 // Виды: ['h', текст] заголовок · ['sub', текст] серый · ['tabs', [имена], активная] · ['file', имя, commit] · ['dir', имя, commit]
 // · ['btn', текст, 'g'|'o'|'w'] · ['banner', текст, кнопка] · ['pill', текст, цвет] · ['dep', метка, состояние, ветка, commit]
 // · ['field', подпись, значение] · ['site', заголовок, текст] · ['err', текст] · ['note', текст] · ['row', текст, правое].
-function GqPage({ p, L }) {
+function GqPage({ p, L, hl }) {
   const T = (x) => { const v = gqL(x, L); return v === '___' ? <GqSlot /> : v; };
   const row = (r, i) => {
     const [k, a, b, c, d] = r;
@@ -809,7 +812,7 @@ function GqPage({ p, L }) {
     <div className="gq-br">
       <div className="gq-br-bar"><span className="gq-br-tab"><i />{T(p.tab) || 'GitHub'}</span></div>
       <div className="gq-br-tool"><span className="gq-br-url">{T(p.url) === '___' ? <GqSlot /> : T(p.url)}</span></div>
-      <div className="gq-br-b">{p.rows.map(row)}</div>
+      <div className="gq-br-b">{p.rows.map((r, i) => ((hl || []).indexOf(i) >= 0 ? <div key={i} className="gq-p-mark">{row(r, i)}</div> : row(r, i)))}</div>
     </div>
   );
 }
@@ -822,7 +825,7 @@ function GqVis({ q, L, ok }) {
     const f = aqFree(box.current); const el = inner.current;
     if (!f || !el) return;
     const parts = el.children.length;
-    el.style.zoom = '1'; el.removeAttribute('data-row'); el.removeAttribute('data-solo');
+    el.style.zoom = '1'; el.style.setProperty('--gqz', '1'); el.removeAttribute('data-row'); el.removeAttribute('data-solo');
     el.querySelectorAll('.gq-term-b, .gq-ed-b, .gq-br-b').forEach((b) => { b.style.maxHeight = ''; b.scrollTop = 0; });
     if (parts > 1 && f.width >= 600) el.setAttribute('data-row', '');
     const fit = () => Math.min((f.free - 4) / Math.max(1, el.scrollHeight), f.width / Math.max(1, el.scrollWidth));
@@ -844,16 +847,17 @@ function GqVis({ q, L, ok }) {
       z = Math.min(z, fit());
     }
     // места много — картинка крупнее (до 1.45): граф и короткий терминал не должны быть мелкими
-    el.style.zoom = String(Math.max(0.45, Math.min(1.45, Math.floor(z * 100) / 100)));
+    const zz = Math.max(0.45, Math.min(1.45, Math.floor(z * 100) / 100));
+    el.style.zoom = String(zz); el.style.setProperty('--gqz', String(zz));
   }, [tick, ok]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div ref={box} className="gq-vis">
       <div ref={inner} className="gq-in">
-        {term ? <GqTerm lines={term} L={L} fresh={fresh} /> : null}
+        {term ? <GqTerm lines={term} L={L} fresh={fresh} hl={q.hl && q.hl.t} /> : null}
         {q.file ? <GqFile f={q.file} /> : null}
-        {q.graph ? <GqGraph g={q.graph} L={L} title={q.graphTitle} /> : null}
+        {q.graph ? <GqGraph g={q.graph} L={L} title={q.graphTitle} hl={q.hl && q.hl.c} /> : null}
         {q.sides ? <GqSides s={q.sides} L={L} /> : null}
-        {q.page ? <GqPage p={q.page} L={L} /> : null}
+        {q.page ? <GqPage p={q.page} L={L} hl={q.hl && q.hl.p} /> : null}
       </div>
     </div>
   );
@@ -867,9 +871,11 @@ function gqAutoVis(list) {
 }
 const GQ_CSS = `
 .gq-vis { width: 100%; display: flex; justify-content: center; min-height: 0; }
-.gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; }
+.gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; padding: 8px 10px 12px; --gqr: calc(12px / var(--gqz, 1)); }
+/* углы окон на экране всегда 12 px, как у вариантов (картинка ужимается zoom'ом); тень короткая — её не обрезает рамка картинки теста (17.12.2026) */
+.gq-term, .gq-card, .gq-ed, .gq-br { border-radius: var(--gqr) !important; box-shadow: 0 3px 10px rgba(15, 23, 42, .10) !important; }
 .gq-in > .gq-term, .gq-in > .gq-br, .gq-in > .gq-ed { max-width: 540px; }
-.gq-in[data-row] { flex-direction: row; align-items: flex-start; }
+.gq-in[data-row] { flex-direction: row; align-items: stretch; }
 .gq-in[data-row] > * { flex: 0 1 auto; min-width: 0; }
 .gq-in[data-row] > .gq-term, .gq-in[data-row] > .gq-ed { flex: 0 1 auto; max-width: 480px; }
 .gq-in[data-solo] > :not(:first-child) { display: none; }
@@ -910,6 +916,8 @@ const GQ_CSS = `
 .gq-no { flex: none; width: 30px; text-align: right; color: #6E7681; }
 .gq-ln.is-ours { background: rgba(64, 200, 174, .22); } .gq-ln.is-theirs { background: rgba(64, 166, 255, .22); } .gq-ln.is-mid { background: rgba(255, 255, 255, .06); }
 .gq-ln.is-mark { box-shadow: inset 3px 0 0 #FA4F28; background: rgba(250, 79, 40, .16); }
+.gq-line.is-mark { margin: 0 -12px; padding: 0 12px 0 9px; border-left: 3px solid #FA4F28; background: rgba(250, 79, 40, .22); }
+.gq-p-mark { display: flex; flex-direction: column; border-radius: 8px; outline: 2px dashed #FA4F28; outline-offset: 3px; background: rgba(250, 79, 40, .08); }
 .gq-br { background: #fff; border: 1px solid #D9DEE7; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 26px rgba(15, 23, 42, .10); text-align: left; min-width: 280px; }
 .gq-br-bar { display: flex; padding: 6px 8px 0; background: #DEE1E6; }
 .gq-br-tab { display: inline-flex; align-items: center; gap: 6px; max-width: 220px; padding: 5px 12px; border-radius: 8px 8px 0 0; background: #fff; font: 500 11.5px/1.2 Inter, system-ui, sans-serif; color: #202124; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -941,7 +949,7 @@ const GQ_CSS = `
 .gq-p-err { padding: 14px 10px; text-align: center; font-weight: 700; font-size: 15px; color: #59636E; background: #F6F8FA; border-radius: 8px; }
 .gq-p-note { font-size: 12px; color: #59636E; padding: 6px 8px; border-left: 3px solid #D1D9E0; background: #F6F8FA; border-radius: 0 6px 6px 0; }
 .gq-p-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; } .gq-p-row b { font-weight: 600; }
-@media (max-width: 719px) { .gq-term-b { font-size: 13px; } .gq-ed-b { font-size: 12.5px; } }
+@media (max-width: 719px) { .gq-in { padding: 4px 3px 7px; } .gq-term-b { font-size: 13px; } .gq-ed-b { font-size: 12.5px; } }
 `;
 
 // ТЕСТЫ К ТЕМЕ 14 «Vercel: сайт из GitHub одним нажатием» (урок 7, часть 2 курса «Git и GitHub», 13.12.2026) — 5 вопросов.
@@ -964,13 +972,13 @@ const QS = [
       ok: 'Right! With GitHub you need no separate password, and Vercel sees the site repository by itself.', hint: 'Where is the site kept? Vercel must take it from there.', alt: 'Signing up for Vercel' } },
   { id: 'git-07q2t2', target: 'git-07q2', ptype: 'Git', tag: 'push-main', correct: 3,
     page: GQ_DEPS([['dep', 'Production', 'Building', 'main', 'Add contacts'], ['dep', 'Production', 'Ready', 'main', 'Add menu']]),
-    uz: { ctx: "Sayt Vercel'ga ulangan. Kodi main'da commit qilib, git push yozdi. Vercel'ga kirmadi.", q: "Sayt bilan nima bo'ladi?",
+    uz: { ctx: "Sayt Vercel'ga ulangan. Kodi main'da commit qilib, git push yozdi. Vercel'ga kirmadi.", q: "Faqat git push qilindi, Vercel ochilmadi. Sayt bilan nima bo'ladi?",
       opts: ["Deploy bosilmaguncha eski holicha qoladi", "Sayt bir necha kunga o'chib qoladi", "Faqat yangi Preview havolasi chiqadi", "O'zi yangilanadi: Building, keyin Ready"],
       ok: "To'g'ri! Ulash bir marta qilinadi. Keyin main'ga har bir push saytni o'zi yangilaydi.", hint: "Ro'yxatdagi yangi qatorga qarang. Uni kim qo'shdi — Kodimi yoki Vercel o'zimi?", alt: "Deployments ro'yxati" },
-    ru: { ctx: 'Сайт подключён к Vercel. Коди сделал commit в main и git push. В Vercel не заходил.', q: 'Что будет с сайтом?',
+    ru: { ctx: 'Сайт подключён к Vercel. Коди сделал commit в main и git push. В Vercel не заходил.', q: "Был только git push, Vercel не открывали. Что будет с сайтом?",
       opts: ["Останется старым, пока не нажать Deploy", "Сайт пропадёт на несколько дней", "Появится только новая ссылка Preview", "Обновится сам: Building, потом Ready"],
       ok: 'Верно! Подключают один раз. Потом каждый push в main обновляет сайт сам.', hint: 'Посмотри на новую строку в списке. Кто её добавил — Коди или сам Vercel?', alt: 'Список Deployments' },
-    en: { ctx: 'The site is connected to Vercel. Kodi committed on main and typed git push. He didn’t open Vercel.', q: 'What happens to the site?',
+    en: { ctx: 'The site is connected to Vercel. Kodi committed on main and typed git push. He didn’t open Vercel.', q: "Only git push, Vercel was not opened. What happens to the site?",
       opts: ["It stays old until someone presses Deploy", "The site goes down for a few days", "Only a new Preview link appears", "It updates itself: Building, then Ready"],
       ok: 'Right! You connect once. After that every push to main updates the site by itself.', hint: 'Look at the new row in the list. Who added it — Kodi or Vercel itself?', alt: 'The Deployments list' } },
   { id: 'git-07q2t3', target: 'git-07q2', ptype: 'Git', tag: 'preview', correct: 1,
@@ -986,23 +994,23 @@ const QS = [
       ok: 'Yes! Another branch gets its own Preview link. You look first, then add it to main.', hint: 'What label does the new row have: Production or Preview? From which branch?', alt: 'A Preview row' } },
   { id: 'git-07q2t4', target: 'git-07q2', ptype: 'Git', tag: 'no-push', correct: 0,
     w: ['menu'], pre: ['#hub:sayt', 'git remote add origin https://github.com/kodi/sayt.git', 'git push -u origin main', '#ed:aloqa', 'git add .', 'git commit -m "Add contacts"'], run: ['git status'],
-    uz: { ctx: "Kodi commit qildi, lekin push qilmadi.", q: "Vercel'dagi asosiy sayt qanday?",
+    uz: { ctx: "Kodi commit qildi, lekin push qilmadi.", q: "push qilinmasa, Vercel'dagi asosiy sayt qanday?",
       opts: ["Eski qoladi: Vercel GitHub'dagini ko'radi", "Vercel'dagi sayt darrov o'zi yangilanadi", "Yangi Preview havolasi chiqadi", "Sayt Vercel'dan o'chib qoladi"],
       ok: "To'g'ri! git status «ahead of 'origin/main' by 1 commit» deyapti: commit hali kompyuterda. push bo'lmasa, Vercel bilmaydi.", hint: "status'ni o'qing: «ahead … by 1 commit», ya'ni GitHub'dan bitta commit oldinda. Commit qayerda turibdi?", alt: "push qilinmagan commit" },
-    ru: { ctx: 'Коди сделал commit, но не сделал push.', q: 'Какой основной сайт на Vercel?',
+    ru: { ctx: 'Коди сделал commit, но не сделал push.', q: "Без push какой основной сайт на Vercel?",
       opts: ["Останется старым: Vercel видит GitHub", "Сайт на Vercel сразу обновится сам", "Появится новая ссылка Preview", "Сайт пропадёт с Vercel"],
       ok: 'Верно! git status говорит «ahead of origin/main by 1 commit»: commit пока на компьютере. Без push Vercel о нём не знает.', hint: "Прочитай status: «ahead … by 1 commit» — на один commit впереди GitHub. Где сейчас этот commit?", alt: 'Commit без push' },
-    en: { ctx: 'Kodi committed but didn’t push.', q: 'What is the main site on Vercel like?',
+    en: { ctx: 'Kodi committed but didn’t push.', q: "Without a push, what is the main site on Vercel like?",
       opts: ["It stays old: Vercel watches GitHub", "The Vercel site updates itself right away", "A new Preview link appears", "The site disappears from Vercel"],
       ok: 'Right! git status says “ahead of origin/main by 1 commit”: the commit is still on the computer. Without a push Vercel doesn’t know.', hint: "Read the status: “ahead … by 1 commit” means one commit ahead of GitHub. Where is that commit right now?", alt: 'A commit without a push' } },
   { id: 'git-07q2t5', target: 'git-07q2', ptype: 'Git', tag: 'connect', correct: 0, mono: true,
     page: { url: 'vercel.com/new', tab: 'New Project – Vercel', rows: [['h', 'Import Git Repository'], ['row', 'kodi / sayt', 'Import'], ['row', 'kodi / maktab', 'Import']] },
     opts: ['Add New → Project → Import → Deploy', 'Deploy → Import → Add New → Project', 'Import → Add New → Deploy → Project', 'Project → Deploy → Add New → Import'],
-    uz: { ctx: "Kodi Vercel'ga kirdi va saytini ulamoqchi.", q: "Qaysi tartib to'g'ri?",
+    uz: { ctx: "Kodi Vercel'ga kirdi va saytini ulamoqchi.", q: "Saytni Vercel'ga ulash tartibi qaysi?",
       ok: "To'g'ri! Yangi loyiha → GitHub'dagi saytni Import → sozlamani o'zgartirmay Deploy. Bu bir marta qilinadi.", hint: "Oldin yangi loyiha ochiladi, oxirida esa sayt internetga chiqariladi. Deploy qaysi qadam?", alt: "Import Git Repository sahifasi" },
-    ru: { ctx: 'Коди вошёл в Vercel и хочет подключить сайт.', q: 'Какой порядок правильный?',
+    ru: { ctx: 'Коди вошёл в Vercel и хочет подключить сайт.', q: "Какой порядок подключения сайта к Vercel?",
       ok: 'Верно! Новый проект → Import сайта из GitHub → Deploy без изменений настроек. Это делается один раз.', hint: 'Сначала создают проект, а в конце выкладывают сайт. Какой шаг — Deploy?', alt: 'Страница Import Git Repository' },
-    en: { ctx: 'Kodi signed in to Vercel and wants to connect his site.', q: 'Which order is right?',
+    en: { ctx: 'Kodi signed in to Vercel and wants to connect his site.', q: "Which order connects the site to Vercel?",
       ok: 'Right! New project → Import the site from GitHub → Deploy without changing settings. You do it once.', hint: 'First you make a new project, and at the end the site goes online. Which step is Deploy?', alt: 'The Import Git Repository page' } }
 ];
 

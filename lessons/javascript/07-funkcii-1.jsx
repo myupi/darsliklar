@@ -894,6 +894,16 @@ const ttsPlain = (s, lang) => {
   t = t.replace(/\bH (one|two|three|four|five|six)\b/g, (all, n) => 'h' + TTS_NUM[n])
     .replace(/\bH T M L\b/g, 'HTML').replace(/\bI M G\b/g, 'img').replace(/\bS R C\b/g, 'src')
     .replace(/\bU L\b/g, 'ul').replace(/\bO L\b/g, 'ol').replace(/\bL I\b/g, 'li');
+  // 15.12.2026: квадратные скобки кода (inv[1], team[i].name, NodeList []) сервис озвучки принимает за теги эмоций
+  // и не озвучивает реплику — в голос они уходят словами, на экране код прежний.
+  if (/[\[\]]/.test(t)) {
+    const QB = { uz: [' kvadrat qavsda ', "bo'sh kvadrat qavs", ' nuqta '], ru: [', в квадратных скобках ', 'пустые квадратные скобки', ' точка '], en: [', in square brackets ', 'empty square brackets', ' dot '] }[lang] || [' ', '', ' '];
+    for (let k = 0; k < 3 && /\[[^\[\]]*\]/.test(t); k += 1) {
+      t = t.replace(/\[\s*\]/g, ' ' + QB[1] + ' ').replace(/\[([^\[\]]+)\](?=\.[A-Za-z_])\./g, (all, x) => QB[0] + x.trim() + QB[2])
+        .replace(/\[([^\[\]]+)\]/g, (all, x) => QB[0] + x.trim() + ' ');
+    }
+    t = t.replace(/[\[\]]/g, ' ').replace(/ ,/g, ',');
+  }
   // 25.11.2026 (v4 turbo): узбекское «HTML» — как в разборе «Голос Коди» (имя файла index.html не трогаем).
   if (lang === 'uz') t = t.replace(/(^|[^.\w/<])HTML(?![\w.])/gi, '$1eych-ti-em-el');
   // 09.12.2026: ☰ — словами («кнопка ☰» → «кнопка меню»), эмодзи — прочь (swapTtsSymbols в tools/build-canon.mjs).
@@ -7481,6 +7491,13 @@ const C = {
     ok: L3("Ajoyib! Funksiyangiz {n} marta chaqirildi va har safar butun blok bajarildi. O'yinimda endi sizning voqeangiz bor!",
  'Отлично! Вызовов было {n}, и каждый раз блок выполнился целиком. Теперь в моей игре есть твоё событие!',
  'Excellent! Your function was called {n} times, and the whole block ran every time. Now my game has your event!'),
+    // 15.12.2026: варианты на 2–5 вызовов целыми фразами — на платформе звучит только записанная фраза.
+    okN: [
+      L3("Ajoyib! Funksiyangiz ikki marta chaqirildi va har safar butun blok bajarildi. O'yinimda endi sizning voqeangiz bor!", 'Отлично! Вызовов было два, и каждый раз блок выполнился целиком. Теперь в моей игре есть твоё событие!', 'Excellent! Your function was called two times, and the whole block ran every time. Now my game has your event!'),
+      L3("Ajoyib! Funksiyangiz uch marta chaqirildi va har safar butun blok bajarildi. O'yinimda endi sizning voqeangiz bor!", 'Отлично! Вызовов было три, и каждый раз блок выполнился целиком. Теперь в моей игре есть твоё событие!', 'Excellent! Your function was called three times, and the whole block ran every time. Now my game has your event!'),
+      L3("Ajoyib! Funksiyangiz to'rt marta chaqirildi va har safar butun blok bajarildi. O'yinimda endi sizning voqeangiz bor!", 'Отлично! Вызовов было четыре, и каждый раз блок выполнился целиком. Теперь в моей игре есть твоё событие!', 'Excellent! Your function was called four times, and the whole block ran every time. Now my game has your event!'),
+      L3("Ajoyib! Funksiyangiz besh marta chaqirildi va har safar butun blok bajarildi. O'yinimda endi sizning voqeangiz bor!", 'Отлично! Вызовов было пять, и каждый раз блок выполнился целиком. Теперь в моей игре есть твоё событие!', 'Excellent! Your function was called five times, and the whole block ran every time. Now my game has your event!')
+    ],
     okMany: L3("Ajoyib! Funksiyangiz ko'p marta chaqirildi va har safar butun blok bajarildi. O'yinimda endi sizning voqeangiz bor!",
  'Отлично! Вызовов много, и каждый раз блок выполнился целиком. Теперь в моей игре есть твоё событие!',
  'Excellent! Your function was called many times, and the whole block ran every time. Now my game has your event!')
@@ -8214,7 +8231,7 @@ function GoalCard({ goal, n, total, done, doneText }) {
 }
 // Какие поля текстов озвучиваются (как в уроках 11–12; новые поля текста — добавить сюда).
 Object.assign(SPOKEN, { steps: 1, help: 1, hints: 1, msgs: 1, ok: 1, right: 1, no: 1, why: 1, fixNo: 1, wrongLine: 1, below: 1, hint1: 1, hint2: 1, hint3: 1, hint3Line: 1, miss: 1,
-  two: 1, riddle: 1, wrong: 1, wrongLine5: 1, belowRt: 1, fnOk: 1, r2say: 1, r3say: 1, hint3None: 1, hintLit: 1, swap: 1, okMany: 1, cm: 1, litWhy: 1 });
+  two: 1, riddle: 1, wrong: 1, wrongLine5: 1, belowRt: 1, fnOk: 1, r2say: 1, r3say: 1, hint3None: 1, hintLit: 1, swap: 1, okMany: 1, okN: 1, cm: 1, litWhy: 1 });
 Object.assign(NOT_SPOKEN_IN, { rounds: { goal: 1, example: 1 } });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -13975,7 +13992,7 @@ function S9({ p }) {
   const [runN, setRunN] = useState(0);
   const [flags, setFlags] = useState(solved ? { name: true, calls: true, noErr: true } : null);
   const A = useTraceAnim(tr, runN);
-  const okText = (n) => (n > 5 ? c.okMany : fillL(c.ok, { n: n }));
+  const okText = (n) => (n > 5 ? c.okMany : (c.okN[n - 2] || fillL(c.ok, { n: n })));
   const [okNow, setOkNow] = useState(pr0 ? okText(pr0.calls) : c.ok);
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? okNow : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);

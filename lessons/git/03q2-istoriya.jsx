@@ -10591,17 +10591,19 @@ function GPage({ files, url, cls, title, empty, h, ci = true }) {
   const fr = useRef(null);
   const [k, setK] = useState(1);
   const [ht, setHt] = useState(h || 220);
-  const W = 460;
+  // страница шириной 460 и уже — уменьшается; в окне шире — сама растягивается во всю ширину окна (19.12.2026)
+  const [W, setW] = useState(460);
   const doc = files && (files['index.html'] || (ci && Object.keys(files).some((k) => k.toLowerCase() === 'index.html'))) ? gkSrcdoc(files, ci) : null;
   useLayoutEffect(() => {
     const el = wrap.current; if (!el) return undefined;
-    const fit = () => setK(Math.min(1, (el.clientWidth || W) / W));
+    const fit = () => { const cw = el.clientWidth || 460; setW(Math.max(460, cw)); setK(Math.min(1, cw / 460)); };
     fit();
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
     if (ro) ro.observe(el);
     return () => ro && ro.disconnect();
   }, []);
-  const onLoad = () => { try { const d = fr.current.contentDocument; setHt(Math.min(520, Math.max(120, d.documentElement.scrollHeight))); } catch (e) { /* без доступа */ } };
+  const onLoad = () => { try { const d = fr.current.contentDocument; d.documentElement.style.overflowX = 'hidden'; setHt(Math.min(520, Math.max(120, d.documentElement.scrollHeight))); } catch (e) { /* без доступа */ } };
+  useEffect(() => { const t = setTimeout(() => { if (fr.current) onLoad(); }, 30); return () => clearTimeout(t); }, [W]); // eslint-disable-line react-hooks/exhaustive-deps
   const ttl = title || ((files && (files['index.html'] || []).join('\n').match(/<title>([^<]*)<\/title>/) || [])[1]) || 'Kodi';
   return (
     <PaperBrowser title={ttl} url={url || 'index.html'} short cls={'gk-br' + (cls ? ' ' + cls : '')}>
@@ -11641,7 +11643,7 @@ const SCREENS = gkScreens([
     view: (term) => <Z term={term} /> },
   { id: 's2', code: 'PREDICT', kind: 'predict', log: 'predict-restore', view: (term, ph) => <Z term={term} typed={ph.typed} page={false} />,
     rounds: [
-      { init: W(BROKE), cmd: 'git restore index.html', a: 2, q: P('Tarixda 4 ta doiracha. restore dan keyin nechta qoladi?', 'В «Tarix» 4 кружка. Сколько останется после restore?', 'Tarix has 4 circles. How many after restore?'),
+      { init: W(BROKE), cmd: 'git restore index.html', a: 2, q: P('Tarixda 4 ta doiracha. restore dan keyin nechta qoladi?', 'В «Истории» 4 кружка. Сколько останется после restore?', 'History has 4 circles. How many after restore?'),
         opts: [P('3 ta', '3', '3'), P('0 ta', '0', '0'), P('4 ta', '4', '4'), P('5 ta', '5', '5')] },
       { init: W((S) => GOODP(BROKE(S)), "# index.html: link o'chdi, yangi abzats qo'shildi"), cmd: 'git restore index.html', a: 3,
         q: P("index.html'da ikki o'zgarish: buzuq va yaxshi. restore'dan keyin-chi?", 'В index.html две правки: плохая и хорошая. А после restore?', 'index.html has two changes: a bad one and a good one. After restore?'),
@@ -15037,6 +15039,42 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .g1-def b { flex: none; font-family: var(--r-mono, ui-monospace, monospace); font-weight: 700; color: #FA4F28; }
 @keyframes g1DefIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .r28 .g1-def { animation: none; } }
+/* Ровность сцен (17.12.2026, заказчик: окна и карточки разной высоты и ширины — «исправь везде в гит и гитхабе»).
+   Рядом: окно сайта и колонка — один верх и один низ; друг под другом: одни края; карточки — во всю ширину своего блока. */
+.r28 .kz-scene.g1-scene { align-items: stretch; align-content: center; }
+.r28 .kz-scene.g1-scene > .g1-br { max-width: none; align-self: stretch; display: flex; flex-direction: column; }
+.r28 .kz-scene.g1-scene > .g1-br .kz-br-body { flex: 1 1 auto !important; display: flex; flex-direction: column; }
+.r28 .kz-scene.g1-scene > .g1-br .kz-br-page { flex: 1 1 auto; display: flex; flex-direction: column; }
+.r28 .kz-scene.g1-scene > .g1-br .g1-site { flex: 1 1 auto; }
+.r28 .kz-scene.g1-scene > .g1-tx, .r28 .kz-scene.g1-scene > .g1-fold { display: flex; flex-direction: column; justify-content: center; }
+.r28 .kz-scene.g1-scene > .g1-col > .g1-opts { flex: 1 1 auto; grid-auto-rows: 1fr; }
+.r28 .kz-scene.g1-scene.is-one > .g1-br { max-width: 560px; }
+/* S6: версии — четыре карточки во всю ширину «Tarix», сразу над ней */
+.r28 .kz-scene.g1-scene.is-order { align-content: center; align-items: start; gap: 14px; }
+.r28 .kz-scene.g1-scene.is-order > .g1-pool { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; min-height: 0; }
+.r28 .kz-scene.g1-scene.is-order > .g1-pool .g1-thumb { width: 100%; max-width: none; }
+.r28 .kz-scene.g1-scene.is-order > .g1-pool .g1-thumb .g1-site.is-mini { zoom: 1.25; min-height: 104px; }
+/* S7: компьютер и GitHub одной высоты */
+.r28 .kz-scene.g1-two { align-items: stretch; }
+.r28 .kz-scene.g1-two > .g1-arrow { align-self: center; }
+/* S8: вопрос и кнопки одной ширины, кнопки крупнее */
+.r28 .kz-scene.g1-quiz > .g1-q, .r28 .kz-scene.g1-quiz > .g1-qb { width: min(100%, 560px); max-width: none; box-sizing: border-box; }
+.r28 .g1-qk { padding: 18px 12px; gap: 10px; }
+.r28 .g1-qk .g1-laptop, .r28 .g1-qk .g1-cloud { width: 84px; height: 52px; }
+.r28 .g1-qk b { font-size: 20px; }
+@media (max-width: 1023px) and (orientation: portrait), (max-width: 759px) {
+  .r28 .kz-scene.g1-scene { align-items: start; }
+  .r28 .kz-scene.g1-scene > .g1-br { max-width: none !important; width: 100%; justify-self: stretch; }
+  .r28 .kz-scene.g1-scene > .g1-col > .g1-opts { grid-auto-rows: auto; }
+}
+@media (max-width: 759px) {
+  .r28 .kz-scene.g1-scene.is-order > .g1-pool { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .r28 .kz-scene.g1-scene.is-order > .g1-pool .g1-thumb .g1-site.is-mini { zoom: 1; min-height: 80px; }
+  .r28 .kz-scene.g1-two > .g1-plat { width: 100%; box-sizing: border-box; }
+  .r28 .g1-qk { padding: 12px 8px; }
+  .r28 .g1-qk .g1-laptop, .r28 .g1-qk .g1-cloud { width: 64px; height: 40px; }
+}
+.r28 .g1-opt { align-items: center; }
 /* =============================================================================
    КУРС «GIT И GITHUB» — общие части (12.12.2026): терминал VS Code, дерево папок, граф commit, страница сайта, редактор,
    варианты ответа, карточки порядка, чек-лист, «верно или нет». Облик «Редактор»: стол в точку, оранжевый CoddyCamp.
@@ -15377,6 +15415,77 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .kz-scene.gk-scene:has(> .gk-wide > .gh-fit) > .gk-opts { width: min(100%, 1180px); }
 }
 @media (min-width: 761px) { .r28 .gk-cfw > .gk-cf { align-self: stretch; flex: 1 1 auto; } }
+/* Ровность сцен всего курса (17.12.2026, заказчик: окна и карточки разной высоты и ширины — «исправь везде в гит и гитхабе»).
+   Проверка — node tools/gitkit/test/even-check.mjs: в ряду — один верх и низ, друг под другом — одни края. */
+@media (min-width: 761px) {
+  /* окно сайта в колонке — во всю ширину колонки; последнее окно колонки доходит до её низа */
+  .r28 .gk-col > .gk-br { width: 100%; max-width: none !important; align-self: stretch; }
+  .r28 .kz-scene.gk-scene > .gk-col > :last-child:not(.gk-tree) { flex: 1 1 auto; }
+  .r28 .kz-scene.gk-scene > .gk-col > .gk-br:last-child { display: flex; flex-direction: column; }
+  .r28 .kz-scene.gk-scene > .gk-col > .gk-br:last-child .kz-br-body { flex: 1 1 auto !important; display: flex; flex-direction: column; min-height: 0; }
+  .r28 .kz-scene.gk-scene > .gk-col > .gk-br:last-child .kz-br-page { flex: 1 1 auto; min-height: 0; }
+  .r28 .kz-scene.gk-scene > .gk-col > .gh-frame:last-child, .r28 .kz-scene.gk-scene > .gk-col > .gk-graph:last-child { display: flex; flex-direction: column; }
+  /* своё задание: терминал и кнопки слева, колонка справа — на всю высоту обоих */
+  .r28 .kz-scene.gk-scene.gk-own:has(> .gk-term):has(> .gk-own-side:not(.is-wide)):has(> :not(.gk-term):not(.gk-own-side):not(.gk-dots)) { grid-template-rows: 1fr auto; flex: 0 1 auto; min-height: 0; height: auto; margin-block: auto; }
+  .r28 .kz-scene.gk-scene.gk-own:has(> .gk-own-side:not(.is-wide)) > .gk-term { grid-column: 1; grid-row: 1; }
+  .r28 .kz-scene.gk-scene.gk-own:has(> .gk-term) > .gk-own-side:not(.is-wide) { grid-column: 1; grid-row: 2; }
+  .r28 .kz-scene.gk-scene.gk-own:has(> .gk-term):has(> .gk-own-side:not(.is-wide)) > :not(.gk-term):not(.gk-own-side):not(.gk-dots) { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; }
+  /* выводы уроков: терминал и колонка одной высоты, последнее окно колонки — до её низа */
+  .r28 .gk-endv { align-items: stretch; }
+  .r28 .gk-endv > .gk-col > :last-child { flex: 1 1 auto; }
+  /* сравнение двух окон (детектив урока 11) — во всю сцену, окна одной высоты */
+  .r28 .kz-scene.gk-scene > .gk-col.g11-det:only-child, .r28 .kz-scene.gk-scene > .gk-col.g11-det:first-child:last-child { grid-column: 1 / -1; }
+  .r28 .g11-two { align-items: stretch; }
+  .r28 .g11-two > div > .gk-br { width: 100%; max-width: none !important; align-self: stretch; }
+  .r28 .g11-two > div > .gk-br { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .r28 .g11-two > div > .gk-br .kz-br-body { flex: 1 1 auto !important; }
+  /* финал, конфликт: редактор и терминал сверху, карта и история — одной строкой во всю ширину */
+  .r28 .kz-scene.gk-scene:has(> .gk-cfw):has(> .gk-term) > .gk-col { grid-column: 1 / -1; flex-direction: row; align-items: stretch; }
+  .r28 .kz-scene.gk-scene:has(> .gk-cfw):has(> .gk-term) > .gk-col > * { flex: 1 1 0; min-width: 0; }
+}
+/* кнопки под терминалом — во всю ширину терминала, поровну */
+.r28 .gk-acts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.r28 .gk-acts > .gk-act { width: 100%; justify-content: center; text-align: center; white-space: normal; }
+/* строка ввода: длинное приглашение не выталкивает поле и Enter за край — они переносятся вниз */
+.r28 .gk-row.is-in { flex-wrap: wrap; white-space: normal; }
+.r28 .gk-row.is-in > .gk-in { flex: 1 1 110px; width: 0; min-width: 110px; }
+/* карточки «по порядку» — во всю ширину окон под ними */
+@media (min-width: 761px) { .r28 .kz-scene.gk-scene > .gk-ord .gk-ord-pool > * { flex: 1 1 auto; justify-content: center; text-align: center; } }
+/* терминал рядом с колонкой — до низа ряда; карта станций над окном — во всю ширину колонки (17.12.2026) */
+@media (min-width: 761px) {
+  .r28 .kz-scene.gk-scene > .gk-term { align-self: stretch; }
+  .r28 .kz-scene.gk-scene > .gk-col > .g14-map { align-self: stretch; }
+}
+/* два окна детектива — одной высоты и на телефоне */
+@media (max-width: 760px) {
+  .r28 .g11-two { align-items: stretch; }
+  .r28 .g11-two > div > .gk-br { width: 100%; max-width: none !important; flex: 1 1 auto; display: flex; flex-direction: column; }
+  .r28 .g11-two > div > .gk-br .kz-br-body { flex: 1 1 auto !important; }
+}
+/* пустой блок «своего задания» не занимает строку — иначе под терминалом щель */
+.r28 .kz-scene.gk-scene > .gk-own-side:empty { display: none; }
+.r28 .kz-scene.gk-scene.gk-own:has(> .gk-own-side:empty) > .gk-term { grid-row: 1 / -1; }
+@media (max-width: 760px) { .r28 .kz-scene.gk-scene > .gk-col > .g14-map { align-self: stretch; } }
+/* вывод урока: одно окно над плашками — во всю ширину плашек, а не в первой колонке (19.12.2026, заказчик:
+   «yo centered bo'lsin, yo width full bo'lsin parent divga nisbatan») */
+.r28 .gk-endv > :only-child { grid-column: 1 / -1; }
+.r28 .gk-endv > .gk-col.gk-wide > * { width: 100%; max-width: none; align-self: stretch; }
+/* много плашек итога (финал — 7) — на компьютере в две колонки, чтобы окно сайта над ними помещалось целиком */
+@media (min-width: 761px) {
+  .r28 .kz-scene.gk-end > .gk-roles:has(> :nth-child(5)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .r28 .kz-scene.gk-end > .gk-roles:has(> :nth-child(5)) > .kz-role { margin: 0; }
+  .r28 .kz-scene.gk-end:has(> .gk-roles > :nth-child(5)) > .gk-endv { max-height: 52dvh; }
+  .r28 .kz-scene.gk-end:has(> .gk-roles > :nth-child(5)) > .gk-endv > * { max-height: 52dvh; }
+}
+/* одно окно в сцене (без соседа справа) — во всю ширину сцены, как варианты под ним, а не в левой половине (19.12.2026) */
+@media (min-width: 761px) {
+  .r28 .kz-scene.gk-scene:not(:has(> :not(.gk-dots, .gk-opts, .gk-ord, .gk-own-side, .gk-acts) ~ :not(.gk-dots, .gk-opts, .gk-ord, .gk-own-side, .gk-acts))) > :not(.gk-dots, .gk-opts, .gk-ord, .gk-own-side, .gk-acts) { grid-column: 1 / -1; }
+}
+/* пустая колонка справа (результат появится после ответа) не держит половину сцены — окно слева во всю ширину */
+.r28 .kz-scene.gk-scene > .gk-col:empty { display: none; }
+@media (min-width: 761px) {
+  .r28 .kz-scene.gk-scene:has(> .gk-col:empty):not(:has(> :not(.gk-dots, .gk-opts, .gk-ord, .gk-own-side, .gk-acts, .gk-col:empty) ~ :not(.gk-dots, .gk-opts, .gk-ord, .gk-own-side, .gk-acts, .gk-col:empty))) > :not(.gk-dots, .gk-opts, .gk-ord, .gk-own-side, .gk-acts) { grid-column: 1 / -1; }
+}
 
 
 `;

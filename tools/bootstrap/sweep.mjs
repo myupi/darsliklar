@@ -64,7 +64,7 @@ const MEASURE = (kb) => `(() => {
   if (${kb} && field) {
     if (fr.bottom > H + 1) out.push('поле под клавиатурой ' + Math.round(fr.bottom - H) + 'px');
     if (fr.top < -1) out.push('поле выше экрана');
-    const btn = [...document.querySelectorAll('.kz-row .kz-btn.is-coral, .kz-ready-row button, .kz-sheet-body > .kz-row button, .cp-keys .key-go')].find((x) => x.offsetHeight > 0);
+    const btn = [...document.querySelectorAll('.kz-row .kz-btn.is-coral, .kz-ready-row button, .kz-sheet-body > .kz-row button, .cp-keys .key-go, .r28 .keys > .key-go')].find((x) => x.offsetHeight > 0);   /* .keys > .key-go — запуск в уроках JS (11.12.2026) */
     if (btn) { const r = btn.getBoundingClientRect(); if (r.bottom > H + 1) out.push('кнопка проверки под клавиатурой ' + Math.round(r.bottom - H) + 'px'); }
   }
   return res;

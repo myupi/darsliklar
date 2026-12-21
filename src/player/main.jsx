@@ -159,8 +159,9 @@ async function boot() {
   }
   // «Подготовленная озвучка JSX»: объявление реплик урока — эмуляции useAudio ({ speechId }).
   if (mod.LESSON_AUDIO) configureRuntime({ lessonAudio: mod.LESSON_AUDIO });
-  const props = { studentName: name, lang, ttsApiBase, onFinished };
-  if (start !== null) { props.startAt = start; props.startScreen = start; }
+  // onEvent и initialScreenIdx — пропсы платформы для уроков ZIP v2 (контракт Junior, 03.12.2026); прочие уроки их не читают.
+  const props = { studentName: name, lang, ttsApiBase, onFinished, onEvent: (ev) => emit('onEvent', ev) };
+  if (start !== null) { props.startAt = start; props.startScreen = start; props.initialScreenIdx = start; }
   // Тест (вид «тест»): кнопку «Tekshirish» держит платформа — плеер рисует её сам (QuizShell).
   const isTest = (found && found.lesson.kind === 'test') || /(^|\/)\d+t\d/.test(file);
   emit('loaded', { file, ms: Math.round(performance.now() - t0), component: Lesson.name || 'Lesson', props: isTest ? ['lang', 'mode', 'onReady', 'registerCheck', 'onSubmit'] : Object.keys(props) });

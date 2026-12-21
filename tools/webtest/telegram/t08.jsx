@@ -1,0 +1,67 @@
+// ТЕСТЫ К ТЕМЕ 8 «Кнопки меню и ключевые слова» (урок 4, часть 2 курса «Telegram-бот», 16.12.2026) — 5 вопросов.
+// Тема: кнопка внизу чата привязана к готовой команде и отправляет своё слово (ключевое слово); путь Custom Commands →
+// Config. Main Menu → + Add Menu Item; бот отвечает только на точное слово (с учётом регистра — сверено вживую 16.12.2026);
+// пост сам приходит всем подписчикам; BotFather — вид, конструктор — ответы. Верные ответы: A, C, B, D, A.
+const SLUG = 'menyu-bota';
+const TQ_FR = { name: 'Robot klubi', pic: 'robot', sub: { uz: "do'stingiz ko'radi", ru: 'видит друг', en: 'your friend sees' } };
+const TQ_PRICE = { t: { uz: "Kurs narxi: oyiga 300 000 so'm. Birinchi dars bepul!", ru: 'Цена курса: 300 000 сумов в месяц. Первое занятие бесплатно!', en: 'Course price: 300,000 sum a month. The first class is free!' } };
+const TQ_KB8 = [[{ uz: 'Narxlar', ru: 'Цены', en: 'Prices' }, { uz: 'Jadval', ru: 'Расписание', en: 'Schedule' }]];
+const QS = [
+  { id: 'telegram-04q2t1', target: 'telegram-04q2', ptype: 'Telegram', hl: { k: [[0, 0]] }, tag: 'keyword-button', correct: 0,
+    chat: Object.assign({}, TQ_FR, { msgs: [{ t: { uz: "Salom! Men Robot klubi botiman.", ru: 'Привет! Я бот Робот-клуба.', en: 'Hi! I’m the Robot club bot.' } }, { me: true, t: '___', real: { t: { uz: 'Narxlar', ru: 'Цены', en: 'Prices' } } }], kb: TQ_KB8 }),
+    uz: { ctx: "Narxlar tugmasi /narx buyrug'iga bog'langan.", q: "Do'stingiz Narxlar tugmasini bossa nima bo'ladi?",
+      opts: ["Chatga «Narxlar» ketadi, bot /narx javobini beradi", "Narxlar yozilgan sayt Telegram ichida ochiladi", "Botning hamma buyruqlari ro'yxati ochiladi", "Bot egasiga xabar boradi va u o'zi javob yozadi"],
+      ok: "To'g'ri! Tugma o'z so'zini yuboradi, bot uni taniydi. Bunday so'z kalit so'z deyiladi.", hint: "Pastdagi tugma bosilganda chatga nima ketadi? Bot unga qanday javob beradi?", alt: "Pastida Narxlar tugmasi bor chat" },
+    ru: { ctx: "Кнопка «Цены» привязана к команде /narx.", q: "Что будет, если друг нажмёт кнопку «Цены»?",
+      opts: ['В чат уйдёт слово «Цены», бот даст ответ /narx', 'Внутри Telegram откроется сайт с ценами', 'Откроется список всех команд бота', 'Хозяину придёт сообщение, и он ответит сам'],
+      ok: 'Верно! Кнопка отправляет своё слово, бот его узнаёт. Такое слово называют ключевым.', hint: 'Что уходит в чат, когда жмут кнопку внизу? Как бот на это отвечает?', alt: 'Чат с кнопкой «Цены» внизу' },
+    en: { ctx: "The Prices button is linked to the /narx command.", q: "What happens if your friend taps Prices?",
+      opts: ['The word "Prices" goes to the chat, the bot gives the /narx reply', 'A website with prices opens inside Telegram', 'A list of all the bot’s commands opens', 'The owner gets a message and answers personally'],
+      ok: 'Right! The button sends its word, and the bot recognises it. Such a word is called a keyword.', hint: 'What goes to the chat when a bottom button is tapped? How does the bot reply?', alt: 'A chat with a Prices button at the bottom' } },
+  { id: 'telegram-04q2t2', target: 'telegram-04q2', ptype: 'Telegram', hl: { kb: true }, tag: 'add-menu-item', correct: 2,
+    chat: { name: 'Robot klubi', pic: 'robot', sub: { uz: 'Siz — egasi', ru: 'Ты — хозяин', en: 'You are the owner' }, msgs: [], kb: [['Create Command'], ['Config. Main Menu', 'Go Back']] },
+    uz: { ctx: "Siz Custom Commands ichidasiz.", q: "Chat pastiga «Jadval» tugmasini qanday qo'shasiz?",
+      opts: ["Create Command → Jadval → Save", "BotFather → /setcommands → Jadval", "Config. Main Menu → + Add Menu Item → /jadval → Jadval", "Send New Post → Jadval → Send"],
+      ok: "Ha! Tugma tayyor buyruqqa bog'lanadi: oldin buyruqni tanlaymiz, keyin tugma nomini yozamiz.", hint: "Chat pastidagi tugmalar Config. Main Menu'da sozlanadi. Keyin nima qo'shamiz?", alt: "Custom Commands ichidagi tugmalar" },
+    ru: { ctx: "Ты внутри Custom Commands.", q: "Как добавить внизу чата кнопку «Расписание»?",
+      opts: ["Create Command → Расписание → Save", "BotFather → /setcommands → Расписание", "Config. Main Menu → + Add Menu Item → /jadval → Расписание", "Send New Post → Расписание → Send"],
+      ok: 'Да! Кнопка привязывается к готовой команде: сначала выбираем команду, потом пишем название кнопки.', hint: 'Кнопки внизу чата настраивают в Config. Main Menu. Что добавляем дальше?', alt: 'Кнопки внутри Custom Commands' },
+    en: { ctx: "You are inside Custom Commands.", q: "How do you add a Schedule button under the chat?",
+      opts: ["Create Command → Schedule → Save", "BotFather → /setcommands → Schedule", "Config. Main Menu → + Add Menu Item → /jadval → Schedule", "Send New Post → Schedule → Send"],
+      ok: 'Yes! A button is linked to a ready command: first pick the command, then write the button title.', hint: 'Bottom buttons are set up in Config. Main Menu. What do we add next?', alt: 'Buttons inside Custom Commands' } },
+  { id: 'telegram-04q2t3', target: 'telegram-04q2', ptype: 'Telegram', hl: { m: [0] }, tag: 'exact-keyword', correct: 1,
+    chat: Object.assign({}, TQ_FR, { msgs: [{ me: true, t: { uz: 'narxlar', ru: 'цены', en: 'prices' } }], kb: TQ_KB8 }),
+    rules: { rows: [['/narx', { uz: 'kurs narxi', ru: 'цена курса', en: 'course price' }], [{ uz: 'Narxlar', ru: 'Цены', en: 'Prices' }, { uz: 'kurs narxi', ru: 'цена курса', en: 'course price' }]] },
+    uz: { ctx: "Do'stingiz tugmani bosmadi, so'zni o'zi yozdi.", q: "Bot kichik harfli «narxlar» so'ziga narxni aytadimi?",
+      opts: ["Ha: katta va kichik harfning farqi yo'q", "Yo'q: so'z harfma-harf bir xil bo'lishi kerak", "Ha, lekin bir necha daqiqadan keyin", "Yo'q: kalit so'zlar faqat bot egasida ishlaydi"],
+      ok: "To'g'ri! Bot faqat aniq so'zga javob beradi. Shuning uchun tugmani bosgan qulay: so'z o'zi to'g'ri ketadi.", hint: "Qoidalardagi so'z bilan do'stingiz yozganini solishtiring. Birinchi harf bir xilmi?", alt: "Do'st so'zni o'zi yozdi" },
+    ru: { ctx: "Друг не нажал кнопку, а написал слово сам.", q: "Назовёт ли бот цену на «цены» с маленькой буквы?",
+      opts: ["Да: заглавная или строчная — без разницы", "Нет: слово должно совпасть до буквы", "Да, но через несколько минут", "Нет: ключевые слова работают только у хозяина"],
+      ok: 'Верно! Бот отвечает только на точное слово. Поэтому удобнее нажать кнопку: слово уйдёт само и без ошибок.', hint: 'Сравни слово из правил и то, что написал друг. Первая буква одинаковая?', alt: 'Друг сам написал слово' },
+    en: { ctx: "Your friend didn’t tap the button but typed the word.", q: 'Will the bot tell the price for "prices" in small letters?',
+      opts: ["Yes: capital or small letters don’t matter", "No: the word must match letter for letter", "Yes, but after a few minutes", "No: keywords work only for the bot owner"],
+      ok: 'Right! The bot answers only the exact word. That’s why tapping the button is easier: the word goes right by itself.', hint: 'Compare the word in the rules with what your friend typed. Is the first letter the same?', alt: 'The friend typed the word' } },
+  { id: 'telegram-04q2t4', target: 'telegram-04q2', ptype: 'Telegram', hl: { m: [1] }, tag: 'post-arrives', correct: 3,
+    chat: { name: 'Robot klubi', pic: 'robot', sub: { uz: 'Siz — egasi', ru: 'Ты — хозяин', en: 'You are the owner' }, msgs: [
+      { me: true, t: { uz: "Shanba kuni klubda robotlar musobaqasi! Hammani taklif qilamiz.", ru: 'В субботу в клубе соревнование роботов! Приглашаем всех.', en: 'A robot contest at the club on Saturday! Everyone is welcome.' } },
+      { me: true, t: 'Send Post to Subscribers' }] },
+    uz: { ctx: "Send New Post orqali post yubordingiz.", q: "Bugun botga yozmagan do'stingiz postni oladimi?",
+      opts: ["Yo'q: bot faqat savolga javob beradi", "Faqat /start'ni qaytadan bosgan bo'lsa", "Faqat bugun botga biror narsa yozgan bo'lsa", "Ha: post hamma obunachilarga o'zi keladi"],
+      ok: "Aynan! Buyruq so'ralganda javob beradi, post esa o'zi keladi. START bosgan har kim obunachi.", hint: "Buyruq bilan post qanday farq qiladi? Kim obunachi bo'ladi?", alt: "Egasi post yubordi" },
+    ru: { ctx: "Ты отправил пост через Send New Post.", q: "Получит ли пост друг, который сегодня не писал боту?",
+      opts: ["Нет: бот только отвечает на вопросы", "Только если снова нажмёт /start", "Только если сегодня что-то писал боту", "Да: пост сам приходит всем подписчикам"],
+      ok: 'Именно! Команда отвечает, когда спросят, а пост приходит сам. Каждый, кто нажал START, — подписчик.', hint: 'Чем пост отличается от команды? Кто становится подписчиком?', alt: 'Хозяин отправил пост' },
+    en: { ctx: "You sent a post with Send New Post.", q: "Will a friend who hasn’t written today get the post?",
+      opts: ["No: the bot only answers questions", "Only if they press /start again", "Only if they wrote to the bot today", "Yes: the post comes to all subscribers by itself"],
+      ok: 'Exactly! A command answers when asked, a post comes by itself. Everyone who tapped START is a subscriber.', hint: 'How is a post different from a command? Who becomes a subscriber?', alt: 'The owner sent a post' } },
+  { id: 'telegram-04q2t5', target: 'telegram-04q2', ptype: 'Telegram', tag: 'botfather-or-builder', correct: 0,
+    uz: { ctx: "Butun kursni eslaymiz.", q: "Chat pastidagi tugmalar va obunachilarga post qayerda sozlanadi?",
+      opts: ["Konstruktorda (Manybot)", "BotFather'da, /setcommands bilan", "Telegram sozlamalarida, Til bo'limida", "Har bir obunachining o'z chatida"],
+      ok: "To'g'ri! Konstruktorda javoblar, pastdagi tugmalar va postlar sozlanadi. BotFather esa ko'rinishni sozlaydi.", hint: "BotFather nimani o'zgartiradi: tavsif, rasm, Menyu, Sayt tugmasi. Qolgani kimda?", alt: "Rasm yo'q" },
+    ru: { ctx: 'Вспомним весь курс.', q: 'Где настраивают кнопки внизу чата и посты подписчикам?',
+      opts: ['В конструкторе (Manybot)', 'В BotFather, командой /setcommands', 'В настройках Telegram, в разделе «Язык»', 'В чате у каждого подписчика'],
+      ok: 'Верно! В конструкторе — ответы, кнопки внизу чата и посты. А BotFather настраивает вид бота.', hint: 'Что меняет BotFather: описание, картинку, «Меню», кнопку «Сайт». А остальное у кого?', alt: 'Без картинки' },
+    en: { ctx: 'Let’s remember the whole course.', q: 'Where do you set up bottom buttons and posts to subscribers?',
+      opts: ['In the builder (Manybot)', 'In BotFather, with /setcommands', 'In Telegram settings, under Language', 'In every subscriber’s own chat'],
+      ok: 'Right! The builder has replies, bottom buttons and posts. BotFather sets up the bot’s look.', hint: 'What does BotFather change: description, picture, Menu, the Site button. Who has the rest?', alt: 'No picture' } }
+];

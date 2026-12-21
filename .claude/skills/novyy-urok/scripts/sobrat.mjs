@@ -26,6 +26,7 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { addSayVoice } from '../../../../tools/say-voice.mjs';
 
 const [srcArg, outArg, course = 'html'] = process.argv.slice(2);
 if (!srcArg || !outArg) {
@@ -107,11 +108,12 @@ if (imports.length) throw new Error('Импорты ниже канона зап
 if (/from ['"](?!react['"]|@lesson\/runtime['"])/.test(out.replace(/^import React[^\n]*$/m, ''))) throw new Error('Есть импорт не из react / @lesson/runtime');
 if ((out.match(/export default /g) || []).length !== 1) throw new Error('Нужен ровно один export default');
 
-writeFileSync(resolve(outArg), out);
+// 10.12.2026 (контракт ZIP v2): разборы со скрытым словом ученика — в том виде, в каком звучат (tools/say-voice.mjs).
+writeFileSync(resolve(outArg), addSayVoice(out));
 // Шрифт Inter — ресурсы урока для CRM (15.11.2026; канон грузит их по ключу, useLmsPlatform → loadFont):
 // lessons/<курс>/assets/<урок>/<ключ>.woff2 — их загружают в CRM вместе с уроком (блок WOFF2).
 {
-  const m = /lessons\/(html|css|ai|bootstrap|tilda|javascript)\/(\d\d(?:p\d?|q\d)?-[^/]+)\.jsx$/.exec(resolve(outArg));   // bootstrap — 19.11.2026; части урока q1/q2, tilda — 25.11.2026; части практики p1/p2 — 27.11.2026
+  const m = /lessons\/(html|css|ai|bootstrap|tilda|javascript|git|react|telegram)\/(\d\d(?:p\d?|q\d)?-[^/]+)\.jsx$/.exec(resolve(outArg));   // bootstrap — 19.11.2026; части урока q1/q2, tilda — 25.11.2026; части практики p1/p2 — 27.11.2026
   if (m && out.indexOf('const LMS_FONTS = [') >= 0) {
     const fonts = new URL('../../../../tools/redaktor28/fonts/', import.meta.url);
     const dir = resolve(dirname(resolve(outArg)), 'assets', m[2]);

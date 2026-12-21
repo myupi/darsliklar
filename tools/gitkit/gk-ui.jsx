@@ -275,17 +275,19 @@ function GPage({ files, url, cls, title, empty, h, ci = true }) {
   const fr = useRef(null);
   const [k, setK] = useState(1);
   const [ht, setHt] = useState(h || 220);
-  const W = 460;
+  // страница шириной 460 и уже — уменьшается; в окне шире — сама растягивается во всю ширину окна (19.12.2026)
+  const [W, setW] = useState(460);
   const doc = files && (files['index.html'] || (ci && Object.keys(files).some((k) => k.toLowerCase() === 'index.html'))) ? gkSrcdoc(files, ci) : null;
   useLayoutEffect(() => {
     const el = wrap.current; if (!el) return undefined;
-    const fit = () => setK(Math.min(1, (el.clientWidth || W) / W));
+    const fit = () => { const cw = el.clientWidth || 460; setW(Math.max(460, cw)); setK(Math.min(1, cw / 460)); };
     fit();
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
     if (ro) ro.observe(el);
     return () => ro && ro.disconnect();
   }, []);
-  const onLoad = () => { try { const d = fr.current.contentDocument; setHt(Math.min(520, Math.max(120, d.documentElement.scrollHeight))); } catch (e) { /* без доступа */ } };
+  const onLoad = () => { try { const d = fr.current.contentDocument; d.documentElement.style.overflowX = 'hidden'; setHt(Math.min(520, Math.max(120, d.documentElement.scrollHeight))); } catch (e) { /* без доступа */ } };
+  useEffect(() => { const t = setTimeout(() => { if (fr.current) onLoad(); }, 30); return () => clearTimeout(t); }, [W]); // eslint-disable-line react-hooks/exhaustive-deps
   const ttl = title || ((files && (files['index.html'] || []).join('\n').match(/<title>([^<]*)<\/title>/) || [])[1]) || 'Kodi';
   return (
     <PaperBrowser title={ttl} url={url || 'index.html'} short cls={'gk-br' + (cls ? ' ' + cls : '')}>

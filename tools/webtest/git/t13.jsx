@@ -17,7 +17,7 @@ const QS = [
     en: { ctx: 'Kodi worked on the aloqa branch and pushed it to GitHub.', q: 'What changes on GitHub?',
       opts: ["The contacts get added to main right away", "Nothing: branches don’t go to GitHub", "An aloqa branch appears; main stays the same", "The old main is deleted; aloqa replaces it"],
       ok: 'Right! “new branch” means a new branch on GitHub. It gets into main only through a Pull Request and Merge.', hint: 'Read the answer: “[new branch] aloqa -> aloqa”. Which branch was pushed?', alt: 'Pushing the aloqa branch' } },
-  { id: 'git-07q1t2', target: 'git-07q1', ptype: 'Git', tag: 'compare', correct: 1,
+  { id: 'git-07q1t2', target: 'git-07q1', ptype: 'Git', hl: { p: [2] }, tag: 'compare', correct: 1,
     page: { url: 'github.com/kodi/sayt', tab: 'kodi/sayt', rows: [['h', 'kodi / sayt'], ['tabs', ['Code', 'Pull requests', 'Settings'], 0], ['banner', 'aloqa had recent pushes 1 minute ago', 'Compare & pull request'], ['file', 'index.html', 'Add menu']] },
     uz: { ctx: "Push'dan keyin GitHub'da sariq qator chiqdi.", q: "Compare & pull request tugmasi nima qiladi?",
       opts: ["aloqa branchini GitHub'dan butunlay o'chiradi", "aloqa'ni main'ga qo'shish so'rovini ochadi", "Saytni darrov internetga chiqarib qo'yadi", "Kompyuterdagi faylni o'zi yangilab qo'yadi"],

@@ -826,7 +826,7 @@ function S9({ p }) {
   const [runN, setRunN] = useState(0);
   const [flags, setFlags] = useState(solved ? { name: true, calls: true, noErr: true } : null);
   const A = useTraceAnim(tr, runN);
-  const okText = (n) => (n > 5 ? c.okMany : fillL(c.ok, { n: n }));
+  const okText = (n) => (n > 5 ? c.okMany : (c.okN[n - 2] || fillL(c.ok, { n: n })));
   const [okNow, setOkNow] = useState(pr0 ? okText(pr0.calls) : c.ok);
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? okNow : c.say, pose: solved ? 'smile' : 'explain' }]);
   const canTap = useCanAnswer(spoken);

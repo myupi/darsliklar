@@ -164,6 +164,13 @@ export function buildCatalog() {
     if (c.lessons.some((l) => l.qk != null)) {
       let seq = 0;
       c.lessons.forEach((l) => { if (l.kind === 'lesson' && l.status !== 'extra') l.seq = ++seq; });
+      // Практика и тесты части — под номером своей темы (для шапки просмотрщика, 12.12.2026).
+      c.lessons.forEach((l) => {
+        if (l.kind === 'lesson') return;
+        const k = l.pk || l.qk;
+        const own = c.lessons.find((x) => x.kind === 'lesson' && x.n === l.n && (k ? x.qk === k : x.qk == null || x.qk === 2) && x.seq != null);
+        if (own) l.tseq = own.seq;
+      });
     }
     // Счётчики курса — по темам (заказчик, 04.12.2026: «считай по темам»): каждая часть урока — своя тема;
     // практика и тесты считаются отдельно.

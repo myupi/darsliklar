@@ -56,7 +56,7 @@ function AqPrompt({ L, rows }) {
 // главная кнопка, карточки, раздел цели, подвал. Страница рисуется в ширину 800 px (на телефоне — 390 px, мобильная
 // версия, 480 px) и уменьшается под окно, как в уроках; сайт виден целиком, без прокрутки внутри окна.
 // site: { title, em, nav: [3], badge, sub, cta, cards: [{ ic, h, p }], goal: { h, fields: [], btn } | null, foot, noFoot, focus, c, c2, bg }
-function AqBrowser({ title, children, phone, compact, innerRef, style }) {
+function AqBrowser({ title, children, phone, compact, innerRef, style, url }) {   // url — адрес строки (тесты React: localhost:5173); без него — index.html
   return (
     <div ref={innerRef} style={style} className={'aq-br' + (phone ? ' is-phone' : '') + (compact ? ' is-compact' : '')}>
       <div className="aq-br-bar">
@@ -64,7 +64,7 @@ function AqBrowser({ title, children, phone, compact, innerRef, style }) {
         <i className="aq-br-plus" />
         <span className="aq-br-win"><i className="aq-w-min" /><i className="aq-w-max" /><i className="aq-br-x" /></span>
       </div>
-      <div className="aq-br-tool"><span className="aq-br-ar">‹ ›</span><span className="aq-br-url"><i className="aq-br-lock" />index.html</span></div>
+      <div className="aq-br-tool"><span className="aq-br-ar">‹ ›</span><span className="aq-br-url"><i className="aq-br-lock" />{url || 'index.html'}</span></div>
       <div className="aq-br-body">{children}</div>
     </div>
   );

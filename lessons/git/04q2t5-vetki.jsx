@@ -699,20 +699,22 @@ function GqOut({ o, L }) {
   const t = gqL(o.t, L);
   return <span className={'gq-o' + (o.c ? ' is-' + o.c : '')}>{t === '___' ? <GqSlot /> : t ? gqSlots(t) : ' '}</span>;
 }
-function GqTerm({ lines, L, fresh }) {
+// hl — куски текста строк, о которых спрашивает вопрос: такие строки подсвечены (не ответ, а место, куда смотреть).
+const gqHit = (t, hl) => !!(hl && hl.length && t && hl.some((x) => String(t).indexOf(x) >= 0));
+function GqTerm({ lines, L, fresh, hl }) {
   return (
     <div className={'gq-term' + (fresh ? ' is-fresh' : '')}>
       <div className="gq-term-h"><span>TERMINAL</span><span className="gq-term-sh">bash</span></div>
       <div className="gq-term-b">
         {lines.map((h, i) => (h.k === 'cmd'
-          ? <div key={i} className="gq-line"><GqPrompt p={h.p} />{h.t ? ' ' : ''}{h.t ? gqSlots(h.t) : null}</div>
-          : <div key={i} className="gq-line"><GqOut o={h} L={L} /></div>))}
+          ? <div key={i} className={'gq-line' + (gqHit(h.t, hl) ? ' is-mark' : '')}><GqPrompt p={h.p} />{h.t ? ' ' : ''}{h.t ? gqSlots(h.t) : null}</div>
+          : <div key={i} className={'gq-line' + (gqHit(h.items ? h.items.join(' ') : h.msg !== undefined ? h.msg : gqL(h.t, L), hl) ? ' is-mark' : '')}><GqOut o={h} L={L} /></div>))}
       </div>
     </div>
   );
 }
 // Граф: { c: [{ m, lane, par: [номер] }], br: [{ n, at, lane }], head } — main (полоса 0) внизу, старые коммиты слева.
-function GqGraph({ g, L, title }) {
+function GqGraph({ g, L, title, hl }) {
   const lanes = Math.max(1, ...g.c.map((x) => x.lane + 1));
   const W = 98, H = 50, padX = 52, top = 30;
   const w = padX * 2 + Math.max(0, g.c.length - 1) * W + 40;
@@ -730,6 +732,7 @@ function GqGraph({ g, L, title }) {
         }))}
         {g.c.map((x, i) => (
           <g key={i}>
+            {hl && gqL(x.m, L) === hl ? <circle cx={X(i)} cy={Y(x.lane)} r="17" fill="rgba(250, 79, 40, .18)" stroke="#FA4F28" strokeWidth="1.5" strokeDasharray="3 3" /> : null}
             <circle cx={X(i)} cy={Y(x.lane)} r="9" fill="#fff" stroke={x.lane === 0 ? '#FA4F28' : '#7C3AED'} strokeWidth="3" />
             {x.q ? <text x={X(i)} y={Y(x.lane) + 4} textAnchor="middle" className="gq-g-q">?</text> : null}
             <text x={X(i)} y={Y(x.lane) + 25} textAnchor="middle" className="gq-g-m">{cut(gqL(x.m, L))}</text>
@@ -787,7 +790,7 @@ function GqFile({ f }) {
 // Виды: ['h', текст] заголовок · ['sub', текст] серый · ['tabs', [имена], активная] · ['file', имя, commit] · ['dir', имя, commit]
 // · ['btn', текст, 'g'|'o'|'w'] · ['banner', текст, кнопка] · ['pill', текст, цвет] · ['dep', метка, состояние, ветка, commit]
 // · ['field', подпись, значение] · ['site', заголовок, текст] · ['err', текст] · ['note', текст] · ['row', текст, правое].
-function GqPage({ p, L }) {
+function GqPage({ p, L, hl }) {
   const T = (x) => { const v = gqL(x, L); return v === '___' ? <GqSlot /> : v; };
   const row = (r, i) => {
     const [k, a, b, c, d] = r;
@@ -809,7 +812,7 @@ function GqPage({ p, L }) {
     <div className="gq-br">
       <div className="gq-br-bar"><span className="gq-br-tab"><i />{T(p.tab) || 'GitHub'}</span></div>
       <div className="gq-br-tool"><span className="gq-br-url">{T(p.url) === '___' ? <GqSlot /> : T(p.url)}</span></div>
-      <div className="gq-br-b">{p.rows.map(row)}</div>
+      <div className="gq-br-b">{p.rows.map((r, i) => ((hl || []).indexOf(i) >= 0 ? <div key={i} className="gq-p-mark">{row(r, i)}</div> : row(r, i)))}</div>
     </div>
   );
 }
@@ -822,7 +825,7 @@ function GqVis({ q, L, ok }) {
     const f = aqFree(box.current); const el = inner.current;
     if (!f || !el) return;
     const parts = el.children.length;
-    el.style.zoom = '1'; el.removeAttribute('data-row'); el.removeAttribute('data-solo');
+    el.style.zoom = '1'; el.style.setProperty('--gqz', '1'); el.removeAttribute('data-row'); el.removeAttribute('data-solo');
     el.querySelectorAll('.gq-term-b, .gq-ed-b, .gq-br-b').forEach((b) => { b.style.maxHeight = ''; b.scrollTop = 0; });
     if (parts > 1 && f.width >= 600) el.setAttribute('data-row', '');
     const fit = () => Math.min((f.free - 4) / Math.max(1, el.scrollHeight), f.width / Math.max(1, el.scrollWidth));
@@ -844,16 +847,17 @@ function GqVis({ q, L, ok }) {
       z = Math.min(z, fit());
     }
     // места много — картинка крупнее (до 1.45): граф и короткий терминал не должны быть мелкими
-    el.style.zoom = String(Math.max(0.45, Math.min(1.45, Math.floor(z * 100) / 100)));
+    const zz = Math.max(0.45, Math.min(1.45, Math.floor(z * 100) / 100));
+    el.style.zoom = String(zz); el.style.setProperty('--gqz', String(zz));
   }, [tick, ok]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div ref={box} className="gq-vis">
       <div ref={inner} className="gq-in">
-        {term ? <GqTerm lines={term} L={L} fresh={fresh} /> : null}
+        {term ? <GqTerm lines={term} L={L} fresh={fresh} hl={q.hl && q.hl.t} /> : null}
         {q.file ? <GqFile f={q.file} /> : null}
-        {q.graph ? <GqGraph g={q.graph} L={L} title={q.graphTitle} /> : null}
+        {q.graph ? <GqGraph g={q.graph} L={L} title={q.graphTitle} hl={q.hl && q.hl.c} /> : null}
         {q.sides ? <GqSides s={q.sides} L={L} /> : null}
-        {q.page ? <GqPage p={q.page} L={L} /> : null}
+        {q.page ? <GqPage p={q.page} L={L} hl={q.hl && q.hl.p} /> : null}
       </div>
     </div>
   );
@@ -867,9 +871,11 @@ function gqAutoVis(list) {
 }
 const GQ_CSS = `
 .gq-vis { width: 100%; display: flex; justify-content: center; min-height: 0; }
-.gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; }
+.gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; padding: 8px 10px 12px; --gqr: calc(12px / var(--gqz, 1)); }
+/* углы окон на экране всегда 12 px, как у вариантов (картинка ужимается zoom'ом); тень короткая — её не обрезает рамка картинки теста (17.12.2026) */
+.gq-term, .gq-card, .gq-ed, .gq-br { border-radius: var(--gqr) !important; box-shadow: 0 3px 10px rgba(15, 23, 42, .10) !important; }
 .gq-in > .gq-term, .gq-in > .gq-br, .gq-in > .gq-ed { max-width: 540px; }
-.gq-in[data-row] { flex-direction: row; align-items: flex-start; }
+.gq-in[data-row] { flex-direction: row; align-items: stretch; }
 .gq-in[data-row] > * { flex: 0 1 auto; min-width: 0; }
 .gq-in[data-row] > .gq-term, .gq-in[data-row] > .gq-ed { flex: 0 1 auto; max-width: 480px; }
 .gq-in[data-solo] > :not(:first-child) { display: none; }
@@ -910,6 +916,8 @@ const GQ_CSS = `
 .gq-no { flex: none; width: 30px; text-align: right; color: #6E7681; }
 .gq-ln.is-ours { background: rgba(64, 200, 174, .22); } .gq-ln.is-theirs { background: rgba(64, 166, 255, .22); } .gq-ln.is-mid { background: rgba(255, 255, 255, .06); }
 .gq-ln.is-mark { box-shadow: inset 3px 0 0 #FA4F28; background: rgba(250, 79, 40, .16); }
+.gq-line.is-mark { margin: 0 -12px; padding: 0 12px 0 9px; border-left: 3px solid #FA4F28; background: rgba(250, 79, 40, .22); }
+.gq-p-mark { display: flex; flex-direction: column; border-radius: 8px; outline: 2px dashed #FA4F28; outline-offset: 3px; background: rgba(250, 79, 40, .08); }
 .gq-br { background: #fff; border: 1px solid #D9DEE7; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 26px rgba(15, 23, 42, .10); text-align: left; min-width: 280px; }
 .gq-br-bar { display: flex; padding: 6px 8px 0; background: #DEE1E6; }
 .gq-br-tab { display: inline-flex; align-items: center; gap: 6px; max-width: 220px; padding: 5px 12px; border-radius: 8px 8px 0 0; background: #fff; font: 500 11.5px/1.2 Inter, system-ui, sans-serif; color: #202124; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -941,7 +949,7 @@ const GQ_CSS = `
 .gq-p-err { padding: 14px 10px; text-align: center; font-weight: 700; font-size: 15px; color: #59636E; background: #F6F8FA; border-radius: 8px; }
 .gq-p-note { font-size: 12px; color: #59636E; padding: 6px 8px; border-left: 3px solid #D1D9E0; background: #F6F8FA; border-radius: 0 6px 6px 0; }
 .gq-p-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; } .gq-p-row b { font-weight: 600; }
-@media (max-width: 719px) { .gq-term-b { font-size: 13px; } .gq-ed-b { font-size: 12.5px; } }
+@media (max-width: 719px) { .gq-in { padding: 4px 3px 7px; } .gq-term-b { font-size: 13px; } .gq-ed-b { font-size: 12.5px; } }
 `;
 
 // ТЕСТЫ К ТЕМЕ 8 «Сливаем ветки: merge» (урок 4, часть 2 курса «Git и GitHub», 13.12.2026) — 5 вопросов.
@@ -954,31 +962,31 @@ const QS = [
     w: 'repo', pre: ['git switch -c menyu', '#ed:menu', 'git add .', 'git commit -m "Add menu"', 'git switch main'], run: ['git merge ___'], blank: 'git merge ___', graph: true,
     chk: { mode: 'cmd', want: { log: 'Add menu', on: 'main' } },
     opts: ['main', 'menyu', 'origin', 'Add menu'],
-    uz: { ctx: "Kodi main'da turibdi. Menyu tayyor, uni main'ga qo'shish kerak.", q: "Bo'sh joyga nima yoziladi?",
+    uz: { ctx: "Kodi main'da turibdi. Menyu tayyor, uni main'ga qo'shish kerak.", q: "Menyuni main'ga qo'shish uchun bo'sh joyga nima yoziladi?",
       ok: "To'g'ri! main'da turib, qo'shiladigan branch nomini yozamiz: git merge menyu.", hint: "Siz hozir qaysi branchdasiz? Qaysi branch'dagi ishni olib kelish kerak?", alt: "main'da turib merge" },
-    ru: { ctx: 'Коди стоит в main. Меню готово, его надо добавить в main.', q: 'Что вписать на пустое место?',
+    ru: { ctx: 'Коди стоит в main. Меню готово, его надо добавить в main.', q: "Что вписать на пустое место, чтобы добавить меню в main?",
       ok: 'Верно! Стоя в main, пишем имя ветки, которую добавляем: git merge menyu.', hint: 'В какой ты сейчас ветке? Из какой ветки надо принести работу?', alt: 'merge, стоя в main' },
-    en: { ctx: 'Kodi is on main. The menu is ready and must go into main.', q: 'What goes in the blank?',
+    en: { ctx: 'Kodi is on main. The menu is ready and must go into main.', q: "What goes in the blank to bring the menu into main?",
       ok: 'Right! Standing on main, we write the branch we bring in: git merge menyu.', hint: 'Which branch are you on now? Which branch’s work must be brought over?', alt: 'merge while on main' } },
-  { id: 'git-04q2t2', target: 'git-04q2', ptype: 'Git', tag: 'ff', correct: 2,
+  { id: 'git-04q2t2', target: 'git-04q2', ptype: 'Git', hl: { t: ['Fast-forward'] }, tag: 'ff', correct: 2,
     w: 'repo', pre: ['git switch -c menyu', '#ed:menu', 'git add .', 'git commit -m "Add menu"', 'git switch main'], run: ['git merge menyu'], graph: true,
-    uz: { ctx: "Merge'dan keyin terminal «Fast-forward» deb yozdi.", q: "Bu nimani bildiradi?",
+    uz: { ctx: "Merge'dan keyin terminal «Fast-forward» deb yozdi.", q: "«Fast-forward» nimani bildiradi?",
       opts: ["Merge yarmida to'xtab qoldi, xato bor", "Menyu commiti tarixdan o'chirib tashlandi", "main menyu commitigacha oldinga surildi", "Ikki branchdan yangi uchinchi branch yasaldi"],
       ok: "Ha! main'da yangi narsa yo'q edi, shuning uchun Git uni menyu commitiga olib bordi. Grafda main endi Add menu'da.", hint: "Grafga qarang: main yozuvi qaysi commitda turibdi?", alt: "Fast-forward bilan merge" },
-    ru: { ctx: 'После merge терминал написал «Fast-forward».', q: 'Что это значит?',
+    ru: { ctx: 'После merge терминал написал «Fast-forward».', q: "Что значит «Fast-forward»?",
       opts: ["Слияние остановилось на полпути, ошибка", "Commit меню стёрт из истории", "main сдвинулся вперёд до commit меню", "Из двух веток получилась третья"],
       ok: 'Да! В main нового не было, поэтому Git просто довёл его до commit меню. В графе main теперь на Add menu.', hint: 'Посмотри на граф: у какого commit стоит метка main?', alt: 'Слияние с Fast-forward' },
-    en: { ctx: 'After the merge the terminal said “Fast-forward”.', q: 'What does it mean?',
+    en: { ctx: 'After the merge the terminal said “Fast-forward”.', q: "What does “Fast-forward” mean?",
       opts: ["The merge stopped halfway; there’s an error", "The menu commit was wiped from history", "main moved forward to the menu commit", "A third branch was made from the two"],
       ok: 'Yes! main had nothing new, so Git just moved it up to the menu commit. In the graph main is now on Add menu.', hint: 'Look at the graph: which commit has the main label?', alt: 'A merge with Fast-forward' } },
   { id: 'git-04q2t3', target: 'git-04q2', ptype: 'Git', tag: 'wrong-side', correct: 0, mono: true,
     w: 'repo', pre: ['git switch -c menyu', '#ed:menu', 'git add .', 'git commit -m "Add menu"'], run: ['git merge main'], hide: true, chk: { mode: 'out' },
     opts: ['Already up to date.', 'Fast-forward', 'CONFLICT (content): Merge conflict in index.html', 'nothing to commit, working tree clean'],
-    uz: { ctx: "Kodi menyu branchida qoldi va git merge main yozdi.", q: "Git nima javob beradi?",
-      ok: "To'g'ri! menyuda main'dagi hamma narsa allaqachon bor — qo'shadigan narsa yo'q. Merge main'da turib qilinadi. Already up to date — «hammasi allaqachon bor» degani.", hint: "main'da menyuda yo'q bo'lgan biror commit bormi?", alt: "menyu branchida git merge main" },
-    ru: { ctx: 'Коди остался в ветке menyu и написал git merge main.', q: 'Что ответит Git?',
+    uz: { ctx: "Kodi menyu branchida qoldi.", q: "git merge main'ga Git nima javob beradi?",
+      ok: "To'g'ri! Already up to date — «hammasi allaqachon bor»: menyuda main'dagi hamma narsa bor. Merge main'da turib qilinadi.", hint: "main'da menyuda yo'q bo'lgan biror commit bormi?", alt: "menyu branchida git merge main" },
+    ru: { ctx: 'Коди остался в ветке menyu.', q: "Что ответит Git на git merge main в ветке menyu?",
       ok: 'Верно! В menyu уже есть всё из main — добавлять нечего. merge делают, стоя в main. Already up to date — значит «всё уже есть».', hint: 'Есть ли в main commit, которого нет в menyu?', alt: 'git merge main в ветке menyu' },
-    en: { ctx: 'Kodi stayed on the menyu branch and typed git merge main.', q: 'What will Git answer?',
+    en: { ctx: 'Kodi stayed on the menyu branch.', q: "What will Git answer to git merge main on the menyu branch?",
       ok: 'Right! menyu already has everything from main — nothing to add. You merge while standing on main. Already up to date means everything is already there.', hint: 'Does main have any commit that menyu doesn’t?', alt: 'git merge main on the menyu branch' } },
   { id: 'git-04q2t4', target: 'git-04q2', ptype: 'Git', tag: 'branch-d', correct: 3,
     w: 'repo', pre: ['git switch -c menyu', '#ed:menu', 'git add .', 'git commit -m "Add menu"', 'git switch main', 'git merge menyu'], run: ['git branch -d menyu', 'git log --oneline'],
@@ -991,7 +999,7 @@ const QS = [
     en: { ctx: 'After the merge Kodi deleted the menyu branch.', q: 'What happened to the “Add menu” commit?',
       opts: ["It was deleted along with the branch", "It stayed only on GitHub, nowhere else", "It moved over to some other branch", "Still there: main has it, only the name went"],
       ok: 'Right! Add menu is in the log. A branch is just a label stuck on a commit.', hint: 'Look at the log: is Add menu in the list?', alt: 'log after branch -d' } },
-  { id: 'git-04q2t5', target: 'git-04q2', ptype: 'Git', tag: 'merge-commit', correct: 1,
+  { id: 'git-04q2t5', target: 'git-04q2', ptype: 'Git', hl: { c: 'Merge rang' }, tag: 'merge-commit', correct: 1,
     w: 'repo', pre: ['git switch -c rang', '#ed:colour', 'git add .', 'git commit -m "Change colour"', 'git switch main', '#ed:aloqa', 'git add .', 'git commit -m "Add contacts"'],
     run: ['git merge rang -m "Merge rang"'], graph: true,
     uz: { ctx: "Ikkala branchda ham yangi commit bor edi. Kodi rangni main'ga qo'shdi.", q: "Grafdagi oxirgi «Merge rang» commiti nima?",

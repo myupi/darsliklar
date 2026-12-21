@@ -38,11 +38,11 @@ export default function App() {
   const playerQuery = useMemo(() => {
     if (!file) return '';
     const q = new URLSearchParams({ file, lang: prefs.lang, voice: prefs.voice });
-    if (prefs.name) q.set('name', prefs.name);
+    q.set('name', 'Ali');   // имя ученика в просмотрщике всегда «Ali» (заказчик, 12.12.2026); поле «Ученик» убрано
     if (prefs.start !== '') q.set('start', prefs.start);
     if (sel && sel.lesson.kind === 'test' && prefs.quizBar === false) q.set('bar', '0');
     return q.toString();
-  }, [file, sel, prefs.lang, prefs.voice, prefs.name, prefs.start, prefs.quizBar]);
+  }, [file, sel, prefs.lang, prefs.voice, prefs.start, prefs.quizBar]);
   const src = file ? `/player.html?${playerQuery}&run=${run}` : null;
   // Все три панели закрыты — два окна сразу: телефон слева, ноутбук справа, действия синхронно (DualStage).
   // Голос — только у телефона: ноутбук без звука, но с паузами по длине реплик, чтобы окна шли вровень.
@@ -71,6 +71,8 @@ export default function App() {
   const [navOpen, setNavOpen] = useState(false);
   const toggleNav = useCallback(() => setNavOpen((v) => !v), []);
   const pick = useCallback((key) => { set({ lesson: key, start: '' }); setNavOpen(false); }, [set]);
+  // Листание слайдов (‹ номер ›): тот же слайд ещё раз — перезапуск окна, иначе start = номер.
+  const goSlide = (i) => { if (String(i) === String(prefs.start)) setRun((r) => r + 1); else set({ start: String(i) }); };
 
   return (
     <div className={'app' + (navOpen ? ' nav-open' : '') + (prefs.navHidden ? ' nav-hidden' : '')}>
@@ -89,7 +91,7 @@ export default function App() {
         ) : sel ? (
           <>
             {prefs.barHidden ? (
-              <>{dual ? <SlideNav frameRef={frameRef} onGo={(i) => { if (String(i) === String(prefs.start)) setRun((r) => r + 1); else set({ start: String(i) }); }} /> : null}
+              <>{file ? <SlideNav frameRef={frameRef} onGo={goSlide} /> : null}
               <div className="bar-peek" role="toolbar" aria-label="Панели просмотрщика">
                 <MenuButton onClick={toggleNav} />
                 <PanelButtons prefs={prefs} set={set} log={!!file} />
@@ -102,6 +104,7 @@ export default function App() {
               openHref={file ? `/player.html?${playerQuery}` : null}
               onRestart={() => setRun((r) => r + 1)}
               onMenu={toggleNav}
+              slideNav={file ? <SlideNav inline frameRef={frameRef} onGo={goSlide} /> : null}
             />}
             <div className="workspace">
               {file && dual ? (

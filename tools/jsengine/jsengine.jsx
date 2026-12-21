@@ -76,7 +76,7 @@ function jsLex(src, tolerant) {
     }
     const id = ID_RE.exec(s.slice(i));
     if (id) { const w = id[0]; out.push({ t: tokType(w), v: w }); i += w.length; continue; }
-    const op = /^(===|!==|==|!=|>=|<=|&&|\|\||=>|[.(),;+\-*\/%=<>!{}&|\[\]:?])/.exec(s.slice(i));
+    const op = /^(\.\.\.|===|!==|==|!=|>=|<=|&&|\|\||=>|[.(),;+\-*\/%=<>!{}&|\[\]:?])/.exec(s.slice(i));
     if (op) { out.push({ t: 'p', v: op[1] }); i += op[1].length; continue; }
     if (tolerant) { out.push({ t: 'bad', v: ch }); i += 1; continue; }
     throw { syn: 'Invalid or unexpected token' };
@@ -227,15 +227,19 @@ function jsParse(ts, lastLn, opts) {
       const k = next();
       if (!k) fail('Unexpected end of input');
       if (isP(k, '}')) break;
-      let key;
-      if (isNameTok(k)) key = k.v;
-      else if (k.t === 'str') key = k.val;
-      else if (k.t === 'num') key = String(k.val);
-      else fail(tokDesc(k), k);
-      const c = peek();
-      if (k.t === 'id' && isP(c, '=')) fail('Invalid shorthand property initializer', c);
-      if (k.t === 'id' && (isP(c, ',') || isP(c, '}'))) props.push({ key, val: { k: 'ref', path: [key] } });
-      else { if (!c) fail('Unexpected end of input'); if (!isP(c, ':')) fail(tokDesc(c), c); next(); props.push({ key, val: expr() }); }
+      // { ...obj, x: 1 } (Урок 20 React): свойства obj по одному.
+      if (isP(k, '...')) props.push({ key: '...', spread: true, val: expr() });
+      else {
+        let key;
+        if (isNameTok(k)) key = k.v;
+        else if (k.t === 'str') key = k.val;
+        else if (k.t === 'num') key = String(k.val);
+        else fail(tokDesc(k), k);
+        const c = peek();
+        if (k.t === 'id' && isP(c, '=')) fail('Invalid shorthand property initializer', c);
+        if (k.t === 'id' && (isP(c, ',') || isP(c, '}'))) props.push({ key, val: { k: 'ref', path: [key] } });
+        else { if (!c) fail('Unexpected end of input'); if (!isP(c, ':')) fail(tokDesc(c), c); next(); props.push({ key, val: expr() }); }
+      }
       const e = next();
       if (!e) fail('Unexpected end of input');
       if (isP(e, '}')) break;
@@ -249,7 +253,8 @@ function jsParse(ts, lastLn, opts) {
       const c = peek();
       if (!c) fail('Unexpected end of input');
       if (isP(c, ']')) { next(); break; }
-      items.push(expr());
+      // Многоточие (Урок 20 React): [...arr, x] — элементы arr по одному.
+      if (isP(c, '...')) { next(); items.push({ k: 'spread', a: expr(), ln: c.ln }); } else items.push(expr());
       const e = next();
       if (!e) fail('Unexpected end of input');
       if (isP(e, ']')) break;
@@ -513,6 +518,7 @@ const fnShow = (v) => (v.$user ? (v.$user.arrow ? '(' + v.$user.params.join(', '
 const chromeQ = (v) => (v.indexOf("'") < 0 ? "'" + v + "'" : v.indexOf('"') < 0 ? '"' + v + '"' : v.indexOf('`') < 0 ? '`' + v + '`' : "'" + v.replace(/'/g, "\\'") + "'");
 function chromeIn(v) {
   if (v && v.$dom && JE_EXT.show) return JE_EXT.show(v, false); // DOM (Урок 23)
+  if (JE_EXT.oshow && isObjV(v)) { const o = JE_EXT.oshow(v, false); if (o != null) return o; } // Promise и ответ axios (Урок 27 React, rx-api.jsx)
   if (typeof v === 'string') return chromeQ(v);
   if (Array.isArray(v)) return 'Array(' + v.length + ')';
   if (isFnV(v)) return 'ƒ';
@@ -521,6 +527,7 @@ function chromeIn(v) {
 }
 function chromeTop(v) {
   if (v && v.$dom && JE_EXT.show) return JE_EXT.show(v, true); // DOM (Урок 23)
+  if (JE_EXT.oshow && isObjV(v)) { const o = JE_EXT.oshow(v, true); if (o != null) return o; } // Promise и ответ axios (Урок 27 React, rx-api.jsx)
   if (Array.isArray(v)) return (v.length > 1 ? '(' + v.length + ') ' : '') + '[' + v.map(chromeIn).join(', ') + ']';
   if (isObjV(v)) return '{' + Object.keys(v).map((k) => (/^[A-Za-z_$][\w$]*$/.test(k) ? k : "'" + k + "'") + ': ' + chromeIn(v[k])).join(', ') + '}';
   if (isFnV(v)) return fnShow(v);
@@ -794,8 +801,28 @@ function jsEval(n, ctx, line) {
   if (n.k === 'und') return undefined;
   if (n.k === 'lit') return n.v;
   if (n.k === 'tpl') { let s = n.strs[0]; n.exprs.forEach((e, j) => { s += jsShow(prim(jsEval(e, ctx, line))) + n.strs[j + 1]; }); return s; }
-  if (n.k === 'arr') return n.items.map((x) => jsEval(x, ctx, line));
-  if (n.k === 'obj') { const o = {}; n.props.forEach((p) => { o[p.key] = jsEval(p.val, ctx, line); }); return o; }
+  if (n.k === 'arr') {
+    // Многоточие (Урок 20 React): массив и строка раскладываются; остальное — «x is not iterable», как в Chrome.
+    const out = [];
+    n.items.forEach((x) => {
+      if (x.k !== 'spread') { out.push(jsEval(x, ctx, line)); return; }
+      const v = jsEval(x.a, ctx, line);
+      if (Array.isArray(v)) v.forEach((y) => out.push(y));
+      else if (typeof v === 'string') Array.from(v).forEach((y) => out.push(y));
+      else throw rtErr('TypeError: ' + srcOf(x.a) + ' is not iterable');
+    });
+    return out;
+  }
+  if (n.k === 'obj') {
+    const o = {};
+    n.props.forEach((p) => {
+      if (!p.spread) { o[p.key] = jsEval(p.val, ctx, line); return; }
+      const v = jsEval(p.val, ctx, line);
+      if (typeof v === 'string') Array.from(v).forEach((y, j) => { o[j] = y; });
+      else if (v && typeof v === 'object' && !('$user' in v)) Object.keys(v).forEach((k) => { o[k] = v[k]; });
+    });
+    return o;
+  }
   if (n.k === 'fnx') return { $user: n, $clo: ctx.sc };
   if (n.k === 'typeof') {
     if (n.a.k === 'ref' && n.a.path.length === 1 && !varOf(ctx, n.a.path[0])) { try { return typeOfV(refBase(ctx, n.a.path[0])); } catch (e) { return 'undefined'; } }
@@ -1252,7 +1279,8 @@ function calcPrint(n) {
   else if (n.k === 'typeof') t = 'typeof ' + calcPrint(n.a);
   else if (n.k === 'tern') t = calcPrint(n.c) + ' ? ' + calcPrint(n.a) + ' : ' + calcPrint(n.b);
   else if (n.k === 'arr') t = '[' + n.items.map(calcPrint).join(', ') + ']';
-  else if (n.k === 'obj') t = '{' + n.props.map((p) => p.key + ': ' + calcPrint(p.val)).join(', ') + '}';
+  else if (n.k === 'spread') t = '...' + calcPrint(n.a);
+  else if (n.k === 'obj') t = '{' + n.props.map((p) => (p.spread ? '...' : p.key + ': ') + calcPrint(p.val)).join(', ') + '}';
   else if (n.k === 'tpl') { t = '`' + n.strs[0]; n.exprs.forEach((e, j) => { t += '${' + calcPrint(e) + '}' + n.strs[j + 1]; }); t += '`'; }
   else if (n.k === 'fnx') t = n.arrow ? '(' + n.params.join(', ') + ') => …' : 'function (' + n.params.join(', ') + ') {…}';
   else if (n.k === 'upd') t = n.pre ? n.op + n.op + calcPrint(n.target) : calcPrint(n.target) + n.op + n.op;
@@ -1279,7 +1307,7 @@ function calcSubst(n, env) {
   if (n.k === 'call') return Object.assign({}, n, { args: n.args.map((a) => calcSubst(a, env)), fn: n.fn.k === 'ref' ? n.fn : calcSubst(n.fn, env) });
   if (n.k === 'tpl') return Object.assign({}, n, { exprs: n.exprs.map((e) => calcSubst(e, env)) });
   if (n.k === 'arr') return Object.assign({}, n, { items: n.items.map((e) => calcSubst(e, env)) });
-  if (n.k === 'obj') return Object.assign({}, n, { props: n.props.map((p) => ({ key: p.key, val: calcSubst(p.val, env) })) });
+  if (n.k === 'obj') return Object.assign({}, n, { props: n.props.map((p) => Object.assign({}, p, { val: calcSubst(p.val, env) })) });
   return n;
 }
 const safeGet = (o, k) => { try { return getProp(o, k); } catch (e) { return { $bad: 1 }; } };
@@ -1324,11 +1352,13 @@ function calcStep(n, q) {
     return litOf(s);
   }
   if (n.k === 'arr') {
+    if (n.items.some((x) => x.k === 'spread')) return null;
     for (let j = 0; j < n.items.length; j += 1) if (!isLitN(n.items[j])) { const x = calcStep(n.items[j], q); if (!x) return null; const it = n.items.slice(); it[j] = x; return Object.assign({}, n, { items: it }); }
     if (n.items.some((x) => x.k === 'fnx')) return null; // функцию внутри «Расчёт» не раскрывает (было: undefined)
     return litOf(n.items.map(litVal));
   }
   if (n.k === 'obj') {
+    if (n.props.some((p) => p.spread)) return null;
     for (let j = 0; j < n.props.length; j += 1) if (!isLitN(n.props[j].val)) { const x = calcStep(n.props[j].val, q); if (!x) return null; const ps = n.props.slice(); ps[j] = { key: ps[j].key, val: x }; return Object.assign({}, n, { props: ps }); }
     if (n.props.some((p) => p.val.k === 'fnx')) return null;
     const o = {}; n.props.forEach((p) => { o[p.key] = litVal(p.val); });
@@ -1393,7 +1423,7 @@ function cStep(n, env, q) {
     if (n.k === 'tpl') return Object.assign({}, n, { exprs: n.exprs.map((x) => (x === child ? nw : x)) });
     if (n.k === 'call') return Object.assign({}, n, { args: n.args.map((x) => (x === child ? nw : x)) });
     if (n.k === 'arr') return Object.assign({}, n, { items: n.items.map((x) => (x === child ? nw : x)) });
-    if (n.k === 'obj') return Object.assign({}, n, { props: n.props.map((p) => (p.val === child ? { key: p.key, val: nw } : p)) });
+    if (n.k === 'obj') return Object.assign({}, n, { props: n.props.map((p) => (p.val === child ? Object.assign({}, p, { val: nw }) : p)) });
     if (n.k === 'get') return Object.assign({}, n, { o: nw });
     if (n.k === 'idx') return Object.assign({}, n, n.o === child ? { o: nw } : { i: nw });
     return null;

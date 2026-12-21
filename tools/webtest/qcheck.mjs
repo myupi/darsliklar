@@ -14,7 +14,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const [,, course, nnArg, flag] = process.argv;
 if (!course || !nnArg) { console.error('node tools/webtest/qcheck.mjs <html|css> <NN> [--uz]'); process.exit(1); }
 const NN = String(nnArg).padStart(2, '0');
-const src = readFileSync(join(root, 'tools/webtest', course, `p${NN}.jsx`), 'utf8');
+const src = readFileSync(join(root, 'tools/webtest', course, `${course === 'telegram' ? 't' : 'p'}${NN}.jsx`), 'utf8');   // telegram (16.12.2026): tNN.jsx, у каждого урока две части
 
 // Объектный литерал, начинающийся на позиции i (после «{»): ищем парную «}» с учётом строк.
 function braceEnd(s, i) {
@@ -42,6 +42,10 @@ starts.forEach((m, i) => {
     const end = braceEnd(block, open);
     try { q[L] = vm.runInNewContext('(' + block.slice(open, end + 1) + ')'); } catch (e) { problems.push(`${q.id}: ${L} не разбирается (${e.message.slice(0, 50)})`); }
   }
+  // общие варианты-код (mono, 16.12.2026): opts на уровне вопроса, до uz
+  const head = block.slice(0, Math.max(0, block.indexOf('uz: {')));
+  const om = /\bopts: (\[[^\n]*\]),/.exec(head);
+  if (om) { try { const o = vm.runInNewContext(om[1]); ['uz', 'ru', 'en'].forEach((L) => { if (q[L] && !q[L].opts) q[L].opts = o; }); } catch (e) { problems.push(`${q.id}: общие opts не разбираются`); } }
   qs.push(q);
 });
 const lesson = String(Math.ceil(+NN / 2)).padStart(2, '0');
@@ -52,7 +56,7 @@ qs.forEach((q, i) => {
   const want = `${course}-${lesson}q${part}t${i + 1}`;
   if (q.id !== want) problems.push(`${q.id}: ожидался id ${want}`);
   if (q.target !== `${course}-${lesson}q${part}`) problems.push(`${q.id}: target ${q.target}, ожидался ${course}-${lesson}q${part}`);
-  const PT = { html: 'HTML', css: 'CSS', bootstrap: 'Bootstrap' }[course] || course.toUpperCase();
+  const PT = { html: 'HTML', css: 'CSS', bootstrap: 'Bootstrap', telegram: 'Telegram' }[course] || course.toUpperCase();
   if (q.ptype !== PT) problems.push(`${q.id}: ptype ${q.ptype}`);
   if (!(q.correct >= 0 && q.correct <= 3)) problems.push(`${q.id}: correct вне 0…3`);
   letters[q.correct] = (letters[q.correct] || 0) + 1;

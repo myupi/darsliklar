@@ -13241,4 +13241,42 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 .r28 .g1-def b { flex: none; font-family: var(--r-mono, ui-monospace, monospace); font-weight: 700; color: #FA4F28; }
 @keyframes g1DefIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .r28 .g1-def { animation: none; } }
+/* Ровность сцен (17.12.2026, заказчик: окна и карточки разной высоты и ширины — «исправь везде в гит и гитхабе»).
+   Рядом: окно сайта и колонка — один верх и один низ; друг под другом: одни края; карточки — во всю ширину своего блока. */
+.r28 .kz-scene.g1-scene { align-items: stretch; align-content: center; }
+.r28 .kz-scene.g1-scene > .g1-br { max-width: none; align-self: stretch; display: flex; flex-direction: column; }
+.r28 .kz-scene.g1-scene > .g1-br .kz-br-body { flex: 1 1 auto !important; display: flex; flex-direction: column; }
+.r28 .kz-scene.g1-scene > .g1-br .kz-br-page { flex: 1 1 auto; display: flex; flex-direction: column; }
+.r28 .kz-scene.g1-scene > .g1-br .g1-site { flex: 1 1 auto; }
+.r28 .kz-scene.g1-scene > .g1-tx, .r28 .kz-scene.g1-scene > .g1-fold { display: flex; flex-direction: column; justify-content: center; }
+.r28 .kz-scene.g1-scene > .g1-col > .g1-opts { flex: 1 1 auto; grid-auto-rows: 1fr; }
+.r28 .kz-scene.g1-scene.is-one > .g1-br { max-width: 560px; }
+/* S6: версии — четыре карточки во всю ширину «Tarix», сразу над ней */
+.r28 .kz-scene.g1-scene.is-order { align-content: center; align-items: start; gap: 14px; }
+.r28 .kz-scene.g1-scene.is-order > .g1-pool { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; min-height: 0; }
+.r28 .kz-scene.g1-scene.is-order > .g1-pool .g1-thumb { width: 100%; max-width: none; }
+.r28 .kz-scene.g1-scene.is-order > .g1-pool .g1-thumb .g1-site.is-mini { zoom: 1.25; min-height: 104px; }
+/* S7: компьютер и GitHub одной высоты */
+.r28 .kz-scene.g1-two { align-items: stretch; }
+.r28 .kz-scene.g1-two > .g1-arrow { align-self: center; }
+/* S8: вопрос и кнопки одной ширины, кнопки крупнее */
+.r28 .kz-scene.g1-quiz > .g1-q, .r28 .kz-scene.g1-quiz > .g1-qb { width: min(100%, 560px); max-width: none; box-sizing: border-box; }
+.r28 .g1-qk { padding: 18px 12px; gap: 10px; }
+.r28 .g1-qk .g1-laptop, .r28 .g1-qk .g1-cloud { width: 84px; height: 52px; }
+.r28 .g1-qk b { font-size: 20px; }
+@media (max-width: 1023px) and (orientation: portrait), (max-width: 759px) {
+  .r28 .kz-scene.g1-scene { align-items: start; }
+  .r28 .kz-scene.g1-scene > .g1-br { max-width: none !important; width: 100%; justify-self: stretch; }
+  .r28 .kz-scene.g1-scene > .g1-col > .g1-opts { grid-auto-rows: auto; }
+}
+@media (max-width: 759px) {
+  .r28 .kz-scene.g1-scene.is-order > .g1-pool { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .r28 .kz-scene.g1-scene.is-order > .g1-pool .g1-thumb .g1-site.is-mini { zoom: 1; min-height: 80px; }
+  .r28 .kz-scene.g1-two > .g1-plat { width: 100%; box-sizing: border-box; }
+  .r28 .g1-qk { padding: 12px 8px; }
+  .r28 .g1-qk .g1-laptop, .r28 .g1-qk .g1-cloud { width: 64px; height: 40px; }
+}
+.r28 .g1-opt { align-items: center; }
+/* плашки итога — во всю ширину «Tarix» и «Keyingi dars», а не узкой колонкой по центру (19.12.2026) */
+.r28 .kz-scene.g1-end > .g1-roles { justify-content: stretch; grid-template-columns: minmax(0, 1fr); }
 `;

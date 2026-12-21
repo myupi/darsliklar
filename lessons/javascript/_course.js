@@ -36,7 +36,7 @@ export default {
       testParts: true,
       parts: [
         { k: 1, title: 'Типы данных: string, number, boolean', topics: ['string', 'number', 'boolean', 'typeof'] },
-        { k: 2, title: 'Плюс складывает или склеивает: "10" + 5', topics: ['сложение чисел', 'склейка текста'] },
+        { k: 2, title: 'Числа и текст: почему "10" + 5 = 105', topics: ['сложение чисел', 'склейка текста'] },
       ] },
     { n: 4, slug: 'operatory', title: 'Операторы', topics: ['+ - * /', '> <', '==='], practiceParts: [{ k: 1, title: 'Расчёт покупки' }, { k: 2, title: 'Хватит ли монет?' }],
       testParts: true,

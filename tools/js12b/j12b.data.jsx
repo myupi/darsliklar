@@ -122,7 +122,7 @@ function idxOf(src, mem) {
     .replace(/[A-Za-z_$][\w$]*/g, (w) => (numOf(w) !== undefined ? String(numOf(w)) : 'NaN'));
   if (!/^[\d\s+\-*()]+$/.test(num)) return null;
   let v;
-  try { v = Function('return (' + num + ')')(); } catch (e) { return null; }
+  try { v = calcJ12b(num); } catch (e) { return null; }
   return typeof v === 'number' && isFinite(v) && v >= 0 && v === Math.floor(v) ? v : null;
 }
 // Чтения строки text при «Памяти» mem: [{ name, i, k?, sp: [[a, b], …] }] — sp — что горит в строке кода.
@@ -1382,3 +1382,27 @@ const SCREENS = jssScreens([
 ]);
 const SCREEN_RESET = Object.fromEntries(SCREENS.map((s) => [s.id, [s.id]]));
 const lessonArtifact = (store) => { const pr = store.get('j12bProg'); return pr ? { type: 'js-array-objects', code: pr.code } : null; };
+
+// 15.12.2026: платформа не принимает в уроке построение функции из строки и вычисление строки — номер ячейки («3 - 1», «(4 - 1) * 2»)
+// считается без них: только числа, пробелы, + - * и скобки; запись, которую JavaScript не принял бы, — ошибка.
+function calcJ12b(s) {
+  let i = 0;
+  const fail = () => { throw new Error('calc'); };
+  const sp = () => { while (s[i] === ' ' || s[i] === '\t' || s[i] === '\n' || s[i] === '\r') i++; };
+  const atom = () => {
+    sp();
+    const c = s[i];
+    if (c === '(') { i++; const v = expr(); sp(); if (s[i] !== ')') fail(); i++; return v; }
+    if (c === '-' || c === '+') { i++; if (s[i] === c) fail(); const v = atom(); return c === '-' ? -v : v; }
+    const m = /^\d+/.exec(s.slice(i));
+    if (!m) fail();
+    i += m[0].length;
+    return Number(m[0]);
+  };
+  const term = () => { let v = atom(); sp(); while (s[i] === '*') { i++; if (s[i] === '*') fail(); v *= atom(); sp(); } return v; };
+  const expr = () => { let v = term(); sp(); while (s[i] === '+' || s[i] === '-') { const op = s[i++]; if (s[i] === op) fail(); const r = term(); v = op === '+' ? v + r : v - r; sp(); } return v; };
+  const v = expr();
+  sp();
+  if (i !== s.length) fail();
+  return v;
+}

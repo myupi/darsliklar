@@ -49,23 +49,6 @@ function Segmented({ value, options, onChange, label, iconOnly }) {
   );
 }
 
-// Поле, которое применяет значение по Enter или при уходе фокуса:
-// иначе урок перезапускался бы на каждую букву.
-function CommitInput({ value, onCommit, ...rest }) {
-  const [v, setV] = useState(value);
-  useEffect(() => { setV(value); }, [value]);
-  const commit = () => { if (v !== value) onCommit(v); };
-  return (
-    <input
-      {...rest}
-      value={v}
-      onChange={(e) => setV(e.target.value)}
-      onBlur={commit}
-      onKeyDown={(e) => { if (e.key === 'Enter') { commit(); e.currentTarget.blur(); } }}
-    />
-  );
-}
-
 export function MenuButton({ onClick }) {
   return (
     <button type="button" className="icon-btn nav-toggle" onClick={onClick} title="Каталог уроков" aria-label="Каталог уроков">
@@ -91,7 +74,7 @@ export function PanelButtons({ prefs, set, log = true, top = true }) {
   );
 }
 
-export default function Toolbar({ sel, prefs, set, canRun, openHref, onRestart, onMenu }) {
+export default function Toolbar({ sel, prefs, set, canRun, openHref, onRestart, onMenu, slideNav }) {
   const { course, lesson } = sel;
   const path = lesson.file ? `lessons/${lesson.file}.jsx` : lesson.expected;
   const titles = titlesOf(lesson, course);   // название на трёх языках из самого урока (18.11.2026)
@@ -114,7 +97,8 @@ export default function Toolbar({ sel, prefs, set, canRun, openHref, onRestart, 
             </h1>
           ) : (
             <h1>
-              {lesson.n != null ? <span className="tb-n">{pad2(lesson.n)}</span> : null}
+              {/* номер — сквозной номер темы, как в списке (12.12.2026: «почему вторая тема считается первой?») */}
+              {(lesson.seq ?? lesson.tseq) != null ? <span className="tb-n">{lesson.seq ?? lesson.tseq}</span> : lesson.n != null ? <span className="tb-n">{pad2(lesson.n)}</span> : null}
               {lesson.kind === 'practice' && lesson.lessonTitle ? `Практика · ${lesson.pk ? lesson.title : (lesson.practiceTitle || lesson.lessonTitle)}` : lesson.kind === 'test' && lesson.lessonTitle ? `${lesson.title} · ${lesson.testTitle || lesson.lessonTitle}` : lesson.title}
             </h1>
           )}
@@ -144,6 +128,12 @@ export default function Toolbar({ sel, prefs, set, canRun, openHref, onRestart, 
 
       {canRun ? (
         <div className="tb-row tb-controls">
+          {slideNav ? (
+            <div className="ctl">
+              <span className="ctl-label">Слайд</span>
+              {slideNav}
+            </div>
+          ) : null}
           <div className="ctl">
             <span className="ctl-label">Язык</span>
             <Segmented label="Язык урока" value={prefs.lang} options={LANGS} onChange={(lang) => set({ lang })} />
@@ -173,29 +163,6 @@ export default function Toolbar({ sel, prefs, set, canRun, openHref, onRestart, 
           <div className="ctl">
             <span className="ctl-label">Голос</span>
             <Segmented label="Озвучка" value={prefs.voice} options={VOICES} onChange={(voice) => set({ voice })} />
-          </div>
-          <div className="ctl">
-            <span className="ctl-label">Ученик</span>
-            <CommitInput
-              className="field"
-              value={prefs.name}
-              onCommit={(name) => set({ name })}
-              placeholder="имя"
-              aria-label="Имя ученика (studentName)"
-              style={{ width: 110 }}
-            />
-          </div>
-          <div className="ctl">
-            <span className="ctl-label" title="Дев-пропсы startAt / startScreen: открыть урок сразу на экране N (с нуля)">С экрана</span>
-            <CommitInput
-              className="field"
-              value={prefs.start}
-              onCommit={(start) => set({ start: start.replace(/[^\d]/g, '') })}
-              placeholder="0"
-              inputMode="numeric"
-              aria-label="Начать с экрана (startAt)"
-              style={{ width: 52 }}
-            />
           </div>
         </div>
       ) : null}

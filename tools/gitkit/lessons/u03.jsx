@@ -109,7 +109,7 @@ const SCREENS = gkScreens([
     view: (term) => <TTH term={term} /> },
   { id: 's5', code: 'PREDICT', kind: 'predict', log: 'predict-init', view: (term, ph) => <><GTerm hist={term.hist} prompt={gkPrompt(term.S)} typed={term.typed !== null ? term.typed : ph.typed} /><Tarix S={term.S} /></>,
     rounds: [
-      { init: W(), cmd: 'git init', a: 0, q: P("git init'dan keyin Tarix chizig'ida nima bo'ladi?", 'Что будет на полосе «Tarix» после git init?', 'What will the Tarix line show after git init?'),
+      { init: W(), cmd: 'git init', a: 0, q: P("git init'dan keyin Tarix chizig'ida nima bo'ladi?", 'Что будет на полосе «История» после git init?', 'What will the History line show after git init?'),
         opts: [P("Bo'sh: commit hali yo'q", 'Пусто: commit ещё нет', 'Empty: no commits yet'), P('Bitta doiracha', 'Один кружок', 'One circle'), P('Har bir faylga bittadan doiracha', 'По кружку на каждый файл', 'One circle for each file'), P('Qizil xabar', 'Красная ошибка', 'A red error')],
         twin: { init: WH({}, ['git init']), cmd: 'git init', a: 2, q: P("init ikkinchi marta yozilsa-chi?", 'А если написать init второй раз?', 'And if init is typed a second time?'),
           opts: [P("Tarix o'chadi", 'История сотрётся', 'The history is erased'), P('Qizil xabar', 'Красная ошибка', 'A red error'), P('Reinitialized: tarix joyida qoladi', 'Reinitialized: история остаётся', 'Reinitialized: the history stays'), P("Ikkinchi .git paydo bo'ladi", 'Появится вторая .git', 'A second .git appears')] } },

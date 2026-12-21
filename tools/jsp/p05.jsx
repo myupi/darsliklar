@@ -15,7 +15,7 @@ const p5Types = (R) => { const m = jpMemOf(R).filter((b) => !b.fr); return ['str
 const PR = {
   file: 'script.js',
   mem: true,
-  next: L3("Plyus qo'shadimi yoki yopishtiradimi", 'Плюс складывает или склеивает', 'Does plus add or glue'),
+  next: L3("Son va matn", 'Числа и текст', 'Numbers and text'),
   tabs: [
     { ico: 'key', c: '#2563EB', name: L3("Kalit", 'Ключ', 'Key') },
     { ico: 'save', c: '#0FA38E', name: L3("Saqlash", 'Сохранение', 'Save') },

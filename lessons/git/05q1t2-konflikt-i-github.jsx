@@ -699,20 +699,22 @@ function GqOut({ o, L }) {
   const t = gqL(o.t, L);
   return <span className={'gq-o' + (o.c ? ' is-' + o.c : '')}>{t === '___' ? <GqSlot /> : t ? gqSlots(t) : ' '}</span>;
 }
-function GqTerm({ lines, L, fresh }) {
+// hl — куски текста строк, о которых спрашивает вопрос: такие строки подсвечены (не ответ, а место, куда смотреть).
+const gqHit = (t, hl) => !!(hl && hl.length && t && hl.some((x) => String(t).indexOf(x) >= 0));
+function GqTerm({ lines, L, fresh, hl }) {
   return (
     <div className={'gq-term' + (fresh ? ' is-fresh' : '')}>
       <div className="gq-term-h"><span>TERMINAL</span><span className="gq-term-sh">bash</span></div>
       <div className="gq-term-b">
         {lines.map((h, i) => (h.k === 'cmd'
-          ? <div key={i} className="gq-line"><GqPrompt p={h.p} />{h.t ? ' ' : ''}{h.t ? gqSlots(h.t) : null}</div>
-          : <div key={i} className="gq-line"><GqOut o={h} L={L} /></div>))}
+          ? <div key={i} className={'gq-line' + (gqHit(h.t, hl) ? ' is-mark' : '')}><GqPrompt p={h.p} />{h.t ? ' ' : ''}{h.t ? gqSlots(h.t) : null}</div>
+          : <div key={i} className={'gq-line' + (gqHit(h.items ? h.items.join(' ') : h.msg !== undefined ? h.msg : gqL(h.t, L), hl) ? ' is-mark' : '')}><GqOut o={h} L={L} /></div>))}
       </div>
     </div>
   );
 }
 // Граф: { c: [{ m, lane, par: [номер] }], br: [{ n, at, lane }], head } — main (полоса 0) внизу, старые коммиты слева.
-function GqGraph({ g, L, title }) {
+function GqGraph({ g, L, title, hl }) {
   const lanes = Math.max(1, ...g.c.map((x) => x.lane + 1));
   const W = 98, H = 50, padX = 52, top = 30;
   const w = padX * 2 + Math.max(0, g.c.length - 1) * W + 40;
@@ -730,6 +732,7 @@ function GqGraph({ g, L, title }) {
         }))}
         {g.c.map((x, i) => (
           <g key={i}>
+            {hl && gqL(x.m, L) === hl ? <circle cx={X(i)} cy={Y(x.lane)} r="17" fill="rgba(250, 79, 40, .18)" stroke="#FA4F28" strokeWidth="1.5" strokeDasharray="3 3" /> : null}
             <circle cx={X(i)} cy={Y(x.lane)} r="9" fill="#fff" stroke={x.lane === 0 ? '#FA4F28' : '#7C3AED'} strokeWidth="3" />
             {x.q ? <text x={X(i)} y={Y(x.lane) + 4} textAnchor="middle" className="gq-g-q">?</text> : null}
             <text x={X(i)} y={Y(x.lane) + 25} textAnchor="middle" className="gq-g-m">{cut(gqL(x.m, L))}</text>
@@ -787,7 +790,7 @@ function GqFile({ f }) {
 // Виды: ['h', текст] заголовок · ['sub', текст] серый · ['tabs', [имена], активная] · ['file', имя, commit] · ['dir', имя, commit]
 // · ['btn', текст, 'g'|'o'|'w'] · ['banner', текст, кнопка] · ['pill', текст, цвет] · ['dep', метка, состояние, ветка, commit]
 // · ['field', подпись, значение] · ['site', заголовок, текст] · ['err', текст] · ['note', текст] · ['row', текст, правое].
-function GqPage({ p, L }) {
+function GqPage({ p, L, hl }) {
   const T = (x) => { const v = gqL(x, L); return v === '___' ? <GqSlot /> : v; };
   const row = (r, i) => {
     const [k, a, b, c, d] = r;
@@ -809,7 +812,7 @@ function GqPage({ p, L }) {
     <div className="gq-br">
       <div className="gq-br-bar"><span className="gq-br-tab"><i />{T(p.tab) || 'GitHub'}</span></div>
       <div className="gq-br-tool"><span className="gq-br-url">{T(p.url) === '___' ? <GqSlot /> : T(p.url)}</span></div>
-      <div className="gq-br-b">{p.rows.map(row)}</div>
+      <div className="gq-br-b">{p.rows.map((r, i) => ((hl || []).indexOf(i) >= 0 ? <div key={i} className="gq-p-mark">{row(r, i)}</div> : row(r, i)))}</div>
     </div>
   );
 }
@@ -822,7 +825,7 @@ function GqVis({ q, L, ok }) {
     const f = aqFree(box.current); const el = inner.current;
     if (!f || !el) return;
     const parts = el.children.length;
-    el.style.zoom = '1'; el.removeAttribute('data-row'); el.removeAttribute('data-solo');
+    el.style.zoom = '1'; el.style.setProperty('--gqz', '1'); el.removeAttribute('data-row'); el.removeAttribute('data-solo');
     el.querySelectorAll('.gq-term-b, .gq-ed-b, .gq-br-b').forEach((b) => { b.style.maxHeight = ''; b.scrollTop = 0; });
     if (parts > 1 && f.width >= 600) el.setAttribute('data-row', '');
     const fit = () => Math.min((f.free - 4) / Math.max(1, el.scrollHeight), f.width / Math.max(1, el.scrollWidth));
@@ -844,16 +847,17 @@ function GqVis({ q, L, ok }) {
       z = Math.min(z, fit());
     }
     // места много — картинка крупнее (до 1.45): граф и короткий терминал не должны быть мелкими
-    el.style.zoom = String(Math.max(0.45, Math.min(1.45, Math.floor(z * 100) / 100)));
+    const zz = Math.max(0.45, Math.min(1.45, Math.floor(z * 100) / 100));
+    el.style.zoom = String(zz); el.style.setProperty('--gqz', String(zz));
   }, [tick, ok]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div ref={box} className="gq-vis">
       <div ref={inner} className="gq-in">
-        {term ? <GqTerm lines={term} L={L} fresh={fresh} /> : null}
+        {term ? <GqTerm lines={term} L={L} fresh={fresh} hl={q.hl && q.hl.t} /> : null}
         {q.file ? <GqFile f={q.file} /> : null}
-        {q.graph ? <GqGraph g={q.graph} L={L} title={q.graphTitle} /> : null}
+        {q.graph ? <GqGraph g={q.graph} L={L} title={q.graphTitle} hl={q.hl && q.hl.c} /> : null}
         {q.sides ? <GqSides s={q.sides} L={L} /> : null}
-        {q.page ? <GqPage p={q.page} L={L} /> : null}
+        {q.page ? <GqPage p={q.page} L={L} hl={q.hl && q.hl.p} /> : null}
       </div>
     </div>
   );
@@ -867,9 +871,11 @@ function gqAutoVis(list) {
 }
 const GQ_CSS = `
 .gq-vis { width: 100%; display: flex; justify-content: center; min-height: 0; }
-.gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; }
+.gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; padding: 8px 10px 12px; --gqr: calc(12px / var(--gqz, 1)); }
+/* углы окон на экране всегда 12 px, как у вариантов (картинка ужимается zoom'ом); тень короткая — её не обрезает рамка картинки теста (17.12.2026) */
+.gq-term, .gq-card, .gq-ed, .gq-br { border-radius: var(--gqr) !important; box-shadow: 0 3px 10px rgba(15, 23, 42, .10) !important; }
 .gq-in > .gq-term, .gq-in > .gq-br, .gq-in > .gq-ed { max-width: 540px; }
-.gq-in[data-row] { flex-direction: row; align-items: flex-start; }
+.gq-in[data-row] { flex-direction: row; align-items: stretch; }
 .gq-in[data-row] > * { flex: 0 1 auto; min-width: 0; }
 .gq-in[data-row] > .gq-term, .gq-in[data-row] > .gq-ed { flex: 0 1 auto; max-width: 480px; }
 .gq-in[data-solo] > :not(:first-child) { display: none; }
@@ -910,6 +916,8 @@ const GQ_CSS = `
 .gq-no { flex: none; width: 30px; text-align: right; color: #6E7681; }
 .gq-ln.is-ours { background: rgba(64, 200, 174, .22); } .gq-ln.is-theirs { background: rgba(64, 166, 255, .22); } .gq-ln.is-mid { background: rgba(255, 255, 255, .06); }
 .gq-ln.is-mark { box-shadow: inset 3px 0 0 #FA4F28; background: rgba(250, 79, 40, .16); }
+.gq-line.is-mark { margin: 0 -12px; padding: 0 12px 0 9px; border-left: 3px solid #FA4F28; background: rgba(250, 79, 40, .22); }
+.gq-p-mark { display: flex; flex-direction: column; border-radius: 8px; outline: 2px dashed #FA4F28; outline-offset: 3px; background: rgba(250, 79, 40, .08); }
 .gq-br { background: #fff; border: 1px solid #D9DEE7; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 26px rgba(15, 23, 42, .10); text-align: left; min-width: 280px; }
 .gq-br-bar { display: flex; padding: 6px 8px 0; background: #DEE1E6; }
 .gq-br-tab { display: inline-flex; align-items: center; gap: 6px; max-width: 220px; padding: 5px 12px; border-radius: 8px 8px 0 0; background: #fff; font: 500 11.5px/1.2 Inter, system-ui, sans-serif; color: #202124; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -941,7 +949,7 @@ const GQ_CSS = `
 .gq-p-err { padding: 14px 10px; text-align: center; font-weight: 700; font-size: 15px; color: #59636E; background: #F6F8FA; border-radius: 8px; }
 .gq-p-note { font-size: 12px; color: #59636E; padding: 6px 8px; border-left: 3px solid #D1D9E0; background: #F6F8FA; border-radius: 0 6px 6px 0; }
 .gq-p-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; } .gq-p-row b { font-weight: 600; }
-@media (max-width: 719px) { .gq-term-b { font-size: 13px; } .gq-ed-b { font-size: 12.5px; } }
+@media (max-width: 719px) { .gq-in { padding: 4px 3px 7px; } .gq-term-b { font-size: 13px; } .gq-ed-b { font-size: 12.5px; } }
 `;
 
 // ТЕСТЫ К ТЕМЕ 9 «Конфликт: прочитать и решить» (урок 5, часть 1 курса «Git и GitHub», 13.12.2026) — 5 вопросов.
@@ -954,11 +962,11 @@ const QS = [
   { id: 'git-05q1t1', target: 'git-05q1', ptype: 'Git', tag: 'conflict-out', correct: 2, mono: true,
     w: 'repo', pre: GQ_PRE, run: ['git merge salom'], hide: true, chk: { mode: 'out' },
     opts: ["Merge made by the 'ort' strategy.", "nothing to commit, working tree clean", "CONFLICT (content): Merge conflict in index.html", "Your branch is up to date with 'origin/main'."],
-    uz: { ctx: "main'da sarlavha «Xush kelibsiz!», salom branchida esa «Assalomu alaykum!» bo'ldi. Kodi merge qildi.", q: "Git nima javob beradi?",
+    uz: { ctx: "main: «Xush kelibsiz!», salom: «Assalomu alaykum!».", q: "Sarlavha ikki branchda ikki xil. Git nima javob beradi?",
       ok: "To'g'ri! Bitta qator ikki branchda har xil o'zgardi — Git qaysi birini olishni bilmaydi va to'xtaydi. CONFLICT — «to'qnashuv» degani.", hint: "Ikkala branch ham aynan bir qatorni o'zgartirdimi? Git o'zi tanlay oladimi?", alt: "Ikki sarlavhali merge" },
-    ru: { ctx: 'В main заголовок стал «Xush kelibsiz!», а в ветке salom — «Assalomu alaykum!». Коди сделал merge.', q: 'Что ответит Git?',
+    ru: { ctx: 'main: «Xush kelibsiz!», salom: «Assalomu alaykum!».', q: 'Заголовок в двух ветках разный. Что ответит Git?',
       ok: 'Верно! Одна строка поменялась в двух ветках по-разному — Git не знает, какую взять, и останавливается. CONFLICT — значит «конфликт», столкновение правок.', hint: 'Обе ветки поменяли одну и ту же строку? Может ли Git выбрать сам?', alt: 'merge с двумя заголовками' },
-    en: { ctx: 'On main the heading became “Xush kelibsiz!”, on the salom branch — “Assalomu alaykum!”. Kodi merged.', q: 'What will Git answer?',
+    en: { ctx: 'main: “Xush kelibsiz!”, salom: “Assalomu alaykum!”.', q: 'The heading differs in the two branches. What will Git answer?',
       ok: 'Right! One line changed differently on two branches — Git doesn’t know which to take, so it stops. CONFLICT means two changes clashed.', hint: 'Did both branches change the very same line? Can Git choose by itself?', alt: 'A merge with two headings' } },
   { id: 'git-05q1t2', target: 'git-05q1', ptype: 'Git', tag: 'ours', correct: 1,
     w: 'repo', pre: GQ_PRE.concat(['git merge salom']), fileOut: 'index.html', fileLines: [7, 13], fileMark: [9],
@@ -984,13 +992,13 @@ const QS = [
       ok: 'All correct! First you fix the file yourself, then add and commit as usual.', hint: 'Will Git remove the markers itself? Which two commands save the fixed file?', alt: 'index.html with a conflict' } },
   { id: 'git-05q1t4', target: 'git-05q1', ptype: 'Git', tag: 'markers-left', correct: 3,
     w: 'repo', pre: GQ_PRE.concat(['git merge salom']), fileOut: 'index.html', fileLines: [7, 13], fileMark: [8, 10, 12],
-    uz: { ctx: "Kodi belgilarni o'chirmasdan add va commit qilib yubordi.", q: "Nima bo'ladi?",
+    uz: { ctx: "Kodi belgilarni o'chirmasdan add va commit qilib yubordi.", q: "Belgilar o'chirilmay commit qilinsa, nima bo'ladi?",
       opts: ["Git bunday commitni umuman qabul qilmaydi", "Git belgilarni o'zi tozalab beradi", "Sayt butunlay o'chib, oppoq bo'lib qoladi", "Belgilar saytda matn bo'lib qoladi"],
       ok: "To'g'ri! Git belgilarni oddiy matn deb saqlaydi — ular sahifada <<<<<<< bo'lib chiqadi. Belgilarni oldin o'chiring.", hint: "Git'ga belgilar oddiy matndek ko'rinadi. Brauzer bu qatorlarni nima qiladi?", alt: "Belgilari qolgan index.html" },
-    ru: { ctx: 'Коди сделал add и commit, не убрав метки.', q: 'Что будет?',
+    ru: { ctx: 'Коди сделал add и commit, не убрав метки.', q: "Что будет, если сделать commit, не убрав метки?",
       opts: ["Git вообще не примет такой commit", "Git сам почистит все метки", "Сайт полностью пропадёт и станет белым", "Метки останутся на сайте текстом"],
       ok: 'Верно! Git сохранит метки как обычный текст — на странице будет видно <<<<<<<. Метки убирают заранее.', hint: 'Для Git метки — обычный текст. Что браузер сделает с этими строками?', alt: 'index.html с оставшимися метками' },
-    en: { ctx: 'Kodi ran add and commit without removing the markers.', q: 'What will happen?',
+    en: { ctx: 'Kodi ran add and commit without removing the markers.', q: "What happens if you commit without removing the markers?",
       opts: ["Git won’t accept such a commit at all", "Git cleans the markers up itself", "The site disappears and goes white", "The markers stay on the site as text"],
       ok: 'Right! Git saves the markers as plain text — the page will show <<<<<<<. Remove the markers first.', hint: 'To Git the markers are plain text. What will the browser do with these lines?', alt: 'index.html with markers left in' } },
   { id: 'git-05q1t5', target: 'git-05q1', ptype: 'Git', tag: 'why-conflict', correct: 0,

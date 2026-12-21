@@ -210,7 +210,7 @@ function readCounter(frame) {
     return m ? { cur: +m[1], total: +m[2] } : null;
   } catch (e) { return null; }
 }
-export function SlideNav({ frameRef, onGo }) {
+export function SlideNav({ frameRef, onGo, inline }) {
   const [c, setC] = useState(null);
   const [v, setV] = useState('');
   const [edit, setEdit] = useState(false);
@@ -230,7 +230,7 @@ export function SlideNav({ frameRef, onGo }) {
     onGo(t - 1);
   };
   return (
-    <div className="dual-nav" role="toolbar" aria-label="Слайды">
+    <div className={'dual-nav' + (inline ? ' is-inline' : '')} role="toolbar" aria-label="Слайды">
       <button type="button" className="icon-btn" disabled={!c || c.cur <= 1} onClick={() => go(c.cur - 1)} title="Предыдущий слайд" aria-label="Предыдущий слайд"><ChevronLeft size={17} /></button>
       <input className="dual-nav-in" inputMode="numeric" value={v} aria-label="Номер слайда" title="Номер слайда — Enter"
         onFocus={(e) => { setEdit(true); e.target.select(); }} onBlur={() => setEdit(false)}

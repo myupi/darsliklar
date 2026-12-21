@@ -3,7 +3,7 @@
 // Верные ответы: B, A, D, C, A. Картинки — граф учебного Git (node tools/webtest/gitcheck.mjs 1).
 const SLUG = 'zachem-git';
 const QS = [
-  { id: 'git-01q1t1', target: 'git-01q1', ptype: 'Git', tag: 'restore-version', correct: 2, mono: true,
+  { id: 'git-01q1t1', target: 'git-01q1', ptype: 'Git', hl: { c: 'Change colour' }, tag: 'restore-version', correct: 2, mono: true,
     w: ['menu', 'rasm', 'colour', 'aloqa'], graph: true,
     opts: ['Add first version', 'Add menu', 'Add picture', 'Add contacts'],
     uz: { ctx: "Commit nomlari inglizcha: Change colour — «rang o'zgardi». Yangi rang Kodiga yoqmadi.", q: "Change colour'dan bevosita oldingi versiya qaysi?",

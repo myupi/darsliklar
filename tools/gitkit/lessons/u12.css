@@ -8,3 +8,6 @@
   -webkit-mask: no-repeat center / contain; mask: no-repeat center / contain; }
 .r28 .g12-ico.is-home { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5 1 7.5h2v7h4v-4.5h2v4.5h4v-7h2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5 1 7.5h2v7h4v-4.5h2v4.5h4v-7h2z'/%3E%3C/svg%3E"); }
 .r28 .g12-ico.is-school { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1 0 5l8 4 6-3v4h2V5zM3 8.5V12c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V8.5L8 11z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1 0 5l8 4 6-3v4h2V5zM3 8.5V12c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V8.5L8 11z'/%3E%3C/svg%3E"); }
+/* вкладки «Uy / Maktab» — во всю ширину колонки, поровну (17.12.2026: блоки одной колонки — одной ширины) */
+.r28 .g12-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.r28 .g12-tab { justify-content: center; }

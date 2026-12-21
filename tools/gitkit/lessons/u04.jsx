@@ -12,7 +12,7 @@ const C = gkC(TX, {
     askDone: P("add — qutiga, commit — versiya", 'add — в коробку, commit — версия', 'add: into the box, commit: a version') },
   s2: { eyebrow: P("Nima bo'ladi?", 'Что будет?', 'What happens?'), askDone: P("Git javoblarini to'g'ri topdingiz", 'Ответы Git угаданы верно', 'You guessed Git right'),
     right: [P("To'g'ri!", 'Верно!', 'Right!'), P('Barakalla!', 'Молодец!', 'Well done!'), P("Zo'r!", 'Здорово!', 'Great!')] },
-  s3: { eyebrow: P('Versiyani saqlaymiz', 'Сохраняем версию', 'Saving a version'), askDone: P('Versiyalar Tarixda', 'Версии в «Tarix»', 'The versions are in Tarix'),
+  s3: { eyebrow: P('Versiyani saqlaymiz', 'Сохраняем версию', 'Saving a version'), askDone: P('Versiyalar Tarixda', 'Версии в «Истории»', 'The versions are in History'),
     right: [P("Barakalla! Hamma fayllar qutida.", 'Молодец! Все файлы в коробке.', 'Well done! All files are in the box.'), TX.s3.right, TX.s3.right] },
   s4: { eyebrow: P('Ritm', 'Ритм', 'The rhythm'), ask: P('Ish ritmini kuzating', 'Смотри на ритм работы', 'Watch the work rhythm'),
     askDone: P("O'zgartirdik → add → commit", 'Изменили → add → commit', 'Change → add → commit') },
@@ -196,7 +196,7 @@ const SCREENS = gkScreens([
         twin: { init: () => gkHist(gkWorld({ cwd: GK_PP }), ['git init', 'git add index.html']), cmd: 'git commit', a: 3, q: P('-m yozilmasa-chi?', 'А если не написать -m?', 'And if -m is left out?'),
           opts: [P('Versiya nomsiz saqlanadi', 'Версия сохранится без подписи', 'The version is saved without a message'), P('Fayllar o\'chadi', 'Файлы удалятся', 'The files are deleted'), P('Hech narsa bo\'lmaydi', 'Ничего не будет', 'Nothing happens'), P('Git nom uchun muharrir ochadi', 'Git откроет редактор для подписи', 'Git opens an editor for the message')] } },
       { init: () => { const x = W1(); return { S: COLOR(x.S), hist: [{ k: 'out', t: "# style.css o'zgardi", c: 'd' }] }; }, cmd: 'git status', a: 1, q: P("style.css o'zgardi. git status nima deydi?", 'style.css изменился. Что скажет git status?', 'style.css changed. What will git status say?'),
-        opts: [P('nothing to commit, working tree clean', 'nothing to commit, working tree clean', 'nothing to commit, working tree clean'), P('modified: style.css — qizil', 'modified: style.css — красным', 'modified: style.css in red'), P('new file: style.css — yashil', 'new file: style.css — зелёным', 'new file: style.css in green'), P("Tarixdagi doiracha o'chadi", 'Кружок в «Tarix» исчезнет', 'The circle in Tarix disappears')] }
+        opts: [P('nothing to commit, working tree clean', 'nothing to commit, working tree clean', 'nothing to commit, working tree clean'), P('modified: style.css — qizil', 'modified: style.css — красным', 'modified: style.css in red'), P('new file: style.css — yashil', 'new file: style.css — зелёным', 'new file: style.css in green'), P("Tarixdagi doiracha o'chadi", 'Кружок в «Истории» исчезнет', 'The circle in History disappears')] }
     ] },
   { id: 's3', code: 'LEVEL-1', kind: 'fill', log: 'add-commit-fill', view: (term, f) => <Z term={term} f={f} />,
     rounds: [

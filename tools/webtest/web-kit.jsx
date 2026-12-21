@@ -115,8 +115,9 @@ function WqCon({ lines, innerRef, fresh }) {
       <div className="wq-con-tabs"><span>Elements</span><b>Console</b></div>
       <div className="wq-con-list">
         {lines.map((t0, i) => {
-          const err = /^!/.test(t0); const t = err ? t0.slice(1) : t0;
-          return <div key={i} className={'wq-con-row' + (err ? ' is-err' : '')}>{err ? <i aria-hidden="true">×</i> : null}{t === '___' ? <span className="wq-slot is-light">?</span> : <span>{t.split(/(___)/).map((p, j) => (p === '___' ? <span key={j} className="wq-slot is-light">?</span> : p))}</span>}</div>;
+          const err = /^!/.test(t0); const warn = /^~/.test(t0); const t1 = err || warn ? t0.slice(1) : t0;
+          const cnt = /^\[(\d+)\] /.exec(t1); const t = cnt ? t1.slice(cnt[0].length) : t1;   // «~» — предупреждение, «[N] » — повторы (тесты React, 19.12.2026)
+          return <div key={i} className={'wq-con-row' + (err ? ' is-err' : warn ? ' is-warn' : '')}>{cnt ? <b className="wq-con-n">{cnt[1]}</b> : err ? <i aria-hidden="true">×</i> : warn ? <i aria-hidden="true">!</i> : null}{t === '___' ? <span className="wq-slot is-light">?</span> : <span>{t.split(/(___)/).map((p, j) => (p === '___' ? <span key={j} className="wq-slot is-light">?</span> : p))}</span>}</div>;
         })}
         {!lines.length ? <div className="wq-con-row is-empty">&nbsp;</div> : null}
       </div>
@@ -130,24 +131,32 @@ const wqLang = () => { const l = typeof window !== 'undefined' && window.__aqLan
 const WqMaxIcon = ({ on }) => (
   <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d={on ? 'M8 3v5H3M12 3v5h5M8 17v-5H3M12 17v-5h5' : 'M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5'} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
-function WqCode({ code, file, mark, fs, cut, innerRef, w, wrap }) {
+function WqCode({ code, file, mark, fs, cut, innerRef, w, wrap, from, full }) {
+  // from / full (тесты React, 19.12.2026): в окне — кусок файла с настоящими номерами строк, на весь экран — файл целиком
   const lines = String(code).replace(/^\n+|\s+$/g, '').split('\n');
+  const from0 = from || 1;
+  const fullLines = full ? String(full).replace(/^\n+|\s+$/g, '').split('\n') : null;
   const css = /\.css$/.test(file || '');
-  const isJs = /\.js$/.test(file || '');
+  const isJs = /\.(jsx?|json)$/.test(file || '') || file === 'bash';   // тесты React (19.12.2026): .jsx, .json и терминал — тоже без переносов
+  const isJsx = /\.jsx$/.test(file || '');
+  const isTerm = file === 'bash';
   const marks = mark || [];
   const [max, setMax] = useState(false);
   const maxRef = useRef(null);
-  const body = (style) => {
+  const body = (style, all) => {
     let inStyle = false;
+    const ls = all && fullLines ? fullLines : lines; const st = all && fullLines ? 1 : from0;
     return (
       <div className="wq-ed-body" style={style}>
-        {lines.map((ln, i) => {
+        {ls.map((ln, i) => {
           let toks;
-          if (isJs) toks = wqJsLine(ln, i);
+          if (isTerm && typeof wqTermLine === 'function') toks = wqTermLine(ln, i);
+          else if (isJsx && typeof wqJsxLine === 'function') toks = wqJsxLine(ln, i);
+          else if (isJs) toks = wqJsLine(ln, i);
           else if (css || inStyle) toks = /<\/style>/.test(ln) ? wqHtmlLine(ln, i) : wqCssLine(ln, i);
           else toks = wqHtmlLine(ln, i);
           if (!css) { if (/<style[\s>]/.test(ln) && !/<\/style>/.test(ln)) inStyle = true; else if (/<\/style>/.test(ln)) inStyle = false; }
-          return <div key={i} className={'wq-ln' + (marks.indexOf(i + 1) >= 0 ? ' is-mark' : '')}><span className="wq-no">{i + 1}</span><span className="wq-code">{toks.length ? toks : ' '}</span></div>;
+          return <div key={i} className={'wq-ln' + (marks.indexOf(i + st) >= 0 ? ' is-mark' : '')}><span className="wq-no">{i + st}</span><span className="wq-code">{toks.length ? toks : ' '}</span></div>;
         })}
       </div>
     );
@@ -164,17 +173,17 @@ function WqCode({ code, file, mark, fs, cut, innerRef, w, wrap }) {
   const L = wqLang();
   const tab = (on) => (
     <div className="wq-ed-tabs">
-      <span className={'wq-ed-tab ' + (css ? 'is-css' : isJs ? 'is-js' : 'is-html')}>{file || 'index.html'}</span>
+      <span className={'wq-ed-tab ' + (css ? 'is-css' : isTerm ? 'is-term' : isJsx ? 'is-jsx' : isJs ? 'is-js' : 'is-html')}>{file || 'index.html'}</span>
       {on || lines.length >= 3 || cut ? <button type="button" className="wq-maxbtn" aria-label={(on ? WQ_MAXL.close : WQ_MAXL.open)[L]} title={(on ? WQ_MAXL.close : WQ_MAXL.open)[L]}
         onClick={(e) => { e.stopPropagation(); setMax(!on); }}><WqMaxIcon on={on} /></button> : null}
     </div>
   );
   return (
-    <div className={'wq-ed' + (isJs ? ' is-js' : '') + (wrap ? ' is-wrap' : '') + (cut ? ' is-cut' : '')} ref={innerRef} style={Object.assign({}, fs ? { fontSize: fs } : null, cut ? { maxHeight: cut.max } : null, w ? { flex: '0 0 ' + w + 'px' } : null)}>
+    <div className={'wq-ed' + (isJs ? ' is-js' : '') + (isTerm ? ' is-term' : '') + (wrap ? ' is-wrap' : '') + (cut ? ' is-cut' : '')} ref={innerRef} style={Object.assign({}, fs ? { fontSize: fs } : null, cut ? { maxHeight: cut.max } : null, w ? { flex: '0 0 ' + w + 'px' } : null)}>
       {tab(false)}
       {body(cut && cut.off ? { marginTop: -cut.off } : undefined)}
       {max ? <div className="wq-maxbg" onClick={() => setMax(false)} /> : null}
-      {max ? <div ref={maxRef} className={'wq-ed wq-ed-max' + (isJs ? ' is-js' : '')} onClick={(e) => e.stopPropagation()}>{tab(true)}{body()}</div> : null}
+      {max ? <div ref={maxRef} className={'wq-ed wq-ed-max' + (isJs ? ' is-js' : '')} onClick={(e) => e.stopPropagation()}>{tab(true)}{body(undefined, true)}</div> : null}
     </div>
   );
 }
@@ -193,7 +202,7 @@ function wqDoc(html, css, bs) {
   }
   return '<!doctype html><html><head><meta charset="utf-8">' + base + own + '</head><body>' + wqFiles(body) + '</body></html>';
 }
-function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con, conFresh }) {
+function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con, conFresh, url, from, full }) {
   const box = useRef(null);
   const edRef = useRef(null);
   const frame = useRef(null);
@@ -206,14 +215,15 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con, 
   const [fit, setFit] = useState(null);
   const hasPage = html != null;
   const hasCode = code != null;
-  const js = /\.js$/.test(file || '');
+  const js = /\.(jsx?|json)$/.test(file || '') || file === 'bash';   // тесты React (19.12.2026)
+  const rx = /\.jsx$/.test(file || '');   // тесты React: страница рядом с кодом чаще (строки JSX длинные), см. ниже
   const srcDoc = hasPage ? wqDoc(html, css, bs) : null;
   const tabTitle = title || docTitle || 'index.html';   // название вкладки — то, что прочитал сам браузер (document.title)
   const measure = () => {
     const f = ifr.current; const d = f && f.contentDocument;
     if (!d || !d.documentElement) return;
     const old = f.style.height; f.style.height = '10px';   // иначе высота документа не меньше высоты окна
-    const h = Math.max(120, d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0);   // пустая страница — белое окно, а не полоска
+    const h = Math.max(rx ? 64 : 120, d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0);   // пустая страница — белое окно, а не полоска (React: страницы короткие — окно ниже, на 360×640 оно не прячется)
     f.style.height = old;
     if (d.title !== docTitle) setDocTitle(d.title);
     setDocH((p) => (Math.abs(p - h) > 1 ? h : p));
@@ -239,9 +249,9 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con, 
       ed.style.width = ''; ed.style.maxWidth = ''; ed.style.flex = '';
       if (row) {
         const half = Math.floor((f.width - gap) / 2);
-        const pageMinW = Math.max(220, Math.round((f.width - gap) * 0.36));
+        const pageMinW = Math.max(rx ? 200 : 220, Math.round((f.width - gap) * (rx ? 0.3 : 0.36)));
         const fsRow = Math.min(b0, Math.floor((f.width - gap - pageMinW) / r * 10) / 10);
-        if (fsRow >= 11.5) { fsW = fsRow; codeW = Math.max(half, Math.ceil(r * fsRow)); } else row = false;
+        if (fsRow >= (rx ? 10 : 11.5)) { fsW = fsRow; codeW = Math.max(half, Math.ceil(r * fsRow)); } else row = false;
       }
       // Код и консоль без страницы (11.12.2026: после ответа «Maslahat» съедал место — код сжимался до шапки): если под кодом
       // консоли тесно (код мельче 11.5 px не влез бы), на ноутбуке консоль встаёт справа от кода, как в уроках.
@@ -262,7 +272,10 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con, 
       const pageMin = Math.max(90, Math.min(170, Math.round(f.free * 0.42)));
       if (hasCon && conRef.current) conRef.current.style.maxHeight = '';   // мерить консоль без прошлого ужатия
       conH = hasCon && conRef.current && !side ? conRef.current.offsetHeight + gap + 4 : 0;   // +4 — рамка консоли (после ответа на 360×640 вылезала на 3 px)   // консоль под кодом (тесты JavaScript)
-      let limit = (both && !row ? f.free - pageMin - gap : f.free) - conH;
+      // React (19.12.2026): код над страницей, а странице под полосами Chrome (~64 px) не осталось бы и 70 px — окно страницы
+      // прячется сразу, код берёт всё место (раньше место под окно оставалось пустым, а код показывал 5–6 строк)
+      if (rx && wide && both && !row && pageMin - 64 < 70) dropPage = true;   // только ноутбук: на телефоне окно страницы до ответа нужно
+      let limit = (both && !row && !dropPage ? f.free - pageMin - gap : f.free) - conH;
       edRef.current.style.maxHeight = 'none'; const body0 = edRef.current.querySelector('.wq-ed-body'); if (body0) body0.style.marginTop = '0px';
       const base = fsW || (wide ? 15 : 13);
       edRef.current.style.fontSize = base + 'px';
@@ -338,10 +351,10 @@ function WqVis({ code, file, mark, html, css, bs, vw: vwOwn, focus, title, con, 
   return (
     <div ref={box} className={'wq-vis' + (bs ? ' is-bs' : '') + (js ? ' is-js' : '') + (fit && fit.row ? ' is-row' : '') + (fit && fit.wideDoc ? ' is-wide-doc' : '') + (hasCode && hasPage ? ' is-both' : '')}>
       {hasCode && hasCon ? (
-        <div className={'wq-stack' + (fit && fit.side ? ' is-side' : '')} style={fit && fit.codeW ? { flex: '0 0 ' + fit.codeW + 'px' } : undefined}><WqCode code={code} file={file} mark={mark} fs={fit && fit.fs} cut={fit && fit.cut} innerRef={edRef} wrap={fit && fit.wrap} /><WqCon lines={con} innerRef={conRef} fresh={conFresh} /></div>
-      ) : hasCode ? <WqCode code={code} file={file} mark={mark} fs={fit && fit.fs} cut={fit && fit.cut} innerRef={edRef} w={fit && fit.codeW} wrap={fit && fit.wrap} /> : null}
+        <div className={'wq-stack' + (fit && fit.side ? ' is-side' : '')} style={fit && fit.codeW ? { flex: '0 0 ' + fit.codeW + 'px' } : undefined}><WqCode code={code} file={file} mark={mark} fs={fit && fit.fs} cut={fit && fit.cut} innerRef={edRef} wrap={fit && fit.wrap} from={from} full={full} /><WqCon lines={con} innerRef={conRef} fresh={conFresh} /></div>
+      ) : hasCode ? <WqCode code={code} file={file} mark={mark} fs={fit && fit.fs} cut={fit && fit.cut} innerRef={edRef} w={fit && fit.codeW} wrap={fit && fit.wrap} from={from} full={full} /> : null}
       {hasPage ? (
-        <AqBrowser title={tabTitle} innerRef={frame} style={pg ? (pg.hide ? { width: Math.round(vw * pg.k), visibility: 'hidden', height: 0, position: 'absolute' } : { width: Math.round(vw * pg.k) }) : { visibility: 'hidden', width: 240 }}>
+        <AqBrowser title={tabTitle} url={url} innerRef={frame} style={pg ? (pg.hide ? { width: Math.round(vw * pg.k), visibility: 'hidden', height: 0, position: 'absolute' } : { width: Math.round(vw * pg.k) }) : { visibility: 'hidden', width: 240 }}>
           <div className="wq-page" style={{ height: pg ? pg.viewH : 1 }}>
             <iframe ref={ifr} title={tabTitle} srcDoc={srcDoc} sandbox="allow-same-origin" scrolling="no" tabIndex={-1} onLoad={measure}
               style={{ width: vw, height: docH || 10, transform: 'translateY(' + -(pg ? pg.off : 0) + 'px) scale(' + (pg ? pg.k : 1) + ')' }} />

@@ -892,6 +892,16 @@ const ttsPlain = (s, lang) => {
   t = t.replace(/\bH (one|two|three|four|five|six)\b/g, (all, n) => 'h' + TTS_NUM[n])
     .replace(/\bH T M L\b/g, 'HTML').replace(/\bI M G\b/g, 'img').replace(/\bS R C\b/g, 'src')
     .replace(/\bU L\b/g, 'ul').replace(/\bO L\b/g, 'ol').replace(/\bL I\b/g, 'li');
+  // 15.12.2026: квадратные скобки кода (inv[1], team[i].name, NodeList []) сервис озвучки принимает за теги эмоций
+  // и не озвучивает реплику — в голос они уходят словами, на экране код прежний.
+  if (/[\[\]]/.test(t)) {
+    const QB = { uz: [' kvadrat qavsda ', "bo'sh kvadrat qavs", ' nuqta '], ru: [', в квадратных скобках ', 'пустые квадратные скобки', ' точка '], en: [', in square brackets ', 'empty square brackets', ' dot '] }[lang] || [' ', '', ' '];
+    for (let k = 0; k < 3 && /\[[^\[\]]*\]/.test(t); k += 1) {
+      t = t.replace(/\[\s*\]/g, ' ' + QB[1] + ' ').replace(/\[([^\[\]]+)\](?=\.[A-Za-z_])\./g, (all, x) => QB[0] + x.trim() + QB[2])
+        .replace(/\[([^\[\]]+)\]/g, (all, x) => QB[0] + x.trim() + ' ');
+    }
+    t = t.replace(/[\[\]]/g, ' ').replace(/ ,/g, ',');
+  }
   // 25.11.2026 (v4 turbo): узбекское «HTML» — как в разборе «Голос Коди» (имя файла index.html не трогаем).
   if (lang === 'uz') t = t.replace(/(^|[^.\w/<])HTML(?![\w.])/gi, '$1eych-ti-em-el');
   // 09.12.2026: ☰ — словами («кнопка ☰» → «кнопка меню»), эмодзи — прочь (swapTtsSymbols в tools/build-canon.mjs).
@@ -12433,7 +12443,7 @@ function domIdxOf(src, mem) {
     .replace(/[A-Za-z_$][\w$]*/g, (w) => { const b = box(w); return b && typeof b.val === 'number' ? String(b.val) : 'NaN'; });
   if (!/^[\d\s+\-*()]+$/.test(num)) return null;
   let v;
-  try { v = Function('return (' + num + ')')(); } catch (e) { return null; } // eslint-disable-line no-new-func
+  try { v = calcDom2(num); } catch (e) { return null; }
   return typeof v === 'number' && isFinite(v) && v >= 0 && v === Math.floor(v) ? v : null;
 }
 // [{ name, i, sp: [[a, b]] }]: i — индекс или 'len'; sp — что горит в строке кода. Левая часть присваивания — не чтение.
@@ -12677,6 +12687,30 @@ function DomMem2({ mem, reads, lit, cls }) {
       </div>
     </div>
   );
+}
+
+// 15.12.2026: платформа не принимает в уроке Function(...) / eval(...) — номер ячейки («3 - 1», «(4 - 1) * 2»)
+// считается без них: только числа, пробелы, + - * и скобки; запись, которую JavaScript не принял бы, — ошибка.
+function calcDom2(s) {
+  let i = 0;
+  const fail = () => { throw new Error('calc'); };
+  const sp = () => { while (s[i] === ' ' || s[i] === '\t' || s[i] === '\n' || s[i] === '\r') i++; };
+  const atom = () => {
+    sp();
+    const c = s[i];
+    if (c === '(') { i++; const v = expr(); sp(); if (s[i] !== ')') fail(); i++; return v; }
+    if (c === '-' || c === '+') { i++; if (s[i] === c) fail(); const v = atom(); return c === '-' ? -v : v; }
+    const m = /^\d+/.exec(s.slice(i));
+    if (!m) fail();
+    i += m[0].length;
+    return Number(m[0]);
+  };
+  const term = () => { let v = atom(); sp(); while (s[i] === '*') { i++; if (s[i] === '*') fail(); v *= atom(); sp(); } return v; };
+  const expr = () => { let v = term(); sp(); while (s[i] === '+' || s[i] === '-') { const op = s[i++]; if (s[i] === op) fail(); const r = term(); v = op === '+' ? v + r : v - r; sp(); } return v; };
+  const v = expr();
+  sp();
+  if (i !== s.length) fail();
+  return v;
 }
 // =============================================================================
 // ОБЩИЙ УЧЕБНЫЙ ДВИЖОК JAVASCRIPT — СЛОЙ DOM, ЧАСТЬ 3: текст элемента (Урок 25 «Меняем текст на странице», 06.12.2026; основа Уроков 26–27).

@@ -212,8 +212,8 @@ export const THEMES = {
     { opts: { random: [0.5] }, code: c('console.log(Math.round(Math.random() * 10));') },
     { opts: { seed: 11 }, code: c('let a = [];\nfor (let i = 0; i < 4; i++) {\n  a.push(Math.floor(Math.random() * 100));\n}\nconsole.log(a);') },
     { opts: { seed: 12 }, code: c('function dice() {\n  return Math.floor(Math.random() * 6) + 1;\n}\nconsole.log(dice(), dice());') },
-    // Нарочно: разворота «...» в курсе нет (README, «Чего движок нарочно не умеет»).
-    { code: c('console.log(Math.max(...[1, 2]));'), want: ["err|Uncaught SyntaxError: Unexpected token '.'|:1"] }
+    // Нарочно: многоточие — только в литерале массива и объекта (с Урока 20 React); в аргументах вызова его нет (README).
+    { code: c('console.log(Math.max(...[1, 2]));'), want: ["err|Uncaught SyntaxError: Unexpected token '...'|:1"] }
   ],
   'строго: таймеры': [
     c('setTimeout(() => console.log("a"), 100);\nsetTimeout(() => console.log("b"), 100);\nconsole.log("c");'),

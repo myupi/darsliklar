@@ -1,5 +1,5 @@
 // Ровность сцен курса Git на компьютере (12.12.2026): варианты и карточки под окнами — те же края и та же средняя щель,
-// окна одного ряда — одной высоты. node tools/gitkit/test/align-check.mjs [--size 1280x720] [--lessons a,b]
+// окна одного ряда — одной высоты (кроме «своего задания»: там колонка справа на два этажа — 17.12.2026). node tools/gitkit/test/align-check.mjs [--size 1280x720] [--lessons a,b]
 import { readdirSync } from 'node:fs';
 import { launchChrome, openPage } from '../../qa/lesson-team/lib/chrome.mjs';
 const a = process.argv.slice(2);
@@ -30,7 +30,7 @@ const M = `(() => {
         if (Math.abs(g1 - g2) > 6) out.push('щель окон и вариантов разошлась на ' + Math.round(g1 - g2) + 'px'); } });
   }
   const row = top.filter((t) => R(t).top < R(top[0]).top + 10);
-  if (row.length === 2 && Math.abs(R(row[0]).bottom - R(row[1]).bottom) > 8 && Math.abs(R(row[0]).bottom - R(row[1]).bottom) < 400) out.push('окна ряда разной высоты: ' + Math.round(R(row[0]).height) + ' и ' + Math.round(R(row[1]).height));
+  if (row.length === 2 && !sc.classList.contains('gk-own') && Math.abs(R(row[0]).bottom - R(row[1]).bottom) > 8 && Math.abs(R(row[0]).bottom - R(row[1]).bottom) < 400) out.push('окна ряда разной высоты: ' + Math.round(R(row[0]).height) + ' и ' + Math.round(R(row[1]).height));
   const t = document.querySelector('.r28 .b-step, [class*="stepnum"]');
   return { out, txt: (document.body.innerText.match(/(\\d+)\\/(\\d+)/) || [])[0] };
 })()`;

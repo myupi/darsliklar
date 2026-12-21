@@ -907,7 +907,7 @@ const ttsPlain = (s, lang) => {
   return t.replace(/[ \t]+([.,!?;:])/g, '$1').replace(/[ \t]{2,}/g, ' ');
 };
 const sanitizeForTts = (text, lang) =>
-  ttsPlain(sayHideCut(String(text || '')), lang)
+  ttsPlain(sayHideCut(String(text || '').replace(/\u2060/g, '')), lang)
     .replace(/\*\*/g, '')
     .replace(/[«»"“”]/g, '')
     .replace(/\s*→\s*/g, ', ')
@@ -1318,7 +1318,11 @@ function useAudioEngine(ttsApiBase, lang) {
     list.forEach((fn) => { try { fn(); } catch (e) { /* no-op */ } });
   }, []);
 
+  // 10.12.2026: поколение реплики из частей (joinL) — stop() и abort() обрывают и её хвост (swapSayParts).
+  const partGen = useRef(0);
+  const speakSelf = useRef(null);
   const stop = useCallback(() => {
+    partGen.current += 1;
     const a = elRef.current;
     if (a) { try { a.onended = null; a.onerror = null; a.pause(); } catch (e) { /* no-op */ } }
     // резервный голос обрывается вместе с основным, иначе он договаривает
@@ -1332,6 +1336,7 @@ function useAudioEngine(ttsApiBase, lang) {
   // резольвятся, а выбрасываются. stop() их закрывает, и урок думает, что
   // реплика договорена, — экран уехал бы вперёд вместо перезапуска.
   const abort = useCallback(() => {
+    partGen.current += 1;
     const a = elRef.current;
     if (a) { try { a.onended = null; a.onerror = null; a.pause(); } catch (e) { /* no-op */ } }
     if (localVoiceOk()) { try { stopSpeechKeepAlive(); window.speechSynthesis.cancel(); } catch (e) { /* no-op */ } }
@@ -1350,6 +1355,13 @@ function useAudioEngine(ttsApiBase, lang) {
   mutedRef.current = muted;
 
   const speak = useCallback((text, gender) => {
+    // 10.12.2026: реплика из частей (joinL) — части подряд, каждая своей записью (swapSayParts).
+    const raw = String(text || '');
+    if (raw.indexOf('\u2060') >= 0 && speakSelf.current) {
+      const parts = raw.split('\u2060').map((x) => x.trim()).filter(Boolean);
+      const gen = partGen.current;
+      return parts.reduce((p, x) => p.then(() => (partGen.current === gen ? speakSelf.current(x, gender) : undefined)), Promise.resolve());
+    }
     const clean = sanitizeForTts(text, lang);
     if (!clean) return Promise.resolve();
     const est = estimateMs(clean) / TTS_RATE;   // КУРС HTML: реплика звучит медленнее — и страховка дольше
@@ -1595,6 +1607,7 @@ function useAudioEngine(ttsApiBase, lang) {
       play();
     });
   }, [ttsApiBase, lang, el]);
+  speakSelf.current = speak;
 
   // ПРОГРЕВ РЕПЛИК. Сервис озвучки синтезирует фразу при первом запросе и
   // кладёт в кэш: новая фраза отвечает за 2–6 с, уже синтезированная — за
@@ -1616,7 +1629,7 @@ function useAudioEngine(ttsApiBase, lang) {
     if (!ttsApiBase || typeof fetch !== 'function') return;
     warmQ.current.forEach((u) => warmed.current.delete(u));
     warmQ.current = [];
-    (texts || []).forEach((t) => {
+    [].concat(...(texts || []).map((t0) => String(t0 || '').split('\u2060'))).forEach((t) => {
       const clean = sanitizeForTts(t, lang);
       if (!clean) return;
       const u = buildTtsUrl(ttsApiBase, markLang(clean, lang), 'f', lang);
@@ -2251,18 +2264,22 @@ function useAdvanceGate(solved, spoken) {
 // и ребёнок за урок не слышит одну похвалу дважды подряд (приём из Dars01).
 // Подбадривание НИКОГДА не выдаёт ответ — оно называет способ.
 // ─────────────────────────────────────────────────────────────────────────────
-const PRAISE = {
-  uz: ['Voy, zo‘r!', 'Ana! Chiqdi!', 'Super!', 'Qoyil!', 'Ura!', 'Zo‘r-ku!'],
-  ru: ['Вау, классно!', 'Есть! Получилось!', 'Супер!', 'Огонь!', 'Ура!', 'Вот это да!'],
-  en: ['Wow, awesome!', 'Yes! You did it!', 'Super!', 'Brilliant!', 'Hooray!', 'Amazing!']
-};
+// 10.12.2026 (контракт ZIP v2): каждая фраза — своя тройка { uz, ru, en }, чтобы сборщик платформы её записал.
+const PRAISE = [
+  { uz: "Voy, zo'r!", ru: 'Вау, классно!', en: 'Wow, awesome!' },
+  { uz: 'Ana! Chiqdi!', ru: 'Есть! Получилось!', en: 'Yes! You did it!' },
+  { uz: 'Super!', ru: 'Супер!', en: 'Super!' },
+  { uz: 'Qoyil!', ru: 'Огонь!', en: 'Brilliant!' },
+  { uz: 'Ura!', ru: 'Ура!', en: 'Hooray!' },
+  { uz: "Zo'r-ku!", ru: 'Вот это да!', en: 'Amazing!' }
+];
 // Слов «нет», «неправильно», «ошибка» здесь нет и быть не может: ошибка в этом
 // курсе означает «попробуй ещё», а не «ты не смог» (требование заказчика).
-const ENCOURAGE = {
-  uz: ['Yana bir bor urinib ko‘ring.', 'Diqqat bilan qarang.', 'Yaqin qoldingiz. Shoshilmang.'],
-  ru: ['Попробуй ещё раз.', 'Посмотри внимательно.', 'Уже близко. Не спеши.'],
-  en: ['Try once more.', 'Take a closer look.', 'You are close. No rush.']
-};
+const ENCOURAGE = [
+  { uz: "Yana bir bor urinib ko'ring.", ru: 'Попробуй ещё раз.', en: 'Try once more.' },
+  { uz: 'Diqqat bilan qarang.', ru: 'Посмотри внимательно.', en: 'Take a closer look.' },
+  { uz: 'Yaqin qoldingiz. Shoshilmang.', ru: 'Уже близко. Не спеши.', en: 'You are close. No rush.' }
+];
 let _praiseIdx = 0;
 let _encIdx = 0;
 
@@ -2271,16 +2288,13 @@ let _encIdx = 0;
 // и если положить туда одну строку текущего языка, то после переключения языка
 // ребёнок услышит застрявшую фразу с прошлого. Индекс ротации при этом один на
 // все языки — иначе счётчик убегал бы втрое быстрее.
-const pickAll = (bank, idx) => {
-  const out = {};
-  LANGS.forEach((l) => { const a = bank[l] || bank.ru; out[l] = a[idx % a.length]; });
-  return out;
-};
+const pickAll = (bank, idx) => Object.assign({}, bank[idx % bank.length]);
 const nextPraiseL = () => { const p = pickAll(PRAISE, _praiseIdx); _praiseIdx += 1; return p; };
 const nextEncourageL = () => { const p = pickAll(ENCOURAGE, _encIdx); _encIdx += 1; return p; };
 
-// Склеить две многоязычные реплики в одну, по языкам. Нужно, чтобы похвала и
-// разбор звучали одной фразой, а не двумя запросами к сервису озвучки подряд.
+// Склеить две многоязычные реплики в одну, по языкам. На экране — одна строка; между частями невидимый SAY_PART
+// (U+2060): голос проигрывает части подряд, каждую отдельной записью (10.12.2026, контракт ZIP v2 — swapSayParts).
+const SAY_PART = '\u2060';
 const joinL = (a, b) => {
   const out = {};
   const one = (node, l) => {
@@ -2288,7 +2302,7 @@ const joinL = (a, b) => {
     if (typeof node === 'string') return node;
     return node[l] !== undefined ? node[l] : (node.ru || '');
   };
-  LANGS.forEach((l) => { out[l] = [one(a, l), one(b, l)].filter(Boolean).join(' '); });
+  LANGS.forEach((l) => { out[l] = [one(a, l), one(b, l)].filter(Boolean).join(' ' + SAY_PART); });
   return out;
 };
 
@@ -4103,6 +4117,35 @@ function useLessonRoot({ meta, total, studentName, lang: rawLang, ttsApiBase, tt
 // оборонительно: одна повреждённая запись не должна ронять урок.
 const seenOf = (v) => (v && Array.isArray(v.seen) ? v.seen : []);
 
+// 10.12.2026 (контракт ZIP v2, swapSayParts): реплика → записи очереди. Части joinL — отдельные реплики, слово ученика
+// вырезано (sayHideCut): голос получает фразу ровно такой, какой она записана в исходнике. Реплики без частей и без
+// скрытого слова проходят как были (тот же объект).
+const voiceItems = (text) => {
+  const has = (v) => typeof v === 'string' && (v.indexOf('\u2060') >= 0 || v.indexOf('\u2063') >= 0);
+  if (text == null) return [text];
+  if (typeof text === 'string') {
+    if (!has(text)) return [text];
+    const a = text.split('\u2060').map((x) => sayHideCut(x).trim()).filter(Boolean);
+    return a.length ? a : [''];
+  }
+  if (typeof text !== 'object' || !Object.keys(text).some((k) => has(text[k]))) return [text];
+  const ks = Object.keys(text);
+  let n = 1;
+  ks.forEach((k) => { if (typeof text[k] === 'string') n = Math.max(n, text[k].split('\u2060').length); });
+  const out = [];
+  for (let j = 0; j < n; j += 1) {
+    const o = {};
+    ks.forEach((k) => {
+      const v = text[k];
+      if (typeof v !== 'string') { o[k] = v; return; }
+      const a = v.split('\u2060');
+      o[k] = sayHideCut(a[j] || '').trim();
+    });
+    out.push(o);
+  }
+  return out;
+};
+
 function useVoice(initial) {
   const [list, setList] = useState(() => initial || []);
   const [i, setI] = useState(0);
@@ -4135,7 +4178,7 @@ function useVoice(initial) {
   // (когда предыдущая фраза договорена), либо эффект ниже — если очередь
   // пополнилась в момент, когда всё уже было сказано.
   const say = useCallback((text, pose, who) => {
-    setList((l) => l.concat([{ text, pose: pose || 'rule', who: who || 'bot' }]));
+    setList((l) => l.concat(voiceItems(text).map((t) => ({ text: t, pose: pose || 'rule', who: who || 'bot' }))));
   }, []);
 
   // ПРЕРЫВАЮЩАЯ РЕПЛИКА — реакция на действие ребёнка.
@@ -4150,7 +4193,7 @@ function useVoice(initial) {
   // накопившийся долг. Для итогов экрана по-прежнему say(): их место в конце
   // очереди, и вытеснять они ничего не должны.
   const sayNow = useCallback((text, pose, who) => {
-    const item = { text, pose: pose || 'point', who: who || 'bot' };
+    const items = voiceItems(text).map((t) => ({ text: t, pose: pose || 'point', who: who || 'bot' }));
     // КУРС HTML: похвала героя — с хлопушками и аплодисментами.
     if (pose === 'cheer' || pose === 'celebrate') celebrate();
     const i0 = iRef.current;
@@ -4168,7 +4211,7 @@ function useVoice(initial) {
     // долг из комментариев к давно пройденным действиям не копится — в очереди
     // никогда не больше одной ждущей реакции.
     const busy = spokenRef.current < i0;
-    setList((l) => l.slice(0, busy ? i0 + 1 : i0).concat([item]));
+    setList((l) => l.slice(0, busy ? i0 + 1 : i0).concat(items));
     if (!busy) {
       // Место освободилось — подменяем текущую. Счётчик подмен двигаем, иначе
       // пузырь не заметит, что содержимое стало другим.
@@ -6936,12 +6979,12 @@ const FB = {
   colon: L3("Bu xususiyatdan keyin ikki nuqta tushib qolibdi: \u2063{p}\u2064. Ikki nuqta brauzerga qiymat qayerdan boshlanishini ko'rsatadi, uni xususiyat bilan qiymatning o'rtasiga qo'ying.", 'После свойства \u2063{p}\u2064 нет двоеточия: поставь его между свойством и значением.', 'There’s no colon after the property \u2063{p}\u2064: put one between the property and the value.'),
   semi: L3("Ikki xususiyat o'rtasida nuqtali vergul yo'q ekan, shuning uchun brauzer ularni qo'shib o'qiyapti va hech birini tushunmayapti. Har bir qiymatdan keyin nuqtali vergul qo'ying.", 'Между двумя свойствами нет точки с запятой. Ставь её после каждого значения.', 'There’s no semicolon between two properties. Put one after every value.'),
   prop: L3("Bunday xususiyat brauzerga notanish ekan: \u2063{p}\u2064. Nomini harfma-harf tekshirib chiqing-chi.", 'Браузер не знает такого свойства: \u2063{p}\u2064. Проверь имя буква за буквой.', 'The browser doesn’t know this property: \u2063{p}\u2064. Check the name letter by letter.'),
-  propNear: L3("Bunday xususiyatni brauzer bilmas ekan: \u2063{p}\u2064. Balki {n} demoqchi edingiz?", 'Браузер не знает такого свойства: \u2063{p}\u2064. Может быть, {n}?', 'The browser doesn’t know this property: \u2063{p}\u2064. Did you mean {n}?'),
+  propNear: L3("Bunday xususiyatni brauzer bilmas ekan: \u2063{p}\u2064. \u2060Balki {n} demoqchi edingiz?", "Браузер не знает такого свойства: \u2063{p}\u2064. \u2060Может быть, {n}?", "The browser doesn’t know this property: \u2063{p}\u2064. \u2060Did you mean {n}?"),
   unit: L3("{p} uchun sonning yonida o'lchov birligi bo'lishi kerak, masalan, px. Busiz brauzer son nimani bildirishini tushunmaydi va qiymatni o'tkazib yuboradi.", 'Для {p} к числу нужна единица, например px. Без неё браузер выбросит значение.', '{p} needs a unit next to the number, like px. Without it the browser throws the value away.'),
   space: L3("{p} qiymatida son bilan o'lchov birligi bir-biridan ajralib qolibdi. Ularni bo'sh joysiz, yopishtirib yozing.", 'В {p} между числом и единицей пробел. Пиши их слитно.', 'In {p} there’s a space between the number and the unit. Write them together.'),
   time: L3("{p} qiymatida vaqt yozilgan-u, lekin yonida s yoki ms yo'q. Brauzer esa vaqtni soniya yoki millisoniyada kutadi: masalan, yarim soniya nol butun besh va s harfi bo'ladi.", 'В {p} у времени нет s или ms. Например, полсекунды — ноль целых пять и буква s.', 'In {p} the time has no s or ms. For example, half a second is zero point five and the letter s.'),
   comma: L3("{p} qiymatida kasr son vergul bilan yozilibdi. CSS kodida kasrni doim nuqta bilan yozamiz, xuddi kalkulyatordagidek.", 'В {p} дробь записана через запятую. В CSS дробь пишут через точку.', 'In {p} the decimal uses a comma. In CSS decimals use a dot.'),
-  valueNear: L3("Bu so'z brauzerga tanish emas ekan: \u2063{v}\u2064. Balki {n} demoqchisiz? Ikkalasining harflarini bir solishtirib ko'ring-chi.", 'Браузер не знает такого слова: \u2063{v}\u2064. Может быть, {n}? Сравни буквы.', 'The browser doesn’t know this word: \u2063{v}\u2064. Did you mean {n}? Compare the letters.'),
+  valueNear: L3("Bu so'z brauzerga tanish emas ekan: \u2063{v}\u2064. \u2060Balki {n} demoqchisiz? \u2060Ikkalasining harflarini bir solishtirib ko'ring-chi.", "Браузер не знает такого слова: \u2063{v}\u2064. \u2060Может быть, {n}? \u2060Сравни буквы.", "The browser doesn’t know this word: \u2063{v}\u2064. \u2060Did you mean {n}? \u2060Compare the letters."),
   noRule: L3("Hozircha bu qoidaga o'xshamayapti. Qoida doim bir tartibda yoziladi: oldin selektor, keyin jingalak qavslar, ularning ichida esa xususiyat va qiymat.", 'Это пока не правило. Правило такое: селектор, потом фигурные скобки, а в них свойство и значение.', 'This isn’t a rule yet. A rule goes: selector, then curly braces, and inside them a property and a value.'),
   declNoProp: L3("Qavslar ichida xususiyat yo'q, yolg'iz shu so'z turibdi: \u2063{v}\u2064. Brauzer uni nimaga berishni bilmaydi. Oldin xususiyatni yozing, keyin ikki nuqta va qiymatni.", 'Свойства в скобках нет, стоит только это: \u2063{v}\u2064. Сначала напиши свойство, потом двоеточие и значение.', 'There’s no property inside the braces, only this: \u2063{v}\u2064. Write the property first, then a colon and the value.'),
   needDot: L3("Sahifada {s} degan teg yo'q, lekin xuddi shunday nomli class bor ekan. Brauzer uni class deb tanishi uchun nomning oldiga nuqta qo'ying.", 'На странице нет тега {s}, но есть такой класс. Перед именем класса поставь точку.', 'There’s no {s} tag on the page, but there is such a class. Put a dot before the class name.'),
@@ -14382,3 +14425,16 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .cp-work.is-big.has-html .cp-br { aspect-ratio: 16 / 6.2 !important; }
 }
 `;
+
+// @SAY_VOICE (tools/say-voice.mjs) — разборы со скрытым словом ученика в том виде, в каком они звучат (контракт ZIP v2).
+// eslint-disable-next-line no-unused-vars
+const SAY_VOICE = [
+  { uz: "Mana bu xususiyatdan keyin tenglik belgisi turibdi. HTML atributlarida shunday yozardik-ku, lekin CSS kodida xususiyat bilan qiymatni ikki nuqta ajratib turadi.", ru: "После свойства стоит знак «равно». В CSS между свойством и значением — двоеточие.", en: "There’s an equals sign after the property. In CSS a colon goes between the property and the value." },
+  { uz: "Bu xususiyatdan keyin ikki nuqta tushib qolibdi. Ikki nuqta brauzerga qiymat qayerdan boshlanishini ko'rsatadi, uni xususiyat bilan qiymatning o'rtasiga qo'ying.", ru: "После свойства нет двоеточия: поставь его между свойством и значением.", en: "There’s no colon after the property: put one between the property and the value." },
+  { uz: "Bunday xususiyat brauzerga notanish ekan. Nomini harfma-harf tekshirib chiqing-chi.", ru: "Браузер не знает такого свойства. Проверь имя буква за буквой.", en: "The browser doesn’t know this property. Check the name letter by letter." },
+  { uz: "Bunday xususiyatni brauzer bilmas ekan.", ru: "Браузер не знает такого свойства.", en: "The browser doesn’t know this property." },
+  { uz: "Bu so'z brauzerga tanish emas ekan.", ru: "Браузер не знает такого слова.", en: "The browser doesn’t know this word." },
+  { uz: "Ikkalasining harflarini bir solishtirib ko'ring-chi.", ru: "Сравни буквы.", en: "Compare the letters." },
+  { uz: "Qavslar ichida xususiyat yo'q, yolg'iz shu so'z turibdi. Brauzer uni nimaga berishni bilmaydi. Oldin xususiyatni yozing, keyin ikki nuqta va qiymatni.", ru: "Свойства в скобках нет, стоит только это. Сначала напиши свойство, потом двоеточие и значение.", en: "There’s no property inside the braces, only this. Write the property first, then a colon and the value." }
+];
+// @SAY_VOICE_END

@@ -909,7 +909,7 @@ const ttsPlain = (s, lang) => {
   return t.replace(/[ \t]+([.,!?;:])/g, '$1').replace(/[ \t]{2,}/g, ' ');
 };
 const sanitizeForTts = (text, lang) =>
-  ttsPlain(sayHideCut(String(text || '')), lang)
+  ttsPlain(sayHideCut(String(text || '').replace(/\u2060/g, '')), lang)
     .replace(/\*\*/g, '')
     .replace(/[«»"“”]/g, '')
     .replace(/\s*→\s*/g, ', ')
@@ -1320,7 +1320,11 @@ function useAudioEngine(ttsApiBase, lang) {
     list.forEach((fn) => { try { fn(); } catch (e) { /* no-op */ } });
   }, []);
 
+  // 10.12.2026: поколение реплики из частей (joinL) — stop() и abort() обрывают и её хвост (swapSayParts).
+  const partGen = useRef(0);
+  const speakSelf = useRef(null);
   const stop = useCallback(() => {
+    partGen.current += 1;
     const a = elRef.current;
     if (a) { try { a.onended = null; a.onerror = null; a.pause(); } catch (e) { /* no-op */ } }
     // резервный голос обрывается вместе с основным, иначе он договаривает
@@ -1334,6 +1338,7 @@ function useAudioEngine(ttsApiBase, lang) {
   // резольвятся, а выбрасываются. stop() их закрывает, и урок думает, что
   // реплика договорена, — экран уехал бы вперёд вместо перезапуска.
   const abort = useCallback(() => {
+    partGen.current += 1;
     const a = elRef.current;
     if (a) { try { a.onended = null; a.onerror = null; a.pause(); } catch (e) { /* no-op */ } }
     if (localVoiceOk()) { try { stopSpeechKeepAlive(); window.speechSynthesis.cancel(); } catch (e) { /* no-op */ } }
@@ -1352,6 +1357,13 @@ function useAudioEngine(ttsApiBase, lang) {
   mutedRef.current = muted;
 
   const speak = useCallback((text, gender) => {
+    // 10.12.2026: реплика из частей (joinL) — части подряд, каждая своей записью (swapSayParts).
+    const raw = String(text || '');
+    if (raw.indexOf('\u2060') >= 0 && speakSelf.current) {
+      const parts = raw.split('\u2060').map((x) => x.trim()).filter(Boolean);
+      const gen = partGen.current;
+      return parts.reduce((p, x) => p.then(() => (partGen.current === gen ? speakSelf.current(x, gender) : undefined)), Promise.resolve());
+    }
     const clean = sanitizeForTts(text, lang);
     if (!clean) return Promise.resolve();
     const est = estimateMs(clean) / TTS_RATE;   // КУРС HTML: реплика звучит медленнее — и страховка дольше
@@ -1597,6 +1609,7 @@ function useAudioEngine(ttsApiBase, lang) {
       play();
     });
   }, [ttsApiBase, lang, el]);
+  speakSelf.current = speak;
 
   // ПРОГРЕВ РЕПЛИК. Сервис озвучки синтезирует фразу при первом запросе и
   // кладёт в кэш: новая фраза отвечает за 2–6 с, уже синтезированная — за
@@ -1618,7 +1631,7 @@ function useAudioEngine(ttsApiBase, lang) {
     if (!ttsApiBase || typeof fetch !== 'function') return;
     warmQ.current.forEach((u) => warmed.current.delete(u));
     warmQ.current = [];
-    (texts || []).forEach((t) => {
+    [].concat(...(texts || []).map((t0) => String(t0 || '').split('\u2060'))).forEach((t) => {
       const clean = sanitizeForTts(t, lang);
       if (!clean) return;
       const u = buildTtsUrl(ttsApiBase, markLang(clean, lang), 'f', lang);
@@ -2253,18 +2266,22 @@ function useAdvanceGate(solved, spoken) {
 // и ребёнок за урок не слышит одну похвалу дважды подряд (приём из Dars01).
 // Подбадривание НИКОГДА не выдаёт ответ — оно называет способ.
 // ─────────────────────────────────────────────────────────────────────────────
-const PRAISE = {
-  uz: ['Voy, zo‘r!', 'Ana! Chiqdi!', 'Super!', 'Qoyil!', 'Ura!', 'Zo‘r-ku!'],
-  ru: ['Вау, классно!', 'Есть! Получилось!', 'Супер!', 'Огонь!', 'Ура!', 'Вот это да!'],
-  en: ['Wow, awesome!', 'Yes! You did it!', 'Super!', 'Brilliant!', 'Hooray!', 'Amazing!']
-};
+// 10.12.2026 (контракт ZIP v2): каждая фраза — своя тройка { uz, ru, en }, чтобы сборщик платформы её записал.
+const PRAISE = [
+  { uz: "Voy, zo'r!", ru: 'Вау, классно!', en: 'Wow, awesome!' },
+  { uz: 'Ana! Chiqdi!', ru: 'Есть! Получилось!', en: 'Yes! You did it!' },
+  { uz: 'Super!', ru: 'Супер!', en: 'Super!' },
+  { uz: 'Qoyil!', ru: 'Огонь!', en: 'Brilliant!' },
+  { uz: 'Ura!', ru: 'Ура!', en: 'Hooray!' },
+  { uz: "Zo'r-ku!", ru: 'Вот это да!', en: 'Amazing!' }
+];
 // Слов «нет», «неправильно», «ошибка» здесь нет и быть не может: ошибка в этом
 // курсе означает «попробуй ещё», а не «ты не смог» (требование заказчика).
-const ENCOURAGE = {
-  uz: ['Yana bir bor urinib ko‘ring.', 'Diqqat bilan qarang.', 'Yaqin qoldingiz. Shoshilmang.'],
-  ru: ['Попробуй ещё раз.', 'Посмотри внимательно.', 'Уже близко. Не спеши.'],
-  en: ['Try once more.', 'Take a closer look.', 'You are close. No rush.']
-};
+const ENCOURAGE = [
+  { uz: "Yana bir bor urinib ko'ring.", ru: 'Попробуй ещё раз.', en: 'Try once more.' },
+  { uz: 'Diqqat bilan qarang.', ru: 'Посмотри внимательно.', en: 'Take a closer look.' },
+  { uz: 'Yaqin qoldingiz. Shoshilmang.', ru: 'Уже близко. Не спеши.', en: 'You are close. No rush.' }
+];
 let _praiseIdx = 0;
 let _encIdx = 0;
 
@@ -2273,16 +2290,13 @@ let _encIdx = 0;
 // и если положить туда одну строку текущего языка, то после переключения языка
 // ребёнок услышит застрявшую фразу с прошлого. Индекс ротации при этом один на
 // все языки — иначе счётчик убегал бы втрое быстрее.
-const pickAll = (bank, idx) => {
-  const out = {};
-  LANGS.forEach((l) => { const a = bank[l] || bank.ru; out[l] = a[idx % a.length]; });
-  return out;
-};
+const pickAll = (bank, idx) => Object.assign({}, bank[idx % bank.length]);
 const nextPraiseL = () => { const p = pickAll(PRAISE, _praiseIdx); _praiseIdx += 1; return p; };
 const nextEncourageL = () => { const p = pickAll(ENCOURAGE, _encIdx); _encIdx += 1; return p; };
 
-// Склеить две многоязычные реплики в одну, по языкам. Нужно, чтобы похвала и
-// разбор звучали одной фразой, а не двумя запросами к сервису озвучки подряд.
+// Склеить две многоязычные реплики в одну, по языкам. На экране — одна строка; между частями невидимый SAY_PART
+// (U+2060): голос проигрывает части подряд, каждую отдельной записью (10.12.2026, контракт ZIP v2 — swapSayParts).
+const SAY_PART = '\u2060';
 const joinL = (a, b) => {
   const out = {};
   const one = (node, l) => {
@@ -2290,7 +2304,7 @@ const joinL = (a, b) => {
     if (typeof node === 'string') return node;
     return node[l] !== undefined ? node[l] : (node.ru || '');
   };
-  LANGS.forEach((l) => { out[l] = [one(a, l), one(b, l)].filter(Boolean).join(' '); });
+  LANGS.forEach((l) => { out[l] = [one(a, l), one(b, l)].filter(Boolean).join(' ' + SAY_PART); });
   return out;
 };
 
@@ -4105,6 +4119,35 @@ function useLessonRoot({ meta, total, studentName, lang: rawLang, ttsApiBase, tt
 // оборонительно: одна повреждённая запись не должна ронять урок.
 const seenOf = (v) => (v && Array.isArray(v.seen) ? v.seen : []);
 
+// 10.12.2026 (контракт ZIP v2, swapSayParts): реплика → записи очереди. Части joinL — отдельные реплики, слово ученика
+// вырезано (sayHideCut): голос получает фразу ровно такой, какой она записана в исходнике. Реплики без частей и без
+// скрытого слова проходят как были (тот же объект).
+const voiceItems = (text) => {
+  const has = (v) => typeof v === 'string' && (v.indexOf('\u2060') >= 0 || v.indexOf('\u2063') >= 0);
+  if (text == null) return [text];
+  if (typeof text === 'string') {
+    if (!has(text)) return [text];
+    const a = text.split('\u2060').map((x) => sayHideCut(x).trim()).filter(Boolean);
+    return a.length ? a : [''];
+  }
+  if (typeof text !== 'object' || !Object.keys(text).some((k) => has(text[k]))) return [text];
+  const ks = Object.keys(text);
+  let n = 1;
+  ks.forEach((k) => { if (typeof text[k] === 'string') n = Math.max(n, text[k].split('\u2060').length); });
+  const out = [];
+  for (let j = 0; j < n; j += 1) {
+    const o = {};
+    ks.forEach((k) => {
+      const v = text[k];
+      if (typeof v !== 'string') { o[k] = v; return; }
+      const a = v.split('\u2060');
+      o[k] = sayHideCut(a[j] || '').trim();
+    });
+    out.push(o);
+  }
+  return out;
+};
+
 function useVoice(initial) {
   const [list, setList] = useState(() => initial || []);
   const [i, setI] = useState(0);
@@ -4137,7 +4180,7 @@ function useVoice(initial) {
   // (когда предыдущая фраза договорена), либо эффект ниже — если очередь
   // пополнилась в момент, когда всё уже было сказано.
   const say = useCallback((text, pose, who) => {
-    setList((l) => l.concat([{ text, pose: pose || 'rule', who: who || 'bot' }]));
+    setList((l) => l.concat(voiceItems(text).map((t) => ({ text: t, pose: pose || 'rule', who: who || 'bot' }))));
   }, []);
 
   // ПРЕРЫВАЮЩАЯ РЕПЛИКА — реакция на действие ребёнка.
@@ -4152,7 +4195,7 @@ function useVoice(initial) {
   // накопившийся долг. Для итогов экрана по-прежнему say(): их место в конце
   // очереди, и вытеснять они ничего не должны.
   const sayNow = useCallback((text, pose, who) => {
-    const item = { text, pose: pose || 'point', who: who || 'bot' };
+    const items = voiceItems(text).map((t) => ({ text: t, pose: pose || 'point', who: who || 'bot' }));
     // КУРС HTML: похвала героя — с хлопушками и аплодисментами.
     if (pose === 'cheer' || pose === 'celebrate') celebrate();
     const i0 = iRef.current;
@@ -4170,7 +4213,7 @@ function useVoice(initial) {
     // долг из комментариев к давно пройденным действиям не копится — в очереди
     // никогда не больше одной ждущей реакции.
     const busy = spokenRef.current < i0;
-    setList((l) => l.slice(0, busy ? i0 + 1 : i0).concat([item]));
+    setList((l) => l.slice(0, busy ? i0 + 1 : i0).concat(items));
     if (!busy) {
       // Место освободилось — подменяем текущую. Счётчик подмен двигаем, иначе
       // пузырь не заметит, что содержимое стало другим.
@@ -6957,16 +7000,16 @@ const FB = {
   backslash: L3("«\\» emas, «/» kerak: yopuvchi tegda o'ngga qiyshaygan chiziq turadi.", 'Это обратная черта «\\». В закрывающем теге стоит обычная косая черта «/».', 'That’s a backslash “\\”. A closing tag uses a normal slash “/”.'),
   noGt: L3("Tegning oxiri ochiq qolibdi, unda o'ng burchakli qavs «>» yo'q: \u2063«{bad}»\u2064.", 'В конце тега не хватает уголка «>»: \u2063«{bad}»\u2064.', 'This tag is missing the bracket “>” at the end: \u2063“{bad}”\u2064.'),
   noLt: L3("Tegning boshida chap burchakli qavs «<» yo'q. Teglar doim shu belgidan boshlanadi: \u2063«{bad}»\u2064.", 'Тег начинается с уголка «<», а здесь его нет: \u2063«{bad}»\u2064.', 'A tag starts with the bracket “<”, but it’s missing here: \u2063“{bad}”\u2064.'),
-  typo: L3("Brauzer bu so'zni teg deb tanimadi: \u2063«{bad}»\u2064. «{near}» bo'lsa kerak, to'g'rimi?", 'Такого тега нет: \u2063«{bad}»\u2064. Может быть, «{near}»?', 'There’s no such tag: \u2063“{bad}”\u2064. Did you mean “{near}”?'),
+  typo: L3("Brauzer bu so'zni teg deb tanimadi: \u2063«{bad}»\u2064. \u2060«{near}» bo'lsa kerak, to'g'rimi?", "Такого тега нет: \u2063«{bad}»\u2064. \u2060Может быть, «{near}»?", "There’s no such tag: \u2063“{bad}”\u2064. \u2060Did you mean “{near}”?"),
   unknown: L3("Bunaqa teg sayohat saytimizda yo'q: \u2063«{bad}»\u2064. Havola uchun bizga a tegi kerak.", 'Такого тега на нашей странице нет: \u2063«{bad}»\u2064. Для ссылки у нас есть тег a.', 'Our page has no such tag: \u2063“{bad}”\u2064. For a link we have the a tag.'),
   noLevel: L3("Sarlavha yasash uchun h1, h2 yoki h3 yetadi, bu esa boshqa narsa: \u2063«{bad}»\u2064.", 'Такого заголовка нет: \u2063«{bad}»\u2064. Заголовки бывают от h1 до h6.', 'There’s no such heading: \u2063“{bad}”\u2064. Headings go from h1 to h6.'),
   emptyTag: L3("Qavslar yo'lda adashib qolibdi: ichida teg nomi yo'q. Nomni yozing.", 'Внутри уголков должно быть имя тега.', 'There should be a tag name between the brackets.'),
   inBody: L3("Yo'lning qolgan qismi tayyor, shuning uchun faqat body ichiga yozasiz.", 'Здесь пишется только то, что внутри body: остальное уже есть.', 'Write only what goes inside body here: the rest is already there.'),
   hasBody: L3("Ochuvchi body ham, yopuvchi body ham bor. Yangisini qo'shmasdan, o'rtasiga yozing.", 'body уже есть: сверху и снизу. Пиши внутри него.', 'body is already there, at the top and bottom. Write inside it.'),
   needOpenText: L3("Bu matn tegsiz qolibdi: oldiga ochuvchi {tag} tegini qo'ying.", 'Перед текстом нужен открывающий тег {tag}.', 'Before the text you need the opening {tag} tag.'),
-  closeFirst: L3("Yopuvchi \u2063{got}\u2064 tegi ochuvchisidan oldin chiqib qolibdi. Bu yerga ochuvchi {tag} tegi kerak.", 'Это закрывающий тег \u2063{got}\u2064. Здесь сначала нужен открывающий тег {tag}.', 'That’s the closing \u2063{got}\u2064 tag. First you need the opening {tag} tag here.'),
+  closeFirst: L3("Yopuvchi \u2063{got}\u2064 tegi ochuvchisidan oldin chiqib qolibdi. \u2060Bu yerga ochuvchi {tag} tegi kerak.", "Это закрывающий тег \u2063{got}\u2064. \u2060Здесь сначала нужен открывающий тег {tag}.", "That’s the closing \u2063{got}\u2064 tag. \u2060First you need the opening {tag} tag here."),
   closeStray: L3("Bu yopuvchi \u2063{got}\u2064 tegi-ku, lekin u hali ochilmagan. Oldin uni ochuvchi teg bilan oching yoki bunisini o'chiring.", 'Это закрывающий тег \u2063{got}\u2064, но открывающего тега нет.', 'That’s the closing \u2063{got}\u2064 tag, but it was never opened.'),
-  wrongOpen: L3("Bu yerda siz yozgan teg ishlamaydi: \u2063{got}\u2064. O'rniga {tag} tegi kerak.", 'Здесь нужен тег {tag}, другой не подойдёт: \u2063{got}\u2064.', 'You need the {tag} tag here, not another one: \u2063{got}\u2064.'),
+  wrongOpen: L3("Bu yerda siz yozgan teg ishlamaydi: \u2063{got}\u2064. \u2060O'rniga {tag} tegi kerak.", 'Здесь нужен тег {tag}, другой не подойдёт: \u2063{got}\u2064.', 'You need the {tag} tag here, not another one: \u2063{got}\u2064.'),
   needText: L3("Bu {tag} tegida hali so'z yo'q: matn qo'shing.", 'Напиши текст внутри {tag}.', 'Write some text inside {tag}.'),
   needSlash: L3("Bu teg hali yopilmagan: {tag} so'zidan oldin qiya chiziq «/» qo'ysangiz, yopuvchi bo'ladi.", 'Это открывающий тег. В закрывающем перед {tag} стоит косая черта «/».', 'That’s an opening tag. The closing one has a slash “/” before {tag}.'),
   needClose: L3("Yo'l boshida {tag} ochilgan-u, yopilmagan. Oxiriga yopuvchi {tag} tegi kerak.", 'Часть {tag} не закрыта: в конце напиши закрывающий тег {tag}.', 'The {tag} part isn’t closed: add the closing {tag} tag at the end.'),
@@ -6991,9 +7034,9 @@ const FB = {
   attrNone: L3("Bu {tag} tegiga atribut yozish shart emas, uni olib tashlang.", 'Тегу {tag} атрибут не нужен, убери его.', 'The {tag} tag doesn’t need an attribute, remove it.'),
   emptyHref: L3("href hali bo'sh, havola qayoqqa borishni bilmaydi. Qo'shtirnoq ichiga fayl nomini yozing.", 'href пустой: впиши в кавычки имя файла.', 'href is empty: write the file name in the quotes.'),
   fileNo: L3("Brauzer bunday faylni topolmadi: \u2063«{got}»\u2064. Fayllar ro'yxatidagi nomni harfma-harf ko'chirib qo'ying.", 'Такого файла нет: \u2063«{got}»\u2064. Пиши имя файла буква в букву: посмотри на список.', 'There’s no such file: \u2063“{got}”\u2064. Write the file name letter by letter: look at the list.'),
-  fileOther: L3("Bu havola bizni boshqa sahifaga olib ketadi: \u2063{got}\u2064. Bizga esa {want} kerak.", 'Эта ссылка ведёт на другую страницу: \u2063{got}\u2064. А нужно {want}.', 'This link goes to a different page: \u2063{got}\u2064. We need {want}.'),
+  fileOther: L3("Bu havola bizni boshqa sahifaga olib ketadi: \u2063{got}\u2064. \u2060Bizga esa {want} kerak.", "Эта ссылка ведёт на другую страницу: \u2063{got}\u2064. \u2060А нужно {want}.", "This link goes to a different page: \u2063{got}\u2064. \u2060We need {want}."),
   aOpen: L3("a tegi yopilmay qolibdi, shuning uchun undan keyingi matn ham havolaga aylanib ketdi. Havola so'zlaridan keyin yopuvchi a tegini yozing.", 'a не закрыт, поэтому и текст дальше стал ссылкой. После слов ссылки напиши закрывающий тег a.', 'a isn’t closed, so the text after it became a link too. Add the closing a tag after the link words.'),
-  linkText: L3("Havolaning so'zi boshqacha chiqibdi: ⁣«{got}»⁤. Bizga esa «{want}» kerak edi.", 'Текст ссылки вышел другой: ⁣«{got}»⁤. А нужно «{want}».', 'The link text came out different: ⁣“{got}”⁤. We need “{want}”.'),
+  linkText: L3("Havolaning so'zi boshqacha chiqibdi: \u2063«{got}»\u2064. \u2060Bizga esa «{want}» kerak edi.", "Текст ссылки вышел другой: \u2063«{got}»\u2064. \u2060А нужно «{want}».", "The link text came out different: \u2063“{got}”\u2064. \u2060We need “{want}”."),
   pWords: L3("Abzasda «{want}» degan so'zlar tursin, havola esa ularning eng oxirida bo'lsin.", 'В абзаце должны быть слова «{want}», а ссылка — в их конце.', 'The paragraph should say “{want}”, with the link at the end.'),
   keepWords: L3("So'zlarni o'zgartirmang, «{want}» shundayligicha qolsin. Bu yerga faqat href qo'shsangiz bo'ldi.", 'Пусть слова останутся прежними: «{want}». Просто добавь href.', 'Keep the words as they were: “{want}”. Just add href.'),
   needLinkIn: L3("Abzas joyida! Endi uning ichiga havola qo'shing: a tegi va href kerak bo'ladi.", 'Абзац готов! Теперь добавь в него ссылку: тег a и href.', 'The paragraph is ready! Now add a link inside it: the a tag and href.'),
@@ -14223,3 +14266,22 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .a4-web .a4-br.is-short { aspect-ratio: 16 / 5.6; }
 }
 `;
+
+// @SAY_VOICE (tools/say-voice.mjs) — разборы со скрытым словом ученика в том виде, в каком они звучат (контракт ZIP v2).
+// eslint-disable-next-line no-unused-vars
+const SAY_VOICE = [
+  { uz: "Tegning oxiri ochiq qolibdi, unda o'ng burchakli qavs «>» yo'q.", ru: "В конце тега не хватает уголка «>».", en: "This tag is missing the bracket “>” at the end." },
+  { uz: "Tegning boshida chap burchakli qavs «<» yo'q. Teglar doim shu belgidan boshlanadi.", ru: "Тег начинается с уголка «<», а здесь его нет.", en: "A tag starts with the bracket “<”, but it’s missing here." },
+  { uz: "Brauzer bu so'zni teg deb tanimadi.", ru: "Такого тега нет.", en: "There’s no such tag." },
+  { uz: "Bunaqa teg sayohat saytimizda yo'q. Havola uchun bizga a tegi kerak.", ru: "Такого тега на нашей странице нет. Для ссылки у нас есть тег a.", en: "Our page has no such tag. For a link we have the a tag." },
+  { uz: "Sarlavha yasash uchun h1, h2 yoki h3 yetadi, bu esa boshqa narsa.", ru: "Такого заголовка нет. Заголовки бывают от h1 до h6.", en: "There’s no such heading. Headings go from h1 to h6." },
+  { uz: "Yopuvchi tegi ochuvchisidan oldin chiqib qolibdi.", ru: "Это закрывающий тег.", en: "That’s the closing tag." },
+  { uz: "Bu yopuvchi tegi-ku, lekin u hali ochilmagan. Oldin uni ochuvchi teg bilan oching yoki bunisini o'chiring.", ru: "Это закрывающий тег, но открывающего тега нет.", en: "That’s the closing tag, but it was never opened." },
+  { uz: "Oxirida ortiqcha teg qolibdi.", ru: "В конце остался лишний тег.", en: "There’s an extra tag at the end." },
+  { uz: "Asosiy sarlavha uchun h1 tegini oling, boshqasini emas.", ru: "Для главного заголовка нужен h1, другой не подойдёт.", en: "The main heading needs h1, not another tag." },
+  { uz: "Brauzer bunday atributni bilmaydi. Balki href demoqchimisiz?", ru: "Такого атрибута нет. Может быть, href?", en: "There’s no such attribute. Did you mean href?" },
+  { uz: "Brauzer bunday faylni topolmadi. Fayllar ro'yxatidagi nomni harfma-harf ko'chirib qo'ying.", ru: "Такого файла нет. Пиши имя файла буква в букву: посмотри на список.", en: "There’s no such file. Write the file name letter by letter: look at the list." },
+  { uz: "Bu havola bizni boshqa sahifaga olib ketadi.", ru: "Эта ссылка ведёт на другую страницу.", en: "This link goes to a different page." },
+  { uz: "Havolaning so'zi boshqacha chiqibdi.", ru: "Текст ссылки вышел другой.", en: "The link text came out different." }
+];
+// @SAY_VOICE_END

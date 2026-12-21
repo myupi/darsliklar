@@ -26,13 +26,14 @@ const MEASURE = (after) => `(() => {
   const vis = document.querySelector('.aq-vis');
   if (vis) {
     const vb = vis.getBoundingClientRect();
-    document.querySelectorAll('.wq-ed, .wq-con, .aq-br, .aq-prompt, .aq-msg, .gq-in').forEach((el) => {
+    document.querySelectorAll('.wq-ed, .wq-con, .aq-br, .aq-prompt, .aq-msg, .gq-in, .tq-inn').forEach((el) => {
       const b = el.getBoundingClientRect();
-      if (b.height < 2 || getComputedStyle(el).visibility === 'hidden') { if (${after} || !el.closest('.aq-vis') || (el.matches('.aq-br') && document.querySelector('.wq-con'))) return; out.push(el.className.split(' ')[0] + ' спрятан'); return; }   // после ответа окно может спрятаться
+      if (b.height < 2 || getComputedStyle(el).visibility === 'hidden') { if (${after} || !el.closest('.aq-vis') || (el.matches('.aq-br') && (document.querySelector('.wq-con') || /data-rq-hide/.test((el.querySelector('iframe') || {}).srcdoc || '')))) return; out.push(el.className.split(' ')[0] + ' спрятан'); return; }   // после ответа окно может спрятаться
       if (b.bottom > vb.bottom + 1.5) out.push(el.className.split(' ')[0] + ' обрезан на ' + Math.round(b.bottom - vb.bottom) + 'px');
       if (b.right > vb.right + 1.5) out.push(el.className.split(' ')[0] + ' шире на ' + Math.round(b.right - vb.right) + 'px');
     });
     const gi = document.querySelector('.gq-in'); if (gi && parseFloat(gi.style.zoom) < 0.59) out.push('~ картинка Git мелкая: zoom ' + gi.style.zoom + (gi.hasAttribute('data-solo') ? ' (одна часть)' : ''));   // тесты Git (13.12.2026)
+    const ti = document.querySelector('.tq-inn'); if (ti && parseFloat(ti.style.zoom) < 0.59) out.push('~ картинка Telegram мелкая: zoom ' + ti.style.zoom);   // тесты Telegram (16.12.2026)
     const ed = document.querySelector('.wq-ed'); if (ed && parseFloat(ed.style.fontSize) < 10.5 && !${after}) out.push('~ код 10px (мелко, но допустимо)');
   }
   return { out };

@@ -1,0 +1,436 @@
+/* ===== Курс «Telegram-бот», урок 1 — симулятор Telegram и экраны (облик «Редактор», только светлое) ===== */
+.r28 .tg-sheet { --tg-blue: #3390EC; --tg-or: #FA4F28; --tg-ink: #1F2433; --tg-mute: #707991; --tg-line: #E3E6EE; --tg-me: #EFFDDE; --tg-green: #12A150; }
+.r28 .kz-scene.tg-scene { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(12px, 2vw, 24px); align-items: stretch; justify-content: center; width: 100%; max-width: 900px; margin: 0 auto; flex: 1 1 auto; min-height: 0; }
+.r28 .kz-scene.tg-scene.is-one { grid-template-columns: minmax(0, 380px); }
+
+/* Телефон с Telegram */
+.r28 .tg-ph { position: relative; display: flex; flex-direction: column; min-height: 0; height: 100%; max-height: 640px; width: 100%; border-radius: 26px; border: 1.5px solid #D5D9E3; background: #fff; box-shadow: 0 6px 0 #EEF0F5, 0 14px 30px rgba(31, 36, 51, .08); overflow: hidden; font-family: var(--p17-font, Inter, system-ui, sans-serif); color: var(--tg-ink); text-align: left; }
+.r28 .tg-st { display: flex; justify-content: space-between; align-items: center; padding: 7px 18px 3px; font-size: 12px; }
+.r28 .tg-st b { font-weight: 700; }
+.r28 .tg-st-r { display: flex; gap: 2px; align-items: flex-end; }
+.r28 .tg-st-r i { width: 3px; background: var(--tg-ink); border-radius: 1px; }
+.r28 .tg-st-r i:nth-child(1) { height: 5px; } .r28 .tg-st-r i:nth-child(2) { height: 7px; } .r28 .tg-st-r i:nth-child(3) { height: 9px; }
+.r28 .tg-ph.is-night .tg-st b { color: #fff; background: #2A3350; padding: 1px 7px; border-radius: 8px; }
+.r28 .tg-ph.is-glow .tg-st b { box-shadow: 0 0 0 3px #FFD3C6; transition: box-shadow .3s; }
+.r28 .tg-hd { display: flex; align-items: center; gap: 10px; padding: 6px 12px 8px; border-bottom: 1px solid #ECEEF3; background: #fff; }
+.r28 .tg-back { color: var(--tg-blue); display: flex; }
+.r28 .tg-bico { width: 18px; height: 18px; }
+.r28 .tg-ava { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; background: var(--ac); color: #fff; display: grid; place-items: center; font: 700 14px/1 var(--p17-font, Inter, sans-serif); letter-spacing: .02em; }
+.r28 .tg-ava.is-big { width: 74px; height: 74px; font-size: 26px; }
+.r28 .tg-hn { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.r28 .tg-hn b { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r28 .tg-sub { font-size: 12.5px; color: var(--tg-mute); border-radius: 6px; transition: box-shadow .25s, background .25s; align-self: flex-start; padding: 0 3px; margin-left: -3px; }
+.r28 .tg-body { flex: 1 1 auto; min-height: 120px; overflow-y: auto; padding: 10px 10px 6px; display: flex; flex-direction: column; gap: 6px;
+  background-color: #D9E7CF; background-image: radial-gradient(rgba(255, 255, 255, .45) 1.2px, transparent 1.4px); background-size: 16px 16px; }
+.r28 .tg-body > :first-child { margin-top: auto; }
+.r28 .tg-m { display: flex; flex-direction: column; max-width: 84%; }
+.r28 .tg-m.is-me { align-self: flex-end; align-items: flex-end; }
+.r28 .tg-m.is-bot { align-self: flex-start; }
+.r28 .tg-m.is-born { animation: tgIn .28s ease-out both; }
+@keyframes tgIn { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+.r28 .tg-bub { position: relative; padding: 6px 10px 6px; border-radius: 14px; background: #fff; box-shadow: 0 1px 1px rgba(0, 0, 0, .08); font-size: 14.5px; line-height: 1.35; white-space: pre-line; overflow-wrap: anywhere; }
+.r28 .tg-m.is-bot .tg-bub { border-bottom-left-radius: 5px; }
+.r28 .tg-m.is-me .tg-bub { background: var(--tg-me); border-bottom-right-radius: 5px; }
+.r28 .tg-time { float: right; margin: 6px 0 -3px 10px; font-size: 11px; color: #8D97A8; display: inline-flex; align-items: center; gap: 3px; }
+.r28 .tg-m.is-me .tg-time { color: #4FAE4E; }
+.r28 .tg-tick { width: 12px; height: 7px; border: solid #4FAE4E; border-width: 0 0 2px 2px; transform: rotate(-45deg) translate(1px, -1px); box-sizing: border-box; }
+.r28 .tg-ibs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; width: 100%; min-width: 220px; }
+.r28 .tg-ib { flex: 1 1 0; min-height: 36px; padding: 6px 8px; border: 0; border-radius: 10px; background: rgba(62, 88, 64, .32); color: #fff; font: 600 14px/1.2 var(--p17-font, Inter, sans-serif); text-align: center; cursor: pointer; backdrop-filter: blur(2px); transition: background .2s, box-shadow .25s; }
+.r28 .tg-ib:disabled { cursor: default; }
+.r28 .tg-ib:not(:disabled):hover { background: rgba(62, 88, 64, .45); }
+.r28 .tg-ib.is-used { opacity: .7; }
+.r28 .tg-about { margin: auto auto 0; max-width: 250px; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, .92); text-align: center; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.35; }
+.r28 .tg-about b { font-size: 14px; }
+.r28 .tg-typing { display: flex; gap: 4px; padding: 10px 12px; }
+.r28 .tg-typing i { width: 6px; height: 6px; border-radius: 50%; background: #A3AEBF; animation: tgDot 1s infinite; }
+.r28 .tg-typing i:nth-child(2) { animation-delay: .15s; } .r28 .tg-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes tgDot { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
+.r28 .tg-foot { position: relative; background: #fff; border-top: 1px solid #ECEEF3; }
+.r28 .tg-start { display: block; width: 100%; min-height: 50px; border: 0; background: #fff; color: var(--tg-blue); font: 700 15px/1 var(--p17-font, Inter, sans-serif); letter-spacing: .06em; cursor: pointer; transition: box-shadow .25s, background .25s; }
+.r28 .tg-start:disabled { cursor: default; }
+.r28 .tg-start:not(:disabled):hover { background: #F4F9FF; }
+.r28 .tg-in { display: flex; align-items: center; gap: 8px; padding: 7px 10px; }
+.r28 .tg-menu { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border: 0; border-radius: 999px; background: var(--tg-blue); color: #fff; font: 700 13px/1 var(--p17-font, Inter, sans-serif); cursor: pointer; transition: box-shadow .25s; }
+.r28 .tg-menu:disabled { cursor: default; }
+.r28 .tg-mico { width: 15px; height: 15px; }
+.r28 .tg-ph-in { flex: 1 1 auto; color: #A3AAB8; font-size: 14px; }
+.r28 .tg-send { color: #B8C0CC; display: flex; }
+.r28 .tg-sico { width: 20px; height: 20px; }
+.r28 .tg-cmds { position: absolute; left: 8px; right: 8px; bottom: calc(100% + 6px); background: #fff; border-radius: 14px; box-shadow: 0 6px 24px rgba(31, 36, 51, .18); padding: 4px; display: flex; flex-direction: column; animation: tgIn .2s ease-out both; z-index: 2; }
+.r28 .tg-cmd { display: flex; align-items: baseline; gap: 10px; padding: 9px 10px; border: 0; border-radius: 10px; background: none; text-align: left; font: 14px/1.25 var(--p17-font, Inter, sans-serif); color: var(--tg-ink); cursor: pointer; transition: box-shadow .25s, background .2s; }
+.r28 .tg-cmd:disabled { cursor: default; }
+.r28 .tg-cmd:not(:disabled):hover { background: #F2F6FB; }
+.r28 .tg-cmd b { color: var(--tg-blue); font-weight: 700; }
+.r28 .tg-cmd span { color: var(--tg-mute); font-size: 13px; }
+.r28 .tg-kb { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 5px; padding: 6px 8px 8px; background: #F2F3F6; border-top: 1px solid #E6E8EE; }
+.r28 .tg-kbb { min-height: 40px; padding: 6px 8px; border: 0; border-radius: 9px; background: #fff; box-shadow: 0 1px 1px rgba(0, 0, 0, .12); font: 600 14px/1.2 var(--p17-font, Inter, sans-serif); color: var(--tg-ink); cursor: pointer; transition: box-shadow .25s, background .2s; }
+.r28 .tg-kbb:disabled { cursor: default; }
+.r28 .tg-kbb:not(:disabled):hover { background: #F7FAFF; }
+.r28 .tg-prof { position: absolute; inset: 66px 0 0; background: #fff; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 14px; animation: tgIn .25s ease-out both; z-index: 3; }
+.r28 .tg-pn { font-size: 18px; margin-top: 6px; }
+.r28 .tg-prof .tg-sub { align-self: center; margin: 0; }
+.r28 .tg-prow { width: 100%; display: flex; flex-direction: column; gap: 1px; padding: 9px 4px; border-bottom: 1px solid #ECEEF3; font-size: 14.5px; }
+.r28 .tg-prow:first-of-type { margin-top: 10px; }
+.r28 .tg-prow i { font-style: normal; font-size: 12px; color: var(--tg-mute); }
+.r28 .tg-un { color: var(--tg-blue); align-self: flex-start; border-radius: 6px; padding: 0 3px; margin-left: -3px; transition: box-shadow .25s, background .25s; }
+/* Подсветка того, о чём говорит Коди или что нажать */
+.r28 .tg-ph .is-hl { box-shadow: 0 0 0 3px #FFB59F, 0 0 0 6px #FFE6DE; background-color: #FFF4EF; color: var(--tg-ink); }
+.r28 .tg-ph .tg-start.is-hl { animation: tgPulse 1.4s ease-in-out infinite; color: var(--tg-blue); }
+.r28 .tg-ph .tg-menu.is-hl { background: var(--tg-blue); color: #fff; }
+.r28 .tg-ph .tg-ib.is-hl { background: var(--tg-or); color: #fff; }
+.r28 .tg-ph .tg-kbb.is-hl, .r28 .tg-ph .tg-cmd.is-hl { background: #FFF1EC; }
+.r28 .tg-ph .tg-kb.is-hl { box-shadow: inset 0 0 0 3px #FFB59F; background: #FFF4EF; }
+@keyframes tgPulse { 0%, 100% { box-shadow: inset 0 0 0 3px #FFB59F; } 50% { box-shadow: inset 0 0 0 3px #FA4F28; } }
+
+/* Маленький чат */
+.r28 .tg-mini { display: flex; flex-direction: column; min-width: 0; border-radius: 16px; border: 1.5px solid #D5D9E3; background: #fff; overflow: hidden; box-shadow: 0 4px 0 #EEF0F5; font-family: var(--p17-font, Inter, sans-serif); color: var(--tg-ink); text-align: left; }
+.r28 .tg-mini-h { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #ECEEF3; }
+.r28 .tg-mini-h .tg-ava { width: 30px; height: 30px; font-size: 11px; }
+.r28 .tg-mini-h .tg-hn b { font-size: 13.5px; }
+.r28 .tg-mini-h .tg-sub { font-size: 11.5px; }
+.r28 .tg-mini-b { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; gap: 5px; padding: 8px; min-height: 92px; background-color: #D9E7CF; background-image: radial-gradient(rgba(255, 255, 255, .45) 1.2px, transparent 1.4px); background-size: 16px 16px; }
+.r28 .tg-mini .tg-bub { font-size: 12.5px; padding: 5px 8px; }
+.r28 .tg-mini .tg-m { max-width: 96%; }
+.r28 .tg-mini .tg-ibs { min-width: 0; }
+.r28 .tg-mini .tg-ib { min-height: 28px; font-size: 12.5px; cursor: default; }
+.r28 .tg-mini.is-big { width: min(100%, 420px); }
+.r28 .tg-mini.is-big .tg-mini-h .tg-ava { width: 38px; height: 38px; font-size: 13px; }
+.r28 .tg-mini.is-big .tg-mini-h .tg-hn b { font-size: 15.5px; }
+.r28 .tg-mini.is-big .tg-mini-h .tg-sub { font-size: 13px; }
+.r28 .tg-mini.is-big .tg-mini-b { min-height: 120px; padding: 12px; }
+.r28 .tg-mini.is-big .tg-bub { font-size: 15px; padding: 7px 10px; }
+.r28 .tg-mini.is-big .tg-ib { min-height: 34px; font-size: 14px; }
+.r28 .tg-mini.is-got { border-color: #8FD9AE; }
+
+/* Карточка «Bot qoidalari» */
+.r28 .tg-rules { align-self: center; width: 100%; max-width: 440px; justify-self: center; background: #fff; border: 1.5px solid var(--tg-line); border-radius: 18px; padding: 12px; box-shadow: 0 4px 0 #F1F2F7; font-family: var(--p17-font, Inter, sans-serif); color: var(--tg-ink); text-align: left; }
+.r28 .tg-rules.is-void { border-style: dashed; background: none; box-shadow: none; min-height: 160px; }
+.r28 .tg-rules-h { display: flex; align-items: center; gap: 8px; font: 800 15px/1.2 var(--p17-font, Inter, sans-serif); margin-bottom: 8px; }
+.r28 .tg-rules-ico { width: 16px; height: 18px; border-radius: 3px; border: 2.5px solid var(--tg-or); box-sizing: border-box; background: linear-gradient(var(--tg-or) 0 0) 50% 35% / 7px 2px no-repeat, linear-gradient(var(--tg-or) 0 0) 50% 65% / 7px 2px no-repeat; }
+.r28 .tg-rl { display: flex; flex-direction: column; gap: 6px; }
+.r28 .tg-r { display: grid; grid-template-columns: auto auto 18px minmax(0, 1fr); align-items: center; gap: 7px; padding: 8px 10px; border-radius: 12px; background: #F7F8FB; border: 1.5px solid transparent; font-size: 13.5px; line-height: 1.3; transition: background .25s, border-color .25s, transform .25s; }
+.r28 .tg-r-if { font-size: 12px; font-weight: 700; color: var(--tg-mute); text-transform: lowercase; }
+.r28 .tg-r-on { font: 700 13px/1.2 ui-monospace, Menlo, monospace; padding: 3px 7px; border-radius: 7px; background: #fff; border: 1px solid #DCE0EA; color: var(--tg-ink); white-space: nowrap; }
+.r28 .tg-r-ar { height: 2px; background: #B6BDCC; position: relative; }
+.r28 .tg-r-ar::after { content: ''; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left: 7px solid #B6BDCC; border-right: 0; }
+.r28 .tg-r-say { color: var(--tg-ink); font-weight: 600; }
+.r28 .tg-r.is-hl { background: #FFF1EC; border-color: var(--tg-or); transform: translateX(3px); }
+.r28 .tg-r.is-hl .tg-r-ar { background: var(--tg-or); }
+.r28 .tg-r.is-hl .tg-r-ar::after { border-left-color: var(--tg-or); }
+.r28 .tg-r.is-born { animation: tgBorn .6s cubic-bezier(.2, 1.4, .4, 1) 1; background: #E7F8EE; border-color: #8FD9AE; }
+@keyframes tgBorn { 0% { transform: scale(.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.r28 .tg-r.is-ghost { border: 1.5px dashed #C9CEDA; background: none; color: var(--tg-mute); }
+.r28 .tg-r.is-none { grid-template-columns: auto 18px minmax(0, 1fr); background: #FAFAFC; border: 1.5px dashed #DCE0EA; }
+.r28 .tg-r.is-none .tg-r-say { color: var(--tg-mute); font-weight: 600; }
+.r28 .tg-r.is-none.is-hl { border-style: solid; }
+
+/* Варианты, раунды */
+.r28 .kz-scene.tg-col { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 100%; max-width: 860px; margin: 0 auto; }
+.r28 .tg-minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.r28 .tg-sec { padding: 4px 12px; border-radius: 999px; background: #E7F8EE; color: #0B6B35; font: 800 14px/1.3 var(--p17-font, Inter, sans-serif); }
+.r28 .tg-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.r28 .tg-opt { min-height: 48px; padding: 8px 12px; font: 700 14.5px/1.25 var(--p17-font, Inter, sans-serif); text-align: left; white-space: normal; justify-content: flex-start; background: #fff !important; color: var(--tg-ink) !important; border: 1.5px solid var(--tg-line) !important; box-shadow: 0 3px 0 #E8EAF1 !important; }
+.r28 .tg-opt:not(:disabled):hover { border-color: #FFC9BA !important; }
+.r28 .tg-opt.is-ok { background: #E7F8EE !important; border-color: #8FD9AE !important; color: #0B6B35 !important; }
+.r28 .tg-opt.is-pick { background: #FFF3CE !important; border-color: #FFE29A !important; }
+.r28 .tg-opt.is-right { box-shadow: 0 0 0 2px #8FD9AE !important; }
+.r28 .kz-scene.tg-quiz { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; max-width: 760px; margin: 0 auto; }
+.r28 .tg-qdots { display: flex; gap: 6px; }
+.r28 .tg-qdots i { width: 10px; height: 10px; border-radius: 50%; background: #E3E6EE; }
+.r28 .tg-qdots i.is-now { background: #FFC9BA; }
+.r28 .tg-qdots i.is-done { background: var(--tg-or); }
+.r28 .tg-qb { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: min(100%, 420px); }
+.r28 .tg-qk { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px; border-radius: 16px; background: #fff; border: 2px solid var(--tg-line); box-shadow: 0 4px 0 #E8EAF1; cursor: pointer; font: inherit; color: var(--tg-ink); }
+.r28 .tg-qk b { font: 800 17px/1 var(--p17-font, Inter, sans-serif); }
+.r28 .tg-kico { width: 44px; height: 44px; }
+.r28 .tg-qk:not(:disabled):hover { border-color: #FFC9BA; transform: translateY(-1px); }
+.r28 .tg-qk.is-ok { background: #E7F8EE; border-color: #8FD9AE; }
+.r28 .tg-qk.is-bad, .r28 .tg-kind.is-bad, .r28 .tg-uname.is-bad { animation: tgBad .45s 1; border-color: #F3B4A3; }
+@keyframes tgBad { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.r28 .tg-task { max-width: 560px; padding: 16px 18px; border-radius: 18px; background: #fff; border: 1.5px solid var(--tg-line); box-shadow: 0 4px 0 #F1F2F7; font: 800 clamp(16px, 2.5dvh, 20px)/1.35 var(--p17-font, Inter, sans-serif); color: var(--tg-ink); text-align: center; }
+.r28 .tg-k3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, 560px); }
+
+/* Карточки видов ботов */
+.r28 .kz-scene.tg-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 860px; margin: 0 auto; align-content: center; }
+.r28 .tg-kind { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; border-radius: 16px; background: #fff; border: 1.5px solid var(--tg-line); box-shadow: 0 4px 0 #F1F2F7; font-family: var(--p17-font, Inter, sans-serif); color: var(--tg-ink); text-align: left; transition: border-color .25s, box-shadow .25s, transform .25s; min-width: 0; }
+.r28 .tg-kind.is-void { border-style: dashed; background: none; box-shadow: none; min-height: 120px; }
+.r28 .tg-kind.is-hl { border-color: #FFB59F; box-shadow: 0 0 0 4px #FFE6DE; }
+.r28 .tg-kind.is-tap { cursor: pointer; align-items: center; text-align: center; }
+.r28 .tg-kind.is-tap:not(:disabled):hover { border-color: #FFC9BA; transform: translateY(-1px); }
+.r28 .tg-kind.is-ok { background: #E7F8EE; border-color: #8FD9AE; }
+.r28 .tg-kind-i { width: 40px; height: 40px; border-radius: 12px; background: var(--kc); color: #fff; display: grid; place-items: center; font: 800 14px/1 var(--p17-font, Inter, sans-serif); }
+.r28 .tg-kind-n { font-size: 15px; font-weight: 800; line-height: 1.2; }
+.r28 .tg-kind-ex { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 12.5px; }
+.r28 .tg-kx { padding: 3px 7px; border-radius: 8px; background: #fff; border: 1px solid #E1E4EC; }
+.r28 .tg-kx.is-me { background: var(--tg-me); border-color: #CFEAB9; }
+.r28 .tg-kx-ar { width: 14px; height: 2px; background: #B6BDCC; position: relative; }
+.r28 .tg-kx-ar::after { content: ''; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left: 6px solid #B6BDCC; border-right: 0; }
+
+/* Username */
+.r28 .tg-unames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 680px; }
+.r28 .tg-uname { min-height: 54px; padding: 8px 10px; border-radius: 14px; background: #fff; border: 2px solid var(--tg-line); box-shadow: 0 3px 0 #E8EAF1; font: 700 15px/1.2 ui-monospace, Menlo, monospace; color: var(--tg-blue); cursor: pointer; overflow-wrap: anywhere; }
+.r28 .tg-uname:not(:disabled):hover { border-color: #FFC9BA; }
+.r28 .tg-uname.is-ok { background: #E7F8EE; border-color: #8FD9AE; color: #0B6B35; }
+.r28 .tg-umark { background: #FFE07A; color: var(--tg-ink); border-radius: 4px; padding: 0 2px; }
+.r28 .tg-count { padding: 6px 12px; border-radius: 10px; background: #FFF3CE; font: 700 13.5px/1.2 var(--p17-font, Inter, sans-serif); color: #7A5600; }
+
+/* Вывод */
+.r28 .kz-scene.tg-end { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 12px; width: 100%; max-width: 640px; margin: 0 auto; }
+.r28 .tg-roles { justify-content: center; }
+.r28 .tg-sheet .kz-next { background: #FFF1EC; color: #7C2D12; border: 1px solid #FDBA74; text-wrap: balance; }
+.r28 .tg-sheet .kz-next b { color: #C2410C; }
+.r28 .tg-sheet .kz-next svg { color: #FA4F28; }
+
+/* Телефон и узкое окно: Telegram во всю ширину, правила — компактно сверху */
+@media (max-width: 759px) {
+  .r28 .kz-scene.tg-scene { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 8px; }
+  .r28 .kz-scene.tg-scene.is-one { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr); }
+  .r28 .kz-scene.tg-scene > .tg-rules { order: -1; padding: 8px; border-radius: 14px; }
+  .r28 .kz-scene.tg-scene > .tg-rules.is-void { min-height: 0; display: none; }
+  .r28 .tg-rules-h { font-size: 13px; margin-bottom: 5px; }
+  .r28 .tg-rl { gap: 4px; }
+  .r28 .tg-r { padding: 5px 8px; gap: 6px; font-size: 12.5px; }
+  .r28 .tg-r-on { font-size: 12px; padding: 2px 6px; }
+  .r28 .tg-ph { border-radius: 18px; max-height: none; }
+  .r28 .tg-st { display: none; }
+  .r28 .tg-ph.is-night .tg-hd::after { content: '03:00'; margin-left: auto; font: 700 12px/1 var(--p17-font, Inter, sans-serif); color: #fff; background: #2A3350; padding: 3px 7px; border-radius: 8px; }
+  .r28 .tg-hd { padding: 7px 10px; }
+  .r28 .tg-ava { width: 34px; height: 34px; font-size: 13px; }
+  .r28 .tg-bub { font-size: 14px; }
+  .r28 .tg-prof { inset: 50px 0 0; padding: 12px; }
+  .r28 .tg-minis { gap: 6px; }
+  .r28 .tg-mini-h { padding: 6px; gap: 5px; }
+  .r28 .tg-mini-h .tg-ava { width: 24px; height: 24px; font-size: 9px; }
+  .r28 .tg-mini-h .tg-hn b { font-size: 12px; }
+  .r28 .tg-mini-h .tg-sub { font-size: 10px; }
+  .r28 .tg-mini-b { min-height: 70px; padding: 5px; }
+  .r28 .tg-mini .tg-bub { font-size: 11px; padding: 4px 6px; }
+  .r28 .tg-mini .tg-time { display: none; }
+  .r28 .tg-mini.is-big .tg-time { display: inline-flex; }
+  .r28 .tg-opts { grid-template-columns: 1fr; gap: 6px; }
+  .r28 .tg-opt { min-height: 40px; padding: 6px 10px; font-size: 13.5px; }
+  .r28 .kz-scene.tg-kinds { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .r28 .tg-kind { padding: 8px; gap: 5px; border-radius: 14px; }
+  .r28 .tg-kind.is-void { min-height: 84px; }
+  .r28 .tg-kind-i { width: 30px; height: 30px; font-size: 11px; border-radius: 9px; }
+  .r28 .tg-kind-n { font-size: 13px; }
+  .r28 .tg-kind-ex { font-size: 11px; gap: 3px; }
+  .r28 .tg-kx { padding: 2px 5px; }
+  .r28 .tg-k3 { gap: 6px; }
+  .r28 .tg-task { padding: 12px 14px; }
+  .r28 .tg-unames { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .r28 .tg-uname { min-height: 46px; font-size: 13.5px; }
+  .r28 .tg-qk { padding: 8px; }
+  .r28 .tg-kico { width: 36px; height: 36px; }
+}
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .tg-kind-ex { display: none; }
+  .r28 .kz-scene.tg-kinds .tg-kind { flex-direction: row; align-items: center; }
+  .r28 .tg-kind.is-void { min-height: 46px; }
+}
+/* Планшет стоя — одна колонка, правила над телефоном */
+@media (min-width: 760px) and (max-width: 1023px) and (orientation: portrait) {
+  .r28 .kz-scene.tg-scene { grid-template-columns: minmax(0, 520px); grid-template-rows: auto minmax(0, 1fr); }
+  .r28 .kz-scene.tg-scene > .tg-rules { order: -1; max-width: none; }
+  .r28 .tg-ph { max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r28 .tg-m.is-born, .r28 .tg-r.is-born, .r28 .tg-ph .tg-start.is-hl, .r28 .tg-cmds, .r28 .tg-prof { animation: none; }
+}
+.r28 .tg-roles .kz-role i { background: var(--tc, var(--c)) !important; }
+/* Часть 2: колонка рядом с телефоном — задание, варианты, команды */
+.r28 .tg-side { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 12px; min-width: 0; width: 100%; max-width: 440px; justify-self: center; }
+.r28 .tg-side > .tg-qdots { align-self: center; }
+.r28 .tg-will { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; padding: 10px 14px; border-radius: 14px; background: var(--tg-me); border: 1.5px solid #CFEAB9; font: 600 14px/1.3 var(--p17-font, Inter, sans-serif); color: #3B5A2C; }
+.r28 .tg-will b { font-size: 16px; color: var(--tg-ink); }
+.r28 .tg-opts.is-col { grid-template-columns: 1fr; }
+.r28 .tg-goal { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 16px; background: #fff; border: 1.5px solid var(--tg-line); box-shadow: 0 4px 0 #F1F2F7; font-family: var(--p17-font, Inter, sans-serif); }
+.r28 .tg-goal span { font-size: 12px; font-weight: 800; color: var(--tg-or); text-transform: uppercase; letter-spacing: .04em; }
+.r28 .tg-goal b { font-size: 17px; line-height: 1.3; color: var(--tg-ink); }
+.r28 .tg-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.r28 .tg-chip { min-height: 48px; padding: 8px; border-radius: 14px; background: #fff; border: 2px solid var(--tg-line); box-shadow: 0 3px 0 #E8EAF1; font: 700 16px/1.1 ui-monospace, Menlo, monospace; color: var(--tg-blue); cursor: pointer; overflow-wrap: anywhere; }
+.r28 .tg-chip:not(:disabled):hover { border-color: #FFC9BA; transform: translateY(-1px); }
+.r28 .tg-chip:disabled { cursor: default; opacity: .75; }
+.r28 .tg-bopts { display: flex; flex-direction: column; gap: 8px; }
+.r28 .tg-bopt { align-self: flex-start; max-width: 100%; padding: 8px 12px; border-radius: 14px 14px 14px 5px; background: #fff; border: 2px solid var(--tg-line); box-shadow: 0 3px 0 #E8EAF1; font: 500 14px/1.35 var(--p17-font, Inter, sans-serif); color: var(--tg-ink); text-align: left; white-space: pre-line; cursor: pointer; }
+.r28 .tg-bopt:not(:disabled):hover { border-color: #FFC9BA; }
+.r28 .tg-bopt.is-ok { background: #E7F8EE; border-color: #8FD9AE; }
+.r28 .tg-bopt.is-bad { animation: tgBad .45s 1; border-color: #F3B4A3; }
+.r28 .kz-scene.tg-scene.is-pred { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.r28 .tg-ropts { display: flex; flex-direction: column; gap: 8px; }
+.r28 .tg-ropt { display: grid; grid-template-columns: auto auto 18px minmax(0, 1fr); align-items: center; gap: 7px; padding: 10px 12px; border-radius: 14px; background: #fff; border: 2px solid var(--tg-line); box-shadow: 0 3px 0 #E8EAF1; font: 600 13.5px/1.3 var(--p17-font, Inter, sans-serif); color: var(--tg-ink); text-align: left; cursor: pointer; }
+.r28 .tg-ropt:not(:disabled):hover { border-color: #FFC9BA; }
+.r28 .tg-ropt.is-bad { animation: tgBad .45s 1; border-color: #F3B4A3; }
+.r28 .tg-qk.is-tf { min-height: 64px; justify-content: center; }
+@media (max-width: 759px) {
+  .r28 .kz-scene.tg-scene > .tg-side { order: -1; gap: 6px; max-width: none; }
+  .r28 .kz-scene.tg-scene.is-pred { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: start; }
+  .r28 .kz-scene.tg-scene.is-pred > .tg-side { order: 0; }
+  .r28 .kz-scene.tg-scene.is-pred > .tg-rules { order: -1; }
+  .r28 .tg-will { padding: 6px 10px; font-size: 13px; }
+  .r28 .tg-will b { font-size: 14.5px; }
+  .r28 .tg-goal { padding: 8px 12px; gap: 2px; border-radius: 12px; }
+  .r28 .tg-goal b { font-size: 15px; }
+  .r28 .tg-chip { min-height: 42px; font-size: 14.5px; }
+  .r28 .tg-side .tg-opt { min-height: 36px; padding: 5px 10px; font-size: 13px; }
+  .r28 .tg-bopt { padding: 6px 10px; font-size: 12.5px; }
+  .r28 .tg-ropt { padding: 7px 9px; gap: 5px; font-size: 12px; }
+  .r28 .tg-ropt .tg-r-on { font-size: 11.5px; padding: 2px 5px; }
+  .r28 .tg-side > .tg-qdots { display: none; }
+}
+@media (max-width: 759px) {
+  .r28 .tg-body { min-height: 64px; padding: 6px 8px 4px; }
+  .r28 .tg-in { padding: 5px 8px; }
+  .r28 .tg-kb { padding: 4px 6px 6px; gap: 4px; }
+  .r28 .tg-kbb { min-height: 36px; font-size: 13.5px; }
+}
+@media (max-width: 759px) {
+  .r28 .kz-scene.tg-scene.is-pred { gap: 6px; }
+  .r28 .tg-scene.is-pred .tg-rules { padding: 6px 8px; }
+  .r28 .tg-scene.is-pred .tg-rules-h { display: none; }
+  .r28 .tg-scene.is-pred .tg-rl { gap: 3px; }
+  .r28 .tg-scene.is-pred .tg-r { padding: 3px 7px; font-size: 12px; }
+  .r28 .tg-scene.is-pred .tg-r-on { padding: 1px 5px; font-size: 11.5px; }
+  .r28 .tg-scene.is-pred .tg-bopts { gap: 5px; }
+  .r28 .tg-scene.is-pred .tg-bopt { padding: 4px 9px; font-size: 12px; line-height: 1.3; }
+  .r28 .tg-scene.is-pred .tg-will { padding: 4px 10px; }
+}
+@media (max-width: 759px) {
+  .r28 .kz-scene.tg-scene > .tg-rules .tg-rules-h, .r28 .kz-scene.tg-scene > .tg-side .tg-rules-h { display: none; }
+  .r28 .kz-scene.tg-scene > .tg-rules, .r28 .kz-scene.tg-scene > .tg-side > .tg-rules { padding: 6px 8px; }
+  .r28 .kz-scene.tg-scene .tg-rl { gap: 3px; }
+  .r28 .kz-scene.tg-scene .tg-r { padding: 3px 7px; font-size: 12px; }
+  .r28 .kz-scene.tg-scene .tg-r-on { padding: 1px 5px; font-size: 11.5px; }
+  .r28 .tg-ph .tg-hd { padding: 5px 10px; }
+  .r28 .tg-ph .tg-hd .tg-ava { width: 30px; height: 30px; font-size: 11px; }
+}
+
+/* ===== Урок 2 (15.12.2026): поле ввода, перевод под сообщением, галочка, картинка-аватар, поиск — общие части симулятора ===== */
+.r28 .tg-field { flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 12px; border: 1.5px solid #E1E5EC; border-radius: 18px; background: #F6F7F9; font: 16px/1 var(--p17-font, Inter, sans-serif); color: var(--tg-ink); outline: none; transition: border-color .2s, box-shadow .25s; }
+.r28 .tg-field:focus { border-color: var(--tg-blue); background: #fff; }
+.r28 .tg-field:disabled { opacity: .7; }
+.r28 .tg-ph .tg-field.is-hl { border-color: #FFB59F; background: #fff; animation: tgPulse 1.4s ease-in-out infinite; }
+.r28 .tg-sendb { flex: 0 0 auto; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #E6E9EF; color: #fff; display: grid; place-items: center; cursor: pointer; transition: background .2s; }
+.r28 .tg-sendb.is-on { background: var(--tg-blue); }
+.r28 .tg-sendb:disabled { cursor: default; }
+.r28 .tg-tr { display: block; margin-top: 5px; padding-top: 4px; border-top: 1px dashed #DCE1E8; font-size: 12.5px; line-height: 1.3; color: #6A7487; font-style: italic; }
+.r28 .tg-vchk { width: 15px; height: 15px; margin-left: 4px; vertical-align: -2px; flex: 0 0 auto; }
+.r28 .tg-hn b { display: flex; align-items: center; }
+.r28 .tg-ava.is-pic { background: none; overflow: hidden; }
+.r28 .tg-ava.is-pic svg { width: 100%; height: 100%; display: block; }
+.r28 .tg-bub.is-pic { padding: 4px; }
+.r28 .tg-mpic { display: block; width: 150px; height: 150px; border-radius: 11px; overflow: hidden; }
+.r28 .tg-mpic svg { width: 100%; height: 100%; display: block; }
+.r28 .tg-about.is-empty { opacity: .8; }
+.r28 .tg-ph .tg-about.is-hl, .r28 .tg-ph .tg-pava.is-hl .tg-ava { box-shadow: 0 0 0 3px #FFB59F, 0 0 0 6px #FFE6DE; }
+.r28 .tg-pava { border-radius: 50%; display: inline-flex; }
+.r28 .tg-srch { padding-bottom: 8px; background: #fff; }
+.r28 .tg-sq { display: flex; align-items: center; gap: 8px; margin: 12px 12px 8px; padding: 9px 12px; border-radius: 12px; background: #F1F3F6; font-size: 15px; font-weight: 600; }
+.r28 .tg-sq-ico { width: 14px; height: 14px; border: 2px solid #8D97A8; border-radius: 50%; position: relative; flex: 0 0 auto; }
+.r28 .tg-sq-ico::after { content: ''; position: absolute; width: 6px; height: 2px; background: #8D97A8; right: -6px; bottom: -3px; transform: rotate(45deg); border-radius: 1px; }
+.r28 .tg-sl-h { padding: 4px 16px 6px; font-size: 12.5px; font-weight: 700; color: var(--tg-blue); }
+.r28 .tg-sl { display: flex; flex-direction: column; gap: 2px; padding: 0 6px; overflow-y: auto; }
+.r28 .tg-si { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border: 2px solid transparent; border-radius: 14px; background: none; text-align: left; font: inherit; color: var(--tg-ink); cursor: pointer; animation: tgIn .3s ease-out both; transition: background .2s, border-color .2s, box-shadow .25s, opacity .3s; }
+.r28 .tg-si:nth-child(2) { animation-delay: .08s; } .r28 .tg-si:nth-child(3) { animation-delay: .16s; } .r28 .tg-si:nth-child(4) { animation-delay: .24s; }
+.r28 .tg-si:disabled { cursor: default; }
+.r28 .tg-si:not(:disabled):hover { background: #F4F7FB; }
+.r28 .tg-si .tg-sub { padding: 0; margin: 0; }
+.r28 .tg-si.is-hl { border-color: #FFB59F; background: #FFF4EF; box-shadow: 0 0 0 4px #FFE6DE; }
+.r28 .tg-si.is-ok { border-color: #8FD9AE; background: #E7F8EE; }
+.r28 .tg-si.is-bad { animation: tgBad .45s 1; border-color: #F3B4A3; }
+.r28 .is-fakes .tg-si:not(.is-hl) { opacity: .55; }
+.r28 .is-fakes .tg-si:not(.is-hl) .tg-hn b { text-decoration: line-through; text-decoration-color: #E5484D; text-decoration-thickness: 2px; }
+.r28 .kz-scene.tg-quiz > .tg-srch { max-width: 420px; height: auto; flex: 0 1 auto; }
+.r28 .tg-chip.is-u { font-size: 15px; text-align: left; padding: 10px 14px; }
+.r28 .tg-chips.is-col { grid-template-columns: 1fr; }
+@media (max-width: 759px) {
+  .r28 .tg-mpic { width: 110px; height: 110px; }
+  .r28 .tg-si { padding: 6px 8px; gap: 10px; }
+  .r28 .tg-sq { margin: 8px 10px 4px; padding: 7px 10px; }
+  .r28 .tg-tr { font-size: 11.5px; }
+  .r28 .tg-chip.is-u { min-height: 38px; padding: 6px 12px; font-size: 14px; }
+}
+.r28 .tg-hava { display: inline-flex; border-radius: 50%; transition: box-shadow .25s; }
+.r28 .tg-ph .tg-hava.is-hl { background: none; }
+.r28 .tg-link { display: block; margin-top: 3px; color: var(--tg-blue); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.r28 .tg-mini .tg-mpic { width: 96px; height: 96px; }
+
+/* ===== Кнопка меню-сайт, сайт внутри Telegram, кнопки под чатом друга (урок 4, 15.12.2026) ===== */
+.r28 .tg-ph { position: relative; }
+.r28 .tg-menu.is-web { background: #3390EC; color: #fff; border-color: #3390EC; max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r28 .tg-web { position: absolute; left: 0; right: 0; bottom: 0; top: 18%; z-index: 4; display: flex; flex-direction: column; background: #fff; border-radius: 16px 16px 0 0; box-shadow: 0 -8px 30px rgba(20, 30, 50, .22); animation: tgWebUp .45s cubic-bezier(.2, .8, .2, 1) both; overflow: hidden; }
+@keyframes tgWebUp { from { transform: translateY(100%); } to { transform: none; } }
+.r28 .tg-web-h { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid #E6EAF0; }
+.r28 .tg-web-x { width: 30px; height: 30px; border-radius: 50%; border: 0; background: #EEF2F6; font-size: 20px; line-height: 1; color: #4A5565; cursor: pointer; }
+.r28 .tg-web-x.is-hl { box-shadow: 0 0 0 3px #FFC9BA; }
+.r28 .tg-site { flex: 1; display: flex; flex-direction: column; min-height: 0; background: #F6F8FB; }
+.r28 .tg-site-url { font: 600 11.5px/1.2 var(--r-mono, monospace); color: #5B6675; padding: 6px 12px; background: #fff; border-bottom: 1px solid #E6EAF0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r28 .tg-site-b { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 10px 12px; overflow: hidden; }
+.r28 .tg-site-nav { display: flex; align-items: center; gap: 8px; }
+.r28 .tg-site-logo { width: 26px; height: 26px; border-radius: 8px; background: #7B5CD6; margin-right: auto; }
+.r28 .tg-site-nav span { width: 34px; height: 7px; border-radius: 4px; background: #D5DBE4; }
+.r28 .tg-site-hero { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 14px; background: linear-gradient(135deg, #7B5CD6, #3390EC); color: #fff; }
+.r28 .tg-site-hero b { font-size: 18px; }
+.r28 .tg-site-hero span { font-size: 12.5px; opacity: .92; }
+.r28 .tg-site-hero em { align-self: flex-start; font-style: normal; font-weight: 700; font-size: 12px; background: #fff; color: #5B3FC4; padding: 5px 10px; border-radius: 999px; }
+.r28 .tg-site-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.r28 .tg-site-cards i { height: 46px; border-radius: 10px; background: #fff; border: 1px solid #E6EAF0; }
+.r28 .tg-site-b.is-404 { align-items: center; justify-content: center; text-align: center; color: #5B6675; }
+.r28 .tg-site-b.is-404 b { font-size: 34px; color: #9AA4B2; }
+.r28 .tg-mkb { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px 8px; background: #fff; border-top: 1px solid #E6EAF0; }
+.r28 .tg-mkbb { flex: 1 1 40%; min-height: 34px; border: 1px solid #DCE3EC; border-radius: 10px; background: #F4F7FB; font-weight: 700; font-size: 13px; color: #2B6CB0; cursor: pointer; }
+.r28 .tg-mkbb.is-start { background: #3390EC; color: #fff; border-color: #3390EC; }
+.r28 .tg-mkbb.is-hl { box-shadow: 0 0 0 3px #FFC9BA; }
+.r28 .tg-mkbb.is-born { animation: tgPop .5s 1 both; }
+@keyframes tgPop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.r28 .tg-mkbb:disabled { cursor: default; }
+
+/* ===== QA модуля (15.12.2026) ===== */
+/* Маленький телефон: виды ботов — одной колонкой, у каждого виден пример «что пишешь → что получаешь» (раньше пример прятался, над карточками было пусто). */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .tg-sheet .kz-scene.tg-kinds { grid-template-columns: 1fr; gap: 6px; }
+  .r28 .tg-sheet .kz-scene.tg-kinds .tg-kind { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 9px; row-gap: 3px; align-items: center; padding: 7px 9px; }
+  .r28 .tg-sheet .kz-scene.tg-kinds .tg-kind-i { grid-row: span 2; }
+  .r28 .tg-sheet .kz-scene.tg-kinds .tg-kind-ex { display: flex; min-width: 0; }
+  .r28 .tg-sheet .kz-scene.tg-kinds .tg-kind.is-void { min-height: 52px; }
+}
+/* Маленький телефон: карточка правил плотнее и шапка чата ниже — в чате видно два сообщения, а не одно. */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .tg-sheet .kz-scene.tg-scene .tg-rl { gap: 2px; }
+  .r28 .tg-sheet .kz-scene.tg-scene .tg-r { padding: 2px 6px; font-size: 11.5px; line-height: 1.2; gap: 5px; border-radius: 8px; }
+  .r28 .tg-sheet .kz-scene.tg-scene .tg-r-on { padding: 0 4px; font-size: 11px; line-height: 1.35; }
+  .r28 .tg-sheet .kz-scene.tg-scene .tg-r-if { font-size: 10.5px; }
+  .r28 .tg-sheet .kz-scene.tg-scene .tg-rules { padding: 5px 6px; }
+  .r28 .tg-sheet .tg-ph .tg-hd { padding: 3px 10px; }
+  .r28 .tg-sheet .tg-ph .tg-hd .tg-ava { width: 26px; height: 26px; }
+}
+/* Предсказание: верный вариант после чужой догадки виден ясно. */
+.r28 .tg-opt.is-right { background: #E7F8EE !important; border-color: #8FD9AE !important; box-shadow: none !important; }
+
+/* QA 15.12.2026: перевод английской надписи под кнопкой (Manybot, команды BotFather) */
+.r28 .tg-kbb .tg-kbtr, .r28 .tg-chip .tg-chtr { display: block; margin-top: 1px; font-weight: 500; font-size: 10.5px; line-height: 1.15; color: #8A96A3; }
+.r28 .tg-chip.is-ok .tg-chtr, .r28 .tg-chip.is-bad .tg-chtr { color: inherit; opacity: .8; }
+/* Ровность сцен (19.12.2026, заказчик: «yo centered bo'lsin, yo width full bo'lsin parent divga nisbatan»):
+   части одной колонки — одной ширины (по самой широкой), колонка — по центру; на телефоне — во всю ширину.
+   Счётчик и точки раундов — маленькие, по центру. Итог урока — по центру по высоте. */
+.r28 .tg-sheet .kz-scene.tg-quiz,
+.r28 .tg-sheet .kz-scene.tg-end:not(.tg-end2),
+.r28 .tg-sheet .kz-scene.tg-why { display: grid; grid-template-columns: minmax(0, auto); justify-content: center; justify-items: stretch; align-content: center; }
+.r28 .tg-sheet .kz-scene.tg-quiz > *,
+.r28 .tg-sheet .kz-scene.tg-end:not(.tg-end2) > *,
+.r28 .tg-sheet .kz-scene.tg-why > * { width: auto; max-width: none; justify-self: stretch; margin-left: 0; margin-right: 0; }
+.r28 .tg-sheet .kz-scene.tg-quiz > :is(.tg-qdots, .tg-count),
+.r28 .tg-sheet .kz-scene.tg-end:not(.tg-end2) > :is(.tg-qdots, .tg-count),
+.r28 .tg-sheet .kz-scene.tg-why > :is(.tg-qdots, .tg-count) { justify-self: center; }
+.r28 .tg-sheet .kz-scene.tg-end:not(.tg-end2) { flex: 1 1 auto; min-height: 0; }
+@media (max-width: 760px) {
+  .r28 .tg-sheet .kz-scene.tg-quiz,
+  .r28 .tg-sheet .kz-scene.tg-end:not(.tg-end2),
+  .r28 .tg-sheet .kz-scene.tg-why { grid-template-columns: minmax(0, 1fr); }
+  .r28 .tg-sheet .kz-scene.tg-scene.is-pred { align-content: center; }
+}
+.r28 .tg-sheet .kz-scene.tg-why > .tg-opts.is-col { max-width: none; }
+/* плашки итога — во всю ширину окна над ними, а не узкой колонкой по центру */
+.r28 .tg-sheet .kz-scene.tg-end .kz-roles { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; justify-items: stretch; }
+.r28 .tg-sheet .kz-scene.tg-end .kz-roles > .kz-role { margin-left: 0; margin-right: 0; }
+@media (max-width: 759px) and (min-height: 701px) { .r28 .tg-sheet .kz-scene.tg-end2 { align-content: center; } }

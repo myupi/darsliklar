@@ -699,20 +699,22 @@ function GqOut({ o, L }) {
   const t = gqL(o.t, L);
   return <span className={'gq-o' + (o.c ? ' is-' + o.c : '')}>{t === '___' ? <GqSlot /> : t ? gqSlots(t) : ' '}</span>;
 }
-function GqTerm({ lines, L, fresh }) {
+// hl — куски текста строк, о которых спрашивает вопрос: такие строки подсвечены (не ответ, а место, куда смотреть).
+const gqHit = (t, hl) => !!(hl && hl.length && t && hl.some((x) => String(t).indexOf(x) >= 0));
+function GqTerm({ lines, L, fresh, hl }) {
   return (
     <div className={'gq-term' + (fresh ? ' is-fresh' : '')}>
       <div className="gq-term-h"><span>TERMINAL</span><span className="gq-term-sh">bash</span></div>
       <div className="gq-term-b">
         {lines.map((h, i) => (h.k === 'cmd'
-          ? <div key={i} className="gq-line"><GqPrompt p={h.p} />{h.t ? ' ' : ''}{h.t ? gqSlots(h.t) : null}</div>
-          : <div key={i} className="gq-line"><GqOut o={h} L={L} /></div>))}
+          ? <div key={i} className={'gq-line' + (gqHit(h.t, hl) ? ' is-mark' : '')}><GqPrompt p={h.p} />{h.t ? ' ' : ''}{h.t ? gqSlots(h.t) : null}</div>
+          : <div key={i} className={'gq-line' + (gqHit(h.items ? h.items.join(' ') : h.msg !== undefined ? h.msg : gqL(h.t, L), hl) ? ' is-mark' : '')}><GqOut o={h} L={L} /></div>))}
       </div>
     </div>
   );
 }
 // Граф: { c: [{ m, lane, par: [номер] }], br: [{ n, at, lane }], head } — main (полоса 0) внизу, старые коммиты слева.
-function GqGraph({ g, L, title }) {
+function GqGraph({ g, L, title, hl }) {
   const lanes = Math.max(1, ...g.c.map((x) => x.lane + 1));
   const W = 98, H = 50, padX = 52, top = 30;
   const w = padX * 2 + Math.max(0, g.c.length - 1) * W + 40;
@@ -730,6 +732,7 @@ function GqGraph({ g, L, title }) {
         }))}
         {g.c.map((x, i) => (
           <g key={i}>
+            {hl && gqL(x.m, L) === hl ? <circle cx={X(i)} cy={Y(x.lane)} r="17" fill="rgba(250, 79, 40, .18)" stroke="#FA4F28" strokeWidth="1.5" strokeDasharray="3 3" /> : null}
             <circle cx={X(i)} cy={Y(x.lane)} r="9" fill="#fff" stroke={x.lane === 0 ? '#FA4F28' : '#7C3AED'} strokeWidth="3" />
             {x.q ? <text x={X(i)} y={Y(x.lane) + 4} textAnchor="middle" className="gq-g-q">?</text> : null}
             <text x={X(i)} y={Y(x.lane) + 25} textAnchor="middle" className="gq-g-m">{cut(gqL(x.m, L))}</text>
@@ -787,7 +790,7 @@ function GqFile({ f }) {
 // Виды: ['h', текст] заголовок · ['sub', текст] серый · ['tabs', [имена], активная] · ['file', имя, commit] · ['dir', имя, commit]
 // · ['btn', текст, 'g'|'o'|'w'] · ['banner', текст, кнопка] · ['pill', текст, цвет] · ['dep', метка, состояние, ветка, commit]
 // · ['field', подпись, значение] · ['site', заголовок, текст] · ['err', текст] · ['note', текст] · ['row', текст, правое].
-function GqPage({ p, L }) {
+function GqPage({ p, L, hl }) {
   const T = (x) => { const v = gqL(x, L); return v === '___' ? <GqSlot /> : v; };
   const row = (r, i) => {
     const [k, a, b, c, d] = r;
@@ -809,7 +812,7 @@ function GqPage({ p, L }) {
     <div className="gq-br">
       <div className="gq-br-bar"><span className="gq-br-tab"><i />{T(p.tab) || 'GitHub'}</span></div>
       <div className="gq-br-tool"><span className="gq-br-url">{T(p.url) === '___' ? <GqSlot /> : T(p.url)}</span></div>
-      <div className="gq-br-b">{p.rows.map(row)}</div>
+      <div className="gq-br-b">{p.rows.map((r, i) => ((hl || []).indexOf(i) >= 0 ? <div key={i} className="gq-p-mark">{row(r, i)}</div> : row(r, i)))}</div>
     </div>
   );
 }
@@ -822,7 +825,7 @@ function GqVis({ q, L, ok }) {
     const f = aqFree(box.current); const el = inner.current;
     if (!f || !el) return;
     const parts = el.children.length;
-    el.style.zoom = '1'; el.removeAttribute('data-row'); el.removeAttribute('data-solo');
+    el.style.zoom = '1'; el.style.setProperty('--gqz', '1'); el.removeAttribute('data-row'); el.removeAttribute('data-solo');
     el.querySelectorAll('.gq-term-b, .gq-ed-b, .gq-br-b').forEach((b) => { b.style.maxHeight = ''; b.scrollTop = 0; });
     if (parts > 1 && f.width >= 600) el.setAttribute('data-row', '');
     const fit = () => Math.min((f.free - 4) / Math.max(1, el.scrollHeight), f.width / Math.max(1, el.scrollWidth));
@@ -844,16 +847,17 @@ function GqVis({ q, L, ok }) {
       z = Math.min(z, fit());
     }
     // места много — картинка крупнее (до 1.45): граф и короткий терминал не должны быть мелкими
-    el.style.zoom = String(Math.max(0.45, Math.min(1.45, Math.floor(z * 100) / 100)));
+    const zz = Math.max(0.45, Math.min(1.45, Math.floor(z * 100) / 100));
+    el.style.zoom = String(zz); el.style.setProperty('--gqz', String(zz));
   }, [tick, ok]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div ref={box} className="gq-vis">
       <div ref={inner} className="gq-in">
-        {term ? <GqTerm lines={term} L={L} fresh={fresh} /> : null}
+        {term ? <GqTerm lines={term} L={L} fresh={fresh} hl={q.hl && q.hl.t} /> : null}
         {q.file ? <GqFile f={q.file} /> : null}
-        {q.graph ? <GqGraph g={q.graph} L={L} title={q.graphTitle} /> : null}
+        {q.graph ? <GqGraph g={q.graph} L={L} title={q.graphTitle} hl={q.hl && q.hl.c} /> : null}
         {q.sides ? <GqSides s={q.sides} L={L} /> : null}
-        {q.page ? <GqPage p={q.page} L={L} /> : null}
+        {q.page ? <GqPage p={q.page} L={L} hl={q.hl && q.hl.p} /> : null}
       </div>
     </div>
   );
@@ -867,9 +871,11 @@ function gqAutoVis(list) {
 }
 const GQ_CSS = `
 .gq-vis { width: 100%; display: flex; justify-content: center; min-height: 0; }
-.gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; }
+.gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; padding: 8px 10px 12px; --gqr: calc(12px / var(--gqz, 1)); }
+/* углы окон на экране всегда 12 px, как у вариантов (картинка ужимается zoom'ом); тень короткая — её не обрезает рамка картинки теста (17.12.2026) */
+.gq-term, .gq-card, .gq-ed, .gq-br { border-radius: var(--gqr) !important; box-shadow: 0 3px 10px rgba(15, 23, 42, .10) !important; }
 .gq-in > .gq-term, .gq-in > .gq-br, .gq-in > .gq-ed { max-width: 540px; }
-.gq-in[data-row] { flex-direction: row; align-items: flex-start; }
+.gq-in[data-row] { flex-direction: row; align-items: stretch; }
 .gq-in[data-row] > * { flex: 0 1 auto; min-width: 0; }
 .gq-in[data-row] > .gq-term, .gq-in[data-row] > .gq-ed { flex: 0 1 auto; max-width: 480px; }
 .gq-in[data-solo] > :not(:first-child) { display: none; }
@@ -910,6 +916,8 @@ const GQ_CSS = `
 .gq-no { flex: none; width: 30px; text-align: right; color: #6E7681; }
 .gq-ln.is-ours { background: rgba(64, 200, 174, .22); } .gq-ln.is-theirs { background: rgba(64, 166, 255, .22); } .gq-ln.is-mid { background: rgba(255, 255, 255, .06); }
 .gq-ln.is-mark { box-shadow: inset 3px 0 0 #FA4F28; background: rgba(250, 79, 40, .16); }
+.gq-line.is-mark { margin: 0 -12px; padding: 0 12px 0 9px; border-left: 3px solid #FA4F28; background: rgba(250, 79, 40, .22); }
+.gq-p-mark { display: flex; flex-direction: column; border-radius: 8px; outline: 2px dashed #FA4F28; outline-offset: 3px; background: rgba(250, 79, 40, .08); }
 .gq-br { background: #fff; border: 1px solid #D9DEE7; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 26px rgba(15, 23, 42, .10); text-align: left; min-width: 280px; }
 .gq-br-bar { display: flex; padding: 6px 8px 0; background: #DEE1E6; }
 .gq-br-tab { display: inline-flex; align-items: center; gap: 6px; max-width: 220px; padding: 5px 12px; border-radius: 8px 8px 0 0; background: #fff; font: 500 11.5px/1.2 Inter, system-ui, sans-serif; color: #202124; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -941,7 +949,7 @@ const GQ_CSS = `
 .gq-p-err { padding: 14px 10px; text-align: center; font-weight: 700; font-size: 15px; color: #59636E; background: #F6F8FA; border-radius: 8px; }
 .gq-p-note { font-size: 12px; color: #59636E; padding: 6px 8px; border-left: 3px solid #D1D9E0; background: #F6F8FA; border-radius: 0 6px 6px 0; }
 .gq-p-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; } .gq-p-row b { font-weight: 600; }
-@media (max-width: 719px) { .gq-term-b { font-size: 13px; } .gq-ed-b { font-size: 12.5px; } }
+@media (max-width: 719px) { .gq-in { padding: 4px 3px 7px; } .gq-term-b { font-size: 13px; } .gq-ed-b { font-size: 12.5px; } }
 `;
 
 // ТЕСТЫ К ТЕМЕ 12 «clone и pull: дома и в школе» (урок 6, часть 2 курса «Git и GitHub», 13.12.2026) — 5 вопросов.
@@ -957,11 +965,11 @@ const QS = [
   { id: 'git-06q2t1', target: 'git-06q2', ptype: 'Git', tag: 'clone', correct: 0, mono: true,
     w: ['menu'], pre: GQ_HUB.concat(['#cwd:Documents']), run: ['ls', 'git ___ ' + GQ_URL], blank: 'git ___ ' + GQ_URL, chk: { mode: 'cmd', want: { dir: 'sayt' } },
     opts: ['clone', 'pull', 'push', 'init'],
-    uz: { ctx: "Maktab kompyuterida sayt papkasi yo'q. Kodi uni GitHub'dan olmoqchi.", q: "Bo'sh joyga nima yoziladi?",
+    uz: { ctx: "Maktab kompyuterida sayt papkasi yo'q. Kodi uni GitHub'dan olmoqchi.", q: "sayt'ni GitHub'dan olish uchun bo'sh joyga nima yoziladi?",
       ok: "To'g'ri! clone GitHub'dagi repozitoriyning to'liq nusxasini yangi papkaga oladi — butun tarixi bilan.", hint: "Kompyuterda hali repozitoriy yo'q. Qaysi buyruq uni birinchi marta ko'chirib keladi?", alt: "Bo'sh Documents papkasi" },
-    ru: { ctx: 'На школьном компьютере нет папки sayt. Коди хочет взять её с GitHub.', q: 'Что вписать на пустое место?',
+    ru: { ctx: 'На школьном компьютере нет папки sayt. Коди хочет взять её с GitHub.', q: "Что вписать на пустое место, чтобы взять sayt с GitHub?",
       ok: 'Верно! clone забирает полную копию репозитория с GitHub в новую папку — со всей историей.', hint: 'Репозитория на компьютере ещё нет. Какая команда скачивает его впервые?', alt: 'Пустая папка Documents' },
-    en: { ctx: 'The school computer has no sayt folder. Kodi wants to get it from GitHub.', q: 'What goes in the blank?',
+    en: { ctx: 'The school computer has no sayt folder. Kodi wants to get it from GitHub.', q: "What goes in the blank to get sayt from GitHub?",
       ok: 'Right! clone takes a full copy of the GitHub repository into a new folder — with the whole history.', hint: 'There’s no repository on this computer yet. Which command copies it for the first time?', alt: 'An empty Documents folder' } },
   { id: 'git-06q2t2', target: 'git-06q2', ptype: 'Git', tag: 'pull', correct: 2,
     w: ['menu'], pre: GQ_HUB.concat(GQ_SCHOOL), run: ['git pull'],
@@ -977,32 +985,32 @@ const QS = [
   { id: 'git-06q2t3', target: 'git-06q2', ptype: 'Git', tag: 'rejected', correct: 3, mono: true,
     w: ['menu'], pre: GQ_HUB.concat(GQ_SCHOOL).concat(['#ed:aloqa', 'git add .', 'git commit -m "Add contacts"']), run: ['git push'], hide: true, chk: { mode: 'out' },
     opts: ['Everything up-to-date', 'fatal: No configured push destination.', 'Already up to date.', '! [rejected]'],
-    uz: { ctx: "Maktabdagi footer GitHub'da. Kodi uyda pull qilmay, aloqa qo'shib push qildi.", q: "Git nima javob beradi?",
+    uz: { ctx: "Maktabdagi footer GitHub'da. Kodi uyda pull qilmay, aloqa qo'shib push qildi.", q: "pull qilmasdan push qilinsa, Git nima javob beradi?",
       ok: "To'g'ri! GitHub'da uydagi kompyuter bilmaydigan commit bor — Git uni ustidan yozib yubormaslik uchun push'ni rad etadi. rejected — «rad etildi» degani.", hint: "GitHub'da qaysi commit bor, uydagi kompyuterda esa yo'q?", alt: "pull'siz push" },
-    ru: { ctx: 'Школьный подвал уже на GitHub. Коди дома без pull добавил контакты и сделал push.', q: 'Что ответит Git?',
+    ru: { ctx: 'Школьный подвал уже на GitHub. Коди дома без pull добавил контакты и сделал push.', q: "Что ответит Git на push без pull?",
       ok: 'Верно! На GitHub есть commit, которого дома нет, — Git отклоняет push, чтобы его не затереть. rejected — значит «отклонено».', hint: 'Какой commit есть на GitHub, но нет на домашнем компьютере?', alt: 'push без pull' },
-    en: { ctx: 'The school footer is on GitHub. At home Kodi added contacts and pushed without pulling.', q: 'What will Git answer?',
+    en: { ctx: 'The school footer is on GitHub. At home Kodi added contacts and pushed without pulling.', q: "What will Git answer to a push without a pull?",
       ok: 'Right! GitHub has a commit the home computer doesn’t — Git rejects the push so it won’t be overwritten. rejected means the push was refused.', hint: 'Which commit is on GitHub but not on the home computer?', alt: 'push without pull' } },
   { id: 'git-06q2t4', target: 'git-06q2', ptype: 'Git', tag: 'pull-then-push', correct: 1,
     w: ['menu'], pre: GQ_HUB.concat(GQ_SCHOOL).concat(['#ed:aloqa', 'git add .', 'git commit -m "Add contacts"']), run: ['git push'],
-    uz: { ctx: "Push rad etildi. Kodi nima qilishi kerak?", q: "To'g'ri yo'l qaysi?",
+    uz: { ctx: "Push rad etildi. Kodi nima qilishi kerak?", q: "push rad etildi. Qaysi yo'l to'g'ri?",
       opts: ["Push'ni qayta-qayta yozaverish", "Oldin git pull, keyin git push", "Repozitoriyni o'chirib, yangisini ochish", "git restore index.html yozish"],
       ok: "To'g'ri! pull maktabdagi footerni olib keladi va qo'shadi, shundan keyin push o'tadi.", hint: "hint qatorini o'qing: Git oldin nima qilishni maslahat beryapti?", alt: "Rad etilgan push" },
-    ru: { ctx: 'Push отклонён. Что делать Коди?', q: 'Какой путь правильный?',
+    ru: { ctx: 'Push отклонён. Что делать Коди?', q: "Push отклонён. Какой путь верный?",
       opts: ["Снова и снова писать push", "Сначала git pull, потом git push", "Удалить репозиторий и создать новый", "Написать git restore index.html"],
       ok: 'Верно! pull принесёт и сольёт школьный подвал, после этого push пройдёт.', hint: 'Прочитай строку hint: что Git советует сделать сначала?', alt: 'Отклонённый push' },
-    en: { ctx: 'The push was rejected. What should Kodi do?', q: 'Which way is right?',
+    en: { ctx: 'The push was rejected. What should Kodi do?', q: "The push was rejected. Which way is right?",
       opts: ["Keep typing push over and over", "First git pull, then git push", "Delete the repository and make a new one", "Type git restore index.html"],
       ok: 'Right! pull brings in and merges the school footer, and then the push goes through.', hint: 'Read the hint line: what does Git advise doing first?', alt: 'A rejected push' } },
   { id: 'git-06q2t5', target: 'git-06q2', ptype: 'Git', tag: 'pull-first', correct: 0,
     w: ['menu'], pre: GQ_HUB.concat(GQ_SCHOOL), sides: true,
-    uz: { ctx: "Kodi ham uyda, ham maktabda ishlaydi. Hozir u uyga keldi.", q: "Ishni nimadan boshlash kerak?",
+    uz: { ctx: "Kodi ham uyda, ham maktabda ishlaydi. Hozir u uyga keldi.", q: "Uyda ishni nimadan boshlaydi?",
       opts: ["git pull — boshqa joydagi ishni olib kelish", "git push — hamma narsani GitHub'ga yuborish", "git init — har safar yangi repozitoriy ochish", "git clone — har safar yangidan yuklab olish"],
       ok: "To'g'ri! Kompyuterda GitHub'dagi Add footer yo'q. Oldin pull — keyin ish. Shunda push rad etilmaydi.", hint: "Ikki ustunni solishtiring: GitHub'da nima bor, kompyuterda esa yo'q?", alt: "Uydagi kompyuter va GitHub" },
-    ru: { ctx: 'Коди работает и дома, и в школе. Сейчас он пришёл домой.', q: 'С чего начать работу?',
+    ru: { ctx: 'Коди работает и дома, и в школе. Сейчас он пришёл домой.', q: "С чего начать дома?",
       opts: ["git pull — забрать работу из школы", "git push — отправить всё на GitHub", "git init — каждый раз новый репозиторий", "git clone — каждый раз скачивать заново"],
       ok: 'Верно! На компьютере нет Add footer, который есть на GitHub. Сначала pull — потом работа. Тогда push не отклонят.', hint: 'Сравни две колонки: что есть на GitHub, но нет на компьютере?', alt: 'Домашний компьютер и GitHub' },
-    en: { ctx: 'Kodi works both at home and at school. Now he’s home.', q: 'What should he start with?',
+    en: { ctx: 'Kodi works both at home and at school. Now he’s home.', q: "What should he start with at home?",
       opts: ["git pull — bring in the work from school", "git push — send everything up to GitHub", "git init — make a new repository each time", "git clone — download it again every time"],
       ok: 'Right! The computer lacks Add footer, which is on GitHub. First pull, then work. Then the push won’t be rejected.', hint: 'Compare the two columns: what is on GitHub but not on the computer?', alt: 'The home computer and GitHub' } }
 ];

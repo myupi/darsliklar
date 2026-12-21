@@ -2,7 +2,7 @@
 // Уроки импортируют её так же, как на проде:
 //   import { useAudio, useSfx, useAssets } from '@lesson/runtime';
 //
-// useAudio(segments) → { isPlaying, muted, pushOneOff(text, voice?), triggerEvent(type, target?),
+// useAudio(segments) → { isPlaying, muted, waitingFor, error, pushOneOff(text, voice?), triggerEvent(type, target?),
 //                        replay(), toggleMute(), stop() }
 //   segments: [{ id, text, trigger: 'on_mount' | 'after_previous', waits_for?: { type, target? } }]
 //   Сегменты звучат по очереди; сегмент с waits_for после реплики ждёт triggerEvent(type, target).
@@ -17,7 +17,7 @@
 // Правило: если урок не работает здесь — чинится урок, а не эта эмуляция.
 // Сюда добавляется только то, что действительно умеет платформа.
 
-import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import * as engine from './engine.js';
 import { config, emit } from './bridge.js';
 import { SFX } from './sfx.js';
@@ -42,7 +42,7 @@ function resolveSpeech(s) {
 const matches = (wf, type, target) =>
   wf && wf.type === type && (wf.target == null || target == null || wf.target === target);
 
-function createRunner(list) {
+function createRunner(list, onWait) {
   let alive = true;
   let waiter = null;
   const owner = {};
@@ -60,7 +60,9 @@ function createRunner(list) {
       if (!alive) return;
       if (wf && !early) {
         emit('wait', { id: seg.id || null, waits_for: wf });
+        if (onWait) onWait(wf);
         await new Promise((res) => { waiter = { wf, hit: res }; });
+        if (alive && onWait) onWait(null);
       }
       waiter = null;
     }
@@ -86,10 +88,22 @@ export function useAudio(segments) {
   const segRef = useRef(segments);
   segRef.current = segments;
 
+  // waitingFor и error — как у платформы (контракт ZIP v2, 4.3): очередь стоит на фразе с waits_for → { type };
+  // фразы нет в LESSON_AUDIO → error, очередь идёт дальше, будто фраза закончилась.
+  const [waitingFor, setWaitingFor] = useState(null);
+  const [error, setError] = useState(null);
   useEffect(() => {
-    const list = (Array.isArray(segRef.current) ? segRef.current : []).map(resolveSpeech).filter((s) => s && s.text);
-    if (!list.length) return undefined;
-    const r = createRunner(list);
+    const raw = (Array.isArray(segRef.current) ? segRef.current : []).filter(Boolean);
+    const resolved = raw.map(resolveSpeech);
+    setWaitingFor(null);
+    setError(resolved.some((s) => !s) ? 'speech_not_found' : null);
+    const list = resolved.filter((s) => s && s.text);
+    if (!list.length) {
+      const last = raw[raw.length - 1];
+      if (raw.length && last && last.waits_for && last.waits_for.type === 'finished') setWaitingFor(last.waits_for);
+      return undefined;
+    }
+    const r = createRunner(list, setWaitingFor);
     runner.current = r;
     r.start();
     return () => {
@@ -110,8 +124,8 @@ export function useAudio(segments) {
   }), []);
 
   return useMemo(
-    () => Object.assign({}, api, { isPlaying: snap.isPlaying, muted: snap.muted, playing: snap.isPlaying }),
-    [api, snap.isPlaying, snap.muted]
+    () => Object.assign({}, api, { isPlaying: snap.isPlaying, muted: snap.muted, playing: snap.isPlaying, waitingFor, error }),
+    [api, snap.isPlaying, snap.muted, waitingFor, error]
   );
 }
 

@@ -240,6 +240,12 @@ writeFileSync(root + 'canon/javascript/canon-v1.jsx', text);
 // Курс «Git и GitHub» — тот же канон (11.12.2026: облик «Редактор», голос по языку урока; курс идёт после JavaScript).
 mkdirSync(root + 'canon/git', { recursive: true });
 writeFileSync(root + 'canon/git/canon-v1.jsx', text);
+// Курс React — тот же канон (14.12.2026: облик «Редактор», голос по языку урока; курс идёт после Git).
+mkdirSync(root + 'canon/react', { recursive: true });
+writeFileSync(root + 'canon/react/canon-v1.jsx', text);
+// Курс «Telegram-бот» — тот же канон (15.12.2026: облик «Редактор», голос по языку урока; курс идёт после Git, без кода).
+mkdirSync(root + 'canon/telegram', { recursive: true });
+writeFileSync(root + 'canon/telegram/canon-v1.jsx', text);
 console.log('canon/html/canon-v1.jsx —', out.length, 'строк');
 
 function swapTts() {
@@ -916,6 +922,16 @@ const ttsPlain = (s, lang) => {
   t = t.replace(/\\bH (one|two|three|four|five|six)\\b/g, (all, n) => 'h' + TTS_NUM[n])
     .replace(/\\bH T M L\\b/g, 'HTML').replace(/\\bI M G\\b/g, 'img').replace(/\\bS R C\\b/g, 'src')
     .replace(/\\bU L\\b/g, 'ul').replace(/\\bO L\\b/g, 'ol').replace(/\\bL I\\b/g, 'li');
+  // 15.12.2026: квадратные скобки кода (inv[1], team[i].name, NodeList []) сервис озвучки принимает за теги эмоций
+  // и не озвучивает реплику — в голос они уходят словами, на экране код прежний.
+  if (/[\\[\\]]/.test(t)) {
+    const QB = { uz: [' kvadrat qavsda ', "bo'sh kvadrat qavs", ' nuqta '], ru: [', в квадратных скобках ', 'пустые квадратные скобки', ' точка '], en: [', in square brackets ', 'empty square brackets', ' dot '] }[lang] || [' ', '', ' '];
+    for (let k = 0; k < 3 && /\\[[^\\[\\]]*\\]/.test(t); k += 1) {
+      t = t.replace(/\\[\\s*\\]/g, ' ' + QB[1] + ' ').replace(/\\[([^\\[\\]]+)\\](?=\\.[A-Za-z_])\\./g, (all, x) => QB[0] + x.trim() + QB[2])
+        .replace(/\\[([^\\[\\]]+)\\]/g, (all, x) => QB[0] + x.trim() + ' ');
+    }
+    t = t.replace(/[\\[\\]]/g, ' ').replace(/ ,/g, ',');
+  }
   return t.replace(/[ \\t]+([.,!?;:])/g, '$1').replace(/[ \\t]{2,}/g, ' ');
 };
 const sanitizeForTts = (text, lang) =>

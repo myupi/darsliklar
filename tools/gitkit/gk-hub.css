@@ -162,6 +162,8 @@
   .r28 .kz-scene.gk-scene:has(> .gk-col:not(.gk-wide) > .gh-frame) > .gk-opts { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; }
   .r28 .kz-scene.gk-scene:has(> .gk-col:not(.gk-wide) > .gh-frame) > .gk-term { align-self: stretch; min-height: 0; }
   .r28 .kz-scene.gk-scene:has(> .gk-col:not(.gk-wide) > .gh-frame) > .gk-col { align-self: stretch; }
+  /* с точками раундов сверху (17.12.2026): строка 240–440 px — для окон, а не для точек, иначе окна сжимались в полоску */
+  .r28 .kz-scene.gk-scene:has(> .gk-dots):has(> .gk-col:not(.gk-wide) > .gh-frame), .r28 .kz-scene.gk-scene:has(> .gk-ord:first-child):has(> .gk-col:not(.gk-wide) > .gh-frame) { grid-template-rows: auto minmax(240px, 440px); }
 }
 /* узкое окно GitHub: Dashboard в одну колонку, без поиска */
 .r28 .gh-frame:has(> .gh-body) { container-type: inline-size; }

@@ -894,6 +894,16 @@ const ttsPlain = (s, lang) => {
   t = t.replace(/\bH (one|two|three|four|five|six)\b/g, (all, n) => 'h' + TTS_NUM[n])
     .replace(/\bH T M L\b/g, 'HTML').replace(/\bI M G\b/g, 'img').replace(/\bS R C\b/g, 'src')
     .replace(/\bU L\b/g, 'ul').replace(/\bO L\b/g, 'ol').replace(/\bL I\b/g, 'li');
+  // 15.12.2026: квадратные скобки кода (inv[1], team[i].name, NodeList []) сервис озвучки принимает за теги эмоций
+  // и не озвучивает реплику — в голос они уходят словами, на экране код прежний.
+  if (/[\[\]]/.test(t)) {
+    const QB = { uz: [' kvadrat qavsda ', "bo'sh kvadrat qavs", ' nuqta '], ru: [', в квадратных скобках ', 'пустые квадратные скобки', ' точка '], en: [', in square brackets ', 'empty square brackets', ' dot '] }[lang] || [' ', '', ' '];
+    for (let k = 0; k < 3 && /\[[^\[\]]*\]/.test(t); k += 1) {
+      t = t.replace(/\[\s*\]/g, ' ' + QB[1] + ' ').replace(/\[([^\[\]]+)\](?=\.[A-Za-z_])\./g, (all, x) => QB[0] + x.trim() + QB[2])
+        .replace(/\[([^\[\]]+)\]/g, (all, x) => QB[0] + x.trim() + ' ');
+    }
+    t = t.replace(/[\[\]]/g, ' ').replace(/ ,/g, ',');
+  }
   // 25.11.2026 (v4 turbo): узбекское «HTML» — как в разборе «Голос Коди» (имя файла index.html не трогаем).
   if (lang === 'uz') t = t.replace(/(^|[^.\w/<])HTML(?![\w.])/gi, '$1eych-ti-em-el');
   // 09.12.2026: ☰ — словами («кнопка ☰» → «кнопка меню»), эмодзи — прочь (swapTtsSymbols в tools/build-canon.mjs).
@@ -7252,7 +7262,13 @@ const C = {
       L3("Ikkalasi ham kerak bo'lsa, «va» belgisi. Bittasi yetsa, «yoki» belgisi.", 'Нужны оба — знак «и». Хватит одного — знак «или».', 'If both are needed, the AND sign. If one is enough, the OR sign.'),
       L3("Namunaga qarang: tanga kamida ellikta, jon esa bittadan ko'p. Uni o'zgartirib, o'zingiznikini yozing.", 'Посмотри на образец: монет не меньше пятидесяти, а жизней больше одной. Измени его и напиши своё.', 'Look at the example: at least fifty coins, and more than one life. Change it and write your own.')
     ],
-    ok: L3("Zo'r! Qoidangiz to'rt o'yinchidan {n} nafarini boss xonasiga kiritdi. Jadvalga qarang: har bir o'yinchiga qaysi tomon qanday javob berdi?", 'Супер! Твоё правило пропустило к боссу {n} из четырёх игроков. Посмотри на таблицу: как ответила каждая сторона?', 'Awesome! Your rule let {n} of the four players into the boss room. Look at the table: how did each side answer?')
+    ok: L3("Zo'r! Qoidangiz to'rt o'yinchidan {n} nafarini boss xonasiga kiritdi. Jadvalga qarang: har bir o'yinchiga qaysi tomon qanday javob berdi?", 'Супер! Твоё правило пропустило к боссу {n} из четырёх игроков. Посмотри на таблицу: как ответила каждая сторона?', 'Awesome! Your rule let {n} of the four players into the boss room. Look at the table: how did each side answer?'),
+    // 15.12.2026: на платформе звучит только фраза, записанная целиком, — число не подставляется, а записано в каждом варианте.
+    okN: [
+      L3("Zo'r! Qoidangiz to'rt o'yinchidan bir nafarini boss xonasiga kiritdi. Jadvalga qarang: har bir o'yinchiga qaysi tomon qanday javob berdi?", 'Супер! Твоё правило пропустило к боссу одного из четырёх игроков. Посмотри на таблицу: как ответила каждая сторона?', 'Awesome! Your rule let one of the four players into the boss room. Look at the table: how did each side answer?'),
+      L3("Zo'r! Qoidangiz to'rt o'yinchidan ikki nafarini boss xonasiga kiritdi. Jadvalga qarang: har bir o'yinchiga qaysi tomon qanday javob berdi?", 'Супер! Твоё правило пропустило к боссу двоих из четырёх игроков. Посмотри на таблицу: как ответила каждая сторона?', 'Awesome! Your rule let two of the four players into the boss room. Look at the table: how did each side answer?'),
+      L3("Zo'r! Qoidangiz to'rt o'yinchidan uch nafarini boss xonasiga kiritdi. Jadvalga qarang: har bir o'yinchiga qaysi tomon qanday javob berdi?", 'Супер! Твоё правило пропустило к боссу троих из четырёх игроков. Посмотри на таблицу: как ответила каждая сторона?', 'Awesome! Your rule let three of the four players into the boss room. Look at the table: how did each side answer?')
+    ]
   },
   e2: {
     eyebrow: L3('Xulosa', 'Итог', 'Summary'),
@@ -7980,7 +7996,7 @@ function GoalCard({ goal, n, total, done, doneText }) {
 }
 
 // Ключи реплик урока — для прогрева озвучки (heroLines).
-Object.assign(SPOKEN, { steps: 1, help: 1, hints: 1, msgs: 1, ok: 1, right: 1, no: 1, why: 1, fixNo: 1, wrongLine: 1, below: 1, hint1: 1, hint2: 1, hint3: 1, hint3Line: 1, r2say: 1 });
+Object.assign(SPOKEN, { steps: 1, help: 1, hints: 1, msgs: 1, ok: 1, okN: 1, right: 1, no: 1, why: 1, fixNo: 1, wrongLine: 1, below: 1, hint1: 1, hint2: 1, hint3: 1, hint3Line: 1, r2say: 1 });
 Object.assign(NOT_SPOKEN_IN, { rounds: { goal: 1 }, twin: { goal: 1 } });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -11393,7 +11409,7 @@ const S8 = ({ p }) => {
   const boss = pick(OUT.boss);
   const okText = (v) => {
     const n = runSet2(pick(S8_TPL).map((l) => l.replace('¤', v)), S8_SETS).filter((x) => x.lines.indexOf(boss) >= 0).length;
-    return fillL(C.s8.ok, { n: UI.cnt[n - 1] || n }); // {n} словами (plan12/07)
+    return C.s8.okN[n - 1] || fillL(C.s8.ok, { n: UI.cnt[n - 1] || n }); // готовая фраза на 1–3 игрока (озвучка ZIP v2)
   };
   return <GapTask2 p={p} id="s8" tpl={S8_TPL} gapAt={3} check={s8Check(pick)} rowsOf={(v, codeOf) => s8Rows(pick, v, codeOf)} names={S8_NAMES} keys={AO_KEYS} max={48}
     example={C.s8.example} type="own-rule" okText={okText} onOk={(v) => store.set('j6bRule', { cond: v })} top={(f) => <Checklist flags={f} />} cls="j6b-gap j6b-s8" />;

@@ -1,0 +1,20 @@
+/* ===== Урок 4 «Меню бота»: два телефона (BotFather и бот), подсказки «почему не вышло» ===== */
+.r28 .kz-scene.tg-scene.tg-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; width: 100%; max-width: 820px; margin: 0 auto; align-items: stretch; }
+.r28 .tg-two > .tg-ph { min-height: 0; }
+.r28 .tg-two > .tg-bot { transition: box-shadow .3s; }
+.r28 .tg-two.is-bot > .tg-bot { box-shadow: 0 0 0 3px #FFD9CC, 0 10px 30px rgba(20, 30, 50, .12); }
+.r28 .tg-opt.is-code { font-family: var(--r-mono, monospace); font-weight: 700; }
+.r28 .tg-clue { width: 100%; max-width: 420px; display: flex; justify-content: center; }
+.r28 .tg-clue > .tg-mini { width: 100%; }
+.r28 .tg-clue-site { width: 100%; height: 170px; display: flex; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--tg-line, #E2E8F0); background: #fff; }
+.r28 .tg-clue-site .tg-site { flex: 1; }
+.r28 .tg-end .tg-endph { width: 100%; max-width: 340px; height: 300px; flex: 0 0 auto; }
+@media (max-width: 759px) {
+  .r28 .kz-scene.tg-scene.tg-two { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr); }
+  .r28 .tg-two > .tg-bot { display: none; }
+  .r28 .tg-two.is-bot > .tg-bf { display: none; }
+  .r28 .tg-two.is-bot > .tg-bot { display: flex; }
+  .r28 .tg-clue-site { height: 130px; }
+  .r28 .tg-end .tg-endph { height: 220px; max-width: 300px; }
+}
+.r28 .tg-end .tg-endph .tg-web { top: 0; border-radius: 0; animation-delay: .6s; }

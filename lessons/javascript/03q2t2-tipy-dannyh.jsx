@@ -1,4 +1,4 @@
-// Тест 2/5 к теме 6 курса JavaScript «Плюс складывает или склеивает: "10" + 5» — один вопрос в формате CRM «JSX savol / test» (10.12.2026).
+// Тест 2/5 к теме 6 курса JavaScript «Числа и текст: почему "10" + 5 = 105» — один вопрос в формате CRM «JSX savol / test» (10.12.2026).
 // Собрано: node tools/webtest/build.mjs javascript 6 — вручную не править; исходник — tools/webtest/javascript/t06.jsx,
 // набор — tools/aitest/kit.jsx и tools/webtest/web-kit.jsx.
 import React, { useEffect, useRef, useState } from 'react';
@@ -1120,7 +1120,7 @@ function wqAutoVis(list) {
   return list;
 }
 
-// ТЕСТЫ К ТЕМЕ 6 «Плюс складывает или склеивает: "10" + 5» (урок 3, часть 2 курса JavaScript, 10.12.2026) — 5 вопросов.
+// ТЕСТЫ К ТЕМЕ 6 «Числа и текст: почему "10" + 5 = 105» (урок 3, часть 2 курса JavaScript, 10.12.2026) — 5 вопросов.
 // Тема: число + число — сумма; если хоть один — текст, плюс склеивает; текст + число в выводе; тип результата.
 // Верные ответы: B, D, A, C, A.
 const SLUG = 'tipy-dannyh';

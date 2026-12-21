@@ -699,20 +699,22 @@ function GqOut({ o, L }) {
   const t = gqL(o.t, L);
   return <span className={'gq-o' + (o.c ? ' is-' + o.c : '')}>{t === '___' ? <GqSlot /> : t ? gqSlots(t) : ' '}</span>;
 }
-function GqTerm({ lines, L, fresh }) {
+// hl — куски текста строк, о которых спрашивает вопрос: такие строки подсвечены (не ответ, а место, куда смотреть).
+const gqHit = (t, hl) => !!(hl && hl.length && t && hl.some((x) => String(t).indexOf(x) >= 0));
+function GqTerm({ lines, L, fresh, hl }) {
   return (
     <div className={'gq-term' + (fresh ? ' is-fresh' : '')}>
       <div className="gq-term-h"><span>TERMINAL</span><span className="gq-term-sh">bash</span></div>
       <div className="gq-term-b">
         {lines.map((h, i) => (h.k === 'cmd'
-          ? <div key={i} className="gq-line"><GqPrompt p={h.p} />{h.t ? ' ' : ''}{h.t ? gqSlots(h.t) : null}</div>
-          : <div key={i} className="gq-line"><GqOut o={h} L={L} /></div>))}
+          ? <div key={i} className={'gq-line' + (gqHit(h.t, hl) ? ' is-mark' : '')}><GqPrompt p={h.p} />{h.t ? ' ' : ''}{h.t ? gqSlots(h.t) : null}</div>
+          : <div key={i} className={'gq-line' + (gqHit(h.items ? h.items.join(' ') : h.msg !== undefined ? h.msg : gqL(h.t, L), hl) ? ' is-mark' : '')}><GqOut o={h} L={L} /></div>))}
       </div>
     </div>
   );
 }
 // Граф: { c: [{ m, lane, par: [номер] }], br: [{ n, at, lane }], head } — main (полоса 0) внизу, старые коммиты слева.
-function GqGraph({ g, L, title }) {
+function GqGraph({ g, L, title, hl }) {
   const lanes = Math.max(1, ...g.c.map((x) => x.lane + 1));
   const W = 98, H = 50, padX = 52, top = 30;
   const w = padX * 2 + Math.max(0, g.c.length - 1) * W + 40;
@@ -730,6 +732,7 @@ function GqGraph({ g, L, title }) {
         }))}
         {g.c.map((x, i) => (
           <g key={i}>
+            {hl && gqL(x.m, L) === hl ? <circle cx={X(i)} cy={Y(x.lane)} r="17" fill="rgba(250, 79, 40, .18)" stroke="#FA4F28" strokeWidth="1.5" strokeDasharray="3 3" /> : null}
             <circle cx={X(i)} cy={Y(x.lane)} r="9" fill="#fff" stroke={x.lane === 0 ? '#FA4F28' : '#7C3AED'} strokeWidth="3" />
             {x.q ? <text x={X(i)} y={Y(x.lane) + 4} textAnchor="middle" className="gq-g-q">?</text> : null}
             <text x={X(i)} y={Y(x.lane) + 25} textAnchor="middle" className="gq-g-m">{cut(gqL(x.m, L))}</text>
@@ -787,7 +790,7 @@ function GqFile({ f }) {
 // Виды: ['h', текст] заголовок · ['sub', текст] серый · ['tabs', [имена], активная] · ['file', имя, commit] · ['dir', имя, commit]
 // · ['btn', текст, 'g'|'o'|'w'] · ['banner', текст, кнопка] · ['pill', текст, цвет] · ['dep', метка, состояние, ветка, commit]
 // · ['field', подпись, значение] · ['site', заголовок, текст] · ['err', текст] · ['note', текст] · ['row', текст, правое].
-function GqPage({ p, L }) {
+function GqPage({ p, L, hl }) {
   const T = (x) => { const v = gqL(x, L); return v === '___' ? <GqSlot /> : v; };
   const row = (r, i) => {
     const [k, a, b, c, d] = r;
@@ -809,7 +812,7 @@ function GqPage({ p, L }) {
     <div className="gq-br">
       <div className="gq-br-bar"><span className="gq-br-tab"><i />{T(p.tab) || 'GitHub'}</span></div>
       <div className="gq-br-tool"><span className="gq-br-url">{T(p.url) === '___' ? <GqSlot /> : T(p.url)}</span></div>
-      <div className="gq-br-b">{p.rows.map(row)}</div>
+      <div className="gq-br-b">{p.rows.map((r, i) => ((hl || []).indexOf(i) >= 0 ? <div key={i} className="gq-p-mark">{row(r, i)}</div> : row(r, i)))}</div>
     </div>
   );
 }
@@ -822,7 +825,7 @@ function GqVis({ q, L, ok }) {
     const f = aqFree(box.current); const el = inner.current;
     if (!f || !el) return;
     const parts = el.children.length;
-    el.style.zoom = '1'; el.removeAttribute('data-row'); el.removeAttribute('data-solo');
+    el.style.zoom = '1'; el.style.setProperty('--gqz', '1'); el.removeAttribute('data-row'); el.removeAttribute('data-solo');
     el.querySelectorAll('.gq-term-b, .gq-ed-b, .gq-br-b').forEach((b) => { b.style.maxHeight = ''; b.scrollTop = 0; });
     if (parts > 1 && f.width >= 600) el.setAttribute('data-row', '');
     const fit = () => Math.min((f.free - 4) / Math.max(1, el.scrollHeight), f.width / Math.max(1, el.scrollWidth));
@@ -844,16 +847,17 @@ function GqVis({ q, L, ok }) {
       z = Math.min(z, fit());
     }
     // места много — картинка крупнее (до 1.45): граф и короткий терминал не должны быть мелкими
-    el.style.zoom = String(Math.max(0.45, Math.min(1.45, Math.floor(z * 100) / 100)));
+    const zz = Math.max(0.45, Math.min(1.45, Math.floor(z * 100) / 100));
+    el.style.zoom = String(zz); el.style.setProperty('--gqz', String(zz));
   }, [tick, ok]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div ref={box} className="gq-vis">
       <div ref={inner} className="gq-in">
-        {term ? <GqTerm lines={term} L={L} fresh={fresh} /> : null}
+        {term ? <GqTerm lines={term} L={L} fresh={fresh} hl={q.hl && q.hl.t} /> : null}
         {q.file ? <GqFile f={q.file} /> : null}
-        {q.graph ? <GqGraph g={q.graph} L={L} title={q.graphTitle} /> : null}
+        {q.graph ? <GqGraph g={q.graph} L={L} title={q.graphTitle} hl={q.hl && q.hl.c} /> : null}
         {q.sides ? <GqSides s={q.sides} L={L} /> : null}
-        {q.page ? <GqPage p={q.page} L={L} /> : null}
+        {q.page ? <GqPage p={q.page} L={L} hl={q.hl && q.hl.p} /> : null}
       </div>
     </div>
   );
@@ -867,9 +871,11 @@ function gqAutoVis(list) {
 }
 const GQ_CSS = `
 .gq-vis { width: 100%; display: flex; justify-content: center; min-height: 0; }
-.gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; }
+.gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; padding: 8px 10px 12px; --gqr: calc(12px / var(--gqz, 1)); }
+/* углы окон на экране всегда 12 px, как у вариантов (картинка ужимается zoom'ом); тень короткая — её не обрезает рамка картинки теста (17.12.2026) */
+.gq-term, .gq-card, .gq-ed, .gq-br { border-radius: var(--gqr) !important; box-shadow: 0 3px 10px rgba(15, 23, 42, .10) !important; }
 .gq-in > .gq-term, .gq-in > .gq-br, .gq-in > .gq-ed { max-width: 540px; }
-.gq-in[data-row] { flex-direction: row; align-items: flex-start; }
+.gq-in[data-row] { flex-direction: row; align-items: stretch; }
 .gq-in[data-row] > * { flex: 0 1 auto; min-width: 0; }
 .gq-in[data-row] > .gq-term, .gq-in[data-row] > .gq-ed { flex: 0 1 auto; max-width: 480px; }
 .gq-in[data-solo] > :not(:first-child) { display: none; }
@@ -910,6 +916,8 @@ const GQ_CSS = `
 .gq-no { flex: none; width: 30px; text-align: right; color: #6E7681; }
 .gq-ln.is-ours { background: rgba(64, 200, 174, .22); } .gq-ln.is-theirs { background: rgba(64, 166, 255, .22); } .gq-ln.is-mid { background: rgba(255, 255, 255, .06); }
 .gq-ln.is-mark { box-shadow: inset 3px 0 0 #FA4F28; background: rgba(250, 79, 40, .16); }
+.gq-line.is-mark { margin: 0 -12px; padding: 0 12px 0 9px; border-left: 3px solid #FA4F28; background: rgba(250, 79, 40, .22); }
+.gq-p-mark { display: flex; flex-direction: column; border-radius: 8px; outline: 2px dashed #FA4F28; outline-offset: 3px; background: rgba(250, 79, 40, .08); }
 .gq-br { background: #fff; border: 1px solid #D9DEE7; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 26px rgba(15, 23, 42, .10); text-align: left; min-width: 280px; }
 .gq-br-bar { display: flex; padding: 6px 8px 0; background: #DEE1E6; }
 .gq-br-tab { display: inline-flex; align-items: center; gap: 6px; max-width: 220px; padding: 5px 12px; border-radius: 8px 8px 0 0; background: #fff; font: 500 11.5px/1.2 Inter, system-ui, sans-serif; color: #202124; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -941,7 +949,7 @@ const GQ_CSS = `
 .gq-p-err { padding: 14px 10px; text-align: center; font-weight: 700; font-size: 15px; color: #59636E; background: #F6F8FA; border-radius: 8px; }
 .gq-p-note { font-size: 12px; color: #59636E; padding: 6px 8px; border-left: 3px solid #D1D9E0; background: #F6F8FA; border-radius: 0 6px 6px 0; }
 .gq-p-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; } .gq-p-row b { font-weight: 600; }
-@media (max-width: 719px) { .gq-term-b { font-size: 13px; } .gq-ed-b { font-size: 12.5px; } }
+@media (max-width: 719px) { .gq-in { padding: 4px 3px 7px; } .gq-term-b { font-size: 13px; } .gq-ed-b { font-size: 12.5px; } }
 `;
 
 // ТЕСТЫ К ТЕМЕ 11 «GitHub Pages: сайт по ссылке» (урок 6, часть 1 курса «Git и GitHub», 13.12.2026) — 5 вопросов.
@@ -972,34 +980,34 @@ const QS = [
       ok: 'Right! First the name, then .github.io, and the repository name at the end: kodi.github.io/sayt.', hint: 'The address starts with your GitHub name. Where does the repository name go?', alt: 'The Pages setting' } },
   { id: 'git-06q1t3', target: 'git-06q1', ptype: 'Git', tag: 'root', correct: 0,
     page: { url: 'kodi.github.io/sayt', tab: '404', rows: [['err', '404'], ['sub', 'There isn’t a GitHub Pages site here.']] },
-    uz: { ctx: "Kodining repozitoriyida faqat fayllar papkasi bor, index.html o'sha papka ichida. Sayt 404 ko'rsatdi.", q: "Sababi nima?",
+    uz: { ctx: "Kodining repozitoriyida faqat fayllar papkasi bor, index.html o'sha papka ichida. Sayt 404 ko'rsatdi.", q: "index.html fayllar papkasi ichida. Nega sayt 404 ko'rsatdi?",
       opts: ["index.html papkada emas, ildizda bo'lishi kerak", "Sayt nomi juda qisqa bo'lib qolgan", "Pages faqat rasmlarni ko'rsata oladi", "Repozitoriyni o'chirib, qayta ochish kerak"],
       ok: "To'g'ri! Pages ildizda (root) index.html'ni qidiradi. Uni papkadan tashqariga chiqaring.", hint: "Pages sozlamasida qaysi papka tanlangan edi — root. index.html hozir qayerda?", alt: "404 sahifasi" },
-    ru: { ctx: 'В репозитории Коди только папка fayllar, а index.html лежит внутри неё. Сайт показал 404.', q: 'В чём причина?',
+    ru: { ctx: 'В репозитории Коди только папка fayllar, а index.html лежит внутри неё. Сайт показал 404.', q: "index.html лежит в папке fayllar. Почему сайт показал 404?",
       opts: ["index.html должен быть в корне, а не в папке", "Имя сайта получилось слишком коротким", "Pages умеет показывать только картинки", "Репозиторий надо удалить и создать заново"],
       ok: 'Верно! Pages ищет index.html в корне (root). Вынеси его из папки.', hint: 'Какая папка выбрана в настройке Pages — root. А где сейчас index.html?', alt: 'Страница 404' },
-    en: { ctx: 'Kodi’s repository has only a fayllar folder, and index.html is inside it. The site shows 404.', q: 'What’s the reason?',
+    en: { ctx: 'Kodi’s repository has only a fayllar folder, and index.html is inside it. The site shows 404.', q: "index.html is inside the fayllar folder. Why does the site show 404?",
       opts: ["index.html must be in the root, not a folder", "The site name turned out too short", "Pages can show only pictures", "The repository must be deleted and made again"],
       ok: 'Right! Pages looks for index.html in the root. Move it out of the folder.', hint: 'Which folder is chosen in the Pages setting — root. Where is index.html now?', alt: 'A 404 page' } },
   { id: 'git-06q1t4', target: 'git-06q1', ptype: 'Git', tag: 'case', correct: 2,
     page: { url: 'kodi.github.io/sayt', tab: 'Kodi', rows: [['site', 'Salom!', 'Men Kodi. Bu robotlar haqida sayt.'], ['note', '<img src="Rasmlar/kodi.png">'], ['err', { uz: "rasm chiqmadi", ru: 'картинки нет', en: 'no picture' }]] },
-    uz: { ctx: "Kompyuterda rasm ko'rinardi. Pages'da esa chiqmadi. Papka nomi — rasmlar.", q: "Nega?",
+    uz: { ctx: "Kompyuterda rasm ko'rinardi. Pages'da esa chiqmadi. Papka nomi — rasmlar.", q: "Nega rasm Pages'da chiqmadi?",
       opts: ["Pages rasmlarni umuman ko'rsatmaydi", "Rasm Pages uchun juda katta", "Pages harf katta-kichikligini farqlaydi", "Rasmni alohida push qilish kerak"],
       ok: "Xuddi shunday! Kompyuter harf kattaligini kechiradi, Pages esa yo'q. src'da rasmlar kichik harf bilan yozilishi kerak.", hint: "src'dagi papka nomini haqiqiy papka nomi bilan harfma-harf solishtiring.", alt: "Rasmsiz sahifa" },
-    ru: { ctx: 'На компьютере картинка была видна. На Pages — нет. Папка называется rasmlar.', q: 'Почему?',
+    ru: { ctx: 'На компьютере картинка была видна. На Pages — нет. Папка называется rasmlar.', q: "Почему картинка не видна на Pages?",
       opts: ["Pages вообще не показывает картинки", "Картинка слишком большая для Pages", "Pages различает большие и маленькие буквы", "Картинку надо отправить отдельным push"],
       ok: 'Именно! Компьютер прощает регистр букв, а Pages — нет. В src rasmlar надо писать с маленькой.', hint: 'Сравни имя папки в src с настоящим именем папки по буквам.', alt: 'Страница без картинки' },
-    en: { ctx: 'On the computer the picture showed. On Pages it doesn’t. The folder is called rasmlar.', q: 'Why?',
+    en: { ctx: 'On the computer the picture showed. On Pages it doesn’t. The folder is called rasmlar.', q: "Why doesn't the picture show on Pages?",
       opts: ["Pages doesn’t show pictures at all", "The picture is too big for Pages", "Pages tells capital and small letters apart", "The picture must be pushed separately"],
       ok: 'Exactly! The computer forgives letter case, Pages doesn’t. In src, rasmlar must be written in small letters.', hint: 'Compare the folder name in src with the real folder name, letter by letter.', alt: 'A page without its picture' } },
   { id: 'git-06q1t5', target: 'git-06q1', ptype: 'Git', tag: 'update', correct: 1,
     w: ['menu'], pre: ['#hub:sayt', 'git remote add origin https://github.com/kodi/sayt.git', 'git push -u origin main', '#ed:aloqa'], run: ['git status'],
-    uz: { ctx: "Kodi saytga aloqa qatorini qo'shdi. kodi.github.io/sayt hali eski.", q: "Internetdagi sayt yangilanishi uchun nima qilinadi?",
-      opts: ["Faylni VS Code'da saqlashning o'zi yetarli", "add, commit, push, keyin biroz kutish", "Pages'ni o'chirib, keyin qayta yoqish kerak", "Faqat git commit qilishning o'zi yetadi"],
-      ok: "To'g'ri! Pages GitHub'dagi main'dan sayt yasaydi. push'dan keyin sayt bir necha daqiqada yangilanadi.", hint: "Pages saytni qayerdan oladi: kompyuterdan yoki GitHub'dan? O'zgarish GitHub'ga qaysi buyruq bilan boradi?", alt: "O'zgargan, lekin saqlanmagan fayl" },
-    ru: { ctx: 'Коди добавил на сайт строку контактов. kodi.github.io/sayt пока старый.', q: 'Что сделать, чтобы сайт в интернете обновился?',
-      opts: ["Достаточно просто сохранить файл в VS Code", "add, commit, push и немного подождать", "Нужно выключить и снова включить Pages", "Достаточно сделать один git commit"],
-      ok: 'Верно! Pages собирает сайт из main на GitHub. После push сайт обновится через несколько минут.', hint: 'Откуда Pages берёт сайт: с компьютера или с GitHub? Какая команда отправляет изменения на GitHub?', alt: 'Изменённый, но не сохранённый файл' },
+    uz: { ctx: "Aloqa qatori qo'shildi, kodi.github.io/sayt esa hali eski.", q: "Internetdagi sayt yangilanishi uchun nima qilinadi?",
+      opts: ["VS Code'da saqlashning o'zi yetarli", "add, commit, push, keyin kutish", "Pages'ni o'chirib, qayta yoqish", "Faqat git commit qilish yetarli"],
+      ok: "To'g'ri! Pages saytni GitHub'dan oladi: push'dan keyin bir necha daqiqada yangilanadi.", hint: "Pages saytni qayerdan oladi: kompyuterdan yoki GitHub'dan? O'zgarish GitHub'ga qaysi buyruq bilan boradi?", alt: "O'zgargan, lekin saqlanmagan fayl" },
+    ru: { ctx: 'Контакты добавлены, а kodi.github.io/sayt пока старый.', q: 'Что сделать, чтобы сайт в интернете обновился?',
+      opts: ["Хватит сохранить файл в VS Code", "add, commit, push и подождать", "Выключить и снова включить Pages", "Хватит сделать один git commit"],
+      ok: 'Верно! Pages берёт сайт с GitHub: после push он обновится через несколько минут.', hint: 'Откуда Pages берёт сайт: с компьютера или с GitHub? Какая команда отправляет изменения на GitHub?', alt: 'Изменённый, но не сохранённый файл' },
     en: { ctx: 'Kodi added a contacts line. kodi.github.io/sayt is still old.', q: 'What do you do so the online site updates?',
       opts: ["Just saving the file in VS Code is enough", "add, commit, push, then wait a bit", "Turn Pages off and then on again", "Making one git commit is enough"],
       ok: 'Right! Pages builds the site from main on GitHub. After a push the site updates within a few minutes.', hint: 'Where does Pages take the site from: the computer or GitHub? Which command sends changes to GitHub?', alt: 'A changed but unsaved file' } }

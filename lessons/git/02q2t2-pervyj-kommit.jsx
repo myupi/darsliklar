@@ -699,20 +699,22 @@ function GqOut({ o, L }) {
   const t = gqL(o.t, L);
   return <span className={'gq-o' + (o.c ? ' is-' + o.c : '')}>{t === '___' ? <GqSlot /> : t ? gqSlots(t) : ' '}</span>;
 }
-function GqTerm({ lines, L, fresh }) {
+// hl — куски текста строк, о которых спрашивает вопрос: такие строки подсвечены (не ответ, а место, куда смотреть).
+const gqHit = (t, hl) => !!(hl && hl.length && t && hl.some((x) => String(t).indexOf(x) >= 0));
+function GqTerm({ lines, L, fresh, hl }) {
   return (
     <div className={'gq-term' + (fresh ? ' is-fresh' : '')}>
       <div className="gq-term-h"><span>TERMINAL</span><span className="gq-term-sh">bash</span></div>
       <div className="gq-term-b">
         {lines.map((h, i) => (h.k === 'cmd'
-          ? <div key={i} className="gq-line"><GqPrompt p={h.p} />{h.t ? ' ' : ''}{h.t ? gqSlots(h.t) : null}</div>
-          : <div key={i} className="gq-line"><GqOut o={h} L={L} /></div>))}
+          ? <div key={i} className={'gq-line' + (gqHit(h.t, hl) ? ' is-mark' : '')}><GqPrompt p={h.p} />{h.t ? ' ' : ''}{h.t ? gqSlots(h.t) : null}</div>
+          : <div key={i} className={'gq-line' + (gqHit(h.items ? h.items.join(' ') : h.msg !== undefined ? h.msg : gqL(h.t, L), hl) ? ' is-mark' : '')}><GqOut o={h} L={L} /></div>))}
       </div>
     </div>
   );
 }
 // Граф: { c: [{ m, lane, par: [номер] }], br: [{ n, at, lane }], head } — main (полоса 0) внизу, старые коммиты слева.
-function GqGraph({ g, L, title }) {
+function GqGraph({ g, L, title, hl }) {
   const lanes = Math.max(1, ...g.c.map((x) => x.lane + 1));
   const W = 98, H = 50, padX = 52, top = 30;
   const w = padX * 2 + Math.max(0, g.c.length - 1) * W + 40;
@@ -730,6 +732,7 @@ function GqGraph({ g, L, title }) {
         }))}
         {g.c.map((x, i) => (
           <g key={i}>
+            {hl && gqL(x.m, L) === hl ? <circle cx={X(i)} cy={Y(x.lane)} r="17" fill="rgba(250, 79, 40, .18)" stroke="#FA4F28" strokeWidth="1.5" strokeDasharray="3 3" /> : null}
             <circle cx={X(i)} cy={Y(x.lane)} r="9" fill="#fff" stroke={x.lane === 0 ? '#FA4F28' : '#7C3AED'} strokeWidth="3" />
             {x.q ? <text x={X(i)} y={Y(x.lane) + 4} textAnchor="middle" className="gq-g-q">?</text> : null}
             <text x={X(i)} y={Y(x.lane) + 25} textAnchor="middle" className="gq-g-m">{cut(gqL(x.m, L))}</text>
@@ -787,7 +790,7 @@ function GqFile({ f }) {
 // Виды: ['h', текст] заголовок · ['sub', текст] серый · ['tabs', [имена], активная] · ['file', имя, commit] · ['dir', имя, commit]
 // · ['btn', текст, 'g'|'o'|'w'] · ['banner', текст, кнопка] · ['pill', текст, цвет] · ['dep', метка, состояние, ветка, commit]
 // · ['field', подпись, значение] · ['site', заголовок, текст] · ['err', текст] · ['note', текст] · ['row', текст, правое].
-function GqPage({ p, L }) {
+function GqPage({ p, L, hl }) {
   const T = (x) => { const v = gqL(x, L); return v === '___' ? <GqSlot /> : v; };
   const row = (r, i) => {
     const [k, a, b, c, d] = r;
@@ -809,7 +812,7 @@ function GqPage({ p, L }) {
     <div className="gq-br">
       <div className="gq-br-bar"><span className="gq-br-tab"><i />{T(p.tab) || 'GitHub'}</span></div>
       <div className="gq-br-tool"><span className="gq-br-url">{T(p.url) === '___' ? <GqSlot /> : T(p.url)}</span></div>
-      <div className="gq-br-b">{p.rows.map(row)}</div>
+      <div className="gq-br-b">{p.rows.map((r, i) => ((hl || []).indexOf(i) >= 0 ? <div key={i} className="gq-p-mark">{row(r, i)}</div> : row(r, i)))}</div>
     </div>
   );
 }
@@ -822,7 +825,7 @@ function GqVis({ q, L, ok }) {
     const f = aqFree(box.current); const el = inner.current;
     if (!f || !el) return;
     const parts = el.children.length;
-    el.style.zoom = '1'; el.removeAttribute('data-row'); el.removeAttribute('data-solo');
+    el.style.zoom = '1'; el.style.setProperty('--gqz', '1'); el.removeAttribute('data-row'); el.removeAttribute('data-solo');
     el.querySelectorAll('.gq-term-b, .gq-ed-b, .gq-br-b').forEach((b) => { b.style.maxHeight = ''; b.scrollTop = 0; });
     if (parts > 1 && f.width >= 600) el.setAttribute('data-row', '');
     const fit = () => Math.min((f.free - 4) / Math.max(1, el.scrollHeight), f.width / Math.max(1, el.scrollWidth));
@@ -844,16 +847,17 @@ function GqVis({ q, L, ok }) {
       z = Math.min(z, fit());
     }
     // места много — картинка крупнее (до 1.45): граф и короткий терминал не должны быть мелкими
-    el.style.zoom = String(Math.max(0.45, Math.min(1.45, Math.floor(z * 100) / 100)));
+    const zz = Math.max(0.45, Math.min(1.45, Math.floor(z * 100) / 100));
+    el.style.zoom = String(zz); el.style.setProperty('--gqz', String(zz));
   }, [tick, ok]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div ref={box} className="gq-vis">
       <div ref={inner} className="gq-in">
-        {term ? <GqTerm lines={term} L={L} fresh={fresh} /> : null}
+        {term ? <GqTerm lines={term} L={L} fresh={fresh} hl={q.hl && q.hl.t} /> : null}
         {q.file ? <GqFile f={q.file} /> : null}
-        {q.graph ? <GqGraph g={q.graph} L={L} title={q.graphTitle} /> : null}
+        {q.graph ? <GqGraph g={q.graph} L={L} title={q.graphTitle} hl={q.hl && q.hl.c} /> : null}
         {q.sides ? <GqSides s={q.sides} L={L} /> : null}
-        {q.page ? <GqPage p={q.page} L={L} /> : null}
+        {q.page ? <GqPage p={q.page} L={L} hl={q.hl && q.hl.p} /> : null}
       </div>
     </div>
   );
@@ -867,9 +871,11 @@ function gqAutoVis(list) {
 }
 const GQ_CSS = `
 .gq-vis { width: 100%; display: flex; justify-content: center; min-height: 0; }
-.gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; }
+.gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; padding: 8px 10px 12px; --gqr: calc(12px / var(--gqz, 1)); }
+/* углы окон на экране всегда 12 px, как у вариантов (картинка ужимается zoom'ом); тень короткая — её не обрезает рамка картинки теста (17.12.2026) */
+.gq-term, .gq-card, .gq-ed, .gq-br { border-radius: var(--gqr) !important; box-shadow: 0 3px 10px rgba(15, 23, 42, .10) !important; }
 .gq-in > .gq-term, .gq-in > .gq-br, .gq-in > .gq-ed { max-width: 540px; }
-.gq-in[data-row] { flex-direction: row; align-items: flex-start; }
+.gq-in[data-row] { flex-direction: row; align-items: stretch; }
 .gq-in[data-row] > * { flex: 0 1 auto; min-width: 0; }
 .gq-in[data-row] > .gq-term, .gq-in[data-row] > .gq-ed { flex: 0 1 auto; max-width: 480px; }
 .gq-in[data-solo] > :not(:first-child) { display: none; }
@@ -910,6 +916,8 @@ const GQ_CSS = `
 .gq-no { flex: none; width: 30px; text-align: right; color: #6E7681; }
 .gq-ln.is-ours { background: rgba(64, 200, 174, .22); } .gq-ln.is-theirs { background: rgba(64, 166, 255, .22); } .gq-ln.is-mid { background: rgba(255, 255, 255, .06); }
 .gq-ln.is-mark { box-shadow: inset 3px 0 0 #FA4F28; background: rgba(250, 79, 40, .16); }
+.gq-line.is-mark { margin: 0 -12px; padding: 0 12px 0 9px; border-left: 3px solid #FA4F28; background: rgba(250, 79, 40, .22); }
+.gq-p-mark { display: flex; flex-direction: column; border-radius: 8px; outline: 2px dashed #FA4F28; outline-offset: 3px; background: rgba(250, 79, 40, .08); }
 .gq-br { background: #fff; border: 1px solid #D9DEE7; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 26px rgba(15, 23, 42, .10); text-align: left; min-width: 280px; }
 .gq-br-bar { display: flex; padding: 6px 8px 0; background: #DEE1E6; }
 .gq-br-tab { display: inline-flex; align-items: center; gap: 6px; max-width: 220px; padding: 5px 12px; border-radius: 8px 8px 0 0; background: #fff; font: 500 11.5px/1.2 Inter, system-ui, sans-serif; color: #202124; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -941,7 +949,7 @@ const GQ_CSS = `
 .gq-p-err { padding: 14px 10px; text-align: center; font-weight: 700; font-size: 15px; color: #59636E; background: #F6F8FA; border-radius: 8px; }
 .gq-p-note { font-size: 12px; color: #59636E; padding: 6px 8px; border-left: 3px solid #D1D9E0; background: #F6F8FA; border-radius: 0 6px 6px 0; }
 .gq-p-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; } .gq-p-row b { font-weight: 600; }
-@media (max-width: 719px) { .gq-term-b { font-size: 13px; } .gq-ed-b { font-size: 12.5px; } }
+@media (max-width: 719px) { .gq-in { padding: 4px 3px 7px; } .gq-term-b { font-size: 13px; } .gq-ed-b { font-size: 12.5px; } }
 `;
 
 // ТЕСТЫ К ТЕМЕ 4 «Сохраняем версию: add и commit» (урок 2, часть 2 курса «Git и GitHub», 13.12.2026) — 5 вопросов.
@@ -950,16 +958,16 @@ const GQ_CSS = `
 // Верные ответы: D, A, C, B, D. Ответы терминала — настоящие (node tools/webtest/gitcheck.mjs 4).
 const SLUG = 'pervyj-kommit';
 const QS = [
-  { id: 'git-02q2t1', target: 'git-02q2', ptype: 'Git', tag: 'add-one', correct: 3, mono: true,
+  { id: 'git-02q2t1', target: 'git-02q2', ptype: 'Git', hl: { t: ['git add style.css'] }, tag: 'add-one', correct: 3, mono: true,
     w: 'repo', pre: ['#ed:menu', '#ed:colour'], run: ['git add style.css', 'git status'],
     opts: ['index.html', 'ikkalasi', 'hech biri', 'style.css'],
-    uz: { ctx: "Kodi ikki faylni o'zgartirdi, lekin faqat bittasini git add qildi.", q: "Hozir commit qilsa, versiyaga qaysi fayl kiradi?",
+    uz: { ctx: "Kodi ikki faylni o'zgartirdi, lekin faqat bittasini git add qildi.", q: "Faqat style.css add qilindi. Commit'ga qaysi fayl kiradi?",
       opts: ['index.html', 'Ikkalasi ham', 'Hech biri', 'style.css'],
       ok: "To'g'ri! Commit faqat tayyorlovdagini saqlaydi. Yashil «to be committed» ostida faqat style.css turibdi.", hint: "status'dagi ikki qismga qarang: «to be committed» ostida nima bor?", alt: "Bitta fayl add qilingandan keyingi status" },
-    ru: { ctx: 'Коди изменил два файла, но сделал git add только одному.', q: 'Если сейчас сделать commit, какой файл попадёт в версию?',
+    ru: { ctx: 'Коди изменил два файла, но сделал git add только одному.', q: "git add сделан только style.css. Какой файл попадёт в commit?",
       opts: ['index.html', 'Оба', 'Ни один', 'style.css'],
       ok: 'Верно! Commit сохраняет только подготовленное. Под зелёным «to be committed» — только style.css.', hint: 'Посмотри на две части status: что стоит под «to be committed»?', alt: 'status после add одного файла' },
-    en: { ctx: 'Kodi changed two files but ran git add on only one.', q: 'If he commits now, which file goes into the version?',
+    en: { ctx: 'Kodi changed two files but ran git add on only one.', q: "Only style.css was added. Which file goes into the commit?",
       opts: ['index.html', 'Both', 'Neither', 'style.css'],
       ok: 'Right! A commit saves only what’s staged. Under the green “to be committed” there is only style.css.', hint: 'Look at the two parts of status: what is under “to be committed”?', alt: 'status after adding one file' } },
   { id: 'git-02q2t2', target: 'git-02q2', ptype: 'Git', tag: 'add-all', correct: 0, mono: true,
@@ -974,11 +982,11 @@ const QS = [
   { id: 'git-02q2t3', target: 'git-02q2', ptype: 'Git', tag: 'no-add', correct: 2, mono: true,
     w: 'repo', pre: ['#ed:menu'], run: ['git commit -m "Add menu"'], hide: true, chk: { mode: 'out' },
     opts: ['1 file changed, 1 insertion(+)', 'nothing to commit, working tree clean', 'no changes added to commit', 'fatal: not a git repository'],
-    uz: { ctx: "Kodi menyu qo'shdi va darrov commit yozdi — git add'ni unutdi.", q: "Git nima javob beradi?",
+    uz: { ctx: "Kodi menyu qo'shdi va darrov commit yozdi — git add'ni unutdi.", q: "git add'siz commit yozilsa, Git nima javob beradi?",
       ok: "To'g'ri! Tayyorlovda hech narsa yo'q — Git saqlamaydi va «oldin add qiling» deydi. no changes added to commit — «commitga hech narsa qo'shilmadi» degani.", hint: "Commit nimani saqlaydi: papkadagini yoki tayyorlovdagini? Tayyorlovda hozir nima bor?", alt: "add'siz commit" },
-    ru: { ctx: 'Коди добавил меню и сразу написал commit — забыл git add.', q: 'Что ответит Git?',
+    ru: { ctx: 'Коди добавил меню и сразу написал commit — забыл git add.', q: "Что ответит Git на commit без git add?",
       ok: 'Верно! В подготовке пусто — Git ничего не сохраняет и подсказывает сначала сделать add. no changes added to commit — значит «в commit ничего не добавлено».', hint: 'Что сохраняет commit: то, что в папке, или то, что подготовлено? Что сейчас подготовлено?', alt: 'commit без add' },
-    en: { ctx: 'Kodi added a menu and typed commit right away — he forgot git add.', q: 'What will Git answer?',
+    en: { ctx: 'Kodi added a menu and typed commit right away — he forgot git add.', q: "What will Git answer to a commit without git add?",
       ok: 'Right! Nothing is staged, so Git saves nothing and hints to run add first. no changes added to commit means nothing was added to the commit.', hint: 'What does a commit save: what’s in the folder or what’s staged? What is staged now?', alt: 'commit without add' } },
   { id: 'git-02q2t4', target: 'git-02q2', ptype: 'Git', tag: 'message', correct: 1, mono: true,
     w: 'repo', pre: ['#ed:aloqa', 'git add .'], run: ['git status'],
@@ -992,11 +1000,11 @@ const QS = [
   { id: 'git-02q2t5', target: 'git-02q2', ptype: 'Git', tag: 'clean', correct: 3, mono: true,
     w: 'repo', pre: ['#ed:menu', 'git add .'], run: ['git commit -m "Add menu"', 'git status'], hide: true, chk: { mode: 'out' },
     opts: ["nothing added to commit but untracked files present", "Changes to be committed:", "Changes not staged for commit:", "nothing to commit, working tree clean"],
-    uz: { ctx: "Kodi menyuni add va commit qildi.", q: "Shundan keyin git status nima deydi?",
+    uz: { ctx: "Kodi menyuni add va commit qildi.", q: "add va commit'dan keyin git status nima deydi?",
       ok: "To'g'ri! Hamma o'zgarish versiyaga kirdi — saqlanmagan narsa qolmadi, papka «toza». nothing to commit, working tree clean — «saqlaydigan narsa yo'q, papka toza» degani.", hint: "Commit'dan keyin papkada saqlanmagan o'zgarish qoldimi?", alt: "commit'dan keyingi status" },
-    ru: { ctx: 'Коди сделал add и commit для меню.', q: 'Что после этого скажет git status?',
+    ru: { ctx: 'Коди сделал add и commit для меню.', q: "Что скажет git status после add и commit?",
       ok: 'Верно! Всё попало в версию, несохранённого не осталось — папка «чистая». nothing to commit, working tree clean — значит «сохранять нечего, папка чистая».', hint: 'Осталось ли в папке что-то несохранённое после commit?', alt: 'status после commit' },
-    en: { ctx: 'Kodi ran add and commit for the menu.', q: 'What will git status say after that?',
+    en: { ctx: 'Kodi ran add and commit for the menu.', q: "What will git status say after add and commit?",
       ok: 'Right! Everything went into the version; nothing unsaved is left — the folder is “clean”. nothing to commit, working tree clean means there is nothing to save and the folder is clean.', hint: 'Is anything unsaved left in the folder after the commit?', alt: 'status after the commit' } }
 ];
 

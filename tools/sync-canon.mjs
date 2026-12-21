@@ -11,6 +11,7 @@
 
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { addSayVoice } from './say-voice.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const course = process.argv[2] || 'html';
@@ -31,8 +32,10 @@ for (const f of files) {
   const e0 = src.indexOf(endKey, s);
   if (e0 < 0) { bad += 1; console.log(`✗ ${f}: конец канона не найден`); continue; }
   const e = e0 + endKey.length;
-  if (src.slice(s, e) === canon) { console.log(`· ${f}: канон уже актуален`); continue; }
-  writeFileSync(dir + f, src.slice(0, s) + canon + src.slice(e));
+  // 10.12.2026 (контракт ZIP v2): блок SAY_VOICE — разборы со скрытым словом в том виде, в каком звучат (tools/say-voice.mjs).
+  const next = addSayVoice(src.slice(0, s) + canon + src.slice(e));
+  if (next === src) { console.log(`· ${f}: канон уже актуален`); continue; }
+  writeFileSync(dir + f, next);
   console.log(`✓ ${f}: канон обновлён`);
 }
 if (!files.length) console.log(`В lessons/${course}/ пока нет уроков.`);

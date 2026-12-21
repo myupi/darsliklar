@@ -117,3 +117,69 @@ export default function GitTest${t.base.replace('q', 'Q')}t${k}(props) { return 
     }
   }
 }
+
+// ── «Telegram-бот» (16.12.2026, заказчик: «теперь нужно создать тесты для этого модуля») ──
+// Вопросы темы — tools/webtest/telegram/tNN.jsx (NN — сквозной номер темы 1…8), без JSX; картинку собирает tqAutoVis
+// (tools/webtest/tg-kit.jsx: чат Telegram, правила бота, поиск, профиль). Файлы — lessons/telegram/<NN>q<K>t<J>-<slug>.jsx.
+if (wantCourse === 'all' || wantCourse === 'telegram') {
+  const { courseTopics } = await import('./js-topics.mjs');
+  const dir = join(here, 'telegram');
+  const tkit = readFileSync(join(here, 'tg-kit.jsx'), 'utf8');
+  for (const t of await courseTopics('telegram')) {
+    const f = 't' + String(t.seq).padStart(2, '0') + '.jsx';
+    if (!existsSync(join(dir, f)) || !(want === 'all' || +want === t.seq)) continue;
+    const src = readFileSync(join(dir, f), 'utf8');
+    const n = (src.match(/^\s*\{ id: /gm) || []).length;
+    for (let k = 1; k <= n; k += 1) {
+      const out = `// Тест ${k}/${n} к теме ${t.seq} курса «Telegram-бот» «${t.title}» — один вопрос в формате CRM «JSX savol / test» (16.12.2026).
+// Собрано: node tools/webtest/build.mjs telegram ${t.seq} — вручную не править; исходник — tools/webtest/telegram/${f},
+// набор — tools/aitest/kit.jsx и tools/webtest/tg-kit.jsx.
+import React, { useEffect, useRef, useState } from 'react';
+${kit}
+${tkit}
+${src}
+tqAutoVis(QS);
+export default function TelegramTest${t.base.replace('q', 'Q')}t${k}(props) { return <><style>{TQ_CSS}</style><AqTest Q={QS[${k - 1}]} {...props} /></>; }
+`;
+      const path = join(root, 'lessons/telegram', `${t.base}t${k}-${t.slug}.jsx`);
+      writeFileSync(path, out);
+      console.log('Собран', path.replace(root + '/', ''));
+    }
+  }
+}
+
+// ── React (19.12.2026, заказчик: «давай теперь тесты создадим по реакту») ──
+// Вопросы темы — tools/webtest/react/tNN.jsx (NN — сквозной номер темы 1…29), без JSX; картинку собирает rqAutoVis
+// (tools/webtest/react-kit.jsx поверх web-kit.jsx) из снимка движка курса: tools/webtest/react/real.json пишет
+// node tools/webtest/reactcheck.mjs (проверку запускать до сборки). Файлы — lessons/react/<база темы>t<J>-<slug>.jsx.
+if (wantCourse === 'all' || wantCourse === 'react') {
+  const { courseTopics } = await import('./js-topics.mjs');
+  const dir = join(here, 'react');
+  const rkit = readFileSync(join(here, 'react-kit.jsx'), 'utf8');
+  const realAll = existsSync(join(dir, 'real.json')) ? JSON.parse(readFileSync(join(dir, 'real.json'), 'utf8')) : {};
+  for (const t of await courseTopics('react')) {
+    const f = 't' + String(t.seq).padStart(2, '0') + '.jsx';
+    if (!existsSync(join(dir, f)) || !(want === 'all' || +want === t.seq)) continue;
+    const src = readFileSync(join(dir, f), 'utf8');
+    const ids = [...src.matchAll(/\{ id: '([^']+)'/g)].map((m) => m[1]);
+    const miss = ids.filter((id) => !realAll[id]);
+    if (miss.length) throw new Error('нет в react/real.json: ' + miss.join(', ') + ' — сначала node tools/webtest/reactcheck.mjs ' + t.seq);
+    const realSrc = 'const RQ_REAL = ' + JSON.stringify(Object.fromEntries(ids.map((id) => [id, realAll[id]]))) + ';\nQS.forEach((q) => { q.real = RQ_REAL[q.id]; });\n';
+    for (let k = 1; k <= ids.length; k += 1) {
+      const out = `// Тест ${k}/${ids.length} к теме ${t.seq} курса React «${t.title}» — один вопрос в формате CRM «JSX savol / test» (19.12.2026).
+// Собрано: node tools/webtest/build.mjs react ${t.seq} — вручную не править; исходник — tools/webtest/react/${f},
+// набор — tools/aitest/kit.jsx, tools/webtest/web-kit.jsx и react-kit.jsx; страница и консоль — движок курса (tools/webtest/reactcheck.mjs).
+import React, { useEffect, useRef, useState } from 'react';
+${kit}
+${web}
+${rkit}
+${src}
+${realSrc}rqAutoVis(QS);
+export default function ReactTest${t.base.replace('q', 'Q')}t${k}(props) { return <><style>{WQ_CSS + RQ_CSS}</style><AqTest Q={QS[${k - 1}]} {...props} /></>; }
+`;
+      const path = join(root, 'lessons/react', `${t.base}t${k}-${t.slug}.jsx`);
+      writeFileSync(path, out);
+      console.log('Собран', path.replace(root + '/', ''));
+    }
+  }
+}

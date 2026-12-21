@@ -699,20 +699,22 @@ function GqOut({ o, L }) {
   const t = gqL(o.t, L);
   return <span className={'gq-o' + (o.c ? ' is-' + o.c : '')}>{t === '___' ? <GqSlot /> : t ? gqSlots(t) : ' '}</span>;
 }
-function GqTerm({ lines, L, fresh }) {
+// hl — куски текста строк, о которых спрашивает вопрос: такие строки подсвечены (не ответ, а место, куда смотреть).
+const gqHit = (t, hl) => !!(hl && hl.length && t && hl.some((x) => String(t).indexOf(x) >= 0));
+function GqTerm({ lines, L, fresh, hl }) {
   return (
     <div className={'gq-term' + (fresh ? ' is-fresh' : '')}>
       <div className="gq-term-h"><span>TERMINAL</span><span className="gq-term-sh">bash</span></div>
       <div className="gq-term-b">
         {lines.map((h, i) => (h.k === 'cmd'
-          ? <div key={i} className="gq-line"><GqPrompt p={h.p} />{h.t ? ' ' : ''}{h.t ? gqSlots(h.t) : null}</div>
-          : <div key={i} className="gq-line"><GqOut o={h} L={L} /></div>))}
+          ? <div key={i} className={'gq-line' + (gqHit(h.t, hl) ? ' is-mark' : '')}><GqPrompt p={h.p} />{h.t ? ' ' : ''}{h.t ? gqSlots(h.t) : null}</div>
+          : <div key={i} className={'gq-line' + (gqHit(h.items ? h.items.join(' ') : h.msg !== undefined ? h.msg : gqL(h.t, L), hl) ? ' is-mark' : '')}><GqOut o={h} L={L} /></div>))}
       </div>
     </div>
   );
 }
 // Граф: { c: [{ m, lane, par: [номер] }], br: [{ n, at, lane }], head } — main (полоса 0) внизу, старые коммиты слева.
-function GqGraph({ g, L, title }) {
+function GqGraph({ g, L, title, hl }) {
   const lanes = Math.max(1, ...g.c.map((x) => x.lane + 1));
   const W = 98, H = 50, padX = 52, top = 30;
   const w = padX * 2 + Math.max(0, g.c.length - 1) * W + 40;
@@ -730,6 +732,7 @@ function GqGraph({ g, L, title }) {
         }))}
         {g.c.map((x, i) => (
           <g key={i}>
+            {hl && gqL(x.m, L) === hl ? <circle cx={X(i)} cy={Y(x.lane)} r="17" fill="rgba(250, 79, 40, .18)" stroke="#FA4F28" strokeWidth="1.5" strokeDasharray="3 3" /> : null}
             <circle cx={X(i)} cy={Y(x.lane)} r="9" fill="#fff" stroke={x.lane === 0 ? '#FA4F28' : '#7C3AED'} strokeWidth="3" />
             {x.q ? <text x={X(i)} y={Y(x.lane) + 4} textAnchor="middle" className="gq-g-q">?</text> : null}
             <text x={X(i)} y={Y(x.lane) + 25} textAnchor="middle" className="gq-g-m">{cut(gqL(x.m, L))}</text>
@@ -787,7 +790,7 @@ function GqFile({ f }) {
 // Виды: ['h', текст] заголовок · ['sub', текст] серый · ['tabs', [имена], активная] · ['file', имя, commit] · ['dir', имя, commit]
 // · ['btn', текст, 'g'|'o'|'w'] · ['banner', текст, кнопка] · ['pill', текст, цвет] · ['dep', метка, состояние, ветка, commit]
 // · ['field', подпись, значение] · ['site', заголовок, текст] · ['err', текст] · ['note', текст] · ['row', текст, правое].
-function GqPage({ p, L }) {
+function GqPage({ p, L, hl }) {
   const T = (x) => { const v = gqL(x, L); return v === '___' ? <GqSlot /> : v; };
   const row = (r, i) => {
     const [k, a, b, c, d] = r;
@@ -809,7 +812,7 @@ function GqPage({ p, L }) {
     <div className="gq-br">
       <div className="gq-br-bar"><span className="gq-br-tab"><i />{T(p.tab) || 'GitHub'}</span></div>
       <div className="gq-br-tool"><span className="gq-br-url">{T(p.url) === '___' ? <GqSlot /> : T(p.url)}</span></div>
-      <div className="gq-br-b">{p.rows.map(row)}</div>
+      <div className="gq-br-b">{p.rows.map((r, i) => ((hl || []).indexOf(i) >= 0 ? <div key={i} className="gq-p-mark">{row(r, i)}</div> : row(r, i)))}</div>
     </div>
   );
 }
@@ -822,7 +825,7 @@ function GqVis({ q, L, ok }) {
     const f = aqFree(box.current); const el = inner.current;
     if (!f || !el) return;
     const parts = el.children.length;
-    el.style.zoom = '1'; el.removeAttribute('data-row'); el.removeAttribute('data-solo');
+    el.style.zoom = '1'; el.style.setProperty('--gqz', '1'); el.removeAttribute('data-row'); el.removeAttribute('data-solo');
     el.querySelectorAll('.gq-term-b, .gq-ed-b, .gq-br-b').forEach((b) => { b.style.maxHeight = ''; b.scrollTop = 0; });
     if (parts > 1 && f.width >= 600) el.setAttribute('data-row', '');
     const fit = () => Math.min((f.free - 4) / Math.max(1, el.scrollHeight), f.width / Math.max(1, el.scrollWidth));
@@ -844,16 +847,17 @@ function GqVis({ q, L, ok }) {
       z = Math.min(z, fit());
     }
     // места много — картинка крупнее (до 1.45): граф и короткий терминал не должны быть мелкими
-    el.style.zoom = String(Math.max(0.45, Math.min(1.45, Math.floor(z * 100) / 100)));
+    const zz = Math.max(0.45, Math.min(1.45, Math.floor(z * 100) / 100));
+    el.style.zoom = String(zz); el.style.setProperty('--gqz', String(zz));
   }, [tick, ok]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div ref={box} className="gq-vis">
       <div ref={inner} className="gq-in">
-        {term ? <GqTerm lines={term} L={L} fresh={fresh} /> : null}
+        {term ? <GqTerm lines={term} L={L} fresh={fresh} hl={q.hl && q.hl.t} /> : null}
         {q.file ? <GqFile f={q.file} /> : null}
-        {q.graph ? <GqGraph g={q.graph} L={L} title={q.graphTitle} /> : null}
+        {q.graph ? <GqGraph g={q.graph} L={L} title={q.graphTitle} hl={q.hl && q.hl.c} /> : null}
         {q.sides ? <GqSides s={q.sides} L={L} /> : null}
-        {q.page ? <GqPage p={q.page} L={L} /> : null}
+        {q.page ? <GqPage p={q.page} L={L} hl={q.hl && q.hl.p} /> : null}
       </div>
     </div>
   );
@@ -867,9 +871,11 @@ function gqAutoVis(list) {
 }
 const GQ_CSS = `
 .gq-vis { width: 100%; display: flex; justify-content: center; min-height: 0; }
-.gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; }
+.gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; padding: 8px 10px 12px; --gqr: calc(12px / var(--gqz, 1)); }
+/* углы окон на экране всегда 12 px, как у вариантов (картинка ужимается zoom'ом); тень короткая — её не обрезает рамка картинки теста (17.12.2026) */
+.gq-term, .gq-card, .gq-ed, .gq-br { border-radius: var(--gqr) !important; box-shadow: 0 3px 10px rgba(15, 23, 42, .10) !important; }
 .gq-in > .gq-term, .gq-in > .gq-br, .gq-in > .gq-ed { max-width: 540px; }
-.gq-in[data-row] { flex-direction: row; align-items: flex-start; }
+.gq-in[data-row] { flex-direction: row; align-items: stretch; }
 .gq-in[data-row] > * { flex: 0 1 auto; min-width: 0; }
 .gq-in[data-row] > .gq-term, .gq-in[data-row] > .gq-ed { flex: 0 1 auto; max-width: 480px; }
 .gq-in[data-solo] > :not(:first-child) { display: none; }
@@ -910,6 +916,8 @@ const GQ_CSS = `
 .gq-no { flex: none; width: 30px; text-align: right; color: #6E7681; }
 .gq-ln.is-ours { background: rgba(64, 200, 174, .22); } .gq-ln.is-theirs { background: rgba(64, 166, 255, .22); } .gq-ln.is-mid { background: rgba(255, 255, 255, .06); }
 .gq-ln.is-mark { box-shadow: inset 3px 0 0 #FA4F28; background: rgba(250, 79, 40, .16); }
+.gq-line.is-mark { margin: 0 -12px; padding: 0 12px 0 9px; border-left: 3px solid #FA4F28; background: rgba(250, 79, 40, .22); }
+.gq-p-mark { display: flex; flex-direction: column; border-radius: 8px; outline: 2px dashed #FA4F28; outline-offset: 3px; background: rgba(250, 79, 40, .08); }
 .gq-br { background: #fff; border: 1px solid #D9DEE7; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 26px rgba(15, 23, 42, .10); text-align: left; min-width: 280px; }
 .gq-br-bar { display: flex; padding: 6px 8px 0; background: #DEE1E6; }
 .gq-br-tab { display: inline-flex; align-items: center; gap: 6px; max-width: 220px; padding: 5px 12px; border-radius: 8px 8px 0 0; background: #fff; font: 500 11.5px/1.2 Inter, system-ui, sans-serif; color: #202124; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -941,7 +949,7 @@ const GQ_CSS = `
 .gq-p-err { padding: 14px 10px; text-align: center; font-weight: 700; font-size: 15px; color: #59636E; background: #F6F8FA; border-radius: 8px; }
 .gq-p-note { font-size: 12px; color: #59636E; padding: 6px 8px; border-left: 3px solid #D1D9E0; background: #F6F8FA; border-radius: 0 6px 6px 0; }
 .gq-p-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; } .gq-p-row b { font-weight: 600; }
-@media (max-width: 719px) { .gq-term-b { font-size: 13px; } .gq-ed-b { font-size: 12.5px; } }
+@media (max-width: 719px) { .gq-in { padding: 4px 3px 7px; } .gq-term-b { font-size: 13px; } .gq-ed-b { font-size: 12.5px; } }
 `;
 
 // ТЕСТЫ К ТЕМЕ 6 «Спасаем испорченный файл: restore» (урок 3, часть 2 курса «Git и GitHub», 13.12.2026) — 5 вопросов.
@@ -973,32 +981,32 @@ const QS = [
   { id: 'git-03q2t3', target: 'git-03q2', ptype: 'Git', tag: 'restore-clean', correct: 3, mono: true,
     w: ['menu'], pre: ['#ed:broke'], run: ['git restore index.html', 'git status'], hide: true, chk: { mode: 'out' },
     opts: ["modified:   index.html", "nothing added to commit but untracked files present", "Changes not staged for commit:", "nothing to commit, working tree clean"],
-    uz: { ctx: "restore'dan keyin Kodi git status yozdi.", q: "status nima deydi?",
+    uz: { ctx: "restore'dan keyin Kodi git status yozdi.", q: "restore'dan keyin git status nima deydi?",
       ok: "Ha! Fayl oxirgi versiya bilan bir xil bo'ldi — saqlanmagan o'zgarish qolmadi. nothing to commit — «saqlaydigan narsa yo'q» degani.", hint: "restore'dan keyin fayl commitdagi bilan farq qiladimi?", alt: "restore'dan keyingi status" },
-    ru: { ctx: 'После restore Коди написал git status.', q: 'Что скажет status?',
+    ru: { ctx: 'После restore Коди написал git status.', q: "Что скажет git status после restore?",
       ok: 'Да! Файл стал таким же, как в последней версии, — несохранённых изменений нет. nothing to commit — значит «сохранять нечего».', hint: 'Отличается ли файл после restore от commit?', alt: 'status после restore' },
-    en: { ctx: 'After restore, Kodi typed git status.', q: 'What will status say?',
+    en: { ctx: 'After restore, Kodi typed git status.', q: "What will git status say after restore?",
       ok: 'Yes! The file is the same as the last version — there are no unsaved changes. nothing to commit means there is nothing to save.', hint: 'Is the file any different from the commit after restore?', alt: 'status after restore' } },
   { id: 'git-03q2t4', target: 'git-03q2', ptype: 'Git', tag: 'restore-lost', correct: 1,
     w: 'repo', pre: ['#ed:aloqa'], run: ['git status'],
-    uz: { ctx: "Kodi aloqa qatorini yozdi, lekin commit qilmadi. Endi u git restore index.html yozmoqchi.", q: "Aloqa qatori bilan nima bo'ladi?",
+    uz: { ctx: "Kodi aloqa qatorini yozdi, lekin commit qilmadi. Endi u git restore index.html yozmoqchi.", q: "Aloqa qatori commit qilinmagan. restore'dan keyin u nima bo'ladi?",
       opts: ["Keyingi commitda o'zi qaytib keladi", "Butunlay yo'qoladi: u hech qayerda yo'q", "GitHub'da nusxasi saqlanib qoladi", "Boshqa fayl ichiga ko'chib o'tadi"],
       ok: "To'g'ri! restore saqlanmagan o'zgarishni o'chiradi, uni qaytarib bo'lmaydi. Kerakli narsani oldin commit qiling.", hint: "Aloqa qatori qaysi versiyada turibdi? Restore'dan keyin uni qayerdan olib bo'ladi?", alt: "Commit qilinmagan aloqa qatori" },
-    ru: { ctx: 'Коди написал строку с контактами, но не сделал commit. Теперь он хочет написать git restore index.html.', q: 'Что будет со строкой контактов?',
+    ru: { ctx: 'Коди написал строку с контактами, но не сделал commit. Теперь он хочет написать git restore index.html.', q: "Строку контактов не закоммитили. Что с ней будет после restore?",
       opts: ["Сама вернётся в следующем commit", "Пропадёт навсегда: её нигде нет", "Копия останется на GitHub", "Переедет внутрь другого файла"],
       ok: 'Верно! restore стирает несохранённое, вернуть его нельзя. Нужное сначала закоммить.', hint: 'В какой версии есть строка контактов? Откуда её взять после restore?', alt: 'Незакоммиченная строка контактов' },
-    en: { ctx: 'Kodi wrote a contacts line but didn’t commit. Now he wants to type git restore index.html.', q: 'What happens to the contacts line?',
+    en: { ctx: 'Kodi wrote a contacts line but didn’t commit. Now he wants to type git restore index.html.', q: "The contacts line wasn't committed. What happens to it after restore?",
       opts: ["It comes back by itself in the next commit", "It’s gone for good: it’s nowhere", "A copy stays on GitHub", "It moves into another file"],
       ok: 'Right! restore wipes unsaved changes, and they can’t be brought back. Commit what you need first.', hint: 'Which version has the contacts line? Where would you get it from after restore?', alt: 'An uncommitted contacts line' } },
-  { id: 'git-03q2t5', target: 'git-03q2', ptype: 'Git', tag: 'restore-typo', correct: 2,
+  { id: 'git-03q2t5', target: 'git-03q2', ptype: 'Git', hl: { t: ['error: pathspec'] }, tag: 'restore-typo', correct: 2,
     w: 'repo', pre: ['#ed:broke'], run: ['git restore index.htm'],
-    uz: { ctx: "Kodi restore yozdi, lekin qizil xabar chiqdi.", q: "Nima noto'g'ri bo'ldi?",
+    uz: { ctx: "Kodi restore yozdi, lekin qizil xabar chiqdi.", q: "restore nega qizil xabar berdi?",
       opts: ["restore bu papkada umuman ishlamaydi", "Faylni oldin git add qilish kerak edi", "Nomda harf yetishmaydi: index.html kerak", "Fayl allaqachon tiklanib bo'lgan"],
       ok: "Topdingiz! Oxirida l harfi yetmayapti. Git index.htm degan faylni bilmaydi.", hint: "Xabardagi fayl nomini papkadagi fayl nomi bilan harfma-harf solishtiring.", alt: "pathspec xabari" },
-    ru: { ctx: 'Коди написал restore, но появилось красное сообщение.', q: 'Что пошло не так?',
+    ru: { ctx: 'Коди написал restore, но появилось красное сообщение.', q: "Почему restore выдал красное сообщение?",
       opts: ["restore вообще не работает в этой папке", "Файл надо было сначала добавить через add", "В имени не хватает буквы: нужен index.html", "Файл уже восстановлен раньше"],
       ok: 'Нашёл! В конце не хватает буквы l. Файла index.htm Git не знает.', hint: 'Сравни имя файла в сообщении с именем файла в папке по буквам.', alt: 'Сообщение pathspec' },
-    en: { ctx: 'Kodi typed restore, but a red message appeared.', q: 'What went wrong?',
+    en: { ctx: 'Kodi typed restore, but a red message appeared.', q: "Why did restore give a red message?",
       opts: ["restore doesn’t work in this folder at all", "The file had to go through git add first", "A letter is missing: it should be index.html", "The file was already restored before"],
       ok: 'Found it! The l at the end is missing. Git doesn’t know a file called index.htm.', hint: 'Compare the file name in the message with the file in the folder, letter by letter.', alt: 'The pathspec message' } }
 ];

@@ -71,7 +71,7 @@ const SCREENS = gkScreens([
     view: (term) => <Z term={term} /> },
   { id: 's2', code: 'PREDICT', kind: 'predict', log: 'predict-restore', view: (term, ph) => <Z term={term} typed={ph.typed} page={false} />,
     rounds: [
-      { init: W(BROKE), cmd: 'git restore index.html', a: 2, q: P('Tarixda 4 ta doiracha. restore dan keyin nechta qoladi?', 'В «Tarix» 4 кружка. Сколько останется после restore?', 'Tarix has 4 circles. How many after restore?'),
+      { init: W(BROKE), cmd: 'git restore index.html', a: 2, q: P('Tarixda 4 ta doiracha. restore dan keyin nechta qoladi?', 'В «Истории» 4 кружка. Сколько останется после restore?', 'History has 4 circles. How many after restore?'),
         opts: [P('3 ta', '3', '3'), P('0 ta', '0', '0'), P('4 ta', '4', '4'), P('5 ta', '5', '5')] },
       { init: W((S) => GOODP(BROKE(S)), "# index.html: link o'chdi, yangi abzats qo'shildi"), cmd: 'git restore index.html', a: 3,
         q: P("index.html'da ikki o'zgarish: buzuq va yaxshi. restore'dan keyin-chi?", 'В index.html две правки: плохая и хорошая. А после restore?', 'index.html has two changes: a bad one and a good one. After restore?'),

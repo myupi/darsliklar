@@ -820,7 +820,7 @@ const S8 = ({ p }) => {
   const boss = pick(OUT.boss);
   const okText = (v) => {
     const n = runSet2(pick(S8_TPL).map((l) => l.replace('¤', v)), S8_SETS).filter((x) => x.lines.indexOf(boss) >= 0).length;
-    return fillL(C.s8.ok, { n: UI.cnt[n - 1] || n }); // {n} словами (plan12/07)
+    return C.s8.okN[n - 1] || fillL(C.s8.ok, { n: UI.cnt[n - 1] || n }); // готовая фраза на 1–3 игрока (озвучка ZIP v2)
   };
   return <GapTask2 p={p} id="s8" tpl={S8_TPL} gapAt={3} check={s8Check(pick)} rowsOf={(v, codeOf) => s8Rows(pick, v, codeOf)} names={S8_NAMES} keys={AO_KEYS} max={48}
     example={C.s8.example} type="own-rule" okText={okText} onOk={(v) => store.set('j6bRule', { cond: v })} top={(f) => <Checklist flags={f} />} cls="j6b-gap j6b-s8" />;

@@ -699,20 +699,22 @@ function GqOut({ o, L }) {
   const t = gqL(o.t, L);
   return <span className={'gq-o' + (o.c ? ' is-' + o.c : '')}>{t === '___' ? <GqSlot /> : t ? gqSlots(t) : ' '}</span>;
 }
-function GqTerm({ lines, L, fresh }) {
+// hl — куски текста строк, о которых спрашивает вопрос: такие строки подсвечены (не ответ, а место, куда смотреть).
+const gqHit = (t, hl) => !!(hl && hl.length && t && hl.some((x) => String(t).indexOf(x) >= 0));
+function GqTerm({ lines, L, fresh, hl }) {
   return (
     <div className={'gq-term' + (fresh ? ' is-fresh' : '')}>
       <div className="gq-term-h"><span>TERMINAL</span><span className="gq-term-sh">bash</span></div>
       <div className="gq-term-b">
         {lines.map((h, i) => (h.k === 'cmd'
-          ? <div key={i} className="gq-line"><GqPrompt p={h.p} />{h.t ? ' ' : ''}{h.t ? gqSlots(h.t) : null}</div>
-          : <div key={i} className="gq-line"><GqOut o={h} L={L} /></div>))}
+          ? <div key={i} className={'gq-line' + (gqHit(h.t, hl) ? ' is-mark' : '')}><GqPrompt p={h.p} />{h.t ? ' ' : ''}{h.t ? gqSlots(h.t) : null}</div>
+          : <div key={i} className={'gq-line' + (gqHit(h.items ? h.items.join(' ') : h.msg !== undefined ? h.msg : gqL(h.t, L), hl) ? ' is-mark' : '')}><GqOut o={h} L={L} /></div>))}
       </div>
     </div>
   );
 }
 // Граф: { c: [{ m, lane, par: [номер] }], br: [{ n, at, lane }], head } — main (полоса 0) внизу, старые коммиты слева.
-function GqGraph({ g, L, title }) {
+function GqGraph({ g, L, title, hl }) {
   const lanes = Math.max(1, ...g.c.map((x) => x.lane + 1));
   const W = 98, H = 50, padX = 52, top = 30;
   const w = padX * 2 + Math.max(0, g.c.length - 1) * W + 40;
@@ -730,6 +732,7 @@ function GqGraph({ g, L, title }) {
         }))}
         {g.c.map((x, i) => (
           <g key={i}>
+            {hl && gqL(x.m, L) === hl ? <circle cx={X(i)} cy={Y(x.lane)} r="17" fill="rgba(250, 79, 40, .18)" stroke="#FA4F28" strokeWidth="1.5" strokeDasharray="3 3" /> : null}
             <circle cx={X(i)} cy={Y(x.lane)} r="9" fill="#fff" stroke={x.lane === 0 ? '#FA4F28' : '#7C3AED'} strokeWidth="3" />
             {x.q ? <text x={X(i)} y={Y(x.lane) + 4} textAnchor="middle" className="gq-g-q">?</text> : null}
             <text x={X(i)} y={Y(x.lane) + 25} textAnchor="middle" className="gq-g-m">{cut(gqL(x.m, L))}</text>
@@ -787,7 +790,7 @@ function GqFile({ f }) {
 // Виды: ['h', текст] заголовок · ['sub', текст] серый · ['tabs', [имена], активная] · ['file', имя, commit] · ['dir', имя, commit]
 // · ['btn', текст, 'g'|'o'|'w'] · ['banner', текст, кнопка] · ['pill', текст, цвет] · ['dep', метка, состояние, ветка, commit]
 // · ['field', подпись, значение] · ['site', заголовок, текст] · ['err', текст] · ['note', текст] · ['row', текст, правое].
-function GqPage({ p, L }) {
+function GqPage({ p, L, hl }) {
   const T = (x) => { const v = gqL(x, L); return v === '___' ? <GqSlot /> : v; };
   const row = (r, i) => {
     const [k, a, b, c, d] = r;
@@ -809,7 +812,7 @@ function GqPage({ p, L }) {
     <div className="gq-br">
       <div className="gq-br-bar"><span className="gq-br-tab"><i />{T(p.tab) || 'GitHub'}</span></div>
       <div className="gq-br-tool"><span className="gq-br-url">{T(p.url) === '___' ? <GqSlot /> : T(p.url)}</span></div>
-      <div className="gq-br-b">{p.rows.map(row)}</div>
+      <div className="gq-br-b">{p.rows.map((r, i) => ((hl || []).indexOf(i) >= 0 ? <div key={i} className="gq-p-mark">{row(r, i)}</div> : row(r, i)))}</div>
     </div>
   );
 }
@@ -822,7 +825,7 @@ function GqVis({ q, L, ok }) {
     const f = aqFree(box.current); const el = inner.current;
     if (!f || !el) return;
     const parts = el.children.length;
-    el.style.zoom = '1'; el.removeAttribute('data-row'); el.removeAttribute('data-solo');
+    el.style.zoom = '1'; el.style.setProperty('--gqz', '1'); el.removeAttribute('data-row'); el.removeAttribute('data-solo');
     el.querySelectorAll('.gq-term-b, .gq-ed-b, .gq-br-b').forEach((b) => { b.style.maxHeight = ''; b.scrollTop = 0; });
     if (parts > 1 && f.width >= 600) el.setAttribute('data-row', '');
     const fit = () => Math.min((f.free - 4) / Math.max(1, el.scrollHeight), f.width / Math.max(1, el.scrollWidth));
@@ -844,16 +847,17 @@ function GqVis({ q, L, ok }) {
       z = Math.min(z, fit());
     }
     // места много — картинка крупнее (до 1.45): граф и короткий терминал не должны быть мелкими
-    el.style.zoom = String(Math.max(0.45, Math.min(1.45, Math.floor(z * 100) / 100)));
+    const zz = Math.max(0.45, Math.min(1.45, Math.floor(z * 100) / 100));
+    el.style.zoom = String(zz); el.style.setProperty('--gqz', String(zz));
   }, [tick, ok]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div ref={box} className="gq-vis">
       <div ref={inner} className="gq-in">
-        {term ? <GqTerm lines={term} L={L} fresh={fresh} /> : null}
+        {term ? <GqTerm lines={term} L={L} fresh={fresh} hl={q.hl && q.hl.t} /> : null}
         {q.file ? <GqFile f={q.file} /> : null}
-        {q.graph ? <GqGraph g={q.graph} L={L} title={q.graphTitle} /> : null}
+        {q.graph ? <GqGraph g={q.graph} L={L} title={q.graphTitle} hl={q.hl && q.hl.c} /> : null}
         {q.sides ? <GqSides s={q.sides} L={L} /> : null}
-        {q.page ? <GqPage p={q.page} L={L} /> : null}
+        {q.page ? <GqPage p={q.page} L={L} hl={q.hl && q.hl.p} /> : null}
       </div>
     </div>
   );
@@ -867,9 +871,11 @@ function gqAutoVis(list) {
 }
 const GQ_CSS = `
 .gq-vis { width: 100%; display: flex; justify-content: center; min-height: 0; }
-.gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; }
+.gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; padding: 8px 10px 12px; --gqr: calc(12px / var(--gqz, 1)); }
+/* углы окон на экране всегда 12 px, как у вариантов (картинка ужимается zoom'ом); тень короткая — её не обрезает рамка картинки теста (17.12.2026) */
+.gq-term, .gq-card, .gq-ed, .gq-br { border-radius: var(--gqr) !important; box-shadow: 0 3px 10px rgba(15, 23, 42, .10) !important; }
 .gq-in > .gq-term, .gq-in > .gq-br, .gq-in > .gq-ed { max-width: 540px; }
-.gq-in[data-row] { flex-direction: row; align-items: flex-start; }
+.gq-in[data-row] { flex-direction: row; align-items: stretch; }
 .gq-in[data-row] > * { flex: 0 1 auto; min-width: 0; }
 .gq-in[data-row] > .gq-term, .gq-in[data-row] > .gq-ed { flex: 0 1 auto; max-width: 480px; }
 .gq-in[data-solo] > :not(:first-child) { display: none; }
@@ -910,6 +916,8 @@ const GQ_CSS = `
 .gq-no { flex: none; width: 30px; text-align: right; color: #6E7681; }
 .gq-ln.is-ours { background: rgba(64, 200, 174, .22); } .gq-ln.is-theirs { background: rgba(64, 166, 255, .22); } .gq-ln.is-mid { background: rgba(255, 255, 255, .06); }
 .gq-ln.is-mark { box-shadow: inset 3px 0 0 #FA4F28; background: rgba(250, 79, 40, .16); }
+.gq-line.is-mark { margin: 0 -12px; padding: 0 12px 0 9px; border-left: 3px solid #FA4F28; background: rgba(250, 79, 40, .22); }
+.gq-p-mark { display: flex; flex-direction: column; border-radius: 8px; outline: 2px dashed #FA4F28; outline-offset: 3px; background: rgba(250, 79, 40, .08); }
 .gq-br { background: #fff; border: 1px solid #D9DEE7; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 26px rgba(15, 23, 42, .10); text-align: left; min-width: 280px; }
 .gq-br-bar { display: flex; padding: 6px 8px 0; background: #DEE1E6; }
 .gq-br-tab { display: inline-flex; align-items: center; gap: 6px; max-width: 220px; padding: 5px 12px; border-radius: 8px 8px 0 0; background: #fff; font: 500 11.5px/1.2 Inter, system-ui, sans-serif; color: #202124; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -941,7 +949,7 @@ const GQ_CSS = `
 .gq-p-err { padding: 14px 10px; text-align: center; font-weight: 700; font-size: 15px; color: #59636E; background: #F6F8FA; border-radius: 8px; }
 .gq-p-note { font-size: 12px; color: #59636E; padding: 6px 8px; border-left: 3px solid #D1D9E0; background: #F6F8FA; border-radius: 0 6px 6px 0; }
 .gq-p-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; } .gq-p-row b { font-weight: 600; }
-@media (max-width: 719px) { .gq-term-b { font-size: 13px; } .gq-ed-b { font-size: 12.5px; } }
+@media (max-width: 719px) { .gq-in { padding: 4px 3px 7px; } .gq-term-b { font-size: 13px; } .gq-ed-b { font-size: 12.5px; } }
 `;
 
 // ТЕСТЫ К ТЕМЕ 2 «Терминал: папки, cd и ls» (урок 1, часть 2 курса «Git и GitHub», 13.12.2026) — 5 вопросов.
@@ -967,24 +975,24 @@ const QS = [
       ok: 'Всё так! Desktop/sayt — это путь: сначала Desktop, внутри неё sayt.', hint: 'sayt лежит не прямо в ~. Путь начинается с внешней папки: какая в какой лежит?', alt: 'Терминал в домашней папке' },
     en: { ctx: 'The terminal is in the home folder (~). The sayt folder is inside Desktop.', q: 'What do you type to get into sayt with one command?',
       ok: 'Spot on! Desktop/sayt is a path: first Desktop, and sayt inside it.', hint: 'sayt isn’t directly in ~. A path starts with the outer folder: which one is inside which?', alt: 'The terminal in the home folder' } },
-  { id: 'git-01q2t3', target: 'git-01q2', ptype: 'Git', tag: 'cd-up', correct: 0, mono: true,
+  { id: 'git-01q2t3', target: 'git-01q2', ptype: 'Git', hl: { t: ['cd ..'] }, tag: 'cd-up', correct: 0, mono: true,
     w: 'site', run: ['cd ..'], hidePrompt: true, chk: { mode: 'prompt' },
     opts: ['~/Desktop $', '~ $', '~/Desktop/sayt $', '~/sayt $'],
-    uz: { ctx: "Terminal ~/Desktop/sayt papkasida edi. Kodi cd .. yozdi.", q: "Endi yo'l qanday bo'ladi?",
+    uz: { ctx: "Terminal ~/Desktop/sayt papkasida edi. Kodi cd .. yozdi.", q: "cd .. dan keyin yo'l qanday bo'ladi?",
       ok: "Zo'r! cd .. bir papka yuqoriga chiqaradi: saytdan uni o'z ichiga olgan Desktop'ga.", hint: "Ikki nuqta — bir pog'ona yuqori. sayt papkasi qaysi papka ichida turibdi?", alt: "cd .. dan keyingi yo'l" },
-    ru: { ctx: 'Терминал был в папке ~/Desktop/sayt. Коди написал cd ..', q: 'Какой путь будет теперь?',
+    ru: { ctx: 'Терминал был в папке ~/Desktop/sayt. Коди написал cd ..', q: "Какой путь будет после cd ..?",
       ok: 'Здорово! cd .. поднимает на одну папку вверх: из sayt в Desktop, где она лежит.', hint: 'Две точки — ступенька вверх. В какой папке лежит sayt?', alt: 'Путь после cd ..' },
-    en: { ctx: 'The terminal was in ~/Desktop/sayt. Kodi typed cd ..', q: 'What will the path be now?',
+    en: { ctx: 'The terminal was in ~/Desktop/sayt. Kodi typed cd ..', q: "What will the path be after cd ..?",
       ok: 'Great! cd .. goes up one folder: from sayt to Desktop, which holds it.', hint: 'Two dots mean one step up. Which folder is sayt inside?', alt: 'The path after cd ..' } },
-  { id: 'git-01q2t4', target: 'git-01q2', ptype: 'Git', tag: 'cd-error', correct: 3,
+  { id: 'git-01q2t4', target: 'git-01q2', ptype: 'Git', hl: { t: ['No such file'] }, tag: 'cd-error', correct: 3,
     w: 'home', run: ['cd sayt'],
-    uz: { ctx: "Terminal uy papkasida (~). Kodi cd sayt yozdi.", q: "Nega terminal qizil xabar chiqardi?",
+    uz: { ctx: "Terminal uy papkasida (~). Kodi cd sayt yozdi.", q: "cd sayt yozilganda nega qizil xabar chiqdi?",
       opts: ["sayt papkasi bu kompyuterda umuman yo'q", "cd buyrug'i faqat fayllar bilan ishlaydi", "Papka nomini katta harf bilan yozish kerak", "sayt Desktop ichida, Kodi esa hozir ~ da"],
       ok: "To'g'ri! cd faqat shu papkadagi papkani ko'radi. sayt Desktop ichida, demak, oldin cd Desktop kerak.", hint: "Yo'lga qarang: Kodi hozir qayerda? sayt papkasi qayerda turadi?", alt: "No such file or directory xabari" },
-    ru: { ctx: 'Терминал в домашней папке (~). Коди написал cd sayt.', q: 'Почему терминал выдал красное сообщение?',
+    ru: { ctx: 'Терминал в домашней папке (~). Коди написал cd sayt.', q: "Почему на cd sayt терминал выдал красное сообщение?",
       opts: ["Папки sayt на компьютере вообще нет", "cd работает только с файлами", "Имя папки надо писать с большой буквы", "sayt внутри Desktop, а Коди сейчас в ~"],
       ok: 'Верно! cd видит только папки в текущей папке. sayt лежит внутри Desktop — значит, сначала cd Desktop.', hint: 'Посмотри на путь: где сейчас Коди? А где лежит папка sayt?', alt: 'Сообщение No such file or directory' },
-    en: { ctx: 'The terminal is in the home folder (~). Kodi typed cd sayt.', q: 'Why did the terminal show a red message?',
+    en: { ctx: 'The terminal is in the home folder (~). Kodi typed cd sayt.', q: "Why did cd sayt give a red message?",
       opts: ["There is no sayt folder on the computer at all", "cd only works with files", "The folder name must start with a capital letter", "sayt is in Desktop, and Kodi is in ~"],
       ok: 'Right! cd only sees folders in the current folder. sayt is inside Desktop, so first cd Desktop.', hint: 'Look at the path: where is Kodi now? Where is the sayt folder?', alt: 'The No such file or directory message' } },
   { id: 'git-01q2t5', target: 'git-01q2', ptype: 'Git', tag: 'ls-cd', correct: 2,

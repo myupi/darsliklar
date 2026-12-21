@@ -1,7 +1,7 @@
 // Урок 3 курса JavaScript «Типы данных» двумя частями (tools/qism/build.mjs 03 javascript, 02.12.2026): сквозные темы 5 и 6.
 // Часть 1 «Типы данных: string, number, boolean» — s1…s9 (string, number, boolean, typeof) + вывод E1; загадку
 // «"10" + 5 — пятнадцать» часть 1 не загадывает (материал — в части 2): в S1 своя реплика, загадку задаёт конец E1.
-// Часть 2 «Плюс складывает или склеивает» — крючок H2 (в консоли 105, Коди удивлён) + s10…s17; разгадка — в S17.
+// Часть 2 «Числа и текст: почему "10" + 5 = 105» — крючок H2 (в консоли 105, Коди удивлён) + s10…s17; разгадка — в S17.
 // Правки 02.12.2026 (независимая оценка): крючок S1 — «какая коробка с числом?» (нажать коробку); S7 — три раунда
 // «положи в коробку текст, число, да» (проверка по типу коробки); в S2 нет плюса (материал части 2); часть 2: S13 —
 // «где плюс склеил вместо сложил», S18 — «собери сообщение» (текст + коробка, коробка + коробка) вместо S15; s16 раунд 3 —
@@ -25,7 +25,7 @@ export default {
   riddleInE1: false,
   lessonTitleParts: [
     { uz: "5-dars. Ma'lumot turlari: string, number, boolean", ru: 'Урок 5. Типы данных: string, number, boolean', en: 'Lesson 5. Data types: string, number, boolean' },
-    { uz: '6-dars. Plyus qo\'shadimi yoki yopishtiradimi: "10" + 5', ru: 'Урок 6. Плюс складывает или склеивает: "10" + 5', en: 'Lesson 6. Does plus add or glue: "10" + 5' }
+    { uz: '6-dars. Son va matn: nega "10" + 5 = 105', ru: 'Урок 6. Числа и текст: почему "10" + 5 = 105', en: 'Lesson 6. Numbers and text: why "10" + 5 = 105' }
   ],
   parts: [
     { screens: `{ id: 's1', code: 'HOOK', Comp: S1 },
@@ -65,7 +65,7 @@ Object.assign(C.s17.roles, { riddle: L3('"10" + 5  →  105', '"10" + 5  →  10
   e1: {
     eyebrow: { uz: 'Xulosa', ru: 'Итог', en: 'Summary' },
     ask: { uz: 'Uchta tur: string, number, boolean', ru: 'Три типа: string, number, boolean', en: 'Three types: string, number, boolean' },
-    next: { uz: "Keyingi dars: plyus qo'shadimi yoki yopishtiradimi", ru: 'Следующий урок: плюс складывает или склеивает', en: 'Next lesson: does plus add or glue' },
+    next: { uz: "Keyingi dars: son va matn", ru: 'Следующий урок: числа и текст', en: 'Next lesson: numbers and text' },
     roles: true,
     say: [
       { k: 'string', text: {

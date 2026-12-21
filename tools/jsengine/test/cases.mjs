@@ -354,5 +354,32 @@ export const THEMES = {
     { opts: { random: [0.5] }, code: c('let colors = ["tomato", "gold", "teal"];\nlet i = Math.floor(Math.random() * colors.length) - 1;\nconsole.log(colors[i]);') },
     { opts: { random: [0.05, 0.5] }, code: c('if (Math.random() < 0.1) {\n  console.log("Oltin");\n} else {\n  console.log("Oddiy");\n}\nif (Math.random() < 0.1) console.log("Oltin"); else console.log("Oddiy");') },
     { opts: { random: [0.5] }, code: c('let colors = ["tomato", "gold"];\nconsole.log(colors.length);\nconsole.log(colors[Math.floor(Math.random() * 3)]);') }
+  ],
+  'стрелочные функции для событий (урок React 12)': [
+    c('function buy(item) {\n  console.log(item + " sotib olindi");\n}\nconst f = () => buy("qilich");\nf();\nf();'),
+    c('function buy(item) {\n  console.log(item + " sotib olindi");\n}\nconst g = () => { buy("qalqon"); };\ng();\nconst h = function () { buy("kalit"); };\nh();'),
+    c('function buy(item) {\n  console.log(item + " sotib olindi");\n}\nconst a = () => buy();\na();\nconst b = () => buy;\nconsole.log(typeof b());\nconst d = buy("qilich");\nconsole.log(d);'),
+    c('function buy(item) {\n  console.log(item + " sotib olindi");\n}\nconst e = () => buy(qalqon);\ne();'),
+    c('function greet(name) {\n  console.log("Salom, " + name);\n}\nconst k = () => greet("Kodi");\nk({ type: "click" });\ngreet({ type: "click" });')
+  ],
+  'многоточие в массиве и объекте (урок React 20)': [
+    c('let heroes = ["Kodi", "Robo"];\nlet more = [...heroes, "Zap"];\nconsole.log(more.length, heroes.length);\nconsole.log(more[2]);'),
+    c('let heroes = [{ id: 1, name: "Kodi" }];\nlet nh = { id: 2, name: "Robo" };\nlet a = [...heroes, nh];\nlet b = [nh, ...heroes];\nconsole.log(a[1].name, b[0].name, a.length);'),
+    c('let heroes = ["Kodi"];\nlet n = [heroes, "Robo"];\nconsole.log(n.length, n[0].length);'),
+    c('let heroes = ["Kodi"];\nlet x = heroes.push("Robo");\nconsole.log(x);\nlet y = [...x];'),
+    c('let hero = { name: "Kodi", power: 90 };\nlet up = { ...hero, power: 95 };\nconsole.log(up.name, up.power, hero.power);'),
+    c('let a = [];\nlet b = [...a, ...a, 1];\nconsole.log(b.length);\nlet s = [..."ab"];\nconsole.log(s[1]);'),
+    c('let o = { a: { b: 1 } };\nlet z = [...o.a];'),
+    c('let k = null;\nlet m = { ...k, x: 1 };\nconsole.log(m.x);\nlet w = [...k];')
+  ],
+  'поиск: includes и toLowerCase (урок React 21)': [
+    c('console.log("Robo".includes("Ro"), "Bulut".includes("Ro"), "Robo".includes("ro"));'),
+    c('console.log("Kodi".includes(""), "".includes("Kodi"));'),
+    c('let heroes = [{ name: "Kodi" }, { name: "Robo" }, { name: "Uchqun" }];\nlet query = "UCH";\nlet a = heroes.filter((hero) => hero.name.includes(query));\nlet b = heroes.filter((hero) => hero.name.toLowerCase().includes(query.toLowerCase()));\nconsole.log(a.length, b.length, b[0].name);'),
+    c('let heroes = [{ name: "Kodi" }, { name: "Robo" }];\nlet query = "";\nconsole.log(heroes.filter((hero) => hero.name.includes(query)).length);\nconsole.log(heroes.filter((hero) => query.includes(hero.name)).length);'),
+    c('let heroes = [{ name: "Kodi" }];\nlet s = heroes.filter((hero) => { hero.name.includes("K"); });\nconsole.log(s.length);'),
+    c('let heroes = [{ name: "Kodi" }];\nlet s = heroes.filter((hero) => hero.includes("K"));'),
+    c('let heroes = [{ name: "Kodi" }];\nlet s = heroes.filter((hero) => heroes.name.includes("K"));'),
+    c('let heroes = [{ name: "Kodi" }];\nlet s = heroes.filter((hero) => hero.name.toLowerCase().includes("k").toLowerCase());')
   ]
 };

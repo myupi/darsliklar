@@ -8,17 +8,19 @@ import { fileURLToPath } from 'node:url';
 import { jsTopics, courseTopics } from './js-topics.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../..');
-const NAME = { html: 'HTML', css: 'CSS', bootstrap: 'Bootstrap', javascript: 'JavaScript', git: 'Git' };
+const NAME = { html: 'HTML', css: 'CSS', bootstrap: 'Bootstrap', javascript: 'JavaScript', git: 'Git', telegram: 'Telegram', react: 'React' };
 const JS_TOPICS = await jsTopics();
-const GIT_TOPICS = await courseTopics('git');   // «Git и GitHub» (13.12.2026) — как JavaScript: tNN.jsx по сквозному номеру темы
+const GIT_TOPICS = await courseTopics('git');
+const TG_TOPICS = await courseTopics('telegram');
+const RX_TOPICS = await courseTopics('react');   // React (19.12.2026) — как Git   // «Telegram-бот» (16.12.2026) — как Git   // «Git и GitHub» (13.12.2026) — как JavaScript: tNN.jsx по сквозному номеру темы
 const wantCourse = process.argv[2] || 'all';
 const want = process.argv[3] || 'all';
-for (const course of ['html', 'css', 'bootstrap', 'javascript', 'git'].filter((c) => wantCourse === 'all' || wantCourse === c)) {
+for (const course of ['html', 'css', 'bootstrap', 'javascript', 'git', 'telegram', 'react'].filter((c) => wantCourse === 'all' || wantCourse === c)) {
   const dir = join(here, course);
   if (!existsSync(dir)) continue;
   const byPart = course === 'html' || course === 'css' || course === 'bootstrap';   // HTML и CSS: тесты по частям урока, pNN.jsx (см. build.mjs)
-  const isJs = course === 'javascript' || course === 'git';
-  const TOP = course === 'git' ? GIT_TOPICS : JS_TOPICS;
+  const isJs = course === 'javascript' || course === 'git' || course === 'telegram' || course === 'react';
+  const TOP = course === 'git' ? GIT_TOPICS : course === 'telegram' ? TG_TOPICS : course === 'react' ? RX_TOPICS : JS_TOPICS;
   const files = readdirSync(dir).filter((f) => (isJs ? /^t\d\d\.jsx$/ : byPart ? /^p\d\d\.jsx$/ : /^l\d\d\.jsx$/).test(f)).filter((f) => want === 'all' || f === (isJs ? 't' : byPart ? 'p' : 'l') + want.padStart(2, '0') + '.jsx');
   for (const f of files) {
     const seqNo = +f.slice(1, 3);
@@ -39,7 +41,7 @@ const STEPS = [
     qa.expect(!!qa.q('.quiz-shell-check:disabled'), '«Tekshirish» платформы закрыта до выбора');
     await qa.click('.aq-opt[data-v="${pick}"]', 'вариант ${'ABCD'[pick]}');
     await qa.waitFor(() => qa.q('.quiz-shell-check:not(:disabled)'), 5000, '«Tekshirish» открылась (onReady)');
-    qa.expect(!qa.qa('.aq button').some((b) => !b.matches('.aq-opt') && !b.closest('.aq-doc')), 'своей кнопки у теста нет');
+    qa.expect(!qa.qa('.aq button').some((b) => !b.matches('.aq-opt, .wq-maxbtn') && !b.closest('.aq-doc')), 'своей кнопки у теста нет');
     await qa.click('.quiz-shell-check', 'Tekshirish');
     await qa.waitFor(() => qa.q('.aq-fb'), 5000, 'ответ засчитан');
     ${good

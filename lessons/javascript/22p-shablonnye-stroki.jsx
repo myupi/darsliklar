@@ -892,6 +892,16 @@ const ttsPlain = (s, lang) => {
   t = t.replace(/\bH (one|two|three|four|five|six)\b/g, (all, n) => 'h' + TTS_NUM[n])
     .replace(/\bH T M L\b/g, 'HTML').replace(/\bI M G\b/g, 'img').replace(/\bS R C\b/g, 'src')
     .replace(/\bU L\b/g, 'ul').replace(/\bO L\b/g, 'ol').replace(/\bL I\b/g, 'li');
+  // 15.12.2026: квадратные скобки кода (inv[1], team[i].name, NodeList []) сервис озвучки принимает за теги эмоций
+  // и не озвучивает реплику — в голос они уходят словами, на экране код прежний.
+  if (/[\[\]]/.test(t)) {
+    const QB = { uz: [' kvadrat qavsda ', "bo'sh kvadrat qavs", ' nuqta '], ru: [', в квадратных скобках ', 'пустые квадратные скобки', ' точка '], en: [', in square brackets ', 'empty square brackets', ' dot '] }[lang] || [' ', '', ' '];
+    for (let k = 0; k < 3 && /\[[^\[\]]*\]/.test(t); k += 1) {
+      t = t.replace(/\[\s*\]/g, ' ' + QB[1] + ' ').replace(/\[([^\[\]]+)\](?=\.[A-Za-z_])\./g, (all, x) => QB[0] + x.trim() + QB[2])
+        .replace(/\[([^\[\]]+)\]/g, (all, x) => QB[0] + x.trim() + ' ');
+    }
+    t = t.replace(/[\[\]]/g, ' ').replace(/ ,/g, ',');
+  }
   // 25.11.2026 (v4 turbo): узбекское «HTML» — как в разборе «Голос Коди» (имя файла index.html не трогаем).
   if (lang === 'uz') t = t.replace(/(^|[^.\w/<])HTML(?![\w.])/gi, '$1eych-ti-em-el');
   // 09.12.2026: ☰ — словами («кнопка ☰» → «кнопка меню»), эмодзи — прочь (swapTtsSymbols в tools/build-canon.mjs).
@@ -7228,7 +7238,7 @@ const C = {
     ask: L3("Qahramon kartasini chiqaring", 'Выведи карточку героя', 'Print the hero card'),
     ok: L3("Ura! Karta tayyor!", 'Ура! Карточка готова!', 'Hooray! The card is ready!'),
     hints: [
-      L3("Kerak: console.log, teskari qo'shtirnoq va uchta ${}.", 'Нужно: console.log, обратные кавычки и три ${}.', 'You need: console.log, backticks and three ${}.'),
+      L3("Kerak: console.log, teskari qo'shtirnoq va uchta joy, har birida dollar belgisi va jingalak qavslar.", 'Нужно: console.log, обратные кавычки и три места, в каждом знак доллара и фигурные скобки.', 'You need: console.log, backticks and three places, each with a dollar sign and curly braces.'),
       L3("Qavslarga hero.name, hero.level va hero.coins ni qo'ying, oralarida matn.", 'В скобки поставь hero.name, hero.level и hero.coins, между ними текст.', 'Put hero.name, hero.level and hero.coins in the braces, with text between them.'),
       L3("Namunani to'ldiring.", 'Дополни образец.', 'Fill in the example.')
     ],

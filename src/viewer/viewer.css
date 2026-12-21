@@ -604,3 +604,5 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .cmp-slide-card.is-js .cmp-slide-list { font-size: 1.32cqw; line-height: 1.42; }
 .cmp-slide-card.is-js .cmp-slide-list li { margin: .45cqw 0; }
 .cmp-slide-card.is-js .cmp-tag { white-space: normal; }
+/* Листание слайдов в панели управления (не только в двух окнах), 12.12.2026. */
+.dual-nav.is-inline { position: static; transform: none; padding: 0; border: 0; background: none; box-shadow: none; }

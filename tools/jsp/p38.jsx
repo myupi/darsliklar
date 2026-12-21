@@ -207,7 +207,7 @@ const C = {
     ask: L3("Qahramon kartasini chiqaring", 'Выведи карточку героя', 'Print the hero card'),
     ok: L3("Ura! Karta tayyor!", 'Ура! Карточка готова!', 'Hooray! The card is ready!'),
     hints: [
-      L3("Kerak: console.log, teskari qo'shtirnoq va uchta ${}.", 'Нужно: console.log, обратные кавычки и три ${}.', 'You need: console.log, backticks and three ${}.'),
+      L3("Kerak: console.log, teskari qo'shtirnoq va uchta joy, har birida dollar belgisi va jingalak qavslar.", 'Нужно: console.log, обратные кавычки и три места, в каждом знак доллара и фигурные скобки.', 'You need: console.log, backticks and three places, each with a dollar sign and curly braces.'),
       L3("Qavslarga hero.name, hero.level va hero.coins ni qo'ying, oralarida matn.", 'В скобки поставь hero.name, hero.level и hero.coins, между ними текст.', 'Put hero.name, hero.level and hero.coins in the braces, with text between them.'),
       L3("Namunani to'ldiring.", 'Дополни образец.', 'Fill in the example.')
     ],
