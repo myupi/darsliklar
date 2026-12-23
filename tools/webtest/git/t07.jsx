@@ -46,7 +46,7 @@ const QS = [
     w: 'repo', pre: ['git switch -c menyu', '#ed:menu', 'git add .', 'git commit -m "Add menu"', 'git switch main'], graph: true,
     uz: { ctx: "Menyu menyu branchida saqlangan.", q: "main'ga qaytgach, papkadagi index.html'da menyu bormi?",
       opts: ["Ha, menyu endi doim papkada turadi", "Menyu butunlay o'chib ketdi, qaytmaydi", "index.html fayli bo'sh qoldi", "Yo'q: menyu menyu branchida kutib turibdi"],
-      ok: "Xuddi shunday! switch papkani tanlangan branchdagidek qiladi. Menyu yo'qolmadi — switch menyu uni qaytaradi.", hint: "main'da Add menu commiti bormi? switch papkani qaysi branchga moslaydi?", alt: "main'ga qaytish" },
+      ok: "Xuddi shunday! Menyu yo'qolmadi: git switch menyu uni papkaga qaytaradi.", hint: "main'da Add menu commiti bormi? switch papkani qaysi branchga moslaydi?", alt: "main'ga qaytish" },
     ru: { ctx: 'Меню сохранено в ветке menyu.', q: "После возврата в main есть ли меню в index.html в папке?",
       opts: ["Да, теперь меню всегда в папке", "Меню удалилось навсегда, не вернётся", "Файл index.html стал пустым", "Нет: меню ждёт в ветке menyu"],
       ok: 'Именно! switch делает папку такой, как в выбранной ветке. Меню не пропало — switch menyu его вернёт.', hint: 'Есть ли в main commit Add menu? Под какую ветку switch подстраивает папку?', alt: 'Возврат в main' },

@@ -207,3 +207,8 @@
 /* S8: ученик сам открывает ссылку Preview и возвращается к списку */
 .r28 .v14-back { position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 14px; background: #fff; border: 1px solid #E5E5E5; font-size: 12px; font-weight: 500; box-shadow: 0 2px 6px rgba(0, 0, 0, .08); }
 .r28 .v14-stage.is-act .v14-dlink.is-pv { cursor: pointer; }
+/* 23.12.2026: окно Vercel над вариантами ответа ниже — иначе нижний ряд вариантов уходил под панель (1366×657) */
+.r28 .kz-scene.gk-scene:has(> .gk-opts) > .gk-col.v14-wcol { min-height: 0; }
+@media (min-width: 760px) {
+  .r28 .kz-scene.gk-scene:has(> .gk-dots):has(> .gk-wide.v14-wcol):has(> .gk-opts) { grid-template-rows: auto minmax(230px, 1fr) auto; }
+}

@@ -18,7 +18,8 @@ const C = gkC(TX, {
   s7: { eyebrow: P('Tuzatamiz', 'Чиним', 'Fixing'), ask: P("To'g'ri tuzatishni tanlang", 'Выбери верное исправление', 'Choose the right fix'), askDone: P('Uchala sayt ochildi', 'Все три сайта открылись', 'All three sites opened'),
     right: [P("To'g'ri! index.html kichik harflar bilan yoziladi.", 'Верно! index.html — маленькими буквами.', 'Right! index.html in small letters.'), P("To'g'ri! Bosh sahifa nomi index.html bo'ladi.", 'Верно! Главная — index.html.', 'Right! The home page is index.html.'), P("To'g'ri! Endi stil ham ulandi.", 'Верно! Теперь и оформление подключилось.', 'Right! Now the style is linked too.')] },
   s8: { eyebrow: P('Nashr', 'Публикация', 'Publishing'), ask: P("Yangilik qo'shing va uni internetda chiqaring", 'Добавь новинку и опубликуй её', 'Add something new and publish it'), askDone: P('Sayt internetda yangilandi', 'Сайт обновился в интернете', 'The site is updated online') },
-  e1: { eyebrow: P('Xulosa', 'Итог', 'Summary'), eyebrowNext: TX.e1.eyebrow }
+  e1: { eyebrow: P('Xulosa', 'Итог', 'Summary'), eyebrowNext: TX.e1.eyebrow,
+    roles: [P('Settings → Pages', 'Settings → Pages', 'Settings → Pages'), P('main va bosh papka', 'main и главная папка', 'main and the top folder'), P('index.html — bosh sahifa', 'index.html — главная страница', 'index.html: the home page'), P('yangilash — push', 'обновить — push', 'to update: push')] }
 });
 const URL0 = 'https://github.com/kodi/sayt.git';
 const LAB = { live: TX.ui.live, building: TX.ui.building };
@@ -111,12 +112,16 @@ function S6Detective({ p }) {
     </GkLayout>
   );
 }
-const PSite = ({ term, ph, comp }) => (
-  <div className="gk-col">
-    {comp && !ph.ran ? <><span className="g11-lab">{gkL(P('Kompyuterda', 'На компьютере', 'On the computer'))}</span><GPage files={gkSiteFiles(term.S)} url="sayt/index.html" h={150} /></> : null}
-    {ph.ran ? <><span className="g11-lab">{gkL(P('Internetda', 'В интернете', 'Online'))}</span><GPagesSite S={term.S} h={150} /></> : null}
-  </div>
-);
+// 23.12.2026: подпись выводилась объектом трёх языков (gkL вместо pick) — урок падал на первом же раунде S5.
+const PSite = ({ term, ph, comp }) => {
+  const pick = usePick();
+  return (
+    <div className="gk-col">
+      {comp && !ph.ran ? <><span className="g11-lab">{pick(P('Kompyuterda', 'На компьютере', 'On the computer'))}</span><GPage files={gkSiteFiles(term.S)} url="sayt/index.html" h={150} /></> : null}
+      {ph.ran ? <><span className="g11-lab">{pick(P('Internetda', 'В интернете', 'Online'))}</span><GPagesSite S={term.S} h={150} /></> : null}
+    </div>
+  );
+};
 const S8_N = (S) => gkHubCount(S, 'sayt');
 let S8_0 = 0;
 let S8_IDX = '';

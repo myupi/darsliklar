@@ -76,7 +76,7 @@ const TX = {
     "en": "There’s the site folder. We go inside and look at the history: every commit is there, just like at home."
    },
    {
-    "uz": "Diqqat: GitHub manzili ham o'zi saqlangan, origin allaqachon bor. remote add shart emas.",
+    "uz": "Diqqat qiling: GitHub manzili ham o'zi saqlangan, origin allaqachon bor. remote add shart emas.",
     "ru": "Внимание: адрес GitHub тоже сохранился сам, origin уже есть. remote add не нужен.",
     "en": "Note: the GitHub address was saved automatically too; origin is already there. No need for remote add."
    }
@@ -140,6 +140,29 @@ const TX = {
     "ru": "Не так: на GitHub есть commit, которого у тебя ещё нет. Чтобы его не потерять, Git push не примет.",
     "en": "Not quite: GitHub has a commit you don’t have yet. So it isn’t lost, Git won’t accept the push."
    }
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "clone hamma narsani oladi. GitHub manzilini ham olarmikan?",
+     "ru": "clone забирает всё. А адрес GitHub он тоже запоминает?",
+     "en": "clone takes everything. Does it also remember the GitHub address?"
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Yangilik GitHub'da turibdi. Uni uyga kim olib keladi?",
+     "ru": "Новинка лежит на GitHub. Кто принесёт её домой?",
+     "en": "The new part is on GitHub. Who brings it home?"
+    }
+   ],
+   "R3": [
+    {
+     "uz": "GitHub'da uydagi kompyuterda yo'q commit bor.",
+     "ru": "На GitHub есть commit, которого дома нет.",
+     "en": "GitHub has a commit that home does not have."
+    }
+   ]
   }
  },
  "s4": {
@@ -215,16 +238,28 @@ const TX = {
   },
   "why": {
    "pullLast": {
-    "uz": "push qabul qilinmadi: pull eng oxirida qolib ketibdi. U boshida bo'lishi kerak.",
-    "ru": "push не приняли: pull оказался в самом конце. Он должен быть в начале.",
-    "en": "The push wasn’t accepted: pull ended up at the very end. It should come first."
+    "uz": "Ish kunini pull bilan boshlaymiz: oldin yangilikni olamiz, keyin o'zgartiramiz.",
+    "ru": "День начинают с pull: сначала забираем новое, потом меняем.",
+    "en": "Start the day with pull: first get the new changes, then make yours."
    },
    "pushBeforeCommit": {
     "uz": "push saqlashdan oldin ishladi: yuboradigan narsa yo'q edi.",
     "ru": "push сработал до сохранения: отправлять было нечего.",
     "en": "push ran before saving: there was nothing to send."
    }
-  }
+  },
+  "hints": [
+   {
+    "uz": "Kecha boshqa kompyuterda ishlagan bo'lsak, kunni nimadan boshlaymiz?",
+    "ru": "Если вчера работали на другом компьютере, с чего начать день?",
+    "en": "If we worked on another computer yesterday, how do we start the day?"
+   },
+   {
+    "uz": "pull, o'zgarish, add, commit, push.",
+    "ru": "pull, правка, add, commit, push.",
+    "en": "pull, the change, add, commit, push."
+   }
+  ]
  },
  "s7": {
   "say": {
@@ -253,7 +288,7 @@ const TX = {
  "s8": {
   "say": {
    "uz": "Endi o'zingiz: maktab kompyuterida saytni oling. Pastdagi tugma bilan yangilik qo'shing, masalan Yangilik qo'shish: u index.html fayliga yoziladi. Uni saqlab, yuboring va Sign out qiling. Keyin uyga qaytib, yangilikni olib keling.",
-   "ru": "Теперь сам: на школьном компьютере скачай сайт. Добавь новинку кнопкой внизу, например «Добавить новость»: она запишется в index.html. Сохрани, отправь и сделай Sign out. Потом вернись домой и забери новинку.",
+   "ru": "Теперь твоя очередь: на школьном компьютере скачай сайт. Добавь новинку кнопкой внизу, например «Добавить новость»: она запишется в index.html. Сохрани, отправь и сделай Sign out. Потом вернись домой и забери новинку.",
    "en": "Now on your own: get the site on the school computer. Add something with a button below, for example Add news: it goes into index.html. Save it, send it and sign out. Then go home and bring the update over."
   },
   "check": [
@@ -282,7 +317,19 @@ const TX = {
    "uz": "Ajoyib! Endi saytingiz ustida istalgan kompyuterda ishlay olasiz.",
    "ru": "Отлично! Теперь ты можешь работать над сайтом на любом компьютере.",
    "en": "Great! Now you can work on your site from any computer."
-  }
+  },
+  "hints": [
+   {
+    "uz": "Maktab kompyuterida sayt hali yo'q. Uni qaysi buyruq olib keladi?",
+    "ru": "На школьном компьютере сайта ещё нет. Какая команда его скачает?",
+    "en": "The school computer has no site yet. Which command downloads it?"
+   },
+   {
+    "uz": "Maktabda clone, cd, yangilik, add, commit, push. Uyda esa pull.",
+    "ru": "В школе clone, cd, новинка, add, commit, push. А дома pull.",
+    "en": "At school: clone, cd, something new, add, commit, push. At home: pull."
+   }
+  ]
  },
  "e2": {
   "say": [

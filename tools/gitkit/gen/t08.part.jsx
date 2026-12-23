@@ -130,6 +130,29 @@ const TX = {
     "ru": "Не так: Git не удаляет не слитую ветку. Он защищает твою работу.",
     "en": "Not quite: Git won’t delete a branch that hasn’t been merged. It protects your work."
    }
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "merge branchni siz turgan joyga olib keladi. Hozir qayerdasiz?",
+     "ru": "merge приносит ветку туда, где ты стоишь. А где ты сейчас?",
+     "en": "merge brings a branch to where you are. And where are you now?"
+    }
+   ],
+   "R2": [
+    {
+     "uz": "merge branchlarni birlashtiradi, lekin o'chirmaydi.",
+     "ru": "merge соединяет ветки, но не удаляет их.",
+     "en": "merge joins branches but doesn't delete them."
+    }
+   ],
+   "R3": [
+    {
+     "uz": "Kichik -d faqat birlashtirilgan branchni o'chiradi.",
+     "ru": "Маленькая -d удаляет только слитую ветку.",
+     "en": "The small -d deletes only a merged branch."
+    }
+   ]
   }
  },
  "s4": {
@@ -195,7 +218,19 @@ const TX = {
     "ru": "merge написали, ещё стоя на katta-sarlavha: приносить нечего.",
     "en": "merge ran while still on katta-sarlavha: nothing to bring in."
    }
-  }
+  },
+  "hints": [
+   {
+    "uz": "Branchni qabul qilish uchun qayerda turish kerak?",
+    "ru": "Где нужно стоять, чтобы принять ветку?",
+    "en": "Where do you need to be to receive the branch?"
+   },
+   {
+    "uz": "Oldin main'ga o'tamiz, keyin birlashtiramiz, undan keyin branchni o'chiramiz.",
+    "ru": "Сначала перейти на main, потом слить, после этого удалить ветку.",
+    "en": "First switch to main, then merge, and after that delete the branch."
+   }
+  ]
  },
  "s6": {
   "say": {
@@ -224,7 +259,7 @@ const TX = {
  "s7": {
   "say": {
    "uz": "Endi o'zingiz! Siz katta-tugma degan tayyor branch ustidasiz: unda tugma kattaroq. Uni ishlab turgan saytga olib keling va branchni o'chiring.",
-   "ru": "Теперь сам! Ты на готовой ветке katta-tugma: в ней кнопка больше. Принеси её на рабочий сайт и удали ветку.",
+   "ru": "Теперь твоя очередь! Ты на готовой ветке katta-tugma: в ней кнопка больше. Принеси её на рабочий сайт и удали ветку.",
    "en": "Now on your own! You’re on a ready branch called katta-tugma: the button is bigger there. Bring it onto the working site and delete the branch."
   },
   "check": [
@@ -248,7 +283,19 @@ const TX = {
    "uz": "Ajoyib! Tajribangiz endi asosiy saytda.",
    "ru": "Отлично! Твой эксперимент теперь на основном сайте.",
    "en": "Great! Your experiment is now on the main site."
-  }
+  },
+  "hints": [
+   {
+    "uz": "Siz katta-tugma ustidasiz. Uni esa main qabul qilishi kerak.",
+    "ru": "Ты на katta-tugma. А принять её должен main.",
+    "en": "You are on katta-tugma. But main has to receive it."
+   },
+   {
+    "uz": "Oldin main'ga o'ting, keyin merge, oxirida branch -d.",
+    "ru": "Сначала перейди на main, потом merge, в конце branch -d.",
+    "en": "First switch to main, then merge, and branch -d at the end."
+   }
+  ]
  },
  "s8": {
   "say": {

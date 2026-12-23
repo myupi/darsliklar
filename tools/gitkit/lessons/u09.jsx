@@ -13,12 +13,12 @@ const C = gkC(TX, {
   s3: { eyebrow: P("Nima bo'ladi?", 'Что будет?', 'What happens?'), askDone: P("Konfliktni to'g'ri tushundingiz", 'Конфликт понят верно', 'You understood the conflict'),
     right: [P("To'g'ri!", 'Верно!', 'Right!'), P('Barakalla!', 'Молодец!', 'Well done!'), P("Zo'r!", 'Здорово!', 'Great!')] },
   s4: { eyebrow: P('Tugma bilan', 'Кнопкой', 'With a button'), askDone: P('Konflikt hal qilindi', 'Конфликт решён', 'The conflict is solved'),
-    hints: [P("Qaysi versiya kerak: tepadagi hozirgimi, pastdagi kelayotganmi?", 'Какая версия нужна: верхняя текущая или нижняя пришедшая?', 'Which version do we need: the current one on top or the incoming one below?'), P('Kodi olami pastda, kelayotgan versiyada: Accept Incoming Change.', '«Kodi olami» внизу, в пришедшей версии: Accept Incoming Change.', '«Kodi olami» is below, in the incoming version: Accept Incoming Change.')] },
+    hints: [P("Qaysi versiya kerak: tepadagi hozirgimi, pastdagi kelayotganmi?", 'Какая версия нужна: верхняя текущая или нижняя входящая?', 'Which version do we need: the current one on top or the incoming one below?'), P('Kodi olami pastda, kelayotgan versiyada: Accept Incoming Change.', '«Мир Коди» внизу, во входящей версии: Accept Incoming Change.', "“Kodi's world” is below, in the incoming version: Accept Incoming Change.")] },
   s5: { eyebrow: P('Yakunlaymiz', 'Завершаем', 'Finishing'), askDone: P('Birlashtirish yakunlandi', 'Слияние завершено', 'The merge is finished'),
     hints: [P("Fayl hal qilindi. Gitga buni qaysi buyruq aytadi?", 'Файл решён. Какая команда скажет это Git?', 'The file is solved. Which command tells Git?'), P('git add index.html, keyin git commit -m "Merge sarlavha".', 'git add index.html, потом git commit -m "Merge sarlavha".', 'git add index.html, then git commit -m "Merge sarlavha".')],
     right: [P("To'g'ri! Fayl hal qilindi deb belgilandi.", 'Верно! Файл отмечен как решённый.', 'Right! The file is marked as solved.'), TX.s5.right] },
   s6: { eyebrow: P("Qo'lda", 'Руками', 'By hand'), ask: P("Ortiqcha qatorlarni bosib o'chiring", 'Нажми лишние строки, чтобы удалить', 'Tap the extra lines to delete them'), askDone: P('Bitta kerakli qator qoldi', 'Осталась одна нужная строка', 'One needed line is left'),
-    hints: [P("Uchta belgi qatori va eski nom ortiqcha.", 'Лишние — три строки меток и старое название.', 'The extras are the three marker lines and the old name.'), P("Uchta belgi qatorini va Robotlar klubi qatorini bosing.", 'Нажми три строки меток и строку Robotlar klubi.', 'Tap the three marker lines and the Robotlar klubi line.')] },
+    hints: [P("Uchta belgi qatori va eski nom ortiqcha.", 'Лишние — три строки меток и старое название.', 'The extras are the three marker lines and the old name.'), P("Uchta belgi qatorini va Robotlar klubi qatorini bosing.", 'Нажми три строки меток и строку «Клуб роботов».', 'Tap the three marker lines and the “Robot club” line.')] },
   s7: { eyebrow: P('Tuzatamiz', 'Чиним', 'Fixing'), askDone: P('Hammasi joyida', 'Всё на месте', 'All in place'),
     why: { below: P("Bu qator to'g'ri. Muammo tepada.", 'Эта строка верная. Проблема выше.', 'This line is fine. The problem is above.'), fine: P("Bu qator kerak. Ortiqchasini toping.", 'Эта строка нужна. Найди лишнюю.', 'This line is needed. Find the extra one.') } },
   s8: { eyebrow: P('Konflikt', 'Свой конфликт', 'Your conflict'), ask: P("Rang konfliktini oxirigacha hal qiling", 'Реши конфликт цвета до конца', 'Solve the colour conflict to the end'), askDone: P('Konflikt yakunlandi', 'Конфликт завершён', 'The conflict is finished'),
@@ -62,7 +62,7 @@ function whyEnd(line, res) {
   const t = String(line || '').trim();
   if (!t) return null;
   if (GK_CYR.test(t)) return P('Klaviatura ruschada qolibdi: lotin harflari bilan yozing.', 'Раскладка русская: пиши латиницей.', 'The keyboard is in Russian: type in Latin letters.');
-  if (/^git\S/i.test(t) || /^git\s+(add|commit)\S/i.test(t)) return P("So'zlar orasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.');
+  if (/^git\S/i.test(t) || /^git\s+(add|commit)\S/i.test(t)) return P("So'zlar o'rtasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.');
   if (res.r && res.r.editor) return 'noM';
   if (res.r && res.r.unmerged) return 'commitFirst';
   if (res.out.some((o) => /did not match/.test(o.t))) return P("Bunday fayl yo'q. Nomini tekshiring: index.html.", 'Такого файла нет. Проверь имя: index.html.', 'No such file. Check the name: index.html.');
@@ -80,7 +80,7 @@ const SCREENS = gkScreens([
   { id: 's3', code: 'PREDICT', kind: 'predict', log: 'predict-conflict', view: (term, ph) => <TP term={term} typed={ph.typed} page={false} conf={gkConfOf(fileL(term.S, 'index.html')) ? <Sd term={term} from={6} to={13} /> : <GGraph R={R_(term.S)} small />} />,
     rounds: [
       { init: W(CONF), a: 1, q: P('Qaysi qator main versiyasi?', 'Какая строка — версия main?', 'Which line is the main version?'),
-        opts: [P('======= va >>>>>>> orasida', 'Между ======= и >>>>>>>', 'Between ======= and >>>>>>>'), P('<<<<<<< HEAD va ======= orasida', 'Между <<<<<<< HEAD и =======', 'Between <<<<<<< HEAD and ======='), P('Ikkalasi', 'Обе', 'Both'), P('Hech biri', 'Ни одна', 'Neither')] },
+        opts: [P("======= va >>>>>>> o'rtasida", 'Между ======= и >>>>>>>', 'Between ======= and >>>>>>>'), P("<<<<<<< HEAD va ======= o'rtasida", 'Между <<<<<<< HEAD и =======', 'Between <<<<<<< HEAD and ======='), P('Ikkalasi', 'Обе', 'Both'), P('Hech biri', 'Ни одна', 'Neither')] },
       { init: W(CONF), a: 2, q: P("Belgilarni o'chirmasdan commit qilsak-chi?", 'А если сделать commit, не убрав метки?', 'What if we commit without removing the markers?'),
         opts: [P("Git ularni o'zi o'chiradi", 'Git сам их уберёт', 'Git removes them itself'), P('Sayt orqaga qaytadi', 'Сайт откатится', 'The site rolls back'), P('Belgilar saytga tushadi', 'Метки попадут на сайт', 'The markers end up on the site'), P('Hech narsa', 'Ничего', 'Nothing')] },
       { init: W(() => gkHist(gkBody('<footer>Kodi · 2026</footer>')(onBr(B0(), 'sarlavha', sub('index.html', '<h1>Salom!</h1>', '<h1>Kodi olami</h1>'), 'New title')), ['git add .', 'git commit -m "Add footer"']).S, '# main: futer · sarlavha: sarlavha'), cmd: 'git merge sarlavha -m "Merge"', a: 0,
@@ -109,7 +109,8 @@ const SCREENS = gkScreens([
       { init: () => ({ S: gkHist(RES(), ['git add index.html']).S, hist: [] }), lines: ['git commit'], bad: 0, sample: 'git commit -m "Merge sarlavha"', fix: (res, l, S) => !merging(S) && lastMerge(S) }
     ] },
   { id: 's8', code: 'CHECK', kind: 'own', log: 'own-conflict', init: () => { const S = RANG(); RANG_L = fileL(S, 'style.css'); return { S: S, hist: [{ k: 'out', t: '# CONFLICT: style.css', c: 'd' }] }; }, sample: 'git commit -m "Merge rang"',
-    actions: [{ label: P('Qaytarish', 'Вернуть', 'Undo'), act: (S) => (RANG_L ? gkEdit(S, 'style.css', RANG_L) : S) }],
+    // слияние закончили не тем цветом: конфликта больше нет, выбрать заново можно только с начала
+    dead: (S) => (!merging(S) && lastMerge(S) && !fileL(S, 'style.css').some((x) => /green/.test(x)) ? P("Mijoz yashil rangni so'ragan edi, birlashtirish esa boshqa rang bilan tugadi. «Qaytadan» tugmasini bosing va Accept Incoming Change'ni tanlang.", 'Клиент просил зелёный, а слияние закончилось с другим цветом. Нажми «Заново» и выбери Accept Incoming Change.', 'The client asked for green, but the merge ended with another colour. Press “Start again” and choose Accept Incoming Change.') : null),
     checks: [
       (S) => !gkHasMarks(fileL(S, 'style.css')),
       (S) => { const L = fileL(S, 'style.css'); return L.some((x) => /green/.test(x)) && !L.some((x) => /blue/.test(x)) && !gkHasMarks(L); },
@@ -117,7 +118,6 @@ const SCREENS = gkScreens([
       (S) => !merging(S) && lastMerge(S) && clean(S)
     ],
     why: (line, res, S0, S) => {
-      if (res.r && res.r.commit && fileL(S, 'style.css').some((x) => /blue/.test(x))) return P("Mijoz yashil rangni so'ragan edi. Faylni tuzatib, yangi commit qiling.", 'Клиент просил зелёный. Исправь файл и сделай новый commit.', 'The client asked for green. Fix the file and make a new commit.');
       const k = whyEnd(line, res); return k ? (typeof k === 'string' ? C.s5.why[k] : k) : null;
     },
     view: (term, f) => (

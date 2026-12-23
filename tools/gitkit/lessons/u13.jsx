@@ -25,7 +25,8 @@ const C = gkC(TX, {
   s7: { eyebrow: P('Tuzatamiz', 'Чиним', 'Fixing'), ask: P('Muammoli qatorni bosing', 'Нажми строку с проблемой', 'Tap the line with the problem'), askDone: P("Uchala so'rov joyida", 'Все три запроса в порядке', 'All three requests are fine'),
     why: Object.assign({}, TX.s7.why, { below: P("Bu qator hali ishlamadi. Muammo tepada.", 'Эта строка ещё не запускалась. Проблема выше.', "This line hasn't run yet. The problem is above.") }) },
   s8: { eyebrow: P("O'z so'rovingiz", 'Свой запрос', 'Your request'), ask: P("O'zgarishni so'rov orqali saytga qo'shing", 'Добавь правку на сайт через запрос', 'Add your change to the site through a request'), askDone: P("So'rov birlashtirildi", 'Запрос слит', 'The request is merged') },
-  e1: { eyebrow: P('Xulosa', 'Итог', 'Summary'), eyebrowNext: TX.e1.eyebrow }
+  e1: { eyebrow: P('Xulosa', 'Итог', 'Summary'), eyebrowNext: TX.e1.eyebrow,
+    roles: [P('branch va push', 'ветка и push', 'a branch and push'), P("Pull Request — so'rov", 'Pull Request — запрос', 'Pull Request: a request'), P("izoh → o'sha branchga commit", 'комментарий → commit в ту же ветку', 'a comment → a commit to the same branch'), P('Merge, keyin uyda pull', 'Merge, потом дома pull', 'Merge, then pull at home')] }
 });
 const URL0 = 'https://github.com/kodi/sayt.git';
 const R_ = (S) => { const x = gkRepoOf(S, GK_PP); return x ? x.R : null; };
@@ -149,6 +150,7 @@ const SCREENS = gkScreens([
         sample: 'git pull', goal: (res, l, S0, S) => locTip(S) === hubTip(S), why: (l, res) => whyPr(l, res, 2) }
     ] },
   { id: 's6', code: 'ORDER', kind: 'order', log: 'order-pr', init: () => gkHist(GAL(HOME()), ["# index.html o'zgardi", 'git add .']), ev: EV6,
+    first: 'git switch -c galereya',
     cards: ['# GitHub: Merge pull request', 'git push -u origin galereya', 'git switch -c galereya', 'git pull', '# GitHub: Create pull request', 'git commit -m "Add gallery"'],
     goal: (S, lines) => lines.join('|') === ['git switch -c galereya', 'git commit -m "Add gallery"', 'git push -u origin galereya', '# GitHub: Create pull request', '# GitHub: Merge pull request', 'git pull'].join('|'),
     why: (lines) => { const iPu = lines.indexOf('git push -u origin galereya'), iCr = lines.indexOf('# GitHub: Create pull request'), iM = lines.indexOf('# GitHub: Merge pull request'), iPl = lines.indexOf('git pull');

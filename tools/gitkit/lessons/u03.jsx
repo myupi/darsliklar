@@ -67,6 +67,10 @@ function whyCfg(round, line, res) {
   const t = String(line || '').trim();
   if (!t) return 'empty';
   if (GK_CYR.test(t.replace(/"[^"]*"/g, ''))) return 'cyr';
+  if (/^git[^\s]/i.test(t) || /^git\s+config\S/i.test(t)) return 'glued';
+  if (/^git\b/i.test(t) && !/^git\b/.test(t)) return GK_WHY.case;
+  if (res.r && res.r.near) return 'gitTypo';
+  if (!/^git\s+config\b/.test(t)) return null;
   const v = cfgVal(t);
   if (/^""$/.test(v) || (res.r && res.r.set && !v.replace(/"/g, '').trim())) return 'empty';
   if (round === 1 && res.r && res.r.tooMany) return 'noQuotes2';
@@ -83,7 +87,7 @@ function whyInit(line, res) {
   if (res.r && res.r.near) return 'typo';
   return null;
 }
-const homeInit = (line, S) => (/^\s*git\s+init\s*$/i.test(line) && S.cwd.join('/') !== GK_PP.join('/') && !gkRepoOf(S) ? 'wrongPlace' : null);
+const homeInit = (line, S) => (/^\s*git\s+init\s*$/.test(line) && S.cwd.join('/') !== GK_PP.join('/') && !gkRepoOf(S) ? 'wrongPlace' : null);
 const freshCfg = (S) => (S.cfg.def ? 'def' : S.cfg.email ? 'email' : S.cfg.name ? 'name' : null);
 
 const SCREENS = gkScreens([
@@ -123,7 +127,7 @@ const SCREENS = gkScreens([
     ] },
   { id: 's6', code: 'LEVEL-2', kind: 'fill', log: 'init-status-fill', view: (term, f) => <TTH term={term} f={f} />,
     rounds: [
-      { init: () => gkWorld({ cwd: DESK }), sample: 'cd sayt', guard: homeInit, undoMiss: true,
+      { init: () => gkWorld({ cwd: DESK }), sample: (S) => (S.cwd.join('/') === GK_PP.join('/') ? 'git init' : 'cd sayt'), guard: homeInit, undoMiss: true,
         goal: (res, l, S0, S) => !!sayt(S) && isGit(res, 'init'),
         wait: (res, l, S0, S) => (!res.code && res.cmd === 'cd' && S.cwd.join('/') === GK_PP.join('/') && !sayt(S) ? true : null),
         why: whyInit },

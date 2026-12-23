@@ -60,7 +60,7 @@ function AqPrompt({ L, rows }) {
 // главная кнопка, карточки, раздел цели, подвал. Страница рисуется в ширину 800 px (на телефоне — 390 px, мобильная
 // версия, 480 px) и уменьшается под окно, как в уроках; сайт виден целиком, без прокрутки внутри окна.
 // site: { title, em, nav: [3], badge, sub, cta, cards: [{ ic, h, p }], goal: { h, fields: [], btn } | null, foot, noFoot, focus, c, c2, bg }
-function AqBrowser({ title, children, phone, compact, innerRef, style }) {
+function AqBrowser({ title, children, phone, compact, innerRef, style, url }) {   // url — адрес строки (тесты React: localhost:5173); без него — index.html
   return (
     <div ref={innerRef} style={style} className={'aq-br' + (phone ? ' is-phone' : '') + (compact ? ' is-compact' : '')}>
       <div className="aq-br-bar">
@@ -68,7 +68,7 @@ function AqBrowser({ title, children, phone, compact, innerRef, style }) {
         <i className="aq-br-plus" />
         <span className="aq-br-win"><i className="aq-w-min" /><i className="aq-w-max" /><i className="aq-br-x" /></span>
       </div>
-      <div className="aq-br-tool"><span className="aq-br-ar">‹ ›</span><span className="aq-br-url"><i className="aq-br-lock" />index.html</span></div>
+      <div className="aq-br-tool"><span className="aq-br-ar">‹ ›</span><span className="aq-br-url"><i className="aq-br-lock" />{url || 'index.html'}</span></div>
       <div className="aq-br-body">{children}</div>
     </div>
   );
@@ -716,7 +716,7 @@ function GqTerm({ lines, L, fresh, hl }) {
 // Граф: { c: [{ m, lane, par: [номер] }], br: [{ n, at, lane }], head } — main (полоса 0) внизу, старые коммиты слева.
 function GqGraph({ g, L, title, hl }) {
   const lanes = Math.max(1, ...g.c.map((x) => x.lane + 1));
-  const W = 98, H = 50, padX = 52, top = 30;
+  const W = g.c.length > 4 ? 90 : 98, H = 50, padX = g.c.length > 4 ? 46 : 52, top = 30; // пять commit — плотнее: на телефоне 360 px граф был мельче 0.6
   const w = padX * 2 + Math.max(0, g.c.length - 1) * W + 40;
   const h = top + lanes * H + 4;
   const X = (i) => padX + i * W; const Y = (lane) => top + (lanes - 1 - lane) * H + 10;
@@ -825,13 +825,15 @@ function GqVis({ q, L, ok }) {
     const f = aqFree(box.current); const el = inner.current;
     if (!f || !el) return;
     const parts = el.children.length;
-    el.style.zoom = '1'; el.style.setProperty('--gqz', '1'); el.removeAttribute('data-row'); el.removeAttribute('data-solo');
+    el.style.zoom = '1'; el.style.setProperty('--gqz', '1'); el.removeAttribute('data-row'); el.removeAttribute('data-solo'); el.removeAttribute('data-tight');
     el.querySelectorAll('.gq-term-b, .gq-ed-b, .gq-br-b').forEach((b) => { b.style.maxHeight = ''; b.scrollTop = 0; });
     if (parts > 1 && f.width >= 600) el.setAttribute('data-row', '');
     const fit = () => Math.min((f.free - 4) / Math.max(1, el.scrollHeight), f.width / Math.max(1, el.scrollWidth));
     let z = fit();
     // телефон, после ответа тесно: второстепенная часть (граф, окно) прячется — главное (терминал) остаётся читаемым
     if (z < 0.62 && parts > 1 && !el.hasAttribute('data-row')) { el.setAttribute('data-solo', ''); z = fit(); }
+    // тесно — прячем заголовок карточки («История»): граф остаётся читаемым (23.12.2026)
+    if (z < 0.64) { el.setAttribute('data-tight', ''); z = fit(); }
     // Не мельче 0.6 (после ответа на телефоне картинка ужималась до 0.45): вместо этого самая высокая часть показывает
     // свой кусок — терминал конец (там ответ), файл — помеченную строку, окно сайта — верх.
     if (z < 0.6) {
@@ -872,6 +874,9 @@ function gqAutoVis(list) {
 const GQ_CSS = `
 .gq-vis { width: 100%; display: flex; justify-content: center; min-height: 0; }
 .gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; padding: 8px 10px 12px; --gqr: calc(12px / var(--gqz, 1)); }
+/* тесное место на телефоне: карточка графа без заголовка */
+.gq-in[data-tight] .gq-graph .gq-card-h { display: none; }
+.gq-in[data-tight] .gq-graph { padding-top: 4px; padding-bottom: 4px; }
 /* углы окон на экране всегда 12 px, как у вариантов (картинка ужимается zoom'ом); тень короткая — её не обрезает рамка картинки теста (17.12.2026) */
 .gq-term, .gq-card, .gq-ed, .gq-br { border-radius: var(--gqr) !important; box-shadow: 0 3px 10px rgba(15, 23, 42, .10) !important; }
 .gq-in > .gq-term, .gq-in > .gq-br, .gq-in > .gq-ed { max-width: 540px; }
@@ -958,16 +963,16 @@ const GQ_CSS = `
 // Верные ответы: D, A, C, B, D. Ответы терминала — настоящие (node tools/webtest/gitcheck.mjs 4).
 const SLUG = 'pervyj-kommit';
 const QS = [
-  { id: 'git-02q2t1', target: 'git-02q2', ptype: 'Git', hl: { t: ['git add style.css'] }, tag: 'add-one', correct: 3, mono: true,
+  { id: 'git-02q2t1', target: 'git-02q2', ptype: 'Git', hl: { t: ['Changes to be committed:'] }, tag: 'add-one', correct: 3, mono: true,
     w: 'repo', pre: ['#ed:menu', '#ed:colour'], run: ['git add style.css', 'git status'],
     opts: ['index.html', 'ikkalasi', 'hech biri', 'style.css'],
-    uz: { ctx: "Kodi ikki faylni o'zgartirdi, lekin faqat bittasini git add qildi.", q: "Faqat style.css add qilindi. Commit'ga qaysi fayl kiradi?",
+    uz: { ctx: "Kodi menyu qo'shdi va rangni almashtirdi.", q: "Ikki fayl o'zgardi, git add esa bittasiga qilindi. Commit'ga nima kiradi?",
       opts: ['index.html', 'Ikkalasi ham', 'Hech biri', 'style.css'],
       ok: "To'g'ri! Commit faqat tayyorlovdagini saqlaydi. Yashil «to be committed» ostida faqat style.css turibdi.", hint: "status'dagi ikki qismga qarang: «to be committed» ostida nima bor?", alt: "Bitta fayl add qilingandan keyingi status" },
-    ru: { ctx: 'Коди изменил два файла, но сделал git add только одному.', q: "git add сделан только style.css. Какой файл попадёт в commit?",
+    ru: { ctx: 'Коди добавил меню и поменял цвет.', q: "Изменились два файла, а git add сделан одному. Что попадёт в commit?",
       opts: ['index.html', 'Оба', 'Ни один', 'style.css'],
       ok: 'Верно! Commit сохраняет только подготовленное. Под зелёным «to be committed» — только style.css.', hint: 'Посмотри на две части status: что стоит под «to be committed»?', alt: 'status после add одного файла' },
-    en: { ctx: 'Kodi changed two files but ran git add on only one.', q: "Only style.css was added. Which file goes into the commit?",
+    en: { ctx: 'Kodi added a menu and changed the colour.', q: "Two files changed, but git add was run on one. What goes into the commit?",
       opts: ['index.html', 'Both', 'Neither', 'style.css'],
       ok: 'Right! A commit saves only what’s staged. Under the green “to be committed” there is only style.css.', hint: 'Look at the two parts of status: what is under “to be committed”?', alt: 'status after adding one file' } },
   { id: 'git-02q2t2', target: 'git-02q2', ptype: 'Git', tag: 'add-all', correct: 0, mono: true,

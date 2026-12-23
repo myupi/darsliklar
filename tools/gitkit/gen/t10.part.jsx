@@ -107,7 +107,7 @@ const TX = {
  "s2": {
   "say": {
    "uz": "Endi o'zingiz: GitHub saytida sayt degan repozitoriy yarating. Ko'rsatkich qayerni bosishni ko'rsatadi.",
-   "ru": "Теперь сам: создай на GitHub репозиторий sayt. Указатель покажет, куда нажать.",
+   "ru": "Теперь твоя очередь: создай на GitHub репозиторий sayt. Указатель покажет, куда нажать.",
    "en": "Now on your own: create a repository called sayt on GitHub. The pointer will show you where to tap."
   },
   "why": {
@@ -174,6 +174,29 @@ const TX = {
     "ru": "Не так: origin — короткое имя адреса GitHub.",
     "en": "Not quite: origin is the short name of the GitHub address."
    }
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "push faqat commit'larni yuboradi. Bu o'zgarish commit qilinganmi?",
+     "ru": "push отправляет только commit. А эта правка сохранена в commit?",
+     "en": "push sends only commits. Is this change in a commit?"
+    }
+   ],
+   "R2": [
+    {
+     "uz": "-u qayerga yuborishni eslab qolgan.",
+     "ru": "-u уже запомнил, куда отправлять.",
+     "en": "-u has already remembered where to send."
+    }
+   ],
+   "R3": [
+    {
+     "uz": "git remote add origin'dan keyin nima yozgan edik?",
+     "ru": "Что мы писали после git remote add origin?",
+     "en": "What did we type after git remote add origin?"
+    }
+   ]
   }
  },
  "s5": {
@@ -244,7 +267,19 @@ const TX = {
     "ru": "commit сработал при пустой подготовке.",
     "en": "commit ran while staging was empty."
    }
-  }
+  },
+  "hints": [
+   {
+    "uz": "push commit'ni yuboradi. Demak, oldin u paydo bo'lishi kerak.",
+    "ru": "push отправляет commit. Значит, сначала он должен появиться.",
+    "en": "push sends a commit. So the commit has to appear first."
+   },
+   {
+    "uz": "O'zgarish, add, commit, push.",
+    "ru": "Правка, add, commit, push.",
+    "en": "The change, add, commit, push."
+   }
+  ]
  },
  "s7": {
   "say": {
@@ -273,7 +308,7 @@ const TX = {
  "s8": {
   "say": {
    "uz": "Endi o'zingiz: pastdagi tugmalardan birini bosing, masalan Yangilik qo'shish: u index.html fayliga yangi bo'lim yozadi. Keyin uni saqlang va GitHub saytiga yuboring. Oxirida sahifani tekshiring.",
-   "ru": "Теперь сам: нажми одну из кнопок внизу, например «Добавить новость»: она допишет в index.html новый раздел. Потом сохрани это и отправь на GitHub. В конце проверь страницу.",
+   "ru": "Теперь твоя очередь: нажми одну из кнопок внизу, например «Добавить новость»: она допишет в index.html новый раздел. Потом сохрани это и отправь на GitHub. В конце проверь страницу.",
    "en": "Now on your own: press one of the buttons below, for example Add news: it writes a new section into index.html. Then save it and send it to GitHub. Finally, check the page."
   },
   "check": [
@@ -297,7 +332,19 @@ const TX = {
    "uz": "Ajoyib! Yangiligingiz endi internetda saqlanib turibdi.",
    "ru": "Отлично! Твоя новинка теперь хранится в интернете.",
    "en": "Great! Your update is now stored on the internet."
-  }
+  },
+  "hints": [
+   {
+    "uz": "Oldin pastdagi tugmani bosing: faylda yangilik paydo bo'lsin.",
+    "ru": "Сначала нажми кнопку внизу: пусть в файле появится новинка.",
+    "en": "First press a button below so something new appears in the file."
+   },
+   {
+    "uz": "Keyin add, nomi bilan commit va push.",
+    "ru": "Потом add, commit с подписью и push.",
+    "en": "Then add, commit with a message, and push."
+   }
+  ]
  },
  "e2": {
   "say": [

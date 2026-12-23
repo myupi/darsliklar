@@ -337,6 +337,7 @@ function GWin({ title, addr, children, cls }) {
   );
 }
 function G2Body({ x }) {
+  const tr = useGkTr();
   if (x.app === 'code' && x.sc !== 'code') return <V2Body x={x} />;
   const sc = x.sc || 'google';
   if (sc === 'google') return (
@@ -485,7 +486,7 @@ function G2Body({ x }) {
       </div> : null}
       {x.dlg ? <WinFolderDlg x={x} /> : null}
       {x.trust ? <VsTrust x={x} /> : null}
-      {x.prev ? <div className={'vs-prev' + (x.prev === 'full' ? ' is-full' : '')}><GWin title="Document" addr="127.0.0.1:5500/index.html" cls="g2-chrome"><div key={x.ptext || 's'} className={'vs-site' + (x.ptext ? ' is-reload' : '')}><h1>{x.ptext || 'Salom!'}</h1></div></GWin></div> : null}
+      {x.prev ? <div className={'vs-prev' + (x.prev === 'full' ? ' is-full' : '')}><GWin title="Document" addr="127.0.0.1:5500/index.html" cls="g2-chrome"><div key={x.ptext || 's'} className={'vs-site' + (x.ptext ? ' is-reload' : '')}><h1>{tr(x.ptext || 'Salom!')}</h1></div></GWin></div> : null}
       <div className="vs-status"><span className="vs-remote">&gt;&lt;</span><span>&#8855; 0 &#9888; 0</span><span className="vs-st-sp" />{x.live ? <Pt x={x} k="golive" cls={'vs-golive' + (x.inst === true && !x.folder ? ' is-new' : '')}><VsIco n={x.served ? 'stop' : 'radio'} />{x.served ? 'Port : 5500' : 'Go Live'}</Pt> : null}<span className="vs-bell"><VsIco n="bell" /></span></div>
     </div>
   );
@@ -628,6 +629,7 @@ function TypeRow({ text, css }) {
   return <>{(css ? cssToks(part) : htmlToks(part)).map(([c, v], i) => <span key={i} className={c}>{v}</span>)}<i className="g2-caret" /></>;
 }
 function VsEditor({ x }) {
+  const tr = useGkTr();
   const name = x.tab;
   const tabs = x.tabs || [name];
   const { lines, cur, css } = vsLines(name, x);
@@ -638,7 +640,7 @@ function VsEditor({ x }) {
       <div className="vs-crumb">sayt &rsaquo; <FileIco name={name} />{name}</div>
       <div className="vs-code" key={name}>
         {rows.map((l, i) => <div key={i + l} className={(i === Math.max(cur, 0) ? 'is-cur' : '') + (x.link && !x.h1t && !css && i === 6 ? ' is-new' : '') + (x.em === 'full' && !x.h1 && !css && x.emNew ? ' is-new' : '')}><i>{i + 1}</i>
-          <span>{i === cur && x.typing ? <TypeRow text={l} css={css} /> : (css ? cssToks(l) : htmlToks(l)).map(([c, v], k) => <span key={k} className={c}>{v}</span>)}{!lines.length || (i === cur && !x.typing) ? <i className="g2-caret" /> : null}</span></div>)}
+          <span>{i === cur && x.typing ? <TypeRow text={tr(l)} css={css} /> : (css ? cssToks(l) : htmlToks(tr(l))).map(([c, v], k) => <span key={k} className={c}>{v}</span>)}{!lines.length || (i === cur && !x.typing) ? <i className="g2-caret" /> : null}</span></div>)}
         {x.sug ? <div className="vs-sug"><Pt x={x} k="sug" cls="vs-sg is-on"><b className="vs-sg-i"><VsIco n="wrench" /></b><span><b>!</b></span><small>Emmet Abbreviation</small></Pt>
           <span className="vs-sg"><b className="vs-sg-i"><VsIco n="wrench" /></b><span>!!!</span><small>Emmet Abbreviation</small></span></div> : null}
       </div>

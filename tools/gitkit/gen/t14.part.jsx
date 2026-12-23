@@ -102,7 +102,7 @@ const TX = {
  "s2": {
   "say": {
    "uz": "Endi o'zingiz: sayt repozitoriyini Vercel'ga ulang va internetga chiqaring. Ko'rsatkich qayerni bosishni ko'rsatadi.",
-   "ru": "Теперь сам: подключи репозиторий sayt к Vercel и выложи сайт. Указатель покажет, куда нажать.",
+   "ru": "Теперь твоя очередь: подключи репозиторий sayt к Vercel и выложи сайт. Указатель покажет, куда нажать.",
    "en": "Now on your own: connect the sayt repository to Vercel and put the site online. The pointer shows where to tap."
   },
   "hints": [
@@ -186,6 +186,29 @@ const TX = {
     "ru": "Не так: Merge был на GitHub, Vercel видит это сам. git pull нужен компьютеру, а не сайту.",
     "en": "Not quite: the merge happened on GitHub, and Vercel sees it by itself. git pull is for the computer, not the site."
    }
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "Vercel saytni GitHub'dan oladi. commit u yerga yetib bordimi?",
+     "ru": "Vercel берёт сайт с GitHub. Дошёл ли туда commit?",
+     "en": "Vercel takes the site from GitHub. Did the commit get there?"
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Asosiy sayt qaysi branchdan yig'iladi?",
+     "ru": "Из какой ветки собирается основной сайт?",
+     "en": "Which branch is the main site built from?"
+    }
+   ],
+   "R3": [
+    {
+     "uz": "Merge'dan keyin main'da yangi commit paydo bo'ladi.",
+     "ru": "После Merge в main появляется новый commit.",
+     "en": "After Merge, main gets a new commit."
+    }
+   ]
   }
  },
  "s5": {
@@ -214,7 +237,7 @@ const TX = {
    },
    "pushMain": {
     "uz": "Siz main degan branchni yubordingiz: rang hali boshqa branchda. Shu branch nomini yozing.",
-    "ru": "Ты отправил main, а цвет в другой ветке. Напиши имя этой ветки.",
+    "ru": "На GitHub ушла ветка main, а цвет в другой ветке. Напиши имя этой ветки.",
     "en": "You pushed main, but the colour is in another branch. Write that branch’s name."
    },
    "noC": {
@@ -246,7 +269,19 @@ const TX = {
     "ru": "push сработал до сохранения: новой версии ещё не было.",
     "en": "The push ran before saving: there was no new version to send."
    }
-  }
+  },
+  "hints": [
+   {
+    "uz": "Vercel repozitoriyni qachon ko'radi: kirishdan oldinmi yoki keyinmi?",
+    "ru": "Когда Vercel видит репозиторий: до входа или после?",
+    "en": "When does Vercel see the repository: before signing in or after?"
+   },
+   {
+    "uz": "Kirish, Import, Deploy, keyin commit va push.",
+    "ru": "Вход, Import, Deploy, потом commit и push.",
+    "en": "Sign in, Import, Deploy, then commit and push."
+   }
+  ]
  },
  "s7": {
   "say": {
@@ -275,7 +310,7 @@ const TX = {
  "s8": {
   "say": {
    "uz": "Endi o'zingiz: o'zgarishni oldin Preview havolasida ko'ring, keyin asosiy saytga qo'shing.",
-   "ru": "Теперь сам: сначала посмотри правку по ссылке Preview, потом добавь её на основной сайт.",
+   "ru": "Теперь твоя очередь: сначала посмотри правку по ссылке Preview, потом добавь её на основной сайт.",
    "en": "Now on your own: first look at your change on the Preview link, then add it to the main site."
   },
   "check": [
@@ -304,7 +339,19 @@ const TX = {
    "uz": "Ajoyib! Haqiqiy dasturchilar kabi: oldin Preview, keyin hammaga.",
    "ru": "Отлично! Как настоящие разработчики: сначала Preview, потом всем.",
    "en": "Great! Just like real developers: Preview first, then everyone."
-  }
+  },
+  "hints": [
+   {
+    "uz": "Oldin alohida branch yarating va unda yangilik qiling.",
+    "ru": "Сначала создай отдельную ветку и сделай в ней новинку.",
+    "en": "First create a separate branch and make something new in it."
+   },
+   {
+    "uz": "Branchni push qiling, Preview'ni ko'ring, keyin so'rov ochib, Merge bosing.",
+    "ru": "Отправь ветку, посмотри Preview, потом открой запрос и нажми Merge.",
+    "en": "Push the branch, look at the Preview, then open a request and click Merge."
+   }
+  ]
  },
  "e2": {
   "say": [

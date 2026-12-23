@@ -409,3 +409,11 @@
 @media (min-width: 761px) {
   .r28 .kz-scene.gk-scene:has(> .gk-col:empty):not(:has(> :not(.gk-dots, .gk-opts, .gk-ord, .gk-own-side, .gk-acts, .gk-col:empty) ~ :not(.gk-dots, .gk-opts, .gk-ord, .gk-own-side, .gk-acts, .gk-col:empty))) > :not(.gk-dots, .gk-opts, .gk-ord, .gk-own-side, .gk-acts) { grid-column: 1 / -1; }
 }
+/* 23.12.2026: «Заново» в своём задании — небольшая кнопка в углу чек-листа: терминал не теряет места */
+.r28 .gk-ckw { position: relative; min-width: 0; }
+.r28 .gk-ckw > .gk-check { padding-right: 104px !important; }
+.r28 .gk-again { position: absolute; right: 10px; bottom: 10px; min-height: 34px; padding: 5px 14px; border-radius: 10px; font: 700 13px/1.2 var(--r-font); background: #F1F4F9 !important; color: var(--r-ink) !important; border: 1px solid #D5DBE7 !important; box-shadow: none !important; }
+.r28 .gk-again:disabled { opacity: .45; }
+.r28 .gk-ckw.is-bare { display: flex; justify-content: flex-end; }
+.r28 .gk-ckw.is-bare > .gk-again { position: static; }
+.r28 .gk-ckw.is-bare:empty { display: none; }

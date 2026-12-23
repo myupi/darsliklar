@@ -141,6 +141,44 @@ const TX = {
    "uz": "Barakalla! Git sizni eslab qoldi.",
    "ru": "Молодец! Git тебя запомнил.",
    "en": "Well done! Git remembers you."
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "Ismni qo'shtirnoq ichiga yozing.",
+     "ru": "Впиши имя между кавычками.",
+     "en": "Type the name between the quotes."
+    },
+    {
+     "uz": "Ism ikki so'zdan bo'lsa ham, qo'shtirnoq bitta juft.",
+     "ru": "Даже если в имени два слова, кавычки одни на всё имя.",
+     "en": "Even a two-word name goes inside one pair of quotes."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "O'ylab topilgan pochta ham bo'ladi, faqat @ belgisi kerak.",
+     "ru": "Подойдёт и придуманная почта, только нужен знак @.",
+     "en": "A made-up email is fine, it just needs the @ sign."
+    },
+    {
+     "uz": "Oldin ism, keyin @ belgisi, keyin example.com.",
+     "ru": "Сначала имя, потом знак @, потом example.com.",
+     "en": "First a name, then the @ sign, then example.com."
+    }
+   ],
+   "R3": [
+    {
+     "uz": "Qator oxirida asosiy branch nomi yetishmayapti.",
+     "ru": "В конце строки не хватает имени основной ветки.",
+     "en": "The name of the main branch is missing at the end of the line."
+    },
+    {
+     "uz": "Asosiy branch nomi: main.",
+     "ru": "Имя основной ветки: main.",
+     "en": "The name of the main branch: main."
+    }
+   ]
   }
  },
  "s4": {
@@ -194,6 +232,36 @@ const TX = {
    "uz": "Ikkinchi marta init qilsangiz, Git «Reinitialized» deydi va tarixni o'chirmaydi.",
    "ru": "Если сделать init второй раз, Git скажет «Reinitialized» и историю не сотрёт.",
    "en": "If you run init a second time, Git says “Reinitialized” and doesn’t erase the history."
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "init papkani kuzatishni boshlaydi, xolos. Hali commit qilganmizmi?",
+     "ru": "init только начинает следить за папкой. А commit мы уже делали?",
+     "en": "init only starts watching the folder. Have we made a commit yet?"
+    }
+   ],
+   "R1t": [
+    {
+     "uz": ".git papkasi allaqachon bor. Git uni o'chirib yuboradimi?",
+     "ru": "Папка .git уже есть. Станет ли Git её стирать?",
+     "en": "The .git folder is already there. Would Git erase it?"
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Fayllar bor, lekin add hali bo'lmagan. Git ularni qaysi rangda ko'rsatadi?",
+     "ru": "Файлы есть, но add ещё не было. Каким цветом Git их покажет?",
+     "en": "The files are there, but there was no add yet. What colour will Git show them in?"
+    }
+   ],
+   "R3": [
+    {
+     "uz": "Satr boshidagi yo'lga qarang: Git siz turgan papkani kuzatadi.",
+     "ru": "Посмотри на путь в начале строки: Git следит за папкой, где ты стоишь.",
+     "en": "Look at the path at the start of the line: Git watches the folder you are in."
+    }
+   ]
   }
  },
  "s6": {
@@ -216,9 +284,9 @@ const TX = {
     "en": "Stop! You’re not in the sayt folder yet. Running init here would make Git watch other folders too. Go into sayt first."
    },
    "glued": {
-    "uz": "git va buyruq orasida bo'sh joy kerak.",
-    "ru": "Между git и командой нужен пробел.",
-    "en": "You need a space between git and the command."
+    "uz": "So'zlar o'rtasida bo'sh joy kerak.",
+    "ru": "Между словами нужен пробел.",
+    "en": "Words need a space between them."
    },
    "typo": {
     "uz": "Git bu so'zni tanimadi va o'xshashini taklif qildi. Uning javobini o'qing.",
@@ -230,6 +298,32 @@ const TX = {
     "ru": "Пиши маленькими: git.",
     "en": "Use lowercase: git."
    }
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "Terminal hozir ish stolida turibdi. Oldin qayerga kirish kerak?",
+     "ru": "Терминал сейчас на рабочем столе. Куда нужно зайти сначала?",
+     "en": "The terminal is on the desktop now. Where do you need to go first?"
+    },
+    {
+     "uz": "Oldin sayt papkasiga kiring, keyin git init yozing.",
+     "ru": "Сначала зайди в папку sayt, потом напиши git init.",
+     "en": "First go into the sayt folder, then type git init."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Git'dan ahvolni so'raydigan buyruq kerak.",
+     "ru": "Нужна команда, которая спрашивает у Git, как дела.",
+     "en": "You need the command that asks Git how things are."
+    },
+    {
+     "uz": "git so'zidan keyin status deb yozing.",
+     "ru": "После слова git напиши status.",
+     "en": "After the word git, type status."
+    }
+   ]
   }
  },
  "s7": {

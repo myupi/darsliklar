@@ -53,7 +53,7 @@ function whyRestore(line, res) {
   const t = String(line || '').trim();
   if (!t) return null;
   if (GK_CYR.test(t)) return P('Klaviatura ruschada qolibdi: lotin harflari bilan yozing.', 'Раскладка русская: пиши латиницей.', 'The keyboard is in Russian: type in Latin letters.');
-  if (/^git\S/i.test(t) || /^git\s+restore\S/i.test(t)) return P("So'zlar orasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.');
+  if (/^git\S/i.test(t) || /^git\s+restore\S/i.test(t)) return P("So'zlar o'rtasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.');
   if (res.r && res.r.reset) return 'reset';
   if (res.r && res.r.noPath) return 'noPath';
   if (res.out.some((o) => /did not match/.test(o.t))) return 'pathspec';
@@ -112,7 +112,6 @@ const SCREENS = gkScreens([
       { init: W(BROKE), lines: ['git restore style.css', 'git status'], bad: 0, sample: 'git restore index.html', fix: (res, l, S) => same(S, 'index.html') }
     ] },
   { id: 's7', code: 'CHECK', kind: 'own', log: 'own-restore', init: () => ({ S: S7(), hist: [{ k: 'out', t: "# index.html: menyu yo'qoldi · style.css: yangi tugma rangi", c: 'd' }] }), sample: 'git restore index.html',
-    actions: [{ label: TX.ui.again, act: () => S7() }],
     checks: [
       (S) => /<nav>/.test(fileOf(S, 'index.html')),
       (S) => /#16A34A/.test(headOf(S, 'style.css')) && /<nav>/.test(headOf(S, 'index.html')),

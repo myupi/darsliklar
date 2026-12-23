@@ -29,7 +29,8 @@ const C = gkC(TX, {
   s7: { eyebrow: P('Tuzatamiz', 'Чиним', 'Fixing'), ask: P('Muammoli qatorni bosing', 'Нажми строку с проблемой', 'Tap the line with the problem'), askDone: P("Uchala sayt joyida", 'Все три сайта в порядке', 'All three sites are fine'),
     why: Object.assign({}, TX.s7.why, { below: P("Bu qator hali ishlamadi. Muammo tepada.", 'Эта строка ещё не запускалась. Проблема выше.', "This line hasn't run yet. The problem is above.") }) },
   s8: { eyebrow: P("O'z Preview'ingiz", 'Свой Preview', 'Your Preview'), ask: P("O'zgarishni Preview orqali saytga qo'shing", 'Добавь правку на сайт через Preview', 'Add your change to the site through a Preview'), askDone: P('Asosiy sayt yangilandi', 'Основной сайт обновился', 'The main site updated') },
-  e2: { eyebrow: P('Xulosa', 'Итог', 'Summary'), eyebrowNext: TX.e2.eyebrow }
+  e2: { eyebrow: P('Xulosa', 'Итог', 'Summary'), eyebrowNext: TX.e2.eyebrow,
+    roles: [P('Continue with GitHub — bir marta', 'Continue with GitHub — один раз', 'Continue with GitHub: just once'), P('Import va Deploy', 'Import и Deploy', 'Import and Deploy'), P("main ga push — sayt o'zi yangilanadi", 'push в main — сайт обновится сам', 'push to main: the site updates itself'), P('branch — Preview havolasi', 'ветка — ссылка Preview', 'a branch: a Preview link')] }
 });
 
 // ── Учебный мир ──────────────────────────────────────────────────────────────
@@ -102,7 +103,8 @@ function VMini({ files, h }) {
     fit(); const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null; if (ro) ro.observe(el);
     return () => ro && ro.disconnect();
   }, []);
-  const doc = files && files['index.html'] ? gkSrcdoc(files, false) : null;
+  const tr = useGkTr();
+  const doc = files && files['index.html'] ? tr(gkSrcdoc(files, false)) : null;
   return <div className="v14-mini" ref={wrap} style={{ height: Math.round(Hd * k) }}>{doc ? <iframe title="sayt" sandbox="allow-same-origin" srcDoc={doc} tabIndex={-1} style={{ width: Wd, height: Hd, transform: 'scale(' + k + ')' }} /> : null}</div>;
 }
 const VStat = ({ b }) => <span className={'v14-st' + (b ? ' is-b' : '')}><i />{b ? 'Building' : 'Ready'}</span>;
@@ -444,6 +446,7 @@ const SCREENS = gkScreens([
       { init: () => ({ S: S4_R2(), hist: [] }), sample: 'git push -u origin rang', goal: (res, l, S0, S) => !!vcPreviewOf(S, 'rang'), why: (l, res) => whyV(l, res, 2) }
     ] },
   { id: 's6', code: 'ORDER', kind: 'order', log: 'order-vercel', init: () => gkHist(MENU2(HOME()), ['git add .']), ev: EV6,
+    first: '# Vercel: Continue with GitHub',
     cards: ['git push', '# Vercel: Import sayt', 'git commit -m "Change menu"', '# Vercel: Deploy', '# Vercel: Continue with GitHub'],
     goal: (S, lines) => { const i = (k) => lines.indexOf(k); return i('# Vercel: Continue with GitHub') < i('# Vercel: Import sayt') && i('# Vercel: Import sayt') < i('# Vercel: Deploy') && i('git commit -m "Change menu"') < i('git push'); },
     why: (lines) => { const i = (k) => lines.indexOf(k);

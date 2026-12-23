@@ -55,13 +55,15 @@ const G = ({ term, f, typed }) => (
   </>
 );
 const W = (fn, msg) => () => ({ S: fn(), hist: msg ? [{ k: 'out', t: msg, c: 'd' }] : [] });
+// удаление силой не выполняем: ветка с работой пропала бы, и задание стало бы невыполнимым (23.12.2026)
+const bigD = (line) => (/^\s*git\s+branch\s+(-D|--delete\s+--force|-d\s+-f)\b/.test(line || '') ? P("Katta D ishni majburan o'chirib yuboradi, shuning uchun buyruqni bajarmadim. Kichik minus d yozing.", 'Большая D удаляет ветку вместе с работой, поэтому команда не выполнена. Пиши маленькую минус d.', 'Capital D deletes the branch together with the work, so the command was not run. Use small minus d.') : null);
 function whyMerge(line, res, S0) {
   const t = String(line || '').trim();
   if (!t) return null;
   if (GK_CYR.test(t)) return P('Klaviatura ruschada qolibdi: lotin harflari bilan yozing.', 'Раскладка русская: пиши латиницей.', 'The keyboard is in Russian: type in Latin letters.');
-  if (/^git\S/i.test(t) || /^git\s+(merge|branch|switch)\S/i.test(t)) return P("So'zlar orasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.');
+  if (/^git\S/i.test(t) || /^git\s+(merge|branch|switch)\S/i.test(t)) return P("So'zlar o'rtasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.');
   if (/^git\s+branch\s+d\s/i.test(t)) return 'noDash';
-  if (/^git\s+branch\s+-D\s/.test(t)) return P("Katta D majburan o'chiradi. Kursda faqat kichik minus d.", 'Большая D удаляет насильно. В курсе — только маленькая минус d.', 'Capital D deletes by force. In this course: only small minus d.');
+  if (bigD(t)) return bigD(t);
   if (res.r && res.r.current) return 'deleteCurrent';
   if (res.r && res.r.upToDate && head(S0) !== 'main') return 'mergeHere';
   if (res.r && res.r.upToDate && /\bmain\b/.test(t)) return 'mergeMain';
@@ -96,13 +98,15 @@ const SCREENS = gkScreens([
     ] },
   { id: 's4', code: 'LEVEL-1', kind: 'fill', log: 'merge-fill', view: (term, f) => <G term={term} f={f} />,
     rounds: [
-      { init: W(BD), sample: 'git switch main', goal: (res, l, S0, S) => head(S) === 'main', why: whyMerge },
-      { keep: true, sample: 'git merge dizayn', goal: (res, l, S0, S) => isGit(res, 'merge') && anc(S, 'main', tip(S, 'dizayn')), why: whyMerge },
-      { keep: true, sample: 'git branch -d dizayn', goal: (res, l, S0, S) => !has(S, 'dizayn') && head(S) === 'main', why: whyMerge }
+      { init: W(BD), sample: 'git switch main', goal: (res, l, S0, S) => head(S) === 'main', guard: bigD, why: whyMerge },
+      { keep: true, sample: 'git merge dizayn', goal: (res, l, S0, S) => isGit(res, 'merge') && anc(S, 'main', tip(S, 'dizayn')), guard: bigD, why: whyMerge },
+      { keep: true, sample: 'git branch -d dizayn', goal: (res, l, S0, S) => !has(S, 'dizayn') && head(S) === 'main', guard: bigD, why: whyMerge }
     ] },
   { id: 's5', code: 'ORDER', kind: 'order', log: 'order-merge', init: W(KT),
     cards: ['git branch -d katta-sarlavha', 'git log --oneline', 'git merge katta-sarlavha', 'git switch main'],
-    goal: (S, lines) => lines[0] === 'git switch main' && /merge/.test(lines[1]) && /-d/.test(lines[2]) && /log/.test(lines[3]),
+    // log можно посмотреть в любой момент (23.12.2026)
+    first: 'git switch main',
+    goal: (S) => { const R = R_(S); return R.head === 'main' && !has(S, 'katta-sarlavha') && R.commits[R.br.main].msg === 'Big title'; },
     why: (lines) => { const iS = lines.indexOf('git switch main'), iM = lines.findIndex((l) => /merge/.test(l)), iD = lines.findIndex((l) => /-d/.test(l));
       if (iM < iS) return 'mergeBeforeSwitch'; if (iD < iM) return 'deleteFirst'; return null; },
     side: (term) => <div className="gk-col"><GGraph R={R_(term.S)} small /></div> },
@@ -113,6 +117,7 @@ const SCREENS = gkScreens([
       { init: () => ({ S: gkHist(BDm(), ['git merge dizayn']).S, hist: [] }), lines: ['git branch -d main', 'git branch'], bad: 0, sample: 'git branch -d dizayn', fix: (res, l, S) => !has(S, 'dizayn') }
     ] },
   { id: 's7', code: 'CHECK', kind: 'own', log: 'own-merge', init: () => { const S = KB(); KB_TIP = tip(S, 'katta-tugma'); return { S: S, hist: [{ k: 'out', t: '# katta-tugma: Big button', c: 'd' }] }; }, sample: 'git merge katta-tugma',
+    guard: bigD,
     checks: [
       (S) => head(S) === 'main',
       (S) => !!KB_TIP && anc(S, 'main', KB_TIP),

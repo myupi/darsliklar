@@ -120,13 +120,13 @@ Saytning yangi ko'rinishini alohida branchda qiling.
 НАЗВАНИЕ (EN): Practice. Merging branches: merge
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 Ikki branchni main'ga qo'shing.
-- `main`'dan `galereya` branchini oching va commit qiling, `main`'ga qaytib `aloqa` branchini oching va commit qiling
+- `main`'dan `galereya` branchini oching, `<h1>` tagiga galereya qo'shib commit qiling, `main`'ga qaytib `aloqa` branchini oching, sahifa oxiriga aloqa qo'shib commit qiling
 - `main`'ga qayting va `git merge galereya` qiling
 - Keyin `git merge aloqa -m "Merge aloqa"` — `-m` bo'lmasa Git muharrir ochib kutadi (ochilsa, VS Code'da faylni saqlab yoping)
 - `git branch -d galereya` va `git branch -d aloqa` bilan ikkala branchni o'chiring
 - `git log --oneline` va sahifani `screenshotga` oling
-(RU: Слей две ветки в main: от `main` открой ветку `galereya` и сделай commit, вернись в `main`, открой ветку `aloqa` и сделай commit; вернись в `main` и сделай `git merge galereya`; потом `git merge aloqa -m "Merge aloqa"` — без `-m` Git откроет редактор и будет ждать (если открылся, сохрани файл в VS Code и закрой); удали обе ветки: `git branch -d galereya` и `git branch -d aloqa`; сделай `скриншот` `git log --oneline` и страницы.)
-(EN: Merge two branches into main: from `main` make the `galereya` branch and commit, go back to `main`, make the `aloqa` branch and commit; go back to `main` and run `git merge galereya`; then `git merge aloqa -m "Merge aloqa"` — without `-m` Git opens an editor and waits (if it opens, save the file in VS Code and close it); delete both branches: `git branch -d galereya` and `git branch -d aloqa`; take a `screenshot` of `git log --oneline` and the page.)
+(RU: Слей две ветки в main: от `main` открой ветку `galereya`, добавь галерею под `<h1>` и сделай commit, вернись в `main`, открой ветку `aloqa`, добавь контакты в конец страницы и сделай commit; вернись в `main` и сделай `git merge galereya`; потом `git merge aloqa -m "Merge aloqa"` — без `-m` Git откроет редактор и будет ждать (если открылся, сохрани файл в VS Code и закрой); удали обе ветки: `git branch -d galereya` и `git branch -d aloqa`; сделай `скриншот` `git log --oneline` и страницы.)
+(EN: Merge two branches into main: from `main` make the `galereya` branch, add a gallery under `<h1>` and commit, go back to `main`, make the `aloqa` branch, add contacts at the end of the page and commit; go back to `main` and run `git merge galereya`; then `git merge aloqa -m "Merge aloqa"` — without `-m` Git opens an editor and waits (if it opens, save the file in VS Code and close it); delete both branches: `git branch -d galereya` and `git branch -d aloqa`; take a `screenshot` of `git log --oneline` and the page.)
 
 ======================================================================
 

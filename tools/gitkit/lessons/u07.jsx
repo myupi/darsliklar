@@ -48,7 +48,7 @@ function whyBr(line, res) {
   const t = String(line || '').trim();
   if (!t) return null;
   if (GK_CYR.test(t)) return 'cyr';
-  if (/^git\S/i.test(t) || /^git\s+switch-/i.test(t)) return P("So'zlar orasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.');
+  if (/^git\S/i.test(t) || /^git\s+switch-/i.test(t)) return P("So'zlar o'rtasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.');
   if ((res.r && res.r.badName) || (res.r && res.r.badFrom)) return 'spaceName';
   if (res.r && res.r.created && res.argv[1] === 'branch') return 'branchOnly';
   if (res.r && res.r.noBranch) return 'noC';
@@ -93,9 +93,12 @@ const SCREENS = gkScreens([
     ] },
   { id: 's6', code: 'ORDER', kind: 'order', log: 'order-branch', init: () => ({ S: B0(), hist: [] }), ev: { "# index.html o'zgardi": BIGT },
     cards: ['git add .', 'git switch main', "# index.html o'zgardi", 'git switch -c katta-sarlavha', 'git commit -m "Big title"'],
-    goal: (S, lines) => lines[0] === 'git switch -c katta-sarlavha' && lines[1][0] === '#' && lines[2] === 'git add .' && /commit/.test(lines[3]) && lines[4] === 'git switch main',
+    // несохранённая правка переходит в новую ветку вместе с учеником: порядок «правка → switch -c → add → commit» тоже верный (23.12.2026)
+    first: 'git switch -c katta-sarlavha',
+    goal: (S, lines) => { const R = rp(S).R; const b = R.br['katta-sarlavha']; return R.head === 'main' && !!b && b !== R.br.main && R.commits[b].msg === 'Big title' && !/48px/.test((R.commits[R.br.main].snap['index.html'] || []).join('')) && lines.length === 5; },
     why: (lines) => { const iB = lines.indexOf('git switch -c katta-sarlavha'), iE = lines.findIndex((l) => l[0] === '#'), iC = lines.findIndex((l) => /commit/.test(l)), iM = lines.indexOf('git switch main');
-      if (iE < iB || iC < iB) return 'commitOnMain'; if (iM < iC) return 'switchEarly'; return null; },
+      const iA = lines.indexOf('git add .');
+      if (iC < iB) return 'commitOnMain'; if (iA < iE || iC < iE) return 'addFirst'; if (iC < iA) return 'commitFirst'; if (iM < iC) return 'switchEarly'; return null; },
     side: (term) => <div className="gk-col"><GGraph R={rp(term.S).R} small /></div> },
   { id: 's7', code: 'LEVEL-2', kind: 'fix', log: 'fix-branch', side: (term) => <div className="gk-col gk-ph-low"><GGraph R={rp(term.S).R} small /></div>,
     rounds: [
@@ -105,6 +108,7 @@ const SCREENS = gkScreens([
     ] },
   { id: 's8', code: 'CHECK', kind: 'own', log: 'own-branch', init: () => { const S = B0(); S8_MAIN = mainTip(S); return { S: S, hist: [] }; }, sample: 'git switch -c tajriba',
     actions: CARDS.map((c) => ({ label: c.label, act: c.act })),
+    dead: (S) => (mainTip(S) !== S8_MAIN ? P("Bu commit main ustiga tushdi, asosiy sayt o'zgardi. «Qaytadan» tugmasini bosing va oldin yangi branch yarating.", 'Этот commit попал в main, основной сайт изменился. Нажми «Заново» и сначала создай ветку.', 'This commit went to main, so the main site changed. Press “Start again” and create a branch first.') : null),
     checks: [
       (S) => brs(S).some((b) => b !== 'main'),
       (S) => brs(S).some((b) => b !== 'main' && rp(S).R.br[b] !== mainTip(S)),

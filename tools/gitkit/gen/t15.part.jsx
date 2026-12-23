@@ -103,6 +103,32 @@ const TX = {
    "uz": "Birinchi bekat: papka. Terminal hozir ish stolida, ya'ni Desktop papkasida.",
    "ru": "Первая станция — папка. Терминал сейчас на рабочем столе, в папке Desktop.",
    "en": "First stop: the folder. The terminal is on the desktop right now, in the Desktop folder."
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "Daraxtga qarang: papkaning nomi nima?",
+     "ru": "Посмотри на дерево: как называется папка?",
+     "en": "Look at the tree: what is the folder called?"
+    },
+    {
+     "uz": "Papkaga cd va uning nomi bilan kiramiz.",
+     "ru": "В папку входят командой cd и её именем.",
+     "en": "You go into a folder with cd and its name."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Git papkani kuzatishni qaysi buyruqdan boshlaydi?",
+     "ru": "С какой команды Git начинает следить за папкой?",
+     "en": "Which command makes Git start watching a folder?"
+    },
+    {
+     "uz": "git so'zidan keyin init deb yozing.",
+     "ru": "После слова git напиши init.",
+     "en": "After the word git, type init."
+    }
+   ]
   }
  },
  "s3": {
@@ -122,11 +148,37 @@ const TX = {
     "ru": "Положи файл в подготовку",
     "en": "Put the file into staging"
    }
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "commit'dan oldin fayllar qayerga tushadi?",
+     "ru": "Куда попадают файлы перед commit?",
+     "en": "Where do the files go before a commit?"
+    },
+    {
+     "uz": "git add va nuqta yozing.",
+     "ru": "Напиши git add и точку.",
+     "en": "Type git add and a dot."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Endi versiyani saqlaymiz. Unga nom ham kerak.",
+     "ru": "Теперь сохраняем версию. Ей нужна и подпись.",
+     "en": "Now we save the version. It needs a message too."
+    },
+    {
+     "uz": "git commit, keyin -m va qo'shtirnoq ichida nom.",
+     "ru": "git commit, потом -m и подпись в кавычках.",
+     "en": "git commit, then -m and a message in quotes."
+    }
+   ]
   }
  },
  "s4": {
   "say": {
-   "uz": "Uchinchi bekat: qutqarish. Mushugim klaviatura ustidan yurib o'tdi! index.html faylida tushunarsiz harflar. Avval nima o'zgarganini ko'ramiz.",
+   "uz": "Uchinchi bekat: qutqarish. Mushugim klaviatura ustidan yurib o'tdi! index.html faylida tushunarsiz harflar. Oldin nima o'zgarganini ko'ramiz.",
    "ru": "Третья станция — спасение. Мой кот прошёлся по клавиатуре! В index.html каша из букв. Сначала посмотрим, что изменилось.",
    "en": "Third stop: rescue. My cat walked across the keyboard! index.html is full of gibberish. First let’s see what changed."
   },
@@ -146,6 +198,32 @@ const TX = {
    "uz": "Qutqarildi! Mushukning izi ham qolmadi.",
    "ru": "Спасено! От кота и следа не осталось.",
    "en": "Rescued! Not a trace of the cat left."
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "Qaysi buyruq minus va plyus qatorlarni ko'rsatadi?",
+     "ru": "Какая команда показывает строки с минусом и плюсом?",
+     "en": "Which command shows the minus and plus lines?"
+    },
+    {
+     "uz": "git so'zidan keyin diff deb yozing.",
+     "ru": "После слова git напиши diff.",
+     "en": "After the word git, type diff."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Buzuq o'zgarish saqlanmagan. Uni nima bilan bekor qilamiz?",
+     "ru": "Плохая правка не сохранена. Чем её отменить?",
+     "en": "The bad change is not saved. How do we undo it?"
+    },
+    {
+     "uz": "git restore va fayl nomini yozing.",
+     "ru": "Напиши git restore и имя файла.",
+     "en": "Type git restore and the file name."
+    }
+   ]
   }
  },
  "s5": {
@@ -165,13 +243,25 @@ const TX = {
     "ru": "commit сработал при пустой подготовке.",
     "en": "commit ran while staging was empty."
    }
-  }
+  },
+  "hints": [
+   {
+    "uz": "Tajribani main ustida qilmaymiz. Oldin nima kerak?",
+    "ru": "Эксперимент делают не на main. Что нужно сначала?",
+    "en": "We don't experiment on main. What do we need first?"
+   },
+   {
+    "uz": "Yangi branch, add, commit, main'ga qaytish va merge.",
+    "ru": "Новая ветка, add, commit, назад на main и merge.",
+    "en": "A new branch, add, commit, back to main, and merge."
+   }
+  ]
  },
  "s6": {
   "say": {
    "uz": "Beshinchi bekat: konflikt. Ikkala branch ham sarlavhani o'zgartiribdi. Mening loyihalarim degan nom qolishi kerak.",
-   "ru": "Пятая станция — конфликт. Обе ветки поменяли заголовок. Должно остаться «Mening loyihalarim».",
-   "en": "Fifth stop: conflict. Both branches changed the heading. The name Mening loyihalarim should stay."
+   "ru": "Пятая станция — конфликт. Обе ветки поменяли заголовок. Должно остаться «Мои проекты».",
+   "en": "Fifth stop: conflict. Both branches changed the heading. The name My projects should stay."
   },
   "ask": {
    "R2": {
@@ -189,6 +279,44 @@ const TX = {
     "ru": "Нажми кнопку, которая оставит нужную версию",
     "en": "Tap the button that keeps the right version"
    }
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "Topshiriqni o'qing: qaysi sarlavha qolishi kerak?",
+     "ru": "Прочитай задание: какой заголовок должен остаться?",
+     "en": "Read the task: which title should stay?"
+    },
+    {
+     "uz": "U tepada, hozirgi versiyada: Accept Current Change.",
+     "ru": "Он сверху, в текущей версии: Accept Current Change.",
+     "en": "It is on top, in the current version: Accept Current Change."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Fayl tayyor. Buni Git'ga aytish kerak.",
+     "ru": "Файл готов. Об этом нужно сказать Git.",
+     "en": "The file is ready. Git has to be told."
+    },
+    {
+     "uz": "Faylni qutiga soladigan buyruqni yozing.",
+     "ru": "Напиши команду, которая кладёт файл в коробку.",
+     "en": "Type the command that puts the file into the box."
+    }
+   ],
+   "R3": [
+    {
+     "uz": "Birlashtirish hali tugamadi: versiya saqlanmagan.",
+     "ru": "Слияние ещё не закончено: версия не сохранена.",
+     "en": "The merge isn't finished yet: the version isn't saved."
+    },
+    {
+     "uz": "git commit, keyin -m va qo'shtirnoq ichida nom.",
+     "ru": "git commit, потом -m и подпись в кавычках.",
+     "en": "git commit, then -m and a message in quotes."
+    }
+   ]
   }
  },
  "s7": {
@@ -225,6 +353,29 @@ const TX = {
      "uz": "GitHub saytida birlashtirildi. Uyga olib kelish uchun pull kerak.",
      "ru": "Слили на GitHub. Чтобы забрать домой, нужен pull.",
      "en": "It was merged on GitHub. To bring it home you need pull."
+    }
+   ]
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "So'rovning qaysi bo'limi o'zgargan fayllarni ko'rsatadi?",
+     "ru": "Какая вкладка запроса показывает изменённые файлы?",
+     "en": "Which tab of the request shows the changed files?"
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Do'st o'sha branchga yana commit yubordi. So'rov buni ko'radimi?",
+     "ru": "Друг отправил ещё один commit в ту же ветку. Видит ли это запрос?",
+     "en": "The friend pushed one more commit to the same branch. Does the request see it?"
+    }
+   ],
+   "R3": [
+    {
+     "uz": "Yangilik GitHub'da, kompyuterda esa yo'q.",
+     "ru": "Новое есть на GitHub, а на компьютере его нет.",
+     "en": "The new part is on GitHub but not on the computer."
     }
    ]
   }
@@ -293,7 +444,14 @@ const TX = {
     "ru": "Эта команда возвращает файл к сохранённому виду. Здесь нужно другое.",
     "en": "This command brings a file back to its saved state. Something else is needed here."
    }
-  }
+  },
+  "hints": [
+   {
+    "uz": "Ish qayoqqa boryapti: GitHub'gami, GitHub'danmi yoki kompyuterda qoladimi?",
+    "ru": "Куда идёт работа: на GitHub, с GitHub или остаётся на компьютере?",
+    "en": "Which way does the work go: to GitHub, from GitHub, or does it stay on the computer?"
+   }
+  ]
  },
  "s10": {
   "say": {
@@ -320,9 +478,21 @@ const TX = {
   ],
   "right": {
    "uz": "Bravo! Butun yo'lni o'zingiz bosib o'tdingiz.",
-   "ru": "Браво! Весь путь ты прошёл сам.",
+   "ru": "Браво! Весь путь пройден, и всё это твоя работа.",
    "en": "Bravo! You walked the whole path yourself."
-  }
+  },
+  "hints": [
+   {
+    "uz": "Yo'l o'sha: yangilik, quti, versiya, GitHub.",
+    "ru": "Путь тот же: новинка, коробка, версия, GitHub.",
+    "en": "The same path: something new, the box, a version, GitHub."
+   },
+   {
+    "uz": "Pastdagi tugma, keyin add, nomi bilan commit va push.",
+    "ru": "Кнопка внизу, потом add, commit с подписью и push.",
+    "en": "A button below, then add, commit with a message, and push."
+   }
+  ]
  },
  "e2": {
   "say": [

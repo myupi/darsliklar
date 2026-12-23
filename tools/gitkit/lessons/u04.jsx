@@ -183,7 +183,7 @@ const CARDS = [
 ];
 
 const SCREENS = gkScreens([
-  { id: 'h2', code: 'HOOK', kind: 'guess', init: W0, cmd: 'git commit -m "Sayt yaratildi"', a: 1, view: (term, ph) => <Z term={term} typed={ph.typed} /> },
+  { id: 'h2', code: 'HOOK', kind: 'guess', init: W0, cmd: 'git commit -m "Add site"', a: 1, view: (term, ph) => <Z term={term} typed={ph.typed} /> },
   { id: 's1', code: 'SHOW', kind: 'show', init: W0,
     script: [{ cmd: 'git add index.html' }, { say: 0 }, { cmd: 'git add .' }, { say: 1, pose: 'point' }, { cmd: 'git commit -m "Add first version"' }, { say: 2, pose: 'cheer' }, { cmd: 'git status' }, { say: 3, pose: 'smile' }],
     view: (term) => <Z term={term} /> },
@@ -219,9 +219,11 @@ const SCREENS = gkScreens([
     view: (term) => <Z term={term} /> },
   { id: 's5', code: 'ORDER', kind: 'order', log: 'order-save', init: W1, ev: { "# index.html o'zgardi": ALOQA },
     cards: ['git add index.html', 'git status', 'git commit -m "Add contacts"', "# index.html o'zgardi", 'git status'],
-    goal: (S, lines) => lines[0][0] === '#' && /add/.test(lines[2]) && /commit/.test(lines[3]) && lines[1] === 'git status' && nCommits(S) === 2 && clean(S),
+    // засчитывается любой рабочий порядок: первый status можно спросить до add или после него (23.12.2026)
+    first: "# index.html o'zgardi",
+    goal: (S, lines) => nCommits(S) === 2 && clean(S) && lines[lines.length - 1] === 'git status',
     why: (lines) => { const iC = lines.findIndex((l) => /commit/.test(l)), iA = lines.findIndex((l) => /git add/.test(l)), iE = lines.findIndex((l) => l[0] === '#');
-      if (iC < iA) return 'commitFirst'; if (iA < iE) return 'addFirst'; return 'statusEnd'; },
+      if (iC < iA) return 'commitFirst'; if (iA < iE || iC < iE) return 'addFirst'; return 'statusEnd'; },
     side: (term) => <GZones S={term.S} /> },
   { id: 'sv', code: 'SHOW', kind: 'show', init: W0, final: () => ({ S: gkHist(MENU(gkHist(W0().S, ['git add .', 'git commit -m "Add first version"']).S), ['git add .', 'git commit -m "Add menu"']).S, hist: [] }),
     script: [{ say: 0, pose: 'point' }, { cmd: 'git add .' }, { say: 1, pose: 'point' }, { cmd: 'git commit -m "Add first version"' }, { say: 2, pose: 'smile' },

@@ -108,6 +108,29 @@ const TX = {
     "ru": "Если есть несохранённые правки, Git может не пустить: они бы потерялись. Сначала сделай commit.",
     "en": "If there are unsaved changes, Git may not let you switch, because they’d be lost. Make a commit first."
    }
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "Qora fon qaysi branchda saqlangan?",
+     "ru": "На какой ветке сохранён тёмный фон?",
+     "en": "On which branch is the dark background saved?"
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Yulduzcha siz turgan branchni ko'rsatadi.",
+     "ru": "Звёздочка показывает ветку, на которой ты стоишь.",
+     "en": "The star shows the branch you are on."
+    }
+   ],
+   "R3": [
+    {
+     "uz": "Git saqlanmagan ishingizni yo'qotishni xohlamaydi.",
+     "ru": "Git не хочет потерять твою несохранённую работу.",
+     "en": "Git doesn't want to lose your unsaved work."
+    }
+   ]
   }
  },
  "s5": {
@@ -164,16 +187,38 @@ const TX = {
   },
   "why": {
    "commitOnMain": {
-    "uz": "O'zgarish branch yaratilishidan oldin qilindi va main ustida saqlandi.",
-    "ru": "Правку сделали до создания ветки, и она сохранилась на main.",
-    "en": "The change was made before creating the branch, so it was saved on main."
+    "uz": "commit branch yaratilishidan oldin ishladi va main ustiga tushdi.",
+    "ru": "commit сделали до создания ветки, и он попал в main.",
+    "en": "The commit ran before the branch was created, so it landed on main."
+   },
+   "addFirst": {
+    "uz": "Fayl hali o'zgarmagan paytda add ishladi: qo'shadigan narsa yo'q edi.",
+    "ru": "add сработал до правки: добавлять было нечего.",
+    "en": "add ran before the change: there was nothing to add."
+   },
+   "commitFirst": {
+    "uz": "commit tayyorlov qutisi bo'sh paytda ishladi: hech narsa saqlanmadi.",
+    "ru": "commit сработал, когда подготовка была пустой: ничего не сохранилось.",
+    "en": "commit ran while staging was empty: nothing was saved."
    },
    "switchEarly": {
     "uz": "Commit qilinmasdan turib main ustiga qaytildi: o'zgarish saqlanmadi.",
     "ru": "Вернулись на main до commit: правка не сохранилась.",
     "en": "We went back to main before the commit, so the change wasn’t saved."
    }
-  }
+  },
+  "hints": [
+   {
+    "uz": "Ishlab turgan saytga tegmaslik kerak. commit qaysi branchga tushishi lozim?",
+    "ru": "Рабочий сайт трогать нельзя. На какую ветку должен попасть commit?",
+    "en": "The working site must stay as it is. Which branch should the commit go to?"
+   },
+   {
+    "uz": "Yangi branch, o'zgarish, add, commit va oxirida main'ga qaytish.",
+    "ru": "Новая ветка, правка, add, commit и в конце назад на main.",
+    "en": "A new branch, the change, add, commit, and back to main at the end."
+   }
+  ]
  },
  "s7": {
   "say": {
@@ -202,7 +247,7 @@ const TX = {
  "s8": {
   "say": {
    "uz": "Endi o'zingiz: bitta tajriba tanlang, uni yangi branch ustida qiling va main ustiga qayting. Asosiy sayt o'zgarmasligi kerak.",
-   "ru": "Теперь сам: выбери эксперимент, сделай его на новой ветке и вернись на main. Основной сайт не должен измениться.",
+   "ru": "Теперь твоя очередь: выбери эксперимент, сделай его на новой ветке и вернись на main. Основной сайт не должен измениться.",
    "en": "Now on your own: pick an experiment, do it on a new branch and go back to main. The main site mustn’t change."
   },
   "check": [
@@ -231,7 +276,19 @@ const TX = {
    "uz": "Barakalla! Tajriba o'z chizig'ida, asosiy sayt esa butun.",
    "ru": "Молодец! Эксперимент на своей линии, а основной сайт цел.",
    "en": "Well done! The experiment is on its own line, and the main site is intact."
-  }
+  },
+  "hints": [
+   {
+    "uz": "Tajriba uchun alohida branch kerak. Unga o'zingiz nom bering.",
+    "ru": "Для эксперимента нужна отдельная ветка. Придумай ей имя.",
+    "en": "The experiment needs its own branch. Give it a name."
+   },
+   {
+    "uz": "Oldin git switch -c va nom, keyin tugma, add va commit, oxirida git switch main.",
+    "ru": "Сначала git switch -c и имя, потом кнопка, add и commit, в конце git switch main.",
+    "en": "First git switch -c and a name, then a button, add and commit, and git switch main at the end."
+   }
+  ]
  },
  "e1": {
   "say": [

@@ -65,7 +65,7 @@ const C = gkC(TX, {
         'Картинка справа — это ты: профиль, настройки и Sign out, то есть выход. Жмём Your profile.',
         'The picture on the right is you: profile, settings and Sign out. We press Your profile.'),
       P('Profilda yashil kvadratchalar commit qilgan kunlaringiz.',
-        'В профиле зелёные квадратики — дни, когда ты делал commit.',
+        'В профиле зелёные квадратики — дни, в которые у тебя были commit.',
         'On the profile, the green squares are the days you made commits.'),
       P("sayt repozitoriyida bizga uchta bo'lim kerak: Code, Pull requests va Settings.",
         'В репозитории sayt нам нужны три раздела: Code, Pull requests и Settings.',
@@ -155,15 +155,19 @@ const ShowH = ({ term, ctx, d }) => {
     </>
   );
 };
+// адрес без .git GitHub тоже принимает
+const okUrl = (u, name) => new RegExp('^https://github\\.com/kodi/' + name + '(\\.git)?/?$').test(u || '');
 function whyPush(line, res) {
   const t = String(line || '').trim();
   if (!t) return null;
   if (GK_CYR.test(t)) return P('Klaviatura ruschada qolibdi: lotin harflari bilan yozing.', 'Раскладка русская: пиши латиницей.', 'The keyboard is in Russian: type in Latin letters.');
   if (/^git\S/i.test(t) || /^git\s+(remote|push)\S/i.test(t)) return P("So'zlar o'rtasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.');
   if (/password|parol|пароль/i.test(t)) return 'password';
+  if (res.r && res.r.added && res.r.added !== 'origin') return P("Nom origin bo'lishi kerak. Bu qatorni bekor qildim, yana yozing.", 'Имя должно быть origin. Эта строка отменена, напиши ещё раз.', 'The name must be origin. This line is undone, type it again.');
+  if (res.r && res.r.added) return P("Manzil GitHub sahifasidagidan farq qilyapti. Bu qatorni bekor qildim: manzilni nusxalash tugmasidan oling.", 'Адрес отличается от адреса на странице GitHub. Эта строка отменена: возьми адрес кнопкой копирования.', 'The address differs from the one on the GitHub page. This line is undone: copy the address with the button.');
   if (/^git\s+remote\s+origin\b/.test(t)) return 'noAdd';
   if (res.r && res.r.exists) return 'remoteExists';
-  if (res.r && res.r.notFound) return 'badUrl';
+  if (res.r && res.r.notFound && res.code !== 127) return 'badUrl';
   if (res.r && res.r.noSrc) return 'master';
   if (res.r && res.r.noRemote && /^git\s+push/.test(t)) return 'noOrigin';
   if (res.r && res.r.badAdd) return P("Kerak: git remote add origin va manzil.", 'Нужно: git remote add origin и адрес.', 'You need: git remote add origin and the address.');
@@ -494,12 +498,13 @@ const SCREENS = gkScreens([
     ] },
   { id: 's5', code: 'LEVEL-1', kind: 'fill', log: 'push-fill', view: (term, f) => <TH term={term} f={f} />,
     rounds: [
-      { init: W(H0), sample: 'git remote add origin ' + URL0, goal: (res, l, S0, S) => R_(S).remote.origin === URL0, why: whyPush },
+      { init: W(H0), sample: 'git remote add origin ' + URL0, goal: (res, l, S0, S) => okUrl(R_(S).remote.origin, 'sayt'), why: whyPush },
       { keep: true, sample: 'git push -u origin main', goal: (res, l, S0, S) => hubTip(S) === locTip(S) && R_(S).up.main, why: whyPush }
     ] },
   { id: 'st', code: 'SHOW', kind: 'show', init: W(PUSHED), sceneCls: 'g10-scene', script: ST_SCRIPT,
     view: (term, x, st0) => <G10Scene x={st0.done ? Object.assign({}, x, { sc: 'commits', pt: null, menu: false }) : Object.assign({ sc: 'dash' }, x)} S={term.S} /> },
   { id: 's6', code: 'ORDER', kind: 'order', log: 'order-push', init: W(PUSHED), ev: { "# index.html o'zgardi": GK_ED.rasm },
+    first: "# index.html o'zgardi",
     cards: ['git push', 'git commit -m "Add photo"', "# index.html o'zgardi", 'git add .'],
     goal: (S, lines) => lines[0][0] === '#' && lines[1] === 'git add .' && /commit/.test(lines[2]) && lines[3] === 'git push',
     why: (lines) => { const iA = lines.indexOf('git add .'), iC = lines.findIndex((l) => /commit/.test(l)), iP = lines.indexOf('git push');

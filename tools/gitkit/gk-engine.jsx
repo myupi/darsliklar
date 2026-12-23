@@ -641,6 +641,12 @@ function gkRemote(S, A, rp) {
     return { out: [], code: 0, added: A[1] };
   }
   if (A[0] === 'remove' || A[0] === 'rm') { delete R.remote[A[1]]; return { out: [], code: 0 }; }
+  if (A[0] === 'set-url') { // 23.12.2026: опечатку в адресе чинят так и в настоящем Git
+    if (A.length !== 3) return { out: [gkO('usage: git remote set-url [--push] <name> <newurl> [<oldurl>]', 'e')], code: 129, badAdd: true };
+    if (!R.remote[A[1]]) return { out: [gkO("error: No such remote '" + A[1] + "'", 'e')], code: 2 };
+    R.remote[A[1]] = A[2];
+    return { out: [], code: 0, added: A[1] };
+  }
   return { out: [gkO("error: unknown subcommand: `" + A[0] + "'", 'e')], code: 129 };
 }
 function gkPush(S, A, rp) {

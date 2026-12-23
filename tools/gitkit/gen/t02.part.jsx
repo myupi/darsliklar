@@ -88,7 +88,7 @@ const TX = {
     "en": "Look at the text at the start of the line. It shows which folder you’re in right now. The wave sign means the home folder."
    },
    {
-    "uz": "O'ngda papkalar daraxti. To'q sariq belgi xuddi shu papkada turibdi. Diqqat: terminal har doim bitta papkada turadi, buyruqlar ham o'sha yerda ishlaydi.",
+    "uz": "O'ngda papkalar daraxti. To'q sariq belgi xuddi shu papkada turibdi. Diqqat qiling: terminal har doim bitta papkada turadi, buyruqlar ham o'sha yerda ishlaydi.",
     "ru": "Справа — дерево папок. Оранжевая метка стоит в той же папке. Внимание: терминал всегда стоит в одной папке, и команды работают именно там.",
     "en": "On the right is the folder tree. The orange marker is in the same folder. Note: the terminal always stands in one folder, and commands work right there."
    }
@@ -174,7 +174,19 @@ const TX = {
     "ru": "Не так: две точки поднимают только на одну ступень.",
     "en": "Not quite: two dots take you up just one step."
    }
-  }
+  },
+  "hints": [
+   {
+    "uz": "Satr boshidagi yo'lga qarang: hozir qaysi papkadasiz?",
+    "ru": "Посмотри на путь в начале строки: в какой ты папке?",
+    "en": "Look at the path at the start of the line: which folder are you in?"
+   },
+   {
+    "uz": "ls ichidagini ko'rsatadi, cd ichkariga kiradi, ikki nuqta bir pog'ona tepaga chiqaradi.",
+    "ru": "ls показывает содержимое, cd входит внутрь, две точки поднимают на ступень.",
+    "en": "ls shows what is inside, cd goes in, two dots go one step up."
+   }
+  ]
  },
  "s4": {
   "ask": {
@@ -206,7 +218,7 @@ const TX = {
     "en": "The keyboard is still on Russian. Switch the language."
    },
    "glued": {
-    "uz": "Oz qoldi! Buyruq bilan papka orasida bo'sh joy kerak.",
+    "uz": "Oz qoldi! Buyruq bilan papka o'rtasida bo'sh joy kerak.",
     "ru": "Почти! Между командой и папкой нужен пробел.",
     "en": "Almost! You need a space between the command and the folder."
    },
@@ -274,7 +286,19 @@ const TX = {
    "uz": "Bilasizmi? cd sayt/rasmlar bitta buyruqda ikki pog'ona kiradi.",
    "ru": "Знаешь? cd sayt/rasmlar заходит на две ступени одной командой.",
    "en": "Did you know? cd sayt/rasmlar goes two steps in with one command."
-  }
+  },
+  "hints": [
+   {
+    "uz": "Daraxtdan rasmlar papkasini toping: u qaysi papkaning ichida?",
+    "ru": "Найди в дереве папку rasmlar: внутри какой папки она лежит?",
+    "en": "Find the rasmlar folder in the tree: which folder is it inside?"
+   },
+   {
+    "uz": "Oldin sayt papkasiga, keyin rasmlar papkasiga kiring. Oxirida ls yozing.",
+    "ru": "Сначала зайди в sayt, потом в rasmlar. В конце напиши ls.",
+    "en": "First go into sayt, then into rasmlar. Type ls at the end."
+   }
+  ]
  },
  "s6": {
   "say": {
@@ -294,7 +318,7 @@ const TX = {
     "en": "There’s no such folder: the name isn’t complete."
    },
    "R3": {
-    "uz": "cd va ikki nuqta orasida bo'sh joy yo'q.",
+    "uz": "cd va ikki nuqta o'rtasida bo'sh joy yo'q.",
     "ru": "Между cd и двумя точками нет пробела.",
     "en": "There’s no space between cd and the two dots."
    },
@@ -327,26 +351,38 @@ const TX = {
  "s8": {
   "say": {
    "uz": "Endi o'zingiz: portfolio papkasini toping. U loyihalar ichida. Ichida nima bor ekan?",
-   "ru": "Теперь сам: найди папку portfolio. Она внутри loyihalar. Что же в ней?",
+   "ru": "Теперь твоя очередь: найди папку portfolio. Она внутри loyihalar. Что же в ней?",
    "en": "Now on your own: find the portfolio folder. It’s inside loyihalar. What’s in it?"
   },
   "check": [
    {
     "uz": "portfolio papkasiga yetdingiz",
-    "ru": "Ты дошёл до папки portfolio",
+    "ru": "Папка portfolio найдена",
     "en": "You reached the portfolio folder"
    },
    {
     "uz": "ls bilan ichini ko'rdingiz",
-    "ru": "Ты посмотрел, что внутри, через ls",
+    "ru": "Содержимое показано через ls",
     "en": "You looked inside with ls"
    }
   ],
   "right": {
    "uz": "Barakalla! Yo'lni o'zingiz topdingiz.",
-   "ru": "Молодец! Ты сам нашёл дорогу.",
+   "ru": "Молодец! Дорога найдена.",
    "en": "Well done! You found the way yourself."
-  }
+  },
+  "hints": [
+   {
+    "uz": "portfolio papkasi loyihalar ichida. loyihalar esa daraxtda qayerda?",
+    "ru": "portfolio лежит внутри loyihalar. А где в дереве сама loyihalar?",
+    "en": "portfolio is inside loyihalar. And where is loyihalar in the tree?"
+   },
+   {
+    "uz": "Oldin loyihalar papkasiga, keyin portfolio papkasiga kiring. Oxirida ls yozing.",
+    "ru": "Сначала зайди в loyihalar, потом в portfolio. В конце напиши ls.",
+    "en": "First go into loyihalar, then into portfolio. Type ls at the end."
+   }
+  ]
  },
  "e2": {
   "say": [

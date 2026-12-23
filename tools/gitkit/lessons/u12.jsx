@@ -95,7 +95,7 @@ function whyClone(line, res, r) {
   if (res.r && res.r.noUrl) return 'noUrl';
   if (res.r && res.r.exists) return 'cloneAgain';
   if (res.r && res.r.noRepo) return 'notRepo';
-  if (res.r && res.r.notFound) return 'badUrl';
+  if (res.r && res.r.notFound && res.code !== 127) return 'badUrl';
   if (res.r && res.r.near) return P("Git bu so'zni tanimadi. Uning javobini o'qing.", 'Git не узнал слово. Прочитай его ответ.', "Git didn't know the word. Read its answer.");
   return null;
 }
@@ -143,6 +143,7 @@ const SCREENS = gkScreens([
     view: (term) => <PcView term={term} /> },
   { id: 's6', code: 'ORDER', kind: 'order', log: 'order-day', init: W(() => pair('school', (H, Sc) => { const h = gkHist(FOOTER(H), ['git add .', 'git commit -m "Add footer"', 'git push']).S; Sc.hub = gkCopy(h.hub); return [h, Sc]; })),
     ev: { "# index.html o'zgardi": SCHOOL_NEWS },
+    first: 'git pull',
     cards: ['git push', 'git add .', 'git pull', 'git commit -m "Add news"', "# index.html o'zgardi"],
     goal: (S, lines) => lines[0] === 'git pull' && lines[1][0] === '#' && lines[2] === 'git add .' && /commit/.test(lines[3]) && lines[4] === 'git push',
     why: (lines) => { const iP = lines.indexOf('git pull'), iC = lines.findIndex((l) => /commit/.test(l)), iU = lines.indexOf('git push');

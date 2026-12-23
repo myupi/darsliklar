@@ -42,7 +42,7 @@ function whyLog(line, res) {
   const t = String(line || '').trim();
   if (!t) return 'empty';
   if (GK_CYR.test(t)) return P("Klaviatura ruschada qolibdi: lotin harflari bilan yozing.", 'Раскладка русская: пиши латиницей.', 'The keyboard is in Russian: type in Latin letters.');
-  if (/^git\S/i.test(t) || /^git\s+log-/i.test(t)) return P("So'zlar orasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.');
+  if (/^git\S/i.test(t) || /^git\s+log-/i.test(t)) return P("So'zlar o'rtasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.');
   if (/\s-oneline\b/.test(t)) return 'oneDash';
   if (/--\s+oneline/.test(t)) return 'space';
   if (/--online/.test(t)) return 'online';
@@ -95,7 +95,7 @@ const SCREENS = gkScreens([
         opts: [L3('- color: #FA4F28;  + color: green;', '- color: #FA4F28;  + color: green;', '- color: #FA4F28;  + color: green;'), L3('+ color: green;', '+ color: green;', '+ color: green;'), L3('- color: #FA4F28;', '- color: #FA4F28;', '- color: #FA4F28;'), P("Hech narsa", 'Ничего', 'Nothing')],
         twin: { init: () => ({ S: gkSet(H4(), 'index.html', (L) => L.filter((t) => !/<p>Men Kodi/.test(t))), hist: [{ k: 'out', t: "# index.html: <p> o'chirildi", c: 'd' }] }), cmd: 'git diff', a: 2, code: true,
           q: P("Endi qator o'chirildi. diff nima ko'rsatadi?", 'Теперь строку удалили. Что покажет diff?', 'Now a line was deleted. What will diff show?'),
-          opts: [L3('+ <p>Men Kodi…</p>', '+ <p>Men Kodi…</p>', '+ <p>Men Kodi…</p>'), P('Hech narsa', 'Ничего', 'Nothing'), L3('- <p>Men Kodi…</p>', '- <p>Men Kodi…</p>', '- <p>Men Kodi…</p>'), P('Qizil xabar', 'Красная ошибка', 'A red error')] } },
+          opts: [L3('+ <p>Men Kodi…</p>', '+ <p>Я Коди…</p>', "+ <p>I'm Kodi…</p>"), P('Hech narsa', 'Ничего', 'Nothing'), L3('- <p>Men Kodi…</p>', '- <p>Я Коди…</p>', "- <p>I'm Kodi…</p>"), P('Qizil xabar', 'Красная ошибка', 'A red error')] } },
       { init: () => gkHist(gkSub('style.css', '#FA4F28', 'green')(H4()), ['git add .']), cmd: 'git diff', a: 1,
         q: P("O'zgarish add qilindi. Endi git diff nima ko'rsatadi?", 'Изменение добавлено (add). Что покажет git diff?', 'The change was added. What will git diff show now?'),
         opts: [P("O'sha minus va plyus qatorlar", 'Те же строки с минусом и плюсом', 'The same minus and plus lines'), P("Bo'sh: hech narsa chiqmaydi", 'Пусто: ничего не выведет', 'Empty: nothing is printed'), P('Faqat plyus qator', 'Только строку с плюсом', 'Only the plus line'), P('Qizil xabar', 'Красная ошибка', 'A red error')] }

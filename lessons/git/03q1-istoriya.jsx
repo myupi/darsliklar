@@ -6989,6 +6989,29 @@ const TX = {
     "ru": "Не так: HEAD показывает, где мы сейчас: последнюю версию ветки main.",
     "en": "Not quite: HEAD shows where we are right now, the latest version of the main branch."
    }
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "Qisqa log'da har bir commit bitta qator egallaydi.",
+     "ru": "В коротком log каждый commit занимает одну строку.",
+     "en": "In the short log each commit takes one line."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "log eng yangi versiyadan boshlanadi.",
+     "ru": "log начинается с самой новой версии.",
+     "en": "log starts with the newest version."
+    }
+   ],
+   "R3": [
+    {
+     "uz": "HEAD hozir qayerda turganingizni ko'rsatadi.",
+     "ru": "HEAD показывает, где ты сейчас стоишь.",
+     "en": "HEAD shows where you are now."
+    }
+   ]
   }
  },
  "s4": {
@@ -7021,7 +7044,7 @@ const TX = {
     "en": "oneline needs two minus signs in front."
    },
    "space": {
-    "uz": "Minuslar bilan so'z orasida bo'sh joy bo'lmaydi.",
+    "uz": "Minuslar bilan so'z o'rtasida bo'sh joy bo'lmaydi.",
     "ru": "Между минусами и словом пробела нет.",
     "en": "There’s no space between the minus signs and the word."
    }
@@ -7056,6 +7079,32 @@ const TX = {
    "uz": "Topdingiz! Nom yaxshi bo'lsa, kerakli versiya bir zumda topiladi.",
    "ru": "Нашёл! Когда подпись хорошая, нужная версия находится мгновенно.",
    "en": "Found it! With a good message, the right version turns up in a second."
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "Muallif Author so'zi bilan boshlanadigan qatorda yozilgan.",
+     "ru": "Автор записан в строке, которая начинается со слова Author.",
+     "en": "The author is on the line that starts with the word Author."
+    },
+    {
+     "uz": "Oxirgi commit eng tepada turadi: eng yuqoridagi Author qatori kerak.",
+     "ru": "Последний commit стоит сверху: нужна самая верхняя строка Author.",
+     "en": "The latest commit is on top: you need the topmost Author line."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Nomlar inglizcha: colour rang degani.",
+     "ru": "Подписи по-английски: colour значит «цвет».",
+     "en": "Look at the messages: which one is about colour?"
+    },
+    {
+     "uz": "Change colour yozilgan qatorni toping.",
+     "ru": "Найди строку с подписью Change colour.",
+     "en": "Find the line that says Change colour."
+    }
+   ]
   }
  },
  "s6": {
@@ -7071,7 +7120,7 @@ const TX = {
     "en": "The red line with a minus was removed; the green line with a plus was added. Here, the new greeting replaced the old one."
    },
    {
-    "uz": "Diqqat: git diff faqat hali add qilinmagan o'zgarishni ko'rsatadi. add qilsak, diff bo'sh qoladi. Tayyorlov qutisidagini ko'rish uchun minus minus staged qo'shiladi.",
+    "uz": "Diqqat qiling: git diff faqat hali add qilinmagan o'zgarishni ko'rsatadi. add qilsak, diff bo'sh qoladi. Tayyorlov qutisidagini ko'rish uchun minus minus staged qo'shiladi.",
     "ru": "Внимание: git diff показывает только то, что ещё не добавлено через add. После add diff пустой. Чтобы увидеть подготовленное, добавляют минус минус staged.",
     "en": "Note: git diff only shows changes that haven’t been added yet. After add, diff is empty. To see what’s staged, you add minus minus staged."
    }
@@ -7099,6 +7148,22 @@ const TX = {
    "uz": "Qator o'chirilsa, faqat minus belgili qator bo'ladi.",
    "ru": "Если строку удалили, будет только строка с минусом.",
    "en": "If a line is deleted, there’s only a line with a minus."
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "Minus oldin nima bo'lganini, plyus endi nima borligini ko'rsatadi.",
+     "ru": "Минус показывает, что было, а плюс, что стало.",
+     "en": "Minus shows what was there, plus shows what is there now."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "diff papkani quti bilan solishtiradi. O'zgarish esa hozir qayerda?",
+     "ru": "diff сравнивает папку с коробкой. А где сейчас изменение?",
+     "en": "diff compares the folder with the box. And where is the change now?"
+    }
+   ]
   }
  },
  "s8": {
@@ -8941,7 +9006,8 @@ function useKzLadder(active) {
   const reset = useCallback(() => { setLv(0); asked.current = 0; }, []);
   // clear — новая ступень с нуля (следующий раунд), счёт подсказок для журнала остаётся
   const clear = useCallback(() => setLv(0), []);
-  return { lv, bump, reset, clear, asked };
+  // n — номер нажатия лампочки: по нему экран снова открывает закрытую подсказку (невидимый хвост текста)
+  return { lv, bump, reset, clear, asked, n: pulse };
 }
 const hintAt = (lv, hints) => (lv > 0 && hints && hints[lv - 1] ? hints[lv - 1] : null);
 const navOf = (p, canGo) => <><BackBtn onPrev={p.prev} /><NextBtn disabled={!canGo} onClick={p.next} /></>;
@@ -10035,6 +10101,12 @@ function gkRemote(S, A, rp) {
     return { out: [], code: 0, added: A[1] };
   }
   if (A[0] === 'remove' || A[0] === 'rm') { delete R.remote[A[1]]; return { out: [], code: 0 }; }
+  if (A[0] === 'set-url') { // 23.12.2026: опечатку в адресе чинят так и в настоящем Git
+    if (A.length !== 3) return { out: [gkO('usage: git remote set-url [--push] <name> <newurl> [<oldurl>]', 'e')], code: 129, badAdd: true };
+    if (!R.remote[A[1]]) return { out: [gkO("error: No such remote '" + A[1] + "'", 'e')], code: 2 };
+    R.remote[A[1]] = A[2];
+    return { out: [], code: 0, added: A[1] };
+  }
   return { out: [gkO("error: unknown subcommand: `" + A[0] + "'", 'e')], code: 129 };
 }
 function gkPush(S, A, rp) {
@@ -10305,10 +10377,81 @@ const GkPrompt = ({ p }) => {
   if (!m) return <span className="gk-pr">{p}</span>;
   return <span className="gk-pr"><b className="gk-pr-w">{m[1]}</b>{m[2] ? <b className="gk-pr-b"> {m[2]}</b> : null}<i> $</i></span>;
 };
+// Сайт Коди и заметки «# …» — на языке урока (23.12.2026, проверка курса, п. 14). Мир учебного Git остаётся узбекским:
+// проверки заданий смотрят на него, а перевод делается только при показе. Имена папок, файлов и веток не переводятся.
+// [узбекский, русский, английский]; длинные строки — раньше коротких.
+const GK_TR = [
+  ["# index.html: menyu yo'qoldi · style.css: yangi tugma rangi", '# index.html: пропало меню · style.css: новый цвет кнопки', '# index.html: the menu is gone · style.css: a new button colour'],
+  ["# index.html: link o'chdi, yangi abzats qo'shildi", '# index.html: пропал link, добавлен новый абзац', '# index.html: link is gone, a new paragraph was added'],
+  ["# index.html: <p> o'chirildi", '# index.html: <p> удалён', '# index.html: <p> was removed'],
+  ['# index.html: Kodi olami qoldi', '# index.html: остался «Мир Коди»', "# index.html: “Kodi's world” is kept"],
+  ["# index.html buzildi, style.css'da yangi rang", '# index.html сломан, в style.css новый цвет', '# index.html is broken, style.css has a new colour'],
+  ['# index.html buzildi, add qilinmagan', '# index.html сломан, add не делали', '# index.html is broken, not added'],
+  ['# index.html va style.css buzildi', '# index.html и style.css сломаны', '# index.html and style.css are broken'],
+  ['# index.html yana buzildi', '# index.html снова сломан', '# index.html is broken again'],
+  ['# index.html buzildi', '# index.html сломан', '# index.html is broken'],
+  ["# index.html o'zgardi", '# index.html изменён', '# index.html changed'],
+  ["# style.css o'zgardi, commit qilinmadi", '# style.css изменён, commit не сделан', '# style.css changed, no commit yet'],
+  ["# style.css o'zgardi", '# style.css изменён', '# style.css changed'],
+  ['# style.css: chiroyli yangi tugma rangi', '# style.css: красивый новый цвет кнопки', '# style.css: a nice new button colour'],
+  ['# style.css: qora fon', '# style.css: тёмный фон', '# style.css: a dark background'],
+  ['# main: futer · sarlavha: sarlavha', '# main: футер · sarlavha: заголовок', '# main: the footer · sarlavha: the title'],
+  ['# tajriba hali birlashtirilmagan', '# tajriba ещё не слита', '# tajriba is not merged yet'],
+  ['Men Kodi. Bu robotlar haqida sayt.', 'Я Коди. Это сайт о роботах.', "I'm Kodi. This site is about robots."],
+  ["Salom! Men kod yozishni o'rganyapman.", 'Привет! Я учусь писать код.', "Hi! I'm learning to code."],
+  ['Yangilik: robot klubi ochildi!', 'Новость: открылся клуб роботов!', 'News: the robot club is open!'],
+  ['Yangi robotlar har hafta!', 'Новые роботы каждую неделю!', 'New robots every week!'],
+  ['Maktabdan yangilik!', 'Новость из школы!', 'News from school!'],
+  ['Robotlar bilan tanishish', 'Познакомиться с роботами', 'Meet the robots'],
+  ['Bosh sahifa | Robotlar', 'Главная | Роботы', 'Home | Robots'],
+  ['Robototexnika klubi', 'Клуб робототехники', 'Robotics club'],
+  ['Robotlar klubi', 'Клуб роботов', 'Robot club'],
+  ['Kodi olami', 'Мир Коди', "Kodi's world"],
+  ['Kodi sayti', 'Сайт Коди', "Kodi's site"],
+  ['Mening loyihalarim', 'Мои проекты', 'My projects'],
+  ['Mening ishlarim', 'Мои работы', 'My works'],
+  ["Mening o'yinim", 'Моя игра', 'My game'],
+  ['Mening saytim', 'Мой сайт', 'My site'],
+  ["JavaScript o'yin", 'Игра на JavaScript', 'JavaScript game'],
+  ['HTML sahifa', 'HTML-страница', 'HTML page'],
+  ['CSS dizayn', 'CSS-дизайн', 'CSS design'],
+  ['>Animatsiya<', '>Анимация<', '>Animation<'],
+  ["Aloqa bo'limini qo'shdim", 'Новый раздел с контактами', 'A new contacts section'],
+  ["Aloqa bo'limi", 'Раздел «Контакты»', 'Contacts section'],
+  ["Galereya bo'limi", 'Раздел «Галерея»', 'Gallery section'],
+  ["Uchta rasm qo'shdim", 'Три новые картинки', 'Three new pictures'],
+  ['Yangi rang', 'Новый цвет', 'New colour'],
+  ['Salom, dunyo!', 'Привет, мир!', 'Hello, world!'],
+  ['Assalomu alaykum!', 'Здравствуйте!', 'Good morning!'],
+  ['Salom!', 'Привет!', 'Hello!'],
+  ['| Galereya', '| Галерея', '| Gallery'],
+  ['Aloqa: ', 'Контакты: ', 'Contact: '],
+  ['Telefon: ', 'Телефон: ', 'Phone: '],
+  ['| Aloqa', '| Контакты', '| Contact'],
+  ['>Aloqa<', '>Контакты<', '>Contact<'],
+  ['alt="Fon"', 'alt="Фон"', 'alt="Background"']
+];
+const gkTr = (t, lang) => {
+  if (lang === 'uz' || typeof t !== 'string' || !t) return t;
+  const k = lang === 'ru' ? 1 : 2;
+  let s = t;
+  GK_TR.forEach((r) => { if (s.indexOf(r[0]) >= 0) s = s.split(r[0]).join(r[k]); });
+  return s;
+};
+// Название, которое печатается по буквам: перевод тоже растёт по буквам, а не меняется в конце.
+const gkTrType = (t, lang) => {
+  if (lang === 'uz' || !t) return t;
+  const r = t.length > 1 ? GK_TR.find((x) => x[0].indexOf(t) === 0) : null;
+  if (!r) return t;
+  const full = r[lang === 'ru' ? 1 : 2];
+  return full.slice(0, Math.ceil(full.length * t.length / r[0].length));
+};
+const useGkTr = () => { const l = usePick()({ uz: 'uz', ru: 'ru', en: 'en' }); return (t) => gkTr(t, l); };
 const GkOut = ({ o }) => {
+  const tr = useGkTr();
   if (o.c === 'ls' && o.items) return <span className="gk-o gk-ls">{o.items.map((x, i) => <span key={i} className={/\/$/.test(x) ? 'is-dir' : ''}>{x}</span>)}</span>;
-  if (o.hash && o.msg !== undefined) return <span className="gk-o"><b className="gk-y">{o.hash}</b>{o.lab ? <b className="gk-cy">{o.lab}</b> : null} {o.msg}</span>;
-  return <span className={'gk-o' + (o.c ? ' is-' + o.c : '')}>{o.t || ' '}</span>;
+  if (o.hash && o.msg !== undefined) return <span className="gk-o"><b className="gk-y">{o.hash}</b>{o.lab ? <b className="gk-cy">{o.lab}</b> : null} {tr(o.msg)}</span>;
+  return <span className={'gk-o' + (o.c ? ' is-' + o.c : '')}>{tr(o.t) || ' '}</span>;
 };
 // Терминал. hist — строки; prompt — строка приглашения ввода; onRun — ввод открыт; typed — «печатается» в показе;
 // onTap(i) — нажатие строки-команды (найди и почини); bad — номер строки с ошибкой (подсветка); dim — номера строк, что не запустились.
@@ -10521,7 +10664,8 @@ function GPage({ files, url, cls, title, empty, h, ci = true }) {
   const [ht, setHt] = useState(h || 220);
   // страница шириной 460 и уже — уменьшается; в окне шире — сама растягивается во всю ширину окна (19.12.2026)
   const [W, setW] = useState(460);
-  const doc = files && (files['index.html'] || (ci && Object.keys(files).some((k) => k.toLowerCase() === 'index.html'))) ? gkSrcdoc(files, ci) : null;
+  const tr = useGkTr();
+  const doc = files && (files['index.html'] || (ci && Object.keys(files).some((k) => k.toLowerCase() === 'index.html'))) ? tr(gkSrcdoc(files, ci)) : null;
   useLayoutEffect(() => {
     const el = wrap.current; if (!el) return undefined;
     const fit = () => { const cw = el.clientWidth || 460; setW(Math.max(460, cw)); setK(Math.min(1, cw / 460)); };
@@ -10545,13 +10689,14 @@ function GPage({ files, url, cls, title, empty, h, ci = true }) {
 
 // ── Файл в редакторе VS Code (только чтение; подсветка строк) ───────────────
 function GFile({ name, lines, hl, cls, onTap, mark }) {
+  const tr = useGkTr();
   return (
     <div className={'gk-ed' + (cls ? ' ' + cls : '')} translate="no">
       <div className="gk-ed-h"><span className="gk-ed-tab">{name}</span></div>
       <div className="gk-ed-b">
         {(lines || []).map((t, i) => {
           const c = 'gk-el' + (hl && hl.indexOf(i) >= 0 ? ' is-hl' : '') + (/^(<<<<<<<|=======|>>>>>>>)/.test(t) ? ' is-mk' : '') + (mark && mark[i] ? ' is-' + mark[i] : '') + (onTap ? ' is-tap' : '');
-          const inner = <><span className="gk-ln">{i + 1}</span><span className="gk-lt">{t || ' '}</span></>;
+          const inner = <><span className="gk-ln">{i + 1}</span><span className="gk-lt">{tr(t) || ' '}</span></>;
           return onTap ? <button key={i} type="button" className={c} data-i={i} onClick={() => onTap(i)}>{inner}</button> : <div key={i} className={c}>{inner}</div>;
         })}
       </div>
@@ -10574,6 +10719,7 @@ const gkAccept = (L, kind) => {
 const gkHasMarks = (L) => (L || []).some((x) => /^(<{7}|={7}|>{7})/.test(x));
 const GK_CF = { cur: 'Accept Current Change', inc: 'Accept Incoming Change', both: 'Accept Both Changes', curL: '(Current Change)', incL: '(Incoming Change)' };
 function GConflict({ name, lines, mode, onAccept, onTap, dis, from, to, flash }) {
+  const tr = useGkTr();
   const L = lines || []; const k = gkConfOf(L);
   const s = from !== undefined ? from : 0; const e = to !== undefined ? Math.min(L.length, to) : L.length;
   const zone = (i) => (!k ? '' : i === k.a ? ' is-cfa' : i < k.m && i > k.a ? ' is-cur' : i === k.m ? ' is-cfm' : i < k.b && i > k.m ? ' is-inc' : i === k.b ? ' is-cfb' : '');
@@ -10587,7 +10733,7 @@ function GConflict({ name, lines, mode, onAccept, onTap, dis, from, to, flash })
     }
     const c = 'gk-el' + zone(i) + (/^(<{7}|={7}|>{7})/.test(t) ? ' is-mk' : '') + (mode === 'manual' ? ' is-tap' : '') + (flash === i ? ' is-flash' : '');
     const suf = k && i === k.a ? GK_CF.curL : k && i === k.b ? GK_CF.incL : null;
-    const inner = <><span className="gk-ln">{i + 1}</span><span className="gk-lt">{t || ' '}{suf ? <em className="gk-cf-suf"> {suf}</em> : null}</span></>;
+    const inner = <><span className="gk-ln">{i + 1}</span><span className="gk-lt">{tr(t) || ' '}{suf ? <em className="gk-cf-suf"> {suf}</em> : null}</span></>;
     rows.push(mode === 'manual' ? <button key={i} type="button" className={c} data-i={i} disabled={dis} onClick={() => onTap && onTap(i)}>{inner}</button> : <div key={i} className={c}>{inner}</div>);
   }
   return (
@@ -10680,6 +10826,25 @@ const GK_UI2 = {
   order: L3('Tartib', 'Порядок', 'Order'),
   reset: L3('Tozalash', 'Сбросить', 'Clear')
 };
+// Причины и подсказки на случай, когда у урока своих нет (23.12.2026, проверка курса): молчаливого отказа быть не должно.
+const GK_WHY = {
+  empty: L3('Buyruqni terminalga yozing va Enter bosing.', 'Напиши команду в терминал и нажми Enter.', 'Type a command in the terminal and press Enter.'),
+  cyr: L3('Klaviatura ruschada qolibdi: lotin harflari bilan yozing.', 'Раскладка русская: пиши латиницей.', 'The keyboard is in Russian: type in Latin letters.'),
+  case: L3('Terminal katta harfni boshqa buyruq deb biladi. Kichik harflar bilan yozing.', 'Терминал считает заглавную букву другой командой. Пиши маленькими.', 'The terminal treats a capital letter as a different command. Use small letters.'),
+  glued: L3("So'zlar o'rtasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.'),
+  wrongCmd: L3("Terminal bu so'zni tanimadi. Harflarini tekshiring.", 'Терминал не знает такого слова. Проверь буквы.', "The terminal doesn't know this word. Check the letters."),
+  gitTypo: L3("Git bu so'zni tanimadi. Uning javobini o'qing.", 'Git не узнал слово. Прочитай его ответ.', "Git didn't know the word. Read its answer."),
+  read: L3("Buyruq ishlamadi. Terminal javobini o'qing: sababi o'sha yerda.", 'Команда не сработала. Прочитай ответ терминала: причина там.', "The command didn't work. Read the terminal's answer: the reason is there."),
+  other: L3("Buyruq ishladi, lekin bu yerda boshqasi kerak. Topshiriqni yana bir o'qing.", 'Команда сработала, но здесь нужна другая. Перечитай задание.', 'The command worked, but a different one is needed here. Read the task again.'),
+  fine: L3("Bu qator to'g'ri. Muammo pastroqda.", 'Эта строка верная. Проблема ниже.', 'This line is fine. The problem is below.'),
+  below: L3("Bu qator to'g'ri. Muammo tepada.", 'Эта строка верная. Проблема выше.', 'This line is fine. The problem is above.'),
+  guess: L3("Har qanday javob bo'ladi: taxmin qiling, keyin birga tekshiramiz.", 'Подойдёт любой ответ: угадай, а потом вместе проверим.', 'Any answer is fine: guess, and then we check together.'),
+  fix: L3("Har bir qator ostidagi javobni o'qing. Qayerda kerakli natija chiqmagan?", 'Прочитай ответ под каждой строкой. Где вышло не то, что нужно?', 'Read the answer under each line. Where is the result not what we need?')
+};
+const GK_FIRST = L3('Birinchi qator', 'Первая строка', 'The first line');
+const gkFirstL = (code) => { const o = {}; LANGS.forEach((l) => { o[l] = GK_FIRST[l] + ': ' + gkTr(code, l); }); return o; };
+// Подсказки раунда: c.hints — массив на весь экран или { R1: […], R2: […], R2t: […] (близнец) } по раундам.
+const gkHintsOf = (c, key, base) => (!c.hints ? null : Array.isArray(c.hints) ? c.hints : c.hints[key] || c.hints[base] || null);
 const gkL = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : null);
 const gkAt = (arr, i) => (Array.isArray(arr) ? arr[i % arr.length] : arr);
 const gkRight = (c, i) => gkAt(c.right, i || 0) || PRAISE[(i || 0) % PRAISE.length];
@@ -10691,12 +10856,15 @@ function useGkTask(hints, sample) {
   const lad = useKzLadder(!!(hints || sample));
   const [msg, setMsg] = useState(null);
   const st = useRef({ tries: 0, misses: 0 });
-  const steps = (hints || []).slice(0, 2).concat(sample ? [gkSampleL(sample)] : []);
+  const steps = (hints || []).slice(0, sample ? 2 : 3).concat(sample ? [gkSampleL(sample)] : []);
+  // Нажали лампочку — разбор прошлой ошибки уступает место подсказке; выше последней ступени панель открывается снова.
+  const n0 = useRef(lad.n);
+  useEffect(() => { if (lad.n !== n0.current) { n0.current = lad.n; if (steps.length) setMsg(null); } }, [lad.n]); // eslint-disable-line react-hooks/exhaustive-deps
   return {
     lad, msg, st, setMsg,
     miss: (m, sayNow) => { st.current.tries += 1; st.current.misses += 1; sfx('soft', true); const mm = gkZw(m, st.current.misses); setMsg(mm); if (mm) sayNow(mm, 'think'); if (steps.length && st.current.misses >= 2) lad.bump(); },
     hit: () => { st.current.tries += 1; setMsg(null); },
-    now: () => msg || (steps.length ? hintAt(lad.lv, steps) : null),
+    now: () => msg || (!steps.length || !lad.lv ? null : lad.lv < steps.length ? steps[lad.lv - 1] : gkZw(steps[steps.length - 1], lad.n)),
     next: () => (steps.length ? hintAt(Math.min(steps.length, lad.lv + 1), steps) : null),
     clear: () => { setMsg(null); lad.clear(); }
   };
@@ -10706,7 +10874,7 @@ function useGkHelp(help) {
   const lad = useKzLadder(!!(help && help.length));
   const num = (k) => { const o = {}; LANGS.forEach((l) => { o[l] = k + '/' + help.length + ' · ' + (help[k - 1][l] !== undefined ? help[k - 1][l] : help[k - 1].ru); }); return o; };
   if (!help || !help.length) return { now: null, next: null };
-  return { now: lad.lv > 0 ? num(Math.min(lad.lv, help.length)) : null, next: help[Math.min(lad.lv, help.length - 1)] };
+  return { now: lad.lv > 0 ? gkZw(num(Math.min(lad.lv, help.length)), lad.lv >= help.length ? lad.n : 0) : null, next: help[Math.min(lad.lv, help.length - 1)] };
 }
 // Ответ разрешён, как только прозвучала первая реплика экрана; разбор ошибки ввод уже не блокирует.
 function useGkReady(spoken) {
@@ -10742,6 +10910,10 @@ function GkShow({ p, cfg }) {
   const ctx = useRef({ flash: null });
   const [, force] = useState(0);
   const lines = (cfg.script || []).map((s) => {
+    // 21.12.2026 (React, урок 2, docs/resheniya-react/ujatie-rechi.md): { say:i, go:ms } — реплика без ожидания:
+    // Коди говорит, а через ms показ идёт дальше (указатель нажимает под речь). sayNow не обрывает звучащую фразу —
+    // следующая реплика встанет за ней. Без go — как раньше.
+    if (s.say !== undefined && s.go) return { wait: s.go * gkMs(), act: () => sayNow(gkAt(c.steps, s.say), s.pose || 'explain') };
     if (s.say !== undefined) return { say: [{ text: gkAt(c.steps, s.say), pose: s.pose || 'explain' }] };
     if (s.cmd) return { wait: gkTypeMs(s.cmd), act: () => term.type(s.cmd, (r) => { if (s.then) s.then(r, term, ctx.current); force((x) => x + 1); }) };
     if (s.act) return { wait: (s.wait || 500) * gkMs(), act: () => { s.act(term, ctx.current); force((x) => x + 1); } };
@@ -10781,6 +10953,7 @@ function GkGuess({ p, cfg }) {
   const canTap = useGkReady(spoken);
   const canGo = useAdvanceGate(solved, spoken);
   const opts = cfg.opts || c.opts;
+  const T = useGkTask([GK_WHY.guess], null);
   const choose = (i) => {
     if (!canTap || ans !== null) return;
     sfx('tap', true); setAns(i);
@@ -10789,7 +10962,7 @@ function GkGuess({ p, cfg }) {
   };
   const ask = ran ? c.askDone : (c.ask || c.askDone);
   return (
-    <GkLayout p={p} c={c} speaker={speaker} canGo={canGo} ask={ask} cls={cfg.cls} sceneCls={'has-opts ' + (cfg.sceneCls || '')}>
+    <GkLayout p={p} c={c} speaker={speaker} canGo={canGo} ask={ask} hint={ans === null ? T.now() : null} help={ans === null ? GK_WHY.guess : ask} cls={cfg.cls} sceneCls={'has-opts ' + (cfg.sceneCls || '')}>
       {cfg.view ? cfg.view(term, { ran, typed: ans === null ? cfg.cmd : null }) : <GTerm hist={term.hist} prompt={gkPrompt(term.S)} typed={term.typed !== null ? term.typed : (ans === null ? cfg.cmd : null)} />}
       <div className="gk-opts">
         {opts.map((o, i) => (
@@ -10819,7 +10992,7 @@ function GkPredict({ p, cfg }) {
   const [ran, setRan] = useState(solved);
   const missed = useRef(false);
   const stats = useRef({ first: 0, misses: 0 });
-  const T = useGkTask(null, null);
+  const T = useGkTask(gkHintsOf(c, R.key, R.base), null);
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? gkRight(c, 0) : (gkL(c.say) || gkAt(c.say, 0) || c.ask), pose: solved ? 'cheer' : 'curious' }]);
   const canTap = useGkReady(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -10864,7 +11037,7 @@ function GkPredict({ p, cfg }) {
   const phase = { ran, ok, typed: !ran && R.cmd ? R.cmd : null };
   const ask = solved ? c.askDone : (R.q || c.ask);
   return (
-    <GkLayout p={p} c={c} speaker={speaker} canGo={canGo} ask={ask} hint={solved ? null : T.msg} err={!!T.msg} cls={cfg.cls} sceneCls={'has-opts ' + (cfg.sceneCls || '')}>
+    <GkLayout p={p} c={c} speaker={speaker} canGo={canGo} ask={ask} hint={solved || ok ? null : T.now()} err={!!T.msg} help={solved ? null : (T.next() || ask)} cls={cfg.cls} sceneCls={'has-opts ' + (cfg.sceneCls || '')}>
       <span className="gk-dots" aria-hidden="true">{list.map((x, i) => <i key={i} className={i < r || (i === r && ok) ? 'is-done' : i === r ? 'is-now' : ''} />)}</span>
       {(R.view || cfg.view) ? (R.view || cfg.view)(term, phase, R) : (R.cmd ? <GTerm hist={term.hist} prompt={gkPrompt(term.S)} typed={term.typed !== null ? term.typed : phase.typed} /> : null)}
       <div className={'gk-opts' + (R.opts.length > 4 ? ' is-many' : '')}>
@@ -10893,7 +11066,8 @@ function GkFill({ p, cfg }) {
   const [val, setVal] = useState('');
   const [ok, setOk] = useState(solved);
   const inRef = useRef(null);
-  const T = useGkTask(c.hints, R.sample);
+  const hints = gkHintsOf(c, 'R' + (r + 1));
+  const T = useGkTask(hints, typeof R.sample === 'function' ? R.sample(term.S) : R.sample); // раунд из двух команд: образец — следующая
   const stats = useRef({ first: 0, miss: 0, rmiss: 0 });
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? gkRight(c, 0) : (c.say ? gkAt(c.say, 0) : (c.ask && c.ask.R1) || c.ask), pose: solved ? 'cheer' : 'explain' }]);
   const canTap = useGkReady(spoken);
@@ -10912,7 +11086,7 @@ function GkFill({ p, cfg }) {
   const run = (line) => {
     if (!canTap || ok) return;
     const S0 = term.get();
-    if (!line.trim()) { T.miss((c.why && c.why.empty) || null, sayNow); return; }
+    if (!line.trim()) { T.miss(gkWhyL(c, 'empty'), sayNow); return; }
     const pre = R.guard ? R.guard(line, S0) : null;
     let res;
     if (pre) { // учебный терминал: опасную команду не выполняем
@@ -10941,13 +11115,13 @@ function GkFill({ p, cfg }) {
       return;
     }
     const wt = R.wait ? R.wait(res, line, S0, term.get()) : null;
-    if (wt) { T.hit(); sfx('tap', true); if (wt !== true) sayNow(wt, 'smile'); return; } // верный шаг из двух
+    if (wt) { T.hit(); T.clear(); sfx('tap', true); if (wt !== true) sayNow(wt, 'smile'); return; } // верный шаг из двух
     stats.current.miss += 1; stats.current.rmiss += 1;
-    if (R.undoMiss && !pre) term.set(S0);
+    // команда Git, которая изменила проект не туда, отменяется: иначе раунд можно завести в тупик (23.12.2026)
+    if (!pre && (R.undoMiss || gkGitDid(res, S0, term.get()))) term.set(S0);
     if (R.pre) setVal(R.pre); // заготовка возвращается — писать заново не нужно
     const k = pre || (R.why ? R.why(line, res, S0, term.get()) : null);
-    const m = !k ? (c.why && c.why.other) || (c.hints && c.hints[1]) : typeof k === 'string' ? (c.why && c.why[k]) || (c.hints && c.hints[1]) : k;
-    T.miss(m, sayNow);
+    T.miss(gkReason(c, k, line, res, hints && hints[1]), sayNow);
   };
   const askR = c.ask && (c.ask['R' + (r + 1)] || (gkL(c.ask) && c.ask.uz ? c.ask : null));
   const ask = solved ? (c.askDone || askR) : (R.ask || askR);
@@ -10968,12 +11142,26 @@ const GK_CYR = /[Ѐ-ӿ]/;
 function gkBaseWhy(line, res) {
   const t = String(line || '').trim();
   if (!t) return 'empty';
-  if (GK_CYR.test(t)) return 'cyr';
+  if (GK_CYR.test(t.replace(/"[^"]*"/g, ''))) return 'cyr';
   const w = t.split(/\s+/)[0];
-  if (res && res.r && res.r.notFound && GK_CMDS[w.toLowerCase()]) return 'case';
-  if (res && res.r && res.r.notFound) return 'wrongCmd';
+  if (res && res.r && res.r.notFound && res.code === 127) return w !== w.toLowerCase() && GK_CMDS[w.toLowerCase()] ? 'case' : /^(git|cd|ls)\S/i.test(w) ? 'glued' : 'wrongCmd';
   if (res && res.r && res.r.near) return 'gitTypo';
   return null;
+}
+
+const gkWhyL = (c, k) => (c.why && c.why[k]) || GK_WHY[k] || null;
+// Команда git сработала и поменяла проект (не просто показала ответ).
+const gkGitDid = (res, S0, S) => !!res && !res.code && !!res.argv && res.argv[0] === 'git' && res.argv[1] !== 'config' && !(res.r && res.r.created) && S0 !== S;
+// Причина промаха: терминал не узнал саму команду — это главное, что бы ни решил урок; потом причина урока, потом общие.
+function gkReason(c, k, line, res, last) {
+  const b = gkBaseWhy(line, res);
+  if (b === 'case') return GK_WHY.case;
+  if (b === 'wrongCmd' && (!k || (typeof k === 'string' && ['glued', 'cyr', 'typo', 'case'].indexOf(k) < 0))) return gkWhyL(c, b);
+  if (k && typeof k !== 'string') return k;
+  if (k && gkWhyL(c, k)) return gkWhyL(c, k);
+  if (c.why && c.why.other) return c.why.other;
+  if (b) return gkWhyL(c, b);
+  return (res && res.code ? GK_WHY.read : last) || GK_WHY.other;
 }
 
 // ── Найди и почини ───────────────────────────────────────────────────────────
@@ -11001,7 +11189,9 @@ function GkFix({ p, cfg }) {
   const [val, setVal] = useState('');
   const [ok, setOk] = useState(solved);
   const inRef = useRef(null);
-  const T = useGkTask(c.hints, R.sample);
+  // без своих подсказок: 1 — где смотреть, 2 — причина этого раунда, 3 — образец
+  const hints = gkHintsOf(c, 'R' + (r + 1)) || [GK_WHY.fix].concat((c.why && c.why['R' + (r + 1)]) || []);
+  const T = useGkTask(hints, R.sample);
   const stats = useRef({ first: 0, miss: 0, rmiss: 0 });
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? gkRight(c, 0) : gkAt(c.say, 0), pose: solved ? 'cheer' : 'sorry' }]);
   const canTap = useGkReady(spoken);
@@ -11017,11 +11207,11 @@ function GkFix({ p, cfg }) {
     if (!canTap || ok) return;
     if (i === R.bad) { sfx('tap', true); setSel(i); setVal(R.lines[i]); T.setMsg(null); setTimeout(() => inRef.current && inRef.current.focus({ preventScroll: true }), 60); return; }
     stats.current.miss += 1; stats.current.rmiss += 1;
-    T.miss(i > R.bad ? (c.why && c.why.below) : ((c.why && c.why.fine) || (c.hints && c.hints[0])), sayNow);
+    T.miss(gkWhyL(c, i > R.bad ? 'below' : 'fine'), sayNow);
   };
   const fixRun = (line) => {
     if (!canTap || ok || sel === null) return;
-    if (!line.trim()) return;
+    if (!line.trim()) { T.miss(GK_WHY.empty, sayNow); return; }
     // переиграть историю: строки до поломки, исправленная, остальные
     const x = gkStart(R);
     const before = gkHist(x.S, R.lines.slice(0, R.bad));
@@ -11046,9 +11236,10 @@ function GkFix({ p, cfg }) {
     }
     stats.current.miss += 1; stats.current.rmiss += 1;
     const k = R.why ? R.why(line, res) : null;
-    T.miss((k && c.why && c.why[k]) || (typeof k === 'object' && k) || (c.why && c.why['R' + (r + 1)]) || (c.hints && c.hints[1]), sayNow);
+    const b = gkBaseWhy(line, res);
+    T.miss(b ? gkReason(c, b, line, res) : (k && c.why && c.why[k]) || (k && typeof k === 'object' ? k : null) || (c.why && c.why['R' + (r + 1)]) || (res.code ? GK_WHY.read : hints[1] || GK_WHY.other), sayNow);
     // строку снова можно нажать и поправить
-    const b = build(R); term.reset(b.S, b.hist); setSel(R.bad);
+    const b1 = build(R); term.reset(b1.S, b1.hist); setSel(R.bad);
   };
   // раунд в файле: лишняя строка удаляется нажатием (R.file, R.badLine(t, i))
   const fLines = R.file ? (gkSiteFiles(term.S)[R.file] || []) : null;
@@ -11063,7 +11254,7 @@ function GkFix({ p, cfg }) {
       return;
     }
     stats.current.miss += 1; stats.current.rmiss += 1;
-    T.miss((c.why && c.why.fine) || (c.hints && c.hints[0]), sayNow);
+    T.miss(gkWhyL(c, 'fine'), sayNow);
   };
   const ask = solved ? c.askDone : (sel !== null ? GK_UI2.fixIt : (c.ask || GK_UI2.tapLine));
   return (
@@ -11089,7 +11280,9 @@ function GkOrder({ p, cfg }) {
   const term = useTerm(x0.S, x0.hist);
   const [ord, setOrd] = useState(solved ? rec.ord : []);
   const [ok, setOk] = useState(solved);
-  const T = useGkTask(c.hints, null);
+  // ступени: две наводящие (c.hints) и первая строка порядка (cfg.first)
+  const T = useGkTask((c.hints || []).slice(0, 2).concat(cfg.first ? [gkFirstL(cfg.first)] : []), null);
+  const tr = useGkTr();
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? gkRight(c, 0) : gkAt(c.say, 0), pose: solved ? 'cheer' : 'explain' }]);
   const canTap = useGkReady(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -11121,7 +11314,7 @@ function GkOrder({ p, cfg }) {
         <div className="gk-ord-pool">
           {cfg.cards.map((t, i) => (
             <button key={i} type="button" data-v={i} className={'gk-card' + (ord.indexOf(i) >= 0 ? ' is-used' : '')} disabled={!canTap || ok || ord.indexOf(i) >= 0} onClick={() => tap(i)}>
-              {ord.indexOf(i) >= 0 ? <b className="gk-card-n">{ord.indexOf(i) + 1}</b> : null}<code>{t}</code>
+              {ord.indexOf(i) >= 0 ? <b className="gk-card-n">{ord.indexOf(i) + 1}</b> : null}<code>{tr(t)}</code>
             </button>
           ))}
         </div>
@@ -11148,6 +11341,7 @@ function GkOwn({ p, cfg }) {
   const [ok, setOk] = useState(solved);
   const [acts, setActs] = useState(solved ? (rec.acts || {}) : {});
   const ctx = useRef({ ran: [], acts: {} });
+  const [runK, setRunK] = useState(0);
   const inRef = useRef(null);
   const T = useGkTask(c.hints, cfg.sample);
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? gkRight(c, 0) : gkAt(c.say, 0), pose: solved ? 'cheer' : 'explain' }]);
@@ -11164,7 +11358,7 @@ function GkOwn({ p, cfg }) {
   const run = (line) => {
     if (!canTap || ok) return;
     const S0 = term.get();
-    if (!line.trim()) return;
+    if (!line.trim()) { T.miss(GK_WHY.empty, sayNow); return; }
     const pre = cfg.guard ? cfg.guard(line, S0) : null;
     let res;
     if (pre) { term.setHist((h) => h.concat([{ k: 'cmd', p: gkPrompt(S0), t: line }])); res = { S: S0, out: [], r: { blocked: true } }; }
@@ -11174,25 +11368,33 @@ function GkOwn({ p, cfg }) {
     const S = term.get();
     const all = cfg.checks.every((f) => f(S, Object.assign({}, ctx.current, { acts })));
     if (all) { finish(S); return; }
-    const k = pre || (cfg.why ? cfg.why(line, res, S0, S, ctx.current) : null);
-    if (k) { T.miss(typeof k === 'string' ? (c.why && c.why[k]) || null : k, sayNow); return; }
-    if (res.code) T.miss(null, sayNow);
+    const k = pre || (cfg.dead ? cfg.dead(S, ctx.current) : null) || (cfg.why ? cfg.why(line, res, S0, S, ctx.current) : null);
+    if (k || res.code) { T.miss(pre ? pre : gkReason(c, k, line, res), sayNow); return; }
+    T.setMsg(null); // верный шаг: разбор прошлой ошибки больше не нужен
   };
+  // «Заново»: экран с начала — выход из любого неверного пути (раньше его не было: Уроки 7, 8, 9)
+  const again = () => {
+    if (ok) return;
+    sfx('tap', true); ctx.current = { ran: [], acts: {} }; setActs({}); setVal(''); T.setMsg(null);
+    term.reset(x0.S, x0.hist); setRunK((n) => n + 1);
+  };
+  const moved = !ok && (ctx.current.ran.length > 0 || Object.keys(acts).length > 0);
   // проверки могут сойтись и без команды (сборка Pages закончилась сама)
   useEffect(() => { if (!ok && !solved && ctx.current.ran.length && cfg.checks.every((f) => f(term.S, Object.assign({}, ctx.current, { acts })))) finish(term.S); }, [term.S]); // eslint-disable-line react-hooks/exhaustive-deps
   const doAct = (a, i) => {
     if (!canTap || ok) return;
     sfx('pop', true);
     term.set(a.act(term.get()));
-    const na = Object.assign({}, acts, { [i]: true }); setActs(na); ctx.current.acts = na;
+    const na = Object.assign({}, acts, { [i]: true }); setActs(na); ctx.current.acts = na; T.setMsg(null);
     if (a.say) sayNow(a.say, 'smile');
   };
   return (
     <GkLayout p={p} c={c} speaker={speaker} canGo={canGo} ask={ok ? (c.askDone || c.ask) : c.ask} hint={ok ? null : T.now()} err={!!T.msg} help={ok ? null : (T.next() || c.ask)} cls={cfg.cls} sceneCls={'gk-own ' + (cfg.sceneCls || '')}>
-      {cfg.view ? cfg.view(term, { val, setVal, run, inRef, disabled: !canTap || ok, ok }) : <GTerm hist={term.hist} prompt={gkPrompt(term.S)} onRun={run} value={val} setValue={setVal} inputRef={inRef} disabled={!canTap || ok} />}
+      <React.Fragment key={'v' + runK}>{cfg.view ? cfg.view(term, { val, setVal, run, inRef, disabled: !canTap || ok, ok }) : <GTerm hist={term.hist} prompt={gkPrompt(term.S)} onRun={run} value={val} setValue={setVal} inputRef={inRef} disabled={!canTap || ok} />}</React.Fragment>
       <div className="gk-own-side">
         {cfg.actions ? <div className="gk-acts">{cfg.actions.map((a, i) => <button key={i} type="button" className={'kz-btn gk-act' + (acts[i] ? ' is-done' : '')} disabled={!canTap || ok || (a.once && acts[i])} onClick={() => doAct(a, i)}>{pick(a.label)}</button>)}</div> : null}
-        {c.check ? <ul className="gk-check">{c.check.map((t, i) => <li key={i} className={checks[i] || ok ? 'is-ok' : ''}><i aria-hidden="true" />{pick(t)}</li>)}</ul> : null}
+        <div className={'gk-ckw' + (c.check ? '' : ' is-bare')}>{c.check ? <ul className="gk-check">{c.check.map((t, i) => <li key={i} className={checks[i] || ok ? 'is-ok' : ''}><i aria-hidden="true" />{pick(t)}</li>)}</ul> : null}
+        {ok ? null : <button type="button" className="kz-btn gk-again" disabled={!moved || !canTap} onClick={again}>{pick(GK_UI2.again)}</button>}</div>
       </div>
     </GkLayout>
   );
@@ -11300,7 +11502,7 @@ function GkTap({ p, cfg }) {
   const [bad, setBad] = useState(null);
   const [ok, setOk] = useState(solved);
   const inRef = useRef(null);
-  const T = useGkTask(c.hints, R.input && R.input.sample);
+  const T = useGkTask(gkHintsOf(c, 'R' + (r + 1)), R.input && !inDone ? R.input.sample : null);
   const stats = useRef({ first: 0, miss: 0, rmiss: 0 });
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? gkRight(c, 0) : (c.say ? gkAt(c.say, 0) : c.ask), pose: solved ? 'cheer' : 'explain' }]);
   const canTap = useGkReady(spoken);
@@ -11308,14 +11510,15 @@ function GkTap({ p, cfg }) {
   const tm = useRef(null);
   useEffect(() => () => clearTimeout(tm.current), []);
   const run = (line) => {
-    if (!canTap || ok || inDone || !line.trim()) return;
+    if (!canTap || ok || inDone) return;
+    if (!line.trim()) { T.miss(GK_WHY.empty, sayNow); return; }
     const S0 = term.get();
     const res = term.exec(line);
     setVal('');
     if (R.input.goal(res, line, S0, term.get())) { T.hit(); sfx('pop', true); setInDone(true); T.clear(); if (R.input.then) sayNow(R.input.then, 'point'); return; }
     stats.current.miss += 1; stats.current.rmiss += 1;
     const k = R.input.why ? R.input.why(line, res) : null;
-    T.miss(!k ? (c.hints && c.hints[0]) || null : typeof k === 'string' ? (c.why && c.why[k]) || (c.no && c.no[k]) : k, sayNow);
+    T.miss(gkReason(c, typeof k === 'string' ? (c.no && c.no[k]) || k : k, line, res, c.hints && c.hints[0]), sayNow);
   };
   const tap = (h, i) => {
     if (!canTap || ok || !inDone) return;
@@ -11444,7 +11647,7 @@ function GkHub({ p, cfg }) {
   const [val, setVal] = useState('');
   const inRef = useRef(null);
   const st = cfg.steps[Math.min(i, cfg.steps.length - 1)];
-  const T = useGkTask(c.hints, st && st.sample);
+  const T = useGkTask(gkHintsOf(c, 'R' + (i + 1)), st && st.sample);
   const [speaker, , spoken, sayNow] = useVoice([{ text: solved ? gkRight(c, 0) : gkAt(c.say, 0), pose: solved ? 'cheer' : 'explain' }]);
   const canTap = useGkReady(spoken);
   const canGo = useAdvanceGate(solved, spoken);
@@ -11478,11 +11681,12 @@ function GkHub({ p, cfg }) {
   const run = (line) => {
     if (!canTap || done || !st.cmd) return;
     const S0 = term.get();
-    if (!line.trim()) return;
+    if (!line.trim()) { T.miss(GK_WHY.empty, sayNow); return; }
     const res = term.exec(line); setVal('');
     if (st.goal(res, line, S0, term.get())) { if (st.then) apply(st.then(term.get())); next(); return; }
     const k = st.why ? st.why(line, res, S0, term.get()) : null;
-    miss(k);
+    if (gkGitDid(res, S0, term.get())) term.set(S0); // шаг не туда отменяется, чтобы не завести в тупик
+    T.miss(gkReason(c, k, line, res, st.no), sayNow);
   };
   const ptNow = done || st.cmd ? null : typeof st.pt === 'function' ? st.pt({ S: term.S, page, v }) : st.pt;
   const hub = <GHub S={term.S} name={cfg.repo || 'sayt'} page={page} v={v} on={on} pt={ptNow} dis={!canTap || done} />;
@@ -11542,7 +11746,7 @@ function whyLog(line, res) {
   const t = String(line || '').trim();
   if (!t) return 'empty';
   if (GK_CYR.test(t)) return P("Klaviatura ruschada qolibdi: lotin harflari bilan yozing.", 'Раскладка русская: пиши латиницей.', 'The keyboard is in Russian: type in Latin letters.');
-  if (/^git\S/i.test(t) || /^git\s+log-/i.test(t)) return P("So'zlar orasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.');
+  if (/^git\S/i.test(t) || /^git\s+log-/i.test(t)) return P("So'zlar o'rtasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.');
   if (/\s-oneline\b/.test(t)) return 'oneDash';
   if (/--\s+oneline/.test(t)) return 'space';
   if (/--online/.test(t)) return 'online';
@@ -11595,7 +11799,7 @@ const SCREENS = gkScreens([
         opts: [L3('- color: #FA4F28;  + color: green;', '- color: #FA4F28;  + color: green;', '- color: #FA4F28;  + color: green;'), L3('+ color: green;', '+ color: green;', '+ color: green;'), L3('- color: #FA4F28;', '- color: #FA4F28;', '- color: #FA4F28;'), P("Hech narsa", 'Ничего', 'Nothing')],
         twin: { init: () => ({ S: gkSet(H4(), 'index.html', (L) => L.filter((t) => !/<p>Men Kodi/.test(t))), hist: [{ k: 'out', t: "# index.html: <p> o'chirildi", c: 'd' }] }), cmd: 'git diff', a: 2, code: true,
           q: P("Endi qator o'chirildi. diff nima ko'rsatadi?", 'Теперь строку удалили. Что покажет diff?', 'Now a line was deleted. What will diff show?'),
-          opts: [L3('+ <p>Men Kodi…</p>', '+ <p>Men Kodi…</p>', '+ <p>Men Kodi…</p>'), P('Hech narsa', 'Ничего', 'Nothing'), L3('- <p>Men Kodi…</p>', '- <p>Men Kodi…</p>', '- <p>Men Kodi…</p>'), P('Qizil xabar', 'Красная ошибка', 'A red error')] } },
+          opts: [L3('+ <p>Men Kodi…</p>', '+ <p>Я Коди…</p>', "+ <p>I'm Kodi…</p>"), P('Hech narsa', 'Ничего', 'Nothing'), L3('- <p>Men Kodi…</p>', '- <p>Я Коди…</p>', "- <p>I'm Kodi…</p>"), P('Qizil xabar', 'Красная ошибка', 'A red error')] } },
       { init: () => gkHist(gkSub('style.css', '#FA4F28', 'green')(H4()), ['git add .']), cmd: 'git diff', a: 1,
         q: P("O'zgarish add qilindi. Endi git diff nima ko'rsatadi?", 'Изменение добавлено (add). Что покажет git diff?', 'The change was added. What will git diff show now?'),
         opts: [P("O'sha minus va plyus qatorlar", 'Те же строки с минусом и плюсом', 'The same minus and plus lines'), P("Bo'sh: hech narsa chiqmaydi", 'Пусто: ничего не выведет', 'Empty: nothing is printed'), P('Faqat plyus qator', 'Только строку с плюсом', 'Only the plus line'), P('Qizil xabar', 'Красная ошибка', 'A red error')] }
@@ -14987,6 +15191,8 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .g1-qk .g1-laptop, .r28 .g1-qk .g1-cloud { width: 64px; height: 40px; }
 }
 .r28 .g1-opt { align-items: center; }
+/* плашки итога — во всю ширину «Tarix» и «Keyingi dars», а не узкой колонкой по центру (19.12.2026) */
+.r28 .kz-scene.g1-end > .g1-roles { justify-content: stretch; grid-template-columns: minmax(0, 1fr); }
 /* =============================================================================
    КУРС «GIT И GITHUB» — общие части (12.12.2026): терминал VS Code, дерево папок, граф commit, страница сайта, редактор,
    варианты ответа, карточки порядка, чек-лист, «верно или нет». Облик «Редактор»: стол в точку, оранжевый CoddyCamp.
@@ -15398,6 +15604,14 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (min-width: 761px) {
   .r28 .kz-scene.gk-scene:has(> .gk-col:empty):not(:has(> :not(.gk-dots, .gk-opts, .gk-ord, .gk-own-side, .gk-acts, .gk-col:empty) ~ :not(.gk-dots, .gk-opts, .gk-ord, .gk-own-side, .gk-acts, .gk-col:empty))) > :not(.gk-dots, .gk-opts, .gk-ord, .gk-own-side, .gk-acts) { grid-column: 1 / -1; }
 }
+/* 23.12.2026: «Заново» в своём задании — небольшая кнопка в углу чек-листа: терминал не теряет места */
+.r28 .gk-ckw { position: relative; min-width: 0; }
+.r28 .gk-ckw > .gk-check { padding-right: 104px !important; }
+.r28 .gk-again { position: absolute; right: 10px; bottom: 10px; min-height: 34px; padding: 5px 14px; border-radius: 10px; font: 700 13px/1.2 var(--r-font); background: #F1F4F9 !important; color: var(--r-ink) !important; border: 1px solid #D5DBE7 !important; box-shadow: none !important; }
+.r28 .gk-again:disabled { opacity: .45; }
+.r28 .gk-ckw.is-bare { display: flex; justify-content: flex-end; }
+.r28 .gk-ckw.is-bare > .gk-again { position: static; }
+.r28 .gk-ckw.is-bare:empty { display: none; }
 
 
 `;

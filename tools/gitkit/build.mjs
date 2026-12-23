@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { naborRedaktor } from '../redaktor28/nabor.mjs';
 import { textsOf } from './texts.mjs';
+import { withHints } from './hints.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../..');
@@ -25,7 +26,7 @@ mkdirSync(gen, { recursive: true });
 naborRedaktor(gen);
 
 for (const nn of list) {
-  const T = textsOf(nn);
+  const T = withHints(nn, textsOf(nn));
   writeFileSync(join(gen, 't' + nn + '.part.jsx'), '// Тексты урока ' + +nn + ' — дословно из docs/resheniya-git/urok-' + nn + '/02-redaktor.md (tools/gitkit/texts.mjs).\nconst TX = ' + JSON.stringify(T, null, 1) + ';\n');
   const css = existsSync(join(here, 'lessons/u' + nn + '.css')) ? '/*@FILE:../lessons/u' + nn + '.css@*/' : '';
   const src = `// =============================================================================

@@ -60,6 +60,8 @@ function useGhFit() {
 }
 function GHub({ S, name, page, v, on, pt, press, dis }) {
   const pick = usePick();
+  const tr = useGkTr();
+  const lang = pick({ uz: 'uz', ru: 'ru', en: 'en' });
   const box = useRef(null);
   const fr = useGhFit();
   const V = v || {};
@@ -200,10 +202,10 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
         <b className="gh-h2">Open a pull request</b>
         <div className="gh-row gh-wrap"><span className="gh-chip">{GH_UI.base} main</span><span className="gh-arr">←</span><span className="gh-chip">{GH_UI.cmp} {V.head}</span></div>
         <label className={'gh-lab' + (pt === 'title' ? ' gk-pt' : '')} data-pt="title">{GH_UI.title}
-          {on ? <input className="gh-in" value={V.title || ''} disabled={dis} onChange={(e) => on('title', e.target.value)} spellCheck="false" autoComplete="off" /> : <span className="gh-in">{V.title || ''}</span>}
+          {on ? <input className="gh-in" value={V.title || ''} disabled={dis} onChange={(e) => on('title', e.target.value)} spellCheck="false" autoComplete="off" /> : <span className="gh-in">{gkTrType(V.title || '', lang)}</span>}
           {pt === 'title' ? <i className="gk-ptr" aria-hidden="true" /> : null}
         </label>
-        <span className="gh-in gh-ta">{V.body || <span className="gh-muted">{GH_UI.desc}</span>}</span>
+        <span className="gh-in gh-ta">{tr(V.body) || <span className="gh-muted">{GH_UI.desc}</span>}</span>
         <Bt id="create-pr" cls="gh-green">{GH_UI.createPr}</Bt>
       </div>
     );
@@ -214,7 +216,7 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
       const tab = V.tab || 'conv';
       body = (
         <div className="gh-pad">
-          <b className="gh-h2">{p.title} <span className="gh-muted">#{p.n}</span></b>
+          <b className="gh-h2">{tr(p.title)} <span className="gh-muted">#{p.n}</span></b>
           <div className="gh-row gh-wrap"><span className={'gh-state' + (p.state === 'merged' ? ' is-merged' : '')}><GhIco k={p.state === 'merged' ? 'merged' : 'pr'} />{p.state === 'merged' ? GH_UI.merged : GH_UI.open}</span><span className="gh-muted gh-sm2"><b>{user}</b> {p.state === 'merged' ? GH_UI.mergedT : GH_UI.wants} {GH_UI.into} <code>{p.base}</code> {GH_UI.from} <code>{p.head}</code></span></div>
           <div className="gh-tabs gh-tabs2">
             <Bt id="tab-conv" cls={'gh-tab' + (tab === 'conv' ? ' is-on' : '')}>{GH_UI.conv}</Bt>
@@ -222,10 +224,10 @@ function GHub({ S, name, page, v, on, pt, press, dis }) {
             <Bt id="tab-files" cls={'gh-tab' + (tab === 'files' ? ' is-on' : '')}>{GH_UI.files}<em className="gh-cnt">{df.length}</em></Bt>
           </div>
           {tab === 'files' ? df.map((f) => (
-            <div key={f.p} className="gh-diff"><b>{f.p}</b>{f.rows.map((r, i) => <div key={i} className={'gh-dl is-' + (r.k === '+' ? 'add' : 'del')}>{r.k + ' ' + r.t}</div>)}</div>
+            <div key={f.p} className="gh-diff"><b>{f.p}</b>{f.rows.map((r, i) => <div key={i} className={'gh-dl is-' + (r.k === '+' ? 'add' : 'del')}>{r.k + ' ' + tr(r.t)}</div>)}</div>
           )) : tab === 'commits' ? <ul className="gh-list">{cms.map((c) => <li key={c.id}><GhIco k="file" />{c.msg}<span className="gh-muted gh-mono">{c.id}</span></li>)}</ul> : (
             <div className="gh-feed">
-              {p.body ? <div className="gh-cm"><span className="gh-av sm">K</span><div><b>{user}</b> <span className="gh-muted">{GH_UI.commented}</span><p>{p.body}</p></div></div> : null}
+              {p.body ? <div className="gh-cm"><span className="gh-av sm">K</span><div><b>{user}</b> <span className="gh-muted">{GH_UI.commented}</span><p>{tr(p.body)}</p></div></div> : null}
               {cms.map((c) => <div key={c.id} className="gh-ev"><GhIco k="file" /><span>{c.msg}</span></div>)}
               {p.comments.map((c, i) => <div key={i} className="gh-cm"><span className="gh-av sm is-r">{c.who[0]}</span><div><b>{c.who}</b> <span className="gh-muted">{GH_UI.commented}</span><p>{pick(c.text)}</p></div></div>)}
               {p.state === 'open' ? (

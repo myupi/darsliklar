@@ -61,7 +61,7 @@ const TX = {
   ],
   "help": [
    {
-    "uz": "Qayerga va qayerdan degan nomlarga, orasidagi strelkaga qarang.",
+    "uz": "Qayerga va qayerdan degan nomlarga, o'rtasidagi strelkaga qarang.",
     "ru": "Смотри на «куда» и «откуда» и на стрелку между ними.",
     "en": "Look at the where-to and where-from names and the arrow between them."
    },
@@ -123,6 +123,29 @@ const TX = {
     "ru": "Не так: слияние было на GitHub. Домашний компьютер старый, пока нет pull.",
     "en": "Not quite: the merge happened on GitHub. The home computer stays old until you pull."
    }
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "So'rov hali iltimos, xolos. Merge bosilganmi?",
+     "ru": "Запрос пока только просьба. Нажимали ли Merge?",
+     "en": "The request is only a request so far. Was Merge clicked?"
+    }
+   ],
+   "R2": [
+    {
+     "uz": "So'rov bitta commit'ga emas, butun branchga bog'langan.",
+     "ru": "Запрос связан со всей веткой, а не с одним commit.",
+     "en": "The request is tied to the whole branch, not to one commit."
+    }
+   ],
+   "R3": [
+    {
+     "uz": "Merge GitHub'da bo'ldi. Uydagi kompyuter buni biladimi?",
+     "ru": "Merge был на GitHub. Знает ли об этом домашний компьютер?",
+     "en": "The merge was on GitHub. Does the home computer know about it?"
+    }
+   ]
   }
  },
  "s5": {
@@ -146,7 +169,7 @@ const TX = {
   "why": {
    "pushMain": {
     "uz": "Siz main degan branchni yubordingiz. So'rovda solishtiradigan narsa qolmaydi. O'z branchingizni yuboring.",
-    "ru": "Ты отправил main. В запросе нечего будет сравнивать. Отправь свою ветку.",
+    "ru": "На GitHub ушла ветка main. В запросе нечего будет сравнивать. Отправь свою ветку.",
     "en": "You pushed main. The request would have nothing to compare. Push your own branch."
    },
    "noBranchName": {
@@ -178,7 +201,19 @@ const TX = {
     "ru": "pull был до слияния: домой приносить было нечего.",
     "en": "The pull came before the merge: there was nothing new to bring home."
    }
-  }
+  },
+  "hints": [
+   {
+    "uz": "So'rovni faqat GitHub'ga yuborilgan branch uchun ochish mumkin.",
+    "ru": "Запрос открывают только для ветки, которая уже на GitHub.",
+    "en": "A request can be opened only for a branch that is already on GitHub."
+   },
+   {
+    "uz": "Branch, commit, push, so'rov, Merge va oxirida pull.",
+    "ru": "Ветка, commit, push, запрос, Merge и в конце pull.",
+    "en": "A branch, commit, push, the request, Merge, and pull at the end."
+   }
+  ]
  },
  "s7": {
   "say": {
@@ -207,7 +242,7 @@ const TX = {
  "s8": {
   "say": {
    "uz": "Endi o'zingiz: o'z o'zgarishingizni so'rov orqali saytga qo'shing. Men ham tekshirib, izoh qoldiraman.",
-   "ru": "Теперь сам: добавь свою правку на сайт через запрос. Я тоже проверю и оставлю комментарий.",
+   "ru": "Теперь твоя очередь: добавь свою правку на сайт через запрос. Я тоже проверю и оставлю комментарий.",
    "en": "Now on your own: add your change to the site through a request. I’ll review it and leave a comment too."
   },
   "kodi": {
@@ -244,9 +279,21 @@ const TX = {
   ],
   "right": {
    "uz": "Ajoyib! Haqiqiy jamoa kabi ishladingiz: so'rov, tekshiruv, birlashtirish.",
-   "ru": "Отлично! Ты работал как настоящая команда: запрос, проверка, слияние.",
+   "ru": "Отлично! Всё как в настоящей команде: запрос, проверка, слияние.",
    "en": "Great! You worked like a real team: request, review, merge."
-  }
+  },
+  "hints": [
+   {
+    "uz": "Oldin o'z branchingizni yarating, keyin pastdagi tugma bilan yangilik qo'shing.",
+    "ru": "Сначала создай свою ветку, потом добавь новинку кнопкой внизу.",
+    "en": "First create your own branch, then add something new with a button below."
+   },
+   {
+    "uz": "push'dan keyin so'rov oching. Izohga yangi commit bilan javob bering, keyin Merge.",
+    "ru": "После push открой запрос. На комментарий ответь новым commit, потом Merge.",
+    "en": "After push, open a request. Answer the comment with a new commit, then Merge."
+   }
+  ]
  },
  "e1": {
   "say": [

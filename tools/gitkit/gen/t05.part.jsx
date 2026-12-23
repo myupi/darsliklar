@@ -89,6 +89,29 @@ const TX = {
     "ru": "Не так: HEAD показывает, где мы сейчас: последнюю версию ветки main.",
     "en": "Not quite: HEAD shows where we are right now, the latest version of the main branch."
    }
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "Qisqa log'da har bir commit bitta qator egallaydi.",
+     "ru": "В коротком log каждый commit занимает одну строку.",
+     "en": "In the short log each commit takes one line."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "log eng yangi versiyadan boshlanadi.",
+     "ru": "log начинается с самой новой версии.",
+     "en": "log starts with the newest version."
+    }
+   ],
+   "R3": [
+    {
+     "uz": "HEAD hozir qayerda turganingizni ko'rsatadi.",
+     "ru": "HEAD показывает, где ты сейчас стоишь.",
+     "en": "HEAD shows where you are now."
+    }
+   ]
   }
  },
  "s4": {
@@ -121,7 +144,7 @@ const TX = {
     "en": "oneline needs two minus signs in front."
    },
    "space": {
-    "uz": "Minuslar bilan so'z orasida bo'sh joy bo'lmaydi.",
+    "uz": "Minuslar bilan so'z o'rtasida bo'sh joy bo'lmaydi.",
     "ru": "Между минусами и словом пробела нет.",
     "en": "There’s no space between the minus signs and the word."
    }
@@ -156,6 +179,32 @@ const TX = {
    "uz": "Topdingiz! Nom yaxshi bo'lsa, kerakli versiya bir zumda topiladi.",
    "ru": "Нашёл! Когда подпись хорошая, нужная версия находится мгновенно.",
    "en": "Found it! With a good message, the right version turns up in a second."
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "Muallif Author so'zi bilan boshlanadigan qatorda yozilgan.",
+     "ru": "Автор записан в строке, которая начинается со слова Author.",
+     "en": "The author is on the line that starts with the word Author."
+    },
+    {
+     "uz": "Oxirgi commit eng tepada turadi: eng yuqoridagi Author qatori kerak.",
+     "ru": "Последний commit стоит сверху: нужна самая верхняя строка Author.",
+     "en": "The latest commit is on top: you need the topmost Author line."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Nomlar inglizcha: colour rang degani.",
+     "ru": "Подписи по-английски: colour значит «цвет».",
+     "en": "Look at the messages: which one is about colour?"
+    },
+    {
+     "uz": "Change colour yozilgan qatorni toping.",
+     "ru": "Найди строку с подписью Change colour.",
+     "en": "Find the line that says Change colour."
+    }
+   ]
   }
  },
  "s6": {
@@ -171,7 +220,7 @@ const TX = {
     "en": "The red line with a minus was removed; the green line with a plus was added. Here, the new greeting replaced the old one."
    },
    {
-    "uz": "Diqqat: git diff faqat hali add qilinmagan o'zgarishni ko'rsatadi. add qilsak, diff bo'sh qoladi. Tayyorlov qutisidagini ko'rish uchun minus minus staged qo'shiladi.",
+    "uz": "Diqqat qiling: git diff faqat hali add qilinmagan o'zgarishni ko'rsatadi. add qilsak, diff bo'sh qoladi. Tayyorlov qutisidagini ko'rish uchun minus minus staged qo'shiladi.",
     "ru": "Внимание: git diff показывает только то, что ещё не добавлено через add. После add diff пустой. Чтобы увидеть подготовленное, добавляют минус минус staged.",
     "en": "Note: git diff only shows changes that haven’t been added yet. After add, diff is empty. To see what’s staged, you add minus minus staged."
    }
@@ -199,6 +248,22 @@ const TX = {
    "uz": "Qator o'chirilsa, faqat minus belgili qator bo'ladi.",
    "ru": "Если строку удалили, будет только строка с минусом.",
    "en": "If a line is deleted, there’s only a line with a minus."
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "Minus oldin nima bo'lganini, plyus endi nima borligini ko'rsatadi.",
+     "ru": "Минус показывает, что было, а плюс, что стало.",
+     "en": "Minus shows what was there, plus shows what is there now."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "diff papkani quti bilan solishtiradi. O'zgarish esa hozir qayerda?",
+     "ru": "diff сравнивает папку с коробкой. А где сейчас изменение?",
+     "en": "diff compares the folder with the box. And where is the change now?"
+    }
+   ]
   }
  },
  "s8": {

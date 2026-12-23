@@ -85,7 +85,7 @@ const TX = {
  "s3": {
   "say": {
    "uz": "Endi o'zingiz yoqing! Settings, keyin Pages. Branch va papkani tanlab, saqlang.",
-   "ru": "Теперь включи сам! Settings, потом Pages. Выбери ветку и папку и сохрани.",
+   "ru": "Теперь твоя очередь! Settings, потом Pages. Выбери ветку и папку и сохрани.",
    "en": "Now turn it on yourself! Settings, then Pages. Choose the branch and the folder, and save."
   },
   "no": {
@@ -149,6 +149,29 @@ const TX = {
     "ru": "Не так: commit остался на компьютере. Пока нет push, сайт старый.",
     "en": "Not quite: the commit stayed on the computer. Until you push, the site is the old one."
    }
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "Pages index.html faylini bosh papkadan qidiradi.",
+     "ru": "Pages ищет index.html в главной папке репозитория.",
+     "en": "Pages looks for index.html in the top folder."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Internetda katta va kichik harf boshqa-boshqa.",
+     "ru": "В интернете большая и маленькая буквы разные.",
+     "en": "Online, capital and small letters are different."
+    }
+   ],
+   "R3": [
+    {
+     "uz": "Pages saytni GitHub'dan oladi. commit u yerga yetib bordimi?",
+     "ru": "Pages берёт сайт с GitHub. Дошёл ли туда commit?",
+     "en": "Pages takes the site from GitHub. Did the commit get there?"
+    }
+   ]
   }
  },
  "s6": {
@@ -200,12 +223,35 @@ const TX = {
     "ru": "В имени файла стилей заглавная буква, а файл назван маленькими.",
     "en": "The style file name has a capital letter, but the file is in lowercase."
    }
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "Fayl nomini index.html bilan harfma-harf solishtiring.",
+     "ru": "Сравни имя файла с index.html по буквам.",
+     "en": "Compare the file name with index.html letter by letter."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Pages bosh sahifani bitta nom bilan taniydi. Qaysi nom?",
+     "ru": "Pages узнаёт главную страницу по одному имени. По какому?",
+     "en": "Pages knows the home page by one name. Which one?"
+    }
+   ],
+   "R3": [
+    {
+     "uz": "Koddagi nom va fayl nomini solishtiring: katta harf qayerda?",
+     "ru": "Сравни имя в коде и имя файла: где большая буква?",
+     "en": "Compare the name in the code and the file name: where is the capital letter?"
+    }
+   ]
   }
  },
  "s8": {
   "say": {
    "uz": "Endi o'zingiz: pastdagi tugma bilan saytga bitta yangilik qo'shing va uni internetda chiqaring. Keyin havolani ochib tekshiring.",
-   "ru": "Теперь сам: добавь на сайт новинку кнопкой внизу и опубликуй её. Потом открой ссылку и проверь.",
+   "ru": "Теперь твоя очередь: добавь на сайт новинку кнопкой внизу и опубликуй её. Потом открой ссылку и проверь.",
    "en": "Now on your own: add something new to the site with a button below and publish it. Then open the link and check."
   },
   "check": [
@@ -234,7 +280,19 @@ const TX = {
    "uz": "Ajoyib! Saytingizni endi istalgan odam havola orqali ochadi.",
    "ru": "Отлично! Теперь твой сайт откроет любой по ссылке.",
    "en": "Great! Now anyone can open your site from the link."
-  }
+  },
+  "hints": [
+   {
+    "uz": "Oldin pastdagi tugma bilan yangilik qo'shing. Keyin uni GitHub'ga yetkazing.",
+    "ru": "Сначала добавь новинку кнопкой внизу. Потом доставь её на GitHub.",
+    "en": "First add something new with a button below. Then get it to GitHub."
+   },
+   {
+    "uz": "add, nomi bilan commit va push. Keyin sayt yig'ilishini kuting.",
+    "ru": "add, commit с подписью и push. Потом подожди, пока сайт соберётся.",
+    "en": "add, commit with a message, and push. Then wait for the site to build."
+   }
+  ]
  },
  "e1": {
   "say": [

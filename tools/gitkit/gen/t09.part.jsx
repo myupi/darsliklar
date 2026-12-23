@@ -21,8 +21,8 @@ const TX = {
   "say": [
    {
     "uz": "O'tgan safar savol qoldi: ikkala branch ham bitta qatorni o'zgartirsa nima bo'ladi? Mana, sinab ko'ramiz. main ustida sarlavha Kodi sayti, sarlavha degan branch ustida esa Kodi olami. Birlashtiramiz…",
-    "ru": "В прошлый раз остался вопрос: что будет, если обе ветки поменяли одну строку? Вот, проверим. На main заголовок «Kodi sayti», а на ветке sarlavha — «Kodi olami». Сливаем…",
-    "en": "Last time we had a question: what if both branches change the same line? Let’s test it. On main the heading is Kodi sayti, and on the sarlavha branch it’s Kodi olami. Merging…"
+    "ru": "В прошлый раз остался вопрос: что будет, если обе ветки поменяли одну строку? Вот, проверим. На main заголовок «Сайт Коди», а на ветке sarlavha — «Мир Коди». Сливаем…",
+    "en": "Last time we had a question: what if both branches change the same line? Let’s test it. On main the heading is Kodi's site, and on the sarlavha branch it’s Kodi's world. Merging…"
    },
    {
     "uz": "Voy! Git CONFLICT deb yozdi, saytimda g'alati belgilar chiqdi. Git saytimni buzdi! Endi hammasini qaytadan yozamanmi? Javobini dars oxirida topamiz.",
@@ -45,13 +45,13 @@ const TX = {
    },
    {
     "uz": "Faylda kichik belgilardan keyin bizning versiya, main'dagi: Kodi sayti. Tenglik belgilari ajratib turadi.",
-    "ru": "В файле после знаков «меньше» наша версия, с main: «Kodi sayti». Знаки «равно» разделяют.",
-    "en": "In the file, after the less-than signs is our version, from main: Kodi sayti. The equals signs separate them."
+    "ru": "В файле после знаков «меньше» наша версия, с main: «Сайт Коди». Знаки «равно» разделяют.",
+    "en": "In the file, after the less-than signs is our version, from main: Kodi's site. The equals signs separate them."
    },
    {
     "uz": "Katta belgilar qatorigacha kelayotgan versiya, sarlavha degan branch tomondan: Kodi olami.",
-    "ru": "До строки со знаками «больше» — входящая версия, с ветки sarlavha: «Kodi olami».",
-    "en": "Up to the line of greater-than signs is the incoming version, from the sarlavha branch: Kodi olami."
+    "ru": "До строки со знаками «больше» — входящая версия, с ветки sarlavha: «Мир Коди».",
+    "en": "Up to the line of greater-than signs is the incoming version, from the sarlavha branch: Kodi's world."
    },
    {
     "uz": "Ikkala branch bitta qatorni o'zgartirdi, futerni esa Git o'zi birlashtirdi. Konflikt, ya'ni to'qnashuv degani: Git qaysi birini qoldirishni bilmaydi va sizdan so'raydi.",
@@ -85,7 +85,7 @@ const TX = {
   },
   "no": {
    "R1": {
-    "uz": "Unday emas: bizdagi versiya tepada, kichik belgilar bilan tenglik belgilari orasida.",
+    "uz": "Unday emas: bizdagi versiya tepada, kichik belgilar bilan tenglik belgilari o'rtasida.",
     "ru": "Не так: наша версия сверху, между знаками «меньше» и знаками «равно».",
     "en": "Not quite: our version is on top, between the less-than signs and the equals signs."
    },
@@ -99,18 +99,41 @@ const TX = {
     "ru": "Не так: правки в далёких строках Git сливает сам. Конфликт бывает, когда поменяли одну строку или соседние.",
     "en": "Not quite: Git merges changes on lines far apart by itself. A conflict happens when the same line or lines next to each other change."
    }
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "HEAD siz turgan branch degani.",
+     "ru": "HEAD значит «ветка, на которой ты стоишь».",
+     "en": "HEAD means the branch you are on."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Git uchun bu belgilar fayldagi oddiy matn.",
+     "ru": "Для Git эти метки просто текст в файле.",
+     "en": "To Git these markers are just text in the file."
+    }
+   ],
+   "R3": [
+    {
+     "uz": "Ikki branch bitta joyni o'zgartirdimi yoki har xil joylarnimi?",
+     "ru": "Ветки поменяли одно и то же место или разные?",
+     "en": "Did the branches change the same place or different places?"
+    }
+   ]
   }
  },
  "s4": {
   "say": {
    "uz": "Mijozimiz yangi nomni tanladi: Kodi olami. Tepadagi tugmalardan birini bosib, konfliktni hal qiling.",
-   "ru": "Клиент выбрал новое имя — «Kodi olami». Нажми одну из кнопок сверху и реши конфликт.",
-   "en": "The client chose the new name, Kodi olami. Tap one of the buttons at the top and resolve the conflict."
+   "ru": "Клиент выбрал новое имя — «Мир Коди». Нажми одну из кнопок сверху и реши конфликт.",
+   "en": "The client chose the new name, Kodi's world. Tap one of the buttons at the top and resolve the conflict."
   },
   "ask": {
    "uz": "Kodi olami nomi qoladigan tugmani bosing",
-   "ru": "Нажми кнопку, после которой останется «Kodi olami»",
-   "en": "Tap the button that keeps Kodi olami"
+   "ru": "Нажми кнопку, после которой останется «Мир Коди»",
+   "en": "Tap the button that keeps Kodi's world"
   },
   "no": {
    "current": [
@@ -128,8 +151,8 @@ const TX = {
   },
   "right": {
    "uz": "Ajoyib! Belgilar ketdi, saytda Kodi olami.",
-   "ru": "Отлично! Метки исчезли, на сайте «Kodi olami».",
-   "en": "Great! The markers are gone, and the site says Kodi olami."
+   "ru": "Отлично! Метки исчезли, на сайте «Мир Коди».",
+   "en": "Great! The markers are gone, and the site says Kodi's world."
   }
  },
  "s5": {
@@ -166,8 +189,8 @@ const TX = {
  "s6": {
   "say": {
    "uz": "Endi tugmasiz, qo'lda hal qilamiz. Robototexnika klubi qolishi kerak. Ortiqcha qatorlarni bosib, o'chiring.",
-   "ru": "Теперь решаем без кнопок, руками. Должно остаться «Robototexnika klubi». Нажимай лишние строки, чтобы удалить их.",
-   "en": "Now let’s resolve it by hand, without buttons. Robototexnika klubi should stay. Tap the extra lines to delete them."
+   "ru": "Теперь решаем без кнопок, руками. Должно остаться «Клуб робототехники». Нажимай лишние строки, чтобы удалить их.",
+   "en": "Now let’s resolve it by hand, without buttons. Robotics club should stay. Tap the extra lines to delete them."
   },
   "no": {
    "keep": {
@@ -204,12 +227,26 @@ const TX = {
     "ru": "Нет подписи — нужен минус m.",
     "en": "There’s no message: you need minus m."
    }
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "O'ngdagi saytga qarang: u yerda nima ortiqcha?",
+     "ru": "Посмотри на сайт справа: что на нём лишнее?",
+     "en": "Look at the site on the right: what doesn't belong there?"
+    },
+    {
+     "uz": "Faylda tenglik belgilaridan iborat qator qolgan. O'shani bosing.",
+     "ru": "В файле осталась строка из знаков «равно». Нажми её.",
+     "en": "A line of equals signs is left in the file. Tap it."
+    }
+   ]
   }
  },
  "s8": {
   "say": {
    "uz": "Endi o'zingiz: rang bo'yicha konflikt. Buyurtmani o'qing va konfliktni oxirigacha hal qiling.",
-   "ru": "Теперь сам: конфликт из-за цвета. Прочитай заказ и реши конфликт до конца.",
+   "ru": "Теперь твоя очередь: конфликт из-за цвета. Прочитай заказ и реши конфликт до конца.",
    "en": "Now on your own: a conflict over colour. Read the order and resolve the conflict all the way."
   },
   "order": {
@@ -241,7 +278,7 @@ const TX = {
   ],
   "right": {
    "uz": "Ajoyib! Konfliktni boshidan oxirigacha o'zingiz hal qildingiz.",
-   "ru": "Отлично! Ты сам решил конфликт от начала до конца.",
+   "ru": "Отлично! Конфликт решён от начала до конца.",
    "en": "Great! You resolved the conflict from start to finish yourself."
   }
  },

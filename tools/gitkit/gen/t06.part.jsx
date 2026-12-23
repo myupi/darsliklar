@@ -121,6 +121,36 @@ const TX = {
    "uz": "Boshqa fayldagi o'zgarish joyida qoladi: restore faqat ko'rsatilgan faylni tiklaydi.",
    "ru": "Изменение в другом файле останется: restore восстанавливает только указанный файл.",
    "en": "The change in the other file stays: restore only restores the file you name."
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "restore faylni o'zgartiradi. Tarixga tegadimi?",
+     "ru": "restore меняет файл. А историю он трогает?",
+     "en": "restore changes the file. Does it touch the history?"
+    }
+   ],
+   "R2": [
+    {
+     "uz": "restore faylni butunlay oxirgi commit holatiga qaytaradi.",
+     "ru": "restore возвращает весь файл к последнему commit.",
+     "en": "restore brings the whole file back to the last commit."
+    }
+   ],
+   "R2t": [
+    {
+     "uz": "Buyruqda qaysi fayl nomi yozilgan?",
+     "ru": "Имя какого файла написано в команде?",
+     "en": "Which file name is in the command?"
+    }
+   ],
+   "R3": [
+    {
+     "uz": "Fayl oxirgi commit'dan beri o'zgarganmi?",
+     "ru": "Менялся ли файл после последнего commit?",
+     "en": "Has the file changed since the last commit?"
+    }
+   ]
   }
  },
  "s3": {
@@ -205,6 +235,29 @@ const TX = {
     "ru": "Почти! Файл в подготовке. Сначала вынь его через минус минус staged, потом восстанови.",
     "en": "Almost! The file is staged. First take it out with minus minus staged, then restore it."
    }
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "O'zgarish yomon va saqlanmagan. Faylni qaysi buyruq qaytaradi?",
+     "ru": "Правка плохая и не сохранена. Какая команда возвращает файл?",
+     "en": "The change is bad and not saved. Which command brings the file back?"
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Bu o'zgarish yaxshi. Uni bekor qilamizmi yoki saqlaymizmi?",
+     "ru": "Эта правка хорошая. Отменяем её или сохраняем?",
+     "en": "This change is good. Do we undo it or save it?"
+    }
+   ],
+   "R3": [
+    {
+     "uz": "Buzuq fayl qutiga tushib bo'lgan. Uni oldin u yerdan chiqarish kerak.",
+     "ru": "Сломанный файл уже в коробке. Сначала его надо оттуда достать.",
+     "en": "The broken file is already in the box. First take it out of there."
+    }
+   ]
   }
  },
  "s6": {
@@ -268,9 +321,21 @@ const TX = {
   },
   "right": {
    "uz": "Ajoyib! Yaxshisi saqlandi, yomoni tiklandi. Haqiqiy dasturchidek ishladingiz.",
-   "ru": "Отлично! Хорошее сохранено, плохое восстановлено. Ты работал как настоящий программист.",
+   "ru": "Отлично! Хорошее сохранено, плохое восстановлено. Это работа настоящего программиста.",
    "en": "Great! The good is saved and the bad is restored. You worked like a real programmer."
-  }
+  },
+  "hints": [
+   {
+    "uz": "Qaysi fayl buzilgan, qaysi biri yaxshilangan? Ularni alohida ko'ring.",
+    "ru": "Какой файл сломан, а какой стал лучше? Разбирай их по отдельности.",
+    "en": "Which file is broken and which got better? Handle them separately."
+   },
+   {
+    "uz": "Oldin index.html uchun restore, keyin style.css uchun add va commit.",
+    "ru": "Сначала restore для index.html, потом add и commit для style.css.",
+    "en": "First restore for index.html, then add and commit for style.css."
+   }
+  ]
  },
  "s8": {
   "say": {

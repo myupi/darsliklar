@@ -4,16 +4,16 @@
 // Верные ответы: D, A, C, B, D. Ответы терминала — настоящие (node tools/webtest/gitcheck.mjs 4).
 const SLUG = 'pervyj-kommit';
 const QS = [
-  { id: 'git-02q2t1', target: 'git-02q2', ptype: 'Git', hl: { t: ['git add style.css'] }, tag: 'add-one', correct: 3, mono: true,
+  { id: 'git-02q2t1', target: 'git-02q2', ptype: 'Git', hl: { t: ['Changes to be committed:'] }, tag: 'add-one', correct: 3, mono: true,
     w: 'repo', pre: ['#ed:menu', '#ed:colour'], run: ['git add style.css', 'git status'],
     opts: ['index.html', 'ikkalasi', 'hech biri', 'style.css'],
-    uz: { ctx: "Kodi ikki faylni o'zgartirdi, lekin faqat bittasini git add qildi.", q: "Faqat style.css add qilindi. Commit'ga qaysi fayl kiradi?",
+    uz: { ctx: "Kodi menyu qo'shdi va rangni almashtirdi.", q: "Ikki fayl o'zgardi, git add esa bittasiga qilindi. Commit'ga nima kiradi?",
       opts: ['index.html', 'Ikkalasi ham', 'Hech biri', 'style.css'],
       ok: "To'g'ri! Commit faqat tayyorlovdagini saqlaydi. Yashil «to be committed» ostida faqat style.css turibdi.", hint: "status'dagi ikki qismga qarang: «to be committed» ostida nima bor?", alt: "Bitta fayl add qilingandan keyingi status" },
-    ru: { ctx: 'Коди изменил два файла, но сделал git add только одному.', q: "git add сделан только style.css. Какой файл попадёт в commit?",
+    ru: { ctx: 'Коди добавил меню и поменял цвет.', q: "Изменились два файла, а git add сделан одному. Что попадёт в commit?",
       opts: ['index.html', 'Оба', 'Ни один', 'style.css'],
       ok: 'Верно! Commit сохраняет только подготовленное. Под зелёным «to be committed» — только style.css.', hint: 'Посмотри на две части status: что стоит под «to be committed»?', alt: 'status после add одного файла' },
-    en: { ctx: 'Kodi changed two files but ran git add on only one.', q: "Only style.css was added. Which file goes into the commit?",
+    en: { ctx: 'Kodi added a menu and changed the colour.', q: "Two files changed, but git add was run on one. What goes into the commit?",
       opts: ['index.html', 'Both', 'Neither', 'style.css'],
       ok: 'Right! A commit saves only what’s staged. Under the green “to be committed” there is only style.css.', hint: 'Look at the two parts of status: what is under “to be committed”?', alt: 'status after adding one file' } },
   { id: 'git-02q2t2', target: 'git-02q2', ptype: 'Git', tag: 'add-all', correct: 0, mono: true,

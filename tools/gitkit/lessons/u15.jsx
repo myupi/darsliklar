@@ -33,7 +33,8 @@ const C = gkC(TX, {
   s9: { eyebrow: P('Katta sinov', 'Большая проверка', 'The big test'), askDone: P('Hamma buyruq joyida', 'Все команды на месте', 'Every command is right'),
     right: [P("To'g'ri: clone!", 'Верно: clone!', 'Right: clone!'), P("To'g'ri: push!", 'Верно: push!', 'Right: push!'), P("To'g'ri: pull!", 'Верно: pull!', 'Right: pull!'), P("To'g'ri: switch -c!", 'Верно: switch -c!', 'Right: switch -c!'), P("To'g'ri: log!", 'Верно: log!', 'Right: log!')] },
   s10: { eyebrow: P("Butun yo'l", 'Весь путь', 'The whole path'), ask: P("To'rtinchi kartochkani qo'shing va saytda chiqaring", 'Добавь четвёртую карточку и опубликуй её', 'Add a fourth card and publish it'), askDone: P('Kartochka internetda', 'Карточка в интернете', 'The card is online') },
-  e2: { eyebrow: P('Kurs tugadi', 'Курс пройден', 'Course complete'), eyebrowNext: TX.e2.eyebrow }
+  e2: { eyebrow: P('Kurs tugadi', 'Курс пройден', 'Course complete'), eyebrowNext: TX.e2.eyebrow,
+    roles: [P('papka va init', 'папка и init', 'a folder and init'), P('add va commit', 'add и commit', 'add and commit'), P('diff va restore', 'diff и restore', 'diff and restore'), P('branch va merge', 'ветка и merge', 'a branch and merge'), P('konflikt', 'конфликт', 'a conflict'), P('push va Pages', 'push и Pages', 'push and Pages'), P("so'rov va pull", 'запрос и pull', 'a request and pull')] }
 });
 const PRJ = 'portfolio';
 const URLP = 'https://github.com/kodi/portfolio.git';
@@ -54,8 +55,8 @@ const TITLE = (t) => gkSub('index.html', '<h1>Portfolio</h1>', '<h1>' + t + '</h
 const dark = () => gkHist(DARK(first()), ['git switch -c qora-tema', 'git add .', 'git commit -m "Dark theme"', 'git switch main', 'git merge qora-tema']).S;
 // конфликт: в main — «Mening loyihalarim», в ветке sarlavha — «Mening ishlarim»
 const CONF = () => {
-  let S = gkHist(TITLE('Mening ishlarim')(gkHist(dark(), ['git switch -c sarlavha']).S), ['git add .', 'git commit -m "Title ishlarim"', 'git switch main']).S;
-  S = gkHist(TITLE('Mening loyihalarim')(S), ['git add .', 'git commit -m "Title loyihalarim"']).S;
+  let S = gkHist(TITLE('Mening ishlarim')(gkHist(dark(), ['git switch -c sarlavha']).S), ['git add .', 'git commit -m "Title works"', 'git switch main']).S;
+  S = gkHist(TITLE('Mening loyihalarim')(S), ['git add .', 'git commit -m "Title projects"']).S;
   return gkHist(S, ['git merge sarlavha']);
 };
 const resolved = () => { const x = CONF().S; const L = gkAccept(gkSiteFiles(x)['index.html'], 'cur'); return gkHist(gkEdit(x, 'index.html', L), ['git add .', 'git commit -m "Merge"']).S; };
@@ -92,8 +93,10 @@ const glued = (t) => /^git(init|add|commit|diff|restore|push|remote)/i.test(t) |
 const COMMON = (t) => (isCyr(t) ? P('Klaviatura ruschada qolibdi: lotin harflari bilan yozing.', 'Раскладка русская: пиши латиницей.', 'The keyboard is in Russian: type in Latin letters.')
   : glued(t) ? P("So'zlar o'rtasida bo'sh joy kerak.", 'Между словами нужен пробел.', 'Words need a space between them.') : null);
 const typo = (res) => (res.r && res.r.near ? P("Git bu so'zni tanimadi. Uning javobini o'qing.", 'Git не узнал слово. Прочитай его ответ.', "Git didn't know the word. Read its answer.") : null);
-const CMDS = ['git clone', 'git push', 'git pull', 'git switch -c', 'git log --oneline', 'git restore'];
-const CMD_K = ['clone', 'push', 'pull', 'switch', 'log', 'restore'];
+// верные ответы ситуаций (clone, push, pull, switch, log) стоят на разных местах, а не по порядку кнопок (23.12.2026)
+const CMDS = ['git pull', 'git log --oneline', 'git clone', 'git restore', 'git switch -c', 'git push'];
+const CMD_K = ['pull', 'log', 'clone', 'restore', 'switch', 'push'];
+const CASE_K = ['clone', 'push', 'pull', 'switch', 'log'];
 const CARDS10 = [
   { label: P("O'yin", 'Игра', 'Game'), act: gkBody('<div class="card">Mening o\'yinim</div>') },
   { label: P('Sayt', 'Сайт', 'Site'), act: gkBody('<div class="card">Mening saytim</div>') },
@@ -109,7 +112,7 @@ const SCREENS = gkScreens([
     view: () => <div className="gk-col gk-wide"><Stations at={0} big /></div> },
   { id: 's2', code: 'LEVEL-1', kind: 'fill', log: 'st-folder', view: TermV(0),
     rounds: [
-      { init: W(world), sample: 'cd portfolio', goal: (res, l, S0, S) => S.cwd.join('/') === AT.join('/'), why: (l, res) => COMMON(l) || (res.r && res.r.notFound ? 'noDir' : null) || typo(res) },
+      { init: W(world), sample: 'cd portfolio', goal: (res, l, S0, S) => S.cwd.join('/') === AT.join('/'), why: (l, res) => COMMON(l) || ((res.out || []).some((o) => /No such file/.test(o.t || '')) ? 'noDir' : null) || typo(res) },
       { keep: true, sample: 'git init', goal: (res, l, S0, S) => !!R_(S), why: (l, res, S0) => COMMON(l) || (/^git\s+init/.test(l) && S0.cwd.join('/') !== AT.join('/') ? 'wrongPlace' : null) || typo(res) }
     ] },
   { id: 's3', code: 'LEVEL-1', kind: 'fill', log: 'st-save', view: TermV(1, (term) => <GGraph R={R_(term.S)} small />),
@@ -124,6 +127,7 @@ const SCREENS = gkScreens([
       { keep: true, sample: 'git restore index.html', goal: (res, l, S0, S) => JSON.stringify(gkSiteFiles(S)['index.html']) === JSON.stringify(R_(S).commits[R_(S).br.main].snap['index.html']), why: (l, res) => COMMON(l) || typo(res) }
     ] },
   { id: 's5', code: 'ORDER', kind: 'order', log: 'st-branch', init: () => ({ S: DARK(first()), hist: [{ k: 'out', t: "# style.css o'zgardi", c: 'd' }] }),
+    first: 'git switch -c qora-tema',
     cards: ['git merge qora-tema', 'git switch main', 'git add .', 'git switch -c qora-tema', 'git commit -m "Dark theme"'],
     goal: (S) => { const R = R_(S); return R.head === 'main' && !!R.br['qora-tema'] && R.order.some((id) => R.commits[id].msg === 'Dark theme') && gkAnc(R.commits, R.br.main)[R.br['qora-tema']]; },
     why: (lines) => { const iM = lines.indexOf('git merge qora-tema'), iS = lines.indexOf('git switch main'), iA = lines.indexOf('git add .'), iC = lines.findIndex((l) => /commit/.test(l));
@@ -134,7 +138,7 @@ const SCREENS = gkScreens([
       { ask: TX.s6.ask.R1, do: (id, k, X) => {
         if (id !== 'accept') return null;
         const L = gkAccept(gkSiteFiles(X.S)['index.html'], k);
-        if (k !== 'cur') return { why: k === 'inc' ? P("Bu tugma Mening ishlarim degan nomni qoldiradi. Bizga Mening loyihalarim kerak.", 'Эта кнопка оставит «Mening ishlarim». Нам нужно «Mening loyihalarim».', 'This button keeps «Mening ishlarim». We need «Mening loyihalarim».') : P("Ikkala sarlavha qoladi. Bitta, Mening loyihalarim, kerak.", 'Останутся оба заголовка. Нужен один: «Mening loyihalarim».', 'Both titles would stay. We need one: «Mening loyihalarim».') };
+        if (k !== 'cur') return { why: k === 'inc' ? P("Bu tugma Mening ishlarim degan nomni qoldiradi. Bizga Mening loyihalarim kerak.", 'Эта кнопка оставит «Мои работы». Нам нужно «Мои проекты».', 'This button keeps “My works”. We need “My projects”.') : P("Ikkala sarlavha qoladi. Bitta, Mening loyihalarim, kerak.", 'Останутся оба заголовка. Нужен один: «Мои проекты».', 'Both titles would stay. We need one: “My projects”.') };
         return { S: gkEdit(X.S, 'index.html', L), ok: true };
       } },
       { cmd: true, ask: TX.s6.ask.R2, sample: 'git add .', goal: (res, l) => /^git\s+add\b/.test(String(l).trim()) && res.code === 0, why: (l, res) => COMMON(l) || typo(res) },
@@ -153,8 +157,8 @@ const SCREENS = gkScreens([
           if (n !== PRJ) return { why: P('Nomi portfolio bo\'lsin, havolada shu nom chiqadi.', 'Пусть имя будет portfolio: оно будет в ссылке.', 'Make the name portfolio: it will be in the link.') };
           return { S: gkHubNew(X.S, PRJ), page: 'repo', ok: true };
         } },
-      { cmd: true, ask: P("Kompyuterni GitHub bilan ulang", 'Свяжи компьютер с GitHub', 'Connect the computer to GitHub'), sample: 'git remote add origin ' + URLP, goal: (res, l, S0, S) => R_(S).remote.origin === URLP,
-        why: (l, res) => COMMON(l) || (res.r && res.r.exists ? P('origin allaqachon bor.', 'origin уже есть.', 'origin already exists.') : null) || typo(res) },
+      { cmd: true, ask: P("Kompyuterni GitHub bilan ulang", 'Свяжи компьютер с GitHub', 'Connect the computer to GitHub'), sample: 'git remote add origin ' + URLP, goal: (res, l, S0, S) => /^https:\/\/github\.com\/kodi\/portfolio(\.git)?\/?$/.test(R_(S).remote.origin || ''),
+        why: (l, res) => COMMON(l) || (res.r && res.r.added ? (res.r.added !== 'origin' ? P("Nom origin bo'lishi kerak. Bu qatorni bekor qildim, yana yozing.", 'Имя должно быть origin. Эта строка отменена, напиши ещё раз.', 'The name must be origin. This line is undone, type it again.') : P("Manzil GitHub sahifasidagidan farq qilyapti. Bu qatorni bekor qildim: manzilni nusxalash tugmasidan oling.", 'Адрес отличается от адреса на странице GitHub. Эта строка отменена: возьми адрес кнопкой копирования.', 'The address differs from the one on the GitHub page. This line is undone: copy the address with the button.')) : null) || (res.r && res.r.exists ? P('origin allaqachon bor.', 'origin уже есть.', 'origin already exists.') : null) || typo(res) },
       { cmd: true, ask: P('Saytni GitHub saytiga yuboring', 'Отправь сайт на GitHub', 'Send the site to GitHub'), sample: 'git push -u origin main', goal: (res, l, S0, S) => hubTip(S) === locTip(S),
         why: (l, res) => COMMON(l) || (res.r && res.r.notFound ? P("Manzilda bir harf adashibdi. Nusxalash tugmasidan oling.", 'В адресе ошибка. Возьми его кнопкой копирования.', 'The address has a typo. Use the copy button.') : null) || typo(res), then: () => ({ page: 'repo' }) },
       { pt: 'tab-settings', ask: P('Pages ni yoqing: Settings', 'Включи Pages: Settings', 'Turn on Pages: Settings'), do: (id) => (id === 'tab-settings' ? { page: 'pages', ok: true } : null) },
@@ -184,7 +188,7 @@ const SCREENS = gkScreens([
     ],
     view: (term, ph, R) => <div className="gk-col gk-wide"><Stations at={6} /><GHub S={term.S} name={PRJ} page="pr" v={{ pr: 1, tab: R.key === 'R1' && ph.ok ? 'files' : 'conv' }} /></div> },
   { id: 's9', code: 'QUIZ', kind: 'predict', log: 'situations',
-    rounds: TX.s9.cases.map((q, i) => ({ init: W(liveP), q: q, a: i, code: true, opts: CMDS.map((t) => P(t, t, t)), noOf: (j) => TX.s9.no[CMD_K[j]] })),
+    rounds: TX.s9.cases.map((q, i) => ({ init: W(liveP), q: q, a: CMD_K.indexOf(CASE_K[i]), code: true, opts: CMDS.map((t) => P(t, t, t)), noOf: (j) => TX.s9.no[CMD_K[j]] })),
     view: () => <div className="gk-col gk-wide"><Stations at={7} /></div> },
   { id: 's10', code: 'CHECK', kind: 'own', log: 'own-final', sample: 'git push',
     init: () => { const S = liveP(); S10_N = gkHubCount(S, PRJ); return { S: S, hist: [] }; },

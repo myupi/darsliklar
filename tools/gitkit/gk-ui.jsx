@@ -61,10 +61,81 @@ const GkPrompt = ({ p }) => {
   if (!m) return <span className="gk-pr">{p}</span>;
   return <span className="gk-pr"><b className="gk-pr-w">{m[1]}</b>{m[2] ? <b className="gk-pr-b"> {m[2]}</b> : null}<i> $</i></span>;
 };
+// Сайт Коди и заметки «# …» — на языке урока (23.12.2026, проверка курса, п. 14). Мир учебного Git остаётся узбекским:
+// проверки заданий смотрят на него, а перевод делается только при показе. Имена папок, файлов и веток не переводятся.
+// [узбекский, русский, английский]; длинные строки — раньше коротких.
+const GK_TR = [
+  ["# index.html: menyu yo'qoldi · style.css: yangi tugma rangi", '# index.html: пропало меню · style.css: новый цвет кнопки', '# index.html: the menu is gone · style.css: a new button colour'],
+  ["# index.html: link o'chdi, yangi abzats qo'shildi", '# index.html: пропал link, добавлен новый абзац', '# index.html: link is gone, a new paragraph was added'],
+  ["# index.html: <p> o'chirildi", '# index.html: <p> удалён', '# index.html: <p> was removed'],
+  ['# index.html: Kodi olami qoldi', '# index.html: остался «Мир Коди»', "# index.html: “Kodi's world” is kept"],
+  ["# index.html buzildi, style.css'da yangi rang", '# index.html сломан, в style.css новый цвет', '# index.html is broken, style.css has a new colour'],
+  ['# index.html buzildi, add qilinmagan', '# index.html сломан, add не делали', '# index.html is broken, not added'],
+  ['# index.html va style.css buzildi', '# index.html и style.css сломаны', '# index.html and style.css are broken'],
+  ['# index.html yana buzildi', '# index.html снова сломан', '# index.html is broken again'],
+  ['# index.html buzildi', '# index.html сломан', '# index.html is broken'],
+  ["# index.html o'zgardi", '# index.html изменён', '# index.html changed'],
+  ["# style.css o'zgardi, commit qilinmadi", '# style.css изменён, commit не сделан', '# style.css changed, no commit yet'],
+  ["# style.css o'zgardi", '# style.css изменён', '# style.css changed'],
+  ['# style.css: chiroyli yangi tugma rangi', '# style.css: красивый новый цвет кнопки', '# style.css: a nice new button colour'],
+  ['# style.css: qora fon', '# style.css: тёмный фон', '# style.css: a dark background'],
+  ['# main: futer · sarlavha: sarlavha', '# main: футер · sarlavha: заголовок', '# main: the footer · sarlavha: the title'],
+  ['# tajriba hali birlashtirilmagan', '# tajriba ещё не слита', '# tajriba is not merged yet'],
+  ['Men Kodi. Bu robotlar haqida sayt.', 'Я Коди. Это сайт о роботах.', "I'm Kodi. This site is about robots."],
+  ["Salom! Men kod yozishni o'rganyapman.", 'Привет! Я учусь писать код.', "Hi! I'm learning to code."],
+  ['Yangilik: robot klubi ochildi!', 'Новость: открылся клуб роботов!', 'News: the robot club is open!'],
+  ['Yangi robotlar har hafta!', 'Новые роботы каждую неделю!', 'New robots every week!'],
+  ['Maktabdan yangilik!', 'Новость из школы!', 'News from school!'],
+  ['Robotlar bilan tanishish', 'Познакомиться с роботами', 'Meet the robots'],
+  ['Bosh sahifa | Robotlar', 'Главная | Роботы', 'Home | Robots'],
+  ['Robototexnika klubi', 'Клуб робототехники', 'Robotics club'],
+  ['Robotlar klubi', 'Клуб роботов', 'Robot club'],
+  ['Kodi olami', 'Мир Коди', "Kodi's world"],
+  ['Kodi sayti', 'Сайт Коди', "Kodi's site"],
+  ['Mening loyihalarim', 'Мои проекты', 'My projects'],
+  ['Mening ishlarim', 'Мои работы', 'My works'],
+  ["Mening o'yinim", 'Моя игра', 'My game'],
+  ['Mening saytim', 'Мой сайт', 'My site'],
+  ["JavaScript o'yin", 'Игра на JavaScript', 'JavaScript game'],
+  ['HTML sahifa', 'HTML-страница', 'HTML page'],
+  ['CSS dizayn', 'CSS-дизайн', 'CSS design'],
+  ['>Animatsiya<', '>Анимация<', '>Animation<'],
+  ["Aloqa bo'limini qo'shdim", 'Новый раздел с контактами', 'A new contacts section'],
+  ["Aloqa bo'limi", 'Раздел «Контакты»', 'Contacts section'],
+  ["Galereya bo'limi", 'Раздел «Галерея»', 'Gallery section'],
+  ["Uchta rasm qo'shdim", 'Три новые картинки', 'Three new pictures'],
+  ['Yangi rang', 'Новый цвет', 'New colour'],
+  ['Salom, dunyo!', 'Привет, мир!', 'Hello, world!'],
+  ['Assalomu alaykum!', 'Здравствуйте!', 'Good morning!'],
+  ['Salom!', 'Привет!', 'Hello!'],
+  ['| Galereya', '| Галерея', '| Gallery'],
+  ['Aloqa: ', 'Контакты: ', 'Contact: '],
+  ['Telefon: ', 'Телефон: ', 'Phone: '],
+  ['| Aloqa', '| Контакты', '| Contact'],
+  ['>Aloqa<', '>Контакты<', '>Contact<'],
+  ['alt="Fon"', 'alt="Фон"', 'alt="Background"']
+];
+const gkTr = (t, lang) => {
+  if (lang === 'uz' || typeof t !== 'string' || !t) return t;
+  const k = lang === 'ru' ? 1 : 2;
+  let s = t;
+  GK_TR.forEach((r) => { if (s.indexOf(r[0]) >= 0) s = s.split(r[0]).join(r[k]); });
+  return s;
+};
+// Название, которое печатается по буквам: перевод тоже растёт по буквам, а не меняется в конце.
+const gkTrType = (t, lang) => {
+  if (lang === 'uz' || !t) return t;
+  const r = t.length > 1 ? GK_TR.find((x) => x[0].indexOf(t) === 0) : null;
+  if (!r) return t;
+  const full = r[lang === 'ru' ? 1 : 2];
+  return full.slice(0, Math.ceil(full.length * t.length / r[0].length));
+};
+const useGkTr = () => { const l = usePick()({ uz: 'uz', ru: 'ru', en: 'en' }); return (t) => gkTr(t, l); };
 const GkOut = ({ o }) => {
+  const tr = useGkTr();
   if (o.c === 'ls' && o.items) return <span className="gk-o gk-ls">{o.items.map((x, i) => <span key={i} className={/\/$/.test(x) ? 'is-dir' : ''}>{x}</span>)}</span>;
-  if (o.hash && o.msg !== undefined) return <span className="gk-o"><b className="gk-y">{o.hash}</b>{o.lab ? <b className="gk-cy">{o.lab}</b> : null} {o.msg}</span>;
-  return <span className={'gk-o' + (o.c ? ' is-' + o.c : '')}>{o.t || ' '}</span>;
+  if (o.hash && o.msg !== undefined) return <span className="gk-o"><b className="gk-y">{o.hash}</b>{o.lab ? <b className="gk-cy">{o.lab}</b> : null} {tr(o.msg)}</span>;
+  return <span className={'gk-o' + (o.c ? ' is-' + o.c : '')}>{tr(o.t) || ' '}</span>;
 };
 // Терминал. hist — строки; prompt — строка приглашения ввода; onRun — ввод открыт; typed — «печатается» в показе;
 // onTap(i) — нажатие строки-команды (найди и почини); bad — номер строки с ошибкой (подсветка); dim — номера строк, что не запустились.
@@ -277,7 +348,8 @@ function GPage({ files, url, cls, title, empty, h, ci = true }) {
   const [ht, setHt] = useState(h || 220);
   // страница шириной 460 и уже — уменьшается; в окне шире — сама растягивается во всю ширину окна (19.12.2026)
   const [W, setW] = useState(460);
-  const doc = files && (files['index.html'] || (ci && Object.keys(files).some((k) => k.toLowerCase() === 'index.html'))) ? gkSrcdoc(files, ci) : null;
+  const tr = useGkTr();
+  const doc = files && (files['index.html'] || (ci && Object.keys(files).some((k) => k.toLowerCase() === 'index.html'))) ? tr(gkSrcdoc(files, ci)) : null;
   useLayoutEffect(() => {
     const el = wrap.current; if (!el) return undefined;
     const fit = () => { const cw = el.clientWidth || 460; setW(Math.max(460, cw)); setK(Math.min(1, cw / 460)); };
@@ -301,13 +373,14 @@ function GPage({ files, url, cls, title, empty, h, ci = true }) {
 
 // ── Файл в редакторе VS Code (только чтение; подсветка строк) ───────────────
 function GFile({ name, lines, hl, cls, onTap, mark }) {
+  const tr = useGkTr();
   return (
     <div className={'gk-ed' + (cls ? ' ' + cls : '')} translate="no">
       <div className="gk-ed-h"><span className="gk-ed-tab">{name}</span></div>
       <div className="gk-ed-b">
         {(lines || []).map((t, i) => {
           const c = 'gk-el' + (hl && hl.indexOf(i) >= 0 ? ' is-hl' : '') + (/^(<<<<<<<|=======|>>>>>>>)/.test(t) ? ' is-mk' : '') + (mark && mark[i] ? ' is-' + mark[i] : '') + (onTap ? ' is-tap' : '');
-          const inner = <><span className="gk-ln">{i + 1}</span><span className="gk-lt">{t || ' '}</span></>;
+          const inner = <><span className="gk-ln">{i + 1}</span><span className="gk-lt">{tr(t) || ' '}</span></>;
           return onTap ? <button key={i} type="button" className={c} data-i={i} onClick={() => onTap(i)}>{inner}</button> : <div key={i} className={c}>{inner}</div>;
         })}
       </div>
@@ -330,6 +403,7 @@ const gkAccept = (L, kind) => {
 const gkHasMarks = (L) => (L || []).some((x) => /^(<{7}|={7}|>{7})/.test(x));
 const GK_CF = { cur: 'Accept Current Change', inc: 'Accept Incoming Change', both: 'Accept Both Changes', curL: '(Current Change)', incL: '(Incoming Change)' };
 function GConflict({ name, lines, mode, onAccept, onTap, dis, from, to, flash }) {
+  const tr = useGkTr();
   const L = lines || []; const k = gkConfOf(L);
   const s = from !== undefined ? from : 0; const e = to !== undefined ? Math.min(L.length, to) : L.length;
   const zone = (i) => (!k ? '' : i === k.a ? ' is-cfa' : i < k.m && i > k.a ? ' is-cur' : i === k.m ? ' is-cfm' : i < k.b && i > k.m ? ' is-inc' : i === k.b ? ' is-cfb' : '');
@@ -343,7 +417,7 @@ function GConflict({ name, lines, mode, onAccept, onTap, dis, from, to, flash })
     }
     const c = 'gk-el' + zone(i) + (/^(<{7}|={7}|>{7})/.test(t) ? ' is-mk' : '') + (mode === 'manual' ? ' is-tap' : '') + (flash === i ? ' is-flash' : '');
     const suf = k && i === k.a ? GK_CF.curL : k && i === k.b ? GK_CF.incL : null;
-    const inner = <><span className="gk-ln">{i + 1}</span><span className="gk-lt">{t || ' '}{suf ? <em className="gk-cf-suf"> {suf}</em> : null}</span></>;
+    const inner = <><span className="gk-ln">{i + 1}</span><span className="gk-lt">{tr(t) || ' '}{suf ? <em className="gk-cf-suf"> {suf}</em> : null}</span></>;
     rows.push(mode === 'manual' ? <button key={i} type="button" className={c} data-i={i} disabled={dis} onClick={() => onTap && onTap(i)}>{inner}</button> : <div key={i} className={c}>{inner}</div>);
   }
   return (

@@ -141,6 +141,36 @@ const TX = {
    "uz": "Minus m ni unutsangiz, Git nom uchun alohida muharrir ochadi. Shuning uchun biz har doim minus m yozamiz.",
    "ru": "Если забыть минус m, Git откроет отдельный редактор для подписи. Поэтому мы всегда пишем минус m.",
    "en": "If you forget minus m, Git opens a separate editor for the message. That’s why we always write minus m."
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "add qutiga faqat nomi yozilgan faylni soladi.",
+     "ru": "add кладёт в коробку только тот файл, чьё имя написано.",
+     "en": "add puts only the named file into the box."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "commit faqat qutidagi fayllarni saqlaydi. Qutida nima bor?",
+     "ru": "commit сохраняет только то, что в коробке. Что там лежит?",
+     "en": "commit saves only what is in the box. What is in there?"
+    }
+   ],
+   "R2t": [
+    {
+     "uz": "Git nomsiz versiya saqlamaydi. U nomni qayerdan oladi?",
+     "ru": "Без подписи Git версию не сохранит. Откуда он её возьмёт?",
+     "en": "Git won't save a version without a message. Where will it get one?"
+    }
+   ],
+   "R3": [
+    {
+     "uz": "Fayl o'zgardi, lekin add hali bo'lmadi.",
+     "ru": "Файл изменился, но add ещё не было.",
+     "en": "The file changed, but there was no add yet."
+    }
+   ]
   }
  },
  "s3": {
@@ -188,7 +218,7 @@ const TX = {
     "en": "git add doesn’t know which file to add. Write a file name or a dot."
    },
    "glued": {
-    "uz": "add va nuqta orasida bo'sh joy kerak.",
+    "uz": "add va nuqta o'rtasida bo'sh joy kerak.",
     "ru": "Между add и точкой нужен пробел.",
     "en": "You need a space between add and the dot."
    }
@@ -197,6 +227,44 @@ const TX = {
    "uz": "Barakalla! Yangi doiracha Tarixda.",
    "ru": "Молодец! Новый кружок в истории.",
    "en": "Well done! A new circle in the history."
+  },
+  "hints": {
+   "R1": [
+    {
+     "uz": "Qaysi buyruq fayllarni qutiga soladi?",
+     "ru": "Какая команда кладёт файлы в коробку?",
+     "en": "Which command puts the files into the box?"
+    },
+    {
+     "uz": "git add va nuqta. Nuqta hamma fayllar degani.",
+     "ru": "git add и точка. Точка значит «все файлы».",
+     "en": "git add and a dot. The dot means all files."
+    }
+   ],
+   "R2": [
+    {
+     "uz": "Qo'shtirnoq ichiga nom yozing: bu qanday versiya?",
+     "ru": "Впиши подпись между кавычками: что это за версия?",
+     "en": "Type a message between the quotes: what version is this?"
+    },
+    {
+     "uz": "Masalan, Add first version: birinchi versiya.",
+     "ru": "Например, Add first version: первая версия.",
+     "en": "For example, Add first version."
+    }
+   ],
+   "R3": [
+    {
+     "uz": "Qadamlar o'sha: oldin quti, keyin versiya.",
+     "ru": "Шаги те же: сначала коробка, потом версия.",
+     "en": "The same steps: first the box, then the version."
+    },
+    {
+     "uz": "Oldin git add style.css, keyin git commit va nom.",
+     "ru": "Сначала git add style.css, потом git commit с подписью.",
+     "en": "First git add style.css, then git commit with a message."
+    }
+   ]
   }
  },
  "s4": {
@@ -225,9 +293,9 @@ const TX = {
  },
  "s5": {
   "say": {
-   "uz": "Saytga «Aloqa» bo'limini qo'shmoqchiman. Qatorlar aralashib ketibdi. Ularni o'qchalar bilan to'g'ri tartibga qo'ying.",
-   "ru": "Хочу добавить раздел «Контакты». Строки перемешались. Расставь их стрелками в правильном порядке.",
-   "en": "I want to add a Contact section. The lines got mixed up. Put them in the right order with the arrows."
+   "uz": "Saytga «Aloqa» bo'limini qo'shmoqchiman. Qatorlar aralashib ketibdi. Ularni bajarilish tartibida bosing.",
+   "ru": "Хочу добавить раздел «Контакты». Строки перемешались. Нажимай их в том порядке, в каком они выполняются.",
+   "en": "I want to add a Contact section. The lines got mixed up. Tap them in the order they run."
   },
   "why": {
    "commitFirst": {
@@ -245,7 +313,19 @@ const TX = {
     "ru": "Последний status должен показать, что всё сохранено, поэтому он в самом конце.",
     "en": "The last status should show that everything is saved, so it goes at the very end."
    }
-  }
+  },
+  "hints": [
+   {
+    "uz": "Oldin nima bo'ladi: buyruqmi yoki fayldagi o'zgarishmi?",
+    "ru": "Что бывает раньше: команда или правка в файле?",
+    "en": "What comes first: a command or a change in the file?"
+   },
+   {
+    "uz": "O'zgarish, status, add, commit va oxirida yana status.",
+    "ru": "Правка, status, add, commit и в конце снова status.",
+    "en": "The change, status, add, commit, and status again at the end."
+   }
+  ]
  },
  "s6": {
   "say": {
@@ -279,7 +359,7 @@ const TX = {
  "s7": {
   "say": {
    "uz": "Endi o'zingiz: saytga bitta narsa qo'shing va uni yaxshi nom bilan saqlang.",
-   "ru": "Теперь сам: добавь на сайт одну вещь и сохрани её с хорошей подписью.",
+   "ru": "Теперь твоя очередь: добавь на сайт одну вещь и сохрани её с хорошей подписью.",
    "en": "Now on your own: add one thing to the site and save it with a good message."
   },
   "check": [
@@ -313,9 +393,21 @@ const TX = {
   },
   "right": {
    "uz": "Ajoyib! Bu versiyani o'zingiz saqladingiz.",
-   "ru": "Отлично! Эту версию ты сохранил сам.",
+   "ru": "Отлично! Эта версия — твоя работа.",
    "en": "Great! You saved this version yourself."
-  }
+  },
+  "hints": [
+   {
+    "uz": "Oldin pastdagi tugmani bosing, keyin qaysi fayl qizarganiga qarang.",
+    "ru": "Сначала нажми кнопку внизу, потом посмотри, какой файл покраснел.",
+    "en": "First press a button below, then look which file turned red."
+   },
+   {
+    "uz": "Keyin git add va nuqta, so'ng git commit. Nomda nima qo'shilgani aytilsin.",
+    "ru": "Дальше git add и точка, потом git commit. В подписи скажи, что добавилось.",
+    "en": "Then git add and a dot, then git commit. Say in the message what was added."
+   }
+  ]
  },
  "e2": {
   "say": [

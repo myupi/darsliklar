@@ -60,7 +60,7 @@ function AqPrompt({ L, rows }) {
 // главная кнопка, карточки, раздел цели, подвал. Страница рисуется в ширину 800 px (на телефоне — 390 px, мобильная
 // версия, 480 px) и уменьшается под окно, как в уроках; сайт виден целиком, без прокрутки внутри окна.
 // site: { title, em, nav: [3], badge, sub, cta, cards: [{ ic, h, p }], goal: { h, fields: [], btn } | null, foot, noFoot, focus, c, c2, bg }
-function AqBrowser({ title, children, phone, compact, innerRef, style }) {
+function AqBrowser({ title, children, phone, compact, innerRef, style, url }) {   // url — адрес строки (тесты React: localhost:5173); без него — index.html
   return (
     <div ref={innerRef} style={style} className={'aq-br' + (phone ? ' is-phone' : '') + (compact ? ' is-compact' : '')}>
       <div className="aq-br-bar">
@@ -68,7 +68,7 @@ function AqBrowser({ title, children, phone, compact, innerRef, style }) {
         <i className="aq-br-plus" />
         <span className="aq-br-win"><i className="aq-w-min" /><i className="aq-w-max" /><i className="aq-br-x" /></span>
       </div>
-      <div className="aq-br-tool"><span className="aq-br-ar">‹ ›</span><span className="aq-br-url"><i className="aq-br-lock" />index.html</span></div>
+      <div className="aq-br-tool"><span className="aq-br-ar">‹ ›</span><span className="aq-br-url"><i className="aq-br-lock" />{url || 'index.html'}</span></div>
       <div className="aq-br-body">{children}</div>
     </div>
   );
@@ -716,7 +716,7 @@ function GqTerm({ lines, L, fresh, hl }) {
 // Граф: { c: [{ m, lane, par: [номер] }], br: [{ n, at, lane }], head } — main (полоса 0) внизу, старые коммиты слева.
 function GqGraph({ g, L, title, hl }) {
   const lanes = Math.max(1, ...g.c.map((x) => x.lane + 1));
-  const W = 98, H = 50, padX = 52, top = 30;
+  const W = g.c.length > 4 ? 90 : 98, H = 50, padX = g.c.length > 4 ? 46 : 52, top = 30; // пять commit — плотнее: на телефоне 360 px граф был мельче 0.6
   const w = padX * 2 + Math.max(0, g.c.length - 1) * W + 40;
   const h = top + lanes * H + 4;
   const X = (i) => padX + i * W; const Y = (lane) => top + (lanes - 1 - lane) * H + 10;
@@ -825,13 +825,15 @@ function GqVis({ q, L, ok }) {
     const f = aqFree(box.current); const el = inner.current;
     if (!f || !el) return;
     const parts = el.children.length;
-    el.style.zoom = '1'; el.style.setProperty('--gqz', '1'); el.removeAttribute('data-row'); el.removeAttribute('data-solo');
+    el.style.zoom = '1'; el.style.setProperty('--gqz', '1'); el.removeAttribute('data-row'); el.removeAttribute('data-solo'); el.removeAttribute('data-tight');
     el.querySelectorAll('.gq-term-b, .gq-ed-b, .gq-br-b').forEach((b) => { b.style.maxHeight = ''; b.scrollTop = 0; });
     if (parts > 1 && f.width >= 600) el.setAttribute('data-row', '');
     const fit = () => Math.min((f.free - 4) / Math.max(1, el.scrollHeight), f.width / Math.max(1, el.scrollWidth));
     let z = fit();
     // телефон, после ответа тесно: второстепенная часть (граф, окно) прячется — главное (терминал) остаётся читаемым
     if (z < 0.62 && parts > 1 && !el.hasAttribute('data-row')) { el.setAttribute('data-solo', ''); z = fit(); }
+    // тесно — прячем заголовок карточки («История»): граф остаётся читаемым (23.12.2026)
+    if (z < 0.64) { el.setAttribute('data-tight', ''); z = fit(); }
     // Не мельче 0.6 (после ответа на телефоне картинка ужималась до 0.45): вместо этого самая высокая часть показывает
     // свой кусок — терминал конец (там ответ), файл — помеченную строку, окно сайта — верх.
     if (z < 0.6) {
@@ -872,6 +874,9 @@ function gqAutoVis(list) {
 const GQ_CSS = `
 .gq-vis { width: 100%; display: flex; justify-content: center; min-height: 0; }
 .gq-in { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: max-content; padding: 8px 10px 12px; --gqr: calc(12px / var(--gqz, 1)); }
+/* тесное место на телефоне: карточка графа без заголовка */
+.gq-in[data-tight] .gq-graph .gq-card-h { display: none; }
+.gq-in[data-tight] .gq-graph { padding-top: 4px; padding-bottom: 4px; }
 /* углы окон на экране всегда 12 px, как у вариантов (картинка ужимается zoom'ом); тень короткая — её не обрезает рамка картинки теста (17.12.2026) */
 .gq-term, .gq-card, .gq-ed, .gq-br { border-radius: var(--gqr) !important; box-shadow: 0 3px 10px rgba(15, 23, 42, .10) !important; }
 .gq-in > .gq-term, .gq-in > .gq-br, .gq-in > .gq-ed { max-width: 540px; }
@@ -1005,12 +1010,12 @@ const QS = [
       ok: 'Right! The merge happened on GitHub — git pull brings it to the computer.', hint: 'Where is the change now: on GitHub or on the computer? Which command fetches it?', alt: 'The old main after the Merge' } },
   { id: 'git-07q1t5', target: 'git-07q1', ptype: 'Git', tag: 'why-pr', correct: 2,
     w: ['menu'], pre: GQ_BR, graph: true,
-    uz: { ctx: "Kodi jamoada ishlaydi. U o'zgarishni main'ga to'g'ridan-to'g'ri emas, Pull Request orqali qo'shmoqchi.", q: "Pull Request nimaga kerak?",
+    uz: { ctx: "Kodi jamoada ishlaydi va o'zgarishni Pull Request orqali qo'shadi.", q: "Pull Request nimaga kerak?",
       opts: ["Sayt brauzerda tezroq ochilishi uchun", "Kompyuterda yangi branch ochish uchun", "main'dan oldin boshqalar ko'rib chiqishi uchun", "Eski commitlarni tarixdan o'chirish uchun"],
-      ok: "Ha! Pull Request — «ko'rib chiqing, keyin qo'shamiz». Kamchilik main'ga tushishidan oldin topiladi.", hint: "So'rov kimga va nimaga? main'ga xato kirsa, nima bo'ladi?", alt: "aloqa branchli graf" },
-    ru: { ctx: 'Коди работает в команде. Он хочет добавить изменение в main не напрямую, а через Pull Request.', q: 'Зачем нужен Pull Request?',
+      ok: "Ha! Kamchilik main'ga tushishidan oldin topiladi.", hint: "So'rov kimga va nimaga? main'ga xato kirsa, nima bo'ladi?", alt: "aloqa branchli graf" },
+    ru: { ctx: 'Коди работает в команде и добавляет правки через Pull Request.', q: 'Зачем нужен Pull Request?',
       opts: ["Чтобы сайт быстрее открывался в браузере", "Чтобы создать на компьютере новую ветку", "Чтобы другие посмотрели правку до main", "Чтобы стереть из истории старые версии"],
-      ok: 'Да! Pull Request — «посмотрите, потом добавим». Ошибку ловят до того, как она попадёт в main.', hint: 'Кому этот запрос и зачем? Что будет, если ошибка попадёт в main?', alt: 'Граф с веткой aloqa' },
+      ok: 'Да! Ошибку ловят до того, как она попадёт в main.', hint: 'Кому этот запрос и зачем? Что будет, если ошибка попадёт в main?', alt: 'Граф с веткой aloqa' },
     en: { ctx: 'Kodi works in a team. He wants to add his change to main through a Pull Request, not directly.', q: 'Why use a Pull Request?',
       opts: ["So the site opens faster in the browser", "To make a new branch on the computer", "So others can review it before main", "To delete old commits from the history"],
       ok: 'Yes! A Pull Request means “review it, then we add it”. A mistake is caught before it reaches main.', hint: 'Who is the request for, and why? What if a mistake gets into main?', alt: 'A graph with the aloqa branch' } }
