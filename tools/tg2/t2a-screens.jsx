@@ -9,6 +9,7 @@ const fmsg = (key, vars, id) => ({ id: id, from: 'bot', text: fillT(F[key].text,
 const KODI_U = 'RobotKlubiUz_bot';
 // Отправить своё сообщение и получить заданный ответ BotFather.
 const sayTo = (chat, mine, reply, cb, ms) => { chat.push({ from: 'me', text: mine }); sfx('tap', true); chat.botSay(reply, cb, ms); };
+const KLUB_N = L3('Robot klubi', 'Робот-клуб', 'Robot Club');
 const START_F = () => [{ id: 1, from: 'me', text: '/start', old: true }, fmsg('start', null, 2)];
 
 // =============================================================================
@@ -108,7 +109,7 @@ function S4({ p }) {
   const [rec, put] = useRec('s4');
   const solved = !!(rec && rec.done);
   const doneMsgs = START_F().concat([
-    { id: 3, from: 'me', text: '/newbot', old: true }, fmsg('name', null, 4), { id: 5, from: 'me', text: 'Robot klubi', old: true }, fmsg('uname', null, 6),
+    { id: 3, from: 'me', text: '/newbot', old: true }, fmsg('name', null, 4), { id: 5, from: 'me', text: KLUB_N, old: true }, fmsg('uname', null, 6),
     { id: 7, from: 'me', text: 'RobotKlubiUz', old: true }, fmsg('end', null, 8), { id: 9, from: 'me', text: KODI_U, old: true }, fmsg('done', { u: KODI_U, t: tgMask(KODI_TOKEN) }, 10)
   ]);
   const chat = useChat(FATHER, solved ? doneMsgs : START_F());
@@ -116,7 +117,7 @@ function S4({ p }) {
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: [
     { wait: 1300 * ms1(), act: () => sayTo(chat, '/newbot', fm('name'), null, 500) },
     { say: [{ text: c.steps[1], pose: 'point' }] },
-    { wait: 1300 * ms1(), act: () => sayTo(chat, 'Robot klubi', fm('uname'), null, 500) },
+    { wait: 1300 * ms1(), act: () => sayTo(chat, KLUB_N, fm('uname'), null, 500) },
     { say: [{ text: c.steps[2], pose: 'point' }] },
     { wait: 1300 * ms1(), act: () => sayTo(chat, 'RobotKlubiUz', fm('end'), null, 500) },
     { say: [{ text: c.steps[3], pose: 'think' }] },
@@ -141,7 +142,7 @@ function S4({ p }) {
 // =============================================================================
 // S5. «КАКОЙ USERNAME ПРИМЕТ BOTFATHER?» — три раунда; выбранный уходит BotFather, ответ — как у настоящего.
 // =============================================================================
-const S5_BASE = () => [{ id: 3, from: 'me', text: '/newbot', old: true }, fmsg('name', null, 4), { id: 5, from: 'me', text: 'Robot klubi', old: true }, fmsg('uname', null, 6)];
+const S5_BASE = () => [{ id: 3, from: 'me', text: '/newbot', old: true }, fmsg('name', null, 4), { id: 5, from: 'me', text: KLUB_N, old: true }, fmsg('uname', null, 6)];
 function S5({ p }) {
   const pick = usePick();
   const c = C.s5;
@@ -365,7 +366,7 @@ function E1({ p }) {
   const curK = (c.say.find((x) => x.text === speaker.text) || {}).k || null;
   const store = useStore();
   const my = store.get('tg2Bot');
-  const bname = my && my.name ? my.name : 'Robot klubi';
+  const bname = my && my.name ? my.name : pick(KLUB_N);
   const ini = bname.replace(/[^A-Za-z0-9\u0400-\u04FF ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || 'RK';
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={c.ask}

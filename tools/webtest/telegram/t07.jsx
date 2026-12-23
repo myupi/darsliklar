@@ -3,7 +3,7 @@
 // поломки (нет https, опечатка — 404, выбран другой бот). Верные ответы: B, D, A, D, A.
 const SLUG = 'menyu-bota';
 const TQ_BF = { name: 'BotFather', ini: 'BF', col: '#2AABEE', verified: true };
-const TQ_RB = { name: 'Robot klubi', pic: 'robot' };
+const TQ_RB = { name: { uz: 'Robot klubi', ru: 'Робот-клуб', en: 'Robot Club' }, pic: 'robot' };
 const TQ_URL_ASK = { t: 'OK. Send me the URL that will be opened when users press the menu button. The URL must start with https://', tr: { uz: "Tugma bosilganda ochiladigan sayt manzilini yuboring. Manzil https bilan boshlanishi kerak.", ru: 'Пришли адрес сайта, который откроется по кнопке. Адрес должен начинаться с https.', en: '' } };
 const QS = [
   { id: 'telegram-04q1t1', target: 'telegram-04q1', ptype: 'Telegram', hl: { b: true }, tag: 'setmenubutton', correct: 1, mono: true,
@@ -16,14 +16,14 @@ const QS = [
     en: { ctx: "The button by the input field must open the club website instead of commands.", q: "Which BotFather command sets a site button?",
       ok: 'Right! setmenubutton sets up the menu button. You give it a link and a title.', hint: 'Which command has the words menu and button in it?', alt: 'A bot with a Site button' } },
   { id: 'telegram-04q1t2', target: 'telegram-04q1', ptype: 'Telegram', tag: 'https', correct: 3, mono: true,
-    opts: ['http://junior-it.uz/robot', 'junior-it.uz/robot', '@RobotKlubiUz_bot', 'https://junior-it.uz/robot'],
+    opts: ['http://junior-it.uz', 'junior-it.uz', '@RobotKlubiUz_bot', 'https://junior-it.uz'],
     chat: Object.assign({}, TQ_BF, { msgs: [{ me: true, t: '/setmenubutton' }, { me: true, t: '@RobotKlubiUz_bot' }, TQ_URL_ASK, { me: true, t: '___' }] }),
     uz: { ctx: "BotFather tugma uchun sayt manzilini kutyapti.", q: "BotFather sayt uchun qaysi havolani qabul qiladi?",
-      ok: "Ha! Havola https bilan boshlanadi, demak sayt himoyalangan. Telegram faqat shunday saytni ochadi.", hint: "BotFather nima deyapti: manzil nima bilan boshlanishi kerak? s harfiga e'tibor bering.", alt: "BotFather sayt manzilini kutyapti" },
+      ok: "Ha! Havola https bilan boshlanadi. Telegram faqat shunday havolani qabul qiladi.", hint: "BotFather nima deyapti: manzil nima bilan boshlanishi kerak? s harfiga e'tibor bering.", alt: "BotFather sayt manzilini kutyapti" },
     ru: { ctx: 'BotFather ждёт адрес сайта для кнопки.', q: "Какую ссылку на сайт примет BotFather?",
-      ok: 'Да! Ссылка начинается с https, значит сайт защищённый. Telegram открывает только такие сайты.', hint: 'Что пишет BotFather: с чего должен начинаться адрес? Обрати внимание на букву s.', alt: 'BotFather ждёт адрес сайта' },
+      ok: 'Да! Ссылка начинается с https. Telegram принимает только такие ссылки.', hint: 'Что пишет BotFather: с чего должен начинаться адрес? Обрати внимание на букву s.', alt: 'BotFather ждёт адрес сайта' },
     en: { ctx: 'BotFather is waiting for the website address for the button.', q: "Which website link will BotFather accept?",
-      ok: 'Yes! The link starts with https, so the site is secure. Telegram opens only such sites.', hint: 'What does BotFather say the address must start with? Look at the letter s.', alt: 'BotFather is waiting for the website address' } },
+      ok: 'Yes! The link starts with https. Telegram only accepts links like that.', hint: 'What does BotFather say the address must start with? Look at the letter s.', alt: 'BotFather is waiting for the website address' } },
   { id: 'telegram-04q1t3', target: 'telegram-04q1', ptype: 'Telegram', hl: { b: true }, tag: 'opens-inside', correct: 0,
     chat: Object.assign({}, TQ_RB, { sub: { uz: "do'stingiz ko'radi", ru: 'видит друг', en: 'your friend sees' }, msgs: [{ t: { uz: "Salom! Men Robot klubi botiman.", ru: 'Привет! Я бот Робот-клуба.', en: 'Hi! I’m the Robot club bot.' } }], mbtn: { uz: 'Sayt', ru: 'Сайт', en: 'Site' } }),
     uz: { ctx: "Do'stingiz yozish maydoni yonidagi tugmani bosdi.", q: "Sayt tugmasi bosilsa, sayt qayerda ochiladi?",
@@ -36,7 +36,7 @@ const QS = [
       opts: ['Inside Telegram, over the chat', 'In a separate browser, Telegram closes', 'Only on the bot owner’s computer', 'In a new chat with BotFather'],
       ok: 'Right! The site slides up from below, you don’t leave Telegram. Tap the cross and you’re back in the chat.', hint: 'How did the site open when the friend tapped the button in the lesson? Did Telegram close?', alt: 'The bot your friend sees' } },
   { id: 'telegram-04q1t4', target: 'telegram-04q1', ptype: 'Telegram', hl: { m: [2] }, tag: 'everyone-sees', correct: 3,
-    chat: Object.assign({}, TQ_BF, { msgs: [{ me: true, t: 'https://junior-it.uz/robot' }, { me: true, t: { uz: 'Sayt', ru: 'Сайт', en: 'Site' } }, { t: 'Success! The menu button is updated. /help', tr: { uz: "Tayyor! Menyu tugmasi yangilandi.", ru: 'Готово! Кнопка меню обновлена.', en: '' } }] }),
+    chat: Object.assign({}, TQ_BF, { msgs: [{ me: true, t: 'https://junior-it.uz' }, { me: true, t: { uz: 'Sayt', ru: 'Сайт', en: 'Site' } }, { t: 'Success! The menu button is updated. /help', tr: { uz: "Tayyor! Menyu tugmasi yangilandi.", ru: 'Готово! Кнопка меню обновлена.', en: '' } }] }),
     uz: { ctx: "BotFather Robot klubi botining tugmasini yangiladi.", q: "Botdagi Sayt tugmasini kim ko'radi?",
       opts: ["Faqat bot egasi", "Faqat tokenni biladiganlar", "Faqat bugun /start yozganlar", "Botning hamma foydalanuvchilari"],
       ok: "Aynan! Panel faqat egasiga ko'rinadi, Sayt tugmasi esa hammaga. Do'stingiz ham ko'radi.", hint: "Darsda do'stingiz botni ochganda Sayt tugmasi bormidi?", alt: "BotFather tugmani yangiladi" },
@@ -47,14 +47,14 @@ const QS = [
       opts: ['Only the bot owner', 'Only people who know the token', 'Only people who wrote /start today', 'All the bot’s users'],
       ok: 'Exactly! Only the owner sees the panel, but everyone sees the Site button. Your friend too.', hint: 'Was the Site button there when your friend opened the bot in the lesson?', alt: 'BotFather updated the button' } },
   { id: 'telegram-04q1t5', target: 'telegram-04q1', ptype: 'Telegram', hl: { m: [1] }, tag: 'url-invalid', correct: 0,
-    chat: Object.assign({}, TQ_BF, { msgs: [TQ_URL_ASK, { me: true, t: 'http://junior-it.uz/robot' }, { t: 'Sorry, this URL is invalid. Please send a link that starts with https://', tr: { uz: "Bu manzil to'g'ri emas. https bilan boshlanadigan havola yuboring.", ru: 'Этот адрес не подходит. Пришли ссылку, которая начинается с https.', en: '' } }] }),
-    uz: { ctx: "Kodi tugma uchun sayt manzilini yubordi.", q: "BotFather nega http://junior-it.uz/robot manzilini qabul qilmadi?",
+    chat: Object.assign({}, TQ_BF, { msgs: [TQ_URL_ASK, { me: true, t: 'http://junior-it.uz' }, { t: 'Sorry, this URL is invalid. Please send a link that starts with https://', tr: { uz: "Bu manzil to'g'ri emas. https bilan boshlanadigan havola yuboring.", ru: 'Этот адрес не подходит. Пришли ссылку, которая начинается с https.', en: '' } }] }),
+    uz: { ctx: "Kodi tugma uchun sayt manzilini yubordi.", q: "BotFather nega http://junior-it.uz manzilini qabul qilmadi?",
       opts: ["s harfi yetishmaydi: https kerak", "Sayt Telegram uchun juda katta", "Oldin /revoke qilish kerak edi", "Tugma nomi havoladan oldin yozilishi kerak"],
       ok: "To'g'ri! http'da s harfi yo'q. Telegram faqat https bilan boshlanadigan havolani qabul qiladi.", hint: "BotFather javobini o'qing. Kodining havolasi qanday boshlanyapti?", alt: "BotFather havolani qabul qilmadi" },
-    ru: { ctx: "Коди отправил адрес сайта для кнопки.", q: "Почему BotFather не принял http://junior-it.uz/robot?",
+    ru: { ctx: "Коди отправил адрес сайта для кнопки.", q: "Почему BotFather не принял http://junior-it.uz?",
       opts: ['Не хватает буквы s: нужно https', 'Сайт слишком большой для Telegram', 'Сначала надо было сделать /revoke', 'Название кнопки пишется раньше ссылки'],
       ok: 'Верно! В http нет буквы s. Telegram принимает только ссылки, которые начинаются с https.', hint: 'Прочитай ответ BotFather. С чего начинается ссылка Коди?', alt: 'BotFather не принял ссылку' },
-    en: { ctx: "Kodi sent the website address for the button.", q: "Why didn’t BotFather accept http://junior-it.uz/robot?",
+    en: { ctx: "Kodi sent the website address for the button.", q: "Why didn’t BotFather accept http://junior-it.uz?",
       opts: ['The letter s is missing: https is needed', 'The site is too big for Telegram', 'You had to do /revoke first', 'The button title must come before the link'],
       ok: 'Right! http has no s. Telegram only accepts links that start with https.', hint: 'Read BotFather’s reply. How does Kodi’s link begin?', alt: 'BotFather didn’t accept the link' } }
 ];

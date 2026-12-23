@@ -2,11 +2,11 @@
 // Ответы Manybot в чате хозяина — по-английски, под ними перевод (tr; в английском уроке пустой). Manybot вживую не сверен.
 
 const KODI_U = 'RobotKlubiUz_bot';
-const KLUB = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6', pic: 'robot', uname: '@' + KODI_U };
-const FRIEND = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6' };
+const KLUB = { name: L3('Robot klubi', 'Робот-клуб', 'Robot Club'), ini: 'RK', col: '#7B5CD6', pic: 'robot', uname: '@' + KODI_U };
+const FRIEND = { name: L3('Robot klubi', 'Робот-клуб', 'Robot Club'), ini: 'RK', col: '#7B5CD6' };
 
 const M = {
-  owner: { text: "Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Подписка на бота Robot klubi оформлена.', '') },
+  owner: { text: L3("Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", 'Congratulations! You subscribed to Робот-клуб.\n\nUse /off to pause your subscription.', 'Congratulations! You subscribed to Robot Club.\n\nUse /off to pause your subscription.'), tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Подписка на бота Робот-клуб оформлена.', '') },
   cmdMenu: { text: "You can create custom commands that your bot will reply to with predefined messages. Use the menu below to create new custom commands, change the look of the bot's menu or select a command to edit it.", tr: L3("Bu yerda o'z buyruqlaringizni yaratasiz: bot ularga tayyor javob beradi. Pastdagi tugmalar bilan yangi buyruq yaratish, bot menyusini sozlash yoki buyruqni tahrirlash mumkin.", 'Здесь ты создаёшь свои команды: бот отвечает на них готовыми сообщениями. Кнопками внизу можно создать команду, настроить меню бота или изменить команду.', '') },
   askName: { text: "Enter the command name. Please use only latin letters, numbers and '_'.\n\nSome examples:\n/website\n/pricelist\n/contacts", tr: L3("Buyruq nomini yozing. Faqat lotin harflari, raqam va pastki chiziq.", 'Напиши название команды. Только латинские буквы, цифры и подчёркивание.', '') },
   badName: { text: "Please use only latin letters, numbers and '_'.", tr: L3("Faqat lotin harflari, raqam va pastki chiziqdan foydalaning.", 'Используй только латинские буквы, цифры и подчёркивание.', '') },
@@ -20,9 +20,8 @@ const CMD_KB = [{ k: 'create', label: 'Create Command', tr: L3('Buyruq yaratish'
 
 // Ответы бота Коди (их получает друг) и строки правил.
 const NARX = L3("Kurs narxi: oyiga 300 000 so'm. Birinchi dars bepul!", 'Цена курса: 300 000 сумов в месяц. Первое занятие бесплатно!', 'Course price: 300,000 sum a month. The first class is free!');
-const MANZIL = L3("Klub manzili: Chilonzor, 9-mavze. Xaritada belgilab qo'ydik.", 'Адрес клуба: Чиланзар, 9-й квартал. Отметили на карте.', 'Club address: Chilonzor, block 9. We marked it on the map.');
 const SAYT = L3("Ro'yxatdan o'tish sahifasi:", 'Страница записи:', 'Sign-up page:');
-const SAYT_LINK = 'https://robotklub.uz/royxat';
+const SAYT_LINK = 'https://junior-it.uz';
 const SHORT = {
   narx: L3("oyiga 300 000 so'm", '300 000 сумов в месяц', '300,000 sum a month'),
   manzil: L3('rasm: xarita', 'картинка: карта', 'picture: a map'),
@@ -35,7 +34,7 @@ const UI = {
   done: L3('Tayyor', 'Готово', 'Done'),
   finish: L3('Darsni tugatish', 'Завершить урок', 'Finish the lesson'),
   nextLesson: L3('Keyingi dars', 'Следующий урок', 'Next lesson'),
-  next: L3('Sayt tugmasi va menyu', 'Кнопка с сайтом и меню', 'A website button and the menu'),
+  next: L3("O'z saytini ochadigan tugma", 'Кнопка, которая открывает свой сайт', 'A button that opens your own website'),
   botSub: L3('bot', 'бот', 'bot'),
   aboutT: L3('Bu bot nima qila oladi?', 'Что умеет этот бот?', 'What can this bot do?'),
   aboutL: L3('bot haqida', 'о боте', 'about'),

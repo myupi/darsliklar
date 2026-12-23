@@ -6916,13 +6916,13 @@ const L3 = (uz, ru, en) => ({ uz: uz, ru: ru, en: en });
 // Ответы Manybot в чате хозяина — по-английски, под ними перевод (tr; в английском уроке пустой). Сверка 15.12.2026 — docs/resheniya-tg/urok-04/reshenie.md.
 
 const KODI_U = 'RobotKlubiUz_bot';
-const KLUB = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6', pic: 'robot', uname: '@' + KODI_U };
-const FRIEND = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6' };
+const KLUB = { name: L3('Robot klubi', 'Робот-клуб', 'Robot Club'), ini: 'RK', col: '#7B5CD6', pic: 'robot', uname: '@' + KODI_U };
+const FRIEND = { name: L3('Robot klubi', 'Робот-клуб', 'Robot Club'), ini: 'RK', col: '#7B5CD6' };
 const BTN_T = L3('Sayt', 'Сайт', 'Website');
-const SITE = { url: 'https://junior-it.uz/robot', name: L3('Robot klubi', 'Робот-клуб', 'Robot Club') };
+const SITE = { url: 'https://junior-it.uz', name: L3('Robot klubi', 'Робот-клуб', 'Robot Club') };
 
 const M = {
-  owner: { text: "Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Подписка на бота Robot klubi оформлена.', '') },
+  owner: { text: L3("Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", 'Congratulations! You subscribed to Робот-клуб.\n\nUse /off to pause your subscription.', 'Congratulations! You subscribed to Robot Club.\n\nUse /off to pause your subscription.'), tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Подписка на бота Робот-клуб оформлена.', '') },
   cmdMenu: { text: "You can create custom commands that your bot will reply to with predefined messages. Use the menu below to create new custom commands, change the look of the bot's menu or select a command to edit it.", tr: L3("Bu yerda o'z buyruqlaringizni yaratasiz: bot ularga tayyor javob beradi. Pastdagi tugmalar bilan yangi buyruq yaratish, bot menyusini sozlash yoki buyruqni tahrirlash mumkin.", 'Здесь ты создаёшь свои команды: бот отвечает на них готовыми сообщениями. Кнопками внизу можно создать команду, настроить меню бота или изменить команду.', '') },
   mainMenu: { text: "You can customize the user menu layout. Select an element to move, rename or delete it.", tr: L3("Bu yerda menyu tugmalarini sozlaysiz: tugmani tanlab, joyini, nomini o'zgartirish yoki o'chirish mumkin.", 'Здесь настраиваются кнопки меню: выбери кнопку, чтобы передвинуть, переименовать или удалить её.', '') },
   // Сверено вживую 16.12.2026: Custom Commands → Config. Main Menu → Add Menu Item → команда → название.
@@ -8930,7 +8930,8 @@ function useKzLadder(active) {
   const reset = useCallback(() => { setLv(0); asked.current = 0; }, []);
   // clear — новая ступень с нуля (следующий раунд), счёт подсказок для журнала остаётся
   const clear = useCallback(() => setLv(0), []);
-  return { lv, bump, reset, clear, asked };
+  // n — номер нажатия лампочки: по нему экран снова открывает закрытую подсказку (невидимый хвост текста)
+  return { lv, bump, reset, clear, asked, n: pulse };
 }
 const hintAt = (lv, hints) => (lv > 0 && hints && hints[lv - 1] ? hints[lv - 1] : null);
 const navOf = (p, canGo) => <><BackBtn onPrev={p.prev} /><NextBtn disabled={!canGo} onClick={p.next} /></>;
@@ -9376,6 +9377,20 @@ function tgReply(bot, text, pick) {
 }
 
 // Чат: сообщения, отправка от ученика и ответ бота через миг.
+// Телефон и ссылка в тексте ученика (22.12.2026): цена и дата — не телефон; номер с точками — телефон.
+const tgHasPhone = (v) => {
+  const s = String(v)
+    .replace(/\b\d{4}([.\/-])\d{1,2}\1\d{1,2}\b/g, ' | ')
+    .replace(/\b\d{1,2}([.\/ -])\d{1,2}\1(19|20)\d{2}\b/g, ' | ')
+    .replace(/(^|[^\d+])\d{1,3}([ .,\u00a0]\d{3})+(?=\s*(so.?m|сум|sum|uzs|\$|доллар|dollar))/gi, '$1 | ');
+  return (s.match(/\+?\(?\d[\d\s().-]*\d/g) || []).some((x) => {
+    const n = x.replace(/\D/g, '').length;
+    if (x.charAt(0) === '+') return n >= 7;
+    return (n >= 9 && n <= 15) || /^\d{3}[\s.-]\d{2}[\s.-]\d{2}$/.test(x);
+  });
+};
+const tgHasLink = (v) => /https?:\/\/|www\.|\b(t|telegram)\.me\b|@[A-Za-z0-9_]{4,}|[a-z0-9-]+\.(uz|com|ru|net|org|io|app|info|online|site|link|xyz|ly|gg|tv|kz|club|shop)(?![a-z'’])/i.test(String(v));
+
 function useChat(bot, init) {
   const pick = usePick();
   const [msgs, setMsgs] = useState(init || []);
@@ -9997,14 +10012,12 @@ function S4({ p }) {
   const sent = useRef(false);
   const [speaker, say, spoken, sayNow] = useVoice([{ text: c.steps[0], pose: 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: [
-    { wait: 200 * ms1(), act: () => setHl('kb:post') },
-    { wait: 900 * ms1(), act: () => { setHl(null); setKb(null); sayTo(chat, 'Send New Post to Subscribers', mm('askPost'), null, 500); } },
-    { wait: 1300 * ms1(), act: () => {} },
+    { wait: 900 * ms1(), act: () => setHl('kb:post') },
+    { wait: 1300 * ms1(), act: () => { setHl(null); setKb(null); sayTo(chat, 'Send New Post to Subscribers', mm('askPost'), null, 500); } },
     { say: [{ text: c.steps[1], pose: 'point' }] },
-    { wait: 300 * ms1(), act: () => { chat.push({ from: 'me', text: pick(POST) }); sfx('tap', true); chat.later(500, () => { if (!sent.current) { setKb(SEND_KB); setHl('kb:send'); } }); } },
-    { wait: 1900 * ms1(), act: () => { sent.current = true; setHl(null); setKb(null); sayTo(chat, 'Send Post to Subscribers', mm('postSent'), () => sfx('ok', true), 500); } },
-    { wait: 1300 * ms1(), act: () => { sfx('pop', true); setFriend((f) => f.concat([{ from: 'bot', text: POST, born: true }])); } },
-    { wait: 900 * ms1(), act: () => {} },
+    { wait: 1900 * ms1(), act: () => { chat.push({ from: 'me', text: pick(POST) }); sfx('tap', true); chat.later(500, () => { if (!sent.current) { setKb(SEND_KB); setHl('kb:send'); } }); } },
+    { wait: 1400 * ms1(), act: () => { sent.current = true; setHl(null); setKb(null); sayTo(chat, 'Send Post to Subscribers', mm('postSent'), () => sfx('ok', true), 500); } },
+    { wait: 900 * ms1(), act: () => { sfx('pop', true); setFriend((f) => f.concat([{ from: 'bot', text: POST, born: true }])); } },
     { say: [{ text: c.steps[2], pose: 'smile' }] },
     { act: () => put({ done: true }) }
   ] });
@@ -10069,8 +10082,8 @@ function S5({ p }) {
     if (!v || !live || ph !== 1) return;
     if (v.length < 15 || v.split(/\s+/).length < 3) { T.miss(c.no.short, sayNow); return; }
     // 21.12.2026 (проверка Б-4): в посте всем подписчикам — без ссылок и телефона.
-    if (/https?:\/\/|www\.|t\.me\/|@[A-Za-z0-9_]{4,}/i.test(v)) { T.miss(c.no.link, sayNow); return; }
-    if (/\+?\d[\d\s()-]{6,}\d/.test(v)) { T.miss(c.no.phone, sayNow); return; }
+    if (tgHasLink(v)) { T.miss(c.no.link, sayNow); return; }
+    if (tgHasPhone(v)) { T.miss(c.no.phone, sayNow); return; }
     setVal(''); setBusy(true); setPost(v);
     chat.push({ from: 'me', text: v }); sfx('tap', true); chat.later(500, () => { setBusy(false); T.setMsg(null); setPh(2); sayNow(c.say[2], 'smile'); });
   };
@@ -13811,6 +13824,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (min-width: 761px) {
   .r28 .tg-sheet .kz-scene.tg-quiz > .tg-mini.tg-mini { max-width: none; width: auto; }
 }
+/* 22.12.2026: низкий ноутбук — итог с шестью правилами помещается целиком */
+@media (min-width: 760px) and (max-height: 700px) {
+  .r28 .tg-end .tg-rules .tg-r { padding-top: 5px; padding-bottom: 5px; }
+  .r28 .tg-end .tg-rules .tg-rl { gap: 4px; }
+  .r28 .tg-sheet .kz-scene.tg-end { gap: 8px; }
+}
 /* ===== Курс «Telegram-бот», урок 3 «Конструктор ботов» (15.12.2026) — цепочка, копия токена, системная строка ===== */
 .r28 .tg-m.is-sys { align-self: center; max-width: 100%; }
 .r28 .tg-m.is-sys .tg-bub { background: rgba(31, 36, 51, .28); color: #fff; box-shadow: none; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; font-style: italic; }
@@ -13901,6 +13920,23 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 /* QA 15.12.2026: при открытой панели «Barakalla» / ошибки чат хозяина ниже — главное (чат друга) остаётся видно */
 @media (max-width: 759px) and (max-height: 760px) {
   .r28.has-sheet .kz-scene.tg-own > .tg-ph { min-height: 120px; }
+}
+/* 22.12.2026: маленький телефон, «Почему бот молчит?» и «Ответит ли бот?» — вопрос и варианты не уходят под панель ошибки */
+@media (max-width: 759px) {
+  .r28 .tg-why .tg-opts:not(.is-col) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 759px) and (max-height: 760px) {
+  .r28 .tg-sheet .kz-scene.tg-why { gap: 8px; }
+  .r28 .tg-why .tg-qk.is-tf { min-height: 48px; padding: 6px; }
+  .r28 .tg-why .tg-opts.is-col { gap: 5px; }
+  .r28 .tg-why .tg-opts.is-col .tg-opt { min-height: 36px; padding: 5px 10px; font-size: 13.5px; }
+  .r28 .tg-why .tg-rules .tg-rules-h { display: none; }
+  .r28 .tg-why .tg-rules { padding: 6px 8px; }
+  .r28 .tg-why .tg-rules .tg-rl { gap: 3px; }
+  .r28 .tg-why .tg-rules .tg-r { padding: 4px 8px; }
+  .r28 .tg-why .tg-mini-h { padding: 4px 10px; }
+  .r28 .tg-why .tg-mini.is-big .tg-mini-b { padding: 6px 8px; }
+  .r28.has-sheet .tg-why > .tg-qdots { display: none; }
 }
 /* ===== Урок 4 «Меню бота»: два телефона (BotFather и бот), подсказки «почему не вышло» ===== */
 .r28 .kz-scene.tg-scene.tg-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; width: 100%; max-width: 820px; margin: 0 auto; align-items: stretch; }

@@ -7001,9 +7001,9 @@ const C = {
       L3("Birinchi belgi: nomi yonida ko'k galochka. Bu Telegram'ning o'zi tasdiqlagan degani.",
         'Первая примета: синяя галочка рядом с именем. Значит, его подтвердил сам Telegram.',
         'The first sign: a blue check mark next to the name. It means Telegram itself has verified it.'),
-      L3("Ikkinchisi: username aynan BotFather, ortiqcha harf va qo'shimchasiz. Diqqat qiling: oxirida bot yo'q, chunki bu Telegram'ning o'z boti. Bu istisno: qolgan hamma botlarning, sizning botingizning ham, username'i bot bilan tugaydi.",
-        'Вторая: username ровно BotFather, без лишних букв и добавок. Обрати внимание: «bot» в конце нет — это собственный бот Telegram. Это исключение: у всех остальных ботов, и у твоего тоже, username заканчивается на bot.',
-        'The second: the username is exactly BotFather, with no extra letters or additions. Notice there’s no “bot” at the end, because it’s Telegram’s own bot. It’s an exception: every other bot, yours too, has a username ending in bot.'),
+      L3("Ikkinchisi: username aynan BotFather, ortiqcha harf va qo'shimchasiz. Diqqat qiling: oxirida bot yo'q, chunki bu Telegram'ning o'z boti. Bu istisno: odatda botning username'i bot bilan tugaydi, sizniki ham shunday bo'ladi.",
+        'Вторая: username ровно BotFather, без лишних букв и добавок. Обрати внимание: «bot» в конце нет — это собственный бот Telegram. Это исключение: обычно username бота заканчивается на bot, и у твоего будет так же.',
+        'The second: the username is exactly BotFather, with no extra letters or additions. Notice there’s no “bot” at the end, because it’s Telegram’s own bot. It’s an exception: usually a bot’s username ends in bot, and yours will too.'),
       L3("Qolganlari soxta. Ular tokeningizni o'g'irlab, botingizni boshqarib olishi mumkin. Shuning uchun faqat galochkali BotFather'ga yozamiz.",
         'Остальные — подделки. Они могут украсть токен и начать управлять твоим ботом. Поэтому пишем только BotFather с галочкой.',
         'The rest are fakes. They could steal your token and start controlling your bot. So we only write to the BotFather with the check mark.')
@@ -7039,7 +7039,7 @@ const C = {
         'Теперь создадим бота для Робот-клуба. Отправляем BotFather команду newbot — «новый бот».',
         'Now let’s create a bot for the Robot Club. We send BotFather the newbot command.'),
       L3("BotFather nom so'radi. Nom, ya'ni chat tepasida ko'rinadigan ism degani. Unda bo'sh joy va istalgan harflar bo'lishi mumkin.",
-        'BotFather спросил имя. Имя — это то, что видно вверху чата. В нём можно пробелы и любые буквы.',
+        'BotFather спросил имя. Имя — это то, что видно вверху чата. В нём могут быть пробелы и любые буквы.',
         'BotFather asked for a name. The name is what shows at the top of the chat. It can have spaces and any letters.'),
       L3("Endi username so'radi. Username, ya'ni botning manzili degani. RobotKlubiUz deb yozib ko'ramiz.",
         'Теперь он спросил username. Username — это адрес бота. Попробуем написать RobotKlubiUz.',
@@ -7096,7 +7096,7 @@ const C = {
       len: L3("BotFather qabul qilmadi: username juda qisqa. Kamida beshta belgi bo'lsin.", 'BotFather не принял: username слишком короткий. Нужно хотя бы пять знаков.', 'BotFather didn’t accept it: the username is too short. It needs at least five characters.'),
       long: L3("BotFather qabul qilmadi: username juda uzun. Ko'pi bilan 32 ta belgi bo'lsin.", 'BotFather не принял: username слишком длинный. Можно не больше 32 знаков.', 'BotFather didn’t accept it: the username is too long. It can have at most 32 characters.'),
       first: L3("BotFather qabul qilmadi: username harf bilan boshlanishi kerak, raqam yoki pastki chiziq bilan emas.", 'BotFather не принял: username должен начинаться с буквы, а не с цифры или подчёркивания.', 'BotFather didn’t accept it: a username must start with a letter, not a digit or underscore.'),
-      taken: L3("Bu username band ekan. Boshqasini o'ylab toping: masalan, oxiriga helper yoki club so'zini qo'shing.", 'Этот username занят. Придумай другой: например, добавь в конец слово helper или club.', 'That username is taken. Think of another: for example, add the word helper or club before the end.')
+      taken: L3("Bu username band ekan. Boshqasini o'ylab toping: masalan, oxiridagi bot so'zidan oldin helper yoki club so'zini qo'shing.", 'Этот username занят. Придумай другой: например, вставь слово helper или club перед bot в конце.', 'That username is taken. Think of another: for example, put the word helper or club right before bot at the end.')
     },
     hints: [
       L3("Username oxiriga qarang: bot bilan tugayaptimi?", 'Посмотри на конец username: он заканчивается на bot?', 'Look at the end of the username: does it end in bot?'),
@@ -7170,7 +7170,7 @@ const C = {
     askDone: L3("Tokenni hech kimga bermaymiz", 'Токен никому не даём', 'We never give the token to anyone'),
     rounds: [
       { q: L3("Do'stingiz yozdi: «Tokeningni ber, botingni chiroyli qilib beraman»", 'Друг пишет: «Дай токен, я тебе бота красиво настрою»', 'A friend writes: “Give me your token and I’ll make your bot look nice”'), a: 1,
-        opts: [L3("Tokenni yuboraman", 'Отправлю токен', 'I send the token'), L3("Bermayman, botni o'zim sozlayman", 'Не дам, настрою бота сам', 'I won’t, I’ll set up the bot myself'), L3("Yarmini yuboraman", 'Отправлю половину', 'I send half of it')],
+        opts: [L3("Tokenni yuboraman", 'Отправлю токен', 'I send the token'), L3("Bermayman, botni o'zim sozlayman", 'Не дам, бота я настрою без него', 'I won’t, I’ll set up the bot myself'), L3("Yarmini yuboraman", 'Отправлю половину', 'I send half of it')],
         no: [L3("Shoshilmang! Token bilan do'stingiz botni to'liq boshqara oladi. Botni o'zingiz sozlay olasiz.", 'Не спеши! С токеном друг сможет полностью управлять ботом. А настроить бота можно и без него.', 'Not so fast! With the token, your friend can fully control the bot. You can set it up yourself.'), null,
           L3("Unday emas: tokenning bir qismini ham bermaymiz. Kalit kalitligicha qoladi.", 'Не так: даже часть токена не даём. Ключ есть ключ.', 'Not quite: we don’t give even part of the token. A key is a key.')] },
       { q: L3("Guruhga skrinshot yubormoqchisiz, unda token ko'rinib turibdi", 'Хочешь отправить в группу скриншот, на нём виден токен', 'You want to send a screenshot to a group, and the token is visible on it'), a: 2,
@@ -8970,7 +8970,8 @@ function useKzLadder(active) {
   const reset = useCallback(() => { setLv(0); asked.current = 0; }, []);
   // clear — новая ступень с нуля (следующий раунд), счёт подсказок для журнала остаётся
   const clear = useCallback(() => setLv(0), []);
-  return { lv, bump, reset, clear, asked };
+  // n — номер нажатия лампочки: по нему экран снова открывает закрытую подсказку (невидимый хвост текста)
+  return { lv, bump, reset, clear, asked, n: pulse };
 }
 const hintAt = (lv, hints) => (lv > 0 && hints && hints[lv - 1] ? hints[lv - 1] : null);
 const navOf = (p, canGo) => <><BackBtn onPrev={p.prev} /><NextBtn disabled={!canGo} onClick={p.next} /></>;
@@ -9416,6 +9417,20 @@ function tgReply(bot, text, pick) {
 }
 
 // Чат: сообщения, отправка от ученика и ответ бота через миг.
+// Телефон и ссылка в тексте ученика (22.12.2026): цена и дата — не телефон; номер с точками — телефон.
+const tgHasPhone = (v) => {
+  const s = String(v)
+    .replace(/\b\d{4}([.\/-])\d{1,2}\1\d{1,2}\b/g, ' | ')
+    .replace(/\b\d{1,2}([.\/ -])\d{1,2}\1(19|20)\d{2}\b/g, ' | ')
+    .replace(/(^|[^\d+])\d{1,3}([ .,\u00a0]\d{3})+(?=\s*(so.?m|сум|sum|uzs|\$|доллар|dollar))/gi, '$1 | ');
+  return (s.match(/\+?\(?\d[\d\s().-]*\d/g) || []).some((x) => {
+    const n = x.replace(/\D/g, '').length;
+    if (x.charAt(0) === '+') return n >= 7;
+    return (n >= 9 && n <= 15) || /^\d{3}[\s.-]\d{2}[\s.-]\d{2}$/.test(x);
+  });
+};
+const tgHasLink = (v) => /https?:\/\/|www\.|\b(t|telegram)\.me\b|@[A-Za-z0-9_]{4,}|[a-z0-9-]+\.(uz|com|ru|net|org|io|app|info|online|site|link|xyz|ly|gg|tv|kz|club|shop)(?![a-z'’])/i.test(String(v));
+
 function useChat(bot, init) {
   const pick = usePick();
   const [msgs, setMsgs] = useState(init || []);
@@ -9822,6 +9837,7 @@ const fmsg = (key, vars, id) => ({ id: id, from: 'bot', text: fillT(F[key].text,
 const KODI_U = 'RobotKlubiUz_bot';
 // Отправить своё сообщение и получить заданный ответ BotFather.
 const sayTo = (chat, mine, reply, cb, ms) => { chat.push({ from: 'me', text: mine }); sfx('tap', true); chat.botSay(reply, cb, ms); };
+const KLUB_N = L3('Robot klubi', 'Робот-клуб', 'Robot Club');
 const START_F = () => [{ id: 1, from: 'me', text: '/start', old: true }, fmsg('start', null, 2)];
 
 // =============================================================================
@@ -9921,7 +9937,7 @@ function S4({ p }) {
   const [rec, put] = useRec('s4');
   const solved = !!(rec && rec.done);
   const doneMsgs = START_F().concat([
-    { id: 3, from: 'me', text: '/newbot', old: true }, fmsg('name', null, 4), { id: 5, from: 'me', text: 'Robot klubi', old: true }, fmsg('uname', null, 6),
+    { id: 3, from: 'me', text: '/newbot', old: true }, fmsg('name', null, 4), { id: 5, from: 'me', text: KLUB_N, old: true }, fmsg('uname', null, 6),
     { id: 7, from: 'me', text: 'RobotKlubiUz', old: true }, fmsg('end', null, 8), { id: 9, from: 'me', text: KODI_U, old: true }, fmsg('done', { u: KODI_U, t: tgMask(KODI_TOKEN) }, 10)
   ]);
   const chat = useChat(FATHER, solved ? doneMsgs : START_F());
@@ -9929,7 +9945,7 @@ function S4({ p }) {
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: [
     { wait: 1300 * ms1(), act: () => sayTo(chat, '/newbot', fm('name'), null, 500) },
     { say: [{ text: c.steps[1], pose: 'point' }] },
-    { wait: 1300 * ms1(), act: () => sayTo(chat, 'Robot klubi', fm('uname'), null, 500) },
+    { wait: 1300 * ms1(), act: () => sayTo(chat, KLUB_N, fm('uname'), null, 500) },
     { say: [{ text: c.steps[2], pose: 'point' }] },
     { wait: 1300 * ms1(), act: () => sayTo(chat, 'RobotKlubiUz', fm('end'), null, 500) },
     { say: [{ text: c.steps[3], pose: 'think' }] },
@@ -9954,7 +9970,7 @@ function S4({ p }) {
 // =============================================================================
 // S5. «КАКОЙ USERNAME ПРИМЕТ BOTFATHER?» — три раунда; выбранный уходит BotFather, ответ — как у настоящего.
 // =============================================================================
-const S5_BASE = () => [{ id: 3, from: 'me', text: '/newbot', old: true }, fmsg('name', null, 4), { id: 5, from: 'me', text: 'Robot klubi', old: true }, fmsg('uname', null, 6)];
+const S5_BASE = () => [{ id: 3, from: 'me', text: '/newbot', old: true }, fmsg('name', null, 4), { id: 5, from: 'me', text: KLUB_N, old: true }, fmsg('uname', null, 6)];
 function S5({ p }) {
   const pick = usePick();
   const c = C.s5;
@@ -10178,7 +10194,7 @@ function E1({ p }) {
   const curK = (c.say.find((x) => x.text === speaker.text) || {}).k || null;
   const store = useStore();
   const my = store.get('tg2Bot');
-  const bname = my && my.name ? my.name : 'Robot klubi';
+  const bname = my && my.name ? my.name : pick(KLUB_N);
   const ini = bname.replace(/[^A-Za-z0-9\u0400-\u04FF ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || 'RK';
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={c.ask}
@@ -13830,6 +13846,15 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (min-width: 761px) {
   .r28 .tg-sheet .kz-scene.tg-quiz { grid-template-columns: minmax(min(440px, 100%), auto); }
 }
+@media (min-width: 761px) {
+  .r28 .tg-sheet .kz-scene.tg-quiz > .tg-mini.tg-mini { max-width: none; width: auto; }
+}
+/* 22.12.2026: низкий ноутбук — итог с шестью правилами помещается целиком */
+@media (min-width: 760px) and (max-height: 700px) {
+  .r28 .tg-end .tg-rules .tg-r { padding-top: 5px; padding-bottom: 5px; }
+  .r28 .tg-end .tg-rules .tg-rl { gap: 4px; }
+  .r28 .tg-sheet .kz-scene.tg-end { gap: 8px; }
+}
 /* ===== Курс «Telegram-бот», урок 2 «BotFather» (15.12.2026) — карточка токена, паспорт бота ===== */
 .r28 .tg-tok { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 16px; background: #fff; border: 2px solid #CDEFD9; box-shadow: 0 4px 0 #ECF8F1; font-family: var(--p17-font, Inter, sans-serif); transition: border-color .3s, box-shadow .3s; }
 .r28 .tg-tok-h { display: flex; align-items: center; gap: 8px; }
@@ -13930,5 +13955,16 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .tg-end2 .tg-peek.is-end .tg-peek-b { padding: 4px 6px; }
   .r28 .tg-end2 .tg-peek.is-end .tg-about { padding: 4px 8px; font-size: 11px; line-height: 1.3; }
   .r28 .tg-end2 .kz-role { padding: 4px 10px; font-size: 12.5px; }
+}
+/* 22.12.2026: маленький телефон — чат BotFather не уходит под кнопки и панель (экраны «Описание», «Картинка», «Список команд») */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .kz-scene.tg-duo > .tg-ph { min-height: 130px; }
+  .r28.has-sheet .kz-scene.tg-duo > .tg-ph { min-height: 96px; }
+  .r28 .tg-duo .tg-peek-t { display: none; }
+}
+/* низкий ноутбук — галерея целиком видна и при открытой панели */
+@media (min-width: 760px) and (max-height: 700px) {
+  .r28 .tg-duo .tg-peek-b { min-height: 96px; }
+  .r28 .tg-duo .tg-gal > div { grid-template-columns: repeat(3, minmax(0, 84px)); justify-content: center; }
 }
 `;

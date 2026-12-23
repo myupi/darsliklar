@@ -2,7 +2,7 @@
 // Тема: бот понимает только слова из правил; команда — с косой чертой; «Меню» — список команд; кнопка отправляет свою надпись;
 // кнопке тоже нужно правило. Верные ответы: A, B, B, C, A.
 const SLUG = 'chto-takoe-bot';
-const TQ_ROBOT = { name: 'Robot klubi', pic: 'robot' };
+const TQ_ROBOT = { name: { uz: 'Robot klubi', ru: 'Робот-клуб', en: 'Robot Club' }, pic: 'robot' };
 const TQ_NONE = { t: { uz: "Kechirasiz, tushunmadim. /help buyrug'ini yuboring.", ru: 'Извини, не понял. Отправь команду /help.', en: 'Sorry, I didn’t understand. Send the /help command.' } };
 const TQ_R2 = [['/start', { uz: 'salom va tugmalar', ru: 'привет и кнопки', en: 'hello and buttons' }], ['/help', { uz: "buyruqlar ro'yxati", ru: 'список команд', en: 'list of commands' }],
   ['/jadval', { uz: 'darslar jadvali', ru: 'расписание', en: 'class times' }], [{ uz: 'Narxlar', ru: 'Цены', en: 'Prices' }, { uz: 'narx', ru: 'цена', en: 'price' }]];
@@ -63,7 +63,7 @@ const QS = [
       ok: "Topdingiz! Tugma ham faqat qoida bo'lsa ishlaydi. Qoida qo'shsak, bot manzilni aytadi.", hint: "Qoidalarni o'qing. «Manzil» so'zi uchun qator bormi?", alt: "Manzil tugmasi va qoidalar" },
     ru: { ctx: "Внизу чата три кнопки, рядом — правила бота.", q: "Почему на кнопку «Адрес» бот сказал «не понял»?",
       opts: ['Для этой кнопки нет правила', 'Кнопку надо было нажать два раза', 'Адрес — секрет, бот его не говорит', 'Кнопка отправила команду /adres с косой чертой'],
-      ok: 'Нашёл! Кнопка тоже работает, только если есть правило. Добавим правило — бот назовёт адрес.', hint: 'Прочитай правила. Есть ли строка для слова «Адрес»?', alt: 'Кнопка «Адрес» и правила' },
+      ok: 'Точно! Кнопка тоже работает, только если есть правило. Добавим правило — бот назовёт адрес.', hint: 'Прочитай правила. Есть ли строка для слова «Адрес»?', alt: 'Кнопка «Адрес» и правила' },
     en: { ctx: "Three buttons under the chat, the bot rules next to it.", q: 'Why did the bot say "didn’t understand" to Address?',
       opts: ['There is no rule for this button', 'The button had to be tapped twice', 'The address is secret, the bot won’t tell it', 'The button sent the /address command with a slash'],
       ok: 'Found it! A button works only if there is a rule for it. Add a rule and the bot will give the address.', hint: 'Read the rules. Is there a line for the word "Address"?', alt: 'The Address button and the rules' } }

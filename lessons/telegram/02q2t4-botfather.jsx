@@ -935,7 +935,7 @@ const TQ_CSS = `
 // «команда - описание», бот тот же — заново не создают. Верные ответы: B, D, A, C, A.
 const SLUG = 'botfather';
 const TQ_BF = { name: 'BotFather', ini: 'BF', col: '#2AABEE', verified: true };
-const TQ_RB = { name: 'Robot klubi', pic: 'robot' };
+const TQ_RB = { name: { uz: 'Robot klubi', ru: 'Робот-клуб', en: 'Robot Club' }, pic: 'robot' };
 const QS = [
   { id: 'telegram-02q2t1', target: 'telegram-02q2', ptype: 'Telegram', hl: { a: true }, tag: 'setdescription', correct: 1, mono: true,
     opts: ['/setabouttext', '/setdescription', '/setuserpic', '/setcommands'],

@@ -3,7 +3,7 @@
 // Config. Main Menu → + Add Menu Item; бот отвечает только на точное слово (с учётом регистра — сверено вживую 16.12.2026);
 // пост сам приходит всем подписчикам; BotFather — вид, конструктор — ответы. Верные ответы: A, B, B, D, A.
 const SLUG = 'menyu-bota';
-const TQ_FR = { name: 'Robot klubi', pic: 'robot', sub: { uz: "do'stingiz ko'radi", ru: 'видит друг', en: 'your friend sees' } };
+const TQ_FR = { name: { uz: 'Robot klubi', ru: 'Робот-клуб', en: 'Robot Club' }, pic: 'robot', sub: { uz: "do'stingiz ko'radi", ru: 'видит друг', en: 'your friend sees' } };
 const TQ_PRICE = { t: { uz: "Kurs narxi: oyiga 300 000 so'm. Birinchi dars bepul!", ru: 'Цена курса: 300 000 сумов в месяц. Первое занятие бесплатно!', en: 'Course price: 300,000 sum a month. The first class is free!' } };
 const TQ_KB8 = [[{ uz: 'Narxlar', ru: 'Цены', en: 'Prices' }, { uz: 'Jadval', ru: 'Расписание', en: 'Schedule' }]];
 const QS = [
@@ -19,7 +19,7 @@ const QS = [
       opts: ['"Prices" goes to the chat, the bot sends the /narx reply', 'A website with prices opens inside Telegram', 'A list of all the bot’s commands opens', 'The owner gets a message and answers personally'],
       ok: 'Right! The button sends its word, and the bot recognises it. Such a word is called a keyword.', hint: 'What goes to the chat when a bottom button is tapped? How does the bot reply?', alt: 'A chat with a Prices button at the bottom' } },
   { id: 'telegram-04q2t2', target: 'telegram-04q2', ptype: 'Telegram', hl: { kb: true }, tag: 'add-menu-item', correct: 1,
-    chat: { name: 'Robot klubi', pic: 'robot', sub: { uz: 'Siz — egasi', ru: 'Ты — хозяин', en: 'You are the owner' }, msgs: [], kb: [['Create Command'], ['Config. Main Menu', 'Go Back']] },
+    chat: { name: { uz: 'Robot klubi', ru: 'Робот-клуб', en: 'Robot Club' }, pic: 'robot', sub: { uz: 'Siz — egasi', ru: 'Ты — хозяин', en: 'You are the owner' }, msgs: [], kb: [['Create Command'], ['Config. Main Menu', 'Go Back']] },
     uz: { ctx: "Siz Custom Commands ichidasiz.", q: "Chat pastiga «Jadval» tugmasini qanday qo'shasiz?",
       opts: ["Create Command → Jadval → Save", "Config. Main Menu → + Add Menu Item → /jadval → Jadval", "BotFather → /setcommands → Jadval", "Send New Post to Subscribers → Jadval → Send"],
       ok: "Ha! Tugma tayyor buyruqqa bog'lanadi: oldin buyruqni tanlaymiz, keyin tugma nomini yozamiz.", hint: "Tugma tayyor buyruqqa bog'lanadi. Qaysi yo'lda buyruq tanlanadi?", alt: "Custom Commands ichidagi tugmalar" },
@@ -42,7 +42,7 @@ const QS = [
       opts: ["Yes: capital or small letters don’t matter", "No: the word must match letter for letter", "Yes, but after a few minutes", "No: keywords work only for the bot owner"],
       ok: 'Right! The bot answers only the exact word. That’s why tapping the button is easier: the word goes right by itself.', hint: 'Compare the word in the rules with what your friend typed. Is the first letter the same?', alt: 'The friend typed the word' } },
   { id: 'telegram-04q2t4', target: 'telegram-04q2', ptype: 'Telegram', hl: { m: [1] }, tag: 'post-arrives', correct: 3,
-    chat: { name: 'Robot klubi', pic: 'robot', sub: { uz: 'Siz — egasi', ru: 'Ты — хозяин', en: 'You are the owner' }, msgs: [
+    chat: { name: { uz: 'Robot klubi', ru: 'Робот-клуб', en: 'Robot Club' }, pic: 'robot', sub: { uz: 'Siz — egasi', ru: 'Ты — хозяин', en: 'You are the owner' }, msgs: [
       { me: true, t: { uz: "Shanba kuni klubda robotlar musobaqasi! Hammani taklif qilamiz.", ru: 'В субботу в клубе соревнование роботов! Приглашаем всех.', en: 'A robot contest at the club on Saturday! Everyone is welcome.' } },
       { me: true, t: 'Send Post to Subscribers' }] },
     uz: { ctx: "Send New Post to Subscribers orqali post yubordingiz.", q: "Bugun botga yozmagan do'stingiz postni oladimi?",

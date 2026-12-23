@@ -6931,7 +6931,7 @@ const KODI_CMDS = [
 ];
 const CMDS_TEXT = L3('jadval - Dars jadvali\nnarx - Kurs narxlari\nmanzil - Klub manzili', 'jadval - Расписание\nnarx - Цены курсов\nmanzil - Адрес клуба', 'jadval - Class times\nnarx - Course prices\nmanzil - Club address');
 // Бот Коди: пустой (только что из урока 3) и оформленный.
-const BOT0 = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6', uname: '@' + KODI_U, desc: '' };
+const BOT0 = { name: L3('Robot klubi', 'Робот-клуб', 'Robot Club'), ini: 'RK', col: '#7B5CD6', uname: '@' + KODI_U, desc: '' };
 const BOT1 = Object.assign({}, BOT0, { pic: 'robot', desc: KODI_DESC, aboutText: KODI_ABOUT });
 
 const F = {
@@ -7068,6 +7068,7 @@ const C = {
     askDone: L3("Botingizning tavsifi tayyor!", 'Описание твоего бота готово!', 'Your bot’s description is ready!'),
     no: {
       phone: L3("To'xtang! Tavsifni hamma o'qiydi, unda telefon raqami bo'lmaydi. Raqamni olib tashlang.", 'Стоп! Описание читают все, номера телефона в нём быть не должно. Убери номер.', 'Hold on! Everyone reads the description, so it can’t have a phone number. Take the number out.'),
+      link: L3("To'xtang! Tavsifda havola yoki username bor. Bu yerda ular kerak emas: bot kim va nima qilishini so'z bilan yozing.", 'Стоп! В описании ссылка или username. Здесь они не нужны: напиши словами, кто бот и что он делает.', 'Hold on! The description has a link or a username. They aren’t needed here: say in words who the bot is and what it does.'),
       short: L3("Bu juda qisqa. Odam bot nima qilishini tushunmaydi. Kamida bitta to'liq gap yozing: bot kim va nima qiladi.", 'Слишком коротко. Человек не поймёт, что делает бот. Напиши хотя бы одно полное предложение: кто бот и что он делает.', 'That’s too short. People won’t understand what the bot does. Write at least one full sentence: who the bot is and what it does.')
     },
     hints: [
@@ -7135,9 +7136,9 @@ const C = {
     ask: L3("BotFather qabul qiladigan qatorni tanlang", 'Выбери строку, которую примет BotFather', 'Pick the line BotFather will accept'),
     askDone: L3("buyruq - tavsif", 'команда - описание', 'command - description'),
     rounds: [
-      { opts: [{ k: 'nodash', t: 'jadval Dars jadvali' }, { k: 'ok', t: 'jadval - Dars jadvali' }, { k: 'swap', t: 'Dars jadvali - jadval' }] },
-      { opts: [{ k: 'space', t: 'kurs narxi - Narxlar' }, { k: 'empty', t: 'narx - ' }, { k: 'ok', t: 'narx - Kurs narxlari' }] },
-      { opts: [{ k: 'ok', t: 'ustoz - Ustozlar haqida' }, { k: 'apos', t: "o'qituvchi - Ustozlar" }, { k: 'colon', t: 'ustoz: Ustozlar haqida' }] }
+      { opts: [{ k: 'nodash', t: L3('jadval Dars jadvali', 'jadval Расписание', 'jadval Class times') }, { k: 'ok', t: L3('jadval - Dars jadvali', 'jadval - Расписание', 'jadval - Class times') }, { k: 'swap', t: L3('Dars jadvali - jadval', 'Расписание - jadval', 'Class times - jadval') }] },
+      { opts: [{ k: 'space', t: L3('kurs narxi - Narxlar', 'kurs narxi - Цены', 'kurs narxi - Prices') }, { k: 'empty', t: 'narx - ' }, { k: 'ok', t: L3('narx - Kurs narxlari', 'narx - Цены курсов', 'narx - Course prices') }] },
+      { opts: [{ k: 'ok', t: L3('ustoz - Ustozlar haqida', 'ustoz - Об учителях', 'ustoz - About the teachers') }, { k: 'apos', t: L3("o'qituvchi - Ustozlar", "o'qituvchi - Учителя", "o'qituvchi - Teachers") }, { k: 'colon', t: L3('ustoz: Ustozlar haqida', 'ustoz: Об учителях', 'ustoz: About the teachers') }] }
     ],
     no: {
       nodash: L3("BotFather qabul qilmadi: buyruq va tavsif o'rtasida chiziqcha yo'q.", 'BotFather не принял: между командой и описанием нет дефиса.', 'BotFather didn’t accept it: there’s no hyphen between the command and the description.'),
@@ -8935,7 +8936,8 @@ function useKzLadder(active) {
   const reset = useCallback(() => { setLv(0); asked.current = 0; }, []);
   // clear — новая ступень с нуля (следующий раунд), счёт подсказок для журнала остаётся
   const clear = useCallback(() => setLv(0), []);
-  return { lv, bump, reset, clear, asked };
+  // n — номер нажатия лампочки: по нему экран снова открывает закрытую подсказку (невидимый хвост текста)
+  return { lv, bump, reset, clear, asked, n: pulse };
 }
 const hintAt = (lv, hints) => (lv > 0 && hints && hints[lv - 1] ? hints[lv - 1] : null);
 const navOf = (p, canGo) => <><BackBtn onPrev={p.prev} /><NextBtn disabled={!canGo} onClick={p.next} /></>;
@@ -9381,6 +9383,20 @@ function tgReply(bot, text, pick) {
 }
 
 // Чат: сообщения, отправка от ученика и ответ бота через миг.
+// Телефон и ссылка в тексте ученика (22.12.2026): цена и дата — не телефон; номер с точками — телефон.
+const tgHasPhone = (v) => {
+  const s = String(v)
+    .replace(/\b\d{4}([.\/-])\d{1,2}\1\d{1,2}\b/g, ' | ')
+    .replace(/\b\d{1,2}([.\/ -])\d{1,2}\1(19|20)\d{2}\b/g, ' | ')
+    .replace(/(^|[^\d+])\d{1,3}([ .,\u00a0]\d{3})+(?=\s*(so.?m|сум|sum|uzs|\$|доллар|dollar))/gi, '$1 | ');
+  return (s.match(/\+?\(?\d[\d\s().-]*\d/g) || []).some((x) => {
+    const n = x.replace(/\D/g, '').length;
+    if (x.charAt(0) === '+') return n >= 7;
+    return (n >= 9 && n <= 15) || /^\d{3}[\s.-]\d{2}[\s.-]\d{2}$/.test(x);
+  });
+};
+const tgHasLink = (v) => /https?:\/\/|www\.|\b(t|telegram)\.me\b|@[A-Za-z0-9_]{4,}|[a-z0-9-]+\.(uz|com|ru|net|org|io|app|info|online|site|link|xyz|ly|gg|tv|kz|club|shop)(?![a-z'’])/i.test(String(v));
+
 function useChat(bot, init) {
   const pick = usePick();
   const [msgs, setMsgs] = useState(init || []);
@@ -9996,7 +10012,8 @@ function S4({ p }) {
     if (!v || busy || !canTap || solved) return;
     const ok = v.length >= 15 && /\S\s+\S/.test(v);
     if (!ok) { T.miss(c.no.short, sayNow); return; }
-    if (/\+?\d[\d\s()-]{6,}\d/.test(v)) { T.miss(c.no.phone, sayNow); return; }   // 21.12.2026: телефон в описании — нет (Б-3)
+    if (tgHasPhone(v)) { T.miss(c.no.phone, sayNow); return; }   // 21.12.2026: телефон в описании — нет (Б-3)
+    if (tgHasLink(v)) { T.miss(c.no.link, sayNow); return; }
     setVal(''); setBusy(true);
     sayTo(chat, v, fm('descOk'), () => {
       setBusy(false); T.hit(); sfx('ok', true); setDesc(v);
@@ -10106,14 +10123,12 @@ function S6({ p }) {
   const [open, setOpen] = useState(solved);
   const [speaker, say, spoken, sayNow] = useVoice([{ text: c.steps[0], pose: 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: [
-    { wait: 300 * ms1(), act: () => sayTo(chat, '/setcommands', pickMsg('cmd'), null, 500) },
-    { wait: 1400 * ms1(), act: () => pressPick(chat, ref.current, fm('cmdAsk')) },
-    { wait: 1000 * ms1(), act: () => {} },
+    { wait: 1400 * ms1(), act: () => sayTo(chat, '/setcommands', pickMsg('cmd'), null, 500) },
+    { wait: 1300 * ms1(), act: () => pressPick(chat, ref.current, fm('cmdAsk')) },
     { say: [{ text: c.steps[1], pose: 'point' }] },
-    { wait: 300 * ms1(), act: () => {} },
     { say: [{ text: c.steps[2], pose: 'explain' }] },
-    { wait: 300 * ms1(), act: () => sayTo(chat, pick(CMDS_TEXT), fm('cmdOk'), () => { sfx('ok', true); setMenu(true); }, 600) },
-    { wait: 1500 * ms1(), act: () => setOpen(true) },
+    { wait: 1400 * ms1(), act: () => sayTo(chat, pick(CMDS_TEXT), fm('cmdOk'), () => { sfx('ok', true); setMenu(true); }, 600) },
+    { wait: 500 * ms1(), act: () => setOpen(true) },
     { say: [{ text: c.steps[3], pose: 'smile' }] },
     { act: () => put({ done: true }) }
   ] });
@@ -10137,6 +10152,7 @@ function S6({ p }) {
 // =============================================================================
 const S7_BASE = () => askBase('/setcommands', 'cmd', 'cmdAsk');
 function S7({ p }) {
+  const pick = usePick();
   const c = C.s7;
   const R0 = useChatRounds({ id: 's7', type: 'command-line', c, total: c.rounds.length });
   const chat = useChat(FATHER, S7_BASE());
@@ -10156,7 +10172,7 @@ function S7({ p }) {
           <div className="tg-side">
             <RDots n={c.rounds.length} r={R0.r} ok={R0.okR} />
             <div className="tg-chips is-col" translate="no">
-              {R.opts.map((o) => <button key={R0.r + o.k} type="button" data-v={o.k} className="tg-chip is-u" disabled={!R0.live} onClick={() => send(o)}>{o.t}</button>)}
+              {R.opts.map((o) => <button key={R0.r + o.k} type="button" data-v={o.k} className="tg-chip is-u" disabled={!R0.live} onClick={() => send(o)}>{typeof o.t === 'object' ? pick(o.t) : o.t}</button>)}
             </div>
           </div>
         </div>
@@ -13824,6 +13840,15 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (min-width: 761px) {
   .r28 .tg-sheet .kz-scene.tg-quiz { grid-template-columns: minmax(min(440px, 100%), auto); }
 }
+@media (min-width: 761px) {
+  .r28 .tg-sheet .kz-scene.tg-quiz > .tg-mini.tg-mini { max-width: none; width: auto; }
+}
+/* 22.12.2026: низкий ноутбук — итог с шестью правилами помещается целиком */
+@media (min-width: 760px) and (max-height: 700px) {
+  .r28 .tg-end .tg-rules .tg-r { padding-top: 5px; padding-bottom: 5px; }
+  .r28 .tg-end .tg-rules .tg-rl { gap: 4px; }
+  .r28 .tg-sheet .kz-scene.tg-end { gap: 8px; }
+}
 /* ===== Курс «Telegram-бот», урок 2 «BotFather» (15.12.2026) — карточка токена, паспорт бота ===== */
 .r28 .tg-tok { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 16px; background: #fff; border: 2px solid #CDEFD9; box-shadow: 0 4px 0 #ECF8F1; font-family: var(--p17-font, Inter, sans-serif); transition: border-color .3s, box-shadow .3s; }
 .r28 .tg-tok-h { display: flex; align-items: center; gap: 8px; }
@@ -13924,5 +13949,16 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
   .r28 .tg-end2 .tg-peek.is-end .tg-peek-b { padding: 4px 6px; }
   .r28 .tg-end2 .tg-peek.is-end .tg-about { padding: 4px 8px; font-size: 11px; line-height: 1.3; }
   .r28 .tg-end2 .kz-role { padding: 4px 10px; font-size: 12.5px; }
+}
+/* 22.12.2026: маленький телефон — чат BotFather не уходит под кнопки и панель (экраны «Описание», «Картинка», «Список команд») */
+@media (max-width: 759px) and (max-height: 700px) {
+  .r28 .kz-scene.tg-duo > .tg-ph { min-height: 130px; }
+  .r28.has-sheet .kz-scene.tg-duo > .tg-ph { min-height: 96px; }
+  .r28 .tg-duo .tg-peek-t { display: none; }
+}
+/* низкий ноутбук — галерея целиком видна и при открытой панели */
+@media (min-width: 760px) and (max-height: 700px) {
+  .r28 .tg-duo .tg-peek-b { min-height: 96px; }
+  .r28 .tg-duo .tg-gal > div { grid-template-columns: repeat(3, minmax(0, 84px)); justify-content: center; }
 }
 `;

@@ -35,16 +35,17 @@ function S1({ p }) {
   const canGo = useAdvanceGate(solved, spoken);
   const onMenu = () => {
     if (!canTap || open) return;
-    sfx('tap', true); setOpen(true); put({ done: true });
+    sfx('tap', true); setOpen(true);
     log({ screenId: 's1', type: 'hook-menu', correct: true, firstTry: true, attempts: 1, hints: 0, depth: 0 });
-    setTimeout(() => sayNow(c.say[1], 'think'), 700);
+    // Экран пройден вместе с репликой-загадкой: иначе «Дальше» загоралась раньше неё.
+    setTimeout(() => { put({ done: true }); sayNow(c.say[1], 'think'); }, 700);
   };
   return (
     <StageB voiceTop eyebrow={c.eyebrow} screen={p.screen} total={p.total} speaker={speaker} done={canGo} hint={open ? c.askDone : c.ask} nav={navOf(p, canGo)}>
       <Sheet cls="tg-sheet">
         <KzAsk text={open ? c.askDone : c.ask} />
         <div className="kz-scene tg-scene is-one">
-          <TgPhone bot={KLUB} msgs={[{ id: 1, from: 'me', text: '/start', old: true }, { id: 2, from: 'bot', text: L3("Salom! Men Robot klubi botiman.", 'Привет! Я бот Робот-клуба.', 'Hi! I’m the Robot Club bot.'), old: true }]}
+          <TgPhone bot={KLUB} msgs={[{ id: 1, from: 'me', text: '/narx', old: true }, { id: 2, from: 'bot', text: NARX, old: true }]}
             menu={KODI_CMDS} menuOpen={open} onMenu={canTap && !open ? onMenu : null} hl={!open && canTap ? 'menu' : null} />
         </div>
       </Sheet>
@@ -68,13 +69,12 @@ function S2({ p }) {
   const [botSide, setBotSide] = useState(solved);
   const [botHl, setBotHl] = useState(null);
   const [speaker, say, spoken, sayNow] = useVoice([{ text: c.steps[0], pose: 'explain' }]);
-  const picked = useRef(false);   // в быстром режиме ответ BotFather приходит позже следующего шага — клавиатура не должна вернуться
+  const picked = useRef(false);   // бот уже выбран — клавиатура с ботами не должна вернуться
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: [
-    { wait: 300 * ms1(), act: () => sayTo(chat, '/setmenubutton', fm('pick'), () => { if (!picked.current) { setKb(PICK_KB); setHl('kb:klub'); } }, 500) },
-    { wait: 1600 * ms1(), act: () => { picked.current = true; setKb(null); setHl(null); sayTo(chat, '@' + KODI_U, fm('urlAsk'), null, 500); } },
-    { wait: 1200 * ms1(), act: () => {} },
+    { wait: 1700 * ms1(), act: () => sayTo(chat, '/setmenubutton', fm('pick'), () => { if (!picked.current) { setKb(PICK_KB); setHl('kb:klub'); } }, 500) },
+    { wait: 1300 * ms1(), act: () => { picked.current = true; setKb(null); setHl(null); sayTo(chat, '@' + KODI_U, fm('urlAsk'), null, 500); } },
     { say: [{ text: c.steps[1], pose: 'point' }] },
-    { wait: 300 * ms1(), act: () => sayTo(chat, SITE_URL, fm('titleAsk'), null, 500) },
+    { wait: 1300 * ms1(), act: () => sayTo(chat, SITE_URL, fm('titleAsk'), null, 500) },
     { wait: 1300 * ms1(), act: () => sayTo(chat, pick(BTN_T), fm('ok'), () => sfx('ok', true), 500) },
     { wait: 1200 * ms1(), act: () => { setBotSide(true); setMb(BTN_T); setBotHl('menu'); } },
     { say: [{ text: c.steps[2], pose: 'smile' }] },
@@ -170,7 +170,7 @@ function S4({ p }) {
       T.hit(); setUrl(v);
       sayTo(chat, v, fm('titleAsk'), () => go(3, c.say[3]), 500);
     } else if (ph === 3) {
-      if (/^https?:|\.[a-z]{2,}\//i.test(v)) { T.miss(c.no.titleUrl, sayNow); return; }
+      if (/^https?:|\S\.[a-z]{2,}(\/|$)/i.test(v)) { T.miss(c.no.titleUrl, sayNow); return; }
       if (v.length > 20) { T.miss(c.no.long, sayNow); return; }
       setVal(''); setBusy(true); T.hit(); setTitle(v);
       sayTo(chat, v, fm('ok'), () => { sfx('ok', true); go(4, c.say[4]); }, 500);
@@ -179,9 +179,9 @@ function S4({ p }) {
   const onBtn = () => {
     if (!live || ph !== 4) return;
     sfx('tap', true); T.setMsg(null); setPh(5); store.set('tg4Site', { url: url, title: title });
-    put({ done: true, url: url, title: title, msgs: ref.current.map((m) => Object.assign({}, m, { old: true })) });
+    const done = { done: true, url: url, title: title, msgs: ref.current.map((m) => Object.assign({}, m, { old: true })) };
     log(logOf(T, 's4', 'menu-button', { len: url.length }));
-    setTimeout(() => sayNow(c.right, 'cheer'), 500);
+    setTimeout(() => { put(done); sayNow(c.right, 'cheer'); }, 500);
   };
   const ask = solved || ph === 5 ? c.askDone : c.ask[ph];
   const typing = ph === 0 || ph === 2 || ph === 3;
@@ -231,7 +231,7 @@ function S5({ p }) {
       <Sheet cls="tg-sheet">
         <KzAsk text={solved || demo.done ? c.askDone : c.ask} hint={help.now} />
         <div className="kz-scene tg-scene is-one">
-          <TgPhone bot={fbot} msgs={[{ id: 1, from: 'me', text: '/start', old: true }, { id: 2, from: 'bot', text: L3("Salom! Men Robot klubi botiman.", 'Привет! Я бот Робот-клуба.', 'Hi! I’m the Robot Club bot.'), old: true }]}
+          <TgPhone bot={fbot} msgs={[{ id: 1, from: 'me', text: '/narx', old: true }, { id: 2, from: 'bot', text: NARX, old: true }]}
             mbtn={BTN_T} hl={hl} web={web ? SITE : null} />
         </div>
       </Sheet>
@@ -270,9 +270,9 @@ function S6({ p }) {
 // S7. «ПОЧЕМУ НЕ ВЫШЛО?» — нет https (ответ BotFather), опечатка (сайт 404), другой бот (выбран не тот).
 // =============================================================================
 function Clue({ kind }) {
-  if (kind === 'chat') return <TgMini who={FATHER} msgs={[{ from: 'me', text: 'junior-it.uz/robot' }, { from: 'bot', text: F.badUrl.text }]} cls="is-big" />;
+  if (kind === 'chat') return <TgMini who={FATHER} msgs={[{ from: 'me', text: 'junior-it.uz' }, { from: 'bot', text: F.badUrl.text }]} cls="is-big" />;
   if (kind === 'site') return (
-    <div className="tg-clue-site"><TgSite site={{ url: 'https://junior-it.uz/robt', bad: true }} /></div>
+    <div className="tg-clue-site"><TgSite site={{ url: 'https://kodi.github.io/klbu', bad: true }} /></div>
   );
   return <TgMini who={FATHER} msgs={[{ from: 'me', text: '/setmenubutton' }, { from: 'me', text: UI.otherBot }, { from: 'me', text: SITE_URL }, { from: 'bot', text: F.ok.text }]} cls="is-big" />;
 }

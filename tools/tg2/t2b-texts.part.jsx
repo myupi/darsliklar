@@ -17,7 +17,7 @@ const KODI_CMDS = [
 ];
 const CMDS_TEXT = L3('jadval - Dars jadvali\nnarx - Kurs narxlari\nmanzil - Klub manzili', 'jadval - Расписание\nnarx - Цены курсов\nmanzil - Адрес клуба', 'jadval - Class times\nnarx - Course prices\nmanzil - Club address');
 // Бот Коди: пустой (только что из урока 3) и оформленный.
-const BOT0 = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6', uname: '@' + KODI_U, desc: '' };
+const BOT0 = { name: L3('Robot klubi', 'Робот-клуб', 'Robot Club'), ini: 'RK', col: '#7B5CD6', uname: '@' + KODI_U, desc: '' };
 const BOT1 = Object.assign({}, BOT0, { pic: 'robot', desc: KODI_DESC, aboutText: KODI_ABOUT });
 
 const F = {
@@ -154,6 +154,7 @@ const C = {
     askDone: L3("Botingizning tavsifi tayyor!", 'Описание твоего бота готово!', 'Your bot’s description is ready!'),
     no: {
       phone: L3("To'xtang! Tavsifni hamma o'qiydi, unda telefon raqami bo'lmaydi. Raqamni olib tashlang.", 'Стоп! Описание читают все, номера телефона в нём быть не должно. Убери номер.', 'Hold on! Everyone reads the description, so it can’t have a phone number. Take the number out.'),
+      link: L3("To'xtang! Tavsifda havola yoki username bor. Bu yerda ular kerak emas: bot kim va nima qilishini so'z bilan yozing.", 'Стоп! В описании ссылка или username. Здесь они не нужны: напиши словами, кто бот и что он делает.', 'Hold on! The description has a link or a username. They aren’t needed here: say in words who the bot is and what it does.'),
       short: L3("Bu juda qisqa. Odam bot nima qilishini tushunmaydi. Kamida bitta to'liq gap yozing: bot kim va nima qiladi.", 'Слишком коротко. Человек не поймёт, что делает бот. Напиши хотя бы одно полное предложение: кто бот и что он делает.', 'That’s too short. People won’t understand what the bot does. Write at least one full sentence: who the bot is and what it does.')
     },
     hints: [
@@ -221,9 +222,9 @@ const C = {
     ask: L3("BotFather qabul qiladigan qatorni tanlang", 'Выбери строку, которую примет BotFather', 'Pick the line BotFather will accept'),
     askDone: L3("buyruq - tavsif", 'команда - описание', 'command - description'),
     rounds: [
-      { opts: [{ k: 'nodash', t: 'jadval Dars jadvali' }, { k: 'ok', t: 'jadval - Dars jadvali' }, { k: 'swap', t: 'Dars jadvali - jadval' }] },
-      { opts: [{ k: 'space', t: 'kurs narxi - Narxlar' }, { k: 'empty', t: 'narx - ' }, { k: 'ok', t: 'narx - Kurs narxlari' }] },
-      { opts: [{ k: 'ok', t: 'ustoz - Ustozlar haqida' }, { k: 'apos', t: "o'qituvchi - Ustozlar" }, { k: 'colon', t: 'ustoz: Ustozlar haqida' }] }
+      { opts: [{ k: 'nodash', t: L3('jadval Dars jadvali', 'jadval Расписание', 'jadval Class times') }, { k: 'ok', t: L3('jadval - Dars jadvali', 'jadval - Расписание', 'jadval - Class times') }, { k: 'swap', t: L3('Dars jadvali - jadval', 'Расписание - jadval', 'Class times - jadval') }] },
+      { opts: [{ k: 'space', t: L3('kurs narxi - Narxlar', 'kurs narxi - Цены', 'kurs narxi - Prices') }, { k: 'empty', t: 'narx - ' }, { k: 'ok', t: L3('narx - Kurs narxlari', 'narx - Цены курсов', 'narx - Course prices') }] },
+      { opts: [{ k: 'ok', t: L3('ustoz - Ustozlar haqida', 'ustoz - Об учителях', 'ustoz - About the teachers') }, { k: 'apos', t: L3("o'qituvchi - Ustozlar", "o'qituvchi - Учителя", "o'qituvchi - Teachers") }, { k: 'colon', t: L3('ustoz: Ustozlar haqida', 'ustoz: Об учителях', 'ustoz: About the teachers') }] }
     ],
     no: {
       nodash: L3("BotFather qabul qilmadi: buyruq va tavsif o'rtasida chiziqcha yo'q.", 'BotFather не принял: между командой и описанием нет дефиса.', 'BotFather didn’t accept it: there’s no hyphen between the command and the description.'),

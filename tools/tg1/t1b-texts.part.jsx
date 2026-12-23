@@ -9,9 +9,9 @@ const KB_M = L3('Manzil', 'Адрес', 'Address');
 const SAY = {
   start: L3("Salom! Men Robot klubi botiman. Pastdagi tugmalarni bosing yoki /help yozing.", 'Привет! Я бот Робот-клуба. Нажимай кнопки внизу или напиши /help.', 'Hi! I’m the Robot Club bot. Tap the buttons below or type /help.'),
   help: L3("Men tushunadigan buyruqlar:\n/start — boshlash\n/help — yordam\n/jadval — darslar jadvali", 'Команды, которые я понимаю:\n/start — начать\n/help — помощь\n/jadval — расписание', 'Commands I understand:\n/start: start\n/help: help\n/jadval: class times'),
-  jadval: L3("Darslar seshanba va payshanba kunlari, soat 16:00 da.", 'Занятия по вторникам и четвергам, в 16:00.', 'Classes are on Tuesdays and Thursdays at 4 pm.'),
+  jadval: L3("Darslar: dushanba, chorshanba, juma, soat 16:00.", 'Занятия: понедельник, среда, пятница, в 16:00.', 'Classes: Monday, Wednesday, Friday at 4 pm.'),
   narx: L3("Bir oy 300 000 so'm. Birinchi dars bepul!", 'Месяц стоит 300 000 сумов. Первое занятие бесплатно!', 'One month is 300,000 sum. The first class is free!'),
-  manzil: L3("Manzil: Yunusobod, 7-mavze, Junior markazi.", 'Адрес: Юнусабад, 7-й квартал, центр Junior.', 'Address: Yunusobod, block 7, Junior centre.'),
+  manzil: L3("Manzil: Chilonzor, 9-mavze, Junior markazi.", 'Адрес: Чиланзар, 9-й квартал, центр Junior.', 'Address: Chilonzor, block 9, Junior centre.'),
   none: L3("Kechirasiz, tushunmadim. /help buyrug'ini yuboring.", 'Извини, не понял. Отправь команду /help.', 'Sorry, I didn’t understand. Send the /help command.'),
   ha: L3("Ajoyib! Birinchi dars bepul, sizni kutamiz.", 'Отлично! Первое занятие бесплатно, ждём тебя.', 'Great! The first class is free, we’re waiting for you.'),
   ask: L3("Darsga yozilasizmi?", 'Запишешься на занятие?', 'Will you sign up for a class?')
@@ -119,7 +119,7 @@ const C = {
     no: {
       noslash: L3("Oz qoldi! Qiya chiziq yo'q, shuning uchun bot buni oddiy so'z deb o'yladi va tushunmadi. Buyruq qiya chiziq bilan boshlanadi.", 'Почти! Нет косой черты, поэтому бот принял это за обычное слово и не понял. Команда начинается с косой черты.', 'Almost! There’s no slash, so the bot took it as an ordinary word and didn’t understand. A command starts with a slash.'),
       stop: L3("Unday emas: bunday buyruq bu botning qoidalarida yo'q. Shuning uchun bot tushunmadi.", 'Не так: такой команды нет в правилах этого бота. Поэтому он не понял.', 'Not quite: this bot has no such command in its rules. That’s why it didn’t understand.'),
-      dars: L3("Hechqisi yo'q! Bunday buyruq qoidalarda yo'q. Menyuga qarang, u yerda kerakli buyruq bor.", 'Ничего страшного! Такой команды нет в правилах. Загляни в «Меню», там есть нужная.', 'No worries! There’s no such command in the rules. Check the Menu; the right one is there.'),
+      dars: L3("Hechqisi yo'q! Bunday buyruq qoidalarda yo'q. Chatga qarang: bot yuborgan ro'yxatda kerakli buyruq bor.", 'Ничего страшного! Такой команды нет в правилах. Посмотри в чат: в списке, который прислал бот, есть нужная.', 'No worries! There’s no such command in the rules. Look at the chat: the right one is in the list the bot sent.'),
       start: L3("Bot boshidan salomlashdi. Lekin vazifa boshqa narsani so'rayapti.", 'Бот поздоровался с начала. Но задание просит другое.', 'The bot greeted you from the start. But the task asks for something else.'),
       help: L3("Bot buyruqlar ro'yxatini yubordi. Lekin vazifa boshqa narsani so'rayapti.", 'Бот прислал список команд. Но задание просит другое.', 'The bot sent the list of commands. But the task asks for something else.')
     },

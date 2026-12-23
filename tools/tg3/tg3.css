@@ -89,3 +89,20 @@
 @media (max-width: 759px) and (max-height: 760px) {
   .r28.has-sheet .kz-scene.tg-own > .tg-ph { min-height: 120px; }
 }
+/* 22.12.2026: маленький телефон, «Почему бот молчит?» и «Ответит ли бот?» — вопрос и варианты не уходят под панель ошибки */
+@media (max-width: 759px) {
+  .r28 .tg-why .tg-opts:not(.is-col) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 759px) and (max-height: 760px) {
+  .r28 .tg-sheet .kz-scene.tg-why { gap: 8px; }
+  .r28 .tg-why .tg-qk.is-tf { min-height: 48px; padding: 6px; }
+  .r28 .tg-why .tg-opts.is-col { gap: 5px; }
+  .r28 .tg-why .tg-opts.is-col .tg-opt { min-height: 36px; padding: 5px 10px; font-size: 13.5px; }
+  .r28 .tg-why .tg-rules .tg-rules-h { display: none; }
+  .r28 .tg-why .tg-rules { padding: 6px 8px; }
+  .r28 .tg-why .tg-rules .tg-rl { gap: 3px; }
+  .r28 .tg-why .tg-rules .tg-r { padding: 4px 8px; }
+  .r28 .tg-why .tg-mini-h { padding: 4px 10px; }
+  .r28 .tg-why .tg-mini.is-big .tg-mini-b { padding: 6px 8px; }
+  .r28.has-sheet .tg-why > .tg-qdots { display: none; }
+}

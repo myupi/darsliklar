@@ -224,14 +224,12 @@ function S4({ p }) {
   const sent = useRef(false);
   const [speaker, say, spoken, sayNow] = useVoice([{ text: c.steps[0], pose: 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: [
-    { wait: 200 * ms1(), act: () => setHl('kb:post') },
-    { wait: 900 * ms1(), act: () => { setHl(null); setKb(null); sayTo(chat, 'Send New Post to Subscribers', mm('askPost'), null, 500); } },
-    { wait: 1300 * ms1(), act: () => {} },
+    { wait: 900 * ms1(), act: () => setHl('kb:post') },
+    { wait: 1300 * ms1(), act: () => { setHl(null); setKb(null); sayTo(chat, 'Send New Post to Subscribers', mm('askPost'), null, 500); } },
     { say: [{ text: c.steps[1], pose: 'point' }] },
-    { wait: 300 * ms1(), act: () => { chat.push({ from: 'me', text: pick(POST) }); sfx('tap', true); chat.later(500, () => { if (!sent.current) { setKb(SEND_KB); setHl('kb:send'); } }); } },
-    { wait: 1900 * ms1(), act: () => { sent.current = true; setHl(null); setKb(null); sayTo(chat, 'Send Post to Subscribers', mm('postSent'), () => sfx('ok', true), 500); } },
-    { wait: 1300 * ms1(), act: () => { sfx('pop', true); setFriend((f) => f.concat([{ from: 'bot', text: POST, born: true }])); } },
-    { wait: 900 * ms1(), act: () => {} },
+    { wait: 1900 * ms1(), act: () => { chat.push({ from: 'me', text: pick(POST) }); sfx('tap', true); chat.later(500, () => { if (!sent.current) { setKb(SEND_KB); setHl('kb:send'); } }); } },
+    { wait: 1400 * ms1(), act: () => { sent.current = true; setHl(null); setKb(null); sayTo(chat, 'Send Post to Subscribers', mm('postSent'), () => sfx('ok', true), 500); } },
+    { wait: 900 * ms1(), act: () => { sfx('pop', true); setFriend((f) => f.concat([{ from: 'bot', text: POST, born: true }])); } },
     { say: [{ text: c.steps[2], pose: 'smile' }] },
     { act: () => put({ done: true }) }
   ] });
@@ -296,8 +294,8 @@ function S5({ p }) {
     if (!v || !live || ph !== 1) return;
     if (v.length < 15 || v.split(/\s+/).length < 3) { T.miss(c.no.short, sayNow); return; }
     // 21.12.2026 (проверка Б-4): в посте всем подписчикам — без ссылок и телефона.
-    if (/https?:\/\/|www\.|t\.me\/|@[A-Za-z0-9_]{4,}/i.test(v)) { T.miss(c.no.link, sayNow); return; }
-    if (/\+?\d[\d\s()-]{6,}\d/.test(v)) { T.miss(c.no.phone, sayNow); return; }
+    if (tgHasLink(v)) { T.miss(c.no.link, sayNow); return; }
+    if (tgHasPhone(v)) { T.miss(c.no.phone, sayNow); return; }
     setVal(''); setBusy(true); setPost(v);
     chat.push({ from: 'me', text: v }); sfx('tap', true); chat.later(500, () => { setBusy(false); T.setMsg(null); setPh(2); sayNow(c.say[2], 'smile'); });
   };

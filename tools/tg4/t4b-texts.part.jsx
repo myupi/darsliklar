@@ -2,13 +2,13 @@
 // Ответы Manybot в чате хозяина — по-английски, под ними перевод (tr; в английском уроке пустой). Сверка 15.12.2026 — docs/resheniya-tg/urok-04/reshenie.md.
 
 const KODI_U = 'RobotKlubiUz_bot';
-const KLUB = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6', pic: 'robot', uname: '@' + KODI_U };
-const FRIEND = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6' };
+const KLUB = { name: L3('Robot klubi', 'Робот-клуб', 'Robot Club'), ini: 'RK', col: '#7B5CD6', pic: 'robot', uname: '@' + KODI_U };
+const FRIEND = { name: L3('Robot klubi', 'Робот-клуб', 'Robot Club'), ini: 'RK', col: '#7B5CD6' };
 const BTN_T = L3('Sayt', 'Сайт', 'Website');
-const SITE = { url: 'https://junior-it.uz/robot', name: L3('Robot klubi', 'Робот-клуб', 'Robot Club') };
+const SITE = { url: 'https://junior-it.uz', name: L3('Robot klubi', 'Робот-клуб', 'Robot Club') };
 
 const M = {
-  owner: { text: "Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Подписка на бота Robot klubi оформлена.', '') },
+  owner: { text: L3("Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", 'Congratulations! You subscribed to Робот-клуб.\n\nUse /off to pause your subscription.', 'Congratulations! You subscribed to Robot Club.\n\nUse /off to pause your subscription.'), tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Подписка на бота Робот-клуб оформлена.', '') },
   cmdMenu: { text: "You can create custom commands that your bot will reply to with predefined messages. Use the menu below to create new custom commands, change the look of the bot's menu or select a command to edit it.", tr: L3("Bu yerda o'z buyruqlaringizni yaratasiz: bot ularga tayyor javob beradi. Pastdagi tugmalar bilan yangi buyruq yaratish, bot menyusini sozlash yoki buyruqni tahrirlash mumkin.", 'Здесь ты создаёшь свои команды: бот отвечает на них готовыми сообщениями. Кнопками внизу можно создать команду, настроить меню бота или изменить команду.', '') },
   mainMenu: { text: "You can customize the user menu layout. Select an element to move, rename or delete it.", tr: L3("Bu yerda menyu tugmalarini sozlaysiz: tugmani tanlab, joyini, nomini o'zgartirish yoki o'chirish mumkin.", 'Здесь настраиваются кнопки меню: выбери кнопку, чтобы передвинуть, переименовать или удалить её.', '') },
   // Сверено вживую 16.12.2026: Custom Commands → Config. Main Menu → Add Menu Item → команда → название.

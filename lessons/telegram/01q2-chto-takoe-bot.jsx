@@ -6935,9 +6935,9 @@ const KB_M = L3('Manzil', 'Адрес', 'Address');
 const SAY = {
   start: L3("Salom! Men Robot klubi botiman. Pastdagi tugmalarni bosing yoki /help yozing.", 'Привет! Я бот Робот-клуба. Нажимай кнопки внизу или напиши /help.', 'Hi! I’m the Robot Club bot. Tap the buttons below or type /help.'),
   help: L3("Men tushunadigan buyruqlar:\n/start — boshlash\n/help — yordam\n/jadval — darslar jadvali", 'Команды, которые я понимаю:\n/start — начать\n/help — помощь\n/jadval — расписание', 'Commands I understand:\n/start: start\n/help: help\n/jadval: class times'),
-  jadval: L3("Darslar seshanba va payshanba kunlari, soat 16:00 da.", 'Занятия по вторникам и четвергам, в 16:00.', 'Classes are on Tuesdays and Thursdays at 4 pm.'),
+  jadval: L3("Darslar: dushanba, chorshanba, juma, soat 16:00.", 'Занятия: понедельник, среда, пятница, в 16:00.', 'Classes: Monday, Wednesday, Friday at 4 pm.'),
   narx: L3("Bir oy 300 000 so'm. Birinchi dars bepul!", 'Месяц стоит 300 000 сумов. Первое занятие бесплатно!', 'One month is 300,000 sum. The first class is free!'),
-  manzil: L3("Manzil: Yunusobod, 7-mavze, Junior markazi.", 'Адрес: Юнусабад, 7-й квартал, центр Junior.', 'Address: Yunusobod, block 7, Junior centre.'),
+  manzil: L3("Manzil: Chilonzor, 9-mavze, Junior markazi.", 'Адрес: Чиланзар, 9-й квартал, центр Junior.', 'Address: Chilonzor, block 9, Junior centre.'),
   none: L3("Kechirasiz, tushunmadim. /help buyrug'ini yuboring.", 'Извини, не понял. Отправь команду /help.', 'Sorry, I didn’t understand. Send the /help command.'),
   ha: L3("Ajoyib! Birinchi dars bepul, sizni kutamiz.", 'Отлично! Первое занятие бесплатно, ждём тебя.', 'Great! The first class is free, we’re waiting for you.'),
   ask: L3("Darsga yozilasizmi?", 'Запишешься на занятие?', 'Will you sign up for a class?')
@@ -7045,7 +7045,7 @@ const C = {
     no: {
       noslash: L3("Oz qoldi! Qiya chiziq yo'q, shuning uchun bot buni oddiy so'z deb o'yladi va tushunmadi. Buyruq qiya chiziq bilan boshlanadi.", 'Почти! Нет косой черты, поэтому бот принял это за обычное слово и не понял. Команда начинается с косой черты.', 'Almost! There’s no slash, so the bot took it as an ordinary word and didn’t understand. A command starts with a slash.'),
       stop: L3("Unday emas: bunday buyruq bu botning qoidalarida yo'q. Shuning uchun bot tushunmadi.", 'Не так: такой команды нет в правилах этого бота. Поэтому он не понял.', 'Not quite: this bot has no such command in its rules. That’s why it didn’t understand.'),
-      dars: L3("Hechqisi yo'q! Bunday buyruq qoidalarda yo'q. Menyuga qarang, u yerda kerakli buyruq bor.", 'Ничего страшного! Такой команды нет в правилах. Загляни в «Меню», там есть нужная.', 'No worries! There’s no such command in the rules. Check the Menu; the right one is there.'),
+      dars: L3("Hechqisi yo'q! Bunday buyruq qoidalarda yo'q. Chatga qarang: bot yuborgan ro'yxatda kerakli buyruq bor.", 'Ничего страшного! Такой команды нет в правилах. Посмотри в чат: в списке, который прислал бот, есть нужная.', 'No worries! There’s no such command in the rules. Look at the chat: the right one is in the list the bot sent.'),
       start: L3("Bot boshidan salomlashdi. Lekin vazifa boshqa narsani so'rayapti.", 'Бот поздоровался с начала. Но задание просит другое.', 'The bot greeted you from the start. But the task asks for something else.'),
       help: L3("Bot buyruqlar ro'yxatini yubordi. Lekin vazifa boshqa narsani so'rayapti.", 'Бот прислал список команд. Но задание просит другое.', 'The bot sent the list of commands. But the task asks for something else.')
     },
@@ -8959,7 +8959,8 @@ function useKzLadder(active) {
   const reset = useCallback(() => { setLv(0); asked.current = 0; }, []);
   // clear — новая ступень с нуля (следующий раунд), счёт подсказок для журнала остаётся
   const clear = useCallback(() => setLv(0), []);
-  return { lv, bump, reset, clear, asked };
+  // n — номер нажатия лампочки: по нему экран снова открывает закрытую подсказку (невидимый хвост текста)
+  return { lv, bump, reset, clear, asked, n: pulse };
 }
 const hintAt = (lv, hints) => (lv > 0 && hints && hints[lv - 1] ? hints[lv - 1] : null);
 const navOf = (p, canGo) => <><BackBtn onPrev={p.prev} /><NextBtn disabled={!canGo} onClick={p.next} /></>;
@@ -9405,6 +9406,20 @@ function tgReply(bot, text, pick) {
 }
 
 // Чат: сообщения, отправка от ученика и ответ бота через миг.
+// Телефон и ссылка в тексте ученика (22.12.2026): цена и дата — не телефон; номер с точками — телефон.
+const tgHasPhone = (v) => {
+  const s = String(v)
+    .replace(/\b\d{4}([.\/-])\d{1,2}\1\d{1,2}\b/g, ' | ')
+    .replace(/\b\d{1,2}([.\/ -])\d{1,2}\1(19|20)\d{2}\b/g, ' | ')
+    .replace(/(^|[^\d+])\d{1,3}([ .,\u00a0]\d{3})+(?=\s*(so.?m|сум|sum|uzs|\$|доллар|dollar))/gi, '$1 | ');
+  return (s.match(/\+?\(?\d[\d\s().-]*\d/g) || []).some((x) => {
+    const n = x.replace(/\D/g, '').length;
+    if (x.charAt(0) === '+') return n >= 7;
+    return (n >= 9 && n <= 15) || /^\d{3}[\s.-]\d{2}[\s.-]\d{2}$/.test(x);
+  });
+};
+const tgHasLink = (v) => /https?:\/\/|www\.|\b(t|telegram)\.me\b|@[A-Za-z0-9_]{4,}|[a-z0-9-]+\.(uz|com|ru|net|org|io|app|info|online|site|link|xyz|ly|gg|tv|kz|club|shop)(?![a-z'’])/i.test(String(v));
+
 function useChat(bot, init) {
   const pick = usePick();
   const [msgs, setMsgs] = useState(init || []);
@@ -9944,10 +9959,10 @@ function S3({ p }) {
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: [
     { wait: 400 * ms1(), act: () => { setKb(true); setHl('kb:narx'); } },
     { say: [{ text: c.steps[1], pose: 'point' }] },
-    { wait: 200 * ms1(), act: () => { setHl('narx'); chat.send(KB_N, null, 500); } },
-    { wait: 1400 * ms1(), act: () => { setHl(null); chat.push({ from: 'bot', text: SAY.ask, btns: S3_BTNS }); sfx('pop', true); } },
+    { wait: 1400 * ms1(), act: () => { setHl('narx'); chat.send(KB_N, null, 500); } },
+    { wait: 700 * ms1(), act: () => { setHl(null); chat.push({ from: 'bot', text: SAY.ask, btns: S3_BTNS }); sfx('pop', true); } },
     { say: [{ text: c.steps[2], pose: 'point' }] },
-    { wait: 300 * ms1(), act: () => setHl('btn:ha') },
+    { wait: 900 * ms1(), act: () => setHl('btn:ha') },
     { wait: 900 * ms1(), act: () => { const m = lastBtnMsg(msgsRef.current); setHl('ha'); if (m) chat.press(m.id, S3_BTNS[0].label, null, 500); } },
     { say: [{ text: c.steps[3], pose: 'smile' }] },
     { act: () => { setHl(null); put({ done: true }); } }
@@ -13831,5 +13846,14 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 /* Ноутбук (21.12.2026): колонка задания не уже 440 px — иначе узкий чат друга обрезал надписи (урок 6, вступление). */
 @media (min-width: 761px) {
   .r28 .tg-sheet .kz-scene.tg-quiz { grid-template-columns: minmax(min(440px, 100%), auto); }
+}
+@media (min-width: 761px) {
+  .r28 .tg-sheet .kz-scene.tg-quiz > .tg-mini.tg-mini { max-width: none; width: auto; }
+}
+/* 22.12.2026: низкий ноутбук — итог с шестью правилами помещается целиком */
+@media (min-width: 760px) and (max-height: 700px) {
+  .r28 .tg-end .tg-rules .tg-r { padding-top: 5px; padding-bottom: 5px; }
+  .r28 .tg-end .tg-rules .tg-rl { gap: 4px; }
+  .r28 .tg-sheet .kz-scene.tg-end { gap: 8px; }
 }
 `;

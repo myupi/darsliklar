@@ -7060,9 +7060,9 @@ const C = {
       L3("Botni oddiy odamdan qanday ajratamiz? Uning belgilari bor. Birinchisi: chat tepasida, nomi ostida «bot» deb yozilgan bo'ladi.",
         'Как отличить бота от человека? У него есть приметы. Первая: вверху чата, под именем, написано «бот».',
         'How do we tell a bot from a person? It has signs. The first one: at the top of the chat, under the name, it says “bot”.'),
-      L3("Ikkinchisi username, ya'ni Telegram'dagi manzil degani. Botning username'i doim «bot» so'zi bilan tugaydi. Mana: KodiQuizBot.",
-        'Вторая — username, то есть адрес в Telegram. У бота username всегда заканчивается словом «bot». Вот: KodiQuizBot.',
-        'The second is the username, that is, its address in Telegram. A bot’s username always ends with the word “bot”. Here: KodiQuizBot.'),
+      L3("Ikkinchisi username, ya'ni Telegram'dagi manzil degani. Botning username'i odatda «bot» so'zi bilan tugaydi. Mana: KodiQuizBot.",
+        'Вторая — username, то есть адрес в Telegram. У бота username обычно заканчивается словом «bot». Вот: KodiQuizBot.',
+        'The second is the username, that is, its address in Telegram. A bot’s username usually ends with the word “bot”. Here: KodiQuizBot.'),
       L3("Uchinchisi: bot bilan yozishmani START tugmasi bilan boshlaysiz. Odamga yozganda bunday tugma bo'lmaydi.",
         'Третья: переписка с ботом начинается с кнопки START. Когда пишешь человеку, такой кнопки нет.',
         'The third: a chat with a bot starts with the START button. When you write to a person, there’s no such button.'),
@@ -7132,12 +7132,12 @@ const C = {
       { q: L3("Har kuni bitta inglizcha so'z yodlamoqchisiz", 'Хочешь каждый день учить одно английское слово', 'You want to learn one English word every day'), a: 'eng', opts: ['quiz', 'qr', 'eng'] }
     ],
     no: {
-      quiz: L3("Oz qoldi! Viktorina boti savol beradi va ball hisoblaydi. Bu ishga boshqa bot kerak.", 'Почти! Бот-викторина задаёт вопросы и считает баллы. Для этого дела нужен другой бот.', 'Almost! A quiz bot asks questions and counts points. This job needs a different bot.'),
-      conv: L3("Oz qoldi! Konvertor bot fayl turini o'zgartiradi. Bu ishga boshqa bot kerak.", 'Почти! Бот-конвертер меняет тип файла. Для этого дела нужен другой бот.', 'Almost! A converter bot changes a file’s type. This job needs a different bot.'),
-      stik: L3("Oz qoldi! Stiker boti rasmdan stiker yasaydi. Bu ishga boshqa bot kerak.", 'Почти! Бот стикеров делает стикер из фото. Для этого дела нужен другой бот.', 'Almost! A sticker bot makes stickers from photos. This job needs a different bot.'),
-      qr: L3("Oz qoldi! QR bot havolani QR-kodga aylantiradi. Bu ishga boshqa bot kerak.", 'Почти! QR-бот превращает ссылку в QR-код. Для этого дела нужен другой бот.', 'Almost! A QR bot turns a link into a QR code. This job needs a different bot.'),
-      eng: L3("Oz qoldi! Ingliz tili boti so'z o'rgatadi. Bu ishga boshqa bot kerak.", 'Почти! Бот английского учит словам. Для этого дела нужен другой бот.', 'Almost! An English bot teaches words. This job needs a different bot.'),
-      ai: L3("Oz qoldi! Sun'iy intellekt boti savolga javob yozadi. Bu ishga boshqa bot kerak.", 'Почти! Бот с ИИ пишет ответы на вопросы. Для этого дела нужен другой бот.', 'Almost! An AI bot writes answers to questions. This job needs a different bot.')
+      quiz: L3("Unday emas: viktorina boti savol beradi va ball hisoblaydi. Bu ishga boshqa bot kerak.", 'Не так: бот-викторина задаёт вопросы и считает баллы. Для этого дела нужен другой бот.', 'Not quite: a quiz bot asks questions and counts points. This job needs a different bot.'),
+      conv: L3("Gap shunda: konvertor bot fayl turini o'zgartiradi. Bu ishga boshqa bot kerak.", 'Дело в том, что бот-конвертер меняет тип файла. Для этого дела нужен другой бот.', 'The thing is, a converter bot changes a file’s type. This job needs a different bot.'),
+      stik: L3("Shoshilmang! Stiker boti rasmdan stiker yasaydi. Bu ishga boshqa bot kerak.", 'Не спеши! Бот стикеров делает стикер из фото. Для этого дела нужен другой бот.', 'Not so fast! A sticker bot makes stickers from photos. This job needs a different bot.'),
+      qr: L3("Bu safar adashdingiz! QR bot havolani QR-kodga aylantiradi. Bu ishga boshqa bot kerak.", 'В этот раз мимо! QR-бот превращает ссылку в QR-код. Для этого дела нужен другой бот.', 'Missed this time! A QR bot turns a link into a QR code. This job needs a different bot.'),
+      eng: L3("Hechqisi yo'q! Ingliz tili boti so'z o'rgatadi. Bu ishga boshqa bot kerak.", 'Ничего страшного! Бот английского учит словам. Для этого дела нужен другой бот.', 'No worries! An English bot teaches words. This job needs a different bot.'),
+      ai: L3("Diqqat qiling: sun'iy intellekt boti savolga javob yozadi. Bu ishga boshqa bot kerak.", 'Обрати внимание: бот с ИИ пишет ответы на вопросы. Для этого дела нужен другой бот.', 'Look closely: an AI bot writes answers to questions. This job needs a different bot.')
     },
     right: [L3("To'g'ri!", 'Верно!', 'Right!'), L3("Barakalla!", 'Молодец!', 'Well done!'), L3("Zo'r!", 'Здорово!', 'Awesome!'), L3("Ajoyib, hammasini topdingiz!", 'Отлично, всё правильно!', 'Great, all correct!')]
   },
@@ -8952,7 +8952,8 @@ function useKzLadder(active) {
   const reset = useCallback(() => { setLv(0); asked.current = 0; }, []);
   // clear — новая ступень с нуля (следующий раунд), счёт подсказок для журнала остаётся
   const clear = useCallback(() => setLv(0), []);
-  return { lv, bump, reset, clear, asked };
+  // n — номер нажатия лампочки: по нему экран снова открывает закрытую подсказку (невидимый хвост текста)
+  return { lv, bump, reset, clear, asked, n: pulse };
 }
 const hintAt = (lv, hints) => (lv > 0 && hints && hints[lv - 1] ? hints[lv - 1] : null);
 const navOf = (p, canGo) => <><BackBtn onPrev={p.prev} /><NextBtn disabled={!canGo} onClick={p.next} /></>;
@@ -9398,6 +9399,20 @@ function tgReply(bot, text, pick) {
 }
 
 // Чат: сообщения, отправка от ученика и ответ бота через миг.
+// Телефон и ссылка в тексте ученика (22.12.2026): цена и дата — не телефон; номер с точками — телефон.
+const tgHasPhone = (v) => {
+  const s = String(v)
+    .replace(/\b\d{4}([.\/-])\d{1,2}\1\d{1,2}\b/g, ' | ')
+    .replace(/\b\d{1,2}([.\/ -])\d{1,2}\1(19|20)\d{2}\b/g, ' | ')
+    .replace(/(^|[^\d+])\d{1,3}([ .,\u00a0]\d{3})+(?=\s*(so.?m|сум|sum|uzs|\$|доллар|dollar))/gi, '$1 | ');
+  return (s.match(/\+?\(?\d[\d\s().-]*\d/g) || []).some((x) => {
+    const n = x.replace(/\D/g, '').length;
+    if (x.charAt(0) === '+') return n >= 7;
+    return (n >= 9 && n <= 15) || /^\d{3}[\s.-]\d{2}[\s.-]\d{2}$/.test(x);
+  });
+};
+const tgHasLink = (v) => /https?:\/\/|www\.|\b(t|telegram)\.me\b|@[A-Za-z0-9_]{4,}|[a-z0-9-]+\.(uz|com|ru|net|org|io|app|info|online|site|link|xyz|ly|gg|tv|kz|club|shop)(?![a-z'’])/i.test(String(v));
+
 function useChat(bot, init) {
   const pick = usePick();
   const [msgs, setMsgs] = useState(init || []);
@@ -13806,5 +13821,14 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 /* Ноутбук (21.12.2026): колонка задания не уже 440 px — иначе узкий чат друга обрезал надписи (урок 6, вступление). */
 @media (min-width: 761px) {
   .r28 .tg-sheet .kz-scene.tg-quiz { grid-template-columns: minmax(min(440px, 100%), auto); }
+}
+@media (min-width: 761px) {
+  .r28 .tg-sheet .kz-scene.tg-quiz > .tg-mini.tg-mini { max-width: none; width: auto; }
+}
+/* 22.12.2026: низкий ноутбук — итог с шестью правилами помещается целиком */
+@media (min-width: 760px) and (max-height: 700px) {
+  .r28 .tg-end .tg-rules .tg-r { padding-top: 5px; padding-bottom: 5px; }
+  .r28 .tg-end .tg-rules .tg-rl { gap: 4px; }
+  .r28 .tg-sheet .kz-scene.tg-end { gap: 8px; }
 }
 `;

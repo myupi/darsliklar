@@ -3,7 +3,7 @@
 // Решение — docs/resheniya-tg/urok-03/reshenie.md. Manybot говорит по-английски, под сообщением — перевод.
 // =============================================================================
 
-const fillT = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] !== undefined ? v[k] : m));
+const fillT = (s, v) => (s && typeof s === 'object' ? s : String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] !== undefined ? v[k] : m)));
 const mm = (key, vars) => ({ k: key, text: fillT(M[key].text, vars), tr: M[key].tr });
 const mmsg = (key, vars, id) => ({ id: id, from: 'bot', text: fillT(M[key].text, vars), tr: M[key].tr, old: true });
 const sayTo = (chat, mine, reply, cb, ms) => { chat.push({ from: 'me', text: mine }); sfx('tap', true); chat.botSay(reply, cb, ms); };
@@ -184,6 +184,7 @@ function S4({ p }) {
 // =============================================================================
 const S5_BASE = S4_BASE;
 function S5({ p }) {
+  const pick = usePick();
   const c = C.s5;
   const R0 = useChatRounds({ id: 's5', type: 'send-token', c, total: 1 });
   const chat = useChat(MANY, R0.solved ? S5_BASE().concat([{ id: 9, from: 'me', text: TOKEN_M, old: true }, mmsg('askDesc', { u: KODI_U }, 10)]) : S5_BASE());
@@ -201,7 +202,7 @@ function S5({ p }) {
           <TgPhone bot={MANY} msgs={chat.msgs} />
           <div className="tg-side">
             <div className="tg-chips is-col" translate="no">
-              {c.rounds[0].opts.map((o) => <button key={o.k} type="button" data-v={o.k} className="tg-chip is-u" disabled={!R0.live} onClick={() => send(o)}>{o.k === 'token' ? TOKEN_M : o.t}</button>)}
+              {c.rounds[0].opts.map((o) => <button key={o.k} type="button" data-v={o.k} className="tg-chip is-u" disabled={!R0.live} onClick={() => send(o)}>{o.k === 'token' ? TOKEN_M : typeof o.t === 'object' ? pick(o.t) : o.t}</button>)}
             </div>
           </div>
         </div>
@@ -214,7 +215,7 @@ function S5({ p }) {
 // S6. ПОКАЗ «ПАНЕЛЬ ХОЗЯИНА» — свой бот узнаёт хозяина и показывает кнопки; друг видит обычного бота.
 // =============================================================================
 const OWNER_MSGS = [{ id: 1, from: 'me', text: '/start', old: true }, mmsg('owner', null, 2)];
-const FRIEND_MSGS = [{ from: 'me', text: '/start' }, { from: 'bot', text: HELLO }];
+const FRIEND_MSGS = [{ from: 'me', text: '/start' }, { from: 'bot', text: M.owner.text }];
 function S6({ p }) {
   const c = C.s6;
   const [rec, put] = useRec('s6');

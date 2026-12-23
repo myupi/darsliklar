@@ -934,8 +934,8 @@ const TQ_CSS = `
 // Тема: Custom Commands → Create Command → название → ответ → Save; название — латиница, цифры, _; ответ — текст, картинка,
 // ссылка; бот отвечает только на точную команду. Слова Manybot — настоящие (сверено вживую 16.12.2026). Верные ответы: B, A, D, A, D.
 const SLUG = 'konstruktor';
-const TQ_RB = { name: 'Robot klubi', pic: 'robot' };
-const TQ_FR = { name: 'Robot klubi', pic: 'robot', sub: { uz: "do'stingiz ko'radi", ru: 'видит друг', en: 'your friend sees' } };
+const TQ_RB = { name: { uz: 'Robot klubi', ru: 'Робот-клуб', en: 'Robot Club' }, pic: 'robot' };
+const TQ_FR = { name: { uz: 'Robot klubi', ru: 'Робот-клуб', en: 'Robot Club' }, pic: 'robot', sub: { uz: "do'stingiz ko'radi", ru: 'видит друг', en: 'your friend sees' } };
 const TQ_R6 = [['/narx', { uz: "kurs narxi", ru: 'цена курса', en: 'course price' }], ['/jadval', { uz: 'darslar vaqti', ru: 'время занятий', en: 'class times' }], ['/manzil', { uz: 'rasm: xarita', ru: 'картинка: карта', en: 'picture: map' }]];
 const QS = [
   { id: 'telegram-03q2t1', target: 'telegram-03q2', ptype: 'Telegram', hl: { kb: true }, tag: 'create-path', correct: 1,
@@ -961,7 +961,7 @@ const QS = [
     en: { ctx: "You tapped Create Command.", q: "Which command name will Manybot accept?",
       ok: 'Yes! Only Latin letters, digits and an underscore. Words are joined with an underscore.', hint: 'What does Manybot say: which characters are allowed? Are a space and a hyphen among them?', alt: 'Manybot asks for the command name' } },
   { id: 'telegram-03q2t3', target: 'telegram-03q2', ptype: 'Telegram', hl: { m: [0, 2] }, tag: 'reply-kinds', correct: 3,
-    chat: Object.assign({}, TQ_FR, { msgs: [{ me: true, t: '/manzil' }, { t: '___', real: { pic: 'map' } }, { me: true, t: '/sayt' }, { t: '___', real: { t: { uz: "Yozilish sahifasi:", ru: 'Страница записи:', en: 'Sign-up page:' }, link: 'https://junior-it.uz/robot' } }] }),
+    chat: Object.assign({}, TQ_FR, { msgs: [{ me: true, t: '/manzil' }, { t: '___', real: { pic: 'map' } }, { me: true, t: '/sayt' }, { t: '___', real: { t: { uz: "Yozilish sahifasi:", ru: 'Страница записи:', en: 'Sign-up page:' }, link: 'https://junior-it.uz' } }] }),
     uz: { ctx: "Do'stingiz /manzil va /sayt yozdi, javoblar yashirin.", q: "Konstruktorda buyruq javobiga nima qo'yish mumkin?",
       opts: ["Faqat matn: rasm qo'yish uchun dasturchi kerak", "Faqat matn va havola, rasm qo'yib bo'lmaydi", "Faqat bitta rasm, unga matn yozib bo'lmaydi", "Matn, rasm va havolani, kod yozmasdan"],
       ok: "To'g'ri! /manzil xarita rasmini, /sayt esa havolani yuboradi. Kod yozmadik.", hint: "Darsda /manzil va /sayt buyruqlari nima yuborgan edi?", alt: "Ikki buyruq, javoblar yashirin" },
@@ -979,7 +979,7 @@ const QS = [
       ok: "Topdingiz! /narxx bilan /narx bir xil emas. Bot so'zni harfma-harf solishtiradi.", hint: "Xabarni qoidalardagi buyruq bilan harfma-harf solishtiring.", alt: "Do'st buyruq yozdi, javob yo'q" },
     ru: { ctx: "Друг сам написал команду, рядом — правила бота.", q: "Почему бот молчит на /narxx?",
       opts: ["Лишняя буква: нужна точная команда", "Бот устал от множества сообщений друга", "Командами может пользоваться только хозяин", "Команду надо было писать большими буквами"],
-      ok: 'Нашёл! /narxx и /narx — не одно и то же. Бот сравнивает слово по буквам.', hint: 'Сравни сообщение с командой из правил по буквам.', alt: 'Друг написал команду, ответа нет' },
+      ok: 'Верно подмечено! /narxx и /narx — не одно и то же. Бот сравнивает слово по буквам.', hint: 'Сравни сообщение с командой из правил по буквам.', alt: 'Друг написал команду, ответа нет' },
     en: { ctx: "A friend typed the command; the bot rules are next to it.", q: "Why is the bot silent after /narxx?",
       opts: ["An extra letter: it needs the exact command", "The bot got tired of the friend’s many messages", "Only the owner can use the commands", "The command had to be in capital letters"],
       ok: 'Found it! /narxx and /narx are not the same. The bot compares the word letter by letter.', hint: 'Compare the message with the command in the rules, letter by letter.', alt: 'A friend wrote a command, no answer' } },

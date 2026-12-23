@@ -6916,11 +6916,11 @@ const L3 = (uz, ru, en) => ({ uz: uz, ru: ru, en: en });
 // Ответы Manybot в чате хозяина — по-английски, под ними перевод (tr; в английском уроке пустой). Manybot вживую не сверен.
 
 const KODI_U = 'RobotKlubiUz_bot';
-const KLUB = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6', pic: 'robot', uname: '@' + KODI_U };
-const FRIEND = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6' };
+const KLUB = { name: L3('Robot klubi', 'Робот-клуб', 'Robot Club'), ini: 'RK', col: '#7B5CD6', pic: 'robot', uname: '@' + KODI_U };
+const FRIEND = { name: L3('Robot klubi', 'Робот-клуб', 'Robot Club'), ini: 'RK', col: '#7B5CD6' };
 
 const M = {
-  owner: { text: "Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Подписка на бота Robot klubi оформлена.', '') },
+  owner: { text: L3("Congratulations! You subscribed to Robot klubi.\n\nUse /off to pause your subscription.", 'Congratulations! You subscribed to Робот-клуб.\n\nUse /off to pause your subscription.', 'Congratulations! You subscribed to Robot Club.\n\nUse /off to pause your subscription.'), tr: L3("Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", 'Поздравляем! Подписка на бота Робот-клуб оформлена.', '') },
   cmdMenu: { text: "You can create custom commands that your bot will reply to with predefined messages. Use the menu below to create new custom commands, change the look of the bot's menu or select a command to edit it.", tr: L3("Bu yerda o'z buyruqlaringizni yaratasiz: bot ularga tayyor javob beradi. Pastdagi tugmalar bilan yangi buyruq yaratish, bot menyusini sozlash yoki buyruqni tahrirlash mumkin.", 'Здесь ты создаёшь свои команды: бот отвечает на них готовыми сообщениями. Кнопками внизу можно создать команду, настроить меню бота или изменить команду.', '') },
   askName: { text: "Enter the command name. Please use only latin letters, numbers and '_'.\n\nSome examples:\n/website\n/pricelist\n/contacts", tr: L3("Buyruq nomini yozing. Faqat lotin harflari, raqam va pastki chiziq.", 'Напиши название команды. Только латинские буквы, цифры и подчёркивание.', '') },
   badName: { text: "Please use only latin letters, numbers and '_'.", tr: L3("Faqat lotin harflari, raqam va pastki chiziqdan foydalaning.", 'Используй только латинские буквы, цифры и подчёркивание.', '') },
@@ -6934,9 +6934,8 @@ const CMD_KB = [{ k: 'create', label: 'Create Command', tr: L3('Buyruq yaratish'
 
 // Ответы бота Коди (их получает друг) и строки правил.
 const NARX = L3("Kurs narxi: oyiga 300 000 so'm. Birinchi dars bepul!", 'Цена курса: 300 000 сумов в месяц. Первое занятие бесплатно!', 'Course price: 300,000 sum a month. The first class is free!');
-const MANZIL = L3("Klub manzili: Chilonzor, 9-mavze. Xaritada belgilab qo'ydik.", 'Адрес клуба: Чиланзар, 9-й квартал. Отметили на карте.', 'Club address: Chilonzor, block 9. We marked it on the map.');
 const SAYT = L3("Ro'yxatdan o'tish sahifasi:", 'Страница записи:', 'Sign-up page:');
-const SAYT_LINK = 'https://robotklub.uz/royxat';
+const SAYT_LINK = 'https://junior-it.uz';
 const SHORT = {
   narx: L3("oyiga 300 000 so'm", '300 000 сумов в месяц', '300,000 sum a month'),
   manzil: L3('rasm: xarita', 'картинка: карта', 'picture: a map'),
@@ -6949,7 +6948,7 @@ const UI = {
   done: L3('Tayyor', 'Готово', 'Done'),
   finish: L3('Darsni tugatish', 'Завершить урок', 'Finish the lesson'),
   nextLesson: L3('Keyingi dars', 'Следующий урок', 'Next lesson'),
-  next: L3('Sayt tugmasi va menyu', 'Кнопка с сайтом и меню', 'A website button and the menu'),
+  next: L3("O'z saytini ochadigan tugma", 'Кнопка, которая открывает свой сайт', 'A button that opens your own website'),
   botSub: L3('bot', 'бот', 'bot'),
   aboutT: L3('Bu bot nima qila oladi?', 'Что умеет этот бот?', 'What can this bot do?'),
   aboutL: L3('bot haqida', 'о боте', 'about'),
@@ -8951,7 +8950,8 @@ function useKzLadder(active) {
   const reset = useCallback(() => { setLv(0); asked.current = 0; }, []);
   // clear — новая ступень с нуля (следующий раунд), счёт подсказок для журнала остаётся
   const clear = useCallback(() => setLv(0), []);
-  return { lv, bump, reset, clear, asked };
+  // n — номер нажатия лампочки: по нему экран снова открывает закрытую подсказку (невидимый хвост текста)
+  return { lv, bump, reset, clear, asked, n: pulse };
 }
 const hintAt = (lv, hints) => (lv > 0 && hints && hints[lv - 1] ? hints[lv - 1] : null);
 const navOf = (p, canGo) => <><BackBtn onPrev={p.prev} /><NextBtn disabled={!canGo} onClick={p.next} /></>;
@@ -9397,6 +9397,20 @@ function tgReply(bot, text, pick) {
 }
 
 // Чат: сообщения, отправка от ученика и ответ бота через миг.
+// Телефон и ссылка в тексте ученика (22.12.2026): цена и дата — не телефон; номер с точками — телефон.
+const tgHasPhone = (v) => {
+  const s = String(v)
+    .replace(/\b\d{4}([.\/-])\d{1,2}\1\d{1,2}\b/g, ' | ')
+    .replace(/\b\d{1,2}([.\/ -])\d{1,2}\1(19|20)\d{2}\b/g, ' | ')
+    .replace(/(^|[^\d+])\d{1,3}([ .,\u00a0]\d{3})+(?=\s*(so.?m|сум|sum|uzs|\$|доллар|dollar))/gi, '$1 | ');
+  return (s.match(/\+?\(?\d[\d\s().-]*\d/g) || []).some((x) => {
+    const n = x.replace(/\D/g, '').length;
+    if (x.charAt(0) === '+') return n >= 7;
+    return (n >= 9 && n <= 15) || /^\d{3}[\s.-]\d{2}[\s.-]\d{2}$/.test(x);
+  });
+};
+const tgHasLink = (v) => /https?:\/\/|www\.|\b(t|telegram)\.me\b|@[A-Za-z0-9_]{4,}|[a-z0-9-]+\.(uz|com|ru|net|org|io|app|info|online|site|link|xyz|ly|gg|tv|kz|club|shop)(?![a-z'’])/i.test(String(v));
+
 function useChat(bot, init) {
   const pick = usePick();
   const [msgs, setMsgs] = useState(init || []);
@@ -9797,7 +9811,7 @@ function RDots({ n, r, ok }) {
 // Решение — docs/resheniya-tg/urok-03/reshenie.md. Слева чат хозяина с ботом (панель Manybot), справа — правила и чат друга.
 // =============================================================================
 
-const fillT = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] !== undefined ? v[k] : m));
+const fillT = (s, v) => (s && typeof s === 'object' ? s : String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] !== undefined ? v[k] : m)));
 const mm = (key, vars) => ({ k: key, text: fillT(M[key].text, vars), tr: M[key].tr });
 const mmsg = (key, vars, id) => ({ id: id, from: 'bot', text: fillT(M[key].text, vars), tr: M[key].tr, old: true });
 const sayTo = (chat, mine, reply, cb, ms) => { chat.push({ from: 'me', text: mine }); sfx('tap', true); chat.botSay(reply, cb, ms); };
@@ -9879,16 +9893,14 @@ function S1({ p }) {
   const [friend, setFriend] = useState(solved ? [{ from: 'me', text: '/narx' }, { from: 'bot', text: NARX }] : []);
   const [speaker, say, spoken, sayNow] = useVoice([{ text: c.steps[0], pose: 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: [
-    { wait: 200 * ms1(), act: () => setHl('kb:cmds') },
-    { wait: 900 * ms1(), act: () => { setHl(null); setKb(null); sayTo(chat, 'Custom Commands', mm('cmdMenu'), () => { setKb(CMD_KB); setHl('kb:create'); }, 500); } },
-    { wait: 1700 * ms1(), act: () => { setHl(null); setKb(null); sayTo(chat, 'Create Command', mm('askName'), null, 500); } },
-    { wait: 1200 * ms1(), act: () => {} },
+    { wait: 900 * ms1(), act: () => setHl('kb:cmds') },
+    { wait: 1700 * ms1(), act: () => { setHl(null); setKb(null); sayTo(chat, 'Custom Commands', mm('cmdMenu'), () => { setKb(CMD_KB); setHl('kb:create'); }, 500); } },
+    { wait: 1300 * ms1(), act: () => { setHl(null); setKb(null); sayTo(chat, 'Create Command', mm('askName'), null, 500); } },
     { say: [{ text: c.steps[1], pose: 'point' }] },
-    { wait: 300 * ms1(), act: () => sayTo(chat, '/narx', mm('askReply', { c: '/narx' }), null, 500) },
-    { wait: 1400 * ms1(), act: () => { chat.push({ from: 'me', text: pick(NARX) }); sfx('tap', true); withSave(chat, '/narx', () => { sfx('ok', true); setRules(['narx']); }); } },
-    { wait: 3300 * ms1(), act: () => {} },
+    { wait: 1300 * ms1(), act: () => sayTo(chat, '/narx', mm('askReply', { c: '/narx' }), null, 500) },
+    { wait: 2500 * ms1(), act: () => { chat.push({ from: 'me', text: pick(NARX) }); sfx('tap', true); withSave(chat, '/narx', () => { sfx('ok', true); setRules(['narx']); }); } },
     { say: [{ text: c.steps[2], pose: 'smile' }] },
-    { wait: 300 * ms1(), act: () => { sfx('tap', true); setFriend([{ from: 'me', text: '/narx', born: true }]); } },
+    { wait: 800 * ms1(), act: () => { sfx('tap', true); setFriend([{ from: 'me', text: '/narx', born: true }]); } },
     { wait: 900 * ms1(), act: () => { sfx('pop', true); setFriend((f) => f.concat([{ from: 'bot', text: NARX, born: true }])); } },
     { say: [{ text: c.steps[3], pose: 'smile' }] },
     { act: () => put({ done: true }) }
@@ -10030,23 +10042,22 @@ function S4({ p }) {
   const chat = useChat(OWNER_BOT, AT_MENU());
   const [rules, setRules] = useState(solved ? ['narx', 'manzil', 'sayt'] : ['narx']);
   const [born, setBorn] = useState(null);
-  const F_DONE = [{ from: 'me', text: '/manzil' }, { from: 'bot', pic: 'map' }, { from: 'bot', text: MANZIL }, { from: 'me', text: '/sayt' }, { from: 'bot', text: SAYT, link: SAYT_LINK }];
+  const F_DONE = [{ from: 'me', text: '/sayt' }, { from: 'bot', text: SAYT, link: SAYT_LINK }];
   const [friend, setFriend] = useState(solved ? F_DONE : []);
   const addF = (list) => setFriend((f) => f.concat(list.map((m) => Object.assign({ born: true }, m))));
   const [speaker, say, spoken, sayNow] = useVoice([{ text: c.steps[0], pose: 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: [
-    { wait: 300 * ms1(), act: () => sayTo(chat, 'Create Command', mm('askName'), null, 400) },
+    { wait: 1100 * ms1(), act: () => sayTo(chat, 'Create Command', mm('askName'), null, 400) },
     { wait: 1100 * ms1(), act: () => sayTo(chat, '/manzil', mm('askReply', { c: '/manzil' }), null, 400) },
-    { wait: 1200 * ms1(), act: () => { chat.push({ from: 'me', pic: 'map' }); sfx('tap', true); withSave(chat, '/manzil', () => { sfx('ok', true); setRules((r) => r.concat(['manzil'])); setBorn('manzil'); }); } },
-    { wait: 3400 * ms1(), act: () => addF([{ from: 'me', text: '/manzil' }]) },
-    { wait: 800 * ms1(), act: () => { sfx('pop', true); addF([{ from: 'bot', pic: 'map' }, { from: 'bot', text: MANZIL }]); } },
+    { wait: 2300 * ms1(), act: () => { chat.push({ from: 'me', pic: 'map' }); sfx('tap', true); withSave(chat, '/manzil', () => { sfx('ok', true); setRules((r) => r.concat(['manzil'])); setBorn('manzil'); }); } },
+    { wait: 800 * ms1(), act: () => addF([{ from: 'me', text: '/manzil' }]) },
+    { wait: 800 * ms1(), act: () => { sfx('pop', true); addF([{ from: 'bot', pic: 'map' }]); } },
     { say: [{ text: c.steps[1], pose: 'smile' }] },
-    { wait: 300 * ms1(), act: () => sayTo(chat, 'Create Command', mm('askName'), null, 400) },
+    { wait: 1100 * ms1(), act: () => sayTo(chat, 'Create Command', mm('askName'), null, 400) },
     { wait: 1100 * ms1(), act: () => sayTo(chat, '/sayt', mm('askReply', { c: '/sayt' }), null, 400) },
-    { wait: 1000 * ms1(), act: () => {} },
     { say: [{ text: c.steps[2], pose: 'explain' }] },
-    { wait: 300 * ms1(), act: () => { chat.push({ from: 'me', text: pick(SAYT), link: SAYT_LINK }); sfx('tap', true); withSave(chat, '/sayt', () => { sfx('ok', true); setRules((r) => r.concat(['sayt'])); setBorn('sayt'); }); } },
-    { wait: 3400 * ms1(), act: () => addF([{ from: 'me', text: '/sayt' }]) },
+    { wait: 2300 * ms1(), act: () => { chat.push({ from: 'me', text: pick(SAYT), link: SAYT_LINK }); sfx('tap', true); withSave(chat, '/sayt', () => { sfx('ok', true); setRules((r) => r.concat(['sayt'])); setBorn('sayt'); }); } },
+    { wait: 800 * ms1(), act: () => setFriend([{ from: 'me', text: '/sayt', born: true }]) },
     { wait: 800 * ms1(), act: () => { sfx('pop', true); addF([{ from: 'bot', text: SAYT, link: SAYT_LINK }]); } },
     { say: [{ text: c.steps[3], pose: 'smile' }] },
     { act: () => put({ done: true }) }
@@ -13857,6 +13868,12 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 @media (min-width: 761px) {
   .r28 .tg-sheet .kz-scene.tg-quiz > .tg-mini.tg-mini { max-width: none; width: auto; }
 }
+/* 22.12.2026: низкий ноутбук — итог с шестью правилами помещается целиком */
+@media (min-width: 760px) and (max-height: 700px) {
+  .r28 .tg-end .tg-rules .tg-r { padding-top: 5px; padding-bottom: 5px; }
+  .r28 .tg-end .tg-rules .tg-rl { gap: 4px; }
+  .r28 .tg-sheet .kz-scene.tg-end { gap: 8px; }
+}
 /* ===== Курс «Telegram-бот», урок 3 «Конструктор ботов» (15.12.2026) — цепочка, копия токена, системная строка ===== */
 .r28 .tg-m.is-sys { align-self: center; max-width: 100%; }
 .r28 .tg-m.is-sys .tg-bub { background: rgba(31, 36, 51, .28); color: #fff; box-shadow: none; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; font-style: italic; }
@@ -13947,5 +13964,22 @@ html:has(.b-stage), body:has(.b-stage) { background: #FFFFFF; }
 /* QA 15.12.2026: при открытой панели «Barakalla» / ошибки чат хозяина ниже — главное (чат друга) остаётся видно */
 @media (max-width: 759px) and (max-height: 760px) {
   .r28.has-sheet .kz-scene.tg-own > .tg-ph { min-height: 120px; }
+}
+/* 22.12.2026: маленький телефон, «Почему бот молчит?» и «Ответит ли бот?» — вопрос и варианты не уходят под панель ошибки */
+@media (max-width: 759px) {
+  .r28 .tg-why .tg-opts:not(.is-col) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 759px) and (max-height: 760px) {
+  .r28 .tg-sheet .kz-scene.tg-why { gap: 8px; }
+  .r28 .tg-why .tg-qk.is-tf { min-height: 48px; padding: 6px; }
+  .r28 .tg-why .tg-opts.is-col { gap: 5px; }
+  .r28 .tg-why .tg-opts.is-col .tg-opt { min-height: 36px; padding: 5px 10px; font-size: 13.5px; }
+  .r28 .tg-why .tg-rules .tg-rules-h { display: none; }
+  .r28 .tg-why .tg-rules { padding: 6px 8px; }
+  .r28 .tg-why .tg-rules .tg-rl { gap: 3px; }
+  .r28 .tg-why .tg-rules .tg-r { padding: 4px 8px; }
+  .r28 .tg-why .tg-mini-h { padding: 4px 10px; }
+  .r28 .tg-why .tg-mini.is-big .tg-mini-b { padding: 6px 8px; }
+  .r28.has-sheet .tg-why > .tg-qdots { display: none; }
 }
 `;

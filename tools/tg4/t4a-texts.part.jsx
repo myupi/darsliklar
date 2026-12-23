@@ -8,10 +8,12 @@ const KODI_CMDS = [
   { k: 'narx', cmd: '/narx', desc: L3('Kurs narxlari', 'Цены курсов', 'Course prices') },
   { k: 'manzil', cmd: '/manzil', desc: L3('Klub manzili', 'Адрес клуба', 'Club address') }
 ];
-const KLUB = { name: 'Robot klubi', ini: 'RK', col: '#7B5CD6', pic: 'robot', uname: '@' + KODI_U, desc: '' };
-const SITE_URL = 'https://junior-it.uz/robot';
+const KLUB = { name: L3('Robot klubi', 'Робот-клуб', 'Robot Club'), ini: 'RK', col: '#7B5CD6', pic: 'robot', uname: '@' + KODI_U, desc: '' };
+const SITE_URL = 'https://junior-it.uz';
 const SITE = { url: SITE_URL, name: L3('Robot klubi', 'Робот-клуб', 'Robot Club') };
 const BTN_T = L3('Sayt', 'Сайт', 'Website');
+// Ответ на /narx бот выучил в уроке 6 — приветствия мы ему не настраивали.
+const NARX = L3("Kurs narxi: oyiga 300 000 so'm. Birinchi dars bepul!", 'Цена курса: 300 000 сумов в месяц. Первое занятие бесплатно!', 'Course price: 300,000 sum a month. The first class is free!');
 
 const F = {
   pick: { text: "Choose a bot to change the menu button.", tr: L3("Qaysi botning menyu tugmasini o'zgartiramiz? Tanlang.", 'У какого бота меняем кнопку меню? Выбери.', '') },
@@ -106,7 +108,7 @@ const C = {
     ask: L3("BotFather qabul qiladigan havolani tanlang", 'Выбери ссылку, которую примет BotFather', 'Pick a link BotFather will accept'),
     askDone: L3("Havola https bilan boshlanadi", 'Ссылка начинается с https', 'The link starts with https'),
     rounds: [
-      { opts: [{ k: 'noHttps', t: 'junior-it.uz/robot' }, { k: 'ok', t: 'https://junior-it.uz/robot' }, { k: 'uname', t: '@RobotKlubiUz_bot' }] },
+      { opts: [{ k: 'noHttps', t: 'junior-it.uz' }, { k: 'ok', t: 'https://junior-it.uz' }, { k: 'uname', t: '@RobotKlubiUz_bot' }] },
       { opts: [{ k: 'ok', t: 'https://kodi.github.io/klub' }, { k: 'http', t: 'http://kodi.github.io/klub' }, { k: 'space', t: 'https://kodi.github.io/ klub' }] },
       { opts: [{ k: 'cmd', t: '/sayt' }, { k: 'typo', t: 'htps://robotklub.vercel.app' }, { k: 'ok', t: 'https://robotklub.vercel.app' }] }
     ],

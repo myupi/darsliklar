@@ -218,7 +218,8 @@ function S4({ p }) {
     if (!v || busy || !canTap || solved) return;
     const ok = v.length >= 15 && /\S\s+\S/.test(v);
     if (!ok) { T.miss(c.no.short, sayNow); return; }
-    if (/\+?\d[\d\s()-]{6,}\d/.test(v)) { T.miss(c.no.phone, sayNow); return; }   // 21.12.2026: телефон в описании — нет (Б-3)
+    if (tgHasPhone(v)) { T.miss(c.no.phone, sayNow); return; }   // 21.12.2026: телефон в описании — нет (Б-3)
+    if (tgHasLink(v)) { T.miss(c.no.link, sayNow); return; }
     setVal(''); setBusy(true);
     sayTo(chat, v, fm('descOk'), () => {
       setBusy(false); T.hit(); sfx('ok', true); setDesc(v);
@@ -328,14 +329,12 @@ function S6({ p }) {
   const [open, setOpen] = useState(solved);
   const [speaker, say, spoken, sayNow] = useVoice([{ text: c.steps[0], pose: 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: [
-    { wait: 300 * ms1(), act: () => sayTo(chat, '/setcommands', pickMsg('cmd'), null, 500) },
-    { wait: 1400 * ms1(), act: () => pressPick(chat, ref.current, fm('cmdAsk')) },
-    { wait: 1000 * ms1(), act: () => {} },
+    { wait: 1400 * ms1(), act: () => sayTo(chat, '/setcommands', pickMsg('cmd'), null, 500) },
+    { wait: 1300 * ms1(), act: () => pressPick(chat, ref.current, fm('cmdAsk')) },
     { say: [{ text: c.steps[1], pose: 'point' }] },
-    { wait: 300 * ms1(), act: () => {} },
     { say: [{ text: c.steps[2], pose: 'explain' }] },
-    { wait: 300 * ms1(), act: () => sayTo(chat, pick(CMDS_TEXT), fm('cmdOk'), () => { sfx('ok', true); setMenu(true); }, 600) },
-    { wait: 1500 * ms1(), act: () => setOpen(true) },
+    { wait: 1400 * ms1(), act: () => sayTo(chat, pick(CMDS_TEXT), fm('cmdOk'), () => { sfx('ok', true); setMenu(true); }, 600) },
+    { wait: 500 * ms1(), act: () => setOpen(true) },
     { say: [{ text: c.steps[3], pose: 'smile' }] },
     { act: () => put({ done: true }) }
   ] });
@@ -359,6 +358,7 @@ function S6({ p }) {
 // =============================================================================
 const S7_BASE = () => askBase('/setcommands', 'cmd', 'cmdAsk');
 function S7({ p }) {
+  const pick = usePick();
   const c = C.s7;
   const R0 = useChatRounds({ id: 's7', type: 'command-line', c, total: c.rounds.length });
   const chat = useChat(FATHER, S7_BASE());
@@ -378,7 +378,7 @@ function S7({ p }) {
           <div className="tg-side">
             <RDots n={c.rounds.length} r={R0.r} ok={R0.okR} />
             <div className="tg-chips is-col" translate="no">
-              {R.opts.map((o) => <button key={R0.r + o.k} type="button" data-v={o.k} className="tg-chip is-u" disabled={!R0.live} onClick={() => send(o)}>{o.t}</button>)}
+              {R.opts.map((o) => <button key={R0.r + o.k} type="button" data-v={o.k} className="tg-chip is-u" disabled={!R0.live} onClick={() => send(o)}>{typeof o.t === 'object' ? pick(o.t) : o.t}</button>)}
             </div>
           </div>
         </div>

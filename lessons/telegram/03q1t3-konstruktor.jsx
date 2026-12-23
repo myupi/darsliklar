@@ -934,7 +934,7 @@ const TQ_CSS = `
 // Тема: BotFather — тело, конструктор — мозг; Manybot подключается через /addbot и токен; панель хозяина видит только хозяин;
 // кнопки панели. Слова Manybot — настоящие (сверено вживую 16.12.2026). Верные ответы: A, B, B, D, C.
 const SLUG = 'konstruktor';
-const TQ_RB = { name: 'Robot klubi', pic: 'robot' };
+const TQ_RB = { name: { uz: 'Robot klubi', ru: 'Робот-клуб', en: 'Robot Club' }, pic: 'robot' };
 const TQ_MB = { name: 'Manybot', ini: 'MB', col: '#5B8DEF' };
 const TQ_PANEL = [['Send New Post to Subscribers', 'Custom Commands'], ['Form Replies', 'Settings']];
 const QS = [
@@ -974,15 +974,15 @@ const QS = [
       opts: ['In BotFather, with /setcommands', 'In the builder, in Custom Commands', 'In Telegram settings, through the bot description', 'In every subscriber’s own chat'],
       ok: 'Right! Replies are written in the builder. BotFather creates the bot and changes its look.', hint: 'Can BotFather answer? Who gives the bot a brain?', alt: 'Task: an answer to the /narx command' } },
   { id: 'telegram-03q1t4', target: 'telegram-03q1', ptype: 'Telegram', hl: { kb: true }, tag: 'panel-owner', correct: 3,
-    chat: Object.assign({}, TQ_RB, { sub: { uz: 'Siz — egasi', ru: 'Ты — хозяин', en: 'You are the owner' }, msgs: [{ t: 'Congratulations! You subscribed to Robot klubi.', tr: { uz: "Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", ru: 'Поздравляем! Подписка на бота Robot klubi оформлена.', en: '' } }], kb: TQ_PANEL }),
+    chat: Object.assign({}, TQ_RB, { sub: { uz: 'Siz — egasi', ru: 'Ты — хозяин', en: 'You are the owner' }, msgs: [{ t: { uz: 'Congratulations! You subscribed to Robot klubi.', ru: 'Congratulations! You subscribed to Робот-клуб.', en: 'Congratulations! You subscribed to Robot Club.' }, tr: { uz: "Tabriklaymiz! Siz Robot klubi botiga obuna bo'ldingiz.", ru: 'Поздравляем! Подписка на бота Робот-клуб оформлена.', en: '' } }], kb: TQ_PANEL }),
     uz: { ctx: "Siz botning egasisiz. Do'stingiz ham shu botni ochdi.", q: "Egasida pastda panel bor. Do'stingiz nimani ko'radi?",
-      opts: ["Xuddi shu boshqaruv panelini", "Panelni, lekin tugmalari kulrang", "Bo'sh chat: bot do'st bilan gaplashmaydi", "Oddiy botni: salom va menyu"],
+      opts: ["Xuddi shu boshqaruv panelini", "Panelni, lekin tugmalari kulrang", "Bo'sh chat: bot do'st bilan gaplashmaydi", "Oddiy botni, bu tugmalarsiz"],
       ok: "Aynan! Panelni faqat egasi ko'radi. Obunachi oddiy botni ko'radi.", hint: "Do'kon egasi omborga kira oladi. Xaridor-chi?", alt: "Egasi ko'radigan panel" },
     ru: { ctx: "Ты — хозяин бота. Друг тоже открыл этого бота.", q: "У хозяина внизу панель. Что видит друг?",
-      opts: ['Ту же панель управления', 'Панель, но кнопки серые', 'Пустой чат: бот с другом не говорит', 'Обычного бота: приветствие и меню'],
+      opts: ['Ту же панель управления', 'Панель, но кнопки серые', 'Пустой чат: бот с другом не говорит', 'Обычного бота, без этих кнопок'],
       ok: 'Именно! Панель видит только хозяин. Подписчик видит обычного бота.', hint: 'Хозяин магазина может зайти на склад. А покупатель?', alt: 'Панель, которую видит хозяин' },
     en: { ctx: "You own the bot. A friend opened it too.", q: "The owner has a panel at the bottom. What does a friend see?",
-      opts: ['The same control panel', 'The panel, but with grey buttons', 'An empty chat: the bot won’t talk to a friend', 'An ordinary bot: a greeting and a menu'],
+      opts: ['The same control panel', 'The panel, but with grey buttons', 'An empty chat: the bot won’t talk to a friend', 'An ordinary bot, without these buttons'],
       ok: 'Exactly! Only the owner sees the panel. A subscriber sees an ordinary bot.', hint: 'A shop owner can go into the storeroom. What about a customer?', alt: 'The panel the owner sees' } },
   { id: 'telegram-03q1t5', target: 'telegram-03q1', ptype: 'Telegram', tag: 'panel-post', correct: 2, mono: true,
     opts: ['Custom Commands', 'Form Replies', 'Send New Post to Subscribers', 'Settings'],

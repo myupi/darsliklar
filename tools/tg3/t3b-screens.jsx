@@ -3,7 +3,7 @@
 // Решение — docs/resheniya-tg/urok-03/reshenie.md. Слева чат хозяина с ботом (панель Manybot), справа — правила и чат друга.
 // =============================================================================
 
-const fillT = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] !== undefined ? v[k] : m));
+const fillT = (s, v) => (s && typeof s === 'object' ? s : String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] !== undefined ? v[k] : m)));
 const mm = (key, vars) => ({ k: key, text: fillT(M[key].text, vars), tr: M[key].tr });
 const mmsg = (key, vars, id) => ({ id: id, from: 'bot', text: fillT(M[key].text, vars), tr: M[key].tr, old: true });
 const sayTo = (chat, mine, reply, cb, ms) => { chat.push({ from: 'me', text: mine }); sfx('tap', true); chat.botSay(reply, cb, ms); };
@@ -85,16 +85,14 @@ function S1({ p }) {
   const [friend, setFriend] = useState(solved ? [{ from: 'me', text: '/narx' }, { from: 'bot', text: NARX }] : []);
   const [speaker, say, spoken, sayNow] = useVoice([{ text: c.steps[0], pose: 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: [
-    { wait: 200 * ms1(), act: () => setHl('kb:cmds') },
-    { wait: 900 * ms1(), act: () => { setHl(null); setKb(null); sayTo(chat, 'Custom Commands', mm('cmdMenu'), () => { setKb(CMD_KB); setHl('kb:create'); }, 500); } },
-    { wait: 1700 * ms1(), act: () => { setHl(null); setKb(null); sayTo(chat, 'Create Command', mm('askName'), null, 500); } },
-    { wait: 1200 * ms1(), act: () => {} },
+    { wait: 900 * ms1(), act: () => setHl('kb:cmds') },
+    { wait: 1700 * ms1(), act: () => { setHl(null); setKb(null); sayTo(chat, 'Custom Commands', mm('cmdMenu'), () => { setKb(CMD_KB); setHl('kb:create'); }, 500); } },
+    { wait: 1300 * ms1(), act: () => { setHl(null); setKb(null); sayTo(chat, 'Create Command', mm('askName'), null, 500); } },
     { say: [{ text: c.steps[1], pose: 'point' }] },
-    { wait: 300 * ms1(), act: () => sayTo(chat, '/narx', mm('askReply', { c: '/narx' }), null, 500) },
-    { wait: 1400 * ms1(), act: () => { chat.push({ from: 'me', text: pick(NARX) }); sfx('tap', true); withSave(chat, '/narx', () => { sfx('ok', true); setRules(['narx']); }); } },
-    { wait: 3300 * ms1(), act: () => {} },
+    { wait: 1300 * ms1(), act: () => sayTo(chat, '/narx', mm('askReply', { c: '/narx' }), null, 500) },
+    { wait: 2500 * ms1(), act: () => { chat.push({ from: 'me', text: pick(NARX) }); sfx('tap', true); withSave(chat, '/narx', () => { sfx('ok', true); setRules(['narx']); }); } },
     { say: [{ text: c.steps[2], pose: 'smile' }] },
-    { wait: 300 * ms1(), act: () => { sfx('tap', true); setFriend([{ from: 'me', text: '/narx', born: true }]); } },
+    { wait: 800 * ms1(), act: () => { sfx('tap', true); setFriend([{ from: 'me', text: '/narx', born: true }]); } },
     { wait: 900 * ms1(), act: () => { sfx('pop', true); setFriend((f) => f.concat([{ from: 'bot', text: NARX, born: true }])); } },
     { say: [{ text: c.steps[3], pose: 'smile' }] },
     { act: () => put({ done: true }) }
@@ -236,23 +234,22 @@ function S4({ p }) {
   const chat = useChat(OWNER_BOT, AT_MENU());
   const [rules, setRules] = useState(solved ? ['narx', 'manzil', 'sayt'] : ['narx']);
   const [born, setBorn] = useState(null);
-  const F_DONE = [{ from: 'me', text: '/manzil' }, { from: 'bot', pic: 'map' }, { from: 'bot', text: MANZIL }, { from: 'me', text: '/sayt' }, { from: 'bot', text: SAYT, link: SAYT_LINK }];
+  const F_DONE = [{ from: 'me', text: '/sayt' }, { from: 'bot', text: SAYT, link: SAYT_LINK }];
   const [friend, setFriend] = useState(solved ? F_DONE : []);
   const addF = (list) => setFriend((f) => f.concat(list.map((m) => Object.assign({ born: true }, m))));
   const [speaker, say, spoken, sayNow] = useVoice([{ text: c.steps[0], pose: 'explain' }]);
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: [
-    { wait: 300 * ms1(), act: () => sayTo(chat, 'Create Command', mm('askName'), null, 400) },
+    { wait: 1100 * ms1(), act: () => sayTo(chat, 'Create Command', mm('askName'), null, 400) },
     { wait: 1100 * ms1(), act: () => sayTo(chat, '/manzil', mm('askReply', { c: '/manzil' }), null, 400) },
-    { wait: 1200 * ms1(), act: () => { chat.push({ from: 'me', pic: 'map' }); sfx('tap', true); withSave(chat, '/manzil', () => { sfx('ok', true); setRules((r) => r.concat(['manzil'])); setBorn('manzil'); }); } },
-    { wait: 3400 * ms1(), act: () => addF([{ from: 'me', text: '/manzil' }]) },
-    { wait: 800 * ms1(), act: () => { sfx('pop', true); addF([{ from: 'bot', pic: 'map' }, { from: 'bot', text: MANZIL }]); } },
+    { wait: 2300 * ms1(), act: () => { chat.push({ from: 'me', pic: 'map' }); sfx('tap', true); withSave(chat, '/manzil', () => { sfx('ok', true); setRules((r) => r.concat(['manzil'])); setBorn('manzil'); }); } },
+    { wait: 800 * ms1(), act: () => addF([{ from: 'me', text: '/manzil' }]) },
+    { wait: 800 * ms1(), act: () => { sfx('pop', true); addF([{ from: 'bot', pic: 'map' }]); } },
     { say: [{ text: c.steps[1], pose: 'smile' }] },
-    { wait: 300 * ms1(), act: () => sayTo(chat, 'Create Command', mm('askName'), null, 400) },
+    { wait: 1100 * ms1(), act: () => sayTo(chat, 'Create Command', mm('askName'), null, 400) },
     { wait: 1100 * ms1(), act: () => sayTo(chat, '/sayt', mm('askReply', { c: '/sayt' }), null, 400) },
-    { wait: 1000 * ms1(), act: () => {} },
     { say: [{ text: c.steps[2], pose: 'explain' }] },
-    { wait: 300 * ms1(), act: () => { chat.push({ from: 'me', text: pick(SAYT), link: SAYT_LINK }); sfx('tap', true); withSave(chat, '/sayt', () => { sfx('ok', true); setRules((r) => r.concat(['sayt'])); setBorn('sayt'); }); } },
-    { wait: 3400 * ms1(), act: () => addF([{ from: 'me', text: '/sayt' }]) },
+    { wait: 2300 * ms1(), act: () => { chat.push({ from: 'me', text: pick(SAYT), link: SAYT_LINK }); sfx('tap', true); withSave(chat, '/sayt', () => { sfx('ok', true); setRules((r) => r.concat(['sayt'])); setBorn('sayt'); }); } },
+    { wait: 800 * ms1(), act: () => setFriend([{ from: 'me', text: '/sayt', born: true }]) },
     { wait: 800 * ms1(), act: () => { sfx('pop', true); addF([{ from: 'bot', text: SAYT, link: SAYT_LINK }]); } },
     { say: [{ text: c.steps[3], pose: 'smile' }] },
     { act: () => put({ done: true }) }

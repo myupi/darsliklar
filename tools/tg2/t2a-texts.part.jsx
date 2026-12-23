@@ -87,9 +87,9 @@ const C = {
       L3("Birinchi belgi: nomi yonida ko'k galochka. Bu Telegram'ning o'zi tasdiqlagan degani.",
         'Первая примета: синяя галочка рядом с именем. Значит, его подтвердил сам Telegram.',
         'The first sign: a blue check mark next to the name. It means Telegram itself has verified it.'),
-      L3("Ikkinchisi: username aynan BotFather, ortiqcha harf va qo'shimchasiz. Diqqat qiling: oxirida bot yo'q, chunki bu Telegram'ning o'z boti. Bu istisno: qolgan hamma botlarning, sizning botingizning ham, username'i bot bilan tugaydi.",
-        'Вторая: username ровно BotFather, без лишних букв и добавок. Обрати внимание: «bot» в конце нет — это собственный бот Telegram. Это исключение: у всех остальных ботов, и у твоего тоже, username заканчивается на bot.',
-        'The second: the username is exactly BotFather, with no extra letters or additions. Notice there’s no “bot” at the end, because it’s Telegram’s own bot. It’s an exception: every other bot, yours too, has a username ending in bot.'),
+      L3("Ikkinchisi: username aynan BotFather, ortiqcha harf va qo'shimchasiz. Diqqat qiling: oxirida bot yo'q, chunki bu Telegram'ning o'z boti. Bu istisno: odatda botning username'i bot bilan tugaydi, sizniki ham shunday bo'ladi.",
+        'Вторая: username ровно BotFather, без лишних букв и добавок. Обрати внимание: «bot» в конце нет — это собственный бот Telegram. Это исключение: обычно username бота заканчивается на bot, и у твоего будет так же.',
+        'The second: the username is exactly BotFather, with no extra letters or additions. Notice there’s no “bot” at the end, because it’s Telegram’s own bot. It’s an exception: usually a bot’s username ends in bot, and yours will too.'),
       L3("Qolganlari soxta. Ular tokeningizni o'g'irlab, botingizni boshqarib olishi mumkin. Shuning uchun faqat galochkali BotFather'ga yozamiz.",
         'Остальные — подделки. Они могут украсть токен и начать управлять твоим ботом. Поэтому пишем только BotFather с галочкой.',
         'The rest are fakes. They could steal your token and start controlling your bot. So we only write to the BotFather with the check mark.')
@@ -125,7 +125,7 @@ const C = {
         'Теперь создадим бота для Робот-клуба. Отправляем BotFather команду newbot — «новый бот».',
         'Now let’s create a bot for the Robot Club. We send BotFather the newbot command.'),
       L3("BotFather nom so'radi. Nom, ya'ni chat tepasida ko'rinadigan ism degani. Unda bo'sh joy va istalgan harflar bo'lishi mumkin.",
-        'BotFather спросил имя. Имя — это то, что видно вверху чата. В нём можно пробелы и любые буквы.',
+        'BotFather спросил имя. Имя — это то, что видно вверху чата. В нём могут быть пробелы и любые буквы.',
         'BotFather asked for a name. The name is what shows at the top of the chat. It can have spaces and any letters.'),
       L3("Endi username so'radi. Username, ya'ni botning manzili degani. RobotKlubiUz deb yozib ko'ramiz.",
         'Теперь он спросил username. Username — это адрес бота. Попробуем написать RobotKlubiUz.',
@@ -182,7 +182,7 @@ const C = {
       len: L3("BotFather qabul qilmadi: username juda qisqa. Kamida beshta belgi bo'lsin.", 'BotFather не принял: username слишком короткий. Нужно хотя бы пять знаков.', 'BotFather didn’t accept it: the username is too short. It needs at least five characters.'),
       long: L3("BotFather qabul qilmadi: username juda uzun. Ko'pi bilan 32 ta belgi bo'lsin.", 'BotFather не принял: username слишком длинный. Можно не больше 32 знаков.', 'BotFather didn’t accept it: the username is too long. It can have at most 32 characters.'),
       first: L3("BotFather qabul qilmadi: username harf bilan boshlanishi kerak, raqam yoki pastki chiziq bilan emas.", 'BotFather не принял: username должен начинаться с буквы, а не с цифры или подчёркивания.', 'BotFather didn’t accept it: a username must start with a letter, not a digit or underscore.'),
-      taken: L3("Bu username band ekan. Boshqasini o'ylab toping: masalan, oxiriga helper yoki club so'zini qo'shing.", 'Этот username занят. Придумай другой: например, добавь в конец слово helper или club.', 'That username is taken. Think of another: for example, add the word helper or club before the end.')
+      taken: L3("Bu username band ekan. Boshqasini o'ylab toping: masalan, oxiridagi bot so'zidan oldin helper yoki club so'zini qo'shing.", 'Этот username занят. Придумай другой: например, вставь слово helper или club перед bot в конце.', 'That username is taken. Think of another: for example, put the word helper or club right before bot at the end.')
     },
     hints: [
       L3("Username oxiriga qarang: bot bilan tugayaptimi?", 'Посмотри на конец username: он заканчивается на bot?', 'Look at the end of the username: does it end in bot?'),
@@ -256,7 +256,7 @@ const C = {
     askDone: L3("Tokenni hech kimga bermaymiz", 'Токен никому не даём', 'We never give the token to anyone'),
     rounds: [
       { q: L3("Do'stingiz yozdi: «Tokeningni ber, botingni chiroyli qilib beraman»", 'Друг пишет: «Дай токен, я тебе бота красиво настрою»', 'A friend writes: “Give me your token and I’ll make your bot look nice”'), a: 1,
-        opts: [L3("Tokenni yuboraman", 'Отправлю токен', 'I send the token'), L3("Bermayman, botni o'zim sozlayman", 'Не дам, настрою бота сам', 'I won’t, I’ll set up the bot myself'), L3("Yarmini yuboraman", 'Отправлю половину', 'I send half of it')],
+        opts: [L3("Tokenni yuboraman", 'Отправлю токен', 'I send the token'), L3("Bermayman, botni o'zim sozlayman", 'Не дам, бота я настрою без него', 'I won’t, I’ll set up the bot myself'), L3("Yarmini yuboraman", 'Отправлю половину', 'I send half of it')],
         no: [L3("Shoshilmang! Token bilan do'stingiz botni to'liq boshqara oladi. Botni o'zingiz sozlay olasiz.", 'Не спеши! С токеном друг сможет полностью управлять ботом. А настроить бота можно и без него.', 'Not so fast! With the token, your friend can fully control the bot. You can set it up yourself.'), null,
           L3("Unday emas: tokenning bir qismini ham bermaymiz. Kalit kalitligicha qoladi.", 'Не так: даже часть токена не даём. Ключ есть ключ.', 'Not quite: we don’t give even part of the token. A key is a key.')] },
       { q: L3("Guruhga skrinshot yubormoqchisiz, unda token ko'rinib turibdi", 'Хочешь отправить в группу скриншот, на нём виден токен', 'You want to send a screenshot to a group, and the token is visible on it'), a: 2,

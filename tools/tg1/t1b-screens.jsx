@@ -142,10 +142,10 @@ function S3({ p }) {
   const demo = useKzDemo({ run: !solved, spoken, sayNow, say, steps: [
     { wait: 400 * ms1(), act: () => { setKb(true); setHl('kb:narx'); } },
     { say: [{ text: c.steps[1], pose: 'point' }] },
-    { wait: 200 * ms1(), act: () => { setHl('narx'); chat.send(KB_N, null, 500); } },
-    { wait: 1400 * ms1(), act: () => { setHl(null); chat.push({ from: 'bot', text: SAY.ask, btns: S3_BTNS }); sfx('pop', true); } },
+    { wait: 1400 * ms1(), act: () => { setHl('narx'); chat.send(KB_N, null, 500); } },
+    { wait: 700 * ms1(), act: () => { setHl(null); chat.push({ from: 'bot', text: SAY.ask, btns: S3_BTNS }); sfx('pop', true); } },
     { say: [{ text: c.steps[2], pose: 'point' }] },
-    { wait: 300 * ms1(), act: () => setHl('btn:ha') },
+    { wait: 900 * ms1(), act: () => setHl('btn:ha') },
     { wait: 900 * ms1(), act: () => { const m = lastBtnMsg(msgsRef.current); setHl('ha'); if (m) chat.press(m.id, S3_BTNS[0].label, null, 500); } },
     { say: [{ text: c.steps[3], pose: 'smile' }] },
     { act: () => { setHl(null); put({ done: true }); } }
