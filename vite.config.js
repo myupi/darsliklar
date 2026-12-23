@@ -5,6 +5,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import ttsService from './tools/vite-tts-service.mjs';
 import lessonTitles from './tools/vite-lesson-titles.mjs';
+import lessonsApart from './tools/vite-lessons-apart.mjs';
 
 const r = (p) => fileURLToPath(new URL(p, import.meta.url));
 
@@ -49,8 +50,9 @@ function stubWholeLessons() {
 
 export default defineConfig({
   // ttsService — сервис озвучки для уроков, которые говорят по ttsApiBase.
+  // lessonsApart — уроки собираются по одному, вне общего графа (память сборки на Vercel, 23.12.2026).
   // lessonTitles — названия уроков на трёх языках из META уроков (шапка просмотрщика).
-  plugins: [stubWholeLessons(), react(), ttsService(), lessonTitles()],
+  plugins: [stubWholeLessons(), lessonsApart(), react(), ttsService(), lessonTitles()],
   resolve: {
     // Уроки импортируют платформу как '@lesson/runtime'. В просмотрщике её
     // заменяет локальная эмуляция из src/runtime.
