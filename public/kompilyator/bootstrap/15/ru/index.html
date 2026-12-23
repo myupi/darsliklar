@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Школа картинга</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+  </head>
+  <body>
+    <main style="padding: 24px">
+      <div class="container">
+        <div class="row">
+          <div class="md:col-8">
+            <h1>Запись в школу картинга</h1>
+            <form>
+              <label for="ism" class="form-label">Имя</label>
+              <input type="text" id="ism" class="form-control" placeholder="Твоё имя">
+              <label for="yosh" class="form-label">Возраст</label>
+              <input type="number" id="yosh" class="form-control" placeholder="12">
+              <label for="kun" class="form-label">День занятия</label>
+              <input type="date" id="kun" class="form-control">
+              <label for="rang" class="form-label">Цвет машины</label>
+              <select id="rang" class="form-control">
+                <option>Красный</option>
+                <option>Синий</option>
+                <option>Зелёный</option>
+              </select>
+              <label for="izoh" class="form-label">Комментарий</label>
+              <textarea id="izoh" class="form-control" rows="3" placeholder="Есть вопрос?"></textarea>
+              <button type="submit" class="btn-solid theme-success" style="margin-top: 12px">Записаться</button>
+            </form>
+          </div>
+          <div class="md:col-4">
+            <div class="card theme-warning">
+              <div class="card-body">
+                <h3>Цены</h3>
+                <p>1 занятие: 100 000 сумов</p>
+                <p>10 занятий: 900 000 сумов</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

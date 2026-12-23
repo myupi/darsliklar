@@ -4,8 +4,8 @@
 (заказчик: «делай задания компилятора для бутстрапа»), в тот же день переделано по прежним заданиям заказчика («можешь
 прям если надо переделать все задания… если не вмещается результат, то можешь в 2 картинки вынести»): по одному на каждый
 урок 1–11 модуля, каждое — целый сайт, как на прежних слайдах (главный блок, карточки, формы, карусель, окно; Navbar с сайта
-и Pagination — с задания 7: урок 7 «Navbar и Pagination» вставлен после сетки 23.11.2026, прежние 7–10 стали 8–11). Слайдов два: «Amaliy vazifa» — тема и 5 условий (классы в тексте выделены `…`), «Amaliy ish ko'rinishi» —
-сайт целиком в ширину ноутбука (просмотрщик: TWO_SLIDES в src/viewer/CompilerPage.jsx). В каждом задании — только то, что
+и Pagination — с задания 7: урок 7 «Navbar и Pagination» вставлен после сетки 23.11.2026, прежние 7–10 стали 8–11). Слайд один (с 23.12.2026, было два): «Amaliy vazifa» — слева тема и 5 условий (классы в тексте выделены `…`),
+справа сайт целиком в ширину ноутбука (просмотрщик: WIDE в src/viewer/CompilerPage.jsx). В каждом задании — только то, что
 ученик прошёл: классы своего урока и прошлых (заказчик, 23.11.2026: «там появились задания которых не было в уроках» —
 убраны badge, btn-lg, btn-subtle, card-header, list-group, g-3, mx-auto, w-100, fg-white, alert-heading, alert-link,
 двойные sm:col-6 lg:col-4, col-3 до урока сетки); отступы и ширина, которых нет в уроках, — обычным style (CSS ученик
@@ -13,13 +13,38 @@
 (6.0.0-alpha.1): имена версии 5 (`btn-primary`, `bg-dark`, `navbar-dark`, `navbar-expand-lg`, `alert-success`, `col-md-4`,
 `form-select`, `dropdown`, `modal`, `data-bs-ride`) — ошибка. Промпт — короткие строки «Use …» по условиям; текст ученика,
 цвета `theme-*` и имена файлов картинок не проверяются. Фото в примерах — от заказчика (машины, игры, tools/bootstrap/foto/).
+23.12.2026 — задания разложены по темам, как у HTML и CSS (заказчик: «так создай задания компилятора по бутстрапу»): 21 задание,
+по одному на каждую сквозную тему курса. Прежние 11 стоят у второй темы своего урока (2, 4 … 20) и у финала (21): в 8 добавлен
+`flex-wrap`, в 16 — `switch`, в 18 — `carousel-fade` (они в названиях этих тем). Новые 10 — темы 1, 3, 5 … 19: в условиях и в примере
+решения только то, что пройдено к этой теме (сверено с экранами частей уроков). Номера в абзаце выше — прежние (1–11).
 Пример решения — public/kompilyator/bootstrap/<NN>/index.html (страницы собирает node tools/bootstrap/kompilyator.mjs).
 
 ======================================================================
 
-1. НАЗВАНИЕ УРОКА: Amaliy ish. Bootstrapga kirish
-НАЗВАНИЕ (RU): Практика. Введение в Bootstrap
-НАЗВАНИЕ (EN): Practice. Getting started with Bootstrap
+1. НАЗВАНИЕ УРОКА: Amaliy ish. Bootstrapni saytga ulaymiz
+НАЗВАНИЕ (RU): Практика. Подключаем Bootstrap к сайту
+НАЗВАНИЕ (EN): Practice. Connecting Bootstrap to a site
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+«Roblox klubi» sahifasini yarating va Bootstrapni o'zingiz ulang.
+- Saytdan CSS `link` qatorini nusxalang va <head> ichiga qo'ying
+- Saytdan `script` qatorini <body> oxiriga qo'ying
+- Rasm <img>, sarlavha <h1> va klub haqida matn <p>
+- Saytdan Alert misolini oling: `alert theme-success`, role="alert", matnini o'zingiz yozing
+- E'lon yopilsin: ichida tugma `btn-close`, `data-bs-dismiss="alert"`
+(RU: Сделай страницу «Клуб Roblox» и сам подключи Bootstrap: скопируй с сайта строку CSS `link` и вставь в <head>; строку `script` с сайта — в конец <body>; картинка <img>, заголовок <h1> и текст о клубе <p>; возьми с сайта пример Alert — `alert theme-success`, role="alert", текст напиши свой; объявление закрывается — внутри кнопка `btn-close`, `data-bs-dismiss="alert"`.)
+(EN: Make a "Roblox club" page and connect Bootstrap yourself: copy the CSS `link` line from the site and paste it into <head>; the `script` line from the site — at the end of <body>; an <img> picture, an <h1> heading and a <p> about the club; take the Alert example from the site — `alert theme-success`, role="alert", with your own text; the alert closes — a `btn-close` button inside, `data-bs-dismiss="alert"`.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use the Bootstrap 6 CSS <link> from the CDN (bootstrap@6.0.0-alpha.1, bootstrap.min.css) inside <head>.
+Use the Bootstrap 6 <script> from the CDN (bootstrap.bundle.min.js) at the end of <body>.
+Use an <img>, an <h1> and a <p> outside the alert.
+Use one element with class alert, a theme-* class and role="alert"; inside it a text and a <button> with btn-close and data-bs-dismiss="alert".
+Bootstrap 5 names (alert-success, alert-dismissible) are wrong. The image does not have to load; text content and the exact color do not matter.
+
+======================================================================
+
+2. НАЗВАНИЕ УРОКА: Amaliy ish. Alert: o'z e'loningiz
+НАЗВАНИЕ (RU): Практика. Alert: своё объявление
+НАЗВАНИЕ (EN): Practice. Alert: your own notice
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 «Minecraft turniri» saytini yarating.
 - Saytdan `link` qatorini <head> ichiga, `script` qatorini <body> oxiriga qo'ying
@@ -38,9 +63,29 @@ Bootstrap 5 names (alert-success, alert-warning, alert-dismissible) are wrong. T
 
 ======================================================================
 
-2. НАЗВАНИЕ УРОКА: Amaliy ish. Ranglar va tugmalar
-НАЗВАНИЕ (RU): Практика. Цвета и кнопки
-НАЗВАНИЕ (EN): Practice. Colors and buttons
+3. НАЗВАНИЕ УРОКА: Amaliy ish. Tugmalar: btn-solid, btn-outline va theme-*
+НАЗВАНИЕ (RU): Практика. Кнопки: btn-solid, btn-outline и theme-*
+НАЗВАНИЕ (EN): Practice. Buttons: btn-solid, btn-outline and theme-*
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+«Qaysi o'yin zo'r?» ovoz berish sahifasini yasang.
+- Saytdan `link` qatorini <head> ichiga qo'ying
+- Tepada sarlavha <h1> va e'lon `alert theme-info`: qanday ovoz beriladi
+- Uchta o'yin: har birida rasm <img>, nomi <h3> va ikkita tugma
+- Birinchi tugma to'liq rangli: `btn-solid`, ikkinchisi faqat chegarali: `btn-outline`
+- Har o'yinning o'z rangi bor: `theme-success`, `theme-primary`, `theme-danger`
+(RU: Сделай страницу голосования «Какая игра круче?»: строку `link` с сайта вставь в <head>; сверху заголовок <h1> и объявление `alert theme-info` — как голосовать; три игры, у каждой картинка <img>, название <h3> и две кнопки; первая кнопка залита цветом — `btn-solid`, вторая только с рамкой — `btn-outline`; у каждой игры свой цвет — `theme-success`, `theme-primary`, `theme-danger`.)
+(EN: Make a voting page "Which game is cooler?": paste the `link` line from the site into <head>; on top an <h1> heading and an alert `alert theme-info` — how to vote; three games, each with an <img> picture, a name <h3> and two buttons; the first button is filled — `btn-solid`, the second has only a border — `btn-outline`; each game has its own color — `theme-success`, `theme-primary`, `theme-danger`.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use the Bootstrap 6 CSS <link> from the CDN (bootstrap@6.0.0-alpha.1, bootstrap.min.css) inside <head>.
+Use an <h1> and an element with alert and a theme-* class.
+Use three blocks, each with an <img>, a heading and two buttons: one with btn-solid and one with btn-outline; both buttons of a block have the same theme-* class, and the three blocks have different theme-* classes.
+Bootstrap 5 names (btn-primary, btn-outline-primary, btn btn-success) and a button with btn-solid but without theme-* are wrong. Images do not have to load; text content and the exact colors do not matter.
+
+======================================================================
+
+4. НАЗВАНИЕ УРОКА: Amaliy ish. Matn va fon rangi: fg-* va bg-*
+НАЗВАНИЕ (RU): Практика. Цвет текста и фона: fg-* и bg-*
+НАЗВАНИЕ (EN): Practice. Text and background color: fg-* and bg-*
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 «Avto ko'rgazma» saytini rangli qiling.
 - Saytdan `link` qatorini <head> ichiga qo'ying
@@ -59,9 +104,31 @@ Bootstrap 5 names (btn-primary, btn-outline-primary, bg-dark, text-white, text-d
 
 ======================================================================
 
-3. НАЗВАНИЕ УРОКА: Amaliy ish. Yuklanish va rasmlar
-НАЗВАНИЕ (RU): Практика. Загрузка и изображения
-НАЗВАНИЕ (EN): Practice. Loading and images
+5. НАЗВАНИЕ УРОКА: Amaliy ish. Rasmlar: img-fluid va yumaloq burchaklar
+НАЗВАНИЕ (RU): Практика. Картинки: img-fluid и круглые углы
+НАЗВАНИЕ (EN): Practice. Images: img-fluid and rounded corners
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+«Mening mashinalarim» foto sahifasini yasang.
+- Saytdan `link` qatorini <head> ichiga qo'ying
+- Tepada dumaloq avatar: `rounded-circle`, width="150" height="150"
+- Sarlavha <h1> `fg-primary`, ostida katta rasm `img-fluid rounded`
+- Uchta mashina rasmi: `rounded-pill`, width="300"
+- Har bir rasmda `alt` bor, oxirida tugma `btn-solid theme-danger`
+(RU: Сделай фотостраницу «Мои машины»: строку `link` с сайта вставь в <head>; сверху круглый аватар — `rounded-circle`, width="150" height="150"; заголовок <h1> — `fg-primary`, под ним большое фото `img-fluid rounded`; три фото машин — `rounded-pill`, width="300"; у каждого фото есть `alt`, в конце кнопка `btn-solid theme-danger`.)
+(EN: Make a photo page "My cars": paste the `link` line from the site into <head>; on top a round avatar — `rounded-circle`, width="150" height="150"; an <h1> heading — `fg-primary`, under it a big photo `img-fluid rounded`; three car photos — `rounded-pill`, width="300"; every photo has `alt`, at the end a `btn-solid theme-danger` button.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use the Bootstrap 6 CSS <link> from the CDN (bootstrap@6.0.0-alpha.1, bootstrap.min.css) inside <head>.
+Use an <img> with rounded-circle and equal width and height.
+Use an <h1> with an fg-* class and an <img> with img-fluid and rounded.
+Use three <img> with rounded-pill and a width.
+Every <img> has a non-empty alt. Use a button with btn-solid and a theme-* class.
+Bootstrap 3 and 5 names (img-circle, img-responsive, text-primary, btn-danger) are wrong. The images do not have to load; file names, text and exact colors do not matter.
+
+======================================================================
+
+6. НАЗВАНИЕ УРОКА: Amaliy ish. Spinner va placeholder: sayt yuklanmoqda
+НАЗВАНИЕ (RU): Практика. Spinner и placeholder: сайт загружается
+НАЗВАНИЕ (EN): Practice. Spinner and placeholder: the site is loading
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 «O'yinlar galereyasi» sahifasini yarating.
 - Saytdan `link` qatorini <head> ichiga qo'ying
@@ -80,30 +147,74 @@ Bootstrap 3 and 5 names (img-responsive, img-circle, text-primary) are wrong. Th
 
 ======================================================================
 
-4. НАЗВАНИЕ УРОКА: Amaliy ish. Flex
-НАЗВАНИЕ (RU): Практика. Flex
-НАЗВАНИЕ (EN): Practice. Flex
+7. НАЗВАНИЕ УРОКА: Amaliy ish. d-flex, justify-content va align-items
+НАЗВАНИЕ (RU): Практика. d-flex, justify-content и align-items
+НАЗВАНИЕ (EN): Practice. d-flex, justify-content and align-items
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+«Futbol finali» sahifasini yasang.
+- Saytdan `link` qatorini <head> ichiga qo'ying
+- Shapka `bg-warning`: `d-flex`, `justify-content-between`, `align-items-center` — chapda nom, o'ngda tugma
+- Hisob bloki `bg-success`: `d-flex`, `justify-content-evenly`, `align-items-center` — jamoa, hisob, jamoa
+- Hisob ostida katta rasm: `img-fluid rounded`
+- Pastda tugma o'ng chetda turadi: `d-flex`, `justify-content-end`
+(RU: Сделай страницу «Финал по футболу»: строку `link` с сайта вставь в <head>; шапка `bg-warning` — `d-flex`, `justify-content-between`, `align-items-center`, слева название, справа кнопка; блок счёта `bg-success` — `d-flex`, `justify-content-evenly`, `align-items-center`, в нём команда, счёт, команда; под счётом большое фото — `img-fluid rounded`; внизу кнопка стоит у правого края — `d-flex`, `justify-content-end`.)
+(EN: Make a "Football final" page: paste the `link` line from the site into <head>; the header `bg-warning` — `d-flex`, `justify-content-between`, `align-items-center`, the name on the left, a button on the right; the score block `bg-success` — `d-flex`, `justify-content-evenly`, `align-items-center`, with a team, the score, a team; under the score a big photo — `img-fluid rounded`; at the bottom a button at the right edge — `d-flex`, `justify-content-end`.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use the Bootstrap 6 CSS <link> from the CDN (bootstrap@6.0.0-alpha.1, bootstrap.min.css) inside <head>.
+Use d-flex, justify-content-between and align-items-center on a header with a bg-* class; it holds a name and a button.
+Use d-flex, justify-content-evenly and align-items-center on a block with a bg-* class holding three elements: a team, the score, a team.
+Use an <img> with img-fluid and rounded.
+Use d-flex and justify-content-end on an element holding a button.
+The buttons have btn-solid or btn-outline with a theme-* class.
+CSS written in class (display: flex), justify-content-space-between, justify-content-right and align-items-middle are wrong. The image does not have to load; text content and colors do not matter.
+
+======================================================================
+
+8. НАЗВАНИЕ УРОКА: Amaliy ish. gap va flex-wrap
+НАЗВАНИЕ (RU): Практика. gap и flex-wrap
+НАЗВАНИЕ (EN): Practice. gap and flex-wrap
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 «Grand Prix» poygasi sahifasini yasang.
 - Saytdan `link` qatorini <head> ichiga qo'ying
 - Shapka `bg-warning`: `d-flex`, `justify-content-between`, `align-items-center` — chapda nom, o'ngda tugma `btn-solid`
-- Uchta mashina bir qatorda: `d-flex`, `justify-content-center`, `gap-5`
+- Uchta mashina bir qatorda, telefonda pastga tushsin: `d-flex`, `flex-wrap`, `justify-content-center`, `gap-5`
 - Har mashinada rasm `img-fluid rounded` va nomi
 - Pastda ikki tugma o'rtada: `d-flex`, `justify-content-center`, `gap-3`
-(RU: Сделай страницу гонки «Гран-при»: строку `link` с сайта вставь в <head>; шапка `bg-warning` — `d-flex`, `justify-content-between`, `align-items-center`, слева название, справа кнопка `btn-solid`; три машины в ряд — `d-flex`, `justify-content-center`, `gap-5`; у каждой машины фото `img-fluid rounded` и название; внизу две кнопки по центру — `d-flex`, `justify-content-center`, `gap-3`.)
-(EN: Make a "Grand Prix" race page: paste the `link` line from the site into <head>; the header `bg-warning` — `d-flex`, `justify-content-between`, `align-items-center`, the name on the left, a `btn-solid` button on the right; three cars in a row — `d-flex`, `justify-content-center`, `gap-5`; each car has a photo `img-fluid rounded` and a name; at the bottom two buttons in the center — `d-flex`, `justify-content-center`, `gap-3`.)
+(RU: Сделай страницу гонки «Гран-при»: строку `link` с сайта вставь в <head>; шапка `bg-warning` — `d-flex`, `justify-content-between`, `align-items-center`, слева название, справа кнопка `btn-solid`; три машины в ряд, на телефоне переносятся вниз — `d-flex`, `flex-wrap`, `justify-content-center`, `gap-5`; у каждой машины фото `img-fluid rounded` и название; внизу две кнопки по центру — `d-flex`, `justify-content-center`, `gap-3`.)
+(EN: Make a "Grand Prix" race page: paste the `link` line from the site into <head>; the header `bg-warning` — `d-flex`, `justify-content-between`, `align-items-center`, the name on the left, a `btn-solid` button on the right; three cars in a row that wrap on a phone — `d-flex`, `flex-wrap`, `justify-content-center`, `gap-5`; each car has a photo `img-fluid rounded` and a name; at the bottom two buttons in the center — `d-flex`, `justify-content-center`, `gap-3`.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
 Use the Bootstrap 6 CSS <link> from the CDN inside <head>.
 Use d-flex, justify-content-between and align-items-center on the header, together with a bg-* class; it holds a name and a button with btn-solid.
-Use d-flex, justify-content-center and a gap-* class on an element holding three cars; each car has an <img> with img-fluid and a name (the car width may be set with style).
+Use d-flex, flex-wrap, justify-content-center and a gap-* class on an element holding three cars; each car has an <img> with img-fluid and a name (the car width may be set with style).
 Use d-flex, justify-content-center and a gap-* class on another element holding two buttons.
 CSS written in class (display: flex), justify-content-space-between, align-items-middle and gap numbers above 12 are wrong. The images do not have to load; text content and colors do not matter.
 
 ======================================================================
 
-5. НАЗВАНИЕ УРОКА: Amaliy ish. Kartochkalar
-НАЗВАНИЕ (RU): Практика. Карточки
-НАЗВАНИЕ (EN): Practice. Cards
+9. НАЗВАНИЕ УРОКА: Amaliy ish. Kartochka: card va card-body
+НАЗВАНИЕ (RU): Практика. Карточка: card и card-body
+НАЗВАНИЕ (EN): Practice. The card: card and card-body
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+«Oyning o'yini» saytini yasang.
+- Saytdan `link` qatorini <head> ichiga qo'ying
+- Ikki qism yonma-yon: `d-flex`, `justify-content-center`, `align-items-center`, `gap-9`
+- Chapda sarlavha <h1> `fg-primary` va e'lon `alert theme-warning`
+- O'ngda `card`, eni style="max-width: 360px": rasm `card-img-top`, ostida `card-body`
+- `card-body` ichida: nom `card-title`, tavsif `card-text`, tugma `btn-solid theme-success`
+(RU: Сделай сайт «Игра месяца»: строку `link` с сайта вставь в <head>; две части рядом — `d-flex`, `justify-content-center`, `align-items-center`, `gap-9`; слева заголовок <h1> `fg-primary` и объявление `alert theme-warning`; справа `card`, ширина style="max-width: 360px", в ней фото `card-img-top`, под ним `card-body`; внутри `card-body` — название `card-title`, описание `card-text`, кнопка `btn-solid theme-success`.)
+(EN: Make a "Game of the month" site: paste the `link` line from the site into <head>; two parts side by side — `d-flex`, `justify-content-center`, `align-items-center`, `gap-9`; on the left an <h1> heading `fg-primary` and an alert `alert theme-warning`; on the right a `card`, width style="max-width: 360px", with a photo `card-img-top` and `card-body` under it; inside `card-body` — a name `card-title`, a description `card-text`, a `btn-solid theme-success` button.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use the Bootstrap 6 CSS <link> from the CDN (bootstrap@6.0.0-alpha.1, bootstrap.min.css) inside <head>.
+Use d-flex, align-items-center and a gap-* class on an element with two parts.
+The first part has an <h1> with an fg-* class and an element with alert and a theme-* class.
+The second part is an element with class card; it holds an <img> with card-img-top and then card-body; inside card-body — a heading with card-title, a <p> with card-text and a button or link with btn-solid and a theme-* class.
+src="..." left from the site example, text placed in card without card-body and btn-primary (Bootstrap 5) are wrong. The image does not have to load; text content and exact colors do not matter.
+
+======================================================================
+
+10. НАЗВАНИЕ УРОКА: Amaliy ish. Kartochka rangi va kartochkalar qatori
+НАЗВАНИЕ (RU): Практика. Цвет карточки и ряд карточек
+НАЗВАНИЕ (EN): Practice. Card color and a row of cards
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 «Avtosalon» saytini kartochkalar bilan yasang.
 - Saytdan `link` qatorini <head> ichiga qo'ying
@@ -121,11 +232,33 @@ card-success, btn-outline-primary and src="..." left from the site example are w
 
 ======================================================================
 
-6. НАЗВАНИЕ УРОКА: Amaliy ish. Konteyner va setka
-НАЗВАНИЕ (RU): Практика. Контейнер и сетка
-НАЗВАНИЕ (EN): Practice. Container and grid
+11. НАЗВАНИЕ УРОКА: Amaliy ish. Konteyner, qator va ustunlar: container, row, col
+НАЗВАНИЕ (RU): Практика. Контейнер, ряд и колонки: container, row, col
+НАЗВАНИЕ (EN): Practice. Container, row and columns: container, row, col
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-«O'yinlar do'koni» saytini to'rga joylang.
+«Avtodrom» saytini qator va ustunlarga joylang.
+- Saytdan `link` qatorini <head> ichiga qo'ying
+- Hammasi `container` ichida, tepada sarlavha <h1>
+- 1-`row`: katta rasm `col-8` (`img-fluid rounded`), yonida `col-4` — narxlar, `card theme-warning`
+- 2-`row`: uchta teng ustun `col`, har birida mashina — `card`, `card-img-top`, `card-body`
+- 3-`row`: ikkita `col-6`, ularda `alert theme-info` va `alert theme-success`
+(RU: Разложи по рядам и колонкам сайт «Автодром»: строку `link` с сайта вставь в <head>; всё — внутри `container`, сверху заголовок <h1>; 1-й `row` — большое фото `col-8` (`img-fluid rounded`), рядом `col-4` — цены, `card theme-warning`; 2-й `row` — три равные колонки `col`, в каждой машина — `card`, `card-img-top`, `card-body`; 3-й `row` — две колонки `col-6`, в них `alert theme-info` и `alert theme-success`.)
+(EN: Lay out the "Race track" site in rows and columns: paste the `link` line from the site into <head>; everything inside `container`, an <h1> heading on top; the 1st `row` — a big photo `col-8` (`img-fluid rounded`), next to it `col-4` — the prices, `card theme-warning`; the 2nd `row` — three equal columns `col`, a car in each — `card`, `card-img-top`, `card-body`; the 3rd `row` — two columns `col-6` with `alert theme-info` and `alert theme-success`.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use the Bootstrap 6 CSS <link> from the CDN (bootstrap@6.0.0-alpha.1, bootstrap.min.css) inside <head>.
+Use an element with container holding an <h1> and three elements with row.
+First row: a column col-8 with an <img> that has img-fluid, and a column col-4 with a card that has a theme-* class.
+Second row: three columns col (or col-4), each holding a card with card-img-top and card-body.
+Third row: two columns col-6, each holding an element with alert and a theme-* class.
+Columns with a size (md:col-8) are also correct. rows, col-13, columns outside row and more than 12 parts in the first row are wrong. Images do not have to load; text content does not matter.
+
+======================================================================
+
+12. НАЗВАНИЕ УРОКА: Amaliy ish. Moslashuvchan ustunlar: md:col-4
+НАЗВАНИЕ (RU): Практика. Адаптивные колонки: md:col-4
+НАЗВАНИЕ (EN): Practice. Responsive columns: md:col-4
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+«O'yinlar do'koni» saytini moslashuvchan ustunlarga joylang.
 - Saytdan `link` qatorini <head> ichiga qo'ying
 - Hammasi `container` ichida, birinchi `row`
 - Katta reklama rasmi `md:col-8` — `img-fluid rounded`, yonida «Kun taklifi» `md:col-4` — `card theme-warning`
@@ -142,9 +275,31 @@ col-md-8, col-md-4 (Bootstrap 5), md-col-4, rows and col-13 are wrong. The image
 
 ======================================================================
 
-7. НАЗВАНИЕ УРОКА: Amaliy ish. Navbar va Pagination
-НАЗВАНИЕ (RU): Практика. Navbar и Pagination
-НАЗВАНИЕ (EN): Practice. Navbar and Pagination
+13. НАЗВАНИЕ УРОКА: Amaliy ish. Navbar: menyu satri
+НАЗВАНИЕ (RU): Практика. Navbar: строка меню
+НАЗВАНИЕ (EN): Practice. Navbar: the menu bar
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+«Kiberklub» saytiga menyu satri qo'ying.
+- Saytdan `link`, `script` va Navbar misolini oling
+- Navbarda nom `navbar-brand` va uchta havola `nav-link`, birinchisi `active`
+- Satr ko'k, yozuvlari oq: `bg-primary`, `data-bs-theme="dark"`
+- Telefonda menyu yig'ilsin: `md:navbar-expand`, tugmada `data-bs-target="#menyu"`
+- Ostida `container`, `row`: chapda matn va tugma `md:col-6`, o'ngda rasm `md:col-6`
+(RU: Поставь строку меню на сайт «Киберклуб»: возьми с сайта `link`, `script` и пример Navbar; в Navbar — название `navbar-brand` и три ссылки `nav-link`, первая `active`; строка синяя, буквы белые — `bg-primary`, `data-bs-theme="dark"`; на телефоне меню сворачивается — `md:navbar-expand`, у кнопки `data-bs-target="#menyu"`; ниже `container`, `row` — слева текст и кнопка `md:col-6`, справа фото `md:col-6`.)
+(EN: Put a menu bar on the "Cyber club" site: take `link`, `script` and the Navbar example from the site; in the Navbar — the name `navbar-brand` and three links `nav-link`, the first `active`; the bar is blue with white text — `bg-primary`, `data-bs-theme="dark"`; on a phone the menu folds — `md:navbar-expand`, the button has `data-bs-target="#menyu"`; below `container`, `row` — text and a button `md:col-6` on the left, a photo `md:col-6` on the right.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use the Bootstrap 6 CSS <link> from the CDN (bootstrap@6.0.0-alpha.1, bootstrap.min.css) inside <head>.
+Use the Bootstrap 6 <script> from the CDN (bootstrap.bundle.min.js) at the end of <body>.
+Use a <nav> with class navbar, a bg-* class, md:navbar-expand (or another size:navbar-expand) and data-bs-theme="dark".
+Inside it: navbar-brand; a button with navbar-toggler, data-bs-toggle="drawer" and data-bs-target "#" plus the id of the <dialog class="drawer">; three or more links with nav-link, one of them also active.
+Under it use container and row with two columns md:col-6: one with text and a button (btn-solid or btn-outline with theme-*), one with an <img>.
+Bootstrap 5 names (navbar-expand-lg, navbar-dark, col-md-6), the words Link and Disabled left from the site example and data-bs-target without "#" are wrong. The image does not have to load; text content does not matter.
+
+======================================================================
+
+14. НАЗВАНИЕ УРОКА: Amaliy ish. Pagination: sahifa raqamlari
+НАЗВАНИЕ (RU): Практика. Pagination: номера страниц
+НАЗВАНИЕ (EN): Practice. Pagination: page numbers
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 «O'yin yangiliklari» saytiga menyu satri va sahifa raqamlarini qo'shing.
 - Saytdan `link`, `script` va Navbar oling; satr qora — `data-bs-theme="dark"`
@@ -164,52 +319,119 @@ Bootstrap 5 names (navbar-expand-lg, navbar-dark, bg-dark, col-md-4) and data-bs
 
 ======================================================================
 
-8. НАЗВАНИЕ УРОКА: Amaliy ish. Formalar
-НАЗВАНИЕ (RU): Практика. Формы
-НАЗВАНИЕ (EN): Practice. Forms
+15. НАЗВАНИЕ УРОКА: Amaliy ish. form-control va form-label
+НАЗВАНИЕ (RU): Практика. form-control и form-label
+НАЗВАНИЕ (EN): Practice. form-control and form-label
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+«Karting maktabi»ga yozilish formasini yasang.
+- Saytdan `link` qatorini <head> ichiga qo'ying
+- `container`, `row`: chapda forma `md:col-8`, o'ngda narxlar `md:col-4` — `card theme-warning`
+- Ism, yosh (type="number") va dars kuni (type="date"): <input> `form-control`
+- Mashina rangi <select> va izoh <textarea> ham `form-control`
+- Har maydon ustida <label> `form-label`, oxirida tugma `btn-solid theme-success`
+(RU: Сделай форму записи в «Школу картинга»: строку `link` с сайта вставь в <head>; `container`, `row` — слева форма `md:col-8`, справа цены `md:col-4`, `card theme-warning`; имя, возраст (type="number") и день занятия (type="date") — <input> `form-control`; цвет машины <select> и комментарий <textarea> — тоже `form-control`; над каждым полем <label> `form-label`, в конце кнопка `btn-solid theme-success`.)
+(EN: Make a sign-up form for a "Karting school": paste the `link` line from the site into <head>; `container`, `row` — the form `md:col-8` on the left, the prices `md:col-4` on the right, `card theme-warning`; the name, the age (type="number") and the lesson day (type="date") — <input> `form-control`; the car color <select> and the comment <textarea> — `form-control` too; a <label> `form-label` above every field, at the end a `btn-solid theme-success` button.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use the Bootstrap 6 CSS <link> from the CDN (bootstrap@6.0.0-alpha.1, bootstrap.min.css) inside <head>.
+Use container and row with a column md:col-8 (or another size:col-8) holding a <form> and a column md:col-4 holding a card with a theme-* class.
+In the form use form-control on a text <input>, <input type="number">, <input type="date">, <select> and <textarea>.
+Every field has a <label> with form-label.
+Use a submit <button> with btn-solid and a theme-* class.
+form-select, col-md-8 (Bootstrap 5) and form-control on a <label> are wrong. Text content does not matter.
+
+======================================================================
+
+16. НАЗВАНИЕ УРОКА: Amaliy ish. Galochka, doiracha va yoqib-o'chirgich
+НАЗВАНИЕ (RU): Практика. Галочка, кружок и переключатель
+НАЗВАНИЕ (EN): Practice. Checkbox, radio and switch
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 O'yin klubiga yozilish sahifasini yasang.
 - Saytdan `link` va Navbar oling
 - `container`, `row`, `align-items-center`: chapda rasm `md:col-6`, o'ngda forma `md:col-6`
 - Ism, pochta (type="email") va o'yin <select>: `form-label` va `form-control`
-- Kun: ikkita `radio`, rozilik — `check`, har biri `form-field` ichida
+- Kun — ikkita `radio`, rozilik — `check`, yangiliklar — `switch`: har biri `form-field` ichida
 - «Yozilish» tugmasi: `btn-solid theme-success`
-(RU: Сделай страницу записи в игровой клуб: возьми с сайта `link` и Navbar; `container`, `row`, `align-items-center` — слева фото `md:col-6`, справа форма `md:col-6`; имя, почта (type="email") и игра <select> — `form-label` и `form-control`; день — два `radio`, согласие — `check`, каждый внутри `form-field`; кнопка «Записаться» — `btn-solid theme-success`.)
-(EN: Make a game club sign-up page: take `link` and a Navbar from the site; `container`, `row`, `align-items-center` — a photo `md:col-6` on the left, the form `md:col-6` on the right; the name, the email (type="email") and the game <select> — `form-label` and `form-control`; the day — two `radio` inputs, agreement — `check`, each inside `form-field`; a "Sign up" button — `btn-solid theme-success`.)
+(RU: Сделай страницу записи в игровой клуб: возьми с сайта `link` и Navbar; `container`, `row`, `align-items-center` — слева фото `md:col-6`, справа форма `md:col-6`; имя, почта (type="email") и игра <select> — `form-label` и `form-control`; день — два `radio`, согласие — `check`, новости — `switch`, каждый внутри `form-field`; кнопка «Записаться» — `btn-solid theme-success`.)
+(EN: Make a game club sign-up page: take `link` and a Navbar from the site; `container`, `row`, `align-items-center` — a photo `md:col-6` on the left, the form `md:col-6` on the right; the name, the email (type="email") and the game <select> — `form-label` and `form-control`; the day — two `radio` inputs, agreement — `check`, news — `switch`, each inside `form-field`; a "Sign up" button — `btn-solid theme-success`.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
 Use the Bootstrap 6 CSS <link> from the CDN inside <head>.
 Use a <nav> with class navbar, navbar-brand and nav-link items.
 Use container and row with align-items-center; inside row a column md:col-6 (or another size:col-6) with an <img> and a column md:col-6 with a <form>.
-In the form use <label> with form-label and form-control on <input type="text">, <input type="email"> and <select>; two <input type="radio" class="radio"> with the same name and an <input type="checkbox" class="check">, each inside form-field.
+In the form use <label> with form-label and form-control on <input type="text">, <input type="email"> and <select>; two <input type="radio" class="radio"> with the same name an <input type="checkbox" class="check"> and a <div class="switch"> holding an <input type="checkbox" role="switch">, each inside form-field.
 Use a submit <button> with btn-solid and a theme-* class.
 Bootstrap 5 names (form-select, form-check, form-check-input, col-md-6, col-lg-6) are wrong. Text content does not matter.
 
 ======================================================================
 
-9. НАЗВАНИЕ УРОКА: Amaliy ish. Karusel
-НАЗВАНИЕ (RU): Практика. Карусель
-НАЗВАНИЕ (EN): Practice. Carousel
+17. НАЗВАНИЕ УРОКА: Amaliy ish. Karusel: slaydlar va tugmalar
+НАЗВАНИЕ (RU): Практика. Карусель: слайды и кнопки
+НАЗВАНИЕ (EN): Practice. Carousel: slides and buttons
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
-«Superkarlar» sahifasini yasang — karusel o'zi aylansin.
+«O'yinlar olami» sahifasiga karusel qo'ying.
+- Saytdan `link`, `script` va Carousel misolini oling
+- Hammasi `container` ichida, eni style="max-width: 640px", tepada <h1>
+- `carousel slide`, id="oyinlar", ichida `carousel-inner` va uchta `carousel-item`
+- Birinchi slayd `active`, har slaydda o'yin rasmi <img>
+- Ikki tugma `btn-icon btn-sm`: `data-bs-slide` — prev va next, `data-bs-target="#oyinlar"`
+(RU: Поставь карусель на страницу «Мир игр»: возьми с сайта `link`, `script` и пример Carousel; всё — внутри `container`, ширина style="max-width: 640px", сверху <h1>; `carousel slide`, id="oyinlar", внутри `carousel-inner` и три `carousel-item`; первый слайд — `active`, в каждом слайде фото игры <img>; две кнопки `btn-icon btn-sm` — `data-bs-slide` prev и next, `data-bs-target="#oyinlar"`.)
+(EN: Put a carousel on the "World of games" page: take `link`, `script` and the Carousel example from the site; everything inside `container`, width style="max-width: 640px", an <h1> on top; `carousel slide`, id="oyinlar", inside `carousel-inner` and three `carousel-item` items; the first slide is `active`, a game photo <img> in every slide; two `btn-icon btn-sm` buttons — `data-bs-slide` prev and next, `data-bs-target="#oyinlar"`.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use the Bootstrap 6 CSS <link> from the CDN (bootstrap@6.0.0-alpha.1, bootstrap.min.css) inside <head>.
+Use the Bootstrap 6 <script> from the CDN (bootstrap.bundle.min.js) at the end of <body>.
+Use an element with container holding an <h1> and an element with class carousel and an id.
+Inside carousel-inner use three carousel-item elements, each with an <img>; exactly one has active.
+Use two buttons with btn-icon, data-bs-slide="prev" / "next" and data-bs-target "#" plus the carousel id.
+Bootstrap 5 names (data-bs-ride, carousel-control-prev, carousel-control-next), src="..." left from the site example and data-bs-target without "#" are wrong. The images do not have to load; text content does not matter.
+
+======================================================================
+
+18. НАЗВАНИЕ УРОКА: Amaliy ish. Nuqtalar, o'z-o'zidan almashish va silliq o'tish
+НАЗВАНИЕ (RU): Практика. Точки, автопрокрутка и плавная смена
+НАЗВАНИЕ (EN): Practice. Dots, autoplay and fade
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+«Superkarlar» sahifasini yasang — karusel o'zi va silliq almashsin.
 - Saytdan `link`, `script` va Navbar oling
-- `carousel slide`, id, `data-bs-autoplay="true"`; ichida uchta `carousel-item`, birinchisi `active`
+- `carousel carousel-fade`, id, `data-bs-autoplay="true"`, ichida uchta `carousel-item`, birinchisi `active`
 - Tugmalar `btn-icon btn-sm` (prev / next) va nuqtalar `carousel-indicators`
 - Hammasi `container` ichida, eni style="max-width: 760px"
 - Ostida uchta mashina: `row`, `md:col-4`, `card`, tezlik `fg-danger`
-(RU: Сделай страницу «Суперкары», чтобы карусель листалась сама: возьми с сайта `link`, `script` и Navbar; `carousel slide`, id, `data-bs-autoplay="true"`, внутри три `carousel-item`, первый `active`; кнопки `btn-icon btn-sm` (prev / next) и точки `carousel-indicators`; всё — внутри `container`, ширина style="max-width: 760px"; под каруселью три машины — `row`, `md:col-4`, `card`, скорость `fg-danger`.)
-(EN: Make a "Supercars" page with a carousel that slides by itself: take `link`, `script` and a Navbar from the site; `carousel slide`, an id, `data-bs-autoplay="true"`, inside three `carousel-item` items, the first `active`; `btn-icon btn-sm` buttons (prev / next) and `carousel-indicators` dots; everything inside `container`, width style="max-width: 760px"; under the carousel three cars — `row`, `md:col-4`, `card`, the speed `fg-danger`.)
+(RU: Сделай страницу «Суперкары», чтобы карусель листалась сама и плавно: возьми с сайта `link`, `script` и Navbar; `carousel carousel-fade`, id, `data-bs-autoplay="true"`, внутри три `carousel-item`, первый `active`; кнопки `btn-icon btn-sm` (prev / next) и точки `carousel-indicators`; всё — внутри `container`, ширина style="max-width: 760px"; под каруселью три машины — `row`, `md:col-4`, `card`, скорость `fg-danger`.)
+(EN: Make a "Supercars" page with a carousel that changes smoothly by itself: take `link`, `script` and a Navbar from the site; `carousel carousel-fade`, an id, `data-bs-autoplay="true"`, inside three `carousel-item` items, the first `active`; `btn-icon btn-sm` buttons (prev / next) and `carousel-indicators` dots; everything inside `container`, width style="max-width: 760px"; under the carousel three cars — `row`, `md:col-4`, `card`, the speed `fg-danger`.)
 ПРОМПТ ДЛЯ ПРОВЕРКИ:
 Use the Bootstrap 6 CSS <link> from the CDN inside <head> and the Bootstrap 6 <script> from the CDN at the end of <body>.
 Use a <nav> with class navbar, navbar-brand and nav-link items.
-Use an element with container; inside it an element with carousel, an id and data-bs-autoplay="true"; inside carousel-inner three carousel-item elements with <img>, one with active; two buttons with btn-icon, data-bs-slide="prev" / "next" and data-bs-target "#" plus the id; an element with carousel-indicators holding buttons with data-bs-slide-to.
+Use an element with container; inside it an element with carousel, carousel-fade, an id and data-bs-autoplay="true"; inside carousel-inner three carousel-item elements with <img>, one with active; two buttons with btn-icon, data-bs-slide="prev" / "next" and data-bs-target "#" plus the id; an element with carousel-indicators holding buttons with data-bs-slide-to.
 Under the carousel use row with md:col-4 columns holding card elements with an fg-* class for the speed.
 Bootstrap 5 names (data-bs-ride, carousel-control-prev, carousel-caption) and data-bs-target without "#" are wrong. The images do not have to load; file names and text do not matter.
 
 ======================================================================
 
-10. НАЗВАНИЕ УРОКА: Amaliy ish. Menu va Dialog
-НАЗВАНИЕ (RU): Практика. Menu и Dialog
-НАЗВАНИЕ (EN): Practice. Menu and Dialog
+19. НАЗВАНИЕ УРОКА: Amaliy ish. Menu: ochiladigan menyu
+НАЗВАНИЕ (RU): Практика. Menu: выпадающее меню
+НАЗВАНИЕ (EN): Practice. Menu: a dropdown menu
+ЗАДАНИЕ ДЛЯ УЧЕНИКА:
+«Virtual garaj» saytiga ochiladigan menyu qo'shing.
+- Saytdan `link`, `script` va Navbar oling
+- Tugma «Modellar»: `btn-solid theme-primary`, `data-bs-toggle="menu"`
+- Tugmadan keyin `menu`, ichida uchta havola `menu-item`
+- Menyuda sarlavha `menu-header` va ajratuvchi chiziq `menu-divider`
+- Ostida uchta mashina: `row`, `md:col-4` — `card`, `card-img-top`, `card-body`
+(RU: Добавь выпадающее меню на сайт «Виртуальный гараж»: возьми с сайта `link`, `script` и Navbar; кнопка «Модели» — `btn-solid theme-primary`, `data-bs-toggle="menu"`; после кнопки `menu`, внутри три ссылки `menu-item`; в меню заголовок `menu-header` и разделительная линия `menu-divider`; ниже три машины — `row`, `md:col-4`: `card`, `card-img-top`, `card-body`.)
+(EN: Add a dropdown menu to the "Virtual garage" site: take `link`, `script` and a Navbar from the site; a "Models" button — `btn-solid theme-primary`, `data-bs-toggle="menu"`; after the button a `menu` with three links `menu-item` inside; in the menu a heading `menu-header` and a dividing line `menu-divider`; below three cars — `row`, `md:col-4`: `card`, `card-img-top`, `card-body`.)
+ПРОМПТ ДЛЯ ПРОВЕРКИ:
+Use the Bootstrap 6 CSS <link> from the CDN (bootstrap@6.0.0-alpha.1, bootstrap.min.css) inside <head>.
+Use the Bootstrap 6 <script> from the CDN (bootstrap.bundle.min.js) at the end of <body>.
+Use a <nav> with class navbar, navbar-brand and nav-link items.
+Use a button with btn-solid, a theme-* class and data-bs-toggle="menu"; the next element after it has class menu.
+Inside menu use a heading with menu-header, three or more links with menu-item and an element with menu-divider.
+Use row with md:col-4 columns holding cards with card-img-top and card-body.
+Bootstrap 5 names (dropdown, dropdown-menu, dropdown-item, data-bs-toggle="dropdown", col-md-4) are wrong. Images do not have to load; text content does not matter.
+
+======================================================================
+
+20. НАЗВАНИЕ УРОКА: Amaliy ish. Dialog: sahifadagi oyna
+НАЗВАНИЕ (RU): Практика. Dialog: окно на странице
+НАЗВАНИЕ (EN): Practice. Dialog: a window on the page
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
 «Pitsa kafesi» saytiga menyu va buyurtma oynasini qo'shing.
 - Saytdan `link`, `script` va Navbar oling
@@ -229,7 +451,7 @@ Bootstrap 5 names (dropdown, dropdown-menu, dropdown-item, modal, data-bs-toggle
 
 ======================================================================
 
-11. НАЗВАНИЕ УРОКА: Yakuniy loyiha
+21. НАЗВАНИЕ УРОКА: Yakuniy loyiha
 НАЗВАНИЕ (RU): Финальный проект
 НАЗВАНИЕ (EN): Final project
 ЗАДАНИЕ ДЛЯ УЧЕНИКА:
@@ -248,4 +470,3 @@ Use an element with carousel and an id, carousel-inner and carousel-item element
 Use an element with alert and a theme-* class; container, row and md:col-4 columns holding card elements with the prize in an element with an fg-* class.
 Use a button with btn-solid, a theme-* class, data-bs-toggle="dialog" and data-bs-target "#" plus the id of a <dialog class="dialog">; inside it an <input> and a <select> with form-control and a button with btn-solid.
 Bootstrap 5 names (btn-primary, col-md-4, form-select, dropdown, modal, data-bs-ride, navbar-dark) are wrong. Images do not have to load; text content and colors do not matter.
-

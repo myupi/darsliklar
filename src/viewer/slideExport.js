@@ -43,7 +43,9 @@ async function pageImage(frame, outW, outH) {
   }));
   const w = frame.offsetWidth, h = frame.offsetHeight;   // размер страницы до уменьшения
   const xhtml = new XMLSerializer().serializeToString(clone);
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + outW + '" height="' + outH + '" viewBox="0 0 ' + w + ' ' + h + '">' +
+  // Размер картинки — ширина самой страницы (23.12.2026): @media считается по ширине SVG, и при outW сетка Bootstrap
+  // раскладывалась как на экране шире — сайт выходил крупнее и обрезался снизу. До outW растягивает drawImage (вектор, без размытия).
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
     '<foreignObject x="0" y="0" width="' + w + '" height="' + h + '">' + xhtml + '</foreignObject></svg>';
   return loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
 }
@@ -122,10 +124,19 @@ export async function renderSlide(slide) {
     ctx.fillStyle = cs.color; ctx.textBaseline = 'alphabetic';
     for (const m of n.data.matchAll(/\S+/g)) {
       range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
-      const r = range.getClientRects()[0];
-      if (!r) continue;
+      const rs = range.getClientRects();
+      if (!rs.length) continue;
       const asc = ctx.measureText(m[0]).fontBoundingBoxAscent;
-      ctx.fillText(m[0], r.left - S.left, r.top - S.top + asc);
+      // Слово перенесено по дефису — рисуем его кусками, каждый на своей строке (23.12.2026: раньше шло целиком в первую).
+      const parts = [];
+      if (rs.length === 1) parts.push({ t: m[0], r: rs[0] });
+      else for (let q = 0; q < m[0].length; q += 1) {
+        range.setStart(n, m.index + q); range.setEnd(n, m.index + q + 1);
+        const c = range.getClientRects()[0], last = parts[parts.length - 1];
+        if (!c) continue;
+        if (last && Math.abs(last.r.top - c.top) < 2) last.t += m[0][q]; else parts.push({ t: m[0][q], r: c });
+      }
+      for (const w of parts) ctx.fillText(w.t, w.r.left - S.left, w.r.top - S.top + asc);
     }
   }
   // Номера пунктов (::marker в DOM нет).

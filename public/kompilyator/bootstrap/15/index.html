@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uz" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Karting maktabi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+  </head>
+  <body>
+    <main style="padding: 24px">
+      <div class="container">
+        <div class="row">
+          <div class="md:col-8">
+            <h1>Karting maktabiga yozilish</h1>
+            <form>
+              <label for="ism" class="form-label">Ism</label>
+              <input type="text" id="ism" class="form-control" placeholder="Ismingiz">
+              <label for="yosh" class="form-label">Yosh</label>
+              <input type="number" id="yosh" class="form-control" placeholder="12">
+              <label for="kun" class="form-label">Dars kuni</label>
+              <input type="date" id="kun" class="form-control">
+              <label for="rang" class="form-label">Mashina rangi</label>
+              <select id="rang" class="form-control">
+                <option>Qizil</option>
+                <option>Ko'k</option>
+                <option>Yashil</option>
+              </select>
+              <label for="izoh" class="form-label">Izoh</label>
+              <textarea id="izoh" class="form-control" rows="3" placeholder="Savolingiz bormi?"></textarea>
+              <button type="submit" class="btn-solid theme-success" style="margin-top: 12px">Yozilish</button>
+            </form>
+          </div>
+          <div class="md:col-4">
+            <div class="card theme-warning">
+              <div class="card-body">
+                <h3>Narxlar</h3>
+                <p>1 dars: 100 000 so'm</p>
+                <p>10 dars: 900 000 so'm</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

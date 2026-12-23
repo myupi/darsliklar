@@ -18,13 +18,14 @@ const imageUrl = (it) => '/kompilyator/' + it.module + '/' + String(it.n).padSta
 // показал бы пустой белый квадрат; вкладка показывает название страницы, как в браузере.
 const TAB_BAR = new Set(['html:1']);
 const IMG_MAX_W = { 'tilda:18': 12, 'tilda:19': 19 };
-// Результат — отдельным слайдом «Amaliy ish ko'rinishi» (заказчик, 23.11.2026, Bootstrap: «если не вмещается результат, то можешь
-// в 2 картинки вынести»): на первом слайде только условия, на втором — сайт целиком в ширину ноутбука (RES_W), крупно.
-const TWO_SLIDES = new Set(['bootstrap']);
-const RES_W = 1200;
-const RES_TITLE = { uz: "Amaliy ish ko'rinishi", ru: 'Как выглядит результат', en: 'What the result looks like' };
-// Окно, открытое на слайде результата (страница без скриптов — открывает просмотрщик): задание → селектор <dialog>.
-const RES_OPEN = { 'bootstrap:10': '#buyurtma' };   // 23.11.2026: пиццерия — задание 10 (урок 7 «Navbar и Pagination» встал после сетки)
+// Широкий слайд (заказчик, 23.12.2026, Bootstrap: «убираем челика справа, и задание с результатом делаем в одной фотке»):
+// персонажа нет, карточка во всю ширину кадра — слева условия, справа сайт целиком в ширину ноутбука (RES_W).
+const WIDE = new Set(['bootstrap']);
+const RES_W = 1000;   // раскладка ноутбука (md) и крупный текст сайта
+const WIDE_RES = { w: 58, h: 36 };   // место под сайт в карточке, cqw
+// Открытое на слайде результата (страница без скриптов — открывает просмотрщик): задание → селектор <dialog> или меню .menu.
+// Номера — по темам курса (23.12.2026: 21 задание): меню гаража — 19, окно пиццерии — 20.
+const RES_OPEN = { 'bootstrap:19': '#modellar', 'bootstrap:20': '#buyurtma' };
 const RES_MIN_H = 600;   // высота страницы с открытым окном — чтобы окно встало на фоне страницы
 // «Было — стало» в рамке результата (заказчик, 09.12.2026, CSS 32: «прям показать как было до и как будет после»):
 // две страницы-примера рядом в ширину телефона (PAGE_W): слева та же страница без блоков @media (как до задания),
@@ -113,6 +114,10 @@ function hl(text) {
   return String(text).split(/(`[^`]+`|<\/?!?[A-Za-z][^<>]*>|\b[a-z]+="")/g)
     .map((x, i) => (i % 2 ? <span key={i} className="cmp-tag">{x.replace(/^`|`$/g, '')}</span> : x));
 }
+// То же для широкого слайда: имя класса или атрибут не рвётся по дефису посреди слова.
+const noBreak = (nodes) => nodes.map((x, i) => (typeof x === 'string' ? x : (
+  <span key={i} className="cmp-tag">{String(x.props.children).split(/(\s+)/).map((w, k) => (/\S/.test(w) ? <span key={k} className="cmp-nb">{w}</span> : w))}</span>
+)));
 // Русский перевод: «Тема: условие; условие; условие.» → тема и пункты.
 function ruParts(ru) {
   const s = String(ru || '').replace(/\.\s*$/, '');
@@ -143,12 +148,11 @@ function StudentView({ it, lang }) {
   const [busy, setBusy] = useState('');
   const url = exampleUrl(it, lang);
   const js = useJsDoc(it, url, 'slide');
-  const two = TWO_SLIDES.has(it.module);
   const imgMode = IMG_RESULT.has(it.module);
   const [imgBad, setImgBad] = useState(false);
   useEffect(() => { setImgBad(false); }, [it.module, it.n]);
   const withImg = imgMode && !imgBad;
-  const noRes = (NO_RESULT.has(it.module) && !withImg) || two;
+  const noRes = NO_RESULT.has(it.module) && !withImg;
   const tabBar = TAB_BAR.has(it.module + ':' + it.n);
   const duo = DUO.has(it.module + ':' + it.n);
   const [tabTitle, setTabTitle] = useState('');
@@ -223,20 +227,21 @@ function StudentView({ it, lang }) {
         </button>
       ))}
     </div>
-    {two ? <ResultSlide it={it} lang={lang} /> : null}
     <TaskText T={T} />
     </>
   );
 }
 
-// Слайд «Amaliy ish ko'rinishi»: сайт-пример в ширину ноутбука (RES_W px), уменьшенный целиком в рамку кадра.
-function ResultSlide({ it, lang }) {
+// Широкий слайд: условия и сайт-пример целиком в одной карточке (WIDE).
+function WideSlide({ it, lang }) {
   const [fit, setFit] = useState(null);   // { s, ch }
   const frame = useRef(null);
   const slideRef = useRef(null);
+  const textRef = useRef(null);
   const tries = useRef(0);
   const [busy, setBusy] = useState('');
   const url = exampleUrl(it, lang);
+  const T = lang === 'uz' ? { intro: it.intro.join(' '), steps: it.steps } : ruParts(lang === 'en' ? it.en : it.ru);
   const measure = () => {
     const f = frame.current, slide = slideRef.current;
     const d = f && f.contentDocument;
@@ -250,10 +255,12 @@ function ResultSlide({ it, lang }) {
     }
     const sel = RES_OPEN[it.module + ':' + it.n];
     const dlg = sel && d.querySelector(sel);
-    if (dlg && !dlg.open) { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } }
-    const ch = Math.max(Math.ceil(d.documentElement.getBoundingClientRect().height), dlg ? RES_MIN_H : 0);
+    const isDlg = dlg && dlg.tagName === 'DIALOG';
+    if (dlg && !isDlg) { dlg.classList.add('show'); dlg.style.position = 'absolute'; dlg.style.zIndex = 5; }
+    if (isDlg && !dlg.open) { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } }
+    const ch = Math.max(Math.ceil(d.documentElement.getBoundingClientRect().height), isDlg ? RES_MIN_H : 0);
     const sw = slide.clientWidth;
-    const s = Math.min(sw * 0.92 / RES_W, sw * 0.4 / ch);
+    const s = Math.min(sw * WIDE_RES.w / 100 / RES_W, sw * WIDE_RES.h / 100 / ch);
     tries.current += 1;
     if (tries.current > 6) return;
     setFit((o) => (o && Math.abs(o.s - s) < 0.002 && o.ch === ch ? o : { s, ch }));
@@ -261,23 +268,44 @@ function ResultSlide({ it, lang }) {
   useEffect(() => { setFit(null); tries.current = 0; }, [url]);
   useEffect(() => { const t = requestAnimationFrame(measure); return () => cancelAnimationFrame(t); }, [fit && fit.s, fit && fit.ch]);
   useEffect(() => { const onResize = () => { tries.current = 0; measure(); }; window.addEventListener('resize', onResize); return () => window.removeEventListener('resize', onResize); }, []);
+  // Текст — самым крупным шрифтом, при котором он помещается по высоте места под сайт.
+  useEffect(() => {
+    const el = textRef.current, slide = slideRef.current;
+    if (!el || !slide || !fit) return undefined;
+    let dead = false;
+    const run = () => {
+      if (dead) return;
+      const max = slide.clientWidth * WIDE_RES.h / 100;
+      for (let z = 1.75; z >= 1; z -= 0.05) { el.style.setProperty('--z', z.toFixed(2) + 'cqw'); if (el.scrollHeight <= max && el.scrollWidth <= el.clientWidth + 1) break; }
+    };
+    run();
+    if (document.fonts) document.fonts.ready.then(run);
+    return () => { dead = true; };
+  }, [fit, T.intro, T.steps.length, lang]);
   const save = async (kind) => {
     if (busy || !slideRef.current) return;
     setBusy(kind);
-    try { await exportSlide(slideRef.current, kind, 'amaliy-ish-korinishi-' + it.module + '-' + String(it.n).padStart(2, '0') + '-' + lang); }
+    try { await exportSlide(slideRef.current, kind, 'amaliy-vazifa-' + it.module + '-' + String(it.n).padStart(2, '0') + '-' + lang); }
     catch (e) { console.error('[slide] ' + kind, e); }
     finally { setBusy(''); }
   };
   return (
     <>
-    <div ref={slideRef} className="cmp-slide is-res" aria-label="Как выглядит результат">
+    <div ref={slideRef} className="cmp-slide is-wide" aria-label="Как задание видит ученик">
+      <div className="cmp-slide-circle" aria-hidden="true" />
       <div className="cmp-slide-top">{String(it.module).toUpperCase()}</div>
       <div className="cmp-slide-junior">JUNIOR</div>
-      <div className="cmp-slide-title">{RES_TITLE[lang] || RES_TITLE.uz}</div>
-      <div className="cmp-slide-res is-big" style={fit ? { width: Math.round(RES_W * fit.s) } : undefined}>
-        <div className="cmp-slide-view" style={fit ? { height: Math.ceil(fit.ch * fit.s) } : undefined}>
-          <iframe ref={frame} title={'Результат ' + it.n} src={url} sandbox="allow-same-origin" scrolling="no" onLoad={() => { tries.current = 0; measure(); }}
-            style={fit ? { width: RES_W, height: fit.ch, transform: 'scale(' + fit.s + ')' } : { width: RES_W }} />
+      <div className="cmp-slide-title">{SLIDE_TITLE[lang] || SLIDE_TITLE.uz}</div>
+      <div className="cmp-slide-card">
+        <div ref={textRef} className="cmp-slide-text">
+          <p className="cmp-slide-intro">{noBreak(hl(T.intro))}</p>
+          {T.steps.length ? <ol className="cmp-slide-list">{T.steps.map((x, i) => <li key={i}>{noBreak(hl(x))}</li>)}</ol> : null}
+        </div>
+        <div className="cmp-slide-res" style={fit ? { width: Math.round(RES_W * fit.s) } : undefined}>
+          <div className="cmp-slide-view" style={fit ? { height: Math.ceil(fit.ch * fit.s) } : undefined}>
+            <iframe ref={frame} title={'Результат ' + it.n} src={url} sandbox="allow-same-origin" scrolling="no" onLoad={() => { tries.current = 0; measure(); }}
+              style={fit ? { width: RES_W, height: fit.ch, transform: 'scale(' + fit.s + ')' } : { width: RES_W }} />
+          </div>
         </div>
       </div>
     </div>
@@ -288,6 +316,7 @@ function ResultSlide({ it, lang }) {
         </button>
       ))}
     </div>
+    <TaskText T={T} />
     </>
   );
 }
@@ -399,7 +428,7 @@ export default function CompilerTask({ item, items, course, onPick, onMenu }) {
           {SLIDE_LANGS.map(([l, name]) => (
             <section key={l}>
               <div className="cmp-label"><Eye size={14} aria-hidden="true" /> Как видит ученик — {name}</div>
-              <StudentView it={item} lang={l} />
+              {WIDE.has(item.module) ? <WideSlide it={item} lang={l} /> : <StudentView it={item} lang={l} />}
             </section>
           ))}
           {item.check ? (
