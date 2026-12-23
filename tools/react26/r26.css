@@ -1,0 +1,129 @@
+/* Урок 26 React «Что такое API». Поверх rx.css, r3.css, r12.css, r13.css, r18.css и rx-api.css. */
+.r28 .kz-scene.r26-one { position: relative; display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 900px; margin: 0 auto; flex: 1 1 auto; min-height: 0; }
+.r28 .kz-scene.r26-duo { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: stretch; overflow: hidden; gap: clamp(10px, 1.8vw, 20px); width: 100%; max-width: 1120px; margin: 0 auto; flex: 1 1 auto; min-height: 0; }
+.r28 .r26-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
+.r28 .r26-br .kz-br-tab-t { max-width: 220px; }
+.r28 .kz-scene.r26-duo > .rx-api, .r28 .kz-scene.r26-one > .rx-api { min-height: 0; overflow: hidden; }
+.r28 .kz-scene.r26-duo > .rx-api { align-self: stretch; }
+.r28 .rx-api .kz-br-body, .r28 .rx-api .kz-br-page, .r28 .rx-api .rx-view, .r28 .rx-api .rx-pagewrap { min-height: 0; }
+/* S1: приложение погоды */
+.r28 .rx-pg .r26-wx { position: relative; flex: 1 1 auto; display: flex; align-items: center; justify-content: center; padding: 16px; background: linear-gradient(180deg, #EAF4FF, #fff); font-family: Inter, system-ui, sans-serif; }
+.r28 .rx-pg .r26-wx-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 28px; border-radius: 18px; background: #fff; box-shadow: 0 6px 20px rgba(15, 23, 42, .1); }
+.r28 .rx-pg .r26-wx-city { font-size: 18px; font-weight: 700; color: #1F2937; }
+.r28 .rx-pg .r26-wx-row { display: flex; align-items: center; gap: 12px; }
+.r28 .r26-wx-ico { width: 64px; height: 48px; }
+.r28 .rx-pg .r26-wx-t { font: 800 44px/1 Inter, system-ui, sans-serif; color: #111827; animation: r26Pop .5s ease-out; }
+@keyframes r26Pop { from { transform: scale(.7); opacity: 0; } }
+.r28 .rx-pg .r26-wx-btn { padding: 8px 18px; border: 0; border-radius: 10px; background: #FA4F28; color: #fff; font: 700 15px/1.2 Inter, system-ui, sans-serif; cursor: pointer; }
+.r28 .rx-pg .r26-wx-btn:disabled { opacity: .55; cursor: default; }
+.r28 .rx-pg .r26-wx-btn.is-try { animation: r26Try 1.6s ease-in-out infinite; }
+@keyframes r26Try { 50% { box-shadow: 0 0 0 6px rgba(250, 79, 40, .3); } }
+.r28 .rx-pg .r26-fly { position: absolute; left: 62%; top: 32%; display: flex; align-items: center; gap: 4px; animation: r26Fly 1.4s ease-in forwards; }
+.r28 .rx-pg .r26-fly i { width: 90px; border-top: 3px dashed #FA4F28; }
+.r28 .rx-pg .r26-fly b { color: #FA4F28; font: 800 22px/1 Inter, system-ui, sans-serif; }
+@keyframes r26Fly { from { transform: translateX(-30px); opacity: 0; } 20% { opacity: 1; } to { transform: translateX(340px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .r28 .rx-pg .r26-wx-btn.is-try, .r28 .rx-pg .r26-fly { animation: none; } }
+/* S2: клиент и сервер */
+.r28 .r26-cs { flex: 0 1 auto; align-self: stretch; width: 100%; margin: auto 0; min-height: 260px; display: grid; grid-template-columns: 170px minmax(0, 1fr) 170px; align-items: center; gap: 12px; padding: 12px; border: 1.5px solid #E5E7EB; border-radius: 16px; background: #fff; }
+.r28 .r26-node { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 10px; border: 2px solid #1F2937; border-radius: 14px; background: #F8FAFC; text-align: center; font: 700 14px/1.3 Inter, system-ui, sans-serif; color: #1F2937; }
+.r28 .r26-node.is-srv { background: #FFF5F1; border-color: #C2410C; }
+.r28 .r26-node-ico { width: 54px; height: 46px; }
+.r28 .r26-node-out { padding: 3px 9px; border-radius: 8px; background: #E7F7EC; color: #1A7F37; font-size: 13px; animation: r26Pop .5s ease-out; }
+.r28 .r26-lane { position: relative; height: 170px; }
+.r28 .r26-lane-line { position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed #CBD5E1; }
+.r28 .r26-lab { position: absolute; left: 50%; transform: translateX(-50%); padding: 2px 10px; border-radius: 999px; background: #F3F4F6; color: #9CA3AF; font: 700 13px/1.4 Inter, system-ui, sans-serif; transition: background .4s, color .4s; }
+.r28 .r26-lab.is-q { top: 4px; }
+.r28 .r26-lab.is-a { bottom: 4px; }
+.r28 .r26-lab.is-on.is-q { background: #FFF1EC; color: #C2410C; }
+.r28 .r26-lab.is-on.is-a { background: #E7F7EC; color: #1A7F37; }
+.r28 .r26-env { position: absolute; top: calc(50% - 44px); left: 0; display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 10px; background: #fff; box-shadow: 0 3px 10px rgba(15, 23, 42, .12); font: 600 12.5px/1.3 Inter, system-ui, sans-serif; color: #9A3412; white-space: nowrap; animation: r26Go 1.8s ease-in-out forwards; }
+.r28 .r26-env.is-there { animation: none; left: auto; right: 0; opacity: .45; }
+.r28 .r26-env-ico { width: 26px; height: 18px; flex: none; }
+@keyframes r26Go { from { left: 0; } to { left: calc(100% - 190px); } }
+.r28 .r26-back { position: absolute; top: calc(50% + 14px); left: 0; padding: 5px 10px; border-radius: 10px; background: #F0FDF4; box-shadow: inset 0 0 0 1.5px #3FB950; font: 600 12px/1.3 ui-monospace, Menlo, Consolas, monospace; color: #166534; white-space: nowrap; animation: r26Back 1.8s ease-in-out forwards; }
+@keyframes r26Back { from { left: calc(100% - 215px); } to { left: 0; } }
+.r28 .r26-api { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 4px 14px; border-radius: 999px; background: #7B5CD6; color: #fff; font: 800 15px/1.3 Inter, system-ui, sans-serif; animation: r26Pop .5s ease-out; }
+@media (prefers-reduced-motion: reduce) { .r28 .r26-env, .r28 .r26-back { animation: none; } .r28 .r26-env { left: auto; right: 0; } }
+/* S3: подпись сервера */
+.r28 .r26-free { flex: none; align-self: flex-start; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 12px; border-radius: 10px; background: #F3F0FF; color: #4C1D95; font: 13px/1.4 Inter, system-ui, sans-serif; }
+.r28 .r26-free code { padding: 1px 7px; border-radius: 6px; background: #fff; font: 600 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+.r28 .r26-flash { animation: r26Flash .9s ease-out; }
+@keyframes r26Flash { from { background: #FEF9C3; } }
+/* S4: Память и скобки */
+.r28 .r26-legend { display: flex; gap: 8px; flex-wrap: wrap; }
+.r28 .r26-legend span { padding: 3px 11px; border-radius: 999px; background: #F3F4F6; color: #374151; font: 700 13px/1.5 ui-monospace, Menlo, Consolas, monospace; transition: background .3s, color .3s; }
+.r28 .r26-legend span.is-on { background: #FFE9DF; color: #C2410C; }
+.r28 .r26-mem { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 10px 12px; border: 1.5px solid #E5E7EB; border-radius: 12px; background: #fff; font: 12.5px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+.r28 .r26-mem-t { display: block; margin-bottom: 6px; color: #6B7280; font: 700 12px/1.3 Inter, system-ui, sans-serif; }
+.r28 .r26-mbox { padding: 6px 8px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px #CBD5E1; transition: box-shadow .3s; }
+.r28 .r26-mbox.is-on, .r28 .r26-mobj.is-on { box-shadow: inset 0 0 0 2px #FA4F28; }
+.r28 .r26-mh { display: flex; gap: 8px; align-items: baseline; margin-bottom: 5px; }
+.r28 .r26-mh span { color: #6B7280; font-size: 11.5px; }
+.r28 .r26-mobj { padding: 5px 8px; border-radius: 8px; background: #F8FAFC; box-shadow: inset 0 0 0 1px #E2E8F0; transition: box-shadow .3s; }
+.r28 .r26-mobj.is-in { margin: 2px 0 2px 12px; }
+.r28 .r26-mi { display: block; color: #7B5CD6; font-weight: 700; }
+.r28 .r26-mp { padding: 0 4px; border-radius: 5px; transition: background .3s; }
+.r28 .r26-mp > span { color: #2563EB; }
+.r28 .r26-mp > b { font-weight: 600; color: #B45309; }
+.r28 .r26-mp.is-on { background: #FFE9DF; }
+.r28 .r26-mrest { margin-top: 5px; color: #6B7280; font-size: 11.5px; }
+/* S5, S6, S8: вопрос и варианты */
+.r28 .r26-q { padding: 10px 14px; border-radius: 12px; background: #FFF5F1; color: #9A3412; font: 700 15px/1.4 Inter, system-ui, sans-serif; }
+.r28 .r26-opts { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; }
+.r28 .r26-opts .r18-opt { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.r28 .r26-st { align-self: flex-start; padding: 3px 12px; border-radius: 999px; font: 700 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+.r28 .r26-st.is-ok { background: #E7F7EC; color: #1A7F37; }
+.r28 .r26-st.is-bad { background: #FDECEC; color: #B42318; }
+.r28 .r26-path { align-self: flex-start; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: #F3F0FF; color: #4C1D95; font: 13px/1.4 Inter, system-ui, sans-serif; animation: r26Pop .4s ease-out; }
+.r28 .r26-path code { color: #6D28D9; font: 600 14px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+/* E1 */
+.r28 .kz-scene.r3-end.r26-end { width: 100%; max-width: 900px; }
+.r28 .r26-end { display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; min-height: 0; }
+.r28 .r26-end > .rx-api { flex: 1 1 auto; align-self: center; width: 100%; max-width: 900px; }
+
+/* QA 18.12.2026: колонка вопроса — карточка во всю высоту окна Chrome, вопрос и варианты посередине */
+.r28 .kz-scene.r26-duo > .r26-col { align-self: stretch; justify-content: center; gap: 14px; padding: 18px; border: 1px solid #E5E7EB; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
+.r28 .r26-duo .r26-q { font-size: 16px; }
+.r28 .r26-duo .r26-opts .r12-opt { min-height: 58px; }
+.r28 .r26-duo .r26-opts .r18-opt { font-size: 15px; }
+.r28 .r26-duo .r26-path { align-self: stretch; }
+.r28 .r26-mh span, .r28 .r26-mrest { font-size: 12.5px; }
+/* S3 — главная JSONPlaceholder (19.12.2026) в светлой теме сайта: цвета и размеры настоящей страницы (paper #FCFCFA,
+   ink #1F1B16, soft #6B6257, rule #E6E4DE, clay #1F6F78, колонка 46rem). */
+.r28 .rx-pg .r26-jp { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #FCFCFA; color: #1F1B16; font: 16px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-align: left; }
+.r28 .rx-pg .r26-jp-pg { position: relative; width: min(736px, 100% - 40px); margin: 0 auto; padding-bottom: 60px; transition: transform .9s cubic-bezier(.4, 0, .2, 1); }
+.r28 .rx-pg .r26-jp a { color: #1F6F78; text-decoration: underline; text-decoration-color: rgba(31, 111, 120, .3); text-underline-offset: 4px; }
+.r28 .rx-pg .r26-jp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; padding: 24px 0; border-bottom: 1px solid #E6E4DE; }
+.r28 .rx-pg .r26-jp-head b { font-size: 18px; font-weight: 500; }
+.r28 .rx-pg .r26-jp-head nav { display: flex; gap: 20px; font-size: 14px; color: #6B6257; }
+.r28 .rx-pg .r26-jp-hero { padding: 64px 0 80px; }
+.r28 .rx-pg .r26-jp-eye { margin: 0; font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .2em; text-transform: uppercase; color: #1F6F78; }
+.r28 .rx-pg .r26-jp h1 { margin: 12px 0 0; font-size: 48px; line-height: 1; font-weight: 600; letter-spacing: -.025em; color: #1F1B16; }
+.r28 .rx-pg .r26-jp-lead { margin: 24px 0 0; font-size: 18px; line-height: 1.625; }
+.r28 .rx-pg .r26-jp-dl { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; padding-top: 32px; border-top: 1px solid #E6E4DE; }
+.r28 .rx-pg .r26-jp-dl b { display: block; font-size: 36px; line-height: 40px; font-weight: 400; }
+.r28 .rx-pg .r26-jp-dl b span { font-size: 20px; color: #6B6257; }
+.r28 .rx-pg .r26-jp-dl small { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: #6B6257; }
+.r28 .rx-pg .r26-jp-dl strong { font-weight: 600; color: #1F1B16; }
+.r28 .rx-pg .r26-jp-url { display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; padding: 8px 12px; border: 1px solid #E6E4DE; border-radius: 6px; background: #F3F2EE; font: 14px/20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.r28 .rx-pg .r26-jp-url svg { width: 16px; height: 16px; color: #6B6257; }
+.r28 .rx-pg .r26-jp-sec { padding-bottom: 64px; }
+.r28 .rx-pg .r26-jp h2 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.025em; color: #1F1B16; }
+.r28 .rx-pg .r26-jp-mut { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: #6B6257; }
+.r28 .rx-pg .r26-jp-spons { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 24px; }
+.r28 .rx-pg .r26-jp-spons .is-mk { display: flex; align-items: center; gap: 6px; font: 600 30px/1 ui-monospace, Menlo, monospace; letter-spacing: .06em; color: #1F1B16; }
+.r28 .rx-pg .r26-jp-spons .is-mk i { width: 40px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 62% 45%, #fff 0 18%, #E43C3C 19% 26%, #2E8BE8 27%); }
+.r28 .rx-pg .r26-jp-spons .is-zu { display: flex; align-items: center; gap: 10px; width: 220px; height: 46px; padding: 0 12px; border-radius: 4px; background: #191B24; color: #fff; }
+.r28 .rx-pg .r26-jp-spons .is-zu b { font: 700 20px/1 Arial, sans-serif; color: #FF00BD; }
+.r28 .rx-pg .r26-jp-spons .is-zu small { font-size: 8px; line-height: 1.25; color: #E5E7EB; }
+.r28 .rx-pg .r26-jp-spons .is-sa { font: 700 40px/1 Arial, sans-serif; letter-spacing: -.02em; color: #5B4BEA; }
+.r28 .rx-pg .r26-jp-tabs { display: flex; gap: 20px; margin-top: 24px; border-bottom: 1px solid #E6E4DE; font-size: 14px; color: #6B6257; }
+.r28 .rx-pg .r26-jp-tabs span { padding: 8px 0; margin-bottom: -1px; border-bottom: 2px solid transparent; }
+.r28 .rx-pg .r26-jp-tabs .is-on { color: #1F1B16; border-bottom-color: #1F6F78; }
+.r28 .rx-pg .r26-jp-code { display: flex; flex-direction: column; margin: 16px 0 0; padding: 14px 16px; border: 1px solid #E6E4DE; border-radius: 6px; background: #F3F2EE; font: 13px/1.625 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #393A34; white-space: pre; }
+.r28 .rx-pg .r26-jp-code i { font-style: normal; color: #B56959; }
+.r28 .rx-pg .r26-jp-tbl { margin-top: 24px; border-top: 1px solid #E6E4DE; font-size: 15px; }
+.r28 .rx-pg .r26-jp-tr { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #E6E4DE; transition: background .3s, box-shadow .3s; }
+.r28 .rx-pg .r26-jp-tr a { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.r28 .rx-pg .r26-jp-tr span { color: #6B6257; }
+.r28 .rx-pg .r26-jp-tr.is-hl { background: #FFF1EA; box-shadow: -8px 0 0 #FFF1EA, 8px 0 0 #FFF1EA, inset 3px 0 0 #FA4F28; }

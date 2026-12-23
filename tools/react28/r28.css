@@ -1,0 +1,72 @@
+/* Урок 28 React «Загрузка и ошибки». Поверх rx.css, r3, r4, r5, r6, r7, r12, r13, r18, r22, r25.css и rx-api.css. */
+.r28 .r28-duo .r12-right > .r25-goal, .r28 .r28-duo .r12-right > .r3-chk, .r28 .r28-duo .r12-right > .r28-runs { margin-top: 8px; }
+.r28 .r28-wifi { width: 16px; height: 16px; flex: 0 0 auto; }
+/* Переключатель сети и «Sahifani yangilash» под окном Chrome */
+.r28 .r28-net { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; padding: 7px 10px; border-radius: 12px; border: 1.5px solid #E5E7EB; background: #fff; font: 600 13px/1.3 Inter, system-ui, sans-serif; color: #374151; }
+.r28 .r28-net-l { color: #6B7280; }
+.r28 .r28-net-chips { display: inline-flex; gap: 4px; padding: 3px; border-radius: 10px; background: #F3F4F6; }
+.r28 .r28-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 0; border-radius: 8px; background: transparent; color: #4B5563; font: 600 13px/1.2 Inter, system-ui, sans-serif; cursor: pointer; }
+.r28 .r28-chip.is-on { background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+.r28 .r28-chip.is-on.is-fast { color: #1A7F37; }
+.r28 .r28-chip.is-on.is-slow { color: #B45309; }
+.r28 .r28-chip.is-on.is-off { color: #B42318; }
+.r28 .r28-chip:disabled, .r28 .r28-reload:disabled { cursor: default; }
+.r28 .r28-reload { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 6px 12px; border: 0; border-radius: 9px; background: #FA4F28; color: #fff; font: 700 13px/1.2 Inter, system-ui, sans-serif; cursor: pointer; box-shadow: 0 3px 0 #C73A17; }
+.r28 .r28-reload svg { width: 15px; height: 15px; }
+.r28 .r28-reload:disabled { background: #FDBA9F; box-shadow: none; }
+.r28 .r28-chip.is-try, .r28 .r28-reload.is-try { animation: r28Try 1.6s ease-in-out infinite; }
+@keyframes r28Try { 50% { box-shadow: 0 0 0 5px rgba(250, 79, 40, .3); } }
+/* Таблица прогонов */
+.r28 .r28-runs { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid #E5E7EB; background: #fff; font: 600 12.5px/1.35 Inter, system-ui, sans-serif; }
+.r28 .r28-runs-t { color: #6B7280; font-size: 12px; }
+.r28 .r28-run { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 8px; padding: 3px 8px; border-radius: 8px; animation: r28Pop .4s ease-out; }
+.r28 .r28-run i { width: 8px; height: 8px; border-radius: 50%; }
+.r28 .r28-run.is-ok { background: #E7F7EC; color: #1A7F37; }
+.r28 .r28-run.is-ok i { background: #1A7F37; }
+.r28 .r28-run.is-bad { background: #FFF1F0; color: #B42318; }
+.r28 .r28-run.is-bad i { background: #E5484D; }
+.r28 .r28-run-k { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 600; }
+@keyframes r28Pop { 0% { transform: translateY(4px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.r28 .r28-act { display: inline-flex; align-items: center; gap: 6px; }
+.r28 .r28-duo .r25-goal { display: inline-flex; align-items: center; gap: 6px; }
+/* Кусочки S7 */
+.r28 .r28-pieces .r22-pc { font-size: 12px; }
+.r28 .r28-fixes .r3-fix { font-size: 11.5px; }
+.r28 .r28-chk { justify-content: flex-start; text-align: left; }
+@media (prefers-reduced-motion: reduce) { .r28 .r28-chip.is-try, .r28 .r28-reload.is-try, .r28 .r28-run { animation: none; } }
+
+/* QA 18.12.2026: исправления крупнее */
+.r28 .r28-fixes .r3-fix { font-size: 12.5px; }
+/* Экран «Uyda tekshiramiz» (19.12.2026): одно окно Chrome, DevTools с вкладкой Network и полосой инструментов как в Chrome
+   (запись, очистка, фильтр, Preserve log, Disable cache, список No throttling ▾, фильтры типов), список открывается. */
+.r28 .kz-scene.r28-nt { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 1040px; margin: 0 auto; flex: 1 1 auto; min-height: 0; }
+.r28 .r28-nt > .rx-br { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.r28 .r28-nt > .rx-br .kz-br-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.r28 .r28-nt > .rx-br .kz-br-page { flex: 1 1 auto; min-height: 0; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.r28 .r28-nt > .rx-br .rx-view { flex: 1 1 auto; min-height: 0; }
+.r28 .r28-nt > .rx-br .rx-pagewrap { flex: 1 1 auto; height: auto; min-height: 90px; }
+.r28 .r28-nt .rx-pg { pointer-events: none; }
+.r28 .r28-nt .rx-dev { --rx-dh: 232px; flex: none; position: relative; overflow: visible; }
+.r28 .r28-nt-bar { position: relative; flex: none; font: 12px/1.2 system-ui, 'Segoe UI', Roboto, Arial, sans-serif; color: #1F1F1F; }
+.r28 .r28-nt-row { display: flex; align-items: center; gap: 2px; height: 28px; padding: 0 6px; border-bottom: 1px solid #E0E0E0; background: #F8F9FA; }
+.r28 .r28-nt-row.is-f { gap: 4px; height: 26px; background: #fff; }
+.r28 .r28-nt-rec { width: 11px; height: 11px; margin: 0 6px; border-radius: 50%; background: #D93025; }
+.r28 .r28-nt-ic { display: grid; place-items: center; width: 24px; height: 22px; color: #5F6368; }
+.r28 .r28-nt-ic svg { width: 15px; height: 15px; }
+.r28 .r28-nt-sep { width: 1px; height: 16px; margin: 0 4px; background: #DADCE0; }
+.r28 .r28-nt-cb { display: inline-flex; align-items: center; gap: 5px; margin-right: 8px; white-space: nowrap; }
+.r28 .r28-nt-cb i { width: 12px; height: 12px; border: 1px solid #80868B; border-radius: 2px; background: #fff; }
+.r28 .r28-nt-sel { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 6px 0 8px; border-radius: 4px; white-space: nowrap; transition: background .2s, color .2s; }
+.r28 .r28-nt-sel em { width: 0; height: 0; border: 4px solid transparent; border-top-color: #5F6368; transform: translateY(2px); }
+.r28 .r28-nt-sel.is-thr { color: #B06000; background: #FEF7E0; }
+.r28 .r28-nt-flt { width: 150px; padding: 3px 8px; border-radius: 4px; background: #F1F3F4; color: #80868B; }
+.r28 .r28-nt-chip { padding: 2px 7px; border-radius: 10px; color: #3C4043; }
+.r28 .r28-nt-chip.is-on { background: #D3E3FD; color: #041E49; }
+.r28 .r28-nt-dd { position: absolute; z-index: 5; top: 26px; left: 330px; display: flex; flex-direction: column; min-width: 160px; padding: 4px 0; border-radius: 6px; background: #fff; box-shadow: 0 2px 10px rgba(60, 64, 67, .3), 0 0 0 1px rgba(60, 64, 67, .12); animation: r28NtDd .14s ease-out both; }
+.r28 .r28-nt-dd small { padding: 2px 12px 1px; font-size: 10px; color: #80868B; }
+.r28 .r28-nt-it { padding: 2px 12px 2px 22px; white-space: nowrap; }
+.r28 .r28-nt-it.is-on { background: #E8F0FE; }
+@keyframes r28NtDd { from { opacity: 0; transform: translateY(-4px); } }
+.r28 .r28-nt-key { position: absolute; top: 34%; left: 50%; z-index: 6; transform: translate(-50%, -50%); padding: 12px 16px; border-radius: 14px; background: rgba(255, 255, 255, .96); box-shadow: 0 10px 30px rgba(16, 24, 40, .18); pointer-events: none; animation: r28NtKey .4s ease-out both; }
+.r28 .r28-nt-key kbd { display: block; min-width: 60px; padding: 8px 14px; border: 1px solid #C9CDD4; border-bottom-width: 4px; border-radius: 10px; background: #fff; font: 700 22px/1 var(--r-font); color: #1F2433; text-align: center; }
+@keyframes r28NtKey { from { opacity: 0; transform: translate(-50%, -50%) scale(.85); } }

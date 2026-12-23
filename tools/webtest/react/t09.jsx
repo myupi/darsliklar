@@ -1,0 +1,60 @@
+// ТЕСТЫ К ТЕМЕ 9 «React Icons и npm» (урок 8 курса React, 19.12.2026) — 5 вопросов.
+// Тема: пакет ставят командой npm install react-icons (код ложится в node_modules, имя — в package.json); значок берут
+// import { FaStar } from "react-icons/fa" и ставят тегом <FaStar />; размер — size={40}; без установки — плашка Vite
+// «Failed to resolve import». Верные ответы: C, A, D, B, A. Проверка — движок курса (reactcheck.mjs 9).
+const SLUG = 'react-icons-npm';
+const PR = '~/Desktop/kodi-run $ ';
+const APP = (imp, star) => imp + '\n\nfunction App() {\n  return (\n    <div>\n      <h1>Kodi Run</h1>\n      <button>' + (star || '<FaStar />') + ' Sotib olish</button>\n    </div>\n  );\n}\n\nexport default App;';
+const IMP = 'import { FaStar } from "react-icons/fa";';
+const QS = [
+  { id: 'react-08t1', target: 'react-08', ptype: 'React', tag: 'install', correct: 2, mono: true,
+    term: [PR + '___', '', 'added 1 package, and audited 66 packages in 2s', '', 'found 0 vulnerabilities', PR],
+    opts: ['npm create react-icons', 'npm run react-icons', 'npm install react-icons', 'node install react-icons'],
+    uz: { ctx: "Kodi'ga tayyor ikonkalar kerak. Ular react-icons paketida.", q: "react-icons paketini loyihaga qaysi buyruq o'rnatadi?",
+      ok: "To'g'ri! npm install paketni internetdan yuklab, loyihaga qo'yadi. Javobdagi added 1 package shuni aytyapti.", hint: "npm'ning qaysi buyrug'i paketni yuklab, o'rnatadi? install so'zi «o'rnatish» degani.", alt: "Terminal: o'rnatish buyrug'i o'rnida bo'sh joy" },
+    ru: { ctx: 'Коди нужны готовые иконки. Они в пакете react-icons.', q: 'Какая команда ставит пакет react-icons в проект?',
+      ok: 'Верно! npm install скачивает пакет из интернета и ставит в проект. Об этом и говорит ответ added 1 package.', hint: 'Какая команда npm скачивает и ставит пакет? install значит «установить».', alt: 'Терминал: пустое место вместо команды установки' },
+    en: { ctx: 'Kodi needs ready-made icons. They are in the react-icons package.', q: 'Which command installs the react-icons package into the project?',
+      ok: 'Right! npm install downloads the package from the internet and puts it into the project. That’s what added 1 package says.', hint: 'Which npm command downloads and installs a package? install means exactly that.', alt: 'Terminal: an empty spot instead of the install command' } },
+  { id: 'react-08t2', target: 'react-08', ptype: 'React', tag: 'import-path', correct: 0, mono: true,
+    code: APP('import { FaStar } from ___;'), pkgs: ['react-icons'], hl: ['___'], page: 'none',
+    chk: { mode: 'fill', want: 'n:svg=1 & noerr' },
+    opts: ['"react-icons/fa"', '"react-icons"', '"./react-icons/fa"', '"fa"'],
+    uz: { ctx: "FaStar ikonkasi Font Awesome to'plamida, ya'ni fa bo'limida.", q: "FaStar'ni olish uchun import'dagi yo'l qanday yoziladi?",
+      ok: "Ha! Paket nomi, qiya chiziq va to'plam: react-icons/fa. Paket yo'li ./ bilan boshlanmaydi, chunki u node_modules ichida.", hint: "Ikonka paketning qaysi to'plamida? Paket yo'li ./ bilan boshlanadimi yoki paket nomi bilan?", alt: "Yo'li bo'sh import qatori" },
+    ru: { ctx: 'Иконка FaStar — из набора Font Awesome, то есть из раздела fa.', q: 'Как записать путь в import, чтобы получить FaStar?',
+      ok: 'Да! Имя пакета, косая черта и набор: react-icons/fa. Путь пакета не начинается с ./, ведь он лежит в node_modules.', hint: 'В каком наборе пакета эта иконка? Путь пакета начинается с ./ или с имени пакета?', alt: 'Строка import с пустым путём' },
+    en: { ctx: 'The FaStar icon comes from the Font Awesome set, that is, the fa part.', q: 'How is the import path written to get FaStar?',
+      ok: 'Yes! The package name, a slash and the set: react-icons/fa. A package path doesn’t start with ./, because it lives in node_modules.', hint: 'Which set of the package has the icon? Does a package path start with ./ or with the package name?', alt: 'An import line with an empty path' } },
+  { id: 'react-08t3', target: 'react-08', ptype: 'React', tag: 'not-installed', correct: 3,
+    code: APP(IMP), pkgs: [], hl: ['import { FaStar }'], page: 'hide',
+    chk: { mode: 'is', want: 'ov & e~Failed to resolve import' },
+    uz: { ctx: "Kodi boshqa kompyuterda loyihani ochdi va npm install qilmadi.", q: "Plashkada «Failed to resolve import». Bu yerda sabab nima?",
+      opts: ["FaStar nomi katta harf bilan", "Ikonka faqat h1 ichida ishlaydi", "App.jsx boshqa papkada turibdi", "Paket hali o'rnatilmagan"],
+      ok: "Topdingiz! Vite react-icons'ni node_modules'dan topa olmadi. npm install qilinsa, paket joyiga tushadi va plashka yo'qoladi.", hint: "Vite qaysi yo'lni topa olmayapti? Paket kompyuterga qaysi buyruq bilan tushadi?", alt: "Vite plashkasi: import topilmadi" },
+    ru: { ctx: 'Коди открыл проект на другом компьютере и не сделал npm install.', q: 'На плашке «Failed to resolve import». В чём здесь причина?',
+      opts: ['Имя FaStar с большой буквы', 'Иконка работает только внутри h1', 'App.jsx лежит в другой папке', "Пакет ещё не установлен"],
+      ok: 'Точно! Vite не нашёл react-icons в node_modules. После npm install пакет встанет на место, и плашка пропадёт.', hint: 'Какой путь Vite не может найти? Какой командой пакет попадает на компьютер?', alt: 'Плашка Vite: import не найден' },
+    en: { ctx: 'Kodi opened the project on another computer and didn’t run npm install.', q: 'The box says “Failed to resolve import”. What is the reason here?',
+      opts: ['FaStar starts with a capital letter', 'The icon only works inside an h1', 'App.jsx is in another folder', "The package isn’t installed yet"],
+      ok: 'Exactly! Vite couldn’t find react-icons in node_modules. After npm install the package is in place and the box goes away.', hint: 'Which path can’t Vite find? Which command puts a package onto the computer?', alt: 'The Vite box: import not found' } },
+  { id: 'react-08t4', target: 'react-08', ptype: 'React', tag: 'size', correct: 1, mono: true,
+    code: APP(IMP, '<FaStar ___ />'), pkgs: ['react-icons'], hl: ['<FaStar'], page: 'none',
+    chk: { mode: 'fill', want: 'h~height="40"' },
+    opts: ['big={40}', 'size={40}', 'size="big"', 'width="big"'],
+    uz: { ctx: "Yulduzcha tugmada juda kichik. Kodi uni 40 piksel qilmoqchi.", q: "FaStar ikonkasini 40 piksel qilish uchun tegga nima yoziladi?",
+      ok: "Aynan! react-icons ikonkasining o'lchami size orqali beriladi, son esa jingalak qavsda: size={40}.", hint: "Ikonkaning o'lchami qaysi props bilan beriladi? Son qanday qavsda yoziladi?", alt: "O'lchami berilmagan FaStar" },
+    ru: { ctx: 'Звёздочка на кнопке слишком маленькая. Коди хочет 40 пикселей.', q: 'Что написать в теге, чтобы иконка FaStar стала 40 пикселей?',
+      ok: 'Именно! Размер иконки react-icons задают через size, а число — в фигурных скобках: size={40}.', hint: 'Каким props задают размер иконки? В каких скобках пишется число?', alt: 'FaStar без размера' },
+    en: { ctx: 'The star on the button is too small. Kodi wants it to be 40 pixels.', q: 'What goes in the tag to make the FaStar icon 40 pixels?',
+      ok: 'That’s it! A react-icons icon gets its size through size, and the number goes in curly brackets: size={40}.', hint: 'Which props sets an icon’s size? Which brackets hold a number?', alt: 'FaStar without a size' } },
+  { id: 'react-08t5', target: 'react-08', ptype: 'React', tag: 'node-modules', correct: 0, mono: true,
+    term: [PR + 'npm install react-icons', 'added 1 package, and audited 66 packages in 2s', PR + 'ls', 'README.md  index.html  node_modules  package.json  public  src  vite.config.js', PR],
+    opts: ['node_modules', 'src', 'public', 'package.json'],
+    uz: { ctx: "Kodi react-icons'ni o'rnatdi va ls bilan papkaga qaradi.", q: "O'rnatilgan paketning kodi qaysi papkaga tushadi?",
+      ok: "Ha! Paketlarning kodi node_modules papkasiga tushadi. package.json'ga esa faqat paket nomi va versiyasi yoziladi.", hint: "Papka nomida modules so'zi bor: paketlar ham modul. Qaysi biri o'xshaydi?", alt: "Terminal: ls buyrug'i va papkalar ro'yxati" },
+    ru: { ctx: 'Коди установил react-icons и посмотрел на папку командой ls.', q: 'В какую папку попадает код установленного пакета?',
+      ok: 'Да! Код пакетов лежит в папке node_modules. А в package.json записываются только имя и версия пакета.', hint: 'В названии папки есть слово modules: пакеты — тоже модули. Какая папка подходит?', alt: 'Терминал: команда ls и список папок' },
+    en: { ctx: 'Kodi installed react-icons and looked at the folder with ls.', q: 'Which folder does the installed package’s code go into?',
+      ok: 'Yes! Package code goes into the node_modules folder. package.json only gets the package name and version.', hint: 'The folder name has the word modules: packages are modules too. Which one fits?', alt: 'Terminal: the ls command and a list of folders' } }
+];

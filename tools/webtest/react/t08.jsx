@@ -1,0 +1,68 @@
+// ТЕСТЫ К ТЕМЕ 8 «Props и повторное использование» (урок 7 курса React, 19.12.2026) — 5 вопросов.
+// Тема: короткая запись параметра function HeroCard({ name, power }); значение по умолчанию power = 50; children — то,
+// что стоит между <Panel> и </Panel>; <Panel /> без детей — пустая рамка; при короткой записи props.text — белый экран.
+// Верные ответы: B, D, A, C, B. Проверка — движок курса (reactcheck.mjs 8).
+const SLUG = 'props-povtornoe-ispolzovanie';
+const APP = (imp, tags) => imp + '\n\nfunction App() {\n  return (\n    <div>\n' + tags.map((t) => '      ' + t).join('\n') + '\n    </div>\n  );\n}\n\nexport default App;';
+const HC = (param, body) => 'function HeroCard(' + param + ') {\n  return (\n    <div className="card">\n' + body + '\n    </div>\n  );\n}\n\nexport default HeroCard;';
+const PANEL = (param, inner) => 'function Panel(' + param + ') {\n  return (\n    <div className="panel">\n      <h3>Yangiliklar</h3>\n' + inner + '\n    </div>\n  );\n}\n\nexport default Panel;';
+const IMP_H = 'import HeroCard from "./components/HeroCard";';
+const IMP_P = 'import Panel from "./components/Panel";';
+const QS = [
+  { id: 'react-07t1', target: 'react-07', ptype: 'React', tag: 'destructure', correct: 1, mono: true,
+    files: { 'App.jsx': APP(IMP_H, ['<HeroCard name="Robo" power={90} />']), 'components/HeroCard.jsx': HC('___', '      <h3>{name}</h3>\n      <p>Kuch: {power}</p>') }, show: 'components/HeroCard.jsx', hl: ['___'],
+    chk: { mode: 'fill', want: 'p~Robo Kuch: 90 & noerr' },
+    opts: ['name, power', '{ name, power }', '[name, power]', 'props'],
+    uz: { ctx: "Kodi props. so'zini har safar yozishdan charchadi va qisqa yozuvni tanladi.", q: "{name} va {power} ishlashi uchun funksiya qavsiga nima yoziladi?",
+      ok: "To'g'ri! Jingalak qavs props obyektini ochib, name va power'ni alohida qutilarga qo'yadi. Endi props. yozish shart emas.", hint: "props obyekt. Obyekt ichidan xususiyatlarni qaysi qavs bilan olib qo'yamiz?", alt: "Qavsi bo'sh HeroCard funksiyasi" },
+    ru: { ctx: 'Коди устал каждый раз писать props. и выбрал короткую запись.', q: 'Что написать в скобках функции, чтобы работали {name} и {power}?',
+      ok: 'Верно! Фигурные скобки раскрывают объект props и кладут name и power в отдельные коробки. Писать props. больше не нужно.', hint: 'props — объект. Какими скобками достают свойства из объекта?', alt: 'Функция HeroCard с пустыми скобками' },
+    en: { ctx: 'Kodi got tired of writing props. every time and chose the short form.', q: 'What goes in the function brackets so {name} and {power} work?',
+      ok: 'Right! Curly brackets open the props object and put name and power into their own boxes. No more props. needed.', hint: 'props is an object. Which brackets take properties out of an object?', alt: 'The HeroCard function with empty brackets' } },
+  { id: 'react-07t2', target: 'react-07', ptype: 'React', tag: 'children', correct: 3, mono: true,
+    files: { 'App.jsx': APP(IMP_P, ['<Panel>', '  <p>Bugun turnir!</p>', '</Panel>']), 'components/Panel.jsx': PANEL('{ children }', '      {___}') }, show: ['App.jsx', 'components/Panel.jsx'], hl: ['{___}'],
+    chk: { mode: 'fill', want: 'p~Bugun turnir! & noerr' },
+    opts: ['props', 'Panel', 'text', 'children'],
+    uz: { ctx: "Kodi yangilikni <Panel> va </Panel> orasiga yozdi, lekin ramkada u ko'rinmayapti.", q: "Teglar orasidagi yangilik ramkada chiqishi uchun nima yoziladi?",
+      ok: "Ha! Teglar orasidagi hamma narsa children bo'lib keladi. {children} qo'yilgan joyda yangilik chiqadi.", hint: "Funksiya qavsida qaysi nom bor? Teglar orasidagi narsa o'sha nom bilan keladi.", alt: "Ichi bo'sh Panel ramkasi" },
+    ru: { ctx: 'Коди написал новость между <Panel> и </Panel>, но в рамке её не видно.', q: 'Что написать, чтобы новость между тегами вышла в рамке?',
+      ok: 'Да! Всё, что стоит между тегами, приходит как children. Там, где стоит {children}, и выйдет новость.', hint: 'Какое имя стоит в скобках функции? То, что между тегами, приходит под этим именем.', alt: 'Пустая рамка Panel' },
+    en: { ctx: 'Kodi wrote the news between <Panel> and </Panel>, but it doesn’t show in the frame.', q: 'What goes there so the news between the tags shows in the frame?',
+      ok: 'Yes! Everything between the tags comes in as children. The news shows where {children} is placed.', hint: 'Which name is in the function brackets? What’s between the tags arrives under that name.', alt: 'An empty Panel frame' } },
+  { id: 'react-07t3', target: 'react-07', ptype: 'React', tag: 'default', correct: 0,
+    files: { 'App.jsx': APP(IMP_H, ['<HeroCard name="Zap" />']), 'components/HeroCard.jsx': HC('{ name, power = 50 }', '      <h3>{name}</h3>\n      <p>Kuch: {power}</p>') }, show: ['App.jsx', 'components/HeroCard.jsx'], hl: ['power = 50', '<HeroCard'], page: 'hide',
+    chk: { mode: 'map', map: ['p~Zap Kuch: 50', 'p=Zap Kuch:', 'white', 'p~Kuch: undefined'] },
+    uz: { ctx: "Tegda power yo'q, funksiyada esa power = 50 yozilgan.", q: "Teg power bermadi. Zap kartochkasida kuch qancha chiqadi?",
+      opts: ['Kuch: 50', "Kuch: (bo'sh)", 'Oq ekran', 'Kuch: undefined'],
+      ok: "Topdingiz! power = 50 bu standart qiymat: teg power bermasa, 50 olinadi.", hint: "Qavsdagi power = 50 qachon ishlaydi: teg power bergandami yoki bermagandami?", alt: "power'siz teg va standart qiymat" },
+    ru: { ctx: 'В теге нет power, а в функции написано power = 50.', q: 'Тег не дал power. Какая сила выйдет на карточке Zap?',
+      opts: ['Сила: 50', 'Сила: (пусто)', 'Белый экран', 'Сила: undefined'],
+      ok: 'Точно! power = 50 — значение по умолчанию: если тег не дал power, берётся 50.', hint: 'Когда срабатывает power = 50 в скобках: если тег дал power или если не дал?', alt: 'Тег без power и значение по умолчанию' },
+    en: { ctx: 'The tag has no power, and the function says power = 50.', q: 'The tag gave no power. What power shows on Zap’s card?',
+      opts: ['Power: 50', 'Power: (empty)', 'A white screen', 'Power: undefined'],
+      ok: 'Exactly! power = 50 is a default value: if the tag gives no power, 50 is used.', hint: 'When does power = 50 in the brackets work: when the tag gives power or when it doesn’t?', alt: 'A tag without power and a default value' } },
+  { id: 'react-07t4', target: 'react-07', ptype: 'React', tag: 'self-close', correct: 2,
+    files: { 'App.jsx': APP(IMP_P, ['<Panel />', '<p>Bugun turnir!</p>']), 'components/Panel.jsx': PANEL('{ children }', '      {children}') }, show: ['App.jsx'], hl: ['<Panel />'], page: 'hide',
+    chk: { mode: 'map', map: ['h~<div class="panel"><h3>Yangiliklar</h3><p>Bugun turnir!</p></div>', 'p=Yangiliklar', 'h~<div class="panel"><h3>Yangiliklar</h3></div><p>Bugun turnir!</p>', 'white'] },
+    uz: { ctx: "Kodi <Panel /> deb yozdi, yangilikni esa undan keyin.", q: "<Panel /> o'zi yopilgan, yangilik undan keyin turibdi. Yangilik qayerda chiqadi?",
+      opts: ['Ramka ichida, sarlavha ostida', 'Hech qayerda chiqmaydi', 'Ramkadan tashqarida, uning ostida', 'Oq ekran chiqadi'],
+      ok: "Aynan! <Panel /> o'zi yopilgan: uning ichida hech narsa yo'q, ramka bo'sh. Yangilik ramkaning tashqarisida, pastida qoladi.", hint: "Yangilik <Panel> va </Panel> orasidami? O'zi yopilgan tegning ichi bo'ladimi?", alt: "O'zi yopilgan Panel va yangilik" },
+    ru: { ctx: 'Коди написал <Panel />, а новость — после него.', q: '<Panel /> закрыт сам, новость стоит после него. Где выйдет новость?',
+      opts: ['Внутри рамки, под заголовком', 'Нигде не выйдет', 'Снаружи рамки, под ней', 'Выйдет белый экран'],
+      ok: 'Именно! <Panel /> закрыт сам: внутри у него ничего, рамка пустая. Новость остаётся снаружи, под рамкой.', hint: 'Стоит ли новость между <Panel> и </Panel>? Бывает ли что-то внутри самозакрытого тега?', alt: 'Самозакрытый Panel и новость' },
+    en: { ctx: 'Kodi wrote <Panel /> and put the news after it.', q: '<Panel /> closes itself and the news comes after it. Where does the news show?',
+      opts: ['Inside the frame, under the heading', 'It doesn’t show anywhere', 'Outside the frame, below it', 'A white screen shows'],
+      ok: 'That’s it! <Panel /> closes itself: nothing is inside, the frame is empty. The news stays outside, below the frame.', hint: 'Is the news between <Panel> and </Panel>? Can a self-closing tag have anything inside?', alt: 'A self-closing Panel and the news' } },
+  { id: 'react-07t5', target: 'react-07', ptype: 'React', tag: 'mix', correct: 1,
+    files: { 'App.jsx': APP(IMP_H, ['<HeroCard name="Robo" text="Yangi qahramon" />']), 'components/HeroCard.jsx': HC('{ name, text }', '      <h3>{name}</h3>\n      <p>{props.text}</p>') }, show: 'components/HeroCard.jsx', hl: ['props.text'], page: 'hide', con: 'hide',
+    chk: { mode: 'map', map: ['p=Robo Yangi qahramon', 'white & e~props is not defined', 'p=Robo', 'ov'] },
+    uz: { ctx: "Funksiya qisqa yozuvda: { name, text }. Ichida esa props.text qolib ketgan.", q: "Qavsda { name, text }, matnda props.text. Nima bo'ladi?",
+      opts: ["Robo va «Yangi qahramon» chiqadi", "Oq ekran: props is not defined", 'Faqat Robo chiqadi', "Vite plashkasi, sahifa ochilmaydi"],
+      ok: "Ha! Qisqa yozuvda props degan quti qolmaydi: faqat name va text bor. props.text o'rniga {text} yoziladi.", hint: "Qavsda qaysi qutilar yaratildi? Ular orasida props bormi?", alt: "Qisqa yozuv va props.text" },
+    ru: { ctx: 'Функция в короткой записи: { name, text }. А внутри остался props.text.', q: 'В скобках { name, text }, в тексте props.text. Что будет?',
+      opts: ['Выйдут Robo и «Новый герой»', 'Белый экран: props is not defined', 'Выйдет только Robo', "Плашка Vite вместо страницы"],
+      ok: 'Да! При короткой записи коробки props нет: есть только name и text. Вместо props.text пишут {text}.', hint: 'Какие коробки созданы в скобках? Есть ли среди них props?', alt: 'Короткая запись и props.text' },
+    en: { ctx: 'The function uses the short form: { name, text }. But props.text was left inside.', q: 'The brackets say { name, text }, the text says props.text. What happens?',
+      opts: ['Robo and “New hero” show', 'A white screen: props is not defined', 'Only Robo shows', "The Vite box instead of the page"],
+      ok: 'Yes! With the short form there is no props box: only name and text. Write {text} instead of props.text.', hint: 'Which boxes were made in the brackets? Is props one of them?', alt: 'The short form and props.text' } }
+];

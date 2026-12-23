@@ -1,0 +1,39 @@
+/* Урок 24 React «Сайт на нескольких языках». Поверх rx.css, r3.css … r8.css, r12.css, r13.css, r18.css, r19.css, r22.css, r23.css. */
+/* Код и окно Chrome — поровну */
+.r28 .r24-duo .r12-c, .r28 .r24-s1 .r12-c, .r28 .r24-s2 .r12-c { min-width: 0; }
+/* S1: две копии сайта одна под другой; кнопка ждёт нажатия */
+.r28 .r24-two { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.r28 .r24-win { position: relative; display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; }
+.r28 .r24-win .r12-br { flex: 1 1 auto; min-height: 0; }
+.r28 .r24-cap { align-self: flex-start; margin: 0 0 4px 2px; padding: 2px 9px; border-radius: 999px; background: #FFF5F1; color: #C2410C; font: 600 12px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+.r28 .r24-s1.is-try .r3-savebtn { animation: r24Try 1.6s ease-in-out infinite; }
+@keyframes r24Try { 50% { box-shadow: 0 0 0 5px rgba(250, 79, 40, .3); } }
+@media (prefers-reduced-motion: reduce) { .r28 .r24-s1.is-try .r3-savebtn { animation: none; } }
+/* S3: как t ищет слово */
+.r28 .r24-look { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin-top: 8px; padding: 9px 12px; border: 1.5px solid #E5E7EB; border-radius: 10px; background: #fff; font: 13px/1.4 Inter, system-ui, sans-serif; }
+.r28 .r24-lk { display: contents; }
+.r28 .r24-lk > span { color: #6B7280; }
+.r28 .r24-lk > code { justify-self: start; padding: 0 7px; border-radius: 6px; background: #F3F4F6; color: #111827; font: 600 13px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+.r28 .r24-lk.is-out > code { background: #FFF5F1; color: #C2410C; }
+.r28 .r24-flash { animation: r24Flash .8s ease-out; }
+@keyframes r24Flash { from { background: rgba(250, 79, 40, .35); } }
+@media (prefers-reduced-motion: reduce) { .r28 .r24-flash { animation: none; } }
+/* S4: что вышло на трёх языках */
+.r28 .r24-runs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.r28 .r24-run { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px; border: 1.5px solid #E5E7EB; background: #fff; font: 13px/1.4 Inter, system-ui, sans-serif; animation: r24In .35s ease-out both; }
+.r28 .r24-run:nth-child(2) { animation-delay: .25s; }
+.r28 .r24-run:nth-child(3) { animation-delay: .5s; }
+.r28 .r24-run b { padding: 1px 7px; border-radius: 999px; background: #F3F4F6; font-size: 11.5px; }
+.r28 .r24-run.is-ok { border-color: #3FB950; }
+.r28 .r24-run.is-ok b { background: #E7F7EC; color: #1A7F37; }
+@keyframes r24In { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .r28 .r24-run { animation: none; } }
+/* S7: кусочки словаря длиннее — мельче */
+.r28 .r24-pieces .r22-pc { font-size: 12px; }
+/* S9: карточка ключей и чек-лист под окном Chrome */
+.r28 .r24-side { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.r28 .r24-card { align-self: flex-start; padding: 4px 10px; border-radius: 8px; background: #FFF5F1; color: #C2410C; font: 600 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+.r28 .r24-side .r22-chk { margin-top: 0; }
+/* S1: окно маленькое — страница внутри не выходит за его край */
+.r28 .r24-win .r12-br { overflow: hidden; }
+.r28 .r24-win .kz-br-page { min-height: 0; }

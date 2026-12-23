@@ -1,0 +1,49 @@
+/* Урок 14 React «useState — часть 2». Поверх rx.css, r3.css … r8.css, r12.css и r13.css. */
+/* S2: плашки типов под кодом */
+.r28 .r14-types { flex: none; display: flex; flex-wrap: wrap; gap: 8px; opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .4s; }
+.r28 .r14-types.is-on { opacity: 1; transform: none; }
+.r28 .r14-type { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border: 1.5px solid #E4E2DC; border-radius: 999px; background: #fff; }
+.r28 .r14-type code { font: 700 14px/1.2 ui-monospace, Menlo, Consolas, monospace; }
+.r28 .r14-type small { font: 600 11.5px/1.2 Inter, system-ui, sans-serif; color: #5F6470; }
+.r28 .r14-type.is-s { border-color: #F7B79C; } .r28 .r14-type.is-s code { color: #C2410C; }
+.r28 .r14-type.is-n { border-color: #8FD8C8; } .r28 .r14-type.is-n code { color: #0B7A6A; }
+.r28 .r14-type.is-b { border-color: #C3B4F0; } .r28 .r14-type.is-b code { color: #7B5CD6; }
+/* S4: полоса значений щита */
+.r28 .r14-flip { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 12px; border: 1.5px solid #E4E2DC; border-radius: 12px; background: #fff; }
+.r28 .r14-flip small { font: 600 11.5px/1.2 Inter, system-ui, sans-serif; color: #5F6470; margin-right: 4px; }
+.r28 .r14-fv { display: inline-flex; align-items: center; gap: 6px; animation: r14In .45s ease-out; }
+.r28 .r14-fv i { font-style: normal; color: #FA4F28; font-weight: 700; }
+.r28 .r14-fv code { padding: 3px 9px; border-radius: 7px; font: 700 14.5px/1.2 ui-monospace, Menlo, Consolas, monospace; }
+.r28 .r14-fv code.is-f { color: #7B5CD6; background: #F3EFFD; }
+.r28 .r14-fv code.is-t { color: #0B7A6A; background: #EFFAF7; }
+@keyframes r14In { from { opacity: 0; transform: translateX(-6px); } }
+/* S5: вариант-значение щита */
+.r28 .r13-mini.is-st code { font: 13.5px/1.2 ui-monospace, Menlo, Consolas, monospace; color: #3A3F4B; }
+.r28 .r13-mini.is-st code b { font-size: 15px; color: #7B5CD6; }
+/* S6: лента «Navbat» */
+.r28 .r14-queue { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border: 1.5px solid #E4E2DC; border-radius: 12px; background: #fff; }
+.r28 .r14-q-h { font: 700 12px/1.2 Inter, system-ui, sans-serif; color: #5F6470; text-transform: uppercase; letter-spacing: .04em; }
+.r28 .r14-q-lane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 6px; align-items: stretch; opacity: .35; transition: opacity .4s; }
+.r28 .r14-q-lane.is-on { opacity: 1; }
+.r28 .r14-q-lane.is-on.is-fade { opacity: .55; }
+.r28 .r14-q-card { display: flex; flex-direction: column; gap: 2px; padding: 5px 9px; border: 1.5px dashed #DAD7CF; border-radius: 9px; background: #FBFAF7; }
+.r28 .r14-q-card.is-on { animation: r14In .45s ease-out both; border-style: solid; }
+.r28 .r14-q-card:nth-child(2).is-on { animation-delay: .35s; }
+.r28 .r14-q-card.is-val { border-color: #F7B79C; background: #FFF5F1; }
+.r28 .r14-q-card.is-fn { border-color: #8FD8C8; background: #EFFAF7; }
+.r28 .r14-q-card code { font: 12.5px/1.25 ui-monospace, Menlo, Consolas, monospace; color: #3A3F4B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r28 .r14-q-card small { font: 600 12px/1.25 ui-monospace, Menlo, Consolas, monospace; color: #5F6470; }
+.r28 .r14-q-card small b { color: #1F2433; font-size: 14px; }
+.r28 .r14-q-res { display: flex; align-items: center; padding: 0 12px; border-radius: 9px; background: #F2F1ED; font: 600 12.5px/1.2 Inter, system-ui, sans-serif; color: #8A8F99; white-space: nowrap; }
+.r28 .r14-q-res.is-on { background: #1F2433; color: #fff; animation: r14In .45s .7s ease-out both; }
+.r28 .r14-q-res b { margin-left: 5px; font-size: 16px; }
+/* S7, S9: повтор поля в соседних строках */
+.r28 .r14-copy { opacity: .6; }
+/* Низкий ноутбук */
+@media (max-height: 720px) {
+  .r28 .r14-queue { gap: 4px; padding: 6px 9px; }
+  .r28 .r14-q-card { padding: 3px 8px; }
+}
+
+/* QA 18.12.2026: подписи крупнее */
+.r28 .r14-type small, .r28 .r14-flip small { font-size: 12.5px; }

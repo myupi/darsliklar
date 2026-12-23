@@ -1,0 +1,176 @@
+/* ===== Движок курса React: VS Code (тёмный), страница (стили браузера по умолчанию), плашка Vite, DevTools (светлые) ===== */
+/* VS Code */
+.r28 .rx-vs { width: 100%; border-radius: 12px; overflow: hidden; background: #1F1F1F; border: 1px solid #2B2B2B; box-shadow: 0 10px 30px rgba(20, 24, 40, .18); font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; text-align: left; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.r28 .rx-vs-bar { display: flex; align-items: center; gap: 6px; height: 28px; flex: none; padding: 0 12px; background: #181818; color: #9D9D9D; font-size: 12px; border-bottom: 1px solid #2B2B2B; }
+.r28 .rx-vs-bar i { width: 11px; height: 11px; border-radius: 50%; background: #FF5F57; }
+.r28 .rx-vs-bar i:nth-child(2) { background: #FEBC2E; }
+.r28 .rx-vs-bar i:nth-child(3) { background: #28C840; }
+.r28 .rx-vs-bar span { margin: 0 auto; font-family: var(--r-font); }
+.r28 .rx-vs-tabs { display: flex; background: #181818; border-bottom: 1px solid #2B2B2B; flex: none; }
+.r28 .rx-vs-tab { display: flex; align-items: center; gap: 6px; padding: 6px 14px; font: 13px/1.2 ui-monospace, Menlo, Consolas, monospace; color: #9D9D9D; background: transparent; border: 0; border-top: 2px solid transparent; cursor: default; }
+.r28 .rx-vs-tab.is-on { color: #fff; background: #1F1F1F; border-top-color: #0078D4; }
+.r28 .rx-need { width: 8px; height: 8px; border-radius: 50%; background: #FA4F28; box-shadow: 0 0 0 3px rgba(250, 79, 40, .25); animation: rxNeed 1.4s ease-in-out infinite; }
+@keyframes rxNeed { 50% { box-shadow: 0 0 0 5px rgba(250, 79, 40, .08); } }
+@media (prefers-reduced-motion: reduce) { .r28 .rx-need { animation: none; } }
+.r28 .rx-ext { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #4FC1FF; flex: none; }
+.r28 .rx-ext.is-css { background: #7B5CD6; }
+.r28 .rx-dirty { width: 8px; height: 8px; border-radius: 50%; background: #E5E5E5; margin-left: 4px; }
+.r28 .rx-vs-path { padding: 3px 14px; font-size: 12px; color: #9D9D9D; flex: none; }
+.r28 .rx-vs-code { padding: 2px 0 10px; font-size: 14px; line-height: 1.6; color: #D4D4D4; overflow: auto; flex: 1 1 auto; min-height: 0; }
+.r28 .rx-ln { display: flex; align-items: center; min-height: 23px; padding-right: 12px; width: 100%; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; transition: background .3s, box-shadow .3s; }
+.r28 .rx-ln.is-hl { background: rgba(250, 79, 40, .16); box-shadow: inset 3px 0 0 #FA4F28; }
+.r28 .rx-ln.is-add { background: rgba(35, 134, 54, .28); box-shadow: inset 3px 0 0 #3FB950; animation: rxAdd .5s ease-out both; }
+@keyframes rxAdd { from { background: rgba(35, 134, 54, .6); } }
+.r28 .rx-ln.is-bad .rx-src { text-decoration: underline wavy #F14C4C; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.r28 .rx-ln.is-tap { cursor: pointer; border-radius: 4px; }
+.r28 .rx-ln.is-tap:not(:disabled):hover { background: #2A2D2E; }
+.r28 .rx-ln.is-tap:disabled { cursor: default; }
+.r28 .rx-ln.is-pick { background: rgba(250, 79, 40, .22); outline: 1.5px solid #FA4F28; outline-offset: -1px; }
+.r28 .rx-no { width: 40px; flex: none; padding-right: 14px; text-align: right; color: #6E7681; font-size: 13px; }
+.r28 .rx-ln.is-hl .rx-no, .r28 .rx-ln.is-pick .rx-no { color: #fff; }
+.r28 .rx-src { white-space: pre; min-width: 0; }
+.r28 .rx-t-kw { color: #C586C0; } .r28 .rx-t-kw2 { color: #569CD6; } .r28 .rx-t-fnn { color: #DCDCAA; } .r28 .rx-t-str { color: #CE9178; }
+.r28 .rx-t-pn { color: #808080; } .r28 .rx-t-tg { color: #569CD6; } .r28 .rx-t-cmp { color: #4EC9B0; } .r28 .rx-t-at { color: #9CDCFE; }
+.r28 .rx-t-cm { color: #6A9955; } .r28 .rx-t-pn2 { color: #D4D4D4; } .r28 .rx-t-tx { color: #D4D4D4; }
+.r28 .rx-t-sel { color: #D7BA7D; } .r28 .rx-t-num { color: #B5CEA8; }
+.r28 .rx-in { font: inherit; color: #F2F2F2; background: #2A2D2E; border: 0; border-radius: 4px; padding: 0 4px; margin: 0 1px; outline: 2px solid #FA4F28; outline-offset: 0; min-width: 3ch; }
+.r28 .rx-in::placeholder { color: #6E7681; }
+.r28 .rx-in:disabled { outline-color: transparent; background: transparent; color: #D4D4D4; }
+.r28 .rx-in.is-bad { outline-color: #F14C4C; }
+
+/* Окно Chrome со страницей и DevTools */
+.r28 .rx-br { width: 100%; max-width: 100% !important; min-width: 0; justify-self: stretch; aspect-ratio: auto !important; height: auto !important; }
+.r28 .rx-br .kz-br-body { flex: 1 1 auto !important; height: auto !important; background: #fff; }
+.r28 .rx-br .kz-br-page { padding: 0 !important; display: block; overflow: hidden; height: auto !important; position: relative !important; inset: auto !important; background: #fff; }
+.r28 .rx-view { display: flex; flex-direction: column; }
+.r28 .rx-pagewrap { position: relative; height: var(--rx-ph, 220px); overflow: auto; background: #fff; }
+/* Стили браузера по умолчанию (App.css и index.css пусты) */
+.r28 .rx-pg { min-height: 100%; padding: 8px; background: #fff; color: #000; font: 16px/1.25 'Times New Roman', Times, serif; text-align: left; transition: background .6s; }
+.r28 .rx-pg.is-flash { animation: rxFlash 1s ease-out; }
+@keyframes rxFlash { 0% { background: #FEF9C3; } 100% { background: #fff; } }
+.r28 .rx-pg h1 { display: block; font-size: 2em; font-weight: bold; margin: .67em 0; line-height: 1.15; }
+.r28 .rx-pg h2 { display: block; font-size: 1.5em; font-weight: bold; margin: .83em 0; line-height: 1.15; }
+.r28 .rx-pg p { display: block; margin: 1em 0; }
+.r28 .rx-pg div { display: block; }
+.r28 .rx-pg ul { display: block; list-style: disc; margin: 1em 0; padding-left: 40px; }
+.r28 .rx-pg ol { display: block; list-style: decimal; margin: 1em 0; padding-left: 40px; }
+.r28 .rx-pg li { display: list-item; }
+.r28 .rx-pg img { display: inline-block; vertical-align: baseline; }
+.r28 .rx-pg button { display: inline-block; font: 13.33px Arial, sans-serif; color: #000; padding: 1px 6px; background: #EFEFEF; border: 1px solid #767676; border-radius: 3px; cursor: default; }
+.r28 .rx-pg input { font: 13.33px Arial, sans-serif; padding: 1px 2px; border: 1px solid #767676; border-radius: 2px; background: #fff; color: #000; width: 150px; }
+.r28 .rx-badge { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); padding: 4px 12px; border-radius: 999px; background: #12A150; color: #fff; font: 700 12.5px/1.2 var(--r-font); white-space: nowrap; animation: rxBadge 3.2s ease-out both; pointer-events: none; z-index: 3; }
+@keyframes rxBadge { 0% { opacity: 0; transform: translate(-50%, -6px); } 10% { opacity: 1; transform: translate(-50%, 0); } 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Плашка ошибок Vite (как настоящая: тёмное окно поверх страницы) */
+.r28 .rx-ov { position: absolute; inset: 0; z-index: 4; background: rgba(0, 0, 0, .66); display: flex; align-items: flex-start; justify-content: center; padding: 10px; overflow: auto; animation: rxOv .25s ease-out both; }
+@keyframes rxOv { from { opacity: 0; } }
+.r28 .rx-ov-win { width: 100%; background: #181818; border-top: 6px solid #FF5555; border-radius: 6px 6px 8px 8px; padding: 12px 14px; box-shadow: 0 19px 38px rgba(0, 0, 0, .3); font: 11px/1.45 ui-monospace, Menlo, Consolas, monospace; color: #D8D8D8; text-align: left; }
+.r28 .rx-ov-msg { margin: 0 0 8px; color: #FF5555; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.r28 .rx-ov-plug { color: #CFA4FF; }
+.r28 .rx-ov-file { color: #2DD9DA; margin-bottom: 8px; }
+.r28 .rx-ov-tip { color: #999; font-size: 10px; border-top: 1px dotted #999; padding-top: 6px; line-height: 1.5; }
+.r28 .rx-ov-tip code { color: #C9C9C9; font: inherit; }
+
+/* DevTools (светлые, как в Chrome) */
+.r28 .rx-dev { border-top: 1px solid #CBCDD1; background: #fff; font: 11.5px/1.4 ui-monospace, Menlo, Consolas, monospace; text-align: left; height: var(--rx-dh, 104px); display: flex; flex-direction: column; }
+.r28 .rx-dev-tabs { display: flex; gap: 2px; padding: 0 6px; background: #F1F3F4; border-bottom: 1px solid #CBCDD1; flex: none; }
+.r28 .rx-dev-tabs button { position: relative; padding: 5px 10px; border: 0; background: transparent; font: 12px/1.2 system-ui, sans-serif; color: #5F6368; border-bottom: 2px solid transparent; cursor: default; display: inline-flex; align-items: center; gap: 5px; }
+.r28 .rx-dev-tabs button.is-on { color: #1A73E8; border-bottom-color: #1A73E8; }
+.r28 .rx-dev-n { min-width: 16px; padding: 0 4px; border-radius: 8px; background: #E5484D; color: #fff; font: 700 10px/16px system-ui, sans-serif; text-align: center; }
+.r28 .rx-con, .r28 .rx-els { flex: 1 1 auto; overflow: auto; min-height: 0; }
+.r28 .rx-con-row { display: flex; align-items: flex-start; gap: 6px; padding: 3px 8px; border-bottom: 1px solid #F0F0F0; color: #202124; }
+.r28 .rx-con-row.is-err { background: #FCEBEB; border-bottom-color: #F9D1D1; color: #C5221F; animation: rxAdd2 .5s ease-out both; }
+@keyframes rxAdd2 { from { background: #F8C9C9; } }
+.r28 .rx-con-row small { display: block; color: #C5221F; opacity: .75; font-size: 10.5px; white-space: pre; }
+.r28 .rx-con-row.is-prompt { color: #1A73E8; border-bottom: 0; }
+.r28 .rx-eico { width: 13px; height: 13px; flex: none; margin-top: 2px; }
+.r28 .rx-el { padding: 1px 8px 1px calc(8px + var(--d) * 14px); white-space: pre; color: #202124; }
+.r28 .rx-el.is-hl { background: #E8F0FE; }
+.r28 .rx-el-tag { color: #881280; }
+.r28 .rx-el-an { color: #994500; }
+.r28 .rx-el-av { color: #1A1AA6; }
+.r28 .rx-el-txt { color: #202124; }
+/* Строки-кнопки (нажать строку): шрифт кода, а не общий шрифт кнопок урока */
+.r28 button.rx-ln { font: inherit !important; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace !important; letter-spacing: 0 !important; color: inherit !important; min-height: 23px; margin: 0; border-radius: 0; box-shadow: none; }
+.r28 button.rx-ln.is-pick { box-shadow: none; }
+/* Предупреждение в консоли (жёлтое, как в Chrome) */
+.r28 .rx-con-row.is-warn { background: #FEF7E0; border-bottom-color: #F5E3A6; color: #5C3C00; animation: rxAdd3 .5s ease-out both; }
+@keyframes rxAdd3 { from { background: #FCE8A8; } }
+/* Сломанная картинка (файла нет): значок и текст alt, как в Chrome */
+.r28 .rx-pg .rx-broken { display: inline-flex; align-items: center; gap: 4px; min-width: 20px; min-height: 20px; font: 13px/1.2 Arial, sans-serif; color: #000; }
+.r28 .rx-pg .rx-broken i { width: 16px; height: 16px; flex: none; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 2h9l3 3v9H2z' fill='white' stroke='%23999'/><path d='M4 11l2.5-3 2 2 1.5-1.5L12 11z' fill='%2334A853'/><circle cx='6' cy='6' r='1.2' fill='%23EA4335'/><path d='M2 14l12-12' stroke='%23999'/></svg>") center / 16px no-repeat; }
+/* Урок 6: рамка кода плашки import-analysis и проводник VS Code (RxFiles). */
+.r28 .rx-ov-frame { margin: 0 0 8px; color: #D8D8D8; white-space: pre; overflow-x: auto; font: inherit; }
+.r28 .rx-files { flex: none; background: #181818; color: #CCCCCC; border: 1px solid #2B2B2B; border-radius: 12px; padding: 6px 0 8px; font: 12.5px/1.25 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; text-align: left; box-shadow: 0 10px 30px rgba(20, 24, 40, .18); overflow: hidden; }
+.r28 .rx-files-h { padding: 2px 12px 3px; font: 600 10.5px/1.2 var(--r-font); letter-spacing: .06em; color: #9D9D9D; }
+.r28 .rx-files-p { padding: 2px 12px 3px; font: 700 11px/1.3 var(--r-font); color: #CCCCCC; }
+.r28 .rx-fdir, .r28 .rx-ffile { display: flex; align-items: center; gap: 6px; width: 100%; padding: 2px 10px 2px calc(12px + var(--d) * 14px); border: 0; background: transparent; color: inherit; font: inherit; text-align: left; transition: background .35s, color .35s; }
+.r28 button.rx-ffile { cursor: pointer; }
+.r28 button.rx-ffile:hover { background: #2A2D2E; }
+.r28 .rx-ffile.is-cur { background: #37373D; color: #fff; }
+.r28 .rx-fdir.is-hl, .r28 .rx-ffile.is-hl { background: rgba(250, 79, 40, .32); color: #fff; }
+.r28 .rx-ffile.is-add { animation: rxFadd 1.6s ease-out both; }
+@keyframes rxFadd { 0% { background: rgba(18, 161, 80, .6); color: #fff; } 100% { background: transparent; } }
+.r28 .rx-fchev { flex: none; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid #9D9D9D; margin: 0 2px; }
+/* Строки console.log и счётчик одинаковых строк (с Урока 12) */
+.r28 .rx-con-row.is-log { animation: rxAddLog .5s ease-out both; }
+@keyframes rxAddLog { from { background: #FFF4CC; } }
+.r28 .rx-con-cnt { flex: none; min-width: 16px; height: 16px; padding: 0 5px; border-radius: 8px; background: #DADCE0; color: #3C4043; font: 700 10.5px/16px Inter, system-ui, sans-serif; text-align: center; animation: rxCnt .35s ease-out; }
+.r28 .rx-con-row.is-err .rx-con-cnt { background: #E8B4B2; color: #8C1D18; }
+@keyframes rxCnt { from { transform: scale(1.5); } }
+/* ── С Урока 13: вкладка Components (React DevTools) и подсветка перерисовки ─────────────────── */
+.r28 .rx-atom { width: 13px; height: 13px; flex: none; color: #149ECA; }
+.r28 .rx-cmp { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(96px, 38%) 1fr; font: 11.5px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+.r28 .rx-cmp-tree { overflow: auto; border-right: 1px solid #E3E5E8; padding: 3px 0; }
+.r28 .rx-cmp-node { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 1px 6px 1px calc(8px + var(--d) * 12px); font: inherit; color: #881280; cursor: default; white-space: nowrap; }
+.r28 .rx-cmp-node.is-on { background: #1A73E8; color: #fff; }
+.r28 .rx-cmp-side { overflow: auto; padding: 4px 8px; color: #202124; }
+.r28 .rx-cmp-name { font-weight: 700; color: #881280; padding-bottom: 3px; border-bottom: 1px solid #EEF0F2; margin-bottom: 2px; }
+.r28 .rx-cmp-sec { color: #5F6368; margin-top: 4px; }
+.r28 .rx-cmp-row { padding-left: 10px; white-space: nowrap; display: flex; align-items: baseline; gap: 0; }
+.r28 .rx-cmp-i { color: #9AA0A6; margin-right: 6px; font-size: 10px; }
+.r28 .rx-cmp-k { color: #881280; }
+.r28 .rx-cmp-v { margin-left: .5ch; padding: 0 2px; border-radius: 3px; animation: rxCmpNew .9s ease-out both; }
+.r28 .rx-cmp-v.is-num { color: #1A1AA6; }
+.r28 .rx-cmp-v.is-str { color: #C41A16; }
+.r28 .rx-cmp-v.is-bool { color: #1A1AA6; }
+.r28 .rx-cmp-v.is-fn { color: #5F6368; font-style: italic; }
+.r28 .rx-cmp-by { color: #881280; }
+@keyframes rxCmpNew { from { background: #FFE89E; } to { background: transparent; } }
+.r28 .rx-pg .rx-upd { outline: 2px solid #37AFA9; outline-offset: 2px; animation: rxUpd .9s ease-out both; }
+@keyframes rxUpd { 0% { outline-color: #37AFA9; } 70% { outline-color: #37AFA9; } 100% { outline-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .r28 .rx-cmp-v, .r28 .rx-pg .rx-upd { animation: none; } }
+/* Перезагрузка страницы после отправки формы (с Урока 20): страница проявляется заново */
+.r28 .rx-pg.is-reload { animation: rxReload .6s ease-out; }
+@keyframes rxReload { 0% { opacity: 0; } 35% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .r28 .rx-pg.is-reload { animation: none; } }
+/* Адресная строка, в которую можно писать (с Урока 22) */
+.r28 .rx-br.has-addr .kz-br-url-t { flex: 1 1 auto; min-width: 0; display: flex; }
+.r28 .rx-br .rx-addr { flex: 1 1 auto; min-width: 0; width: 100%; padding: 0; border: 0; outline: 0; background: transparent; font: inherit; color: inherit; cursor: text; }
+.r28 .rx-br .rx-addr:focus { color: #1F1F1F; }
+.r28 .rx-br.has-addr .kz-br-url:focus-within { box-shadow: 0 0 0 2px #1A73E8; background: #fff; }
+
+/* QA 18.12.2026: мелкий текст DevTools, Components и проводника — не меньше 12 px */
+.r28 .rx-dev { font-size: 12.5px; }
+.r28 .rx-dev-tabs button { font-size: 13px; }
+.r28 .rx-dev-n { min-width: 18px; font-size: 11.5px; line-height: 18px; }
+.r28 .rx-cmp { font-size: 12.5px; }
+.r28 .rx-cmp-i { font-size: 11.5px; }
+.r28 .rx-files-h { font-size: 12px; }
+.r28 .rx-files-p { font-size: 12px; }
+/* QA 18.12.2026: длинная строка кода — полоса прокрутки видна всегда (на Mac обычная прячется, и обрезанный конец строки не подсказывает, что код листается вбок) */
+@supports not selector(::-webkit-scrollbar) { .r28 .rx-vs-code { scrollbar-width: thin; scrollbar-color: #5A5A5A transparent; } }
+.r28 .rx-vs-code::-webkit-scrollbar { width: 8px; height: 8px; }
+.r28 .rx-vs-code::-webkit-scrollbar-thumb { background: #4A4A4A; border-radius: 4px; }
+.r28 .rx-vs-code::-webkit-scrollbar-thumb:hover { background: #6A6A6A; }
+.r28 .rx-vs-code::-webkit-scrollbar-track, .r28 .rx-vs-code::-webkit-scrollbar-corner { background: transparent; }
+.r28 .rx-con-row small { font-size: 12px; }
+.r28 .rx-con-cnt { font-size: 11.5px; }
+/* Строка кода RxLine: обёртка без своей раскладки; в образце ответа и в вариантах правки — одна строка целиком */
+.r28 .rx-l { display: contents; }
+.r28 .r5-sample > .rx-l, .r28 .r5-fixln > .rx-l { display: block; white-space: pre; }
+/* Слова на чужом языке кнопками под кодом */
+.r28 .rx-words { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: none; font: 600 13px/1.2 var(--p17-font, Inter, sans-serif); color: #5B6472; }
+.r28 .rx-words button { padding: 6px 12px; border: 1px solid #D9DEE7; border-radius: 9px; background: #fff; color: #1F2433; font: 600 14px/1.2 ui-monospace, Menlo, Consolas, monospace; cursor: pointer; }
+.r28 .rx-words button:not(:disabled):hover { border-color: #FA4F28; }
+.r28 .rx-words button:disabled { opacity: .5; cursor: default; }

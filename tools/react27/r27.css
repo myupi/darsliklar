@@ -1,0 +1,42 @@
+/* Урок 27 React «Axios». Поверх rx.css, r3.css, r4, r5, r7, r12, r13, r18, r22, r25.css и rx-api.css. */
+.r28 .r27-duo .r12-right > .r25-goal, .r28 .r27-duo .r12-right > .r3-chk { margin-top: 8px; }
+/* Сервер (учебный JSONPlaceholder) под окном Chrome */
+.r28 .r27-srv { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 12px; margin-top: 8px; padding: 9px 12px; border-radius: 12px; border: 1.5px solid #E5E7EB; background: #fff; font: 600 13px/1.4 Inter, system-ui, sans-serif; color: #374151; }
+.r28 .r27-srv-h { grid-column: 1 / -1; display: flex; align-items: center; gap: 7px; min-width: 0; }
+.r28 .r27-srv-ico { width: 18px; height: 18px; color: #7B5CD6; flex: 0 0 auto; }
+.r28 .r27-srv-host { color: #6B7280; font: 500 12px/1.3 ui-monospace, Menlo, Consolas, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r28 .r27-srv-n { color: #1F2937; animation: r27Pop .5s ease-out; }
+.r28 .r27-srv-btn { justify-self: end; padding: 7px 14px; border: 0; border-radius: 9px; background: #7B5CD6; color: #fff; font: 700 13px/1.2 Inter, system-ui, sans-serif; cursor: pointer; box-shadow: 0 3px 0 #5B3FB0; }
+.r28 .r27-srv-btn:disabled { cursor: default; opacity: .55; box-shadow: none; }
+.r28 .r27-s1.is-try .r27-srv-btn:not(:disabled) { animation: r27Try 1.6s ease-in-out infinite; }
+.r28 .r27-srv.is-hot { border-color: #C4B5FD; background: #FAF7FF; }
+.r28 .r27-cnt { grid-column: 1 / -1; padding: 4px 10px; border-radius: 8px; font-size: 13px; }
+.r28 .r27-cnt.is-bad { background: #FFF1F0; color: #B42318; }
+.r28 .r27-cnt.is-ok { background: #E7F7EC; color: #1A7F37; }
+@keyframes r27Try { 50% { box-shadow: 0 0 0 5px rgba(123, 92, 214, .28); } }
+@keyframes r27Pop { 0% { transform: scale(.8); opacity: 0; } 100% { transform: none; opacity: 1; } }
+/* Лента времени S3 */
+.r28 .r27-time { margin-top: 8px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid #E5E7EB; background: #fff; }
+.r28 .r27-time-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.r28 .r27-tc { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font: 600 12.5px/1.35 Inter, system-ui, sans-serif; animation: r27Pop .45s ease-out; }
+.r28 .r27-tc i { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #fff; font: 700 11px/1 Inter, system-ui, sans-serif; font-style: normal; }
+.r28 .r27-tc.is-0 { background: #FFF5F1; color: #9A3412; }
+.r28 .r27-tc.is-1 { background: #F3F4F6; color: #374151; }
+.r28 .r27-tc.is-2 { background: #FFF8E6; color: #92400E; }
+.r28 .r27-tc.is-3 { background: #E7F7EC; color: #1A7F37; }
+/* Обновление страницы (S5) */
+.r28 .r27-reload { position: absolute; top: 46px; left: 50%; transform: translateX(-50%); z-index: 5; padding: 3px 12px; border-radius: 999px; background: #E8F0FF; color: #1D4ED8; font: 600 12px/1.5 Inter, system-ui, sans-serif; pointer-events: none; animation: r27Fade 2.4s ease forwards; }
+@keyframes r27Fade { 0% { opacity: 0; } 12%, 70% { opacity: 1; } 100% { opacity: 0; } }
+.r28 .r27-s5 { position: relative; }
+/* Кусочки S7 — длинные строки: по одной в ряд, не уже колонки кода */
+.r28 .r27-pieces { display: flex; flex-wrap: wrap; gap: 6px; }
+.r28 .r27-pieces .r22-pc { font-size: 11.5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r28 .r27-fixes .r3-fix { font-size: 11.5px; }
+.r28 .r27-chk { justify-content: flex-start; text-align: left; }
+@media (prefers-reduced-motion: reduce) { .r28 .r27-s1.is-try .r27-srv-btn, .r28 .r27-tc, .r28 .r27-srv-n { animation: none; } }
+/* S5: кнопку сервера жмёт курсор показа — она выглядит рабочей */
+.r28 .r27-s5 .r27-srv-btn:disabled { opacity: 1; box-shadow: 0 3px 0 #5B3FB0; }
+
+/* QA 18.12.2026: кусочки и исправления крупнее */
+.r28 .r27-pieces .r22-pc { font-size: 12px; }
+.r28 .r27-fixes .r3-fix { font-size: 12.5px; }

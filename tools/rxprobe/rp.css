@@ -1,0 +1,112 @@
+/* Проба «Что происходит внутри React» (19.12.2026). Три колонки: код (полоса выполнения), середина (коробки отрисовки и память
+   React / порядок и сравнение), окно Chrome. Цвета: оранжевый — то, что меняется сейчас; фиолетовый — память React. */
+.r28 .kz-scene.rp-scene { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .78fr) minmax(0, 1fr); gap: 14px; width: 100%; max-width: 1220px; margin: 0 auto; flex: 1 1 auto; min-height: 0; align-items: stretch; grid-template-rows: minmax(0, 1fr); }
+.r28 .rp-ed { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.r28 .rp-ed > .rx-vs { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.r28 .rp-ed > .rx-vs .rx-vs-code { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.r28 .rp-code .rx-ln.is-hl { background: rgba(250, 79, 40, .3) !important; box-shadow: inset 3px 0 0 #FA4F28; transition: background .15s; }
+.r28 .rp-code .rx-ln.is-add { background: rgba(34, 197, 94, .22) !important; box-shadow: inset 3px 0 0 #22C55E; }
+.r28 .rp-mid { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; }
+.r28 .rp-card { position: relative; padding: 12px 14px 14px; border: 1px solid #E5E7EB; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }
+.r28 .rp-card-t { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; font: 700 13px/1.2 var(--r-font); color: #475569; }
+.r28 .rp-card-t b { font-weight: 700; color: #FA4F28; animation: rpIn .4s both; }
+.r28 .rp-card-t small { font: 500 11.5px/1.2 var(--r-font); color: #8B5CF6; }
+.r28 .rp-boxes { display: flex; gap: 10px; flex-wrap: wrap; min-height: 74px; }
+.r28 .rp-slot { width: 88px; height: 70px; border: 2px dashed #E2E8F0; border-radius: 12px; }
+.r28 .rp-box { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 88px; padding: 6px 10px; border: 2px solid #CBD5E1; border-radius: 12px; background: #fff; }
+.r28 .rp-box-n { font: 600 12px/1.2 var(--r-mono); color: #64748B; }
+.r28 .rp-box b { font: 800 24px/1.15 var(--r-mono); color: #1F2433; animation: rpNum .4s ease-out both; }
+.r28 .rp-box small { font: 600 11px/1.2 var(--r-font); }
+.r28 .rp-box.is-new { border-color: #22C55E; animation: rpIn .45s cubic-bezier(.2, 1.5, .4, 1) both; }
+.r28 .rp-box.is-new small { color: #16A34A; }
+.r28 .rp-box.is-ch { border-color: #FA4F28; background: #FFF4EE; animation: rpPulse .5s ease-out; }
+.r28 .rp-box.is-mem { border-color: #8B5CF6; background: #F5F3FF; animation: rpIn .45s cubic-bezier(.2, 1.5, .4, 1) both; }
+.r28 .rp-box.is-mem small { color: #7C3AED; }
+.r28 .rp-box.is-out { animation: rpOut .65s ease-in forwards; }
+.r28 .rp-box.is-out small { color: #DC2626; }
+.r28 .rp-mem { border: 2px solid #DDD6FE; background: #FAF8FF; }
+.r28 .rp-lock { display: inline-flex; align-items: center; gap: 6px; color: #6D28D9; }
+.r28 .rp-lock svg { width: 15px; height: 15px; }
+.r28 .rp-drawer { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border: 2px solid #C4B5FD; border-radius: 12px; background: #fff; }
+.r28 .rp-drawer span { font: 600 13px/1 var(--r-mono); color: #6D28D9; }
+.r28 .rp-drawer b { font: 800 26px/1 var(--r-mono); color: #5B21B6; }
+.r28 .rp-mem.is-new .rp-drawer, .r28 .rp-mem.is-ch .rp-drawer { animation: rpPulseV .6s ease-out; }
+.r28 .rp-bell { position: absolute; top: -12px; right: 12px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: #FA4F28; color: #fff; font: 700 12px/1.2 var(--r-font); animation: rpBell .7s ease-out both; }
+.r28 .rp-bell svg { width: 14px; height: 14px; animation: rpRing .5s ease-in-out 3; transform-origin: 50% 10%; }
+.r28 .rp-fly { position: absolute; z-index: 8; transform: translate(-50%, -50%); padding: 4px 12px; border-radius: 999px; background: #FA4F28; color: #fff; font: 800 16px/1.3 var(--r-mono); box-shadow: 0 8px 18px rgba(250, 79, 40, .35); pointer-events: none; transition: left .72s cubic-bezier(.45, 0, .25, 1), top .72s cubic-bezier(.45, 0, .25, 1); }
+.r28 .rp-fly.is-mem { background: #7C3AED; box-shadow: 0 8px 18px rgba(124, 58, 237, .35); }
+.r28 .rp-scene > .rx-br, .r28 .rp-right > .rx-br { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.r28 .rp-scene > .rx-br { align-self: start; }
+.r28 .rp-scene > .rx-br .kz-br-page, .r28 .rp-right > .rx-br .kz-br-page { padding: 0 !important; height: auto !important; position: relative !important; inset: auto !important; }
+.r28 .rp-pg { min-height: 170px; padding: 10px 12px; }
+.r28 .rp-pg .shop p { margin: 0 0 8px; font: 700 20px/1.2 Arial, sans-serif; color: #B45309; }
+.r28 .rp-pg button { padding: 8px 14px; border: 0; border-radius: 10px; background: #FFD60A; color: #1F2433; font: 700 14px/1.2 Arial, sans-serif; }
+.r28 .rp-pg .rp-flash { animation: rpFlash .9s ease-out; }
+.r28 .rp-pg2 h1 { margin: 0 0 6px; font-size: 28px; }
+.r28 .rp-pg2 p { margin: 0 0 10px; font: 700 18px/1.2 Arial, sans-serif; color: #B45309; }
+.r28 .rp-pg2 button + button { background: #E2E8F0; }
+.r28 .rp-right { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
+.r28 .rp-con { border: 1px solid #CBCDD1; border-radius: 10px; background: #fff; font: 12.5px/1.4 ui-monospace, Menlo, Consolas, monospace; overflow: hidden; }
+.r28 .rp-con-t { padding: 5px 10px; border-bottom: 1px solid #E5E7EB; background: #F8F9FA; color: #1A73E8; font: 600 12px/1.2 system-ui, sans-serif; }
+.r28 .rp-con-r { display: flex; align-items: center; gap: 8px; padding: 6px 10px; color: #202124; animation: rpFlash .8s ease-out; }
+.r28 .rp-con-r.is-empty { color: #9AA0A6; animation: none; }
+.r28 .rp-con-r b { display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #E8EAED; font: 700 11px/1 system-ui, sans-serif; animation: rpPulse .5s ease-out; }
+.r28 .rp-order { padding-bottom: 10px; }
+.r28 .rp-step { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; color: #94A3B8; font: 600 14px/1.2 var(--r-font); transition: background .25s, color .25s; }
+.r28 .rp-step i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #F1F5F9; font: 700 12px/1 var(--r-font); font-style: normal; transition: background .25s, color .25s; }
+.r28 .rp-step.is-on { background: #FFF1EA; color: #C2410C; }
+.r28 .rp-step.is-on i { background: #FA4F28; color: #fff; animation: rpPulse .45s ease-out; }
+.r28 .rp-step.is-done { color: #15803D; }
+.r28 .rp-step.is-done i { background: #DCFCE7; color: #15803D; }
+.r28 .rp-step.is-off { color: #94A3B8; background: #F1F5F9; }
+.r28 .rp-step.is-off span { text-decoration: line-through; }
+.r28 .rp-deps { padding: 2px 8px; border-radius: 6px; background: #F1F5F9; font: 700 12.5px/1.3 var(--r-mono) !important; color: #334155 !important; animation: none !important; }
+.r28 .rp-rows { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 8px; }
+.r28 .rp-row { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.r28 .rp-row small { font: 600 11.5px/1 var(--r-font); color: #64748B; }
+.r28 .rp-cell { display: inline-grid; place-items: center; min-width: 58px; height: 40px; padding: 0 8px; border: 2px solid #CBD5E1; border-radius: 10px; background: #fff; font: 800 20px/1 var(--r-mono); color: #1F2433; animation: rpIn .35s ease-out both; }
+.r28 .rp-cell.is-empty { color: #94A3B8; font-size: 15px; border-style: dashed; }
+.r28 .rp-sign { min-width: 30px; height: 40px; display: grid; place-items: center; font: 800 28px/1 var(--r-font); color: #94A3B8; animation: rpIn .35s cubic-bezier(.2, 1.6, .4, 1) both; }
+.r28 .rp-cmp.is-wait .rp-cell { animation: rpBlink .5s ease-in-out infinite alternate; }
+.r28 .rp-cmp.is-diff .rp-cell { border-color: #FA4F28; background: #FFF4EE; }
+.r28 .rp-cmp.is-diff .rp-sign { color: #FA4F28; }
+.r28 .rp-verdict { display: block; min-height: 30px; margin-top: 12px; padding: 6px 10px; border-radius: 10px; font: 700 13.5px/1.3 var(--r-font); text-align: center; animation: rpIn .35s ease-out both; }
+.r28 .rp-cmp.is-diff .rp-verdict { background: #FA4F28; color: #fff; }
+.r28 .rp-cmp.is-first .rp-verdict { background: #DCFCE7; color: #166534; }
+.r28 .rp-cmp.is-same .rp-verdict, .r28 .rp-cmp.is-none .rp-verdict { background: #F1F5F9; color: #475569; }
+@keyframes rpIn { from { transform: scale(.55); opacity: 0; } }
+@keyframes rpNum { from { transform: translateY(-8px); opacity: 0; } }
+@keyframes rpPulse { 40% { transform: scale(1.12); } }
+@keyframes rpPulseV { 40% { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(139, 92, 246, .18); } }
+@keyframes rpOut { to { transform: translateY(26px) rotate(-12deg) scale(.8); opacity: .15; } }
+@keyframes rpBell { from { transform: translateY(6px) scale(.7); opacity: 0; } }
+@keyframes rpRing { 25% { transform: rotate(16deg); } 75% { transform: rotate(-16deg); } }
+@keyframes rpFlash { from { background: #FFF1C2; } }
+@keyframes rpBlink { to { border-color: #FDBA74; } }
+@media (prefers-reduced-motion: reduce) { .r28 .rp-fly { transition: none; } }
+/* Окно Chrome во всю высоту сцены; между коробками отрисовки и памятью React — две стрелки: setCoins кладёт, useState достаёт. */
+.r28 .rp-scene > .rx-br { align-self: stretch; }
+.r28 .rp-scene > .rx-br .kz-br-body, .r28 .rp-right > .rx-br .kz-br-body { flex: 1 1 auto; display: flex; flex-direction: column; }
+.r28 .rp-scene > .rx-br .kz-br-page, .r28 .rp-right > .rx-br .kz-br-page { flex: 1 1 auto; display: flex; flex-direction: column; }
+.r28 .rp-scene .rp-pg { flex: 1 1 auto; }
+.r28 .rp-right > .rx-br { flex: 1 1 auto; }
+.r28 .rp-hs .rp-mid { justify-content: space-between; }
+.r28 .rp-link { flex: 1 1 auto; min-height: 70px; display: flex; justify-content: center; gap: 46px; }
+.r28 .rp-arr { display: flex; align-items: center; gap: 6px; color: #CBD5E1; transition: color .25s; }
+.r28 .rp-arr svg { width: 22px; height: 100%; max-height: 120px; min-height: 56px; }
+.r28 .rp-arr b { font: 700 12.5px/1.2 var(--r-mono); color: #94A3B8; transition: color .25s; }
+.r28 .rp-arr.is-set.is-on { color: #FA4F28; } .r28 .rp-arr.is-set.is-on b { color: #C2410C; }
+.r28 .rp-arr.is-use.is-on { color: #7C3AED; } .r28 .rp-arr.is-use.is-on b { color: #6D28D9; }
+.r28 .rp-arr.is-on svg { animation: rpPulse .5s ease-out; }
+.r28 .rp-drawer b.is-empty { font: 600 13px/1.2 var(--r-font); color: #A78BFA; }
+.r28 .rp-he .rp-mid { justify-content: flex-start; }
+.r28 .rp-he .rp-cmp { flex: 1 1 auto; display: flex; flex-direction: column; }
+.r28 .rp-he .rp-cmp .rp-rows { flex: 1 1 auto; align-content: center; }
+.r28 .rp-he .rp-cmp .rp-cell { min-width: 70px; height: 50px; font-size: 24px; }
+/* Правая колонка показа useEffect: окно Chrome сверху, консоль под ним всегда видна. */
+.r28 .rp-right { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.r28 .rp-right > .rx-br { min-height: 0; overflow: hidden; }
+.r28 .rp-con { min-height: 64px; }
+.r28 .rp-right { align-content: stretch; }
+.r28 .kz-scene.rp-scene .rp-right > .rx-br { align-self: stretch !important; justify-self: stretch; margin: 0 !important; height: 100% !important; max-height: none !important; aspect-ratio: auto !important; }
+.r28 .rp-pg2 h1 { font-family: Arial, sans-serif; }

@@ -1,0 +1,19 @@
+/* Урок 18 React «Input и useState». Поверх rx.css, r3.css … r8.css, r12.css и r13.css. */
+/* Строка кода целиком (RxLine — токены без обёртки): образец, правки */
+.r28 .r18-sl { display: block; white-space: pre; }
+/* S5: варианты — исходы */
+.r28 .r18-opt { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 4px 10px; font: 600 14px/1.25 Inter, system-ui, sans-serif; color: #1F2433; text-align: center; }
+/* Поле страницы, в которое можно печатать: S1 — поле подсвечено, пока ждём ученика */
+.r28 .r18-s1.is-try .rx-pg input { box-shadow: 0 0 0 3px rgba(250, 79, 40, .35); animation: r18Try 1.6s ease-in-out infinite; }
+@keyframes r18Try { 50% { box-shadow: 0 0 0 6px rgba(250, 79, 40, .12); } }
+@media (prefers-reduced-motion: reduce) { .r28 .r18-s1.is-try .rx-pg input { animation: none; } }
+/* S9: чек-лист в три колонки */
+.r28 .r18-chk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 14px; }
+/* Экраны с кусочками или карточками и чек-листом: окно страницы ниже — DevTools короче, чтобы страница была видна целиком */
+.r28 .r18-s7 .r12-right .rx-dev, .r28 .r18-s9 .r12-right .rx-dev, .r28 .r18-s5 .r12-right .rx-dev { --rx-dh: 112px; }
+/* Низкий ноутбук (1366×657 с панелями браузера): в S7 и S9 все места и поля видны без прокрутки окна кода */
+@media (max-height: 700px) {
+  .r28 .r18-s9 .rx-vs-path, .r28 .r18-s7 .rx-vs-path, .r28 .r18-s9 .rx-vs-bar, .r28 .r18-s7 .rx-vs-bar { display: none; }
+  .r28 .r18-s9 .rx-ln, .r28 .r18-s9 button.rx-ln, .r28 .r18-s7 .rx-ln, .r28 .r18-s7 button.rx-ln { min-height: 19px; }
+  .r28 .r18-s9 .r13-card { padding: 4px 9px; }
+}

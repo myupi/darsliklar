@@ -1,0 +1,7 @@
+/* Урок 17 React «Компоненты, props и map». Поверх rx.css, r3.css … r8.css, r12.css и r13.css. */
+/* Строка кода целиком (RxLine — токены без обёртки): образец, правки */
+.r28 .r17-sl { display: block; white-space: pre; }
+/* S4: варианты — исходы */
+.r28 .r17-opt { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 4px 10px; font: 600 14px/1.25 Inter, system-ui, sans-serif; color: #1F2433; text-align: center; }
+/* S9: чек-лист в две колонки */
+.r28 .r17-chk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }

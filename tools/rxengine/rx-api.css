@@ -1,0 +1,39 @@
+/* API курса React (с Урока 26): окно Chrome по высоте места, сырой JSON с «Pretty-print», вкладка Network. */
+.r28 .rx-api { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.r28 .rx-api .kz-br-body { display: flex; flex-direction: column; }
+.r28 .rx-api .kz-br-page { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.r28 .rx-api .rx-view { flex: 1 1 auto; min-height: 0; }
+.r28 .rx-api .rx-pagewrap { flex: 1 1 auto; height: auto; min-height: 90px; overflow: hidden; display: flex; flex-direction: column; }
+.r28 .rx-api .rx-pg.rx-api-pg { flex: 1 1 auto; min-height: 0; padding: 0; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.r28 .rx-api-url { display: inline-flex; align-items: center; min-width: 0; white-space: nowrap; overflow: hidden; }
+.r28 .rx-caret { display: inline-block; width: 1.5px; height: 1em; margin-left: 1px; background: #1A73E8; animation: rxCaret 1s steps(1) infinite; }
+@keyframes rxCaret { 50% { opacity: 0; } }
+/* Сырой JSON */
+.r28 .rx-pg .rx-json { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; background: #fff; }
+.r28 .rx-pg .rx-json-bar { flex: none; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-bottom: 1px solid #E5E7EB; font: 12px/1.4 system-ui, sans-serif; color: #202124; }
+.r28 .rx-pg .rx-json-cb { width: 12px; height: 12px; border: 1.5px solid #5F6368; border-radius: 2px; }
+.r28 .rx-pg .rx-json-pre { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 6px 0; font: 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace; color: #000; }
+.r28 .rx-pg .rx-jl { display: block; width: 100%; min-height: 1.5em; padding: 0 8px; border: 0; border-radius: 0; background: transparent; font: inherit; color: inherit; text-align: left; white-space: pre; transition: background .3s; }
+.r28 .rx-pg .rx-jl.is-tap { cursor: pointer; }
+.r28 .rx-pg .rx-jl.is-tap:not(:disabled):not(.is-bad):not(.is-ok):hover { background: #FFF5F1; }
+.r28 .rx-pg .rx-jl.is-hl { background: #FFE9DF; box-shadow: inset 3px 0 0 #FA4F28; }
+.r28 .rx-pg .rx-jl.is-bad { background: #FDECEC; box-shadow: inset 3px 0 0 #E5484D; }
+.r28 .rx-pg .rx-jl.is-ok { background: #E7F7EC; box-shadow: inset 3px 0 0 #22A06B; }
+/* Network */
+.r28 .rx-api-dev { --rx-dh: 170px; flex: none; }
+.r28 .rx-net { flex: 1 1 auto; min-height: 0; display: flex; font: 11.5px/1.4 system-ui, sans-serif; color: #202124; }
+.r28 .rx-net-list { flex: 1 1 auto; min-width: 0; overflow: auto; }
+.r28 .rx-net-list.is-half { flex: 0 0 46%; border-right: 1px solid #CBCDD1; }
+.r28 .rx-net-r { display: grid; grid-template-columns: minmax(0, 1.3fr) 0.8fr 0.9fr 0.8fr; width: 100%; padding: 3px 8px; border: 0; border-bottom: 1px solid #F1F3F4; background: #fff; font: inherit; color: inherit; text-align: left; cursor: default; }
+.r28 .rx-net-r > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.r28 .rx-net-r.is-h { background: #F1F3F4; color: #5F6368; font-weight: 600; }
+.r28 .rx-net-r.is-sel { background: #E8F0FE; }
+.r28 .rx-net-r.is-err { color: #D93025; }
+.r28 .rx-net-res { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.r28 .rx-net-tabs { flex: none; display: flex; gap: 12px; padding: 3px 8px; border-bottom: 1px solid #CBCDD1; color: #5F6368; }
+.r28 .rx-net-tabs .is-on { color: #1A73E8; box-shadow: inset 0 -2px 0 #1A73E8; }
+.r28 .rx-net-pre { flex: 1 1 auto; min-height: 0; overflow: auto; margin: 0; padding: 4px 8px; font: 11px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+
+/* QA 18.12.2026: Network — крупнее */
+.r28 .rx-net { font-size: 12.5px; }
+.r28 .rx-net-pre { font-size: 12px; }

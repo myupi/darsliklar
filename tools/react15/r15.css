@@ -1,0 +1,43 @@
+/* Урок 15 React «Условный рендеринг». Поверх rx.css, r3.css … r8.css, r12.css и r13.css. */
+/* S3: части «shart ? A : B» */
+.r28 .r15-tern { flex: none; display: flex; align-items: stretch; gap: 5px; }
+.r28 .r15-tp { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 5px 7px; border: 1.5px dashed #DAD7CF; border-radius: 10px; background: #FBFAF7; opacity: .35; transform: translateY(4px); transition: opacity .35s, transform .35s, border-color .3s, background .3s, box-shadow .3s; }
+.r28 .r15-tp.is-on { opacity: 1; transform: none; border-style: solid; background: #fff; }
+.r28 .r15-tp code { font: 700 13px/1.2 ui-monospace, Menlo, Consolas, monospace; color: #1F2433; white-space: nowrap; }
+.r28 .r15-tp small { font: 600 10.5px/1.15 Inter, system-ui, sans-serif; color: #5F6470; text-align: center; }
+.r28 .r15-tp.is-cond.is-on { border-color: #8FD8C8; } .r28 .r15-tp.is-cond code { color: #0B7A6A; }
+.r28 .r15-tp.is-q.is-on, .r28 .r15-tp.is-colon.is-on { border-color: #FA4F28; } .r28 .r15-tp.is-q code, .r28 .r15-tp.is-colon code { color: #FA4F28; font-size: 16px; }
+.r28 .r15-tp.is-a.is-on, .r28 .r15-tp.is-b.is-on { border-color: #F7B79C; } .r28 .r15-tp.is-a code, .r28 .r15-tp.is-b code { color: #C2410C; }
+.r28 .r15-tp.is-pick { background: #FFF5F1; box-shadow: 0 0 0 3px rgba(250, 79, 40, .18); }
+/* S4: строки проверки 49 / 50 / 80 */
+.r28 .r15-runs { flex: none; display: flex; flex-direction: column; gap: 4px; padding: 7px 10px; border: 1.5px solid #E4E2DC; border-radius: 12px; background: #fff; }
+.r28 .r15-runs > small { font: 700 11.5px/1.2 Inter, system-ui, sans-serif; color: #5F6470; text-transform: uppercase; letter-spacing: .04em; }
+.r28 .r15-run { display: flex; align-items: baseline; gap: 6px; padding: 3px 8px; border-radius: 8px; animation: r15In .4s ease-out both; }
+.r28 .r15-run:nth-child(3) { animation-delay: .15s; } .r28 .r15-run:nth-child(4) { animation-delay: .3s; }
+.r28 .r15-run b { min-width: 24px; font: 700 15px/1.2 ui-monospace, Menlo, Consolas, monospace; color: #1F2433; }
+.r28 .r15-run small { font: 600 11.5px/1.2 Inter, system-ui, sans-serif; color: #8A8F99; }
+.r28 .r15-run i { font-style: normal; color: #8A8F99; }
+.r28 .r15-run code { font: 600 13.5px/1.2 ui-monospace, Menlo, Consolas, monospace; }
+.r28 .r15-run.is-ok { background: #EFFAF7; } .r28 .r15-run.is-ok code { color: #0B7A6A; }
+.r28 .r15-run.is-bad { background: #FFF2EE; } .r28 .r15-run.is-bad code { color: #C2410C; }
+@keyframes r15In { from { opacity: 0; transform: translateX(-6px); } }
+/* S6: варианты — маленькие страницы */
+.r28 .r15-mini { display: inline-flex; align-items: center; justify-content: center; min-width: 86px; min-height: 34px; padding: 4px 12px; border: 1.5px solid #E4E2DC; border-radius: 8px; background: #fff; font: 700 15px/1.2 Arial, sans-serif; color: #B45309; }
+.r28 .r15-mini i { font: italic 600 13px/1.2 Inter, system-ui, sans-serif; color: #8A8F99; }
+/* S7: строка правки целиком (RxLine — токены без обёртки) */
+.r28 .r15-fl { display: block; white-space: pre; }
+/* S8: кусочки одной строки */
+.r28 .r15-pieces .r4-piece { min-width: 44px; justify-content: center; }
+/* Низкий ноутбук */
+@media (max-height: 720px) {
+  .r28 .r15-tp { padding: 4px 8px; }
+  .r28 .r15-runs { gap: 2px; padding: 5px 9px; }
+}
+
+/* QA 18.12.2026: подписи крупнее */
+.r28 .r15-tp small { font-size: 12px; }
+.r28 .r15-run small { font-size: 12px; }
+
+/* QA 18.12.2026: вариант «ничего» — обычный текст (серый курсив выглядел выключенным), пустая страница — пунктирной рамкой */
+.r28 .r15-mini i { font-style: normal; color: #3A3F4B; }
+.r28 .r15-mini:has(> i) { border-style: dashed; border-color: #C9C6BE; }

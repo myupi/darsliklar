@@ -1,0 +1,7 @@
+/* Урок 8 React «Props и повторное использование». Поверх rx.css, r3.css … r7.css (три колонки — классы r7-*). */
+/* Поле на всю строку (вторая Panel, строки Box): широкое, плейсхолдер виден целиком. */
+.r28 .r8-s7 .rx-in, .r28 .r8-s9 .rx-in { min-width: 5ch; }
+.r28 .r8-s9 .r3-chk { gap: 4px 12px; }
+.r28 .kz-scene.r7-tri.r8-tri { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 1fr); }
+.r28 .r8-tri .rx-dev { --rx-dh: 78px; }
+.r28 .kz-scene.r7-tri.r8-stack { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }

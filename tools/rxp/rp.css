@@ -1,0 +1,171 @@
+/* ПРАКТИКИ КУРСА REACT (21.12.2026) — поверх облика практик CSS и JS (cp.css, jp.css) и окна Chrome уроков (rx.css). */
+/* Курс React — под ноутбук: редактор слева, окно Chrome справа. */
+.r28 .rp-ed::before { content: attr(data-file); }
+.r28 .rp-ed.cp-sample-code::before { content: 'namuna.jsx'; }
+.r28 .rp-ed.is-css.cp-sample-code::before { content: 'namuna.css'; }
+.r28 .rp-ed.is-term::before { content: 'bash'; }
+.r28 .rp-ed .rx-t-tx { color: #D4D4D4; }
+.r28 .rp-ed .rp-cmd { color: #DCDCAA; }
+.r28 .rp-ed.is-term .cp-ln::before { content: '$'; color: #6A9955; margin-right: 8px; }
+.r28 .rp-ed .cp-ta { white-space: pre; overflow-x: auto; }
+.r28 .rp-ed .cp-hl .cp-ln { white-space: pre; }
+
+/* Раскладка: на ноутбуке — две колонки, окно Chrome шире. */
+@media (min-width: 900px) {
+  .r28 .rp-work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; gap: 18px; }
+  .r28 .rp-work.is-big { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+}
+.r28 .rp-work .cp-side { gap: 8px; }
+
+/* Другие файлы проекта — вкладками над редактором, только для чтения. */
+.r28 .rp-other { display: flex; flex-direction: column; min-width: 0; }
+.r28 .rp-other-tabs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-bottom: -1px; }
+.r28 .rp-other-tab { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 0; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px #E2E8F0; color: #475569; font: 600 12.5px/1.2 var(--r-mono); cursor: pointer; }
+.r28 .rp-other-tab i { font-style: normal; color: #94A3B8; font-size: 11px; }
+.r28 .rp-other-tab .rx-ext { margin: 0; }
+.r28 .rp-other.is-open .rp-other-tab.is-on { border-radius: 8px 8px 0 0; background: #252526; color: #E5E7EB; box-shadow: none; }
+.r28 .rp-ro { margin-left: auto; font: 500 11.5px/1.2 var(--r-font); color: #94A3B8; }
+.r28 .rp-other .cp-ed.rp-other-code { max-height: 150px !important; overflow: auto !important; border-top-left-radius: 0 !important; opacity: .92; }
+.r28 .rp-other-tabs { margin-bottom: 0; }
+.r28 .rp-other.is-open .rp-other-tabs { margin-bottom: -1px; }
+.r28 .rp-other-code::before { display: none; }
+
+/* Карта четырёх заданий над окном. */
+.r28 .rp-map { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 30px; }
+.r28 .rp-map-i { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #E2E8F0; font: 600 13px/1 var(--r-font); color: #475569; }
+.r28 .rp-map-i .cp-fav { width: 16px; height: 16px; color: var(--fc); }
+.r28 .rp-map-i.is-cur { box-shadow: inset 0 0 0 2px #FA4F28; color: #1F2937; padding: 0 12px 0 9px; }
+.r28 .rp-map-i.is-ok:not(.is-cur) { background: #F0FDF4; box-shadow: inset 0 0 0 1px #86EFAC; }
+.r28 .rp-map-ok { position: absolute; right: -3px; top: -3px; width: 14px; height: 14px; border-radius: 50%; background: #16A34A; color: #fff; display: grid; place-items: center; }
+
+/* Окно Chrome урока в практике. */
+.r28 .rp-res { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.r28 .rp-chrome { --rx-ph: 230px; --rx-dh: 118px; }
+.r28 .rp-work.is-big .rp-chrome { --rx-ph: 220px; }
+.r28 .rp-work.is-big.has-list .rp-chrome { --rx-ph: 205px; --rx-dh: 100px; }
+.r28 .cp-s1 .rp-chrome, .r28 .cp-fin .rp-chrome { --rx-ph: 260px; }
+.r28 .rp-chrome.is-small { --rx-ph: 150px; }
+.r28 .rp-first { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; font: 500 14px/1.4 var(--r-font); color: #94A3B8; pointer-events: none; }
+.r28 .rp-hang { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: rgba(255, 255, 255, .92); font: 500 13px/1.3 system-ui, sans-serif; color: #5F6368; }
+.r28 .rp-hang b { font-size: 16px; color: #202124; }
+.r28 .rp-acts { margin: 0; }
+
+/* Терминал (темы 2 и 29). */
+.r28 .rp-term { display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: #1E1E1E; box-shadow: 0 1px 0 rgba(0, 0, 0, .06), 0 6px 18px rgba(15, 23, 42, .12); }
+.r28 .rp-term-bar { display: flex; align-items: center; gap: 10px; padding: 7px 12px; background: #252526; border-bottom: 1px solid #333; font: 600 12px/1.2 var(--r-font); color: #E5E7EB; }
+.r28 .rp-term-bar em { margin-left: auto; font: 500 11.5px/1.2 var(--r-mono); color: #9CA3AF; font-style: normal; }
+.r28 .rp-term-body { height: 250px; overflow: auto; padding: 8px 12px; font: 12.5px/1.5 var(--r-mono); color: #D4D4D4; text-align: left; }
+.r28 .cp-s1 .rp-term-body, .r28 .cp-fin .rp-term-body { height: 290px; }
+.r28 .rp-tl { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.5em; }
+.r28 .rp-tl.is-cmd { color: #E5E7EB; }
+.r28 .rp-tp { color: #4EC9B0; }
+.r28 .rp-tl.is-r { color: #F48771; }
+.r28 .rp-tl.is-g { color: #89D185; }
+.r28 .rp-tl.is-d { color: #8A8F98; }
+.r28 .rp-tl.is-b { color: #75BEFF; }
+.r28 .rp-tl.is-link { color: #4FC1FF; }
+.r28 .rp-cur { display: inline-block; width: 7px; height: 14px; vertical-align: -2px; background: #D4D4D4; animation: rpBlink 1s steps(1) infinite; }
+@keyframes rpBlink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .r28 .rp-cur { animation: none; } }
+
+/* «Следующий урок» — светлая плашка. */
+.r28 .rp-sheet .kz-next { background: #FFF1EC; color: #7C2D12; border: 1px solid #FDBA74; }
+.r28 .rp-sheet .kz-next b { color: #C2410C; }
+.r28 .rp-sheet .kz-next svg { color: #FA4F28; }
+
+/* Вывод: код ученика может быть длинным — окно кода не выше свободного места, листается внутри. */
+.r28 .cp-fin .cp-main > .cp-ed { max-height: 270px; overflow: auto; }
+/* Своё задание: длинный готовый код листается внутри окна, «Запустить» и условия остаются на экране. */
+.r28 .rp-work.is-big .cp-ed.is-big { max-height: 370px; overflow: auto; }
+/* Крючок: длинный код Коди листается внутри окна. */
+.r28 .cp-s1 .cp-main > .cp-ed { max-height: 420px; overflow: auto; }
+/* Низкий ноутбук: окна ниже. */
+@media (min-width: 900px) and (max-height: 760px) {
+  .r28 .rp-chrome { --rx-ph: 190px; --rx-dh: 100px; }
+  .r28 .rp-work.is-big .rp-chrome { --rx-ph: 150px; --rx-dh: 86px; }
+  .r28 .rp-work.is-big.has-list .rp-chrome { --rx-ph: 125px; --rx-dh: 80px; }
+  .r28 .rp-work .cp-list { padding: 4px; gap: 3px; }
+  .r28 .rp-work .cp-li { font-size: 12.5px; padding: 3px 7px 3px 3px; }
+  .r28 .cp-s1 .rp-chrome, .r28 .cp-fin .rp-chrome { --rx-ph: 210px; }
+  .r28 .rp-term-body { height: 210px; }
+  .r28 .rp-other .cp-ed.rp-other-code { max-height: 112px !important; }
+  /* Крючок: длинный код Коди листается внутри окна, «Запустить» остаётся над низом. Своё задание — поле ниже. */
+  .r28 .cp-s1 .cp-main > .cp-ed { max-height: 300px; overflow: auto; }
+  .r28 .rp-work.is-big .cp-ed.is-big .cp-edit { min-height: 7.25em; }
+  .r28 .rp-work.is-big .cp-ed.is-big { max-height: 300px; overflow: auto; }
+  .r28 .cp-fin .cp-main > .cp-ed { max-height: 220px; }
+  .r28 .cp-fin .rp-chrome { --rx-ph: 165px; --rx-dh: 80px; }
+}
+/* Адреса API (тема 26): окно Chrome постоянной высоты — сырой JSON листается внутри, Network снизу виден всегда. */
+.r28 .rp-res.is-api .rp-api { flex: none; aspect-ratio: auto; max-width: none; width: 100%; height: 400px !important; }
+.r28 .rp-res.is-api .rp-api .rx-pagewrap { min-height: 0; }
+/* Низкий ноутбук: окно API ниже (после правила выше — иначе оно перебивает). */
+@media (min-width: 900px) and (max-height: 760px) {
+  .r28 .rp-res.is-api .rp-api { height: 300px !important; }
+}
+/* Окно API: Network ниже, чтобы сам JSON был виден. */
+.r28 .rp-res.is-api .rx-api-dev { --rx-dh: 120px; }
+@media (min-width: 900px) and (max-height: 760px) {
+  .r28 .rp-res.is-api .rx-api-dev { --rx-dh: 92px; }
+}
+/* Без DevTools (консоль пустая) страница берёт и место панели — окно той же высоты, не прыгает, когда консоль появляется. */
+.r28 .rp-chrome.is-nodev .rx-pagewrap { height: calc(var(--rx-ph, 220px) + var(--rx-dh, 104px) + 1px); }
+
+/* ── РОВНОСТЬ СЦЕНЫ (заказчик, 21.12.2026, по скриншотам: «исправь такие места во всех практиках реакта») ──
+   Окна одного ряда — один верх и один низ: полоса вкладок файлов | карта заданий; окно кода | окно браузера (терминал,
+   JSON); кнопка «Ishga tushirish», роли и условия «готово» — одной полосой под окнами. Сцена занимает всю свободную
+   высоту — под окнами пустоты нет. Задание в терминале (команда bash) — команда сверху, терминал под ней во всю ширину.
+   Обёртки rp-edcol и rp-bot на узком экране не меняют прежний порядок (display: contents). */
+.r28 .rp-work .rp-edcol, .r28 .rp-work .rp-bot { display: contents; }
+@media (min-width: 760px) and (orientation: landscape), (min-width: 1000px) {
+  .r28 .rp-sheet .cp-work.rp-work { flex: 1 1 0; min-height: 0; grid-template-rows: auto minmax(180px, 1fr) auto; align-items: stretch; row-gap: 8px; }
+  .r28 .rp-work > .cp-main, .r28 .rp-work > .cp-side { display: contents; }
+  .r28 .rp-work > .cp-main > * { grid-column: 1; }
+  .r28 .rp-work > .cp-side > * { grid-column: 2; }
+  .r28 .rp-work > * > .rp-other, .r28 .rp-work > * > .rp-map { grid-row: 1; align-self: end; }
+  .r28 .rp-work > * > .rp-edcol, .r28 .rp-work > * > .rp-res { grid-row: 2; }
+  .r28 .rp-work > * > .rp-bot { grid-row: 3; }
+  .r28 .rp-work .rp-edcol, .r28 .rp-work .rp-bot { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+  .r28 .rp-work .rp-bot:empty { display: none; }
+  /* окно кода — во всю высоту ряда, длинный код листается внутри */
+  .r28 .rp-work .rp-edcol > .cp-ed { flex: 1 1 0; min-height: 0; max-height: none !important; overflow: auto; }
+  .r28 .rp-work .rp-edcol > .rp-other-pane { flex: none; }
+  .r28 .rp-work .rp-edcol > .rp-other-pane .cp-ed.rp-other-code { border-top-left-radius: 10px !important; }
+  .r28 .rp-work .rp-other.is-open .rp-other-tab.is-on { border-radius: 8px; background: #252526; }
+  /* окно браузера, терминал, ответ API — во всю высоту ряда */
+  .r28 .rp-work .rp-res { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+  .r28 .rp-work .rp-res > .rp-chrome { flex: 1 1 0; min-height: 0; height: auto !important; align-self: stretch; }
+  .r28 .rp-work .rp-res > .rp-chrome .kz-br-body { flex: 1 1 0 !important; min-height: 0; display: flex; flex-direction: column; }
+  .r28 .rp-work .rp-res > .rp-chrome .kz-br-page { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+  .r28 .rp-work .rp-res > .rp-chrome .rx-view { flex: 1 1 0; min-height: 0; }
+  .r28 .rp-work .rp-res > .rp-chrome .rx-pagewrap { flex: 1 1 0; height: auto !important; min-height: 0; }
+  .r28 .rp-work .rp-res > .rp-chrome .rx-dev { flex: none; }
+  .r28 .rp-work .rp-res > .rp-term { flex: 1 1 0; min-height: 0; }
+  .r28 .rp-work .rp-res > .rp-term .rp-term-body { flex: 1 1 0; height: auto !important; min-height: 0; }
+  .r28 .rp-work .rp-res.is-api > .rp-api { flex: 1 1 0; height: auto !important; min-height: 0; }
+  /* терминал с командой bash: один столбец — команда, кнопка, терминал (рядом с ним — сайт после npm run dev) */
+  .r28 .rp-sheet .cp-work.rp-work.is-term { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto auto minmax(180px, 1fr) auto; }
+  .r28 .rp-work.is-term > * > * { grid-column: 1; }
+  .r28 .rp-work.is-term > .cp-side > .rp-map { grid-row: 1; justify-self: end; }
+  .r28 .rp-work.is-term > .cp-main > .rp-edcol { grid-row: 2; }
+  .r28 .rp-work.is-term > .cp-main > .rp-bot { grid-row: 3; }
+  .r28 .rp-work.is-term > .cp-side > .rp-res { grid-row: 4; flex-direction: row; }
+  .r28 .rp-work.is-term > .cp-side > .rp-bot { grid-row: 5; }
+  .r28 .rp-work.is-term .rp-edcol > .cp-ed { flex: none; }
+  .r28 .rp-work.is-term .rp-res > * { flex: 1 1 0; min-width: 0; align-self: stretch; }
+  .r28 .rp-work.is-term > .cp-main > .rp-bot .cp-keys, .r28 .rp-work.is-term > .cp-main > .rp-bot .cp-row { justify-content: flex-end; }
+}
+/* Слова на чужом языке кнопками (практика 24) */
+.r28 .rp-words { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font: 600 13px/1.2 var(--r-font); color: #5B6472; }
+.r28 .rp-words button { padding: 6px 12px; border: 1px solid #D9DEE7; border-radius: 9px; background: #fff; color: #1F2433; font: 600 14px/1.2 var(--r-mono); cursor: pointer; }
+.r28 .rp-words button:hover { border-color: #FA4F28; }
+/* Низкий ноутбук, открыт образец: окна кода и сайта уступают ему место, длинный образец листается внутри — кнопка «Запустить» остаётся на экране */
+@media (min-width: 900px) and (max-height: 700px) {
+  .r28 .rp-sheet .cp-work.rp-work:has(.cp-sample) { grid-template-rows: auto minmax(120px, 1fr) auto; }
+  .r28 .rp-work .cp-sample .cp-sample-code { max-height: 158px; overflow: auto; }
+}
+/* На ноутбуке панель подсказки не накрывает сцену — запас снизу под неё (cp.css) не нужен, он отбирал место у окон. */
+@media (min-width: 760px) and (orientation: landscape), (min-width: 1000px) {
+  .b-stage.has-sheet:not(:has(.b-sheet.is-ok)) .stage-content:has(.rp-work .cp-sample)::after,
+  .b-stage.has-sheet:not(:has(.b-sheet.is-ok)) .stage-content:has(.rp-work .cp-sample) > :last-child::after { display: none; }
+}

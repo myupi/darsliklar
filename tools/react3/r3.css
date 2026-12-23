@@ -1,0 +1,113 @@
+/* ===== Урок 3 React «JSX»: раскладка (под ноутбук) ===== */
+.r28 .r3-sheet { --r3-or: #FA4F28; --r3-ink: #1F2433; --r3-line: #E3E6EE; }
+.r28 .kz-scene.r3-duo { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(10px, 1.8vw, 20px); align-items: stretch; width: 100%; max-width: 1120px; margin: 0 auto; flex: 1 1 auto; min-height: 0; }
+.r28 .r3-duo > .rx-vs, .r28 .r3-col > .rx-vs:first-child { min-height: 0; }
+.r28 .r3-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+.r28 .r3-col > .rx-vs:first-child { flex: 1 1 auto; }
+.r28 .r3-duo > .rx-br { align-self: stretch; display: flex; flex-direction: column; }
+.r28 .r3-duo > .rx-br .kz-br-body { display: flex; flex-direction: column; }
+.r28 .r3-duo > .rx-br .kz-br-page { flex: 1 1 auto; display: flex; flex-direction: column; }
+.r28 .r3-duo > .rx-br .rx-view { flex: 1 1 auto; min-height: 0; }
+.r28 .r3-duo > .rx-br .rx-pagewrap { flex: 1 1 auto; height: auto; min-height: 140px; }
+.r28 .r3-duo .rx-dev { --rx-dh: 118px; flex: none; }
+
+.r28 .r3-duo .r3-tall .rx-dev { --rx-dh: 168px; }
+
+/* App.css — короткое окно под App.jsx */
+.r28 .rx-vs.r3-css { flex: none; }
+.r28 .r3-css .rx-vs-code { font-size: 12.5px; line-height: 1.5; padding-bottom: 6px; flex: none; }
+.r28 .r3-css .rx-ln { min-height: 19px; }
+.r28 .r3-css-l { white-space: pre; }
+.r28 .r3-c-sel { color: #D7BA7D; } .r28 .r3-c-pr { color: #9CDCFE; } .r28 .r3-c-v { color: #CE9178; }
+
+/* Кнопка «Сохранить» / «Проверить» и подсказка Ctrl + S */
+.r28 .r3-save { display: flex; align-items: center; gap: 10px; flex: none; }
+.r28 .r3-savebtn { min-height: 40px; padding: 0 20px; border-radius: 12px; border: 0; background: var(--r3-or); color: #fff; font: 800 15px/1 var(--p17-font, Inter, sans-serif); box-shadow: 0 3px 0 #C73A17; cursor: pointer; }
+.r28 .r3-savebtn:disabled { background: #F4C2B4; box-shadow: 0 3px 0 #E8A898; cursor: default; }
+.r28 .r3-savebtn:not(:disabled):hover { transform: translateY(-1px); }
+.r28 .r3-kbd { font: 600 13px/1 var(--p17-font, Inter, sans-serif); color: #6B7280; }
+.r28 .r3-kbd kbd { display: inline-block; padding: 3px 7px; border-radius: 6px; border: 1px solid #D5D9E2; border-bottom-width: 2px; background: #fff; font: 700 12px/1 ui-monospace, Menlo, monospace; color: #374151; }
+.r28 .r3-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; flex: none; }
+
+/* S3 — предсказание: код слева, три мини-страницы справа */
+.r28 .kz-scene.r3-pred { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: clamp(12px, 2vw, 22px); align-items: center; width: 100%; max-width: 1080px; margin: 0 auto; flex: 1 1 auto; min-height: 0; }
+.r28 .r3-pred-ed .rx-vs-code { flex: none; }
+.r28 .r3-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.r28 .r3-opt { display: flex; flex-direction: column; padding: 0; border-radius: 12px; overflow: hidden; background: #fff; border: 2px solid var(--r3-line); box-shadow: 0 4px 0 #E8EAF1; cursor: pointer; text-align: left; min-width: 0; transition: transform .15s, border-color .2s; }
+.r28 .r3-opt:not([aria-disabled=true]):hover { border-color: #FFC9BA; transform: translateY(-2px); }
+.r28 .r3-opt[aria-disabled=true] { cursor: default; }
+.r28 .r3-opt .rx-pg button { pointer-events: none; }
+.r28 .r3-opt-bar { display: flex; align-items: center; gap: 4px; padding: 5px 8px; background: #F1F3F4; border-bottom: 1px solid #E3E6EE; }
+.r28 .r3-opt-bar i { width: 7px; height: 7px; border-radius: 50%; background: #D5D9E2; }
+.r28 .r3-opt-bar b { margin-left: 6px; font: 600 10.5px/1 system-ui, sans-serif; color: #6B7280; }
+.r28 .r3-opt .rx-pg { min-height: 190px; font-size: 15px; padding: 8px 12px; }
+.r28 .r3-opt .rx-pg h1 { font-size: 1.7em; margin: .4em 0; }
+.r28 .r3-opt .rx-pg h2 { font-size: 1.35em; margin: .4em 0; }
+.r28 .r3-opt .rx-pg p { margin: .6em 0; }
+.r28 .r3-opt .rx-pg ul, .r28 .r3-opt .rx-pg ol { margin: .5em 0; padding-left: 26px; }
+.r28 .r3-opt .rx-pg.r3-raw { font-family: 'Times New Roman', serif; word-break: break-all; color: #000; }
+.r28 .r3-opt.is-ok { border-color: #34C26F; box-shadow: 0 4px 0 #A6E3BF; }
+.r28 .r3-opt.is-bad { border-color: #F3B4A3; animation: r3Bad .45s 1; }
+.r28 .r3-opt.is-right { border-color: #8FD9AE; border-style: dashed; }
+@keyframes r3Bad { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+/* S6 — значки закрытых тегов */
+.r28 .r3-chips { display: flex; gap: 8px; flex-wrap: wrap; flex: none; }
+.r28 .r3-chips code { padding: 6px 12px; border-radius: 10px; background: #fff; border: 1.5px solid #FDBA74; color: #9A3412; font: 700 14px/1 ui-monospace, Menlo, monospace; animation: r3Chip .45s ease-out both; animation-delay: calc(var(--i) * .35s); }
+@keyframes r3Chip { from { opacity: 0; transform: translateY(6px); } }
+
+/* S7 — варианты исправления */
+.r28 .r3-fixes { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.r28 .r3-fix { display: block; width: 100%; padding: 8px 12px; border-radius: 10px; background: #1F1F1F; border: 2px solid #2B2B2B; color: #D4D4D4; font: 14px/1.4 ui-monospace, Menlo, Consolas, monospace; text-align: left; white-space: pre; overflow-x: auto; cursor: pointer; }
+.r28 .r3-fix:not(:disabled):hover { border-color: #FA4F28; }
+.r28 .r3-fix.is-bad { border-color: #F14C4C; opacity: .6; }
+
+/* S9 — классы App.css строкой */
+.r28 .r3-cssline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: none; }
+.r28 .r3-cssname { display: inline-flex; align-items: center; gap: 6px; font: 700 13px/1 ui-monospace, Menlo, monospace; color: #4B5563; }
+.r28 .r3-cssline code { padding: 5px 12px; border-radius: 10px; border: 2px solid var(--bd); background: var(--bg); color: #1F2433; font: 700 13.5px/1 ui-monospace, Menlo, monospace; }
+
+/* S9 — чек-лист */
+.r28 .r3-chk { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; margin: 0; padding: 0; font: 600 13px/1.2 var(--p17-font, Inter, sans-serif); color: #6B7280; }
+.r28 .r3-chk li { display: flex; align-items: center; gap: 6px; }
+.r28 .r3-chk li i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #D5D9E2; flex: none; }
+.r28 .r3-chk li.is-on { color: #128A47; }
+.r28 .r3-chk li.is-on i { border-color: #12A150; background: #12A150 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M3 6.2l2 2 4-4.4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / 10px no-repeat; }
+
+/* E1 — вывод */
+.r28 .kz-scene.r3-end { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 12px; width: 100%; max-width: 640px; margin: 0 auto; }
+.r28 .r3-end-br .rx-pagewrap { --rx-ph: 290px; }
+.r28 .r3-end-br .rx-pg { display: flex; align-items: center; justify-content: center; }
+.r28 .kz-roles.r3-roles { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.r28 .r3-roles .kz-role i { background: var(--rc) !important; }
+.r28 .r3-sheet .kz-next { background: #FFF1EC; color: #7C2D12; border: 1px solid #FDBA74; text-wrap: balance; }
+.r28 .r3-sheet .kz-next b { color: #C2410C; }
+.r28 .r3-sheet .kz-next svg { color: #FA4F28; }
+
+/* Ноутбук пониже */
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .rx-vs-code { font-size: 13px; line-height: 1.5; }
+  .r28 .rx-ln { min-height: 20px; }
+  .r28 .r3-duo .rx-dev { --rx-dh: 96px; }
+  .r28 .r3-duo .r3-tall .rx-dev { --rx-dh: 150px; }
+  .r28 .r3-opt .rx-pg { min-height: 170px; }
+  .r28 .r3-css .rx-vs-code { font-size: 12px; }
+  .r28 .r3-end-br .rx-pagewrap { --rx-ph: 262px; }
+}
+/* Узкое окно (курс под ноутбук; только чтобы ничего не ломалось) */
+@media (max-width: 759px) {
+  .r28 .kz-scene.r3-duo, .r28 .kz-scene.r3-pred { grid-template-columns: 1fr; align-content: start; gap: 8px; }
+  .r28 .r3-opts { grid-template-columns: 1fr; }
+}
+
+/* QA 18.12.2026: предсказание — мини-страницы вариантов вровень с окном кода (одна высота), адрес крупнее */
+@media (min-width: 900px) {
+  .r28 .kz-sheet-body .kz-scene.r3-pred { grid-template-rows: auto; align-content: center; align-items: stretch; }
+  .r28 .kz-sheet-body .r3-opt .rx-pg { flex: 1 1 auto; }
+}
+.r28 .r3-opt-bar b { font-size: 12px; }
+/* QA 18.12.2026: чек-лист — карточкой во всю ширину своей колонки, пункты поровну */
+.r28 .r3-chk { align-self: stretch; padding: 8px 12px; border: 1px solid #E3E6EE; border-radius: 10px; background: #fff; font-size: 13.5px; }
+.r28 .r3-chk li { flex: 1 1 auto; }
+/* Образец ответа на третьей ступени подсказки (в Уроках 3 и 4; дальше — r5.css) */
+.r28 .r5-sample { display: flex; flex-direction: column; padding: 4px 10px; border-radius: 8px; background: #1F1F1F; color: #D4D4D4; font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; white-space: pre; }

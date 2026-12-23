@@ -1,0 +1,135 @@
+/* Урок 30 «Финальный проект» (17.12.2026): выбор темы, карта девяти станций, станции — окно кода с полями и окно Chrome
+   с сайтом ученика, стиль, «найди и почини», публикация (терминал и vercel.com из Урока 29), итог. Курс — под ноутбук. */
+.r28 .kz-scene.r30-scene { position: relative; display: grid; gap: 12px; width: 100%; max-width: 1180px; margin: 0 auto; flex: 1 1 auto; min-height: 0; align-items: stretch; }
+.r28 .r30-scene.r30-duo { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+.r28 .r30-left, .r28 .r30-right { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+.r28 .r30-edw { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.r28 .r30-edw > .rx-vs { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.r28 .r30-edw > .rx-vs .rx-vs-code { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.r28 .r30-ed .rx-vs-tab { white-space: nowrap; }
+.r28 .r30-row { flex: none; flex-wrap: wrap; align-items: center; }
+.r28 .r30-sample { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px; max-height: 96px; overflow: auto; }
+.r28 .r30-right > .rx-br { flex: 1 1 auto; min-height: 0; }
+.r28 .r30-br .rx-pagewrap { overflow: auto; }
+
+/* Карта станций: полоска над сценой (станция) и большая карта (S2) */
+.r28 .r30-map { display: flex; flex-wrap: nowrap; gap: 4px; margin: 0 auto 8px; padding: 0; list-style: none; max-width: 1180px; width: 100%; counter-reset: none; }
+.r28 .r30-map li { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 5px; padding: 4px 7px; border-radius: 999px; background: #F3F4F6; color: #6B7280; font: 600 11.5px/1.2 var(--r-font, Inter, system-ui, sans-serif); white-space: nowrap; overflow: hidden; }
+.r28 .r30-map li span { overflow: hidden; text-overflow: ellipsis; }
+.r28 .r30-map li i { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #fff; color: #9CA3AF; font: 700 11px/1 var(--r-font, Inter, sans-serif); font-style: normal; }
+.r28 .r30-map li.is-done { background: #E8F6EE; color: #1A7F37; }
+.r28 .r30-map li.is-done i { background: #1A7F37; color: #fff; }
+.r28 .r30-map li.is-cur { background: #FFF1EC; color: #C2410C; box-shadow: inset 0 0 0 1.5px #FA4F28; }
+.r28 .r30-map li.is-cur i { background: #FA4F28; color: #fff; }
+.r28 .r30-map.is-big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; align-content: center; }
+.r28 .r30-map.is-big li { flex-direction: column; justify-content: center; gap: 8px; padding: 16px 10px; border-radius: 16px; font-size: 15px; white-space: normal; text-align: center; background: #fff; box-shadow: 0 0 0 1.5px #E5E7EB; transition: background .35s, box-shadow .35s, transform .35s; }
+.r28 .r30-map.is-big li i { width: 34px; height: 34px; font-size: 15px; background: #F3F4F6; }
+.r28 .r30-map.is-big li.is-done { background: #FFF7F3; box-shadow: 0 0 0 2px #FA4F28; color: #C2410C; transform: translateY(-2px); }
+.r28 .r30-map.is-big li.is-done i { background: #FA4F28; }
+
+/* S1: темы */
+.r28 .r30-s1 { grid-template-columns: minmax(0, 1fr); align-content: center; max-width: 1020px; }
+.r28 .r30-themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.r28 .r30-th { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1.5px #E5E7EB, 0 6px 18px rgba(17, 24, 39, .06); cursor: pointer; text-align: left; transition: box-shadow .2s, transform .2s, opacity .3s; }
+.r28 .r30-th:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 0 0 2px #FA4F28, 0 8px 22px rgba(250, 79, 40, .14); }
+.r28 .r30-th.is-on { box-shadow: 0 0 0 2.5px #FA4F28, 0 8px 22px rgba(250, 79, 40, .16); }
+.r28 .r30-th.is-off { opacity: .5; }
+.r28 .r30-th:disabled { cursor: default; }
+.r28 .r30-th strong { font: 800 18px/1.2 var(--r-font, Inter, sans-serif); color: #1F2433; }
+.r28 .r30-th em { font: 500 13px/1.3 var(--r-font, Inter, sans-serif); color: #6B7280; font-style: normal; }
+.r28 .r30-tick { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #FA4F28; color: #fff; }
+.r28 .r30-tick svg, .r28 .r30-plate i svg, .r28 .r30-rd svg, .r28 .r30-pb svg { width: 13px; height: 13px; }
+.r28 .r30-mini { display: flex; flex-direction: column; gap: 5px; width: 100%; padding: 8px; border-radius: 12px; background: #FAFAF7; box-shadow: inset 0 0 0 1px #ECEAE4; }
+.r28 .r30-mini-h { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 8px; background: #FFF1EC; color: #C2410C; font: 800 12.5px/1.2 var(--r-font, Inter, sans-serif); }
+.r28 .r30-mini-h i { width: 8px; height: 8px; border-radius: 50%; background: #FA4F28; }
+.r28 .r30-mini-f { display: flex; gap: 4px; }
+.r28 .r30-mini-f i { flex: 1; height: 14px; border-radius: 5px; background: #fff; box-shadow: inset 0 0 0 1px #E4E2DC; }
+.r28 .r30-mini-f b { width: 38px; height: 14px; border-radius: 5px; background: #FA4F28; }
+.r28 .r30-mini-c { display: flex; flex-direction: column; padding: 5px 8px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px #E5E7EB; }
+.r28 .r30-mini-c b { font: 700 11.5px/1.25 var(--r-font, Inter, sans-serif); color: #1F2433; }
+.r28 .r30-mini-c em { font: 500 10.5px/1.25 var(--r-font, Inter, sans-serif); color: #9CA3AF; }
+
+/* S2: пустой проект и карта */
+.r28 .r30-s2 { grid-template-columns: 220px minmax(0, 1fr); max-width: 1040px; }
+.r28 .r30-proj { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.r28 .r30-proj > .rx-files { flex: 1 1 auto; min-height: 0; }
+.r28 .r30-cap { font: 600 11.5px/1.2 var(--r-mono, ui-monospace, Menlo, monospace); color: #6B7280; }
+
+/* S7 (сервер): переключатель сети, как в Уроке 28 */
+.r28 .r30-net { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; flex: none; padding: 7px 10px; border-radius: 12px; border: 1.5px solid #E5E7EB; background: #fff; font: 600 13px/1.3 Inter, system-ui, sans-serif; color: #374151; }
+.r28 .r30-net .r28-net-l { color: #6B7280; }
+.r28 .r30-net .r28-net-chips { display: inline-flex; gap: 4px; padding: 3px; border-radius: 10px; background: #F3F4F6; }
+.r28 .r30-net .r28-chip { padding: 5px 10px; border: 0; border-radius: 8px; background: transparent; color: #4B5563; font: 600 13px/1.2 Inter, system-ui, sans-serif; cursor: pointer; }
+.r28 .r30-net .r28-chip.is-on { background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+.r28 .r30-net .r28-chip.is-on.is-fast { color: #1A7F37; }
+.r28 .r30-net .r28-chip.is-on.is-slow { color: #B45309; }
+.r28 .r30-net .r28-chip.is-on.is-off { color: #B42318; }
+.r28 .r30-net .r28-reload { margin-left: auto; padding: 6px 12px; border: 0; border-radius: 9px; background: #FA4F28; color: #fff; font: 700 13px/1.2 Inter, system-ui, sans-serif; cursor: pointer; box-shadow: 0 3px 0 #C73A17; }
+.r28 .r30-net button:disabled { cursor: default; opacity: .55; box-shadow: none; }
+
+/* S11: цвет и иконка */
+.r28 .r30-pick { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 12px; padding: 10px 12px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1.5px #E5E7EB; }
+.r28 .r30-pick-l { font: 700 13px/1.2 var(--r-font, Inter, sans-serif); color: #374151; }
+.r28 .r30-sw { display: flex; flex-wrap: wrap; gap: 8px; }
+.r28 .r30-swc { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px #E5E7EB; cursor: pointer; }
+.r28 .r30-swc.is-on { box-shadow: 0 0 0 3px #fff, 0 0 0 5.5px #1F2433; }
+.r28 .r30-ic { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 0; border-radius: 10px; background: #F3F4F6; color: #374151; font: 600 12.5px/1 var(--r-mono, ui-monospace, Menlo, monospace); cursor: pointer; }
+.r28 .r30-ic svg { width: 15px; height: 15px; color: #C2410C; }
+.r28 .r30-ic.is-on { background: #FFF1EC; box-shadow: inset 0 0 0 1.5px #FA4F28; }
+.r28 .r30-swc:disabled, .r28 .r30-ic:disabled { cursor: default; }
+
+/* S12: раунды, цель, исправления, счётчик запросов */
+.r28 .r30-rounds { display: flex; align-items: center; gap: 6px; max-width: 1180px; width: 100%; margin: 0 auto 8px; }
+.r28 .r30-rd { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #F3F4F6; color: #6B7280; font: 700 12px/1 var(--r-font, Inter, sans-serif); }
+.r28 .r30-rd.is-cur { background: #FA4F28; color: #fff; }
+.r28 .r30-rd.is-done { background: #1A7F37; color: #fff; }
+.r28 .r30-goal { margin-left: 8px; padding: 4px 10px; border-radius: 999px; background: #FEF2F2; color: #B42318; font: 600 12.5px/1.25 var(--r-font, Inter, sans-serif); }
+.r28 .r30-goal.is-ok { background: #E8F6EE; color: #1A7F37; }
+.r28 .r30-fixes { flex: none; display: flex; flex-direction: column; gap: 6px; }
+.r28 .r30-fix { display: block; padding: 7px 10px; border: 0; border-radius: 10px; background: #1E1E1E; color: #D4D4D4; text-align: left; font: 12.5px/1.4 var(--r-mono, ui-monospace, Menlo, monospace); cursor: pointer; box-shadow: 0 0 0 1.5px #2B2B2B; overflow-x: auto; white-space: nowrap; }
+.r28 .r30-fix:not(:disabled):hover { box-shadow: 0 0 0 2px #FA4F28; }
+.r28 .r30-fix.is-bad { box-shadow: 0 0 0 2px #F14C4C; }
+.r28 .r30-fix.is-ok { box-shadow: 0 0 0 2px #73C991; }
+.r28 .r30-fix:disabled { cursor: default; }
+.r28 .r30-reqs { flex: none; padding: 6px 12px; border-radius: 10px; font: 600 13px/1.3 Inter, system-ui, sans-serif; }
+.r28 .r30-reqs.is-bad { background: #FEF2F2; color: #B42318; }
+.r28 .r30-reqs.is-ok { background: #E8F6EE; color: #1A7F37; }
+
+/* S13: публикация */
+.r28 .r30-s13 { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.r28 .r30-vs { flex: 1 1 auto; grid-template-columns: 168px minmax(0, 1fr); }
+.r28 .r30-vs .rx-vs.r30-vj { flex: 0 1 auto; max-height: 210px; }
+.r28 .r30-pub { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.r28 .r30-pb { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 0; border-radius: 10px; background: #1F2433; color: #fff; font: 700 13px/1.2 var(--r-font, Inter, sans-serif); cursor: pointer; box-shadow: 0 3px 0 #000; }
+.r28 .r30-pb.is-go { background: #FA4F28; box-shadow: 0 3px 0 #C73A17; }
+.r28 .r30-pb.is-done { background: #E8F6EE; color: #1A7F37; box-shadow: none; }
+.r28 .r30-pb:disabled { cursor: default; }
+.r28 .r30-pb:disabled:not(.is-done) { opacity: .45; box-shadow: none; }
+.r28 .r30-dom { display: inline-flex; align-items: center; gap: 2px; padding: 5px 10px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1.5px #E5E7EB; font: 600 13px/1.2 var(--r-mono, ui-monospace, Menlo, monospace); color: #6B7280; }
+.r28 .r30-dom.is-bad { box-shadow: 0 0 0 1.5px #F14C4C; }
+.r28 .r30-dom input { min-width: 0; padding: 3px 4px; border: 0; border-bottom: 1.5px solid #FA4F28; background: transparent; color: #1F2433; font: inherit; outline: none; }
+.r28 .r30-right > .r29-win { flex: 1 1 auto; min-height: 0; }
+
+/* E1: итог */
+.r28 .r30-end { display: flex; flex-direction: column; gap: 10px; min-height: 0; max-width: 1020px; margin: 0 auto; width: 100%; }
+.r28 .r30-end > .rx-br { flex: 1 1 auto; min-height: 220px; }
+.r28 .r30-plates { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.r28 .r30-plate { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1.5px #E5E7EB; font: 600 13px/1.2 var(--r-font, Inter, sans-serif); color: #1F2433; }
+.r28 .r30-plate i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #1A7F37; color: #fff; }
+.r28 .r30-next { flex: none; align-self: center; }
+
+@media (prefers-reduced-motion: reduce) { .r28 .r30-map.is-big li, .r28 .r30-th { transition: none; } }
+/* 404 Vercel внутри окна Chrome: пустая страница не занимает места */
+.r28 .r30-br.is-404 .rx-pagewrap > .rx-pg { display: none; }
+.r28 .r30-br.is-404 .rx-pagewrap > .r29-404 { flex: 1 1 auto; min-height: 100%; }
+.r28 .r30-br.is-404 .r29-404 { font-family: Inter, system-ui, -apple-system, sans-serif; }
+/* Окно сайта ученика — во всю высоту колонки (как ноутбук Урока 29) */
+.r28 .r30-br.rx-br { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.r28 .r30-br .kz-br-body { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.r28 .r30-br .kz-br-page { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.r28 .r30-br .rx-view { flex: 1 1 auto; min-height: 0; }
+.r28 .r30-br .rx-pagewrap { flex: 1 1 auto; height: auto; min-height: 120px; }
+
+/* QA 18.12.2026: подписи станций не обрезаются многоточием — переносятся на вторую строку */
+.r28 .r30-map li { flex: 1 1 auto; white-space: normal; }
+.r28 .r30-map li span { overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.15; }

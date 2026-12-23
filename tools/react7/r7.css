@@ -1,0 +1,63 @@
+/* Урок 7 React «Props: основы». Поверх rx.css, r3.css, r4.css, r5.css, r6.css. */
+/* Три колонки, как идут данные: App.jsx → HeroCard.jsx → Chrome. У редакторов нет полосы окна — вкладка с именем файла. */
+.r28 .kz-scene.r7-tri { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, .85fr); gap: 10px; align-items: stretch; min-height: 0; }
+.r28 .r7-c { min-width: 0; gap: 8px; }
+.r28 .rx-vs.r7-ed .rx-vs-bar { display: none; }
+.r28 .rx-vs.r7-ed .rx-vs-code { font-size: 11.5px; }
+.r28 .rx-vs.r7-ed .rx-vs-path { display: none; }
+.r28 .r7-tri > .rx-br { display: flex; flex-direction: column; min-height: 0; align-self: stretch; height: auto; max-height: none; }
+.r28 .r7-tri > .rx-br .kz-br-body { display: flex; flex-direction: column; flex: 1 1 auto; }
+.r28 .r7-tri > .rx-br .kz-br-page { flex: 1 1 auto; display: flex; flex-direction: column; }
+.r28 .r7-tri > .rx-br .rx-view { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.r28 .r7-tri > .rx-br .rx-pagewrap { flex: 1 1 auto; height: auto; min-height: 120px; }
+.r28 .r7-tri .rx-dev { --rx-dh: 96px; }
+.r28 .r7-tri .rx-con-row span { overflow-wrap: anywhere; }
+/* Панель props под App: тёмная, как окно кода; текст — оранжевый, число — зелёный. */
+.r28 .r7-props { display: flex; flex-direction: column; gap: 4px; padding: 8px 12px 10px; border-radius: 12px; background: #1F1F1F; border: 1.5px solid #3A3A3A; animation: r7In .45s ease-out both; }
+.r28 .r7-props-h { font: 600 11.5px/1.2 var(--r-font); color: #9D9D9D; }
+.r28 .r7-props-h i { font-style: normal; color: #FA4F28; padding: 0 2px; }
+.r28 .r7-props-h b { color: #FFB59E; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.r28 .r7-props-o { font: 13px/1.5 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; color: #D4D4D4; white-space: normal; }
+.r28 .r7-kv { display: inline-block; border-radius: 6px; padding: 0 3px; transition: background .3s; }
+.r28 .r7-kv.is-hot { background: rgba(250, 79, 40, .22); animation: r7Hot 1.2s ease-out both; }
+.r28 .r7-k { color: #9CDCFE; }
+.r28 .r7-str { color: #CE9178; }
+.r28 .r7-num { color: #B5CEA8; font-weight: 700; }
+.r28 .r7-ex { color: #DCDCAA; }
+@keyframes r7In { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes r7Hot { 0% { background: rgba(250, 79, 40, .55); } 100% { background: rgba(250, 79, 40, .22); } }
+/* Предсказание: мини-карточка варианта. */
+.r28 .kz-scene.r3-pred.r7-pred { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.r28 .r7-mini { display: grid; place-items: center; background: #fff; }
+.r28 .r7-mc { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 84px; padding: 7px 12px; border: 2px solid #FA4F28; border-radius: 12px; background: #FFF4EF; font-family: Arial, sans-serif; color: #222; }
+.r28 .r7-mc b { font-size: 16px; min-height: 19px; }
+.r28 .r7-mc b.is-empty { min-width: 46px; border: 1.5px dashed #E0A08F; border-radius: 6px; color: #C08A7C; font: italic 600 11px/16px var(--r-font); }
+.r28 .r7-mc span { font-size: 12.5px; color: #444; }
+.r28 .r7-mc span.is-emptyv::after { content: ''; display: inline-block; width: 22px; height: 12px; margin-left: 3px; vertical-align: -2px; border: 1.5px dashed #E0A08F; border-radius: 4px; }
+/* Сборка: кусочки, вставленные кусочки и образец «Kerak». */
+.r28 .r7-pieces { display: flex; flex-wrap: wrap; gap: 6px; }
+.r28 .r7-put { display: inline-block; padding: 0 3px; border-radius: 4px; background: rgba(18, 161, 80, .2); }
+.r28 .r7-goal { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 10px; border-radius: 12px; background: #fff; border: 1.5px dashed #F2B5A3; }
+.r28 .r7-goal-h { font: 700 12px/1 var(--r-font); color: #C2410C; text-transform: uppercase; letter-spacing: .04em; }
+.r28 .r7-mc.is-goal { min-width: 70px; padding: 4px 10px; }
+.r28 .r7-mc.is-goal b { font-size: 14px; min-height: 0; }
+/* Найди и почини: варианты исправления под App. */
+.r28 .r7-fixes { display: flex; flex-direction: column; gap: 6px; }
+/* Свой компонент: поля в двух файлах, чек-лист под App. */
+.r28 .r7-s8 .rx-in { min-width: 4ch; }
+/* Итог. */
+.r28 .r7-end { max-width: 760px; }
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .r7-tri .rx-dev { --rx-dh: 80px; }
+  .r28 .rx-vs.r7-ed .rx-vs-code { font-size: 11px; line-height: 1.32; }
+  .r28 .rx-vs.r7-ed .rx-ln { min-height: 16px; }
+  .r28 .r7-props { padding: 6px 10px 8px; }
+  .r28 .r7-goal { padding: 6px 8px; }
+}
+
+/* QA 18.12.2026: код в трёх колонках — не меньше 12 px */
+.r28 .rx-vs.r7-ed .rx-vs-code { font-size: 12.5px; }
+@media (min-width: 760px) and (max-height: 760px) {
+  .r28 .rx-vs.r7-ed .rx-vs-code { font-size: 12px; }
+  .r28 .rx-vs.r7-ed .rx-ln { min-height: 17px; }
+}

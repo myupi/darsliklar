@@ -1,0 +1,27 @@
+/* Урок 20 React «Формы в React». Поверх rx.css, r3.css … r8.css, r12.css, r13.css, r18.css и r19.css (полоса «Holatlar»). */
+/* Путь отправки: «Forma yuborildi» и «Sahifa qayta ochildi» */
+.r28 .r20-bar .r19-st.is-click > span { background: #FFF5F1; color: #C2410C; }
+.r28 .r20-bar .r19-st.is-reload > span { background: #FDECEC; color: #B42318; }
+/* S1: поля и кнопка формы мерцают, пока ждём отправку */
+.r28 .r20-s1.is-try .rx-pg form button { animation: r20Try 1.6s ease-in-out infinite; }
+@keyframes r20Try { 50% { box-shadow: 0 0 0 5px rgba(250, 79, 40, .25); } }
+@media (prefers-reduced-motion: reduce) { .r28 .r20-s1.is-try .rx-pg form button { animation: none; } }
+/* S3: две коробки — старая (push) и новая (три точки) */
+.r28 .r20-boxes { flex: none; display: flex; gap: 10px; margin-top: 8px; }
+.r28 .r20-box { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 9px 11px 10px; border: 1.5px dashed #CBD5E1; border-radius: 12px; background: #fff; font: 600 12.5px/1.3 Inter, system-ui, sans-serif; color: #1F2433; opacity: .75; transition: opacity .3s, border-color .3s; }
+.r28 .r20-box.is-on { opacity: 1; border-color: #94A3B8; }
+.r28 .r20-box.is-new { border-style: solid; border-color: #0FA38E; background: #F3FBF9; animation: r20Box .45s ease; }
+.r28 .r20-box > b { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; color: #5F6470; }
+.r28 .r20-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.r28 .r20-chips span { padding: 2px 8px; border-radius: 7px; background: #F1F3F4; font: 600 12px ui-monospace, 'SF Mono', Menlo, monospace; }
+.r28 .r20-chips span.is-push { background: #FFF5F1; color: #C2410C; animation: r20Drop .5s ease; }
+.r28 .r20-chips span.is-pour { opacity: 0; animation: r20Pour .4s ease forwards; animation-delay: calc(var(--i) * .25s); }
+.r28 .r20-box em { font-style: normal; font-size: 12px; }
+.r28 .r20-box em.is-same { color: #8A8F98; }
+.r28 .r20-box em.is-new { color: #0F766E; }
+@keyframes r20Box { from { transform: scale(.95); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes r20Drop { from { transform: translateY(-8px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes r20Pour { from { transform: translateY(-6px) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .r28 .r20-box.is-new, .r28 .r20-chips span.is-push, .r28 .r20-chips span.is-pour { animation: none; opacity: 1; } }
+/* S8: правки строк — по строке в кнопке */
+.r28 .r20-fixes .r5-fixln { display: flex; flex-direction: column; align-items: flex-start; }

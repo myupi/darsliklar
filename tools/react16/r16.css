@@ -1,0 +1,13 @@
+/* Урок 16 React «Массивы и map()». Поверх rx.css, r3.css … r8.css, r12.css и r13.css. */
+/* Строка кода целиком (RxLine — токены без обёртки): образец, правки */
+.r28 .r16-sl { display: block; white-space: pre; }
+/* S5: варианты — исходы */
+.r28 .r16-opt { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 4px 10px; font: 600 14px/1.25 Inter, system-ui, sans-serif; color: #1F2433; text-align: center; }
+/* S6: какой key сейчас */
+.r28 .r16-tags { flex: none; display: flex; gap: 8px; }
+.r28 .r16-tag { padding: 5px 12px; border: 1.5px dashed #DAD7CF; border-radius: 999px; background: #FBFAF7; font: 600 13px/1.2 Inter, system-ui, sans-serif; color: #8A8F99; transition: background .3s, border-color .3s, color .3s; }
+.r28 .r16-tag.is-on { border-style: solid; border-color: #FA4F28; background: #FFF5F1; color: #C2410C; }
+/* S7: кусочки одной строки */
+.r28 .r16-pieces .r4-piece { min-width: 44px; justify-content: center; }
+/* S9: чек-лист в две колонки */
+.r28 .r16-chk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }

@@ -1,0 +1,186 @@
+/* Урок 29 «Сайт в интернете: GitHub и Vercel» (17.12.2026): VS Code с проводником и терминалом, github.com и vercel.com
+   (классы курса Git: gk-hub.css, lessons/u14.css), телефон друга, окно Chrome по адресу kodi-run.vercel.app. Курс — под ноутбук. */
+.r28 .r3-sheet { --gk-mono: var(--r-mono, ui-monospace, Menlo, Consolas, monospace); }
+.r28 .kz-scene.r29-scene { position: relative; display: grid; gap: 12px; width: 100%; max-width: 1180px; margin: 0 auto; flex: 1 1 auto; min-height: 0; align-items: stretch; }
+.r28 .r29-scene.r29-duo { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.r28 .r29-scene.r29-tri { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.r28 .r29-scene.r29-one { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
+.r28 .r29-scene.r29-s1, .r28 .r29-scene.r29-s7, .r28 .r29-e1 { grid-template-columns: minmax(0, 1fr) 260px; }
+.r28 .r29-scene.r29-s3 { grid-template-columns: minmax(0, 1fr); max-width: 1040px; }
+.r28 .r29-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+.r28 .r29-cap { flex: none; font: 600 11.5px/1.2 var(--r-font, Inter, system-ui, sans-serif); color: #6B7280; letter-spacing: .02em; }
+
+/* VS Code: проводник | редактор и терминал */
+.r28 .r29-vs { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 8px; min-width: 0; min-height: 0; }
+.r28 .r29-vs.is-wide { grid-template-columns: 200px minmax(0, 1fr); }
+.r28 .r29-vs-l { display: flex; flex-direction: column; min-height: 0; }
+.r28 .r29-vs-l > .rx-files { flex: 1 1 auto; min-height: 0; overflow: auto; scrollbar-width: none; }
+.r28 .r29-vs-c { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+.r28 .r29-vs-c > .rx-vs.r29-ed { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.r28 .r29-vs-c > .rx-vs.r29-ed .rx-vs-code { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.r28 .r29-term.r9-term-sm { max-height: 160px; min-height: 120px; }
+.r28 .r29-term.r29-term-lg { flex: 1 1 auto; min-height: 0; max-height: none; }
+.r28 .r29-term .r9-tl.is-r { color: #F14C4C; }
+.r28 .r29-term .r9-tl.is-b { color: #4FC1FF; }
+.r28 .r29-term .r9-tl.is-y { color: #E5C07B; }
+.r28 .r29-new { animation: r29In .22s ease-out both; }
+@keyframes r29In { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+/* Проводник: корень проекта, Git-пометки */
+.r28 .r29-files .rx-fchev.is-shut { transform: rotate(-90deg); }
+.r28 .r29-fn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r28 .r29-ext.is-json { background: #CBCB41; }
+.r28 .r29-ext.is-txt { background: #8B8B8B; }
+.r28 .r29-files .is-ign { color: #6E6E6E; }
+.r28 .r29-files .is-ign .rx-ext, .r28 .r29-files .is-ign .rx-fchev { opacity: .5; }
+.r28 .r29-files .is-u .r29-fn, .r28 .r29-scm .is-u .r29-fn { color: #73C991; }
+.r28 .r29-u { margin-left: auto; padding-left: 6px; color: #73C991; font: 700 11px/1 var(--r-font, Inter, sans-serif); }
+.r28 .r29-size { margin-left: auto; padding: 1px 6px; border-radius: 6px; background: #3A2A20; color: #FFB59E; font: 700 10.5px/1.4 var(--r-font, Inter, sans-serif); font-style: normal; white-space: nowrap; }
+.r28 .r29-files .rx-fdir, .r28 .r29-files .rx-ffile { padding-top: 3px; padding-bottom: 3px; }
+/* выбор «что уйдёт на GitHub» */
+.r28 .r29-files.is-pick { font-size: 14px; }
+.r28 .r29-pk { cursor: pointer; padding-top: 6px !important; padding-bottom: 6px !important; border-top: 1px solid #222 !important; }
+.r28 .r29-pk:disabled { cursor: default; }
+.r28 .r29-box { flex: none; display: grid; place-items: center; width: 17px; height: 17px; border: 1.5px solid #6E6E6E; border-radius: 4px; color: #fff; }
+.r28 .r29-box svg { width: 12px; height: 12px; }
+.r28 .r29-pk.is-sel .r29-box { background: #FA4F28; border-color: #FA4F28; }
+.r28 .r29-pk.is-sel { background: rgba(250, 79, 40, .12); }
+.r28 .r29-pk.is-bad { background: rgba(241, 76, 76, .22); }
+.r28 .r29-pickc { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.r28 .r29-pickc > .rx-files { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.r28 .r29-will .gh-body { flex: 1 1 auto; }
+.r28 .r29-gfr { animation: r29In .25s ease-out both; }
+.r28 .r29-gfr.is-bad { background: #FFEBE9; }
+
+/* Source Control */
+.r28 .r29-scm-h { display: flex; align-items: center; gap: 8px; }
+.r28 .r29-scm-n { margin-left: auto; padding: 1px 7px; border-radius: 9px; background: #0E639C; color: #fff; font: 700 11px/1.5 var(--r-font, Inter, sans-serif); animation: r29In .3s ease-out both; }
+.r28 .r29-scm-n.is-many { background: #C2410C; }
+.r28 .r29-more { color: #8B8B8B; font-style: italic; }
+
+/* окна сайтов */
+.r28 .r29-win { flex: 1 1 auto; min-height: 0; min-width: 0; }
+.r28 .r29-side > .gh-frame, .r28 .r29-scene > .gh-frame, .r28 .r29-scene > .v14-win, .r28 .r29-side > .v14-win { flex: 1 1 auto; min-height: 0; }
+.r28 .r29-note { align-self: flex-start; padding: 4px 10px; border-radius: 8px; background: #ECFDF3; color: #166534; font: 600 12.5px/1.4 var(--r-font, Inter, sans-serif); animation: r29In .3s ease-out both; }
+.r28 .r29-lap { display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 0; flex: 1 1 auto; }
+.r28 .r29-lap.r29-in { animation: r29In .35s ease-out both; }
+.r28 .r29-lap > .rx-br { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.r28 .r29-lap > .rx-br .kz-br-body { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.r28 .r29-lap > .rx-br .kz-br-page { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.r28 .r29-lap > .rx-br .rx-view { flex: 1 1 auto; min-height: 0; }
+.r28 .r29-lap > .rx-br .rx-pagewrap { flex: 1 1 auto; height: auto; min-height: 120px; }
+.r28 .v14-st.is-e > i { background: #DC2626; }
+.r28 .r29-log { max-height: 210px; overflow: auto; scrollbar-width: none; margin-top: 8px; }
+.r28 .r29-log span { white-space: pre; }
+.r28 .r29-log span.is-g { color: #4ADE80; }
+.r28 .r29-log span.is-r { color: #F87171; }
+.r28 .r29-log span.is-d { color: #A3A3A3; }
+.r28 .r29-bnew { padding: 14px 18px; }
+.r28 .r29-bnew h2 { font-size: 20px; }
+.r28 .r29-bbox { max-width: none; }
+.r28 .r29-preset { transition: box-shadow .3s; }
+.r28 .r29-preset.is-hl { box-shadow: 0 0 0 3px rgba(250, 79, 40, .35); border-color: #FA4F28; }
+.r28 .r29-preset span { display: inline-flex; align-items: center; gap: 6px; }
+.r28 .r29-vite { width: 15px; height: 15px; }
+.r28 .r29-fold { cursor: default; }
+.r28 .r29-bo { display: flex; flex-direction: column; animation: r29In .3s ease-out both; }
+.r28 .r29-bo .v14-lab { margin: 6px 0 3px; }
+.r28 .r29-mono { font: 12.5px/1.4 var(--r-mono, ui-monospace, monospace); }
+.r28 .r29-shot { cursor: default; }
+.r28 .r29-shot-pg { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; text-align: left; }
+.r28 .r29-shot-pg b { color: #FA4F28; font-size: 16px; }
+.r28 .r29-shot-pg span { color: #525252; font-size: 11.5px; }
+.r28 .r29-shot-pg i { height: 38px; border-radius: 8px; background: #F4F1EA; }
+
+/* телефон друга */
+.r28 .r29-phw { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 0; }
+.r28 .r29-phone { position: relative; display: flex; flex-direction: column; width: 244px; flex: 1 1 auto; max-height: 470px; min-height: 0; border: 8px solid #1F2433; border-radius: 30px; background: #fff; overflow: hidden; box-shadow: 0 10px 28px rgba(20, 24, 40, .18); }
+.r28 .r29-ph-notch { position: absolute; top: 4px; left: 50%; width: 64px; height: 12px; margin-left: -32px; border-radius: 8px; background: #1F2433; z-index: 2; }
+.r28 .r29-ph-chat { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; background: #EEF3F7; }
+.r28 .r29-ph-top { display: flex; align-items: center; gap: 8px; padding: 22px 12px 8px; background: #fff; border-bottom: 1px solid #E5E7EB; font-size: 13px; }
+.r28 .r29-ph-av { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #0FA38E; color: #fff; font: 700 12px/1 var(--r-font, Inter, sans-serif); }
+.r28 .r29-ph-msgs { display: flex; flex-direction: column; gap: 8px; padding: 12px 10px; overflow: auto; }
+.r28 .r29-msg { align-self: flex-start; max-width: 86%; padding: 7px 11px; border-radius: 14px 14px 14px 4px; background: #fff; color: #1F2433; font-size: 13px; line-height: 1.35; box-shadow: 0 1px 0 rgba(0, 0, 0, .06); animation: r29In .3s ease-out both; }
+.r28 .r29-msg.is-me { align-self: flex-end; border-radius: 14px 14px 4px 14px; background: #FFE6DD; }
+.r28 .r29-link { padding: 0; border: 0; background: none; color: #1D4ED8; text-decoration: underline; font: 500 12.5px/1.35 var(--r-mono, ui-monospace, monospace); text-align: left; word-break: break-all; cursor: pointer; }
+.r28 .r29-link:disabled { cursor: default; }
+.r28 .r29-link.is-try { animation: r29Try 1.4s ease-in-out infinite; border-radius: 4px; }
+@keyframes r29Try { 50% { background: rgba(250, 79, 40, .22); box-shadow: 0 0 0 4px rgba(250, 79, 40, .22); } }
+.r28 .r29-ph-web { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.r28 .r29-ph-url { display: flex; align-items: center; gap: 6px; margin: 20px 8px 6px; padding: 5px 10px; border-radius: 16px; background: #F1F3F4; color: #3C4043; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r28 .r29-ph-url svg { flex: none; width: 12px; height: 12px; }
+.r28 .r29-ph-url span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.r28 .r29-ph-pg { flex: 1 1 auto; min-height: 0; overflow: auto; border-top: 1px solid #E5E7EB; }
+.r28 .r29-ph-pg > .rx-pg { min-height: 100%; }
+.r28 .r29-load { display: grid; place-items: center; height: 100%; min-height: 120px; }
+.r28 .r29-cerr { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 28px 18px; color: #202124; animation: r29In .3s ease-out both; }
+.r28 .r29-cerr-ico { width: 44px; height: 44px; color: #5F6368; }
+.r28 .r29-cerr b { font-size: 17px; line-height: 1.25; font-weight: 600; }
+.r28 .r29-cerr span { color: #5F6368; font-size: 13px; }
+.r28 .r29-cerr code { color: #5F6368; font: 11px/1.4 var(--r-mono, ui-monospace, monospace); }
+.r28 .r29-404 { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 100%; padding: 22px 14px; background: #fff; color: #111; text-align: center; animation: r29In .3s ease-out both; }
+.r28 .r29-404-box { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid #E5E5E5; border-radius: 8px; border-left: 4px solid #EE0000; text-align: left; font-size: 12.5px; }
+.r28 .r29-404-box b { font-size: 15px; }
+.r28 .r29-404-box code { font: 11px/1.3 var(--r-mono, ui-monospace, monospace); word-break: break-all; }
+.r28 .r29-404-doc { color: #666; font-size: 11.5px; text-decoration: underline; }
+
+/* телефон в правой колонке — во всю высоту */
+.r28 .r29-side > .r29-phw { flex: 1 1 auto; }
+/* сервер Vercel: что лежит в dist */
+.r28 .r29-srv { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; border-radius: 10px; background: #FFFFFF; border: 1px solid #E5E7EB; font: 12.5px/1.3 var(--r-mono, ui-monospace, monospace); color: #1F2433; animation: r29In .35s ease-out both; }
+.r28 .r29-srv > b { font: 700 12px/1.3 var(--r-font, Inter, sans-serif); color: #6B7280; }
+.r28 .r29-srv-f { display: inline-flex; align-items: center; gap: 5px; }
+.r28 .r29-srv-f.is-miss { padding: 2px 8px; border-radius: 6px; background: #FFEBE9; color: #B91C1C; font-weight: 600; }
+.r28 .r29-srv-f.is-miss svg { width: 11px; height: 11px; }
+
+/* S9: порядок */
+.r28 .r29-ord { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; min-height: 0; }
+.r28 .r29-h { display: block; margin-bottom: 6px; font: 700 12px/1.2 var(--r-font, Inter, sans-serif); color: #6B7280; letter-spacing: .03em; }
+.r28 .r29-pool, .r28 .r29-steps { min-height: 0; padding: 10px; border-radius: 12px; background: #fff; border: 1px solid #E5E7EB; overflow: auto; }
+.r28 .r29-cards { display: flex; flex-direction: column; gap: 6px; }
+.r28 .r29-card { padding: 7px 10px; border: 1.5px solid #E4E2DC; border-radius: 10px; background: #FBFAF7; color: #1F2433; font: 600 13px/1.3 var(--r-font, Inter, sans-serif); text-align: left; cursor: pointer; transition: border-color .2s, transform .2s; }
+.r28 .r29-card.is-code, .r28 .r29-steps .is-code { font-family: var(--r-mono, ui-monospace, monospace); font-weight: 500; font-size: 12.5px; }
+.r28 .r29-card:not(:disabled):hover { border-color: #FA4F28; transform: translateY(-1px); }
+.r28 .r29-card:disabled { cursor: default; }
+.r28 .r29-card.is-bad { border-color: #F14C4C; background: #FFF1F0; animation: r29Shake .35s; }
+@keyframes r29Shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.r28 .r29-steps ol { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.r28 .r29-steps li { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 3px 8px; border: 1.5px dashed #E4E2DC; border-radius: 10px; font: 600 13px/1.3 var(--r-font, Inter, sans-serif); color: #1F2433; }
+.r28 .r29-steps li i { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; background: #EEE; color: #6B7280; font: 700 11px/1 var(--r-font, Inter, sans-serif); font-style: normal; }
+.r28 .r29-steps li.is-on { border-style: solid; border-color: #FDBA74; background: #FFF7ED; }
+.r28 .r29-steps li.is-on i { background: #FA4F28; color: #fff; }
+.r28 .r29-steps li.is-new { animation: r29In .3s ease-out both; }
+
+/* S10 */
+.r28 .r29-fixes .r3-fix { font-size: 13px; padding: 7px 10px; }
+.r28 .r29-goal1 { position: absolute; top: 0; right: 0; }
+.r28 .r29-s10.is-gi { grid-template-columns: minmax(0, 1fr); max-width: 1000px; padding-top: 34px; }
+.r28 .r29-s10.is-gi .r29-vs { grid-template-columns: 300px minmax(0, 1fr); }
+
+/* итог */
+.r28 .kz-scene.r29-end { max-width: 1000px; }
+.r28 .r29-end .r29-e1 { display: grid; gap: 12px; flex: 1 1 auto; min-height: 260px; }
+.r28 .r29-e1 .r29-phone { max-height: 360px; }
+
+/* низкий ноутбук */
+@media (max-height: 700px) {
+  .r28 .r29-term.r9-term-sm { max-height: 128px; min-height: 96px; }
+  .r28 .r29-phone { max-height: 400px; }
+  .r28 .r29-log { max-height: 150px; }
+}
+
+/* Предупреждение о приватности под GitHub (QA 18.12.2026) */
+.r28 .r29-note.is-priv { background: #FFF7ED; color: #9A3412; margin-top: -2px; }
+.r28 .r29-caret { display: inline-block; width: 8px; height: 1.05em; vertical-align: -2px; background: #FA4F28; animation: r29Blink 1s steps(1) infinite; }
+@keyframes r29Blink { 50% { opacity: 0; } }
+.r28 .r29-side > .r29-note { align-self: stretch; }
+/* Окна GitHub и Vercel крупнее (19.12.2026, заказчик: «Все пять»): в S5 без проводника — терминал и GitHub пополам с
+   перевесом GitHub, в S6 окно Vercel шире; страница окна увеличивается целиком (useWinZoom), цель курсора подъезжает. */
+.r28 .r29-scene.r29-duo.r29-s5 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+.r28 .r29-vs.is-noex { grid-template-columns: minmax(0, 1fr); }
+.r28 .r29-vs.is-noex > .r29-vs-l { display: none; }
+.r28 .r29-scene.r29-s6.r29-one { max-width: 1040px; }
+.r28 .r29-vc .v14-new, .r28 .r29-s5 .gh-body { scroll-behavior: smooth; }
+/* Страница окна крупнее — окно не растёт ниже сцены: строка сетки по высоте сцены, лишнее листается в окне. */
+.r28 .r29-scene.r29-s5, .r28 .r29-scene.r29-s6 { grid-template-rows: minmax(0, 1fr); }
+.r28 .r29-s6 .r29-vc .v14-body { min-height: 0; }

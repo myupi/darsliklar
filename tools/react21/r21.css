@@ -1,0 +1,25 @@
+/* Урок 21 React «Поиск и фильтрация». Поверх rx.css, r3.css … r8.css, r12.css, r13.css, r18.css и r19.css (полоса «Holatlar»). */
+/* «Topildi: N ta» — сколько карточек на странице сейчас */
+.r28 .r21-found { display: inline-flex; align-items: center; padding: 3px 9px; border: 1.5px dashed #94A3B8; border-radius: 999px; background: #F8FAFC; color: #334155; animation: r19Pop .45s ease; }
+@media (prefers-reduced-motion: reduce) { .r28 .r21-found { animation: none; } }
+/* S1: поле поиска мерцает, пока ждём ввод */
+.r28 .r21-s1.is-try .rx-pg input { animation: r21Try 1.6s ease-in-out infinite; }
+@keyframes r21Try { 50% { box-shadow: 0 0 0 5px rgba(250, 79, 40, .25); } }
+@media (prefers-reduced-motion: reduce) { .r28 .r21-s1.is-try .rx-pg input { animation: none; } }
+/* S2: консоль Chrome под окном — выражение и ответ */
+.r28 .r12-right .r21-repl { --rx-dh: 150px; margin-top: -9px; border: 1px solid #CBCDD1; border-top: 0; border-radius: 0 0 10px 10px; overflow: hidden; }
+.r28 .r21-repl .r21-in i, .r28 .r21-repl .r21-out i { flex: none; width: 12px; font-style: normal; color: #9AA0A6; }
+.r28 .r21-repl .r21-in { color: #1F1F1F; }
+.r28 .r21-repl .r21-out { color: #5F6368; animation: rxAddLog .4s ease-out both; }
+.r28 .r21-repl .r21-out b { font-weight: 400; }
+.r28 .r21-repl .r21-out b.is-true, .r28 .r21-repl .r21-out b.is-false { color: #1A1AA6; }
+.r28 .r21-caret { display: inline-block; width: 1px; height: 1.1em; margin-left: 1px; vertical-align: -2px; background: #1F1F1F; animation: r21Blink 1s steps(1) infinite; }
+@keyframes r21Blink { 50% { opacity: 0; } }
+/* S6: что сделает курсор */
+.r28 .r21-act { flex: none; align-self: flex-start; margin-top: 8px; padding: 4px 10px; border-radius: 8px; background: #FFF5F1; color: #C2410C; font: 600 13px/1.3 Inter, system-ui, sans-serif; }
+/* S8: правки строк — по строке в кнопке */
+.r28 .r21-fixes .r5-fixln { display: flex; flex-direction: column; align-items: flex-start; }
+/* S9: чек-лист в строку */
+.r28 .r21-chk { display: flex; flex-wrap: wrap; gap: 2px 14px; flex: none; margin: 0; font-size: 12.5px; }
+/* S6: выбранный вариант до прогона — оранжевый */
+.r28 .r21-s6 .r12-opt.is-on { border-color: #FA4F28; background: #FFF5F1; }
