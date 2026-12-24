@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createPortal } from 'react-dom';
-import Kodi3D from './Kodi3D.jsx';
+import Kodi3D from './Kodi3D-mini.jsx';
 const LESSON = 'html/02q1-zagolovki-i-tekst';
 const css = `#k3d{position:fixed;z-index:40;pointer-events:none;transition:opacity .35s}body.k3-on .kodi-dot,body.k3-on .kodi-av{visibility:hidden!important}body.k3-on .kodi-av *{visibility:hidden!important}body.k3-man .kz-man{visibility:hidden}`;
 function place(d) { // куда встаёт Коди на этом экране: null — экран не наш
@@ -31,9 +31,11 @@ function Device({ w, h, scale, start, name, go = true, onLesson }) { // go: ур
     return () => { clearInterval(t); el?.remove(); };
   }, [start, go]);
   useEffect(() => { if (!talk) return undefined; const t = setInterval(() => setM((x) => x + 1), 190); return () => clearInterval(t); }, [talk]);
+  const kind = pos ? (pos.end ? 2 : 1) : 0, [hi, setHi] = useState(true); // поздоровался или порадовался — дальше стоит спокойно
+  useEffect(() => { if (!kind) return undefined; window.__k3 = (window.__k3 || 0) + 1; setHi(true); const t = setTimeout(() => setHi(false), kind === 2 ? 4800 : 8000); return () => clearTimeout(t); }, [kind]);
   const face = talk ? ['Talk', 'Smile', 'Talk2', 'Smile'][m % 4] : pos?.end ? 'Joy' : 'Smile';
   return <figure><div className={'dev ' + name} style={{ width: w * scale, height: h * scale }}>{go && <iframe ref={fr} title={name} key={start} src={`/player.html?file=${LESSON}&lang=uz&voice=simulate&start=${start}`} style={{ width: w, height: h, transform: `scale(${scale})` }} />}</div>
-    {host && pos && createPortal(<Kodi3D src="/kodi-3d/kodi-web.glb" face={face} turn={pos.turn} height="100%" onReady={() => { window.__k3 = (window.__k3 || 0) + 1; }} />, host)}</figure>;
+    {host && pos && createPortal(<Kodi3D face={face} move={hi ? (pos.end ? 'joy' : 'wave') : 'idle'} turn={pos.turn} height="100%" />, host)}</figure>;
 }
 function App() {
   const [s, setS] = useState(+(new URLSearchParams(location.search).get('start') || 0)), [v, setV] = useState([innerWidth, innerHeight]), [ok, setOk] = useState(-1);
